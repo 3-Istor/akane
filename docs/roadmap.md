@@ -1,0 +1,53 @@
+# Feuille de route
+
+Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.md`. Les idées de la recherche (`docs/research/idees-recherche.md`, top 8) sont rattachées à la tranche où elles s'insèrent le mieux. Ordre à rediscuter.
+
+## Tranche 1 : socle utilisable le matin
+
+- [x] Projet CNP, socle FastAPI + React + PostgreSQL, connexion par le SSO
+- [x] Répétition espacée FSRS, rétention 90 % (décision 0001)
+- [x] Test de placement (`/api/placement`)
+- [x] Session du jour : révisions puis histoire (`/api/session/start`, `/api/reviews`, `/api/session/complete`)
+- [x] Histoires avec furigana (`/api/stories`)
+- [x] Progression : mots solides, objectif 5/7, révisions par jour (`/api/stats`, décision 0005)
+- [x] Contenu de départ : environ 700 mots N5 et 8 histoires originales (`backend/content/`)
+- [x] Documentation, décisions, sources de contenu
+
+## Tranche 2 : voix
+
+- [ ] Audio des mots et des phrases, généré à l'avance sur la machine de Brian (moteur local de type VOICEVOX), stocké dans le stockage de la plateforme
+- [ ] Mode « écouter l'histoire » avec surlignage (recherche 8, idée 10)
+- [ ] Accent tonal dessiné au-dessus des kana (recherche 8, idée 11)
+
+## Tranche 3 : boucle de nuit
+
+- [ ] Session Claude planifiée : lit les stats, prépare l'histoire et les mots du lendemain, met en ligne
+- [ ] Histoires tissées depuis la file FSRS, avec vérificateur de vocabulaire sans IA (recherche 5, idée 7)
+- [ ] Tableau de bord honnête : mots solides, rétention réelle, couverture de texte (recherche 7, idée 19)
+- [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3)
+- [ ] Pré-test avant chaque histoire (recherche 2, idée 2)
+
+## Tranche 4 : semaine à thèmes
+
+- [ ] Culture le mercredi, « parler de soi » le vendredi, recette du week-end avec mode cuisine pour iPad
+- [ ] Séries thématiques cuisine, thé, Edo et contexte clair pour les mots nouveaux (recherche 4, idées 8 et 9)
+- [ ] Ancrage « après mon thé » et semaine souple avec jour de repos choisi (recherche 3, idées 13 et 14)
+
+## Tranche 5 : kanji
+
+- [ ] Mini-jeux kanji, dont les « kanji jumeaux » (idée 6)
+- [ ] Kanji par composants avec mnémonique écrite par Brian (recherche 6, idée 4)
+- [ ] Tracé au stylet avec contrôle de l'ordre des traits, KanjiVG (idée 5)
+
+## Tranche 6 : univers
+
+- [ ] Personnages originaux, petite histoire qui avance avec la progression, thèmes visuels supplémentaires
+
+## Tranche 7 : amis
+
+- [ ] Ouverture de l'accès et vie à plusieurs
+
+## Hors tranche
+
+- [ ] Mode hors ligne, si l'usage le demande
+- [ ] Résumé quotidien des stats lisible par la session de nuit (à décider en tranche 3)

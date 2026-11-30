@@ -1,0 +1,848 @@
+[
+  {
+    "slug": "eki",
+    "jp": "駅",
+    "reading": "えき",
+    "meaning_fr": "gare",
+    "pos": "nom",
+    "example_jp": "駅で友達を待ちます。",
+    "example_fr": "J'attends un ami à la gare.",
+    "freq_rank": 5,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "densha",
+    "jp": "電車",
+    "reading": "でんしゃ",
+    "meaning_fr": "train",
+    "pos": "nom",
+    "example_jp": "毎朝、電車で会社に行きます。",
+    "example_fr": "Chaque matin, je vais au travail en train.",
+    "freq_rank": 16,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "basu",
+    "jp": "バス",
+    "reading": "バス",
+    "meaning_fr": "bus",
+    "pos": "nom",
+    "example_jp": "バスは十分後に来ます。",
+    "example_fr": "Le bus arrive dans dix minutes.",
+    "freq_rank": 27,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "chikatetsu",
+    "jp": "地下鉄",
+    "reading": "ちかてつ",
+    "meaning_fr": "métro",
+    "pos": "nom",
+    "example_jp": "東京では地下鉄が便利です。",
+    "example_fr": "À Tokyo, le métro est pratique.",
+    "freq_rank": 38,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hikouki",
+    "jp": "飛行機",
+    "reading": "ひこうき",
+    "meaning_fr": "avion",
+    "pos": "nom",
+    "example_jp": "飛行機で北海道へ行きます。",
+    "example_fr": "Je vais à Hokkaido en avion.",
+    "freq_rank": 49,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shinkansen",
+    "jp": "新幹線",
+    "reading": "しんかんせん",
+    "meaning_fr": "shinkansen (train à grande vitesse)",
+    "pos": "nom",
+    "example_jp": "新幹線で京都へ行きたいです。",
+    "example_fr": "Je voudrais aller à Kyoto en shinkansen.",
+    "freq_rank": 60,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "kippu",
+    "jp": "切符",
+    "reading": "きっぷ",
+    "meaning_fr": "billet (de train, de métro)",
+    "pos": "nom",
+    "example_jp": "駅で切符を買いました。",
+    "example_fr": "J'ai acheté un billet à la gare.",
+    "freq_rank": 71,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "michi",
+    "jp": "道",
+    "reading": "みち",
+    "meaning_fr": "chemin ; rue",
+    "pos": "nom",
+    "example_jp": "この道をまっすぐ行ってください。",
+    "example_fr": "Allez tout droit par cette rue, s'il vous plaît.",
+    "freq_rank": 82,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mise",
+    "jp": "店",
+    "reading": "みせ",
+    "meaning_fr": "magasin ; boutique",
+    "pos": "nom",
+    "example_jp": "あの店はお茶が安いです。",
+    "example_fr": "Dans ce magasin, le thé est bon marché.",
+    "freq_rank": 93,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hoteru",
+    "jp": "ホテル",
+    "reading": "ホテル",
+    "meaning_fr": "hôtel",
+    "pos": "nom",
+    "example_jp": "ホテルは駅の前にあります。",
+    "example_fr": "L'hôtel est devant la gare.",
+    "freq_rank": 104,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "konbini",
+    "jp": "コンビニ",
+    "reading": "コンビニ",
+    "meaning_fr": "supérette (konbini)",
+    "pos": "nom",
+    "example_jp": "コンビニは二十四時間開いています。",
+    "example_fr": "Le konbini est ouvert 24 heures sur 24.",
+    "freq_rank": 115,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "suupaa",
+    "jp": "スーパー",
+    "reading": "スーパー",
+    "meaning_fr": "supermarché",
+    "pos": "nom",
+    "example_jp": "スーパーで野菜を買います。",
+    "example_fr": "J'achète des légumes au supermarché.",
+    "freq_rank": 126,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "migi",
+    "jp": "右",
+    "reading": "みぎ",
+    "meaning_fr": "droite",
+    "pos": "nom",
+    "example_jp": "駅は右にあります。",
+    "example_fr": "La gare est à droite.",
+    "freq_rank": 136,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hidari",
+    "jp": "左",
+    "reading": "ひだり",
+    "meaning_fr": "gauche",
+    "pos": "nom",
+    "example_jp": "次の角を左に曲がります。",
+    "example_fr": "Je tourne à gauche au prochain coin de rue.",
+    "freq_rank": 146,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "massugu",
+    "jp": "まっすぐ",
+    "reading": "まっすぐ",
+    "meaning_fr": "tout droit",
+    "pos": "adverbe",
+    "example_jp": "まっすぐ行くと、駅があります。",
+    "example_fr": "Si vous allez tout droit, vous trouverez la gare.",
+    "freq_rank": 155,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ryokou",
+    "jp": "旅行",
+    "reading": "りょこう",
+    "meaning_fr": "voyage",
+    "pos": "nom",
+    "example_jp": "来年、日本を旅行します。",
+    "example_fr": "L'année prochaine, je voyagerai au Japon.",
+    "freq_rank": 163,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "noru",
+    "jp": "乗る",
+    "reading": "のる",
+    "meaning_fr": "monter (dans un véhicule) ; prendre",
+    "pos": "verbe",
+    "example_jp": "バスに乗ります。",
+    "example_fr": "Je prends le bus.",
+    "freq_rank": 171,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oriru",
+    "jp": "降りる",
+    "reading": "おりる",
+    "meaning_fr": "descendre (d'un véhicule)",
+    "pos": "verbe",
+    "example_jp": "次の駅で降ります。",
+    "example_fr": "Je descends à la prochaine station.",
+    "freq_rank": 178,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "takushii",
+    "jp": "タクシー",
+    "reading": "タクシー",
+    "meaning_fr": "taxi",
+    "pos": "nom",
+    "example_jp": "雨ですから、タクシーに乗りましょう。",
+    "example_fr": "Il pleut, prenons un taxi.",
+    "freq_rank": 242,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kuukou",
+    "jp": "空港",
+    "reading": "くうこう",
+    "meaning_fr": "aéroport",
+    "pos": "nom",
+    "example_jp": "空港までバスで行きます。",
+    "example_fr": "Je vais à l'aéroport en bus.",
+    "freq_rank": 254,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shingou",
+    "jp": "信号",
+    "reading": "しんごう",
+    "meaning_fr": "feu de signalisation",
+    "pos": "nom",
+    "example_jp": "信号が赤です。",
+    "example_fr": "Le feu est rouge.",
+    "freq_rank": 266,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kousaten",
+    "jp": "交差点",
+    "reading": "こうさてん",
+    "meaning_fr": "carrefour",
+    "pos": "nom",
+    "example_jp": "その交差点に銀行があります。",
+    "example_fr": "Il y a une banque à ce carrefour.",
+    "freq_rank": 278,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "machi",
+    "jp": "町",
+    "reading": "まち",
+    "meaning_fr": "ville ; quartier",
+    "pos": "nom",
+    "example_jp": "小さい町に住んでいます。",
+    "example_fr": "J'habite dans une petite ville.",
+    "freq_rank": 289,
+    "tags": [
+      "places-travel",
+      "culture-history",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "ginkou",
+    "jp": "銀行",
+    "reading": "ぎんこう",
+    "meaning_fr": "banque",
+    "pos": "nom",
+    "example_jp": "銀行は駅の隣です。",
+    "example_fr": "La banque est à côté de la gare.",
+    "freq_rank": 300,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "byouin",
+    "jp": "病院",
+    "reading": "びょういん",
+    "meaning_fr": "hôpital",
+    "pos": "nom",
+    "example_jp": "病院は駅の近くにあります。",
+    "example_fr": "L'hôpital est près de la gare.",
+    "freq_rank": 311,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "toshokan",
+    "jp": "図書館",
+    "reading": "としょかん",
+    "meaning_fr": "bibliothèque",
+    "pos": "nom",
+    "example_jp": "図書館で本を読みます。",
+    "example_fr": "Je lis des livres à la bibliothèque.",
+    "freq_rank": 322,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kouen",
+    "jp": "公園",
+    "reading": "こうえん",
+    "meaning_fr": "parc ; jardin public",
+    "pos": "nom",
+    "example_jp": "公園を散歩します。",
+    "example_fr": "Je me promène dans le parc.",
+    "freq_rank": 333,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hon-ya",
+    "jp": "本屋",
+    "reading": "ほんや",
+    "meaning_fr": "librairie",
+    "pos": "nom",
+    "example_jp": "本屋で日本語の本を買いました。",
+    "example_fr": "J'ai acheté un livre de japonais à la librairie.",
+    "freq_rank": 344,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "iriguchi",
+    "jp": "入口",
+    "reading": "いりぐち",
+    "meaning_fr": "entrée",
+    "pos": "nom",
+    "example_jp": "入口はあそこです。",
+    "example_fr": "L'entrée est là-bas.",
+    "freq_rank": 355,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "deguchi",
+    "jp": "出口",
+    "reading": "でぐち",
+    "meaning_fr": "sortie",
+    "pos": "nom",
+    "example_jp": "出口は右です。",
+    "example_fr": "La sortie est à droite.",
+    "freq_rank": 366,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kita",
+    "jp": "北",
+    "reading": "きた",
+    "meaning_fr": "nord",
+    "pos": "nom",
+    "example_jp": "京都は大阪の北にあります。",
+    "example_fr": "Kyoto est au nord d'Osaka.",
+    "freq_rank": 377,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "minami",
+    "jp": "南",
+    "reading": "みなみ",
+    "meaning_fr": "sud",
+    "pos": "nom",
+    "example_jp": "日本の南は暖かいです。",
+    "example_fr": "Le sud du Japon est chaud.",
+    "freq_rank": 388,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "higashi",
+    "jp": "東",
+    "reading": "ひがし",
+    "meaning_fr": "est",
+    "pos": "nom",
+    "example_jp": "東京は京都の東にあります。",
+    "example_fr": "Tokyo est à l'est de Kyoto.",
+    "freq_rank": 399,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nishi",
+    "jp": "西",
+    "reading": "にし",
+    "meaning_fr": "ouest",
+    "pos": "nom",
+    "example_jp": "大阪は東京の西にあります。",
+    "example_fr": "Osaka est à l'ouest de Tokyo.",
+    "freq_rank": 408,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tonari",
+    "jp": "隣",
+    "reading": "となり",
+    "meaning_fr": "à côté ; voisin",
+    "pos": "nom",
+    "example_jp": "銀行の隣に郵便局があります。",
+    "example_fr": "À côté de la banque, il y a la poste.",
+    "freq_rank": 416,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "chikaku",
+    "jp": "近く",
+    "reading": "ちかく",
+    "meaning_fr": "les environs ; près",
+    "pos": "nom",
+    "example_jp": "家の近くに公園があります。",
+    "example_fr": "Il y a un parc près de chez moi.",
+    "freq_rank": 424,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nimotsu",
+    "jp": "荷物",
+    "reading": "にもつ",
+    "meaning_fr": "bagages ; colis",
+    "pos": "nom",
+    "example_jp": "荷物が重いです。",
+    "example_fr": "Mes bagages sont lourds.",
+    "freq_rank": 432,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "pasupooto",
+    "jp": "パスポート",
+    "reading": "パスポート",
+    "meaning_fr": "passeport",
+    "pos": "nom",
+    "example_jp": "パスポートを忘れました。",
+    "example_fr": "J'ai oublié mon passeport.",
+    "freq_rank": 439,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "hoomu",
+    "jp": "ホーム",
+    "reading": "ホーム",
+    "meaning_fr": "quai (de gare)",
+    "pos": "nom",
+    "example_jp": "ホームで電車を待ちます。",
+    "example_fr": "J'attends le train sur le quai.",
+    "freq_rank": 446,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "tsuku-arriver",
+    "jp": "着く",
+    "reading": "つく",
+    "meaning_fr": "arriver",
+    "pos": "verbe",
+    "example_jp": "三時に京都に着きました。",
+    "example_fr": "Je suis arrivé à Kyoto à trois heures.",
+    "freq_rank": 453,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yoyaku",
+    "jp": "予約",
+    "reading": "よやく",
+    "meaning_fr": "réservation",
+    "pos": "nom",
+    "example_jp": "ホテルを予約しました。",
+    "example_fr": "J'ai réservé l'hôtel.",
+    "freq_rank": 460,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "magaru",
+    "jp": "曲がる",
+    "reading": "まがる",
+    "meaning_fr": "tourner ; se courber",
+    "pos": "verbe",
+    "example_jp": "駅の前で左に曲がります。",
+    "example_fr": "Je tourne à gauche devant la gare.",
+    "freq_rank": 465,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hashi-pont",
+    "jp": "橋",
+    "reading": "はし",
+    "meaning_fr": "pont",
+    "pos": "nom",
+    "example_jp": "古い橋を渡ります。",
+    "example_fr": "Je traverse un vieux pont.",
+    "freq_rank": 482,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yuubinkyoku",
+    "jp": "郵便局",
+    "reading": "ゆうびんきょく",
+    "meaning_fr": "bureau de poste",
+    "pos": "nom",
+    "example_jp": "郵便局で切手を買います。",
+    "example_fr": "J'achète des timbres à la poste.",
+    "freq_rank": 494,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "eigakan",
+    "jp": "映画館",
+    "reading": "えいがかん",
+    "meaning_fr": "cinéma (salle)",
+    "pos": "nom",
+    "example_jp": "映画館で日本の映画を見ました。",
+    "example_fr": "J'ai vu un film japonais au cinéma.",
+    "freq_rank": 506,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "bijutsukan",
+    "jp": "美術館",
+    "reading": "びじゅつかん",
+    "meaning_fr": "musée d'art",
+    "pos": "nom",
+    "example_jp": "美術館で古い絵を見ました。",
+    "example_fr": "J'ai vu de vieux tableaux au musée d'art.",
+    "freq_rank": 518,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "jinja",
+    "jp": "神社",
+    "reading": "じんじゃ",
+    "meaning_fr": "sanctuaire shinto",
+    "pos": "nom",
+    "example_jp": "京都の神社に行きたいです。",
+    "example_fr": "Je voudrais aller dans un sanctuaire shinto de Kyoto.",
+    "freq_rank": 530,
+    "tags": [
+      "places-travel",
+      "culture-history",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shiro",
+    "jp": "城",
+    "reading": "しろ",
+    "meaning_fr": "château (japonais)",
+    "pos": "nom",
+    "example_jp": "姫路城は白くて大きいです。",
+    "example_fr": "Le château de Himeji est blanc et grand.",
+    "freq_rank": 552,
+    "tags": [
+      "places-travel",
+      "culture-history",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "ryokan",
+    "jp": "旅館",
+    "reading": "りょかん",
+    "meaning_fr": "auberge japonaise (ryokan)",
+    "pos": "nom",
+    "example_jp": "旅館に二晩泊まります。",
+    "example_fr": "Je loge deux nuits dans une auberge japonaise.",
+    "freq_rank": 561,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "onsen",
+    "jp": "温泉",
+    "reading": "おんせん",
+    "meaning_fr": "source chaude ; onsen",
+    "pos": "nom",
+    "example_jp": "温泉に入りたいです。",
+    "example_fr": "Je voudrais prendre un bain dans un onsen.",
+    "freq_rank": 570,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "kouban",
+    "jp": "交番",
+    "reading": "こうばん",
+    "meaning_fr": "poste de police de quartier",
+    "pos": "nom",
+    "example_jp": "交番で道を聞きました。",
+    "example_fr": "J'ai demandé mon chemin au poste de police du quartier.",
+    "freq_rank": 578,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "depaato",
+    "jp": "デパート",
+    "reading": "デパート",
+    "meaning_fr": "grand magasin",
+    "pos": "nom",
+    "example_jp": "デパートは日曜日に混みます。",
+    "example_fr": "Le grand magasin est bondé le dimanche.",
+    "freq_rank": 586,
+    "tags": [
+      "places-travel",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kissaten",
+    "jp": "喫茶店",
+    "reading": "きっさてん",
+    "meaning_fr": "café (salon de style ancien)",
+    "pos": "nom",
+    "example_jp": "喫茶店でお茶を飲みます。",
+    "example_fr": "Je bois du thé dans un café.",
+    "freq_rank": 593,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "chizu",
+    "jp": "地図",
+    "reading": "ちず",
+    "meaning_fr": "carte ; plan",
+    "pos": "nom",
+    "example_jp": "地図を見ながら歩きます。",
+    "example_fr": "Je marche en regardant la carte.",
+    "freq_rank": 600,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "norikaeru",
+    "jp": "乗り換える",
+    "reading": "のりかえる",
+    "meaning_fr": "changer (de train, de ligne)",
+    "pos": "verbe",
+    "example_jp": "新宿で電車を乗り換えます。",
+    "example_fr": "Je change de train à Shinjuku.",
+    "freq_rank": 607,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shuppatsu",
+    "jp": "出発",
+    "reading": "しゅっぱつ",
+    "meaning_fr": "départ",
+    "pos": "nom",
+    "example_jp": "電車は九時に出発します。",
+    "example_fr": "Le train part à neuf heures.",
+    "freq_rank": 612,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kankou",
+    "jp": "観光",
+    "reading": "かんこう",
+    "meaning_fr": "tourisme",
+    "pos": "nom",
+    "example_jp": "京都で観光をしました。",
+    "example_fr": "J'ai fait du tourisme à Kyoto.",
+    "freq_rank": 616,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "wataru",
+    "jp": "渡る",
+    "reading": "わたる",
+    "meaning_fr": "traverser",
+    "pos": "verbe",
+    "example_jp": "この橋を渡ると、お寺があります。",
+    "example_fr": "Si on traverse ce pont, il y a un temple.",
+    "freq_rank": 619,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kado",
+    "jp": "角",
+    "reading": "かど",
+    "meaning_fr": "coin (de rue) ; angle",
+    "pos": "nom",
+    "example_jp": "次の角を右に曲がってください。",
+    "example_fr": "Tournez à droite au prochain coin, s'il vous plaît.",
+    "freq_rank": 621,
+    "tags": [
+      "places-travel",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hakubutsukan",
+    "jp": "博物館",
+    "reading": "はくぶつかん",
+    "meaning_fr": "musée (d'histoire, de sciences)",
+    "pos": "nom",
+    "example_jp": "博物館で侍の刀を見ました。",
+    "example_fr": "J'ai vu des sabres de samouraïs au musée.",
+    "freq_rank": 633,
+    "tags": [
+      "places-travel"
+    ]
+  },
+  {
+    "slug": "ichiba",
+    "jp": "市場",
+    "reading": "いちば",
+    "meaning_fr": "marché",
+    "pos": "nom",
+    "example_jp": "朝の市場は人が多いです。",
+    "example_fr": "Le marché du matin est très fréquenté.",
+    "freq_rank": 640,
+    "tags": [
+      "places-travel"
+    ]
+  }
+]

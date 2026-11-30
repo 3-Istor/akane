@@ -1,59 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useRoute } from './router.js'
+import Home from './screens/Home.jsx'
+import Placement from './screens/Placement.jsx'
+import Progress from './screens/Progress.jsx'
+import Session from './screens/Session.jsx'
+import Stories from './screens/Stories.jsx'
+import Story from './screens/Story.jsx'
 
-function App() {
-  const [message, setMessage] = useState('Loading...')
-  const [dbStatus, setDbStatus] = useState(null)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    Promise.all([
-      fetch('/api/hello').then(response => {
-        if (!response.ok) throw new Error('Backend unavailable')
-        return response.json()
-      }),
-      fetch('/api/db/status').then(response => {
-        if (!response.ok) throw new Error('Database status unavailable')
-        return response.json()
-      }),
-    ])
-      .then(([helloData, dbData]) => {
-        setMessage(helloData.message)
-        setDbStatus(dbData)
-      })
-      .catch(() => {
-        setError('Unable to reach the FastAPI backend')
-      })
-  }, [])
-
+function NotFound() {
   return (
-    <div className="container">
-      <header className="header">
-        <h1>Cloud Native Template</h1>
-        <p className="subtitle">React + FastAPI + Docker</p>
-      </header>
-
-      <main className="card">
-        <h2>Backend Message</h2>
-        {error ? (
-          <div className="error-message">
-            <p>{error}</p>
-            <small>Check that the backend is running on port 8000</small>
-          </div>
-        ) : (
-          <>
-            <p className="backend-message">{message}</p>
-            {dbStatus && (
-              <div className="db-status">
-                <p>DB enabled: {dbStatus.enabled ? 'yes' : 'no'}</p>
-                <p>DB type: {dbStatus.type ?? 'none'}</p>
-                <p>DB connected: {dbStatus.connected ? 'yes' : 'no'}</p>
-              </div>
-            )}
-          </>
-        )}
-      </main>
-    </div>
+    <main className="not-found">
+      <h1>Page introuvable</h1>
+      <p className="muted">Cette page n'existe pas, ou plus.</p>
+      <a href="#/" className="link-action">
+        Retour à l'accueil
+      </a>
+    </main>
   )
 }
 
-export default App
+export default function App() {
+  const { name, params } = useRoute()
+  if (name === 'home') return <Home />
+  if (name === 'session') return <Session />
+  if (name === 'placement') return <Placement />
+  if (name === 'stories') return <Stories />
+  if (name === 'story') return <Story key={params.slug} slug={params.slug} />
+  if (name === 'progress') return <Progress />
+  return <NotFound />
+}

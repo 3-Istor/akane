@@ -1,0 +1,619 @@
+{
+  "slug": "shinkansen-vers-le-fuji",
+  "title_jp": "新幹線で富士山へ",
+  "title_fr": "En shinkansen vers le mont Fuji",
+  "theme": "voyage",
+  "level": 2,
+  "sort_order": 7,
+  "segments": [
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "友達",
+      "r": "ともだち",
+      "g": "ami"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "新幹線",
+      "r": "しんかんせん",
+      "g": "shinkansen"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "静岡",
+      "r": "しずおか",
+      "g": "Shizuoka"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きます",
+      "r": "いきます",
+      "g": "aller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "富士山",
+      "r": "ふじさん",
+      "g": "mont Fuji"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見",
+      "r": "み",
+      "g": "voir"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "行きます",
+      "r": "いきます",
+      "g": "aller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "東京駅",
+      "r": "とうきょうえき",
+      "g": "gare de Tokyo"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "弁当",
+      "r": "べんとう",
+      "g": "bento"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "富士山",
+      "r": "ふじさん",
+      "g": "mont Fuji"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "右",
+      "r": "みぎ",
+      "g": "droite"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "左",
+      "r": "ひだり",
+      "g": "gauche"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "右",
+      "r": "みぎ",
+      "g": "droite"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "窓",
+      "r": "まど",
+      "g": "fenêtre"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "近く",
+      "r": "ちかく",
+      "g": "près"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "座ろう",
+      "r": "すわろう",
+      "g": "asseyons-nous"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "新幹線",
+      "r": "しんかんせん",
+      "g": "shinkansen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "速い",
+      "r": "はやい",
+      "g": "rapide"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "曇り",
+      "r": "くもり",
+      "g": "temps nuageux"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "富士山",
+      "r": "ふじさん",
+      "g": "mont Fuji"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "見えません",
+      "r": "みえません",
+      "g": "ne pas être visible"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "残念",
+      "r": "ざんねん",
+      "g": "dommage"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "弁当",
+      "r": "べんとう",
+      "g": "bento"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "三十分後",
+      "r": "さんじゅっぷんご",
+      "g": "trente minutes plus tard"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ユキ"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "見て",
+      "r": "みて",
+      "g": "regarde"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "雲",
+      "r": "くも",
+      "g": "nuages"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "間",
+      "r": "あいだ",
+      "g": "entre"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "白い",
+      "r": "しろい",
+      "g": "blanc"
+    },
+    {
+      "t": "山",
+      "r": "やま",
+      "g": "montagne"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "見えます",
+      "r": "みえます",
+      "g": "être visible"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "本当に",
+      "r": "ほんとうに",
+      "g": "vraiment"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "写真",
+      "r": "しゃしん",
+      "g": "photo"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "撮りたい",
+      "r": "とりたい",
+      "g": "vouloir prendre"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "鞄",
+      "r": "かばん",
+      "g": "sac"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "開けて",
+      "r": "あけて",
+      "g": "ouvrir"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "電話",
+      "r": "でんわ",
+      "g": "téléphone"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出しました",
+      "r": "だしました",
+      "g": "sortir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "でも",
+      "g": "mais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "山",
+      "r": "やま",
+      "g": "montagne"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "もう",
+      "g": "déjà"
+    },
+    {
+      "t": "雲",
+      "r": "くも",
+      "g": "nuages"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "でした"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "今度",
+      "r": "こんど",
+      "g": "la prochaine fois"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "晴れ",
+      "r": "はれ",
+      "g": "beau temps"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "日",
+      "r": "ひ",
+      "g": "jour"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来よう",
+      "r": "こよう",
+      "g": "venons"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Aujourd'hui, Ken va à Shizuoka en shinkansen avec son amie Yuki. Ils vont voir le mont Fuji.\nÀ la gare de Tokyo, ils ont acheté des bentos et du thé.\n« Le Fuji, il est à droite ? À gauche ? »\n« À droite. Asseyons-nous près de la fenêtre. »\nLe shinkansen est très rapide. Mais aujourd'hui, le temps est nuageux. On ne voit pas le Fuji.\n« Dommage. »\nIls ont mangé leurs bentos.\nTrente minutes plus tard, Yuki a dit : « Ken, regarde ! »\nEntre les nuages, on voit une montagne toute blanche.\n« Elle est vraiment grande ! »\nKen veut prendre une photo. Il ouvre son sac et sort son téléphone.\nMais la montagne était déjà dans les nuages.\nYuki a ri. « La prochaine fois, venons un jour de beau temps. »",
+  "word_slugs": [
+    "tomodachi",
+    "shinkansen",
+    "iku",
+    "futari",
+    "bentou",
+    "migi",
+    "hidari",
+    "mado",
+    "suwaru",
+    "hayai",
+    "kumori",
+    "kumo",
+    "shiroi",
+    "shashin",
+    "hare"
+  ]
+}

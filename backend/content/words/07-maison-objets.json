@@ -1,0 +1,809 @@
+[
+  {
+    "slug": "ie",
+    "jp": "家",
+    "reading": "いえ",
+    "meaning_fr": "maison",
+    "pos": "nom",
+    "example_jp": "駅の近くに家があります。",
+    "example_fr": "Il y a une maison près de la gare.",
+    "freq_rank": 7,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "heya",
+    "jp": "部屋",
+    "reading": "へや",
+    "meaning_fr": "pièce ; chambre",
+    "pos": "nom",
+    "example_jp": "私の部屋は広いです。",
+    "example_fr": "Ma chambre est grande.",
+    "freq_rank": 18,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ofuro",
+    "jp": "お風呂",
+    "reading": "おふろ",
+    "meaning_fr": "bain ; salle de bain",
+    "pos": "nom",
+    "example_jp": "毎晩、お風呂に入ります。",
+    "example_fr": "Je prends un bain tous les soirs.",
+    "freq_rank": 29,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "toire",
+    "jp": "トイレ",
+    "reading": "トイレ",
+    "meaning_fr": "toilettes",
+    "pos": "nom",
+    "example_jp": "トイレはどこですか。",
+    "example_fr": "Où sont les toilettes ?",
+    "freq_rank": 40,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tsukue",
+    "jp": "机",
+    "reading": "つくえ",
+    "meaning_fr": "bureau (meuble) ; table de travail",
+    "pos": "nom",
+    "example_jp": "机の上に辞書があります。",
+    "example_fr": "Il y a un dictionnaire sur le bureau.",
+    "freq_rank": 51,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "isu",
+    "jp": "いす",
+    "reading": "いす",
+    "meaning_fr": "chaise",
+    "pos": "nom",
+    "example_jp": "このいすは古いです。",
+    "example_fr": "Cette chaise est vieille.",
+    "freq_rank": 62,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kasa",
+    "jp": "傘",
+    "reading": "かさ",
+    "meaning_fr": "parapluie",
+    "pos": "nom",
+    "example_jp": "雨ですから、傘を持って行きます。",
+    "example_fr": "Il pleut, alors j'emporte un parapluie.",
+    "freq_rank": 73,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaban",
+    "jp": "かばん",
+    "reading": "かばん",
+    "meaning_fr": "sac ; cartable",
+    "pos": "nom",
+    "example_jp": "かばんの中に財布があります。",
+    "example_fr": "Dans mon sac, il y a mon portefeuille.",
+    "freq_rank": 84,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "terebi",
+    "jp": "テレビ",
+    "reading": "テレビ",
+    "meaning_fr": "télévision",
+    "pos": "nom",
+    "example_jp": "新しいテレビを買いたいです。",
+    "example_fr": "Je voudrais acheter une nouvelle télévision.",
+    "freq_rank": 95,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "fuku",
+    "jp": "服",
+    "reading": "ふく",
+    "meaning_fr": "vêtements",
+    "pos": "nom",
+    "example_jp": "この服は高いです。",
+    "example_fr": "Ce vêtement est cher.",
+    "freq_rank": 106,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kutsu",
+    "jp": "靴",
+    "reading": "くつ",
+    "meaning_fr": "chaussures",
+    "pos": "nom",
+    "example_jp": "靴が小さいです。",
+    "example_fr": "Les chaussures sont trop petites.",
+    "freq_rank": 117,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "genkan",
+    "jp": "玄関",
+    "reading": "げんかん",
+    "meaning_fr": "entrée (de la maison)",
+    "pos": "nom",
+    "example_jp": "玄関に傘があります。",
+    "example_fr": "Il y a un parapluie dans l'entrée.",
+    "freq_rank": 244,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "daidokoro",
+    "jp": "台所",
+    "reading": "だいどころ",
+    "meaning_fr": "cuisine (pièce)",
+    "pos": "nom",
+    "example_jp": "台所はきれいです。",
+    "example_fr": "La cuisine est propre.",
+    "freq_rank": 256,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "niwa",
+    "jp": "庭",
+    "reading": "にわ",
+    "meaning_fr": "jardin",
+    "pos": "nom",
+    "example_jp": "庭に小さい木があります。",
+    "example_fr": "Il y a un petit arbre dans le jardin.",
+    "freq_rank": 268,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mado",
+    "jp": "窓",
+    "reading": "まど",
+    "meaning_fr": "fenêtre",
+    "pos": "nom",
+    "example_jp": "窓から山が見えます。",
+    "example_fr": "On voit la montagne depuis la fenêtre.",
+    "freq_rank": 280,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "doa",
+    "jp": "ドア",
+    "reading": "ドア",
+    "meaning_fr": "porte",
+    "pos": "nom",
+    "example_jp": "ドアの前に猫がいます。",
+    "example_fr": "Il y a un chat devant la porte.",
+    "freq_rank": 291,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "teeburu",
+    "jp": "テーブル",
+    "reading": "テーブル",
+    "meaning_fr": "table",
+    "pos": "nom",
+    "example_jp": "テーブルの上にお茶があります。",
+    "example_fr": "Il y a du thé sur la table.",
+    "freq_rank": 302,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "beddo",
+    "jp": "ベッド",
+    "reading": "ベッド",
+    "meaning_fr": "lit",
+    "pos": "nom",
+    "example_jp": "ベッドで本を読みます。",
+    "example_fr": "Je lis un livre dans mon lit.",
+    "freq_rank": 313,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kagi",
+    "jp": "鍵",
+    "reading": "かぎ",
+    "meaning_fr": "clé ; serrure",
+    "pos": "nom",
+    "example_jp": "ドアの鍵を持っています。",
+    "example_fr": "J'ai la clé de la porte.",
+    "freq_rank": 324,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "saifu",
+    "jp": "財布",
+    "reading": "さいふ",
+    "meaning_fr": "portefeuille ; porte-monnaie",
+    "pos": "nom",
+    "example_jp": "財布を家に忘れました。",
+    "example_fr": "J'ai oublié mon portefeuille à la maison.",
+    "freq_rank": 335,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "megane",
+    "jp": "めがね",
+    "reading": "めがね",
+    "meaning_fr": "lunettes",
+    "pos": "nom",
+    "example_jp": "めがねをかけています。",
+    "example_fr": "Je porte des lunettes.",
+    "freq_rank": 346,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "denki",
+    "jp": "電気",
+    "reading": "でんき",
+    "meaning_fr": "électricité ; lumière",
+    "pos": "nom",
+    "example_jp": "電気をつけてください。",
+    "example_fr": "Allumez la lumière, s'il vous plaît.",
+    "freq_rank": 357,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shashin",
+    "jp": "写真",
+    "reading": "しゃしん",
+    "meaning_fr": "photo",
+    "pos": "nom",
+    "example_jp": "京都で写真を撮りました。",
+    "example_fr": "J'ai pris des photos à Kyoto.",
+    "freq_rank": 368,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tegami",
+    "jp": "手紙",
+    "reading": "てがみ",
+    "meaning_fr": "lettre (courrier)",
+    "pos": "nom",
+    "example_jp": "友達から手紙が来ました。",
+    "example_fr": "J'ai reçu une lettre d'un ami.",
+    "freq_rank": 379,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shinbun",
+    "jp": "新聞",
+    "reading": "しんぶん",
+    "meaning_fr": "journal",
+    "pos": "nom",
+    "example_jp": "朝、新聞を読みます。",
+    "example_fr": "Le matin, je lis le journal.",
+    "freq_rank": 390,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kutsushita",
+    "jp": "靴下",
+    "reading": "くつした",
+    "meaning_fr": "chaussettes",
+    "pos": "nom",
+    "example_jp": "白い靴下を二足買いました。",
+    "example_fr": "J'ai acheté deux paires de chaussettes blanches.",
+    "freq_rank": 401,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "boushi",
+    "jp": "帽子",
+    "reading": "ぼうし",
+    "meaning_fr": "chapeau ; casquette",
+    "pos": "nom",
+    "example_jp": "彼は帽子をかぶっています。",
+    "example_fr": "Il porte un chapeau.",
+    "freq_rank": 410,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shatsu",
+    "jp": "シャツ",
+    "reading": "シャツ",
+    "meaning_fr": "chemise",
+    "pos": "nom",
+    "example_jp": "白いシャツを着ます。",
+    "example_fr": "Je mets une chemise blanche.",
+    "freq_rank": 418,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kimono",
+    "jp": "着物",
+    "reading": "きもの",
+    "meaning_fr": "kimono",
+    "pos": "nom",
+    "example_jp": "祭りで着物を着ます。",
+    "example_fr": "Je porte un kimono pendant la fête.",
+    "freq_rank": 426,
+    "tags": [
+      "house-objects",
+      "culture-history",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "taoru",
+    "jp": "タオル",
+    "reading": "タオル",
+    "meaning_fr": "serviette (de toilette)",
+    "pos": "nom",
+    "example_jp": "タオルを二枚ください。",
+    "example_fr": "Donnez-moi deux serviettes, s'il vous plaît.",
+    "freq_rank": 434,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "souji",
+    "jp": "掃除",
+    "reading": "そうじ",
+    "meaning_fr": "nettoyage ; ménage",
+    "pos": "nom",
+    "example_jp": "毎週、部屋を掃除します。",
+    "example_fr": "Je nettoie ma chambre chaque semaine.",
+    "freq_rank": 441,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sentaku",
+    "jp": "洗濯",
+    "reading": "せんたく",
+    "meaning_fr": "lessive",
+    "pos": "nom",
+    "example_jp": "日曜日に洗濯をします。",
+    "example_fr": "Je fais la lessive le dimanche.",
+    "freq_rank": 448,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gomi",
+    "jp": "ごみ",
+    "reading": "ごみ",
+    "meaning_fr": "ordures ; déchets",
+    "pos": "nom",
+    "example_jp": "ごみは火曜日に出します。",
+    "example_fr": "Je sors les poubelles le mardi.",
+    "freq_rank": 455,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kaidan",
+    "jp": "階段",
+    "reading": "かいだん",
+    "meaning_fr": "escalier",
+    "pos": "nom",
+    "example_jp": "階段を上がります。",
+    "example_fr": "Je monte l'escalier.",
+    "freq_rank": 484,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kabe",
+    "jp": "壁",
+    "reading": "かべ",
+    "meaning_fr": "mur",
+    "pos": "nom",
+    "example_jp": "壁に写真があります。",
+    "example_fr": "Il y a une photo sur le mur.",
+    "freq_rank": 496,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "futon",
+    "jp": "布団",
+    "reading": "ふとん",
+    "meaning_fr": "futon ; couette",
+    "pos": "nom",
+    "example_jp": "日本の家では布団で寝ます。",
+    "example_fr": "Dans les maisons japonaises, on dort sur un futon.",
+    "freq_rank": 508,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "eakon",
+    "jp": "エアコン",
+    "reading": "エアコン",
+    "meaning_fr": "climatiseur",
+    "pos": "nom",
+    "example_jp": "暑いので、エアコンをつけます。",
+    "example_fr": "Il fait chaud, alors j'allume la climatisation.",
+    "freq_rank": 520,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "kagami",
+    "jp": "鏡",
+    "reading": "かがみ",
+    "meaning_fr": "miroir",
+    "pos": "nom",
+    "example_jp": "鏡の前に立ちます。",
+    "example_fr": "Je me tiens devant le miroir.",
+    "freq_rank": 532,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "kitte",
+    "jp": "切手",
+    "reading": "きって",
+    "meaning_fr": "timbre (postal)",
+    "pos": "nom",
+    "example_jp": "切手を三枚ください。",
+    "example_fr": "Donnez-moi trois timbres, s'il vous plaît.",
+    "freq_rank": 544,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hako",
+    "jp": "箱",
+    "reading": "はこ",
+    "meaning_fr": "boîte",
+    "pos": "nom",
+    "example_jp": "箱の中にお菓子があります。",
+    "example_fr": "Il y a des gâteaux dans la boîte.",
+    "freq_rank": 554,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "zubon",
+    "jp": "ズボン",
+    "reading": "ズボン",
+    "meaning_fr": "pantalon",
+    "pos": "nom",
+    "example_jp": "ズボンが長いです。",
+    "example_fr": "Le pantalon est long.",
+    "freq_rank": 563,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sukaato",
+    "jp": "スカート",
+    "reading": "スカート",
+    "meaning_fr": "jupe",
+    "pos": "nom",
+    "example_jp": "赤いスカートが好きです。",
+    "example_fr": "J'aime les jupes rouges.",
+    "freq_rank": 572,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kooto",
+    "jp": "コート",
+    "reading": "コート",
+    "meaning_fr": "manteau",
+    "pos": "nom",
+    "example_jp": "古いコートを一枚持っています。",
+    "example_fr": "J'ai un vieux manteau.",
+    "freq_rank": 580,
+    "tags": [
+      "house-objects",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sekken",
+    "jp": "せっけん",
+    "reading": "せっけん",
+    "meaning_fr": "savon",
+    "pos": "nom",
+    "example_jp": "せっけんで手を洗います。",
+    "example_fr": "Je me lave les mains avec du savon.",
+    "freq_rank": 588,
+    "tags": [
+      "house-objects",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "haburashi",
+    "jp": "歯ブラシ",
+    "reading": "はブラシ",
+    "meaning_fr": "brosse à dents",
+    "pos": "nom",
+    "example_jp": "歯ブラシを買います。",
+    "example_fr": "J'achète une brosse à dents.",
+    "freq_rank": 595,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "mon",
+    "jp": "門",
+    "reading": "もん",
+    "meaning_fr": "portail ; porte (d'entrée)",
+    "pos": "nom",
+    "example_jp": "お寺の門は大きいです。",
+    "example_fr": "La porte du temple est grande.",
+    "freq_rank": 602,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "tana",
+    "jp": "棚",
+    "reading": "たな",
+    "meaning_fr": "étagère",
+    "pos": "nom",
+    "example_jp": "棚に本が五冊あります。",
+    "example_fr": "Il y a cinq livres sur l'étagère.",
+    "freq_rank": 609,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "yuka",
+    "jp": "床",
+    "reading": "ゆか",
+    "meaning_fr": "sol ; plancher",
+    "pos": "nom",
+    "example_jp": "床がきれいです。",
+    "example_fr": "Le sol est propre.",
+    "freq_rank": 634,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "tatami",
+    "jp": "畳",
+    "reading": "たたみ",
+    "meaning_fr": "tatami",
+    "pos": "nom",
+    "example_jp": "畳の部屋が好きです。",
+    "example_fr": "J'aime les pièces à tatamis.",
+    "freq_rank": 641,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "sentakuki",
+    "jp": "洗濯機",
+    "reading": "せんたくき",
+    "meaning_fr": "machine à laver",
+    "pos": "nom",
+    "example_jp": "洗濯機は新しいです。",
+    "example_fr": "La machine à laver est neuve.",
+    "freq_rank": 647,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "yukata",
+    "jp": "浴衣",
+    "reading": "ゆかた",
+    "meaning_fr": "yukata (kimono d'été en coton)",
+    "pos": "nom",
+    "example_jp": "夏祭りで浴衣を着ます。",
+    "example_fr": "Je porte un yukata à la fête d'été.",
+    "freq_rank": 652,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "yane",
+    "jp": "屋根",
+    "reading": "やね",
+    "meaning_fr": "toit",
+    "pos": "nom",
+    "example_jp": "日本の古い家の屋根は重いです。",
+    "example_fr": "Le toit des vieilles maisons japonaises est lourd.",
+    "freq_rank": 656,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "ningyou",
+    "jp": "人形",
+    "reading": "にんぎょう",
+    "meaning_fr": "poupée",
+    "pos": "nom",
+    "example_jp": "日本の人形はきれいです。",
+    "example_fr": "Les poupées japonaises sont belles.",
+    "freq_rank": 659,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "katana",
+    "jp": "刀",
+    "reading": "かたな",
+    "meaning_fr": "sabre (japonais)",
+    "pos": "nom",
+    "example_jp": "この刀はとても重いです。",
+    "example_fr": "Ce sabre est très lourd.",
+    "freq_rank": 662,
+    "tags": [
+      "house-objects",
+      "culture-history"
+    ]
+  },
+  {
+    "slug": "fusuma",
+    "jp": "ふすま",
+    "reading": "ふすま",
+    "meaning_fr": "porte coulissante opaque (fusuma)",
+    "pos": "nom",
+    "example_jp": "ふすまを開けると、隣の部屋です。",
+    "example_fr": "Si on ouvre le fusuma, c'est la pièce voisine.",
+    "freq_rank": 690,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "shouji",
+    "jp": "障子",
+    "reading": "しょうじ",
+    "meaning_fr": "porte coulissante en papier (shoji)",
+    "pos": "nom",
+    "example_jp": "障子から柔らかい光が入ります。",
+    "example_fr": "Une lumière douce entre par le shoji.",
+    "freq_rank": 693,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "obi",
+    "jp": "帯",
+    "reading": "おび",
+    "meaning_fr": "obi (ceinture de kimono)",
+    "pos": "nom",
+    "example_jp": "着物の帯は長いです。",
+    "example_fr": "L'obi d'un kimono est long.",
+    "freq_rank": 696,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "geta",
+    "jp": "下駄",
+    "reading": "げた",
+    "meaning_fr": "geta (sandales de bois)",
+    "pos": "nom",
+    "example_jp": "下駄で歩くと、いい音がします。",
+    "example_fr": "Quand on marche en geta, cela fait un beau bruit.",
+    "freq_rank": 699,
+    "tags": [
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "tabi",
+    "jp": "足袋",
+    "reading": "たび",
+    "meaning_fr": "tabi (chaussettes japonaises)",
+    "pos": "nom",
+    "example_jp": "足袋は日本の白い靴下です。",
+    "example_fr": "Les tabi sont des chaussettes japonaises blanches.",
+    "freq_rank": 701,
+    "tags": [
+      "house-objects"
+    ]
+  }
+]

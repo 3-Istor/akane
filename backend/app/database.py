@@ -30,3 +30,13 @@ def check_database_connection() -> bool:
         return True
     except Exception:
         return False
+
+
+def get_db():
+    if SessionLocal is None:
+        raise RuntimeError("Database is disabled")
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()

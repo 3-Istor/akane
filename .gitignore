@@ -26,3 +26,7 @@ CLAUDE.local.md
 # OS
 .DS_Store
 Thumbs.db
+.superpowers/
+backend/app.db
+frontend/node_modules/
+frontend/package-lock.json

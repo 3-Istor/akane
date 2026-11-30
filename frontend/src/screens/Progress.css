@@ -1,0 +1,232 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.progress__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.progress__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.progress__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.progress__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.progress__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.progress__card-title {
+  font-size: 20px;
+}
+
+/* Mots solides */
+.progress__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.progress__solid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.progress__hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 36px;
+  border-radius: 6px;
+  transform: rotate(-6deg);
+}
+
+.progress__solid-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.progress__solid-count {
+  font-family: var(--font-jp);
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.progress__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 2px dashed var(--ink-muted);
+}
+
+.progress__figures dt {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.progress__figures dd {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Retention */
+.progress__retention,
+.progress__week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.progress__percent {
+  font-family: var(--font-jp);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.meter {
+  position: relative;
+  height: 16px;
+  margin-top: var(--space-2);
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  background: var(--warm-white);
+}
+
+.meter__fill {
+  height: 100%;
+  background: var(--indigo);
+}
+
+.meter__target {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--vermilion);
+  border-radius: 2px;
+}
+
+.progress__target {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.progress__target-mark {
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--vermilion);
+}
+
+/* 14-day chart, on indigo */
+.progress__days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.progress__days-title {
+  font-size: 20px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart__base {
+  stroke: var(--indigo-track);
+  stroke-width: 2;
+}
+
+.chart__hit {
+  fill: transparent;
+}
+
+.chart__bar {
+  fill: var(--paper);
+}
+
+.chart__day--today .chart__bar {
+  fill: var(--vermilion);
+}
+
+.chart__day:hover .chart__bar {
+  opacity: 0.85;
+}
+
+.chart__value {
+  fill: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart__label {
+  fill: var(--on-indigo-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.chart__day--today .chart__label {
+  fill: var(--paper);
+  font-weight: 700;
+}
+
+.progress__retest {
+  align-self: center;
+}

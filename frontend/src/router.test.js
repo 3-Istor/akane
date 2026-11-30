@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import { parsePath } from './router.js'
+
+describe('parsePath', () => {
+  it('treats an empty hash as home', () => {
+    expect(parsePath('')).toEqual({ name: 'home', params: {} })
+    expect(parsePath('#')).toEqual({ name: 'home', params: {} })
+    expect(parsePath('#/')).toEqual({ name: 'home', params: {} })
+  })
+
+  it('matches routes with their params', () => {
+    expect(parsePath('#/session')).toEqual({ name: 'session', params: {} })
+    expect(parsePath('#/stories')).toEqual({ name: 'stories', params: {} })
+    expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
+    expect(parsePath('#/story/%E8%8C%B6')).toEqual({ name: 'story', params: { slug: '茶' } })
+  })
+
+  it('ignores a trailing slash', () => {
+    expect(parsePath('#/session/')).toEqual({ name: 'session', params: {} })
+    expect(parsePath('#/story/matin/')).toEqual({ name: 'story', params: { slug: 'matin' } })
+  })
+
+  it('ignores a query string', () => {
+    expect(parsePath('#/progress?from=home')).toEqual({ name: 'progress', params: {} })
+    expect(parsePath('#/story/matin/?x=1')).toEqual({ name: 'story', params: { slug: 'matin' } })
+    expect(parsePath('#/?x=1')).toEqual({ name: 'home', params: {} })
+  })
+
+  it('falls back to notFound on a malformed escape instead of throwing', () => {
+    expect(() => parsePath('#/story/%E0%A4%A')).not.toThrow()
+    expect(parsePath('#/story/%E0%A4%A')).toEqual({ name: 'notFound', params: {} })
+  })
+
+  it('returns notFound for unknown paths', () => {
+    expect(parsePath('#/nope')).toEqual({ name: 'notFound', params: {} })
+    expect(parsePath('#/story/')).toEqual({ name: 'notFound', params: {} })
+  })
+})

@@ -1,0 +1,604 @@
+{
+  "slug": "feux-d-artifice-d-ete",
+  "title_jp": "夏祭りの花火",
+  "title_fr": "Les feux d'artifice de la fête d'été",
+  "theme": "culture",
+  "level": 2,
+  "sort_order": 8,
+  "segments": [
+    {
+      "t": "七月",
+      "r": "しちがつ",
+      "g": "juillet"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "quartier"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "夏祭り",
+      "r": "なつまつり",
+      "g": "fête d'été"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "浴衣",
+      "r": "ゆかた",
+      "g": "yukata"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "着て",
+      "r": "きて",
+      "g": "porter"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "神社",
+      "r": "じんじゃ",
+      "g": "sanctuaire shinto"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きます",
+      "r": "いきます",
+      "g": "aller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "神社",
+      "r": "じんじゃ",
+      "g": "sanctuaire shinto"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "devant"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "stand"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "明るい",
+      "r": "あかるい",
+      "g": "lumineux"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "たこ焼き",
+      "r": "たこやき",
+      "g": "takoyaki"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "かき氷",
+      "r": "かきごおり",
+      "g": "glace pilée"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "冷たくて",
+      "r": "つめたくて",
+      "g": "froid"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "多くて",
+      "r": "おおくて",
+      "g": "nombreux"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "賑やか",
+      "r": "にぎやか",
+      "g": "animé"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "子供たち",
+      "r": "こどもたち",
+      "g": "enfants"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "盆踊り",
+      "r": "ぼんおどり",
+      "g": "danse de l'Obon"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "踊っています",
+      "r": "おどっています",
+      "g": "danser"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "八時",
+      "r": "はちじ",
+      "g": "huit heures"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "花火",
+      "r": "はなび",
+      "g": "feu d'artifice"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "始まりました",
+      "r": "はじまりました",
+      "g": "commencer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ドーン",
+      "g": "boum"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand"
+    },
+    {
+      "t": "花火",
+      "r": "はなび",
+      "g": "feu d'artifice"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "空",
+      "r": "そら",
+      "g": "ciel"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "上がります",
+      "r": "あがります",
+      "g": "monter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "みんな",
+      "g": "tout le monde"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "きれい",
+      "g": "beau"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "言います",
+      "r": "いいます",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "空",
+      "r": "そら",
+      "g": "ciel"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見て",
+      "r": "みて",
+      "g": "regarder"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "静か",
+      "r": "しずか",
+      "g": "calme"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "昔",
+      "r": "むかし",
+      "g": "autrefois"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おじいさん",
+      "g": "grand-père"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ここ",
+      "g": "ici"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "花火",
+      "r": "はなび",
+      "g": "feu d'artifice"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見た",
+      "r": "みた",
+      "g": "voir"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu"
+    },
+    {
+      "t": "考えて",
+      "r": "かんがえて",
+      "g": "réfléchir"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "来年",
+      "r": "らいねん",
+      "g": "l'année prochaine"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "一緒に",
+      "r": "いっしょに",
+      "g": "ensemble"
+    },
+    {
+      "t": "来よう",
+      "r": "こよう",
+      "g": "venons"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "sourire"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "手",
+      "r": "て",
+      "g": "main"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "取りました",
+      "r": "とりました",
+      "g": "prendre"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Un samedi de juillet, il y a la fête d'été du quartier.\nKen et sa grand-mère mettent un yukata et vont au sanctuaire.\nDevant le sanctuaire, il y a beaucoup de stands. Les lanternes en papier sont lumineuses.\nKen a mangé des takoyaki. Grand-mère a acheté une glace pilée.\n« C'est frais et délicieux. »\nIl y a beaucoup de monde, c'est très animé. Les enfants dansent la danse de l'Obon.\nÀ huit heures, le feu d'artifice a commencé.\nBoum ! Un grand feu d'artifice monte dans le ciel.\nTout le monde dit : « Que c'est beau ! »\nGrand-mère a regardé le ciel et a dit doucement :\n« Autrefois, j'ai regardé les feux d'artifice ici avec ton grand-père. »\nKen a réfléchi un peu, puis a dit :\n« L'année prochaine aussi, revenons ensemble. »\nGrand-mère a souri et a pris la main de Ken.",
+  "word_slugs": [
+    "shichigatsu",
+    "doyoubi",
+    "matsuri",
+    "yukata",
+    "kiru-porter",
+    "jinja",
+    "chouchin",
+    "akarui",
+    "nigiyaka",
+    "bonodori",
+    "hanabi",
+    "sora",
+    "mukashi",
+    "ojiisan",
+    "rainen"
+  ]
+}

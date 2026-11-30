@@ -1,0 +1,149 @@
+.session {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  outline: none;
+}
+
+/* The vermilion sun, partly off-screen, behind everything */
+.session__sun {
+  position: absolute;
+  z-index: 0;
+  top: 84px;
+  right: -118px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  pointer-events: none;
+}
+
+/* No card to sit on it: the sun rises from the top corner, away from the text */
+.session--calm .session__sun {
+  top: -170px;
+}
+
+.session > :not(.session__sun) {
+  position: relative;
+  z-index: 1;
+}
+
+.session__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.session__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.session__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.session__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.session__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session__count {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.session__ratings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-right: 6px;
+  margin-top: 6px;
+}
+
+.session__ratings .btn {
+  padding: 0 var(--space-2);
+}
+
+.session__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.session__stack > .link-action {
+  align-self: center;
+}
+
+.session__calm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.session__calm-title {
+  font-family: var(--font-jp);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.session__story,
+.session__week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.session__kicker {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.session__story-jp {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.session__story-fr {
+  margin-bottom: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.session__week-title {
+  font-size: 24px;
+}
+
+.session__inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

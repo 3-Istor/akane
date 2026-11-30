@@ -1,0 +1,29 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.models import User
+from app.schemas.learning import MeOut, SettingsIn
+from app.security import current_user
+
+router = APIRouter(prefix="/api/me", tags=["me"])
+
+
+def _me(user: User) -> MeOut:
+    return MeOut(
+        display_name=user.display_name,
+        new_per_day=user.new_per_day,
+        placement_done=user.placement_done,
+    )
+
+
+@router.get("", response_model=MeOut)
+def get_me(user: User = Depends(current_user)):
+    return _me(user)
+
+
+@router.patch("/settings", response_model=MeOut)
+def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    user.new_per_day = body.new_per_day
+    db.commit()
+    return _me(user)

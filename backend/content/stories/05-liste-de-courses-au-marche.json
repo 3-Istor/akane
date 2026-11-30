@@ -1,0 +1,620 @@
+{
+  "slug": "liste-de-courses-au-marche",
+  "title_jp": "市場で買い物",
+  "title_fr": "Les courses au marché",
+  "theme": "cuisine",
+  "level": 1,
+  "sort_order": 5,
+  "segments": [
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "紙",
+      "r": "かみ",
+      "g": "papier"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "買い物",
+      "r": "かいもの",
+      "g": "courses"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "リスト",
+      "g": "liste"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "書きました",
+      "r": "かきました",
+      "g": "écrire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "市場",
+      "r": "いちば",
+      "g": "marché"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "買い物",
+      "r": "かいもの",
+      "g": "courses"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "お願い",
+      "r": "おねがい",
+      "g": "je te le demande"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "リスト",
+      "g": "liste"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見ます",
+      "r": "みます",
+      "g": "regarder"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "魚",
+      "r": "さかな",
+      "g": "poisson"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "豆腐",
+      "r": "とうふ",
+      "g": "tofu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ねぎ",
+      "g": "poireau japonais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "卵",
+      "r": "たまご",
+      "g": "œufs"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "それから",
+      "g": "ensuite"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "好き",
+      "r": "すき",
+      "g": "aimé"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "果物",
+      "r": "くだもの",
+      "g": "fruits"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "市場",
+      "r": "いちば",
+      "g": "marché"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "賑やか",
+      "r": "にぎやか",
+      "g": "animé"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "魚屋",
+      "r": "さかなや",
+      "g": "poissonnier"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "おじさん",
+      "g": "monsieur"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "魚",
+      "r": "さかな",
+      "g": "poisson"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "安い",
+      "r": "やすい",
+      "g": "pas cher"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "魚",
+      "r": "さかな",
+      "g": "poisson"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "二匹",
+      "r": "にひき",
+      "g": "deux (animaux)"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "それから",
+      "g": "ensuite"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "豆腐",
+      "r": "とうふ",
+      "g": "tofu"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ねぎ",
+      "g": "poireau japonais"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "卵",
+      "r": "たまご",
+      "g": "œufs"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "果物",
+      "r": "くだもの",
+      "g": "fruits"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "étal"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "考えます",
+      "r": "かんがえます",
+      "g": "réfléchir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "りんご",
+      "g": "pomme"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "全部",
+      "r": "ぜんぶ",
+      "g": "tout"
+    },
+    {
+      "t": "好き",
+      "r": "すき",
+      "g": "aimer"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "難しい",
+      "r": "むずかしい",
+      "g": "difficile"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "りんご",
+      "g": "pomme"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "三つ",
+      "r": "みっつ",
+      "g": "trois"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "十",
+      "r": "とお",
+      "g": "dix"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "帰って",
+      "r": "かえって",
+      "g": "rentrer"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "見せました",
+      "r": "みせました",
+      "g": "montrer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "今晩",
+      "r": "こんばん",
+      "g": "ce soir"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "魚",
+      "r": "さかな",
+      "g": "poisson"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "鍋",
+      "r": "なべ",
+      "g": "nabe (plat mijoté)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "果物",
+      "r": "くだもの",
+      "g": "fruits"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "山",
+      "r": "やま",
+      "g": "montagne (gros tas)"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Samedi matin, grand-mère a écrit une liste de courses sur une feuille.\n« Ken, fais les courses au marché, s'il te plaît. »\nKen regarde la liste. Poisson, tofu, poireau japonais, œufs. Et puis « les fruits que Ken aime ».\nDès le matin, le marché est très animé.\nLe poissonnier a dit : « Le poisson est pas cher aujourd'hui ! »\nKen a acheté deux poissons. Ensuite, il a aussi acheté du tofu, du poireau et des œufs.\nÀ l'étal de fruits, Ken réfléchit. Des pommes ? Des mandarines ?\n« Je les aime tous, c'est difficile. »\nKen a acheté trois pommes et dix mandarines.\nIl est rentré à la maison et a montré ses achats à grand-mère.\nGrand-mère a ri. « Ce soir, c'est nabe de poisson et une montagne de fruits, hein. »",
+  "word_slugs": [
+    "doyoubi",
+    "kami-papier",
+    "kaku",
+    "ichiba",
+    "sakana",
+    "toufu",
+    "negi",
+    "tamago",
+    "kudamono",
+    "nigiyaka",
+    "yasui",
+    "hiki",
+    "ringo",
+    "konban",
+    "nabe"
+  ]
+}

@@ -1,0 +1,325 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { completeSession, review, startSession } from '../api.js'
+import Banner from '../components/Banner.jsx'
+import Button from '../components/Button.jsx'
+import Icon from '../components/Icon.jsx'
+import Segments from '../components/Segments.jsx'
+import WeekDots from '../components/WeekDots.jsx'
+import { formatInterval } from '../lib/format.js'
+import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
+import { go } from '../router.js'
+import ReviewCard from './ReviewCard.jsx'
+import './Session.css'
+
+const RATINGS = [
+  { value: 1, label: 'À revoir' },
+  { value: 2, label: 'Difficile' },
+  { value: 3, label: 'Bien' },
+  { value: 4, label: 'Facile' },
+]
+
+const STAMP_IN_MS = 400
+const STAMP_HOLD_MS = 900
+
+function reducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+}
+
+function ReloadButton({ message }) {
+  if (message !== SESSION_EXPIRED) return null
+  return (
+    <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
+      Recharger
+    </Button>
+  )
+}
+
+function StoryCard({ story, onRead, busy }) {
+  return (
+    <section className="card session__story" aria-labelledby="story-title">
+      <span className="session__kicker">Histoire du jour</span>
+      <h2 id="story-title" lang="ja" className="session__story-jp">
+        {story.title_jp}
+      </h2>
+      <p className="session__story-fr">{story.title_fr}</p>
+      <Button variant="primary" block onClick={onRead} disabled={busy}>
+        <span className="session__inline">
+          <Icon name="book" /> Lire l'histoire
+        </span>
+      </Button>
+    </section>
+  )
+}
+
+export default function Session() {
+  const [phase, setPhase] = useState('loading') // loading | failed | cards | end | done
+  const [cards, setCards] = useState([])
+  const [story, setStory] = useState(null)
+  const [completedToday, setCompletedToday] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [revealed, setRevealed] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [stamped, setStamped] = useState(false)
+  const [banner, setBanner] = useState('')
+  const [announce, setAnnounce] = useState('')
+  const [week, setWeek] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+
+  const screenRef = useRef(null)
+  const cardRef = useRef(null)
+  const shownAt = useRef(0)
+  const firstDuration = useRef(null) // time to the first answer, kept across a failed attempt
+  const timer = useRef(null)
+
+  useEffect(() => {
+    let ignore = false
+    setPhase('loading')
+    startSession()
+      .then((data) => {
+        if (ignore) return
+        const all = [...(data.due ?? []), ...(data.new ?? [])]
+        setCards(all)
+        setStory(data.story ?? null)
+        setCompletedToday(Boolean(data.completed_today))
+        setIndex(0)
+        setRevealed(false)
+        setBanner('')
+        setPhase(all.length > 0 ? 'cards' : 'end')
+      })
+      .catch((error) => {
+        if (ignore) return
+        setBanner(errorMessage(error))
+        setPhase('failed')
+      })
+    return () => {
+      ignore = true
+    }
+  }, [attempt])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // A new card is on screen: start its clock and give it the focus for the keyboard.
+  useEffect(() => {
+    if (phase !== 'cards') return
+    shownAt.current = performance.now()
+    firstDuration.current = null
+    cardRef.current?.focus({ preventScroll: true })
+  }, [phase, index])
+
+  const reveal = useCallback(() => {
+    setRevealed(true)
+    // The card stops being a button; keep the focus inside the screen so 1 to 4 still work.
+    screenRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  const advance = useCallback(
+    (from) => {
+      clearTimeout(timer.current)
+      setStamped(false)
+      setRevealed(false)
+      setBusy(false)
+      if (from + 1 >= cards.length) setPhase('end')
+      else setIndex(from + 1)
+    },
+    [cards.length],
+  )
+
+  const rate = useCallback(
+    async (rating) => {
+      const card = cards[index]
+      if (!card) return
+      // During the hanko hold, any answer just moves on to the next card.
+      if (stamped) {
+        advance(index)
+        return
+      }
+      if (busy) return
+      setBusy(true)
+      // Measured at the first attempt: time spent offline before a retry is not thinking time.
+      if (firstDuration.current === null) {
+        firstDuration.current = Math.max(0, Math.round(performance.now() - shownAt.current))
+      }
+      const durationMs = firstDuration.current
+      try {
+        const result = await review(card.card_id, rating, durationMs)
+        setBanner('')
+        if (result?.became_solid) {
+          setAnnounce(`${card.item.jp} est maintenant un mot solide.`)
+          setStamped(true)
+          const wait = reducedMotion() ? STAMP_HOLD_MS : STAMP_IN_MS + STAMP_HOLD_MS
+          timer.current = setTimeout(() => advance(index), wait)
+        } else {
+          advance(index)
+        }
+      } catch (error) {
+        // The card stays where it is so the answer can be given again.
+        setBanner(errorMessage(error, OFFLINE_REVIEW))
+        setBusy(false)
+      }
+    },
+    [cards, index, busy, stamped, advance],
+  )
+
+  const finish = async (thenGo) => {
+    setBusy(true)
+    try {
+      const result = await completeSession()
+      setBanner('')
+      if (thenGo) {
+        go(thenGo)
+        return
+      }
+      setWeek(result)
+      setPhase('done')
+    } catch (error) {
+      setBanner(errorMessage(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const onKeyDown = (event) => {
+    if (phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
+    const onCardOrScreen = event.target === event.currentTarget || event.target === cardRef.current
+    if (stamped) {
+      if (event.key === ' ' || event.key === 'Enter' || /^[1-4]$/.test(event.key)) {
+        event.preventDefault()
+        advance(index)
+      }
+      return
+    }
+    if (!revealed) {
+      if ((event.key === ' ' || event.key === 'Enter') && onCardOrScreen) {
+        event.preventDefault()
+        reveal()
+      }
+      return
+    }
+    const rating = Number(event.key)
+    if (rating >= 1 && rating <= 4) {
+      event.preventDefault()
+      rate(rating)
+    }
+  }
+
+  const card = cards[index]
+  const total = cards.length
+
+  return (
+    <main className={`session${phase === 'cards' ? '' : ' session--calm'}`} ref={screenRef} tabIndex={-1} onKeyDown={onKeyDown}>
+      <div className="session__sun" aria-hidden="true" />
+
+      <header className="session__head">
+        <a href="#/" className="session__back" aria-label="Retour à l'accueil">
+          <Icon name="chevron-left" size={22} />
+        </a>
+        <div className="session__title">
+          <span lang="ja" className="session__title-jp">
+            復習
+          </span>
+          <h1 className="session__title-fr">Session du jour</h1>
+        </div>
+        {phase === 'cards' && (
+          <span className="session__count" aria-label={`Carte ${index + 1} sur ${total}`}>
+            {index + 1} / {total}
+          </span>
+        )}
+      </header>
+
+      {phase === 'cards' && <Segments total={total} done={index} current={index} label="Cartes de la session" />}
+
+      <Banner action={<ReloadButton message={banner} />}>{banner}</Banner>
+      <p className="visually-hidden" aria-live="polite">
+        {announce}
+      </p>
+
+      {phase === 'loading' && <p className="session__calm muted">On prépare tes cartes…</p>}
+
+      {phase === 'failed' && (
+        <div className="session__stack">
+          <Button variant="paper" onClick={() => setAttempt((n) => n + 1)}>
+            Réessayer
+          </Button>
+        </div>
+      )}
+
+      {phase === 'cards' && card && (
+        <>
+          <ReviewCard key={card.card_id} ref={cardRef} card={card} revealed={revealed} onReveal={reveal} stamped={stamped} />
+          {revealed && (
+            <div className="session__ratings" role="group" aria-label="Comment ça s'est passé ?">
+              {RATINGS.map((r) => (
+                <Button
+                  key={r.value}
+                  variant={r.value === 3 ? 'paper' : 'indigo'}
+                  sub={formatInterval(card.intervals?.[String(r.value)])}
+                  onClick={() => rate(r.value)}
+                  // Not `disabled`: the buttons would flash dimmed on every answer; rate() ignores taps in flight.
+                  aria-disabled={busy && !stamped ? true : undefined}
+                  aria-keyshortcuts={String(r.value)}
+                >
+                  {r.label}
+                </Button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+
+      {phase === 'end' && total === 0 && (
+        <div className="session__stack">
+          <div className="session__calm">
+            <p className="session__calm-title">Rien à réviser pour l'instant</p>
+            <p className="muted">
+              {completedToday ? 'Ta séance du jour est faite. ' : ''}
+              Tes mots reviendront quand il sera temps.
+            </p>
+          </div>
+          {story && <StoryCard story={story} onRead={() => go(`/story/${encodeURIComponent(story.slug)}`)} />}
+          <a href="#/" className="link-action">
+            Retour à l'accueil
+          </a>
+        </div>
+      )}
+
+      {phase === 'end' && total > 0 && (
+        <div className="session__stack">
+          <div className="session__calm">
+            <p className="session__calm-title">Toutes les cartes sont passées</p>
+            <p className="muted">{total > 1 ? `${total} cartes revues. Bien joué.` : '1 carte revue. Bien joué.'}</p>
+          </div>
+          {story ? (
+            <>
+              <StoryCard
+                story={story}
+                busy={busy}
+                onRead={() => finish(`/story/${encodeURIComponent(story.slug)}`)}
+              />
+              <button type="button" className="link-action" onClick={() => finish()} disabled={busy}>
+                Terminer sans l'histoire
+              </button>
+            </>
+          ) : (
+            <Button variant="primary" size="lg" block onClick={() => finish()} disabled={busy}>
+              Terminé
+            </Button>
+          )}
+        </div>
+      )}
+
+      {phase === 'done' && week && (
+        <div className="session__stack">
+          <section className="card session__week" aria-labelledby="week-title">
+            <h2 id="week-title" className="session__week-title">
+              Séance enregistrée
+            </h2>
+            <WeekDots days={week.days} done={week.done} goal={week.goal} />
+          </section>
+          <Button variant="paper" block onClick={() => go('/')}>
+            Retour à l'accueil
+          </Button>
+        </div>
+      )}
+    </main>
+  )
+}

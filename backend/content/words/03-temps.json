@@ -1,0 +1,912 @@
+[
+  {
+    "slug": "ima",
+    "jp": "今",
+    "reading": "いま",
+    "meaning_fr": "maintenant",
+    "pos": "nom",
+    "example_jp": "今、忙しいですか。",
+    "example_fr": "Êtes-vous occupé en ce moment ?",
+    "freq_rank": 3,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "asa",
+    "jp": "朝",
+    "reading": "あさ",
+    "meaning_fr": "matin",
+    "pos": "nom",
+    "example_jp": "朝は六時に起きます。",
+    "example_fr": "Je me lève à six heures du matin.",
+    "freq_rank": 14,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hiru",
+    "jp": "昼",
+    "reading": "ひる",
+    "meaning_fr": "midi ; journée",
+    "pos": "nom",
+    "example_jp": "昼にご飯を食べます。",
+    "example_fr": "Je mange à midi.",
+    "freq_rank": 25,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yoru",
+    "jp": "夜",
+    "reading": "よる",
+    "meaning_fr": "nuit ; soir",
+    "pos": "nom",
+    "example_jp": "夜はお茶を飲みます。",
+    "example_fr": "Le soir, je bois du thé.",
+    "freq_rank": 36,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kyou",
+    "jp": "今日",
+    "reading": "きょう",
+    "meaning_fr": "aujourd'hui",
+    "pos": "nom",
+    "example_jp": "今日は天気がいいです。",
+    "example_fr": "Il fait beau aujourd'hui.",
+    "freq_rank": 47,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ashita",
+    "jp": "明日",
+    "reading": "あした",
+    "meaning_fr": "demain",
+    "pos": "nom",
+    "example_jp": "明日は休みです。",
+    "example_fr": "Demain, je suis en congé.",
+    "freq_rank": 58,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kinou",
+    "jp": "昨日",
+    "reading": "きのう",
+    "meaning_fr": "hier",
+    "pos": "nom",
+    "example_jp": "昨日、寿司を食べました。",
+    "example_fr": "Hier, j'ai mangé des sushi.",
+    "freq_rank": 69,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mainichi",
+    "jp": "毎日",
+    "reading": "まいにち",
+    "meaning_fr": "tous les jours",
+    "pos": "nom",
+    "example_jp": "毎日日本語を勉強します。",
+    "example_fr": "J'étudie le japonais tous les jours.",
+    "freq_rank": 80,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "maiasa",
+    "jp": "毎朝",
+    "reading": "まいあさ",
+    "meaning_fr": "tous les matins",
+    "pos": "nom",
+    "example_jp": "毎朝お茶を飲みます。",
+    "example_fr": "Je bois du thé tous les matins.",
+    "freq_rank": 91,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "raishuu",
+    "jp": "来週",
+    "reading": "らいしゅう",
+    "meaning_fr": "la semaine prochaine",
+    "pos": "nom",
+    "example_jp": "来週、京都に行きます。",
+    "example_fr": "La semaine prochaine, je vais à Kyoto.",
+    "freq_rank": 102,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "getsuyoubi",
+    "jp": "月曜日",
+    "reading": "げつようび",
+    "meaning_fr": "lundi",
+    "pos": "nom",
+    "example_jp": "月曜日は仕事があります。",
+    "example_fr": "Le lundi, j'ai du travail.",
+    "freq_rank": 113,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kayoubi",
+    "jp": "火曜日",
+    "reading": "かようび",
+    "meaning_fr": "mardi",
+    "pos": "nom",
+    "example_jp": "火曜日に日本語の授業があります。",
+    "example_fr": "Le mardi, j'ai cours de japonais.",
+    "freq_rank": 124,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "suiyoubi",
+    "jp": "水曜日",
+    "reading": "すいようび",
+    "meaning_fr": "mercredi",
+    "pos": "nom",
+    "example_jp": "水曜日は早く帰ります。",
+    "example_fr": "Le mercredi, je rentre tôt.",
+    "freq_rank": 134,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mokuyoubi",
+    "jp": "木曜日",
+    "reading": "もくようび",
+    "meaning_fr": "jeudi",
+    "pos": "nom",
+    "example_jp": "木曜日に友達と会います。",
+    "example_fr": "Le jeudi, je retrouve un ami.",
+    "freq_rank": 144,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kinyoubi",
+    "jp": "金曜日",
+    "reading": "きんようび",
+    "meaning_fr": "vendredi",
+    "pos": "nom",
+    "example_jp": "金曜日の夜は料理をします。",
+    "example_fr": "Le vendredi soir, je cuisine.",
+    "freq_rank": 153,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "doyoubi",
+    "jp": "土曜日",
+    "reading": "どようび",
+    "meaning_fr": "samedi",
+    "pos": "nom",
+    "example_jp": "土曜日は休みです。",
+    "example_fr": "Le samedi, je suis en congé.",
+    "freq_rank": 161,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nichiyoubi",
+    "jp": "日曜日",
+    "reading": "にちようび",
+    "meaning_fr": "dimanche",
+    "pos": "nom",
+    "example_jp": "日曜日に市場に行きます。",
+    "example_fr": "Le dimanche, je vais au marché.",
+    "freq_rank": 169,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "haru",
+    "jp": "春",
+    "reading": "はる",
+    "meaning_fr": "printemps",
+    "pos": "nom",
+    "example_jp": "春は桜がきれいです。",
+    "example_fr": "Au printemps, les cerisiers sont magnifiques.",
+    "freq_rank": 176,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "natsu",
+    "jp": "夏",
+    "reading": "なつ",
+    "meaning_fr": "été",
+    "pos": "nom",
+    "example_jp": "夏は暑いです。",
+    "example_fr": "L'été, il fait chaud.",
+    "freq_rank": 183,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "aki",
+    "jp": "秋",
+    "reading": "あき",
+    "meaning_fr": "automne",
+    "pos": "nom",
+    "example_jp": "秋は果物がおいしいです。",
+    "example_fr": "En automne, les fruits sont délicieux.",
+    "freq_rank": 189,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "fuyu",
+    "jp": "冬",
+    "reading": "ふゆ",
+    "meaning_fr": "hiver",
+    "pos": "nom",
+    "example_jp": "冬は寒いです。",
+    "example_fr": "L'hiver, il fait froid.",
+    "freq_rank": 195,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "itsu",
+    "jp": "いつ",
+    "reading": "いつ",
+    "meaning_fr": "quand",
+    "pos": "pronom",
+    "example_jp": "いつ日本へ行きますか。",
+    "example_fr": "Quand allez-vous au Japon ?",
+    "freq_rank": 201,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "itsumo",
+    "jp": "いつも",
+    "reading": "いつも",
+    "meaning_fr": "toujours ; d'habitude",
+    "pos": "adverbe",
+    "example_jp": "朝はいつもお茶を飲みます。",
+    "example_fr": "Le matin, je bois toujours du thé.",
+    "freq_rank": 207,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "yoku",
+    "jp": "よく",
+    "reading": "よく",
+    "meaning_fr": "souvent ; bien",
+    "pos": "adverbe",
+    "example_jp": "よく魚を食べます。",
+    "example_fr": "Je mange souvent du poisson.",
+    "freq_rank": 213,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "tokidoki",
+    "jp": "時々",
+    "reading": "ときどき",
+    "meaning_fr": "parfois",
+    "pos": "adverbe",
+    "example_jp": "時々、友達と料理をします。",
+    "example_fr": "Parfois, je cuisine avec des amis.",
+    "freq_rank": 219,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "jikan",
+    "jp": "時間",
+    "reading": "じかん",
+    "meaning_fr": "temps ; heure (durée)",
+    "pos": "nom",
+    "example_jp": "時間がありません。",
+    "example_fr": "Je n'ai pas le temps.",
+    "freq_rank": 223,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nanji",
+    "jp": "何時",
+    "reading": "なんじ",
+    "meaning_fr": "quelle heure",
+    "pos": "nom",
+    "example_jp": "今、何時ですか。",
+    "example_fr": "Quelle heure est-il ?",
+    "freq_rank": 226,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "han",
+    "jp": "半",
+    "reading": "はん",
+    "meaning_fr": "moitié ; et demie (heure)",
+    "pos": "nom",
+    "example_jp": "三時半に会いましょう。",
+    "example_fr": "Retrouvons-nous à trois heures et demie.",
+    "freq_rank": 229,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mae",
+    "jp": "前",
+    "reading": "まえ",
+    "meaning_fr": "avant ; devant",
+    "pos": "nom",
+    "example_jp": "食べる前に手を洗います。",
+    "example_fr": "Je me lave les mains avant de manger.",
+    "freq_rank": 232,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mou",
+    "jp": "もう",
+    "reading": "もう",
+    "meaning_fr": "déjà ; encore (un de plus)",
+    "pos": "adverbe",
+    "example_jp": "もうご飯を食べました。",
+    "example_fr": "J'ai déjà mangé.",
+    "freq_rank": 235,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "mada",
+    "jp": "まだ",
+    "reading": "まだ",
+    "meaning_fr": "pas encore ; encore",
+    "pos": "adverbe",
+    "example_jp": "まだ晩ご飯を食べていません。",
+    "example_fr": "Je n'ai pas encore dîné.",
+    "freq_rank": 237,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "ban",
+    "jp": "晩",
+    "reading": "ばん",
+    "meaning_fr": "soir",
+    "pos": "nom",
+    "example_jp": "朝から晩まで働きます。",
+    "example_fr": "Je travaille du matin au soir.",
+    "freq_rank": 240,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gozen",
+    "jp": "午前",
+    "reading": "ごぜん",
+    "meaning_fr": "matin (avant midi) ; a.m.",
+    "pos": "nom",
+    "example_jp": "午前九時に会います。",
+    "example_fr": "Nous nous voyons à neuf heures du matin.",
+    "freq_rank": 252,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gogo",
+    "jp": "午後",
+    "reading": "ごご",
+    "meaning_fr": "après-midi (p.m.)",
+    "pos": "nom",
+    "example_jp": "午後は図書館に行きます。",
+    "example_fr": "L'après-midi, je vais à la bibliothèque.",
+    "freq_rank": 264,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "asatte",
+    "jp": "明後日",
+    "reading": "あさって",
+    "meaning_fr": "après-demain",
+    "pos": "nom",
+    "example_jp": "明後日、友達に会います。",
+    "example_fr": "Après-demain, je verrai un ami.",
+    "freq_rank": 276,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ototoi",
+    "jp": "一昨日",
+    "reading": "おととい",
+    "meaning_fr": "avant-hier",
+    "pos": "nom",
+    "example_jp": "一昨日は雨でした。",
+    "example_fr": "Avant-hier, il pleuvait.",
+    "freq_rank": 287,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kesa",
+    "jp": "今朝",
+    "reading": "けさ",
+    "meaning_fr": "ce matin",
+    "pos": "nom",
+    "example_jp": "今朝、パンを食べました。",
+    "example_fr": "Ce matin, j'ai mangé du pain.",
+    "freq_rank": 298,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "konban",
+    "jp": "今晩",
+    "reading": "こんばん",
+    "meaning_fr": "ce soir",
+    "pos": "nom",
+    "example_jp": "今晩は何をしますか。",
+    "example_fr": "Que faites-vous ce soir ?",
+    "freq_rank": 309,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "maiban",
+    "jp": "毎晩",
+    "reading": "まいばん",
+    "meaning_fr": "tous les soirs",
+    "pos": "nom",
+    "example_jp": "毎晩十時に寝ます。",
+    "example_fr": "Je me couche à dix heures tous les soirs.",
+    "freq_rank": 320,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "konshuu",
+    "jp": "今週",
+    "reading": "こんしゅう",
+    "meaning_fr": "cette semaine",
+    "pos": "nom",
+    "example_jp": "今週は忙しいです。",
+    "example_fr": "Cette semaine, je suis occupé.",
+    "freq_rank": 331,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "senshuu",
+    "jp": "先週",
+    "reading": "せんしゅう",
+    "meaning_fr": "la semaine dernière",
+    "pos": "nom",
+    "example_jp": "先週、映画を見ました。",
+    "example_fr": "La semaine dernière, j'ai vu un film.",
+    "freq_rank": 342,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "maishuu",
+    "jp": "毎週",
+    "reading": "まいしゅう",
+    "meaning_fr": "chaque semaine",
+    "pos": "nom",
+    "example_jp": "毎週日曜日に料理をします。",
+    "example_fr": "Je cuisine chaque dimanche.",
+    "freq_rank": 353,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kongetsu",
+    "jp": "今月",
+    "reading": "こんげつ",
+    "meaning_fr": "ce mois-ci",
+    "pos": "nom",
+    "example_jp": "今月は雨が多いです。",
+    "example_fr": "Ce mois-ci, il pleut beaucoup.",
+    "freq_rank": 364,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "raigetsu",
+    "jp": "来月",
+    "reading": "らいげつ",
+    "meaning_fr": "le mois prochain",
+    "pos": "nom",
+    "example_jp": "来月、日本に行きます。",
+    "example_fr": "Le mois prochain, je vais au Japon.",
+    "freq_rank": 375,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sengetsu",
+    "jp": "先月",
+    "reading": "せんげつ",
+    "meaning_fr": "le mois dernier",
+    "pos": "nom",
+    "example_jp": "先月、お茶を買いました。",
+    "example_fr": "Le mois dernier, j'ai acheté du thé.",
+    "freq_rank": 386,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kotoshi",
+    "jp": "今年",
+    "reading": "ことし",
+    "meaning_fr": "cette année",
+    "pos": "nom",
+    "example_jp": "今年は日本語を頑張ります。",
+    "example_fr": "Cette année, je vais faire de gros efforts en japonais.",
+    "freq_rank": 397,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "rainen",
+    "jp": "来年",
+    "reading": "らいねん",
+    "meaning_fr": "l'année prochaine",
+    "pos": "nom",
+    "example_jp": "来年、京都に行きたいです。",
+    "example_fr": "L'année prochaine, je veux aller à Kyoto.",
+    "freq_rank": 406,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kyonen",
+    "jp": "去年",
+    "reading": "きょねん",
+    "meaning_fr": "l'année dernière",
+    "pos": "nom",
+    "example_jp": "去年、東京に行きました。",
+    "example_fr": "L'année dernière, je suis allé à Tokyo.",
+    "freq_rank": 414,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shuumatsu",
+    "jp": "週末",
+    "reading": "しゅうまつ",
+    "meaning_fr": "week-end",
+    "pos": "nom",
+    "example_jp": "週末に何をしますか。",
+    "example_fr": "Que faites-vous le week-end ?",
+    "freq_rank": 422,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tsuki",
+    "jp": "月",
+    "reading": "つき",
+    "meaning_fr": "lune ; mois",
+    "pos": "nom",
+    "example_jp": "今夜の月はきれいです。",
+    "example_fr": "La lune est belle ce soir.",
+    "freq_rank": 430,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shigatsu",
+    "jp": "四月",
+    "reading": "しがつ",
+    "meaning_fr": "avril",
+    "pos": "nom",
+    "example_jp": "日本の四月は桜の季節です。",
+    "example_fr": "Au Japon, avril est la saison des cerisiers.",
+    "freq_rank": 437,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shichigatsu",
+    "jp": "七月",
+    "reading": "しちがつ",
+    "meaning_fr": "juillet",
+    "pos": "nom",
+    "example_jp": "七月は暑いです。",
+    "example_fr": "En juillet, il fait chaud.",
+    "freq_rank": 444,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kugatsu",
+    "jp": "九月",
+    "reading": "くがつ",
+    "meaning_fr": "septembre",
+    "pos": "nom",
+    "example_jp": "九月に学校が始まります。",
+    "example_fr": "L'école commence en septembre.",
+    "freq_rank": 451,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "zenzen",
+    "jp": "全然",
+    "reading": "ぜんぜん",
+    "meaning_fr": "pas du tout (avec négation)",
+    "pos": "adverbe",
+    "example_jp": "お酒は全然飲みません。",
+    "example_fr": "Je ne bois pas d'alcool du tout.",
+    "freq_rank": 458,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "ato",
+    "jp": "後",
+    "reading": "あと",
+    "meaning_fr": "après",
+    "pos": "nom",
+    "example_jp": "仕事の後でお茶を飲みます。",
+    "example_fr": "Après le travail, je bois du thé.",
+    "freq_rank": 463,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sugu",
+    "jp": "すぐ",
+    "reading": "すぐ",
+    "meaning_fr": "tout de suite",
+    "pos": "adverbe",
+    "example_jp": "すぐ行きます。",
+    "example_fr": "J'arrive tout de suite.",
+    "freq_rank": 468,
+    "tags": [
+      "time",
+      "jlpt-n5",
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mainen",
+    "jp": "毎年",
+    "reading": "まいとし",
+    "meaning_fr": "chaque année",
+    "pos": "nom",
+    "example_jp": "毎年、桜を見ます。",
+    "example_fr": "Chaque année, je vais voir les cerisiers en fleur.",
+    "freq_rank": 480,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kisetsu",
+    "jp": "季節",
+    "reading": "きせつ",
+    "meaning_fr": "saison",
+    "pos": "nom",
+    "example_jp": "どの季節が好きですか。",
+    "example_fr": "Quelle saison préférez-vous ?",
+    "freq_rank": 492,
+    "tags": [
+      "time",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tsuitachi",
+    "jp": "一日",
+    "reading": "ついたち",
+    "meaning_fr": "le premier (jour) du mois",
+    "pos": "nom",
+    "example_jp": "四月一日に日本へ行きます。",
+    "example_fr": "Le 1er avril, je pars au Japon.",
+    "freq_rank": 504,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "taitei",
+    "jp": "たいてい",
+    "reading": "たいてい",
+    "meaning_fr": "généralement",
+    "pos": "adverbe",
+    "example_jp": "たいてい七時に起きます。",
+    "example_fr": "En général, je me lève à sept heures.",
+    "freq_rank": 516,
+    "tags": [
+      "time",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mukashi",
+    "jp": "昔",
+    "reading": "むかし",
+    "meaning_fr": "autrefois",
+    "pos": "nom",
+    "example_jp": "昔、日本には侍がいました。",
+    "example_fr": "Autrefois, il y avait des samouraïs au Japon.",
+    "freq_rank": 528,
+    "tags": [
+      "time",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "jidai",
+    "jp": "時代",
+    "reading": "じだい",
+    "meaning_fr": "époque ; ère",
+    "pos": "nom",
+    "example_jp": "江戸時代の料理に興味があります。",
+    "example_fr": "Je m'intéresse à la cuisine de l'époque d'Edo.",
+    "freq_rank": 540,
+    "tags": [
+      "time",
+      "culture-history",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hatsuka",
+    "jp": "二十日",
+    "reading": "はつか",
+    "meaning_fr": "le vingtième jour du mois ; vingt jours",
+    "pos": "nom",
+    "example_jp": "二十日に京都へ行きます。",
+    "example_fr": "Le 20, je vais à Kyoto.",
+    "freq_rank": 631,
+    "tags": [
+      "time",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "edojidai",
+    "jp": "江戸時代",
+    "reading": "えどじだい",
+    "meaning_fr": "période d'Edo (1603-1868)",
+    "pos": "nom",
+    "example_jp": "江戸時代に茶道が広がりました。",
+    "example_fr": "La cérémonie du thé s'est répandue pendant la période d'Edo.",
+    "freq_rank": 689,
+    "tags": [
+      "time"
+    ]
+  }
+]

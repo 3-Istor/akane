@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     db_name: str = "app_db"
     db_user: str = "postgres"
     db_password: str = "postgres"
+    oidc_issuer: str = "https://auth.3istor.com/realms/akane"
 
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), env_file_encoding="utf-8")
 

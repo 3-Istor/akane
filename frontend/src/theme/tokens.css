@@ -1,0 +1,42 @@
+:root {
+  /* Colours */
+  --indigo: #1d2a4a;
+  --indigo-deep: #16203a;
+  --indigo-raised: #2a3a63;
+  --indigo-track: #34446e;
+  --paper: #f3ead8;
+  --warm-white: #fffaf0;
+  --ink: #1b1b1f;
+  --ink-muted: #5b5648;
+  --ink-soft: #4a4638;
+  --on-indigo-muted: #c9cfe0;
+  --vermilion: #c63a22;
+  --vermilion-light: #e2553c;
+  --outline: #0f1830;
+
+  /* Type */
+  --font-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+
+  /* Shape */
+  --border-width: 2.5px;
+  --border: var(--border-width) solid var(--outline);
+  --radius-button: 14px;
+  --radius-card: 16px;
+  --shadow-button: 4px 4px 0 var(--outline);
+  --shadow-button-pressed: 2px 2px 0 var(--outline);
+  --shadow-card: 6px 6px 0 var(--outline);
+  --shadow-small: 2px 2px 0 var(--outline);
+
+  /* Layout */
+  --touch-min: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --content-max: 480px;
+
+  --transition-fast: 80ms ease-out;
+}

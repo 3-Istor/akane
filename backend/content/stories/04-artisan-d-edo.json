@@ -1,0 +1,512 @@
+{
+  "slug": "artisan-d-edo",
+  "title_jp": "江戸の提灯職人",
+  "title_fr": "Un fabricant de lanternes à Edo",
+  "theme": "histoire",
+  "level": 2,
+  "sort_order": 4,
+  "segments": [
+    {
+      "t": "江戸時代",
+      "r": "えどじだい",
+      "g": "période d'Edo"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "千六百三年",
+      "r": "せんろっぴゃくさんねん",
+      "g": "1603"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "始まりました",
+      "r": "はじまりました",
+      "g": "commencer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "将軍",
+      "r": "しょうぐん",
+      "g": "shogun"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "江戸",
+      "r": "えど",
+      "g": "Edo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "城",
+      "r": "しろ",
+      "g": "château"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "住んでいました",
+      "r": "すんでいました",
+      "g": "habiter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "江戸",
+      "r": "えど",
+      "g": "Edo"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "今",
+      "r": "いま",
+      "g": "maintenant"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "東京",
+      "r": "とうきょう",
+      "g": "Tokyo"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville"
+    },
+    {
+      "t": "でした"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "多くて",
+      "r": "おおくて",
+      "g": "nombreux"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "職人",
+      "r": "しょくにん",
+      "g": "artisan"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup"
+    },
+    {
+      "t": "いました",
+      "g": "il y avait"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "職人",
+      "r": "しょくにん",
+      "g": "artisan"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "毎朝",
+      "r": "まいあさ",
+      "g": "tous les matins"
+    },
+    {
+      "t": "早く",
+      "r": "はやく",
+      "g": "tôt"
+    },
+    {
+      "t": "起きて",
+      "r": "おきて",
+      "g": "se lever"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "和紙",
+      "r": "わし",
+      "g": "papier japonais"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作ります",
+      "r": "つくります",
+      "g": "fabriquer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "仕事",
+      "r": "しごと",
+      "g": "travail"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "難しい",
+      "r": "むずかしい",
+      "g": "difficile"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "上手",
+      "r": "じょうず",
+      "g": "habile"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "夏",
+      "r": "なつ",
+      "g": "été"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "quartier"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "祭り",
+      "r": "まつり",
+      "g": "fête"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "quartier"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "買い",
+      "r": "かい",
+      "g": "acheter"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ます",
+      "r": "きます",
+      "g": "venir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "nuit"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "明かり",
+      "r": "あかり",
+      "g": "lumière"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "きれい",
+      "g": "beau"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "一番",
+      "r": "いちばん",
+      "g": "le meilleur"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "何",
+      "r": "なに",
+      "g": "rien (avec négation)"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "言いません",
+      "r": "いいません",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "sourire"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "La période d'Edo a commencé en 1603. Le shogun habitait au château d'Edo.\nEdo, c'est l'actuelle Tokyo. C'était une très grande ville. Il y avait beaucoup de monde, et aussi beaucoup d'artisans.\nM. Gen est artisan fabricant de lanternes en papier.\nTous les matins, il se lève tôt et fabrique des lanternes avec du bambou et du papier japonais.\nLe travail est difficile, mais M. Gen est très habile.\nEn été, il y a une fête dans le quartier. Les gens du quartier viennent acheter les lanternes de M. Gen.\nLa nuit, la lumière des lanternes est très belle.\n« Les lanternes de M. Gen sont les meilleures ! »\nM. Gen ne dit rien. Mais il a souri un peu.",
+  "word_slugs": [
+    "edojidai",
+    "shougun",
+    "edo",
+    "shiro",
+    "sumu",
+    "shokunin",
+    "chouchin",
+    "maiasa",
+    "okiru",
+    "take",
+    "washi",
+    "shigoto",
+    "jouzu",
+    "matsuri",
+    "ichiban"
+  ]
+}

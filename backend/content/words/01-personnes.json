@@ -1,0 +1,846 @@
+[
+  {
+    "slug": "watashi",
+    "jp": "私",
+    "reading": "わたし",
+    "meaning_fr": "je ; moi",
+    "pos": "pronom",
+    "example_jp": "私は学生です。",
+    "example_fr": "Je suis étudiant.",
+    "freq_rank": 1,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "anata",
+    "jp": "あなた",
+    "reading": "あなた",
+    "meaning_fr": "tu ; vous",
+    "pos": "pronom",
+    "example_jp": "あなたの名前は何ですか。",
+    "example_fr": "Quel est votre nom ?",
+    "freq_rank": 12,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kare",
+    "jp": "彼",
+    "reading": "かれ",
+    "meaning_fr": "il ; lui",
+    "pos": "pronom",
+    "example_jp": "彼は先生です。",
+    "example_fr": "Il est professeur.",
+    "freq_rank": 23,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kanojo",
+    "jp": "彼女",
+    "reading": "かのじょ",
+    "meaning_fr": "elle ; petite amie",
+    "pos": "pronom",
+    "example_jp": "彼女は料理が上手です。",
+    "example_fr": "Elle cuisine bien.",
+    "freq_rank": 34,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dare",
+    "jp": "誰",
+    "reading": "だれ",
+    "meaning_fr": "qui",
+    "pos": "pronom",
+    "example_jp": "あの人は誰ですか。",
+    "example_fr": "Qui est cette personne ?",
+    "freq_rank": 45,
+    "tags": [
+      "people-family",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "hito",
+    "jp": "人",
+    "reading": "ひと",
+    "meaning_fr": "personne ; gens",
+    "pos": "nom",
+    "example_jp": "あの人は日本人です。",
+    "example_fr": "Cette personne est japonaise.",
+    "freq_rank": 56,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kodomo",
+    "jp": "子供",
+    "reading": "こども",
+    "meaning_fr": "enfant",
+    "pos": "nom",
+    "example_jp": "子供は公園で遊びます。",
+    "example_fr": "Les enfants jouent au parc.",
+    "freq_rank": 67,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kazoku",
+    "jp": "家族",
+    "reading": "かぞく",
+    "meaning_fr": "famille",
+    "pos": "nom",
+    "example_jp": "私の家族は四人です。",
+    "example_fr": "Ma famille compte quatre personnes.",
+    "freq_rank": 78,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "chichi",
+    "jp": "父",
+    "reading": "ちち",
+    "meaning_fr": "père (le mien)",
+    "pos": "nom",
+    "example_jp": "父は会社員です。",
+    "example_fr": "Mon père est employé de bureau.",
+    "freq_rank": 89,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "haha",
+    "jp": "母",
+    "reading": "はは",
+    "meaning_fr": "mère (la mienne)",
+    "pos": "nom",
+    "example_jp": "母はよく魚を焼きます。",
+    "example_fr": "Ma mère fait souvent griller du poisson.",
+    "freq_rank": 100,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otousan",
+    "jp": "お父さん",
+    "reading": "おとうさん",
+    "meaning_fr": "père (d'autrui) ; papa (pour l'appeler)",
+    "pos": "nom",
+    "example_jp": "お父さんはお元気ですか。",
+    "example_fr": "Votre père va-t-il bien ?",
+    "freq_rank": 111,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "okaasan",
+    "jp": "お母さん",
+    "reading": "おかあさん",
+    "meaning_fr": "mère (d'autrui) ; maman (pour l'appeler)",
+    "pos": "nom",
+    "example_jp": "お母さんの料理はおいしいです。",
+    "example_fr": "La cuisine de ta mère est délicieuse.",
+    "freq_rank": 122,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tomodachi",
+    "jp": "友達",
+    "reading": "ともだち",
+    "meaning_fr": "ami",
+    "pos": "nom",
+    "example_jp": "友達と日本料理を食べます。",
+    "example_fr": "Je mange de la cuisine japonaise avec des amis.",
+    "freq_rank": 132,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sensei",
+    "jp": "先生",
+    "reading": "せんせい",
+    "meaning_fr": "professeur ; maître",
+    "pos": "nom",
+    "example_jp": "先生は日本語を教えます。",
+    "example_fr": "Le professeur enseigne le japonais.",
+    "freq_rank": 142,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gakusei",
+    "jp": "学生",
+    "reading": "がくせい",
+    "meaning_fr": "étudiant",
+    "pos": "nom",
+    "example_jp": "私は東京大学の学生です。",
+    "example_fr": "Je suis étudiant à l'université de Tokyo.",
+    "freq_rank": 151,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nihonjin",
+    "jp": "日本人",
+    "reading": "にほんじん",
+    "meaning_fr": "Japonais (personne)",
+    "pos": "nom",
+    "example_jp": "日本人の友達がいます。",
+    "example_fr": "J'ai un ami japonais.",
+    "freq_rank": 159,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "furansujin",
+    "jp": "フランス人",
+    "reading": "フランスじん",
+    "meaning_fr": "Français (personne)",
+    "pos": "nom",
+    "example_jp": "私はフランス人です。",
+    "example_fr": "Je suis français.",
+    "freq_rank": 167,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "boku",
+    "jp": "僕",
+    "reading": "ぼく",
+    "meaning_fr": "je ; moi (masculin, familier)",
+    "pos": "pronom",
+    "example_jp": "僕はお茶が好きです。",
+    "example_fr": "J'aime le thé.",
+    "freq_rank": 238,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "watashitachi",
+    "jp": "私たち",
+    "reading": "わたしたち",
+    "meaning_fr": "nous",
+    "pos": "pronom",
+    "example_jp": "私たちは友達です。",
+    "example_fr": "Nous sommes amis.",
+    "freq_rank": 250,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "minna",
+    "jp": "みんな",
+    "reading": "みんな",
+    "meaning_fr": "tout le monde",
+    "pos": "nom",
+    "example_jp": "みんなで晩ご飯を食べます。",
+    "example_fr": "Nous dînons tous ensemble.",
+    "freq_rank": 262,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otoko-no-hito",
+    "jp": "男の人",
+    "reading": "おとこのひと",
+    "meaning_fr": "homme",
+    "pos": "nom",
+    "example_jp": "男の人が三人います。",
+    "example_fr": "Il y a trois hommes.",
+    "freq_rank": 274,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "onna-no-hito",
+    "jp": "女の人",
+    "reading": "おんなのひと",
+    "meaning_fr": "femme",
+    "pos": "nom",
+    "example_jp": "女の人が来ました。",
+    "example_fr": "Une femme est venue.",
+    "freq_rank": 285,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otoko-no-ko",
+    "jp": "男の子",
+    "reading": "おとこのこ",
+    "meaning_fr": "garçon",
+    "pos": "nom",
+    "example_jp": "男の子が走っています。",
+    "example_fr": "Un garçon est en train de courir.",
+    "freq_rank": 296,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "onna-no-ko",
+    "jp": "女の子",
+    "reading": "おんなのこ",
+    "meaning_fr": "fille (enfant)",
+    "pos": "nom",
+    "example_jp": "女の子はお茶を飲んでいます。",
+    "example_fr": "La petite fille boit du thé.",
+    "freq_rank": 307,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otona",
+    "jp": "大人",
+    "reading": "おとな",
+    "meaning_fr": "adulte",
+    "pos": "nom",
+    "example_jp": "大人は三人です。",
+    "example_fr": "Il y a trois adultes.",
+    "freq_rank": 318,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "akachan",
+    "jp": "赤ちゃん",
+    "reading": "あかちゃん",
+    "meaning_fr": "bébé",
+    "pos": "nom",
+    "example_jp": "赤ちゃんが寝ています。",
+    "example_fr": "Le bébé dort.",
+    "freq_rank": 329,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "ryoushin",
+    "jp": "両親",
+    "reading": "りょうしん",
+    "meaning_fr": "parents (père et mère)",
+    "pos": "nom",
+    "example_jp": "両親は京都に住んでいます。",
+    "example_fr": "Mes parents vivent à Kyoto.",
+    "freq_rank": 340,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ani",
+    "jp": "兄",
+    "reading": "あに",
+    "meaning_fr": "grand frère (le mien)",
+    "pos": "nom",
+    "example_jp": "兄は東京で働いています。",
+    "example_fr": "Mon grand frère travaille à Tokyo.",
+    "freq_rank": 351,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ane",
+    "jp": "姉",
+    "reading": "あね",
+    "meaning_fr": "grande sœur (la mienne)",
+    "pos": "nom",
+    "example_jp": "姉は先生です。",
+    "example_fr": "Ma grande sœur est professeure.",
+    "freq_rank": 362,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otouto",
+    "jp": "弟",
+    "reading": "おとうと",
+    "meaning_fr": "petit frère (le mien)",
+    "pos": "nom",
+    "example_jp": "弟は十歳です。",
+    "example_fr": "Mon petit frère a dix ans.",
+    "freq_rank": 373,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "imouto",
+    "jp": "妹",
+    "reading": "いもうと",
+    "meaning_fr": "petite sœur (la mienne)",
+    "pos": "nom",
+    "example_jp": "妹はケーキが好きです。",
+    "example_fr": "Ma petite sœur aime les gâteaux.",
+    "freq_rank": 384,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oniisan",
+    "jp": "お兄さん",
+    "reading": "おにいさん",
+    "meaning_fr": "grand frère (de l'autre) ; jeune homme",
+    "pos": "nom",
+    "example_jp": "お兄さんは何歳ですか。",
+    "example_fr": "Quel âge a votre grand frère ?",
+    "freq_rank": 395,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oneesan",
+    "jp": "お姉さん",
+    "reading": "おねえさん",
+    "meaning_fr": "grande sœur (de l'autre) ; jeune femme",
+    "pos": "nom",
+    "example_jp": "お姉さんは背が高いです。",
+    "example_fr": "Ta grande sœur est grande.",
+    "freq_rank": 404,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kyoudai",
+    "jp": "兄弟",
+    "reading": "きょうだい",
+    "meaning_fr": "frères et sœurs",
+    "pos": "nom",
+    "example_jp": "兄弟は何人いますか。",
+    "example_fr": "Combien avez-vous de frères et sœurs ?",
+    "freq_rank": 412,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ojiisan",
+    "jp": "おじいさん",
+    "reading": "おじいさん",
+    "meaning_fr": "grand-père ; vieil homme",
+    "pos": "nom",
+    "example_jp": "おじいさんはお茶が好きです。",
+    "example_fr": "Grand-père aime le thé.",
+    "freq_rank": 420,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "obaasan",
+    "jp": "おばあさん",
+    "reading": "おばあさん",
+    "meaning_fr": "grand-mère ; vieille dame",
+    "pos": "nom",
+    "example_jp": "おばあさんは漬物を作ります。",
+    "example_fr": "Grand-mère prépare des légumes marinés.",
+    "freq_rank": 428,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "musuko",
+    "jp": "息子",
+    "reading": "むすこ",
+    "meaning_fr": "fils (le mien)",
+    "pos": "nom",
+    "example_jp": "息子は小学生です。",
+    "example_fr": "Mon fils est à l'école primaire.",
+    "freq_rank": 436,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "musume",
+    "jp": "娘",
+    "reading": "むすめ",
+    "meaning_fr": "fille (la mienne)",
+    "pos": "nom",
+    "example_jp": "娘は三歳です。",
+    "example_fr": "Ma fille a trois ans.",
+    "freq_rank": 443,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "okyakusan",
+    "jp": "お客さん",
+    "reading": "おきゃくさん",
+    "meaning_fr": "client ; invité",
+    "pos": "nom",
+    "example_jp": "お客さんが来ました。",
+    "example_fr": "Un client est arrivé.",
+    "freq_rank": 450,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "isha",
+    "jp": "医者",
+    "reading": "いしゃ",
+    "meaning_fr": "médecin",
+    "pos": "nom",
+    "example_jp": "昨日、医者に行きました。",
+    "example_fr": "Hier, je suis allé chez le médecin.",
+    "freq_rank": 457,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaishain",
+    "jp": "会社員",
+    "reading": "かいしゃいん",
+    "meaning_fr": "employé de bureau",
+    "pos": "nom",
+    "example_jp": "父は会社員です。",
+    "example_fr": "Mon père est employé de bureau.",
+    "freq_rank": 462,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tenin",
+    "jp": "店員",
+    "reading": "てんいん",
+    "meaning_fr": "vendeur ; employé de magasin",
+    "pos": "nom",
+    "example_jp": "店員が親切です。",
+    "example_fr": "Le vendeur est aimable.",
+    "freq_rank": 467,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "jibun",
+    "jp": "自分",
+    "reading": "じぶん",
+    "meaning_fr": "soi-même ; moi-même",
+    "pos": "nom",
+    "example_jp": "自分で料理を作ります。",
+    "example_fr": "Je cuisine moi-même.",
+    "freq_rank": 478,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shimai",
+    "jp": "姉妹",
+    "reading": "しまい",
+    "meaning_fr": "sœurs",
+    "pos": "nom",
+    "example_jp": "二人は姉妹です。",
+    "example_fr": "Elles sont sœurs.",
+    "freq_rank": 490,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "oji",
+    "jp": "おじ",
+    "reading": "おじ",
+    "meaning_fr": "oncle (le mien)",
+    "pos": "nom",
+    "example_jp": "おじは大阪に住んでいます。",
+    "example_fr": "Mon oncle habite à Osaka.",
+    "freq_rank": 502,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "oba",
+    "jp": "おば",
+    "reading": "おば",
+    "meaning_fr": "tante (la mienne)",
+    "pos": "nom",
+    "example_jp": "おばは先生です。",
+    "example_fr": "Ma tante est professeure.",
+    "freq_rank": 514,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "otto",
+    "jp": "夫",
+    "reading": "おっと",
+    "meaning_fr": "mari (le mien)",
+    "pos": "nom",
+    "example_jp": "夫は料理が好きです。",
+    "example_fr": "Mon mari aime cuisiner.",
+    "freq_rank": 526,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "tsuma",
+    "jp": "妻",
+    "reading": "つま",
+    "meaning_fr": "épouse (la mienne)",
+    "pos": "nom",
+    "example_jp": "妻は医者です。",
+    "example_fr": "Mon épouse est médecin.",
+    "freq_rank": 538,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "daigakusei",
+    "jp": "大学生",
+    "reading": "だいがくせい",
+    "meaning_fr": "étudiant à l'université",
+    "pos": "nom",
+    "example_jp": "弟は大学生です。",
+    "example_fr": "Mon petit frère est étudiant.",
+    "freq_rank": 550,
+    "tags": [
+      "people-family",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kangoshi",
+    "jp": "看護師",
+    "reading": "かんごし",
+    "meaning_fr": "infirmier (ou infirmière)",
+    "pos": "nom",
+    "example_jp": "姉は看護師です。",
+    "example_fr": "Ma sœur est infirmière.",
+    "freq_rank": 559,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "ryourinin",
+    "jp": "料理人",
+    "reading": "りょうりにん",
+    "meaning_fr": "cuisinier ; chef",
+    "pos": "nom",
+    "example_jp": "あの料理人は有名です。",
+    "example_fr": "Ce cuisinier est célèbre.",
+    "freq_rank": 568,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "untenshu",
+    "jp": "運転手",
+    "reading": "うんてんしゅ",
+    "meaning_fr": "chauffeur",
+    "pos": "nom",
+    "example_jp": "タクシーの運転手は親切です。",
+    "example_fr": "Le chauffeur de taxi est gentil.",
+    "freq_rank": 576,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "keisatsukan",
+    "jp": "警察官",
+    "reading": "けいさつかん",
+    "meaning_fr": "policier",
+    "pos": "nom",
+    "example_jp": "警察官に道を聞きました。",
+    "example_fr": "J'ai demandé mon chemin à un policier.",
+    "freq_rank": 584,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "gaikokujin",
+    "jp": "外国人",
+    "reading": "がいこくじん",
+    "meaning_fr": "étranger (personne)",
+    "pos": "nom",
+    "example_jp": "外国人のお客さんが多いです。",
+    "example_fr": "Il y a beaucoup de clients étrangers.",
+    "freq_rank": 591,
+    "tags": [
+      "people-family",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "samurai",
+    "jp": "侍",
+    "reading": "さむらい",
+    "meaning_fr": "samouraï",
+    "pos": "nom",
+    "example_jp": "侍は刀を持っていました。",
+    "example_fr": "Les samouraïs portaient un sabre.",
+    "freq_rank": 598,
+    "tags": [
+      "people-family",
+      "culture-history"
+    ]
+  },
+  {
+    "slug": "tennou",
+    "jp": "天皇",
+    "reading": "てんのう",
+    "meaning_fr": "empereur du Japon",
+    "pos": "nom",
+    "example_jp": "天皇は京都に住んでいました。",
+    "example_fr": "L'empereur vivait à Kyoto.",
+    "freq_rank": 605,
+    "tags": [
+      "people-family",
+      "culture-history"
+    ]
+  },
+  {
+    "slug": "sofu",
+    "jp": "祖父",
+    "reading": "そふ",
+    "meaning_fr": "grand-père (le mien)",
+    "pos": "nom",
+    "example_jp": "祖父はよく侍の話をしました。",
+    "example_fr": "Mon grand-père racontait souvent des histoires de samouraïs.",
+    "freq_rank": 629,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "sobo",
+    "jp": "祖母",
+    "reading": "そぼ",
+    "meaning_fr": "grand-mère (la mienne)",
+    "pos": "nom",
+    "example_jp": "祖母は着物を持っています。",
+    "example_fr": "Ma grand-mère possède un kimono.",
+    "freq_rank": 638,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "shinseki",
+    "jp": "親戚",
+    "reading": "しんせき",
+    "meaning_fr": "parent (membre de la famille élargie)",
+    "pos": "nom",
+    "example_jp": "親戚が家に来ます。",
+    "example_fr": "Des membres de la famille viennent à la maison.",
+    "freq_rank": 645,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "shufu",
+    "jp": "主婦",
+    "reading": "しゅふ",
+    "meaning_fr": "femme au foyer",
+    "pos": "nom",
+    "example_jp": "母は主婦です。",
+    "example_fr": "Ma mère est femme au foyer.",
+    "freq_rank": 651,
+    "tags": [
+      "people-family"
+    ]
+  },
+  {
+    "slug": "shougun",
+    "jp": "将軍",
+    "reading": "しょうぐん",
+    "meaning_fr": "shogun ; général",
+    "pos": "nom",
+    "example_jp": "将軍は江戸の大きい城に住んでいました。",
+    "example_fr": "Le shogun vivait dans un grand château à Edo.",
+    "freq_rank": 655,
+    "tags": [
+      "people-family",
+      "culture-history"
+    ]
+  }
+]

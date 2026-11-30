@@ -1,0 +1,900 @@
+[
+  {
+    "slug": "ichi",
+    "jp": "一",
+    "reading": "いち",
+    "meaning_fr": "un",
+    "pos": "nombre",
+    "example_jp": "一から十まで日本語で言えますか。",
+    "example_fr": "Savez-vous compter de un à dix en japonais ?",
+    "freq_rank": 4,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ni",
+    "jp": "二",
+    "reading": "に",
+    "meaning_fr": "deux",
+    "pos": "nombre",
+    "example_jp": "二たす三は五です。",
+    "example_fr": "Deux plus trois font cinq.",
+    "freq_rank": 15,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "san",
+    "jp": "三",
+    "reading": "さん",
+    "meaning_fr": "trois",
+    "pos": "nombre",
+    "example_jp": "三時に会います。",
+    "example_fr": "On se voit à trois heures.",
+    "freq_rank": 26,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yon",
+    "jp": "四",
+    "reading": "よん",
+    "meaning_fr": "quatre (aussi し)",
+    "pos": "nombre",
+    "example_jp": "四人家族です。",
+    "example_fr": "Nous sommes une famille de quatre personnes.",
+    "freq_rank": 37,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "go",
+    "jp": "五",
+    "reading": "ご",
+    "meaning_fr": "cinq",
+    "pos": "nombre",
+    "example_jp": "五分待ってください。",
+    "example_fr": "Attendez cinq minutes, s'il vous plaît.",
+    "freq_rank": 48,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "roku",
+    "jp": "六",
+    "reading": "ろく",
+    "meaning_fr": "six",
+    "pos": "nombre",
+    "example_jp": "六時に起きます。",
+    "example_fr": "Je me lève à six heures.",
+    "freq_rank": 59,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nana",
+    "jp": "七",
+    "reading": "なな",
+    "meaning_fr": "sept (aussi しち)",
+    "pos": "nombre",
+    "example_jp": "このお茶は七百円です。",
+    "example_fr": "Ce thé coûte sept cents yens.",
+    "freq_rank": 70,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hachi",
+    "jp": "八",
+    "reading": "はち",
+    "meaning_fr": "huit",
+    "pos": "nombre",
+    "example_jp": "八時に家を出ます。",
+    "example_fr": "Je quitte la maison à huit heures.",
+    "freq_rank": 81,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kyuu",
+    "jp": "九",
+    "reading": "きゅう",
+    "meaning_fr": "neuf (aussi く)",
+    "pos": "nombre",
+    "example_jp": "弟は九歳です。",
+    "example_fr": "Mon petit frère a neuf ans.",
+    "freq_rank": 92,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "juu",
+    "jp": "十",
+    "reading": "じゅう",
+    "meaning_fr": "dix",
+    "pos": "nombre",
+    "example_jp": "十まで数えます。",
+    "example_fr": "Je compte jusqu'à dix.",
+    "freq_rank": 103,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hyaku",
+    "jp": "百",
+    "reading": "ひゃく",
+    "meaning_fr": "cent",
+    "pos": "nombre",
+    "example_jp": "百円です。",
+    "example_fr": "Ça fait cent yens.",
+    "freq_rank": 114,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sen",
+    "jp": "千",
+    "reading": "せん",
+    "meaning_fr": "mille",
+    "pos": "nombre",
+    "example_jp": "このお茶は千円です。",
+    "example_fr": "Ce thé coûte mille yens.",
+    "freq_rank": 125,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "man",
+    "jp": "万",
+    "reading": "まん",
+    "meaning_fr": "dix mille",
+    "pos": "nombre",
+    "example_jp": "このカメラは三万円です。",
+    "example_fr": "Cet appareil photo coûte trente mille yens.",
+    "freq_rank": 135,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ikutsu",
+    "jp": "いくつ",
+    "reading": "いくつ",
+    "meaning_fr": "combien (objets) ; quel âge",
+    "pos": "adverbe",
+    "example_jp": "りんごはいくつありますか。",
+    "example_fr": "Combien y a-t-il de pommes ?",
+    "freq_rank": 145,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ikura",
+    "jp": "いくら",
+    "reading": "いくら",
+    "meaning_fr": "combien (prix)",
+    "pos": "adverbe",
+    "example_jp": "これはいくらですか。",
+    "example_fr": "Combien ça coûte ?",
+    "freq_rank": 154,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5",
+      "expressions"
+    ]
+  },
+  {
+    "slug": "hitotsu",
+    "jp": "一つ",
+    "reading": "ひとつ",
+    "meaning_fr": "un (objet)",
+    "pos": "compteur",
+    "example_jp": "りんごを一つください。",
+    "example_fr": "Une pomme, s'il vous plaît.",
+    "freq_rank": 162,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "futatsu",
+    "jp": "二つ",
+    "reading": "ふたつ",
+    "meaning_fr": "deux (objets)",
+    "pos": "compteur",
+    "example_jp": "卵を二つ使います。",
+    "example_fr": "J'utilise deux œufs.",
+    "freq_rank": 170,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mittsu",
+    "jp": "三つ",
+    "reading": "みっつ",
+    "meaning_fr": "trois (objets)",
+    "pos": "compteur",
+    "example_jp": "おにぎりを三つ食べました。",
+    "example_fr": "J'ai mangé trois onigiri.",
+    "freq_rank": 177,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yottsu",
+    "jp": "四つ",
+    "reading": "よっつ",
+    "meaning_fr": "quatre (objets)",
+    "pos": "compteur",
+    "example_jp": "みかんが四つあります。",
+    "example_fr": "Il y a quatre mandarines.",
+    "freq_rank": 184,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "itsutsu",
+    "jp": "五つ",
+    "reading": "いつつ",
+    "meaning_fr": "cinq (objets)",
+    "pos": "compteur",
+    "example_jp": "お皿を五つ洗います。",
+    "example_fr": "Je lave cinq assiettes.",
+    "freq_rank": 190,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nin",
+    "jp": "人",
+    "reading": "にん",
+    "meaning_fr": "compteur pour les personnes",
+    "pos": "compteur",
+    "example_jp": "学生が五人います。",
+    "example_fr": "Il y a cinq étudiants.",
+    "freq_rank": 196,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hitori",
+    "jp": "一人",
+    "reading": "ひとり",
+    "meaning_fr": "une personne ; seul",
+    "pos": "compteur",
+    "example_jp": "一人で料理を作ります。",
+    "example_fr": "Je cuisine seul.",
+    "freq_rank": 202,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "futari",
+    "jp": "二人",
+    "reading": "ふたり",
+    "meaning_fr": "deux personnes",
+    "pos": "compteur",
+    "example_jp": "二人で食べます。",
+    "example_fr": "Nous mangeons à deux.",
+    "freq_rank": 208,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nannin",
+    "jp": "何人",
+    "reading": "なんにん",
+    "meaning_fr": "combien de personnes",
+    "pos": "compteur",
+    "example_jp": "家族は何人ですか。",
+    "example_fr": "Combien de personnes y a-t-il dans votre famille ?",
+    "freq_rank": 214,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hon",
+    "jp": "本",
+    "reading": "ほん",
+    "meaning_fr": "compteur pour les objets longs",
+    "pos": "compteur",
+    "example_jp": "ビールを二本買います。",
+    "example_fr": "J'achète deux bouteilles de bière.",
+    "freq_rank": 220,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5",
+      "school-work"
+    ]
+  },
+  {
+    "slug": "en",
+    "jp": "円",
+    "reading": "えん",
+    "meaning_fr": "yen",
+    "pos": "compteur",
+    "example_jp": "このパンは百五十円です。",
+    "example_fr": "Ce pain coûte cent cinquante yens.",
+    "freq_rank": 224,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ji",
+    "jp": "時",
+    "reading": "じ",
+    "meaning_fr": "heure (de l'horloge)",
+    "pos": "compteur",
+    "example_jp": "朝は七時に起きます。",
+    "example_fr": "Je me lève à sept heures le matin.",
+    "freq_rank": 227,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "fun",
+    "jp": "分",
+    "reading": "ふん",
+    "meaning_fr": "minute",
+    "pos": "compteur",
+    "example_jp": "電車は五分後に来ます。",
+    "example_fr": "Le train arrive dans cinq minutes.",
+    "freq_rank": 230,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sai",
+    "jp": "歳",
+    "reading": "さい",
+    "meaning_fr": "ans (âge)",
+    "pos": "compteur",
+    "example_jp": "私は三十歳です。",
+    "example_fr": "J'ai trente ans.",
+    "freq_rank": 233,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "zero",
+    "jp": "ゼロ",
+    "reading": "ゼロ",
+    "meaning_fr": "zéro",
+    "pos": "nombre",
+    "example_jp": "ゼロから始めます。",
+    "example_fr": "Je commence de zéro.",
+    "freq_rank": 241,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nijuu",
+    "jp": "二十",
+    "reading": "にじゅう",
+    "meaning_fr": "vingt",
+    "pos": "nombre",
+    "example_jp": "教室に学生が二十人います。",
+    "example_fr": "Il y a vingt étudiants dans la classe.",
+    "freq_rank": 253,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sanbyaku",
+    "jp": "三百",
+    "reading": "さんびゃく",
+    "meaning_fr": "trois cents",
+    "pos": "nombre",
+    "example_jp": "三百円です。",
+    "example_fr": "Ça fait trois cents yens.",
+    "freq_rank": 265,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sanzen",
+    "jp": "三千",
+    "reading": "さんぜん",
+    "meaning_fr": "trois mille",
+    "pos": "nombre",
+    "example_jp": "三千円です。",
+    "example_fr": "Ça fait trois mille yens.",
+    "freq_rank": 277,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "muttsu",
+    "jp": "六つ",
+    "reading": "むっつ",
+    "meaning_fr": "six (objets)",
+    "pos": "compteur",
+    "example_jp": "コップが六つあります。",
+    "example_fr": "Il y a six verres.",
+    "freq_rank": 288,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nanatsu",
+    "jp": "七つ",
+    "reading": "ななつ",
+    "meaning_fr": "sept (objets)",
+    "pos": "compteur",
+    "example_jp": "七つの国に行きました。",
+    "example_fr": "Je suis allé dans sept pays.",
+    "freq_rank": 299,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yattsu",
+    "jp": "八つ",
+    "reading": "やっつ",
+    "meaning_fr": "huit (objets)",
+    "pos": "compteur",
+    "example_jp": "卵が八つあります。",
+    "example_fr": "Il y a huit œufs.",
+    "freq_rank": 310,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kokonotsu",
+    "jp": "九つ",
+    "reading": "ここのつ",
+    "meaning_fr": "neuf (objets)",
+    "pos": "compteur",
+    "example_jp": "九つの島があります。",
+    "example_fr": "Il y a neuf îles.",
+    "freq_rank": 321,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tou",
+    "jp": "十",
+    "reading": "とお",
+    "meaning_fr": "dix (objets)",
+    "pos": "compteur",
+    "example_jp": "みかんを十食べました。",
+    "example_fr": "J'ai mangé dix mandarines.",
+    "freq_rank": 332,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ippon",
+    "jp": "一本",
+    "reading": "いっぽん",
+    "meaning_fr": "un objet long (bouteille, stylo)",
+    "pos": "compteur",
+    "example_jp": "ねぎを一本使います。",
+    "example_fr": "J'utilise un poireau.",
+    "freq_rank": 343,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sanbon",
+    "jp": "三本",
+    "reading": "さんぼん",
+    "meaning_fr": "trois objets longs",
+    "pos": "compteur",
+    "example_jp": "ペンが三本あります。",
+    "example_fr": "Il y a trois stylos.",
+    "freq_rank": 354,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mai",
+    "jp": "枚",
+    "reading": "まい",
+    "meaning_fr": "compteur pour les objets plats",
+    "pos": "compteur",
+    "example_jp": "お皿を五枚洗います。",
+    "example_fr": "Je lave cinq assiettes.",
+    "freq_rank": 365,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ko-piece",
+    "jp": "個",
+    "reading": "こ",
+    "meaning_fr": "compteur pour les petits objets",
+    "pos": "compteur",
+    "example_jp": "卵を六個買いました。",
+    "example_fr": "J'ai acheté six œufs.",
+    "freq_rank": 376,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kai-fois",
+    "jp": "回",
+    "reading": "かい",
+    "meaning_fr": "fois",
+    "pos": "compteur",
+    "example_jp": "週に二回料理をします。",
+    "example_fr": "Je cuisine deux fois par semaine.",
+    "freq_rank": 387,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yoji",
+    "jp": "四時",
+    "reading": "よじ",
+    "meaning_fr": "quatre heures",
+    "pos": "nom",
+    "example_jp": "四時にお茶を飲みます。",
+    "example_fr": "Je prends le thé à quatre heures.",
+    "freq_rank": 398,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shichiji",
+    "jp": "七時",
+    "reading": "しちじ",
+    "meaning_fr": "sept heures",
+    "pos": "nom",
+    "example_jp": "七時に晩ご飯を食べます。",
+    "example_fr": "Je dîne à sept heures.",
+    "freq_rank": 407,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kuji",
+    "jp": "九時",
+    "reading": "くじ",
+    "meaning_fr": "neuf heures",
+    "pos": "nom",
+    "example_jp": "九時に寝ます。",
+    "example_fr": "Je me couche à neuf heures.",
+    "freq_rank": 415,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ippun",
+    "jp": "一分",
+    "reading": "いっぷん",
+    "meaning_fr": "une minute",
+    "pos": "compteur",
+    "example_jp": "一分待ってください。",
+    "example_fr": "Attendez une minute, s'il vous plaît.",
+    "freq_rank": 423,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sanpun",
+    "jp": "三分",
+    "reading": "さんぷん",
+    "meaning_fr": "trois minutes",
+    "pos": "compteur",
+    "example_jp": "お茶は三分待ちます。",
+    "example_fr": "On laisse le thé infuser trois minutes.",
+    "freq_rank": 431,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "juppun",
+    "jp": "十分",
+    "reading": "じゅっぷん",
+    "meaning_fr": "dix minutes",
+    "pos": "compteur",
+    "example_jp": "駅まで十分です。",
+    "example_fr": "La gare est à dix minutes.",
+    "freq_rank": 438,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "satsu",
+    "jp": "冊",
+    "reading": "さつ",
+    "meaning_fr": "compteur pour les livres",
+    "pos": "compteur",
+    "example_jp": "本を三冊買いました。",
+    "example_fr": "J'ai acheté trois livres.",
+    "freq_rank": 445,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hai-compteur-verres",
+    "jp": "杯",
+    "reading": "はい",
+    "meaning_fr": "compteur pour les verres, tasses et bols",
+    "pos": "compteur",
+    "example_jp": "お茶を一杯飲みます。",
+    "example_fr": "Je bois une tasse de thé.",
+    "freq_rank": 452,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hiki",
+    "jp": "匹",
+    "reading": "ひき",
+    "meaning_fr": "compteur pour les petits animaux",
+    "pos": "compteur",
+    "example_jp": "猫が二匹います。",
+    "example_fr": "Il y a deux chats.",
+    "freq_rank": 459,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kai-etage",
+    "jp": "階",
+    "reading": "かい",
+    "meaning_fr": "étage",
+    "pos": "compteur",
+    "example_jp": "トイレは二階です。",
+    "example_fr": "Les toilettes sont au premier étage.",
+    "freq_rank": 464,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ban-numero",
+    "jp": "番",
+    "reading": "ばん",
+    "meaning_fr": "numéro ; rang",
+    "pos": "compteur",
+    "example_jp": "三番のバスに乗ります。",
+    "example_fr": "Je prends le bus numéro 3.",
+    "freq_rank": 469,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ichiban",
+    "jp": "一番",
+    "reading": "いちばん",
+    "meaning_fr": "le plus ; numéro un",
+    "pos": "adverbe",
+    "example_jp": "日本茶が一番好きです。",
+    "example_fr": "Le thé japonais est ce que je préfère.",
+    "freq_rank": 471,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gatsu",
+    "jp": "月",
+    "reading": "がつ",
+    "meaning_fr": "mois (dans une date)",
+    "pos": "compteur",
+    "example_jp": "何月に日本へ行きますか。",
+    "example_fr": "En quel mois allez-vous au Japon ?",
+    "freq_rank": 473,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nen",
+    "jp": "年",
+    "reading": "ねん",
+    "meaning_fr": "année",
+    "pos": "compteur",
+    "example_jp": "日本に三年住んでいます。",
+    "example_fr": "J'habite au Japon depuis trois ans.",
+    "freq_rank": 475,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gurai",
+    "jp": "ぐらい",
+    "reading": "ぐらい",
+    "meaning_fr": "environ",
+    "pos": "particule-phrase",
+    "example_jp": "ここから十分ぐらいです。",
+    "example_fr": "C'est à environ dix minutes d'ici.",
+    "freq_rank": 477,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hanbun",
+    "jp": "半分",
+    "reading": "はんぶん",
+    "meaning_fr": "moitié",
+    "pos": "nom",
+    "example_jp": "ケーキを半分食べました。",
+    "example_fr": "J'ai mangé la moitié du gâteau.",
+    "freq_rank": 493,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hatachi",
+    "jp": "二十歳",
+    "reading": "はたち",
+    "meaning_fr": "vingt ans (âge)",
+    "pos": "nom",
+    "example_jp": "妹は来年二十歳になります。",
+    "example_fr": "Ma petite sœur aura vingt ans l'an prochain.",
+    "freq_rank": 505,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dai",
+    "jp": "台",
+    "reading": "だい",
+    "meaning_fr": "compteur pour les machines et véhicules",
+    "pos": "compteur",
+    "example_jp": "車が三台あります。",
+    "example_fr": "Il y a trois voitures.",
+    "freq_rank": 517,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shuukan",
+    "jp": "週間",
+    "reading": "しゅうかん",
+    "meaning_fr": "semaine(s) (durée)",
+    "pos": "compteur",
+    "example_jp": "日本に二週間います。",
+    "example_fr": "Je reste deux semaines au Japon.",
+    "freq_rank": 529,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kagetsu",
+    "jp": "か月",
+    "reading": "かげつ",
+    "meaning_fr": "mois (durée)",
+    "pos": "compteur",
+    "example_jp": "三か月日本語を勉強しました。",
+    "example_fr": "J'ai étudié le japonais pendant trois mois.",
+    "freq_rank": 541,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "oku-cent-millions",
+    "jp": "億",
+    "reading": "おく",
+    "meaning_fr": "cent millions",
+    "pos": "nombre",
+    "example_jp": "日本の人口は一億二千万人くらいです。",
+    "example_fr": "Le Japon compte environ cent vingt millions d'habitants.",
+    "freq_rank": 632,
+    "tags": [
+      "numbers-counters",
+      "jlpt-n4"
+    ]
+  }
+]

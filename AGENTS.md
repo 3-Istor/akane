@@ -1,14 +1,16 @@
-# App name
+# Akane (茜)
 
-<!-- Read by coding agents at the start of every session (Claude Code through
-     CLAUDE.md, Codex, Cursor, Copilot). Keep it under 150 lines, and only write
-     what an agent cannot work out by reading the repo. Fill in the three lines
-     below when the app is created. -->
+Akane is a Japanese-learning web app for one French learner (Brian), phone first. A daily session of
+about 15 minutes: spaced-repetition reviews (FSRS), then a short original story with furigana.
+Progress is counted in "mots solides" (verified words with stability of 21 days or more) and a
+forgiving weekly goal of 5 days out of 7. The UI is in French.
 
-To fill in: what this app does, for whom, and what it does not do.
+It does not call any AI model at runtime (content is prepared offline and stored as JSON in
+`backend/content/`), has no streak, no points and no leaderboard, and has no audio yet.
+Live at https://akane-akane.3istor.com, behind the company login.
 
-- Tickets: to fill in (tool, project key, URL), or `none yet`
-- Docs: to fill in (`docs/` in this repo, or the docs repository and path), or `none yet`
+- Tickets: none yet
+- Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
 A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 (Vite) frontend served by nginx, and PostgreSQL. The CNP platform

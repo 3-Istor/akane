@@ -11,12 +11,6 @@ def test_read_root():
     assert response.json()["message"] == "Bienvenue sur l'API Cloud Native Template"
 
 
-def test_read_hello():
-    response = client.get("/api/hello")
-    assert response.status_code == 200
-    assert response.json() == {"message": "Hello from FastAPI"}
-
-
 def test_database_status():
     response = client.get("/api/db/status")
     assert response.status_code == 200

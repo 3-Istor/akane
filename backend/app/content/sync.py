@@ -1,0 +1,76 @@
+import json
+import sys
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.content.schema import load_stories, load_words
+from app.models import Item, Story
+
+DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
+
+
+@dataclass
+class SyncReport:
+    words_added: int = 0
+    words_updated: int = 0
+    stories_added: int = 0
+    stories_updated: int = 0
+
+
+def _upsert(db: Session, model, existing: dict, data: dict) -> str:
+    row = existing.get(data["slug"])
+    if row is None:
+        db.add(model(**data))
+        return "added"
+    changed = False
+    for k, v in data.items():
+        if getattr(row, k) != v:
+            setattr(row, k, v)
+            changed = True
+    return "updated" if changed else "same"
+
+
+def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
+    content_dir = Path(content_dir)
+    words = load_words(content_dir / "words")
+    stories = load_stories(content_dir / "stories", {w.slug for w in words})
+    report = SyncReport()
+
+    items = {i.slug: i for i in db.scalars(select(Item))}
+    for w in words:
+        res = _upsert(db, Item, items, {**w.model_dump(), "kind": "word"})
+        if res == "added":
+            report.words_added += 1
+        elif res == "updated":
+            report.words_updated += 1
+    db.flush()
+
+    existing = {s.slug: s for s in db.scalars(select(Story))}
+    for s in stories:
+        res = _upsert(db, Story, existing, s.model_dump(exclude_none=True))
+        if res == "added":
+            report.stories_added += 1
+        elif res == "updated":
+            report.stories_updated += 1
+    db.flush()
+    return report
+
+
+def main() -> int:
+    from app.database import SessionLocal
+
+    if SessionLocal is None:
+        print("database disabled, content sync skipped")
+        return 0
+    with SessionLocal() as db:
+        report = sync(db, DEFAULT_CONTENT_DIR)
+        db.commit()
+    print(json.dumps({"event": "content_sync", **asdict(report)}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

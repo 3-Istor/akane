@@ -1,0 +1,736 @@
+[
+  {
+    "slug": "tenki",
+    "jp": "天気",
+    "reading": "てんき",
+    "meaning_fr": "temps (météo)",
+    "pos": "nom",
+    "example_jp": "今日はいい天気です。",
+    "example_fr": "Il fait beau aujourd'hui.",
+    "freq_rank": 10,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ame",
+    "jp": "雨",
+    "reading": "あめ",
+    "meaning_fr": "pluie",
+    "pos": "nom",
+    "example_jp": "雨が降っています。",
+    "example_fr": "Il pleut.",
+    "freq_rank": 21,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yuki",
+    "jp": "雪",
+    "reading": "ゆき",
+    "meaning_fr": "neige",
+    "pos": "nom",
+    "example_jp": "北海道は雪が多いです。",
+    "example_fr": "Il y a beaucoup de neige à Hokkaido.",
+    "freq_rank": 32,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "atsui",
+    "jp": "暑い",
+    "reading": "あつい",
+    "meaning_fr": "chaud (temps)",
+    "pos": "adjectif-i",
+    "example_jp": "今日はとても暑いです。",
+    "example_fr": "Il fait très chaud aujourd'hui.",
+    "freq_rank": 43,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "samui",
+    "jp": "寒い",
+    "reading": "さむい",
+    "meaning_fr": "froid (temps)",
+    "pos": "adjectif-i",
+    "example_jp": "冬は寒いです。",
+    "example_fr": "L'hiver, il fait froid.",
+    "freq_rank": 54,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yama",
+    "jp": "山",
+    "reading": "やま",
+    "meaning_fr": "montagne",
+    "pos": "nom",
+    "example_jp": "富士山は高い山です。",
+    "example_fr": "Le mont Fuji est une haute montagne.",
+    "freq_rank": 65,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kawa",
+    "jp": "川",
+    "reading": "かわ",
+    "meaning_fr": "rivière ; fleuve",
+    "pos": "nom",
+    "example_jp": "川で魚を見ました。",
+    "example_fr": "J'ai vu des poissons dans la rivière.",
+    "freq_rank": 76,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "umi",
+    "jp": "海",
+    "reading": "うみ",
+    "meaning_fr": "mer",
+    "pos": "nom",
+    "example_jp": "夏は海で泳ぎます。",
+    "example_fr": "En été, je nage dans la mer.",
+    "freq_rank": 87,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hana",
+    "jp": "花",
+    "reading": "はな",
+    "meaning_fr": "fleur",
+    "pos": "nom",
+    "example_jp": "庭に花が咲いています。",
+    "example_fr": "Des fleurs sont écloses dans le jardin.",
+    "freq_rank": 98,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ki",
+    "jp": "木",
+    "reading": "き",
+    "meaning_fr": "arbre ; bois",
+    "pos": "nom",
+    "example_jp": "大きい木があります。",
+    "example_fr": "Il y a un grand arbre.",
+    "freq_rank": 109,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "inu",
+    "jp": "犬",
+    "reading": "いぬ",
+    "meaning_fr": "chien",
+    "pos": "nom",
+    "example_jp": "犬が好きです。",
+    "example_fr": "J'aime les chiens.",
+    "freq_rank": 120,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "neko",
+    "jp": "猫",
+    "reading": "ねこ",
+    "meaning_fr": "chat",
+    "pos": "nom",
+    "example_jp": "猫が寝ています。",
+    "example_fr": "Le chat dort.",
+    "freq_rank": 130,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tori",
+    "jp": "鳥",
+    "reading": "とり",
+    "meaning_fr": "oiseau",
+    "pos": "nom",
+    "example_jp": "木に鳥がいます。",
+    "example_fr": "Il y a un oiseau dans l'arbre.",
+    "freq_rank": 140,
+    "tags": [
+      "nature-weather",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaze",
+    "jp": "風",
+    "reading": "かぜ",
+    "meaning_fr": "vent",
+    "pos": "nom",
+    "example_jp": "今日は風が強いです。",
+    "example_fr": "Il y a beaucoup de vent aujourd'hui.",
+    "freq_rank": 247,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kumo",
+    "jp": "雲",
+    "reading": "くも",
+    "meaning_fr": "nuage",
+    "pos": "nom",
+    "example_jp": "空に白い雲があります。",
+    "example_fr": "Il y a des nuages blancs dans le ciel.",
+    "freq_rank": 259,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "sora",
+    "jp": "空",
+    "reading": "そら",
+    "meaning_fr": "ciel",
+    "pos": "nom",
+    "example_jp": "夕方の空は赤いです。",
+    "example_fr": "Le ciel du soir est rouge.",
+    "freq_rank": 271,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hare",
+    "jp": "晴れ",
+    "reading": "はれ",
+    "meaning_fr": "beau temps ; ciel dégagé",
+    "pos": "nom",
+    "example_jp": "明日は晴れです。",
+    "example_fr": "Demain, il fera beau.",
+    "freq_rank": 283,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kumori",
+    "jp": "曇り",
+    "reading": "くもり",
+    "meaning_fr": "temps nuageux",
+    "pos": "nom",
+    "example_jp": "今日は曇りです。",
+    "example_fr": "Aujourd'hui, le temps est nuageux.",
+    "freq_rank": 294,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "suzushii",
+    "jp": "涼しい",
+    "reading": "すずしい",
+    "meaning_fr": "frais (agréablement)",
+    "pos": "adjectif-i",
+    "example_jp": "秋は涼しいです。",
+    "example_fr": "En automne, il fait frais.",
+    "freq_rank": 305,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "atatakai",
+    "jp": "暖かい",
+    "reading": "あたたかい",
+    "meaning_fr": "doux (temps) ; agréablement chaud",
+    "pos": "adjectif-i",
+    "example_jp": "今日は暖かいです。",
+    "example_fr": "Il fait doux aujourd'hui.",
+    "freq_rank": 316,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mizuumi",
+    "jp": "湖",
+    "reading": "みずうみ",
+    "meaning_fr": "lac",
+    "pos": "nom",
+    "example_jp": "この湖は大きいです。",
+    "example_fr": "Ce lac est grand.",
+    "freq_rank": 327,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mori",
+    "jp": "森",
+    "reading": "もり",
+    "meaning_fr": "forêt",
+    "pos": "nom",
+    "example_jp": "森の中は静かです。",
+    "example_fr": "Dans la forêt, tout est calme.",
+    "freq_rank": 338,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "jishin",
+    "jp": "地震",
+    "reading": "じしん",
+    "meaning_fr": "séisme",
+    "pos": "nom",
+    "example_jp": "昨日、地震がありました。",
+    "example_fr": "Il y a eu un séisme hier.",
+    "freq_rank": 349,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shizen",
+    "jp": "自然",
+    "reading": "しぜん",
+    "meaning_fr": "nature",
+    "pos": "nom",
+    "example_jp": "日本の自然が好きです。",
+    "example_fr": "J'aime la nature du Japon.",
+    "freq_rank": 360,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "sakura",
+    "jp": "桜",
+    "reading": "さくら",
+    "meaning_fr": "cerisier ; fleur de cerisier",
+    "pos": "nom",
+    "example_jp": "公園の桜がきれいです。",
+    "example_fr": "Les cerisiers du parc sont beaux.",
+    "freq_rank": 371,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "uma",
+    "jp": "馬",
+    "reading": "うま",
+    "meaning_fr": "cheval",
+    "pos": "nom",
+    "example_jp": "馬は速いです。",
+    "example_fr": "Les chevaux sont rapides.",
+    "freq_rank": 382,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mushi",
+    "jp": "虫",
+    "reading": "むし",
+    "meaning_fr": "insecte",
+    "pos": "nom",
+    "example_jp": "夏は虫が多いです。",
+    "example_fr": "Il y a beaucoup d'insectes en été.",
+    "freq_rank": 393,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "arashi",
+    "jp": "嵐",
+    "reading": "あらし",
+    "meaning_fr": "tempête",
+    "pos": "nom",
+    "example_jp": "今夜、嵐が来ます。",
+    "example_fr": "Une tempête arrive cette nuit.",
+    "freq_rank": 487,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "taifuu",
+    "jp": "台風",
+    "reading": "たいふう",
+    "meaning_fr": "typhon",
+    "pos": "nom",
+    "example_jp": "台風が来ます。",
+    "example_fr": "Un typhon arrive.",
+    "freq_rank": 499,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kaminari",
+    "jp": "雷",
+    "reading": "かみなり",
+    "meaning_fr": "tonnerre ; foudre",
+    "pos": "nom",
+    "example_jp": "雷が怖いです。",
+    "example_fr": "J'ai peur du tonnerre.",
+    "freq_rank": 511,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "kiri",
+    "jp": "霧",
+    "reading": "きり",
+    "meaning_fr": "brouillard",
+    "pos": "nom",
+    "example_jp": "朝は霧が多いです。",
+    "example_fr": "Il y a beaucoup de brouillard le matin.",
+    "freq_rank": 523,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "niji",
+    "jp": "虹",
+    "reading": "にじ",
+    "meaning_fr": "arc-en-ciel",
+    "pos": "nom",
+    "example_jp": "空に虹が出ています。",
+    "example_fr": "Il y a un arc-en-ciel dans le ciel.",
+    "freq_rank": 535,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "taiyou",
+    "jp": "太陽",
+    "reading": "たいよう",
+    "meaning_fr": "soleil",
+    "pos": "nom",
+    "example_jp": "太陽は明るいです。",
+    "example_fr": "Le soleil est lumineux.",
+    "freq_rank": 547,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hoshi",
+    "jp": "星",
+    "reading": "ほし",
+    "meaning_fr": "étoile",
+    "pos": "nom",
+    "example_jp": "山で星を見ました。",
+    "example_fr": "J'ai vu les étoiles à la montagne.",
+    "freq_rank": 557,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "shima",
+    "jp": "島",
+    "reading": "しま",
+    "meaning_fr": "île",
+    "pos": "nom",
+    "example_jp": "あの島に行きたいです。",
+    "example_fr": "Je veux aller sur cette île.",
+    "freq_rank": 566,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "ike",
+    "jp": "池",
+    "reading": "いけ",
+    "meaning_fr": "étang",
+    "pos": "nom",
+    "example_jp": "公園に小さい池があります。",
+    "example_fr": "Il y a un petit étang dans le parc.",
+    "freq_rank": 575,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "nami",
+    "jp": "波",
+    "reading": "なみ",
+    "meaning_fr": "vague",
+    "pos": "nom",
+    "example_jp": "今日は波が高いです。",
+    "example_fr": "Les vagues sont hautes aujourd'hui.",
+    "freq_rank": 583,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "ishi",
+    "jp": "石",
+    "reading": "いし",
+    "meaning_fr": "pierre ; caillou",
+    "pos": "nom",
+    "example_jp": "庭に大きい石があります。",
+    "example_fr": "Il y a une grosse pierre dans le jardin.",
+    "freq_rank": 590,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "keshiki",
+    "jp": "景色",
+    "reading": "けしき",
+    "meaning_fr": "paysage ; vue",
+    "pos": "nom",
+    "example_jp": "山の景色はきれいです。",
+    "example_fr": "Le paysage de montagne est beau.",
+    "freq_rank": 597,
+    "tags": [
+      "nature-weather",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kusa",
+    "jp": "草",
+    "reading": "くさ",
+    "meaning_fr": "herbe",
+    "pos": "nom",
+    "example_jp": "庭の草は長いです。",
+    "example_fr": "L'herbe du jardin est haute.",
+    "freq_rank": 604,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "ume",
+    "jp": "梅",
+    "reading": "うめ",
+    "meaning_fr": "prunier ; prune japonaise",
+    "pos": "nom",
+    "example_jp": "梅は桜より先に咲きます。",
+    "example_fr": "Les pruniers fleurissent avant les cerisiers.",
+    "freq_rank": 611,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "take",
+    "jp": "竹",
+    "reading": "たけ",
+    "meaning_fr": "bambou",
+    "pos": "nom",
+    "example_jp": "竹の森は静かです。",
+    "example_fr": "La forêt de bambous est calme.",
+    "freq_rank": 615,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "momiji",
+    "jp": "紅葉",
+    "reading": "もみじ",
+    "meaning_fr": "feuillage d'automne rouge ; érable japonais",
+    "pos": "nom",
+    "example_jp": "京都の紅葉は有名です。",
+    "example_fr": "Les feuillages d'automne de Kyoto sont célèbres.",
+    "freq_rank": 618,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "ha",
+    "jp": "葉",
+    "reading": "は",
+    "meaning_fr": "feuille",
+    "pos": "nom",
+    "example_jp": "葉が赤くなりました。",
+    "example_fr": "Les feuilles sont devenues rouges.",
+    "freq_rank": 620,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "kuma",
+    "jp": "熊",
+    "reading": "くま",
+    "meaning_fr": "ours",
+    "pos": "nom",
+    "example_jp": "山に熊がいます。",
+    "example_fr": "Il y a des ours dans la montagne.",
+    "freq_rank": 622,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "kitsune",
+    "jp": "きつね",
+    "reading": "きつね",
+    "meaning_fr": "renard",
+    "pos": "nom",
+    "example_jp": "神社にきつねの像があります。",
+    "example_fr": "Il y a une statue de renard au sanctuaire.",
+    "freq_rank": 623,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "shika",
+    "jp": "鹿",
+    "reading": "しか",
+    "meaning_fr": "cerf ; daim",
+    "pos": "nom",
+    "example_jp": "奈良に鹿がたくさんいます。",
+    "example_fr": "Il y a beaucoup de cerfs à Nara.",
+    "freq_rank": 624,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "saru",
+    "jp": "猿",
+    "reading": "さる",
+    "meaning_fr": "singe",
+    "pos": "nom",
+    "example_jp": "温泉に猿がいます。",
+    "example_fr": "Il y a des singes à la source chaude.",
+    "freq_rank": 625,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "chou",
+    "jp": "蝶",
+    "reading": "ちょう",
+    "meaning_fr": "papillon",
+    "pos": "nom",
+    "example_jp": "庭に蝶がいます。",
+    "example_fr": "Il y a un papillon dans le jardin.",
+    "freq_rank": 626,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "ushi",
+    "jp": "牛",
+    "reading": "うし",
+    "meaning_fr": "vache ; bœuf",
+    "pos": "nom",
+    "example_jp": "牛は草を食べます。",
+    "example_fr": "Les vaches mangent de l'herbe.",
+    "freq_rank": 627,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "koori",
+    "jp": "氷",
+    "reading": "こおり",
+    "meaning_fr": "glace",
+    "pos": "nom",
+    "example_jp": "冬は池に氷があります。",
+    "example_fr": "En hiver, il y a de la glace sur l'étang.",
+    "freq_rank": 628,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "taki",
+    "jp": "滝",
+    "reading": "たき",
+    "meaning_fr": "cascade",
+    "pos": "nom",
+    "example_jp": "この滝は有名です。",
+    "example_fr": "Cette cascade est célèbre.",
+    "freq_rank": 636,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "hotaru",
+    "jp": "蛍",
+    "reading": "ほたる",
+    "meaning_fr": "luciole",
+    "pos": "nom",
+    "example_jp": "夏の夜に蛍を見ました。",
+    "example_fr": "J'ai vu des lucioles par une nuit d'été.",
+    "freq_rank": 643,
+    "tags": [
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "koi",
+    "jp": "鯉",
+    "reading": "こい",
+    "meaning_fr": "carpe (koi)",
+    "pos": "nom",
+    "example_jp": "この鯉は大きくてきれいです。",
+    "example_fr": "Cette carpe est grande et belle.",
+    "freq_rank": 649,
+    "tags": [
+      "nature-weather"
+    ]
+  }
+]

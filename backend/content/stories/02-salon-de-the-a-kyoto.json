@@ -1,0 +1,529 @@
+{
+  "slug": "salon-de-the-a-kyoto",
+  "title_jp": "京都のお茶の店",
+  "title_fr": "Une boutique de thé à Kyoto",
+  "theme": "thé",
+  "level": 1,
+  "sort_order": 2,
+  "segments": [
+    {
+      "t": "日曜日",
+      "r": "にちようび",
+      "g": "dimanche"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "京都",
+      "r": "きょうと",
+      "g": "Kyoto"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "古い",
+      "r": "ふるい",
+      "g": "ancien"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "quartier"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "いらっしゃいませ",
+      "g": "bienvenue"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je vous en prie"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "personne"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "親切",
+      "r": "しんせつ",
+      "g": "gentil"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "女の人",
+      "r": "おんなのひと",
+      "g": "femme"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "煎茶",
+      "r": "せんちゃ",
+      "g": "sencha"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "好き",
+      "r": "すき",
+      "g": "aimer"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "飲みたい",
+      "r": "のみたい",
+      "g": "vouloir boire"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "女の人",
+      "r": "おんなのひと",
+      "g": "femme"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "急須",
+      "r": "きゅうす",
+      "g": "théière japonaise"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "入れます",
+      "r": "いれます",
+      "g": "préparer (le thé)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "湯のみ",
+      "r": "ゆのみ",
+      "g": "tasse à thé"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "白くて",
+      "r": "しろくて",
+      "g": "blanc"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "一口",
+      "r": "ひとくち",
+      "g": "une gorgée"
+    },
+    {
+      "t": "飲みます",
+      "r": "のみます",
+      "g": "boire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ちょっと",
+      "g": "un peu"
+    },
+    {
+      "t": "苦い",
+      "r": "にがい",
+      "g": "amer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "女の人",
+      "r": "おんなのひと",
+      "g": "femme"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "sourire"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "甘い",
+      "r": "あまい",
+      "g": "sucré"
+    },
+    {
+      "t": "お菓子",
+      "r": "おかし",
+      "g": "gâteau, douceur"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出しました",
+      "r": "だしました",
+      "g": "servir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "お菓子",
+      "r": "おかし",
+      "g": "gâteau, douceur"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "一緒に",
+      "r": "いっしょに",
+      "g": "ensemble"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je vous en prie"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "お菓子",
+      "r": "おかし",
+      "g": "gâteau, douceur"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べて",
+      "r": "たべて",
+      "g": "manger"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "もう一度",
+      "r": "もういちど",
+      "g": "encore une fois"
+    },
+    {
+      "t": "飲みます",
+      "r": "のみます",
+      "g": "boire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "あ"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "帰る",
+      "r": "かえる",
+      "g": "rentrer"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "avant"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ほうじ茶",
+      "r": "ほうじちゃ",
+      "g": "hojicha"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Dimanche, Ken et sa grand-mère sont allés à Kyoto.\nDans un vieux quartier, il y a une petite boutique de thé.\n« Bienvenue. Entrez, je vous en prie. »\nLa personne de la boutique est une femme aimable.\nGrand-mère aime le sencha. Ken a envie de boire du matcha.\nLa femme prépare le thé dans une théière japonaise. Les tasses à thé sont blanches et petites.\nKen boit une gorgée de matcha.\n« C'est un peu amer. »\nLa femme sourit et sert une douceur sucrée.\n« Avec la douceur, je vous en prie. »\nKen mange la douceur et boit encore une fois.\n« Ah, c'est bon ! »\nGrand-mère a ri, elle aussi. Avant de rentrer, ils ont aussi acheté du hojicha.",
+  "word_slugs": [
+    "nichiyoubi",
+    "obaasan",
+    "furui",
+    "machi",
+    "ocha",
+    "mise",
+    "shinsetsu",
+    "onna-no-hito",
+    "sencha",
+    "matcha",
+    "kyuusu",
+    "yunomi",
+    "nigai",
+    "amai",
+    "houjicha"
+  ]
+}

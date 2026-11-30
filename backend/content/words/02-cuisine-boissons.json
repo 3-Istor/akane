@@ -1,0 +1,889 @@
+[
+  {
+    "slug": "gohan",
+    "jp": "ご飯",
+    "reading": "ごはん",
+    "meaning_fr": "riz cuit ; repas",
+    "pos": "nom",
+    "example_jp": "毎日ご飯を食べます。",
+    "example_fr": "Je mange du riz tous les jours.",
+    "freq_rank": 2,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "asagohan",
+    "jp": "朝ご飯",
+    "reading": "あさごはん",
+    "meaning_fr": "petit-déjeuner",
+    "pos": "nom",
+    "example_jp": "朝ご飯はパンです。",
+    "example_fr": "Mon petit-déjeuner, c'est du pain.",
+    "freq_rank": 13,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hirugohan",
+    "jp": "昼ご飯",
+    "reading": "ひるごはん",
+    "meaning_fr": "déjeuner",
+    "pos": "nom",
+    "example_jp": "昼ご飯にうどんを食べます。",
+    "example_fr": "Je mange des udon au déjeuner.",
+    "freq_rank": 24,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "bangohan",
+    "jp": "晩ご飯",
+    "reading": "ばんごはん",
+    "meaning_fr": "dîner",
+    "pos": "nom",
+    "example_jp": "晩ご飯は何ですか。",
+    "example_fr": "Qu'y a-t-il pour le dîner ?",
+    "freq_rank": 35,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ryouri",
+    "jp": "料理",
+    "reading": "りょうり",
+    "meaning_fr": "cuisine ; plat",
+    "pos": "nom",
+    "example_jp": "日本の料理が好きです。",
+    "example_fr": "J'aime la cuisine japonaise.",
+    "freq_rank": 46,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "pan",
+    "jp": "パン",
+    "reading": "パン",
+    "meaning_fr": "pain",
+    "pos": "nom",
+    "example_jp": "朝、パンを食べます。",
+    "example_fr": "Le matin, je mange du pain.",
+    "freq_rank": 57,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tamago",
+    "jp": "卵",
+    "reading": "たまご",
+    "meaning_fr": "œuf",
+    "pos": "nom",
+    "example_jp": "卵を二つ使います。",
+    "example_fr": "J'utilise deux œufs.",
+    "freq_rank": 68,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "niku",
+    "jp": "肉",
+    "reading": "にく",
+    "meaning_fr": "viande",
+    "pos": "nom",
+    "example_jp": "肉は食べません。",
+    "example_fr": "Je ne mange pas de viande.",
+    "freq_rank": 79,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sakana",
+    "jp": "魚",
+    "reading": "さかな",
+    "meaning_fr": "poisson",
+    "pos": "nom",
+    "example_jp": "魚を焼きます。",
+    "example_fr": "Je fais griller du poisson.",
+    "freq_rank": 90,
+    "tags": [
+      "food-drink",
+      "jlpt-n5",
+      "nature-weather"
+    ]
+  },
+  {
+    "slug": "yasai",
+    "jp": "野菜",
+    "reading": "やさい",
+    "meaning_fr": "légume",
+    "pos": "nom",
+    "example_jp": "野菜をたくさん食べます。",
+    "example_fr": "Je mange beaucoup de légumes.",
+    "freq_rank": 101,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ramen",
+    "jp": "ラーメン",
+    "reading": "ラーメン",
+    "meaning_fr": "ramen",
+    "pos": "nom",
+    "example_jp": "昼にラーメンを食べました。",
+    "example_fr": "J'ai mangé des ramen à midi.",
+    "freq_rank": 112,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sushi",
+    "jp": "寿司",
+    "reading": "すし",
+    "meaning_fr": "sushi",
+    "pos": "nom",
+    "example_jp": "寿司を食べに行きます。",
+    "example_fr": "Je vais manger des sushi.",
+    "freq_rank": 123,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shio",
+    "jp": "塩",
+    "reading": "しお",
+    "meaning_fr": "sel",
+    "pos": "nom",
+    "example_jp": "塩を取ってください。",
+    "example_fr": "Passez-moi le sel, s'il vous plaît.",
+    "freq_rank": 133,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "satou",
+    "jp": "砂糖",
+    "reading": "さとう",
+    "meaning_fr": "sucre",
+    "pos": "nom",
+    "example_jp": "お茶に砂糖を入れません。",
+    "example_fr": "Je ne mets pas de sucre dans mon thé.",
+    "freq_rank": 143,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mizu",
+    "jp": "水",
+    "reading": "みず",
+    "meaning_fr": "eau",
+    "pos": "nom",
+    "example_jp": "水をください。",
+    "example_fr": "De l'eau, s'il vous plaît.",
+    "freq_rank": 152,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ocha",
+    "jp": "お茶",
+    "reading": "おちゃ",
+    "meaning_fr": "thé",
+    "pos": "nom",
+    "example_jp": "お茶を飲みませんか。",
+    "example_fr": "Vous prendrez du thé ?",
+    "freq_rank": 160,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "koohii",
+    "jp": "コーヒー",
+    "reading": "コーヒー",
+    "meaning_fr": "café",
+    "pos": "nom",
+    "example_jp": "コーヒーを一杯飲みます。",
+    "example_fr": "Je bois une tasse de café.",
+    "freq_rank": 168,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gyuunyuu",
+    "jp": "牛乳",
+    "reading": "ぎゅうにゅう",
+    "meaning_fr": "lait",
+    "pos": "nom",
+    "example_jp": "牛乳を飲みます。",
+    "example_fr": "Je bois du lait.",
+    "freq_rank": 175,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hashi-baguettes",
+    "jp": "箸",
+    "reading": "はし",
+    "meaning_fr": "baguettes (pour manger)",
+    "pos": "nom",
+    "example_jp": "箸を使えますか。",
+    "example_fr": "Savez-vous utiliser les baguettes ?",
+    "freq_rank": 182,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "taberu",
+    "jp": "食べる",
+    "reading": "たべる",
+    "meaning_fr": "manger",
+    "pos": "verbe",
+    "example_jp": "毎朝パンを食べます。",
+    "example_fr": "Je mange du pain tous les matins.",
+    "freq_rank": 188,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nomu",
+    "jp": "飲む",
+    "reading": "のむ",
+    "meaning_fr": "boire",
+    "pos": "verbe",
+    "example_jp": "お茶を飲みます。",
+    "example_fr": "Je bois du thé.",
+    "freq_rank": 194,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tsukuru",
+    "jp": "作る",
+    "reading": "つくる",
+    "meaning_fr": "fabriquer ; préparer (un plat)",
+    "pos": "verbe",
+    "example_jp": "晩ご飯を作ります。",
+    "example_fr": "Je prépare le dîner.",
+    "freq_rank": 200,
+    "tags": [
+      "food-drink",
+      "jlpt-n5",
+      "actions"
+    ]
+  },
+  {
+    "slug": "oishii",
+    "jp": "おいしい",
+    "reading": "おいしい",
+    "meaning_fr": "délicieux ; bon",
+    "pos": "adjectif-i",
+    "example_jp": "このお茶はおいしいです。",
+    "example_fr": "Ce thé est délicieux.",
+    "freq_rank": 206,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "onaka",
+    "jp": "お腹",
+    "reading": "おなか",
+    "meaning_fr": "ventre ; estomac",
+    "pos": "nom",
+    "example_jp": "お腹がすきました。",
+    "example_fr": "J'ai faim.",
+    "freq_rank": 212,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "itadakimasu",
+    "jp": "いただきます",
+    "reading": "いただきます",
+    "meaning_fr": "bon appétit (avant le repas)",
+    "pos": "expression",
+    "example_jp": "みんなで「いただきます」と言います。",
+    "example_fr": "Tout le monde dit « itadakimasu ».",
+    "freq_rank": 218,
+    "tags": [
+      "food-drink",
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "bentou",
+    "jp": "弁当",
+    "reading": "べんとう",
+    "meaning_fr": "panier-repas (bento)",
+    "pos": "nom",
+    "example_jp": "弁当を作りました。",
+    "example_fr": "J'ai préparé un bento.",
+    "freq_rank": 239,
+    "tags": [
+      "food-drink",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kudamono",
+    "jp": "果物",
+    "reading": "くだもの",
+    "meaning_fr": "fruit",
+    "pos": "nom",
+    "example_jp": "果物は好きですか。",
+    "example_fr": "Aimez-vous les fruits ?",
+    "freq_rank": 251,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ringo",
+    "jp": "りんご",
+    "reading": "りんご",
+    "meaning_fr": "pomme",
+    "pos": "nom",
+    "example_jp": "りんごを一つください。",
+    "example_fr": "Une pomme, s'il vous plaît.",
+    "freq_rank": 263,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "udon",
+    "jp": "うどん",
+    "reading": "うどん",
+    "meaning_fr": "udon (grosses nouilles de blé)",
+    "pos": "nom",
+    "example_jp": "温かいうどんが好きです。",
+    "example_fr": "J'aime les udon chauds.",
+    "freq_rank": 275,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "soba",
+    "jp": "そば",
+    "reading": "そば",
+    "meaning_fr": "soba (nouilles de sarrasin)",
+    "pos": "nom",
+    "example_jp": "年末にそばを食べます。",
+    "example_fr": "À la fin de l'année, on mange des soba.",
+    "freq_rank": 286,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "sashimi",
+    "jp": "刺身",
+    "reading": "さしみ",
+    "meaning_fr": "sashimi (poisson cru en tranches)",
+    "pos": "nom",
+    "example_jp": "刺身にわさびをつけます。",
+    "example_fr": "Je mets du wasabi sur le sashimi.",
+    "freq_rank": 297,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "tenpura",
+    "jp": "天ぷら",
+    "reading": "てんぷら",
+    "meaning_fr": "tempura",
+    "pos": "nom",
+    "example_jp": "天ぷらはおいしいです。",
+    "example_fr": "Les tempura sont délicieux.",
+    "freq_rank": 308,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "onigiri",
+    "jp": "おにぎり",
+    "reading": "おにぎり",
+    "meaning_fr": "boule de riz (onigiri)",
+    "pos": "nom",
+    "example_jp": "おにぎりを二つ作りました。",
+    "example_fr": "J'ai préparé deux onigiri.",
+    "freq_rank": 319,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "misoshiru",
+    "jp": "みそ汁",
+    "reading": "みそしる",
+    "meaning_fr": "soupe miso",
+    "pos": "nom",
+    "example_jp": "朝はみそ汁を飲みます。",
+    "example_fr": "Le matin, je bois de la soupe miso.",
+    "freq_rank": 330,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "shouyu",
+    "jp": "しょうゆ",
+    "reading": "しょうゆ",
+    "meaning_fr": "sauce soja",
+    "pos": "nom",
+    "example_jp": "しょうゆを少し入れます。",
+    "example_fr": "J'ajoute un peu de sauce soja.",
+    "freq_rank": 341,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "toufu",
+    "jp": "豆腐",
+    "reading": "とうふ",
+    "meaning_fr": "tofu",
+    "pos": "nom",
+    "example_jp": "豆腐は体にいいです。",
+    "example_fr": "Le tofu est bon pour la santé.",
+    "freq_rank": 352,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "koucha",
+    "jp": "紅茶",
+    "reading": "こうちゃ",
+    "meaning_fr": "thé noir",
+    "pos": "nom",
+    "example_jp": "朝は紅茶を飲みます。",
+    "example_fr": "Le matin, je bois du thé noir.",
+    "freq_rank": 363,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "biiru",
+    "jp": "ビール",
+    "reading": "ビール",
+    "meaning_fr": "bière",
+    "pos": "nom",
+    "example_jp": "ビールを二本ください。",
+    "example_fr": "Deux bières, s'il vous plaît.",
+    "freq_rank": 374,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sake",
+    "jp": "お酒",
+    "reading": "おさけ",
+    "meaning_fr": "alcool ; saké",
+    "pos": "nom",
+    "example_jp": "お酒は飲みません。",
+    "example_fr": "Je ne bois pas d'alcool.",
+    "freq_rank": 385,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "osara",
+    "jp": "お皿",
+    "reading": "おさら",
+    "meaning_fr": "assiette",
+    "pos": "nom",
+    "example_jp": "お皿を洗います。",
+    "example_fr": "Je lave les assiettes.",
+    "freq_rank": 396,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "reizouko",
+    "jp": "冷蔵庫",
+    "reading": "れいぞうこ",
+    "meaning_fr": "réfrigérateur",
+    "pos": "nom",
+    "example_jp": "卵は冷蔵庫にあります。",
+    "example_fr": "Les œufs sont dans le réfrigérateur.",
+    "freq_rank": 405,
+    "tags": [
+      "food-drink",
+      "jlpt-n4",
+      "house-objects"
+    ]
+  },
+  {
+    "slug": "kiru-couper",
+    "jp": "切る",
+    "reading": "きる",
+    "meaning_fr": "couper",
+    "pos": "verbe",
+    "example_jp": "ねぎを切ります。",
+    "example_fr": "Je coupe la ciboule.",
+    "freq_rank": 413,
+    "tags": [
+      "food-drink",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "amai",
+    "jp": "甘い",
+    "reading": "あまい",
+    "meaning_fr": "sucré",
+    "pos": "adjectif-i",
+    "example_jp": "このお菓子は甘いです。",
+    "example_fr": "Ce gâteau est sucré.",
+    "freq_rank": 421,
+    "tags": [
+      "food-drink",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "karai",
+    "jp": "辛い",
+    "reading": "からい",
+    "meaning_fr": "piquant ; épicé",
+    "pos": "adjectif-i",
+    "example_jp": "このカレーは辛いです。",
+    "example_fr": "Ce curry est épicé.",
+    "freq_rank": 429,
+    "tags": [
+      "food-drink",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "miso",
+    "jp": "みそ",
+    "reading": "みそ",
+    "meaning_fr": "miso (pâte de soja fermenté)",
+    "pos": "nom",
+    "example_jp": "みそを買いました。",
+    "example_fr": "J'ai acheté du miso.",
+    "freq_rank": 479,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "su",
+    "jp": "酢",
+    "reading": "す",
+    "meaning_fr": "vinaigre",
+    "pos": "nom",
+    "example_jp": "寿司のご飯に酢を使います。",
+    "example_fr": "On utilise du vinaigre pour le riz à sushi.",
+    "freq_rank": 491,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "nattou",
+    "jp": "納豆",
+    "reading": "なっとう",
+    "meaning_fr": "natto (soja fermenté)",
+    "pos": "nom",
+    "example_jp": "納豆は好きですか。",
+    "example_fr": "Aimez-vous le natto ?",
+    "freq_rank": 503,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "negi",
+    "jp": "ねぎ",
+    "reading": "ねぎ",
+    "meaning_fr": "poireau japonais ; ciboule",
+    "pos": "nom",
+    "example_jp": "みそ汁にねぎを入れます。",
+    "example_fr": "Je mets de la ciboule dans la soupe miso.",
+    "freq_rank": 515,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "nori",
+    "jp": "のり",
+    "reading": "のり",
+    "meaning_fr": "nori (algue séchée)",
+    "pos": "nom",
+    "example_jp": "おにぎりにのりを巻きます。",
+    "example_fr": "J'enroule du nori autour de l'onigiri.",
+    "freq_rank": 527,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "wasabi",
+    "jp": "わさび",
+    "reading": "わさび",
+    "meaning_fr": "wasabi",
+    "pos": "nom",
+    "example_jp": "わさびは辛いです。",
+    "example_fr": "Le wasabi est piquant.",
+    "freq_rank": 539,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "nihoncha",
+    "jp": "日本茶",
+    "reading": "にほんちゃ",
+    "meaning_fr": "thé japonais",
+    "pos": "nom",
+    "example_jp": "日本茶を入れます。",
+    "example_fr": "Je prépare du thé japonais.",
+    "freq_rank": 551,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "matcha",
+    "jp": "抹茶",
+    "reading": "まっちゃ",
+    "meaning_fr": "matcha (thé vert en poudre)",
+    "pos": "nom",
+    "example_jp": "抹茶のお菓子が好きです。",
+    "example_fr": "J'aime les gâteaux au matcha.",
+    "freq_rank": 560,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "chawan",
+    "jp": "茶碗",
+    "reading": "ちゃわん",
+    "meaning_fr": "bol (à riz ou à thé)",
+    "pos": "nom",
+    "example_jp": "茶碗にご飯を入れます。",
+    "example_fr": "Je mets du riz dans le bol.",
+    "freq_rank": 569,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "houchou",
+    "jp": "包丁",
+    "reading": "ほうちょう",
+    "meaning_fr": "couteau de cuisine",
+    "pos": "nom",
+    "example_jp": "包丁で野菜を切ります。",
+    "example_fr": "Je coupe les légumes avec un couteau de cuisine.",
+    "freq_rank": 577,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "nabe",
+    "jp": "鍋",
+    "reading": "なべ",
+    "meaning_fr": "marmite ; nabe (plat mijoté à table)",
+    "pos": "nom",
+    "example_jp": "鍋に水を入れます。",
+    "example_fr": "Je mets de l'eau dans la casserole.",
+    "freq_rank": 585,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "furaipan",
+    "jp": "フライパン",
+    "reading": "フライパン",
+    "meaning_fr": "poêle",
+    "pos": "nom",
+    "example_jp": "フライパンで卵を焼きます。",
+    "example_fr": "Je fais cuire un œuf à la poêle.",
+    "freq_rank": 592,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "yaku",
+    "jp": "焼く",
+    "reading": "やく",
+    "meaning_fr": "griller ; cuire au four",
+    "pos": "verbe",
+    "example_jp": "魚を焼きます。",
+    "example_fr": "Je fais griller du poisson.",
+    "freq_rank": 599,
+    "tags": [
+      "food-drink",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "nigai",
+    "jp": "苦い",
+    "reading": "にがい",
+    "meaning_fr": "amer",
+    "pos": "adjectif-i",
+    "example_jp": "このお茶は苦いです。",
+    "example_fr": "Ce thé est amer.",
+    "freq_rank": 606,
+    "tags": [
+      "food-drink",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "dashi",
+    "jp": "だし",
+    "reading": "だし",
+    "meaning_fr": "dashi (bouillon japonais)",
+    "pos": "nom",
+    "example_jp": "だしを取ります。",
+    "example_fr": "Je prépare le dashi.",
+    "freq_rank": 630,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "tsukemono",
+    "jp": "漬物",
+    "reading": "つけもの",
+    "meaning_fr": "légumes marinés (tsukemono)",
+    "pos": "nom",
+    "example_jp": "漬物とご飯が好きです。",
+    "example_fr": "J'aime le riz avec des légumes marinés.",
+    "freq_rank": 639,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "niru",
+    "jp": "煮る",
+    "reading": "にる",
+    "meaning_fr": "faire mijoter ; cuire à l'eau",
+    "pos": "verbe",
+    "example_jp": "野菜を煮ます。",
+    "example_fr": "Je fais mijoter les légumes.",
+    "freq_rank": 646,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "sencha",
+    "jp": "煎茶",
+    "reading": "せんちゃ",
+    "meaning_fr": "sencha (thé vert infusé)",
+    "pos": "nom",
+    "example_jp": "煎茶は少し渋いです。",
+    "example_fr": "Le sencha est un peu astringent.",
+    "freq_rank": 688,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "houjicha",
+    "jp": "ほうじ茶",
+    "reading": "ほうじちゃ",
+    "meaning_fr": "hojicha (thé vert torréfié)",
+    "pos": "nom",
+    "example_jp": "夜はほうじ茶を飲みます。",
+    "example_fr": "Le soir, je bois du hojicha.",
+    "freq_rank": 692,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "kyuusu",
+    "jp": "急須",
+    "reading": "きゅうす",
+    "meaning_fr": "théière japonaise",
+    "pos": "nom",
+    "example_jp": "急須でお茶を入れます。",
+    "example_fr": "Je prépare le thé dans une théière.",
+    "freq_rank": 695,
+    "tags": [
+      "food-drink"
+    ]
+  },
+  {
+    "slug": "yunomi",
+    "jp": "湯のみ",
+    "reading": "ゆのみ",
+    "meaning_fr": "tasse à thé japonaise",
+    "pos": "nom",
+    "example_jp": "湯のみが熱いです。",
+    "example_fr": "La tasse à thé est brûlante.",
+    "freq_rank": 698,
+    "tags": [
+      "food-drink"
+    ]
+  }
+]

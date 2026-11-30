@@ -1,1 +1,106 @@
-from app.database import Base  # noqa: F401
+from datetime import date, datetime, timezone
+
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sub: Mapped[str] = mapped_column(String(255), unique=True)
+    display_name: Mapped[str] = mapped_column(String(255))
+    new_per_day: Mapped[int] = mapped_column(Integer, default=8)
+    placement_done: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Item(Base):
+    __tablename__ = "items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(255), unique=True)
+    kind: Mapped[str] = mapped_column(String(32), default="word")
+    jp: Mapped[str] = mapped_column(String(255))
+    reading: Mapped[str] = mapped_column(String(255))
+    meaning_fr: Mapped[str] = mapped_column(String(255))
+    pos: Mapped[str] = mapped_column(String(64))
+    example_jp: Mapped[str | None] = mapped_column(Text, default=None)
+    example_fr: Mapped[str | None] = mapped_column(Text, default=None)
+    freq_rank: Mapped[int] = mapped_column(Integer)
+    tags: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class Card(Base):
+    __tablename__ = "cards"
+    __table_args__ = (
+        UniqueConstraint("user_id", "item_id"),
+        Index("ix_cards_user_id_due", "user_id", "due"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    item_id: Mapped[int] = mapped_column(ForeignKey("items.id"))
+    state: Mapped[int] = mapped_column(Integer)
+    step: Mapped[int | None] = mapped_column(Integer, default=None)
+    stability: Mapped[float | None] = mapped_column(default=None)
+    difficulty: Mapped[float | None] = mapped_column(default=None)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_review: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    verified: Mapped[bool] = mapped_column(default=False)
+    introduced_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class ReviewLog(Base):
+    __tablename__ = "review_logs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    card_id: Mapped[int] = mapped_column(ForeignKey("cards.id"))
+    rating: Mapped[int] = mapped_column(Integer)
+    reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    duration_ms: Mapped[int | None] = mapped_column(Integer, default=None)
+    state_before: Mapped[int | None] = mapped_column(Integer, default=None)
+    stability_after: Mapped[float]
+    due_after: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Story(Base):
+    __tablename__ = "stories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(255), unique=True)
+    title_jp: Mapped[str] = mapped_column(String(255))
+    title_fr: Mapped[str] = mapped_column(String(255))
+    theme: Mapped[str] = mapped_column(String(64))
+    level: Mapped[int] = mapped_column(Integer)
+    segments: Mapped[list] = mapped_column(JSON)
+    translation_fr: Mapped[str] = mapped_column(Text)
+    word_slugs: Mapped[list] = mapped_column(JSON, default=list)
+    sort_order: Mapped[int] = mapped_column(Integer)
+
+
+class StoryRead(Base):
+    __tablename__ = "story_reads"
+    __table_args__ = (UniqueConstraint("user_id", "story_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    story_id: Mapped[int] = mapped_column(ForeignKey("stories.id"))
+    finished_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class DayLog(Base):
+    __tablename__ = "day_logs"
+    __table_args__ = (UniqueConstraint("user_id", "day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

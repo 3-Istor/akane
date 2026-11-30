@@ -1,20 +1,16 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from prometheus_client import Counter
 
 from app import telemetry
 from app.config import get_settings
 from app.database import check_database_connection, is_database_enabled
+from app.routers import me, placement, session, stats, stories
 
 telemetry.configure_logging()
 
 settings = get_settings()
 app = FastAPI(title="Cloud Native Template API", telemetry=telemetry.configure_tracing())
 telemetry.instrument(app)
-
-# Example business metric, exposed on /metrics as app_greetings_total. Keep
-# label values to a small fixed set: never a user id, a name or a raw path.
-GREETINGS = Counter("app_greetings", "Greetings served by the API.")
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,6 +19,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(me.router)
+app.include_router(session.router)
+app.include_router(placement.router)
+app.include_router(stories.router)
+app.include_router(stats.router)
 
 
 @app.get("/")
@@ -31,23 +32,10 @@ async def root():
         "message": "Bienvenue sur l'API Cloud Native Template",
         "version": "1.0.0",
         "endpoints": {
-            "hello": "/api/hello",
             "database": "/api/db/status",
             "health": "/health",
         },
     }
-
-
-@app.get("/api/hello")
-async def say_hello():
-    GREETINGS.inc()
-    return {"message": "Hello from FastAPI"}
-
-
-@app.get("/api/hello/{name}")
-async def say_hello_to(name: str):
-    GREETINGS.inc()
-    return {"message": f"Hello {name} from FastAPI"}
 
 
 @app.get("/api/db/status")

@@ -1,0 +1,510 @@
+{
+  "slug": "un-matin-a-tokyo",
+  "title_jp": "東京の朝",
+  "title_fr": "Un matin à Tokyo",
+  "theme": "quotidien",
+  "level": 1,
+  "sort_order": 3,
+  "segments": [
+    {
+      "t": "月曜日",
+      "r": "げつようび",
+      "g": "lundi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "七時",
+      "r": "しちじ",
+      "g": "sept heures"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "起きて",
+      "r": "おきて",
+      "g": "se lever"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "すぐ",
+      "g": "tout de suite"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出ます",
+      "r": "でます",
+      "g": "sortir, quitter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "朝ご飯",
+      "r": "あさごはん",
+      "g": "petit-déjeuner"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べる",
+      "r": "たべる",
+      "g": "manger"
+    },
+    {
+      "t": "時間",
+      "r": "じかん",
+      "g": "temps"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ありません",
+      "g": "ne pas avoir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "devant"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "コンビニ",
+      "g": "supérette"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "二つ",
+      "r": "ふたつ",
+      "g": "deux"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "買います",
+      "r": "かいます",
+      "g": "acheter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "込んでいます",
+      "r": "こんでいます",
+      "g": "être bondé"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup"
+    },
+    {
+      "t": "います",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "立って",
+      "r": "たって",
+      "g": "être debout"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "窓",
+      "r": "まど",
+      "g": "fenêtre"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "東京",
+      "r": "とうきょう",
+      "g": "Tokyo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見ます",
+      "r": "みます",
+      "g": "regarder"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "お腹",
+      "r": "おなか",
+      "g": "ventre"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "鳴ります",
+      "r": "なります",
+      "g": "gargouiller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "大学",
+      "r": "だいがく",
+      "g": "université"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "近く",
+      "r": "ちかく",
+      "g": "près"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "公園",
+      "r": "こうえん",
+      "g": "parc"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ベンチ",
+      "g": "banc"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "座ります",
+      "r": "すわります",
+      "g": "s'asseoir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "やっと",
+      "g": "enfin"
+    },
+    {
+      "t": "朝ご飯",
+      "r": "あさごはん",
+      "g": "petit-déjeuner"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "一つ",
+      "r": "ひとつ",
+      "g": "un"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "鳥",
+      "r": "とり",
+      "g": "oiseau"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "鳥",
+      "r": "とり",
+      "g": "oiseau"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "じっと",
+      "g": "fixement"
+    },
+    {
+      "t": "見ています",
+      "r": "みています",
+      "g": "regarder"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "僕",
+      "r": "ぼく",
+      "g": "moi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝ご飯",
+      "r": "あさごはん",
+      "g": "petit-déjeuner"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "rire"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "二つ目",
+      "r": "ふたつめ",
+      "g": "le deuxième"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "すぐ",
+      "g": "tout de suite"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "C'est lundi matin, il est sept heures.\nKen se lève et quitte tout de suite la maison. Il n'a pas le temps de prendre son petit-déjeuner.\nAu konbini devant la gare, il achète deux onigiri et du thé.\nLe train est bondé. Il y a beaucoup de monde.\nKen, debout, regarde la ville de Tokyo par la fenêtre. Son ventre gargouille.\nDans un parc près de l'université, il s'assoit sur un banc. Enfin le petit-déjeuner.\nIl a mangé un onigiri. À ce moment-là, un oiseau est arrivé.\nL'oiseau fixe l'onigiri de Ken.\n« Ça, c'est mon petit-déjeuner. »\nKen a ri et a aussitôt mangé le deuxième.",
+  "word_slugs": [
+    "getsuyoubi",
+    "asa",
+    "okiru",
+    "sugu",
+    "asagohan",
+    "jikan",
+    "eki",
+    "konbini",
+    "onigiri",
+    "futatsu",
+    "densha",
+    "mado",
+    "kouen",
+    "tori",
+    "boku"
+  ]
+}

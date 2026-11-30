@@ -1,0 +1,869 @@
+[
+  {
+    "slug": "ookii",
+    "jp": "大きい",
+    "reading": "おおきい",
+    "meaning_fr": "grand ; gros",
+    "pos": "adjectif-i",
+    "example_jp": "この犬は大きいです。",
+    "example_fr": "Ce chien est grand.",
+    "freq_rank": 9,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "chiisai",
+    "jp": "小さい",
+    "reading": "ちいさい",
+    "meaning_fr": "petit",
+    "pos": "adjectif-i",
+    "example_jp": "小さい猫がいます。",
+    "example_fr": "Il y a un petit chat.",
+    "freq_rank": 20,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "takai",
+    "jp": "高い",
+    "reading": "たかい",
+    "meaning_fr": "haut ; cher",
+    "pos": "adjectif-i",
+    "example_jp": "この山は高いです。",
+    "example_fr": "Cette montagne est haute.",
+    "freq_rank": 31,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "atarashii",
+    "jp": "新しい",
+    "reading": "あたらしい",
+    "meaning_fr": "nouveau ; neuf",
+    "pos": "adjectif-i",
+    "example_jp": "新しい本を買いました。",
+    "example_fr": "J'ai acheté un nouveau livre.",
+    "freq_rank": 42,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "furui",
+    "jp": "古い",
+    "reading": "ふるい",
+    "meaning_fr": "vieux (chose) ; ancien",
+    "pos": "adjectif-i",
+    "example_jp": "このお寺は古いです。",
+    "example_fr": "Ce temple est ancien.",
+    "freq_rank": 53,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yasui",
+    "jp": "安い",
+    "reading": "やすい",
+    "meaning_fr": "bon marché",
+    "pos": "adjectif-i",
+    "example_jp": "この店は安いです。",
+    "example_fr": "Ce magasin est bon marché.",
+    "freq_rank": 64,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "muzukashii",
+    "jp": "難しい",
+    "reading": "むずかしい",
+    "meaning_fr": "difficile",
+    "pos": "adjectif-i",
+    "example_jp": "漢字は難しいです。",
+    "example_fr": "Les kanji sont difficiles.",
+    "freq_rank": 75,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tanoshii",
+    "jp": "楽しい",
+    "reading": "たのしい",
+    "meaning_fr": "amusant ; agréable",
+    "pos": "adjectif-i",
+    "example_jp": "旅行は楽しいです。",
+    "example_fr": "Voyager, c'est agréable.",
+    "freq_rank": 86,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ureshii",
+    "jp": "うれしい",
+    "reading": "うれしい",
+    "meaning_fr": "heureux ; content",
+    "pos": "adjectif-i",
+    "example_jp": "プレゼントをもらってうれしいです。",
+    "example_fr": "Je suis content d'avoir reçu un cadeau.",
+    "freq_rank": 97,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "omoshiroi",
+    "jp": "面白い",
+    "reading": "おもしろい",
+    "meaning_fr": "intéressant ; drôle",
+    "pos": "adjectif-i",
+    "example_jp": "この歴史の本は面白いです。",
+    "example_fr": "Ce livre d'histoire est intéressant.",
+    "freq_rank": 108,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shiroi",
+    "jp": "白い",
+    "reading": "しろい",
+    "meaning_fr": "blanc",
+    "pos": "adjectif-i",
+    "example_jp": "白い花が好きです。",
+    "example_fr": "J'aime les fleurs blanches.",
+    "freq_rank": 119,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kuroi",
+    "jp": "黒い",
+    "reading": "くろい",
+    "meaning_fr": "noir",
+    "pos": "adjectif-i",
+    "example_jp": "黒い猫がいます。",
+    "example_fr": "Il y a un chat noir.",
+    "freq_rank": 129,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "akai",
+    "jp": "赤い",
+    "reading": "あかい",
+    "meaning_fr": "rouge",
+    "pos": "adjectif-i",
+    "example_jp": "赤い傘を買いました。",
+    "example_fr": "J'ai acheté un parapluie rouge.",
+    "freq_rank": 139,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "aoi",
+    "jp": "青い",
+    "reading": "あおい",
+    "meaning_fr": "bleu",
+    "pos": "adjectif-i",
+    "example_jp": "夏の海は青いです。",
+    "example_fr": "La mer en été est bleue.",
+    "freq_rank": 149,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ii",
+    "jp": "いい",
+    "reading": "いい",
+    "meaning_fr": "bon ; bien",
+    "pos": "adjectif-i",
+    "example_jp": "それはいい考えですね。",
+    "example_fr": "C'est une bonne idée.",
+    "freq_rank": 157,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "warui",
+    "jp": "悪い",
+    "reading": "わるい",
+    "meaning_fr": "mauvais",
+    "pos": "adjectif-i",
+    "example_jp": "天気が悪いです。",
+    "example_fr": "Il fait mauvais temps.",
+    "freq_rank": 165,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kirei",
+    "jp": "きれい",
+    "reading": "きれい",
+    "meaning_fr": "joli ; propre",
+    "pos": "adjectif-na",
+    "example_jp": "この庭はきれいです。",
+    "example_fr": "Ce jardin est joli.",
+    "freq_rank": 173,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shizuka",
+    "jp": "静か",
+    "reading": "しずか",
+    "meaning_fr": "calme ; silencieux",
+    "pos": "adjectif-na",
+    "example_jp": "この町は静かです。",
+    "example_fr": "Cette ville est calme.",
+    "freq_rank": 180,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "genki",
+    "jp": "元気",
+    "reading": "げんき",
+    "meaning_fr": "en forme ; en bonne santé",
+    "pos": "adjectif-na",
+    "example_jp": "私は元気です。",
+    "example_fr": "Je vais bien.",
+    "freq_rank": 186,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yuumei",
+    "jp": "有名",
+    "reading": "ゆうめい",
+    "meaning_fr": "célèbre",
+    "pos": "adjectif-na",
+    "example_jp": "このお寺は有名です。",
+    "example_fr": "Ce temple est célèbre.",
+    "freq_rank": 192,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "daijoubu",
+    "jp": "大丈夫",
+    "reading": "だいじょうぶ",
+    "meaning_fr": "pas de souci ; ça va",
+    "pos": "adjectif-na",
+    "example_jp": "大丈夫ですか。",
+    "example_fr": "Ça va ?",
+    "freq_rank": 198,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "suki",
+    "jp": "好き",
+    "reading": "すき",
+    "meaning_fr": "aimé (X が好き : aimer X)",
+    "pos": "adjectif-na",
+    "example_jp": "お茶が好きです。",
+    "example_fr": "J'aime le thé.",
+    "freq_rank": 204,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kirai",
+    "jp": "嫌い",
+    "reading": "きらい",
+    "meaning_fr": "détesté (X が嫌い : détester X)",
+    "pos": "adjectif-na",
+    "example_jp": "虫は嫌いです。",
+    "example_fr": "Je déteste les insectes.",
+    "freq_rank": 210,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "jouzu",
+    "jp": "上手",
+    "reading": "じょうず",
+    "meaning_fr": "habile ; doué",
+    "pos": "adjectif-na",
+    "example_jp": "彼は日本語が上手です。",
+    "example_fr": "Il parle bien japonais.",
+    "freq_rank": 216,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nagai",
+    "jp": "長い",
+    "reading": "ながい",
+    "meaning_fr": "long",
+    "pos": "adjectif-i",
+    "example_jp": "この川は長いです。",
+    "example_fr": "Cette rivière est longue.",
+    "freq_rank": 246,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mijikai",
+    "jp": "短い",
+    "reading": "みじかい",
+    "meaning_fr": "court",
+    "pos": "adjectif-i",
+    "example_jp": "この鉛筆は短いです。",
+    "example_fr": "Ce crayon est court.",
+    "freq_rank": 258,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hikui",
+    "jp": "低い",
+    "reading": "ひくい",
+    "meaning_fr": "bas",
+    "pos": "adjectif-i",
+    "example_jp": "この机は低いです。",
+    "example_fr": "Ce bureau est bas.",
+    "freq_rank": 270,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hiroi",
+    "jp": "広い",
+    "reading": "ひろい",
+    "meaning_fr": "spacieux ; large",
+    "pos": "adjectif-i",
+    "example_jp": "この公園は広いです。",
+    "example_fr": "Ce parc est spacieux.",
+    "freq_rank": 282,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "omoi",
+    "jp": "重い",
+    "reading": "おもい",
+    "meaning_fr": "lourd",
+    "pos": "adjectif-i",
+    "example_jp": "この荷物は重いです。",
+    "example_fr": "Ce bagage est lourd.",
+    "freq_rank": 293,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "karui",
+    "jp": "軽い",
+    "reading": "かるい",
+    "meaning_fr": "léger",
+    "pos": "adjectif-i",
+    "example_jp": "この傘は軽いです。",
+    "example_fr": "Ce parapluie est léger.",
+    "freq_rank": 304,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tsuyoi",
+    "jp": "強い",
+    "reading": "つよい",
+    "meaning_fr": "fort ; puissant",
+    "pos": "adjectif-i",
+    "example_jp": "彼はとても強いです。",
+    "example_fr": "Il est très fort.",
+    "freq_rank": 315,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yowai",
+    "jp": "弱い",
+    "reading": "よわい",
+    "meaning_fr": "faible",
+    "pos": "adjectif-i",
+    "example_jp": "私は寒さに弱いです。",
+    "example_fr": "Je supporte mal le froid.",
+    "freq_rank": 326,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hayai",
+    "jp": "速い",
+    "reading": "はやい",
+    "meaning_fr": "rapide",
+    "pos": "adjectif-i",
+    "example_jp": "新幹線は速いです。",
+    "example_fr": "Le shinkansen est rapide.",
+    "freq_rank": 337,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "osoi",
+    "jp": "遅い",
+    "reading": "おそい",
+    "meaning_fr": "lent ; tardif",
+    "pos": "adjectif-i",
+    "example_jp": "このバスは遅いです。",
+    "example_fr": "Ce bus est lent.",
+    "freq_rank": 348,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "ooi",
+    "jp": "多い",
+    "reading": "おおい",
+    "meaning_fr": "nombreux ; en grand nombre",
+    "pos": "adjectif-i",
+    "example_jp": "京都は観光客が多いです。",
+    "example_fr": "Il y a beaucoup de touristes à Kyoto.",
+    "freq_rank": 359,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sukunai",
+    "jp": "少ない",
+    "reading": "すくない",
+    "meaning_fr": "peu nombreux ; rare",
+    "pos": "adjectif-i",
+    "example_jp": "今日は人が少ないです。",
+    "example_fr": "Il y a peu de monde aujourd'hui.",
+    "freq_rank": 370,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yasashii-facile",
+    "jp": "易しい",
+    "reading": "やさしい",
+    "meaning_fr": "facile ; simple",
+    "pos": "adjectif-i",
+    "example_jp": "この本は易しいです。",
+    "example_fr": "Ce livre est facile.",
+    "freq_rank": 381,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kanashii",
+    "jp": "悲しい",
+    "reading": "かなしい",
+    "meaning_fr": "triste",
+    "pos": "adjectif-i",
+    "example_jp": "この映画は悲しいです。",
+    "example_fr": "Ce film est triste.",
+    "freq_rank": 392,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kowai",
+    "jp": "怖い",
+    "reading": "こわい",
+    "meaning_fr": "effrayant ; qui fait peur",
+    "pos": "adjectif-i",
+    "example_jp": "地震は怖いです。",
+    "example_fr": "Les séismes font peur.",
+    "freq_rank": 403,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "nemui",
+    "jp": "眠い",
+    "reading": "ねむい",
+    "meaning_fr": "qui a sommeil ; somnolent",
+    "pos": "adjectif-i",
+    "example_jp": "今日はとても眠いです。",
+    "example_fr": "J'ai très sommeil aujourd'hui.",
+    "freq_rank": 411,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "itai",
+    "jp": "痛い",
+    "reading": "いたい",
+    "meaning_fr": "douloureux ; qui fait mal",
+    "pos": "adjectif-i",
+    "example_jp": "頭が痛いです。",
+    "example_fr": "J'ai mal à la tête.",
+    "freq_rank": 419,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kiiroi",
+    "jp": "黄色い",
+    "reading": "きいろい",
+    "meaning_fr": "jaune",
+    "pos": "adjectif-i",
+    "example_jp": "黄色い花が咲いています。",
+    "example_fr": "Des fleurs jaunes sont écloses.",
+    "freq_rank": 427,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "akarui",
+    "jp": "明るい",
+    "reading": "あかるい",
+    "meaning_fr": "lumineux ; gai",
+    "pos": "adjectif-i",
+    "example_jp": "この部屋は明るいです。",
+    "example_fr": "Cette pièce est lumineuse.",
+    "freq_rank": 435,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kurai",
+    "jp": "暗い",
+    "reading": "くらい",
+    "meaning_fr": "sombre",
+    "pos": "adjectif-i",
+    "example_jp": "夜の道は暗いです。",
+    "example_fr": "La rue est sombre la nuit.",
+    "freq_rank": 442,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kitanai",
+    "jp": "汚い",
+    "reading": "きたない",
+    "meaning_fr": "sale",
+    "pos": "adjectif-i",
+    "example_jp": "この川は汚いです。",
+    "example_fr": "Cette rivière est sale.",
+    "freq_rank": 449,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "nigiyaka",
+    "jp": "にぎやか",
+    "reading": "にぎやか",
+    "meaning_fr": "animé ; vivant",
+    "pos": "adjectif-na",
+    "example_jp": "祭りはにぎやかです。",
+    "example_fr": "La fête est animée.",
+    "freq_rank": 456,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shinsetsu",
+    "jp": "親切",
+    "reading": "しんせつ",
+    "meaning_fr": "gentil ; serviable",
+    "pos": "adjectif-na",
+    "example_jp": "日本の人は親切です。",
+    "example_fr": "Les Japonais sont serviables.",
+    "freq_rank": 461,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "benri",
+    "jp": "便利",
+    "reading": "べんり",
+    "meaning_fr": "pratique",
+    "pos": "adjectif-na",
+    "example_jp": "この辞書は便利です。",
+    "example_fr": "Ce dictionnaire est pratique.",
+    "freq_rank": 466,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "taisetsu",
+    "jp": "大切",
+    "reading": "たいせつ",
+    "meaning_fr": "important ; précieux",
+    "pos": "adjectif-na",
+    "example_jp": "家族は大切です。",
+    "example_fr": "La famille est précieuse.",
+    "freq_rank": 470,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "heta",
+    "jp": "下手",
+    "reading": "へた",
+    "meaning_fr": "maladroit ; peu doué",
+    "pos": "adjectif-na",
+    "example_jp": "私は絵が下手です。",
+    "example_fr": "Je suis nul en dessin.",
+    "freq_rank": 472,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kantan",
+    "jp": "簡単",
+    "reading": "かんたん",
+    "meaning_fr": "simple ; facile",
+    "pos": "adjectif-na",
+    "example_jp": "この漢字は簡単です。",
+    "example_fr": "Ce kanji est simple.",
+    "freq_rank": 474,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "taihen",
+    "jp": "大変",
+    "reading": "たいへん",
+    "meaning_fr": "pénible ; difficile",
+    "pos": "adjectif-na",
+    "example_jp": "毎日の勉強は大変です。",
+    "example_fr": "Étudier tous les jours est pénible.",
+    "freq_rank": 476,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "semai",
+    "jp": "狭い",
+    "reading": "せまい",
+    "meaning_fr": "étroit ; exigu",
+    "pos": "adjectif-i",
+    "example_jp": "この道は狭いです。",
+    "example_fr": "Cette rue est étroite.",
+    "freq_rank": 486,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "sabishii",
+    "jp": "寂しい",
+    "reading": "さびしい",
+    "meaning_fr": "qui se sent seul ; triste (par solitude)",
+    "pos": "adjectif-i",
+    "example_jp": "友達がいなくて寂しいです。",
+    "example_fr": "Sans mes amis, je me sens seul.",
+    "freq_rank": 498,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tsumaranai",
+    "jp": "つまらない",
+    "reading": "つまらない",
+    "meaning_fr": "ennuyeux",
+    "pos": "adjectif-i",
+    "example_jp": "この映画はつまらないです。",
+    "example_fr": "Ce film est ennuyeux.",
+    "freq_rank": 510,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hazukashii",
+    "jp": "恥ずかしい",
+    "reading": "はずかしい",
+    "meaning_fr": "gêné ; honteux",
+    "pos": "adjectif-i",
+    "example_jp": "日本語で話すのは恥ずかしいです。",
+    "example_fr": "Je suis gêné de parler en japonais.",
+    "freq_rank": 522,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "natsukashii",
+    "jp": "懐かしい",
+    "reading": "なつかしい",
+    "meaning_fr": "nostalgique ; qui rappelle de bons souvenirs",
+    "pos": "adjectif-i",
+    "example_jp": "この歌は懐かしいです。",
+    "example_fr": "Cette chanson me rappelle de bons souvenirs.",
+    "freq_rank": 534,
+    "tags": [
+      "adjectives"
+    ]
+  },
+  {
+    "slug": "fuben",
+    "jp": "不便",
+    "reading": "ふべん",
+    "meaning_fr": "peu pratique",
+    "pos": "adjectif-na",
+    "example_jp": "バスがないので不便です。",
+    "example_fr": "Il n'y a pas de bus, donc ce n'est pas pratique.",
+    "freq_rank": 546,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "suteki",
+    "jp": "素敵",
+    "reading": "すてき",
+    "meaning_fr": "magnifique ; charmant",
+    "pos": "adjectif-na",
+    "example_jp": "素敵な着物ですね。",
+    "example_fr": "Quel beau kimono !",
+    "freq_rank": 556,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tokubetsu",
+    "jp": "特別",
+    "reading": "とくべつ",
+    "meaning_fr": "spécial ; particulier",
+    "pos": "adjectif-na",
+    "example_jp": "今日は特別な日です。",
+    "example_fr": "Aujourd'hui est un jour spécial.",
+    "freq_rank": 565,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hima",
+    "jp": "暇",
+    "reading": "ひま",
+    "meaning_fr": "libre ; sans occupation",
+    "pos": "adjectif-na",
+    "example_jp": "今日は暇です。",
+    "example_fr": "Je suis libre aujourd'hui.",
+    "freq_rank": 574,
+    "tags": [
+      "adjectives",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "majime",
+    "jp": "真面目",
+    "reading": "まじめ",
+    "meaning_fr": "sérieux ; consciencieux",
+    "pos": "adjectif-na",
+    "example_jp": "彼は真面目です。",
+    "example_fr": "Il est sérieux.",
+    "freq_rank": 582,
+    "tags": [
+      "adjectives",
+      "jlpt-n4"
+    ]
+  }
+]

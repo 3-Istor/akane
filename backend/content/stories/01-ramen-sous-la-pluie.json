@@ -1,0 +1,443 @@
+{
+  "slug": "ramen-sous-la-pluie",
+  "title_jp": "雨の日のラーメン",
+  "title_fr": "Des ramen un jour de pluie",
+  "theme": "cuisine",
+  "level": 1,
+  "sort_order": 1,
+  "segments": [
+    {
+      "t": "金曜日",
+      "r": "きんようび",
+      "g": "vendredi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "外",
+      "r": "そと",
+      "g": "dehors"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "大学",
+      "r": "だいがく",
+      "g": "université"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "帰ります",
+      "r": "かえります",
+      "g": "rentrer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ありません",
+      "g": "ne pas avoir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "寒い",
+      "r": "さむい",
+      "g": "froid"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "お腹",
+      "r": "おなか",
+      "g": "ventre"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "すいた",
+      "g": "avoir faim (ventre vide)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "近く",
+      "r": "ちかく",
+      "g": "près"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit"
+    },
+    {
+      "t": "ラーメン屋",
+      "r": "ラーメンや",
+      "g": "restaurant de ramen"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "restaurant"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "入ります",
+      "r": "はいります",
+      "g": "entrer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "いらっしゃいませ",
+      "g": "bienvenue"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "味噌",
+      "r": "みそ",
+      "g": "miso"
+    },
+    {
+      "t": "ラーメン",
+      "g": "ramen"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べます",
+      "r": "たべます",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ラーメン",
+      "g": "ramen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "熱くて",
+      "r": "あつくて",
+      "g": "brûlant"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "隣",
+      "r": "となり",
+      "g": "à côté"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "男の人",
+      "r": "おとこのひと",
+      "g": "homme"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ありませんでした",
+      "g": "ne pas avoir (passé)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑います",
+      "r": "わらいます",
+      "g": "rire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "日",
+      "r": "ひ",
+      "g": "jour"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ラーメン",
+      "g": "ramen"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "一番",
+      "r": "いちばん",
+      "g": "le meilleur"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ラーメン",
+      "g": "ramen"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べて",
+      "r": "たべて",
+      "g": "manger"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "restaurant"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出ます",
+      "r": "でます",
+      "g": "sortir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "もう",
+      "g": "déjà"
+    },
+    {
+      "t": "止みました",
+      "r": "やみました",
+      "g": "s'arrêter (pluie)"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "C'est vendredi soir. Dehors, il pleut.\nKen rentre de l'université. Mais il n'a pas de parapluie.\n« Qu'il fait froid. J'ai faim. »\nPrès de la gare, il y a un petit restaurant de ramen. Ken entre dans la boutique.\n« Bienvenue ! »\nKen mange des ramen au miso. Les ramen sont brûlants et très bons.\nL'homme assis à côté n'avait pas de parapluie non plus. Ils rient tous les deux.\n« Les jours de pluie, rien de mieux que des ramen, hein. »\nAprès avoir mangé ses ramen, Ken sort du restaurant. La pluie s'est déjà arrêtée.",
+  "word_slugs": [
+    "kinyoubi",
+    "yoru",
+    "ame",
+    "daigaku",
+    "kaeru-rentrer",
+    "kasa",
+    "samui",
+    "onaka",
+    "eki",
+    "chiisai",
+    "irasshaimase",
+    "miso",
+    "ramen",
+    "tonari",
+    "ichiban"
+  ]
+}

@@ -1,0 +1,114 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.home__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border: var(--border);
+  border-radius: 50%;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.home__hello {
+  min-width: 0;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.home__session {
+  margin-right: 6px;
+  width: calc(100% - 6px);
+  min-height: 96px;
+  font-size: 24px;
+  font-family: var(--font-jp);
+}
+
+.home__session .btn__sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: center;
+}
+
+.home__invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home__invite-title {
+  font-size: 22px;
+}
+
+.home__later,
+.home__retest {
+  align-self: center;
+}
+
+.home__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.home__solid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 16px;
+}
+
+.home__hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 22px;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+}
+
+.home__solid-count {
+  font-family: var(--font-jp);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.home__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-right: 6px;
+}
+
+.home__links .btn {
+  padding: 0 var(--space-2);
+}
+
+.home__inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

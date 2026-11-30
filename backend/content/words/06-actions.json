@@ -1,0 +1,850 @@
+[
+  {
+    "slug": "iku",
+    "jp": "行く",
+    "reading": "いく",
+    "meaning_fr": "aller",
+    "pos": "verbe",
+    "example_jp": "明日、駅に行きます。",
+    "example_fr": "Demain, je vais à la gare.",
+    "freq_rank": 6,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kuru",
+    "jp": "来る",
+    "reading": "くる",
+    "meaning_fr": "venir",
+    "pos": "verbe",
+    "example_jp": "友達が家に来ます。",
+    "example_fr": "Mon ami vient chez moi.",
+    "freq_rank": 17,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaeru-rentrer",
+    "jp": "帰る",
+    "reading": "かえる",
+    "meaning_fr": "rentrer (chez soi)",
+    "pos": "verbe",
+    "example_jp": "六時に家に帰ります。",
+    "example_fr": "Je rentre à la maison à six heures.",
+    "freq_rank": 28,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "miru",
+    "jp": "見る",
+    "reading": "みる",
+    "meaning_fr": "regarder ; voir",
+    "pos": "verbe",
+    "example_jp": "毎晩、テレビを見ます。",
+    "example_fr": "Je regarde la télévision tous les soirs.",
+    "freq_rank": 39,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kiku",
+    "jp": "聞く",
+    "reading": "きく",
+    "meaning_fr": "écouter ; demander",
+    "pos": "verbe",
+    "example_jp": "音楽を聞きます。",
+    "example_fr": "J'écoute de la musique.",
+    "freq_rank": 50,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hanasu",
+    "jp": "話す",
+    "reading": "はなす",
+    "meaning_fr": "parler",
+    "pos": "verbe",
+    "example_jp": "先生と日本語で話します。",
+    "example_fr": "Je parle en japonais avec le professeur.",
+    "freq_rank": 61,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "iu",
+    "jp": "言う",
+    "reading": "いう",
+    "meaning_fr": "dire",
+    "pos": "verbe",
+    "example_jp": "もう一度言ってください。",
+    "example_fr": "Dites-le encore une fois, s'il vous plaît.",
+    "freq_rank": 72,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yomu",
+    "jp": "読む",
+    "reading": "よむ",
+    "meaning_fr": "lire",
+    "pos": "verbe",
+    "example_jp": "毎日、本を読みます。",
+    "example_fr": "Je lis un livre tous les jours.",
+    "freq_rank": 83,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaku",
+    "jp": "書く",
+    "reading": "かく",
+    "meaning_fr": "écrire",
+    "pos": "verbe",
+    "example_jp": "名前をここに書いてください。",
+    "example_fr": "Écrivez votre nom ici, s'il vous plaît.",
+    "freq_rank": 94,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kau",
+    "jp": "買う",
+    "reading": "かう",
+    "meaning_fr": "acheter",
+    "pos": "verbe",
+    "example_jp": "新しい靴を買いました。",
+    "example_fr": "J'ai acheté de nouvelles chaussures.",
+    "freq_rank": 105,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "au",
+    "jp": "会う",
+    "reading": "あう",
+    "meaning_fr": "rencontrer ; retrouver",
+    "pos": "verbe",
+    "example_jp": "友達に駅で会います。",
+    "example_fr": "Je retrouve un ami à la gare.",
+    "freq_rank": 116,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "matsu",
+    "jp": "待つ",
+    "reading": "まつ",
+    "meaning_fr": "attendre",
+    "pos": "verbe",
+    "example_jp": "ここで少し待ってください。",
+    "example_fr": "Attendez un peu ici, s'il vous plaît.",
+    "freq_rank": 127,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "motsu",
+    "jp": "持つ",
+    "reading": "もつ",
+    "meaning_fr": "tenir ; avoir sur soi",
+    "pos": "verbe",
+    "example_jp": "傘を持っていますか。",
+    "example_fr": "Avez-vous un parapluie sur vous ?",
+    "freq_rank": 137,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tsukau",
+    "jp": "使う",
+    "reading": "つかう",
+    "meaning_fr": "utiliser",
+    "pos": "verbe",
+    "example_jp": "このペンを使ってもいいですか。",
+    "example_fr": "Puis-je utiliser ce stylo ?",
+    "freq_rank": 147,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "neru",
+    "jp": "寝る",
+    "reading": "ねる",
+    "meaning_fr": "dormir ; se coucher",
+    "pos": "verbe",
+    "example_jp": "十一時に寝ます。",
+    "example_fr": "Je me couche à onze heures.",
+    "freq_rank": 156,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "okiru",
+    "jp": "起きる",
+    "reading": "おきる",
+    "meaning_fr": "se lever ; se réveiller",
+    "pos": "verbe",
+    "example_jp": "毎朝六時に起きます。",
+    "example_fr": "Je me lève à six heures tous les matins.",
+    "freq_rank": 164,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shiru",
+    "jp": "知る",
+    "reading": "しる",
+    "meaning_fr": "connaître ; savoir",
+    "pos": "verbe",
+    "example_jp": "その店を知っていますか。",
+    "example_fr": "Connaissez-vous ce magasin ?",
+    "freq_rank": 172,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "wakaru",
+    "jp": "分かる",
+    "reading": "わかる",
+    "meaning_fr": "comprendre",
+    "pos": "verbe",
+    "example_jp": "日本語が少し分かります。",
+    "example_fr": "Je comprends un peu le japonais.",
+    "freq_rank": 179,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oshieru",
+    "jp": "教える",
+    "reading": "おしえる",
+    "meaning_fr": "enseigner ; indiquer",
+    "pos": "verbe",
+    "example_jp": "道を教えてください。",
+    "example_fr": "Pouvez-vous m'indiquer le chemin ?",
+    "freq_rank": 185,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "akeru",
+    "jp": "開ける",
+    "reading": "あける",
+    "meaning_fr": "ouvrir (quelque chose)",
+    "pos": "verbe",
+    "example_jp": "窓を開けてください。",
+    "example_fr": "Ouvrez la fenêtre, s'il vous plaît.",
+    "freq_rank": 191,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shimeru",
+    "jp": "閉める",
+    "reading": "しめる",
+    "meaning_fr": "fermer (quelque chose)",
+    "pos": "verbe",
+    "example_jp": "ドアを閉めてください。",
+    "example_fr": "Fermez la porte, s'il vous plaît.",
+    "freq_rank": 197,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hairu",
+    "jp": "入る",
+    "reading": "はいる",
+    "meaning_fr": "entrer",
+    "pos": "verbe",
+    "example_jp": "部屋に入ります。",
+    "example_fr": "J'entre dans la pièce.",
+    "freq_rank": 203,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "deru",
+    "jp": "出る",
+    "reading": "でる",
+    "meaning_fr": "sortir ; partir",
+    "pos": "verbe",
+    "example_jp": "八時に家を出ます。",
+    "example_fr": "Je sors de chez moi à huit heures.",
+    "freq_rank": 209,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sumu",
+    "jp": "住む",
+    "reading": "すむ",
+    "meaning_fr": "habiter",
+    "pos": "verbe",
+    "example_jp": "パリに住んでいます。",
+    "example_fr": "J'habite à Paris.",
+    "freq_rank": 215,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "toru",
+    "jp": "取る",
+    "reading": "とる",
+    "meaning_fr": "prendre ; attraper",
+    "pos": "verbe",
+    "example_jp": "その本を取ってください。",
+    "example_fr": "Passez-moi ce livre, s'il vous plaît.",
+    "freq_rank": 243,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "aruku",
+    "jp": "歩く",
+    "reading": "あるく",
+    "meaning_fr": "marcher",
+    "pos": "verbe",
+    "example_jp": "駅まで歩きます。",
+    "example_fr": "Je marche jusqu'à la gare.",
+    "freq_rank": 255,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hashiru",
+    "jp": "走る",
+    "reading": "はしる",
+    "meaning_fr": "courir",
+    "pos": "verbe",
+    "example_jp": "公園で毎朝走ります。",
+    "example_fr": "Je cours dans le parc tous les matins.",
+    "freq_rank": 267,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "tatsu",
+    "jp": "立つ",
+    "reading": "たつ",
+    "meaning_fr": "se tenir debout ; se lever",
+    "pos": "verbe",
+    "example_jp": "入口の前に立ってください。",
+    "example_fr": "Tenez-vous devant l'entrée, s'il vous plaît.",
+    "freq_rank": 279,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "suwaru",
+    "jp": "座る",
+    "reading": "すわる",
+    "meaning_fr": "s'asseoir",
+    "pos": "verbe",
+    "example_jp": "ここに座ってもいいですか。",
+    "example_fr": "Puis-je m'asseoir ici ?",
+    "freq_rank": 290,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "yasumu",
+    "jp": "休む",
+    "reading": "やすむ",
+    "meaning_fr": "se reposer ; s'absenter",
+    "pos": "verbe",
+    "example_jp": "今日は学校を休みます。",
+    "example_fr": "Aujourd'hui, je n'irai pas à l'école.",
+    "freq_rank": 301,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "asobu",
+    "jp": "遊ぶ",
+    "reading": "あそぶ",
+    "meaning_fr": "jouer ; s'amuser",
+    "pos": "verbe",
+    "example_jp": "公園で子供が遊んでいます。",
+    "example_fr": "Les enfants jouent dans le parc.",
+    "freq_rank": 312,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "utau",
+    "jp": "歌う",
+    "reading": "うたう",
+    "meaning_fr": "chanter",
+    "pos": "verbe",
+    "example_jp": "日本の歌を歌います。",
+    "example_fr": "Je chante une chanson japonaise.",
+    "freq_rank": 323,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kangaeru",
+    "jp": "考える",
+    "reading": "かんがえる",
+    "meaning_fr": "réfléchir ; penser à",
+    "pos": "verbe",
+    "example_jp": "答えをよく考えます。",
+    "example_fr": "Je réfléchis bien à la réponse.",
+    "freq_rank": 334,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "omou",
+    "jp": "思う",
+    "reading": "おもう",
+    "meaning_fr": "penser ; trouver que",
+    "pos": "verbe",
+    "example_jp": "日本の歴史はおもしろいと思います。",
+    "example_fr": "Je trouve que l'histoire du Japon est passionnante.",
+    "freq_rank": 345,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "oboeru",
+    "jp": "覚える",
+    "reading": "おぼえる",
+    "meaning_fr": "retenir ; apprendre par cœur",
+    "pos": "verbe",
+    "example_jp": "毎日、漢字を五つ覚えます。",
+    "example_fr": "J'apprends cinq kanji par jour.",
+    "freq_rank": 356,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "wasureru",
+    "jp": "忘れる",
+    "reading": "わすれる",
+    "meaning_fr": "oublier",
+    "pos": "verbe",
+    "example_jp": "傘を電車に忘れました。",
+    "example_fr": "J'ai oublié mon parapluie dans le train.",
+    "freq_rank": 367,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hajimaru",
+    "jp": "始まる",
+    "reading": "はじまる",
+    "meaning_fr": "commencer (intransitif)",
+    "pos": "verbe",
+    "example_jp": "授業は九時に始まります。",
+    "example_fr": "Le cours commence à neuf heures.",
+    "freq_rank": 378,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "owaru",
+    "jp": "終わる",
+    "reading": "おわる",
+    "meaning_fr": "se terminer ; finir",
+    "pos": "verbe",
+    "example_jp": "仕事は五時に終わります。",
+    "example_fr": "Le travail finit à cinq heures.",
+    "freq_rank": 389,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kesu",
+    "jp": "消す",
+    "reading": "けす",
+    "meaning_fr": "éteindre ; effacer",
+    "pos": "verbe",
+    "example_jp": "電気を消します。",
+    "example_fr": "J'éteins la lumière.",
+    "freq_rank": 400,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ireru",
+    "jp": "入れる",
+    "reading": "いれる",
+    "meaning_fr": "mettre dedans ; insérer",
+    "pos": "verbe",
+    "example_jp": "かばんに本を入れます。",
+    "example_fr": "Je mets le livre dans mon sac.",
+    "freq_rank": 409,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dasu",
+    "jp": "出す",
+    "reading": "だす",
+    "meaning_fr": "sortir (quelque chose) ; envoyer",
+    "pos": "verbe",
+    "example_jp": "手紙を出しに行きます。",
+    "example_fr": "Je vais poster une lettre.",
+    "freq_rank": 417,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oku-poser",
+    "jp": "置く",
+    "reading": "おく",
+    "meaning_fr": "poser ; mettre",
+    "pos": "verbe",
+    "example_jp": "机の上に本を置きます。",
+    "example_fr": "Je pose le livre sur le bureau.",
+    "freq_rank": 425,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "arau",
+    "jp": "洗う",
+    "reading": "あらう",
+    "meaning_fr": "laver",
+    "pos": "verbe",
+    "example_jp": "手を洗います。",
+    "example_fr": "Je me lave les mains.",
+    "freq_rank": 433,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "kiru-porter",
+    "jp": "着る",
+    "reading": "きる",
+    "meaning_fr": "mettre (un vêtement du haut) ; porter",
+    "pos": "verbe",
+    "example_jp": "寒いので、コートを着ます。",
+    "example_fr": "Il fait froid, alors je mets un manteau.",
+    "freq_rank": 440,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nugu",
+    "jp": "脱ぐ",
+    "reading": "ぬぐ",
+    "meaning_fr": "enlever (un vêtement)",
+    "pos": "verbe",
+    "example_jp": "日本では家で靴を脱ぎます。",
+    "example_fr": "Au Japon, on enlève ses chaussures à la maison.",
+    "freq_rank": 447,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "ganbaru",
+    "jp": "頑張る",
+    "reading": "がんばる",
+    "meaning_fr": "faire de son mieux ; persévérer",
+    "pos": "verbe",
+    "example_jp": "試験まで頑張ります。",
+    "example_fr": "Je vais faire de mon mieux jusqu'à l'examen.",
+    "freq_rank": 454,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "uru",
+    "jp": "売る",
+    "reading": "うる",
+    "meaning_fr": "vendre",
+    "pos": "verbe",
+    "example_jp": "この店は古い本を売っています。",
+    "example_fr": "Ce magasin vend de vieux livres.",
+    "freq_rank": 483,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "warau",
+    "jp": "笑う",
+    "reading": "わらう",
+    "meaning_fr": "rire ; sourire",
+    "pos": "verbe",
+    "example_jp": "彼はよく笑います。",
+    "example_fr": "Il rit souvent.",
+    "freq_rank": 495,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "kasu",
+    "jp": "貸す",
+    "reading": "かす",
+    "meaning_fr": "prêter",
+    "pos": "verbe",
+    "example_jp": "友達に傘を貸しました。",
+    "example_fr": "J'ai prêté mon parapluie à un ami.",
+    "freq_rank": 507,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kariru",
+    "jp": "借りる",
+    "reading": "かりる",
+    "meaning_fr": "emprunter",
+    "pos": "verbe",
+    "example_jp": "友達に辞書を借ります。",
+    "example_fr": "J'emprunte un dictionnaire à un ami.",
+    "freq_rank": 519,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "kaesu",
+    "jp": "返す",
+    "reading": "かえす",
+    "meaning_fr": "rendre ; restituer",
+    "pos": "verbe",
+    "example_jp": "明日、本を返します。",
+    "example_fr": "Demain, je rends le livre.",
+    "freq_rank": 531,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "okuru",
+    "jp": "送る",
+    "reading": "おくる",
+    "meaning_fr": "envoyer ; raccompagner",
+    "pos": "verbe",
+    "example_jp": "友達に手紙を送ります。",
+    "example_fr": "J'envoie une lettre à un ami.",
+    "freq_rank": 543,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yobu",
+    "jp": "呼ぶ",
+    "reading": "よぶ",
+    "meaning_fr": "appeler ; faire venir",
+    "pos": "verbe",
+    "example_jp": "タクシーを呼びます。",
+    "example_fr": "J'appelle un taxi.",
+    "freq_rank": 553,
+    "tags": [
+      "actions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tetsudau",
+    "jp": "手伝う",
+    "reading": "てつだう",
+    "meaning_fr": "aider",
+    "pos": "verbe",
+    "example_jp": "母の仕事を手伝います。",
+    "example_fr": "J'aide ma mère dans son travail.",
+    "freq_rank": 562,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "haku",
+    "jp": "履く",
+    "reading": "はく",
+    "meaning_fr": "mettre (chaussures, pantalon, jupe) ; porter",
+    "pos": "verbe",
+    "example_jp": "毎日、この靴を履きます。",
+    "example_fr": "Je porte ces chaussures tous les jours.",
+    "freq_rank": 571,
+    "tags": [
+      "actions"
+    ]
+  },
+  {
+    "slug": "sagasu",
+    "jp": "探す",
+    "reading": "さがす",
+    "meaning_fr": "chercher",
+    "pos": "verbe",
+    "example_jp": "駅で友達を探します。",
+    "example_fr": "Je cherche mon ami à la gare.",
+    "freq_rank": 579,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mitsukeru",
+    "jp": "見つける",
+    "reading": "みつける",
+    "meaning_fr": "trouver ; découvrir",
+    "pos": "verbe",
+    "example_jp": "鍵を見つけました。",
+    "example_fr": "J'ai trouvé la clé.",
+    "freq_rank": 587,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tomaru",
+    "jp": "止まる",
+    "reading": "とまる",
+    "meaning_fr": "s'arrêter",
+    "pos": "verbe",
+    "example_jp": "電車が止まりました。",
+    "example_fr": "Le train s'est arrêté.",
+    "freq_rank": 594,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kawaru",
+    "jp": "変わる",
+    "reading": "かわる",
+    "meaning_fr": "changer (intransitif)",
+    "pos": "verbe",
+    "example_jp": "町が大きく変わりました。",
+    "example_fr": "La ville a beaucoup changé.",
+    "freq_rank": 601,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "mayou",
+    "jp": "迷う",
+    "reading": "まよう",
+    "meaning_fr": "se perdre ; hésiter",
+    "pos": "verbe",
+    "example_jp": "道に迷いました。",
+    "example_fr": "Je me suis perdu.",
+    "freq_rank": 608,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "kimeru",
+    "jp": "決める",
+    "reading": "きめる",
+    "meaning_fr": "décider ; fixer",
+    "pos": "verbe",
+    "example_jp": "旅行の日を決めましょう。",
+    "example_fr": "Fixons la date du voyage.",
+    "freq_rank": 613,
+    "tags": [
+      "actions",
+      "jlpt-n4"
+    ]
+  }
+]

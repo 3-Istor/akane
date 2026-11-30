@@ -1,0 +1,673 @@
+[
+  {
+    "slug": "ohayougozaimasu",
+    "jp": "おはようございます",
+    "reading": "おはようございます",
+    "meaning_fr": "bonjour (le matin)",
+    "pos": "expression",
+    "example_jp": "おはようございます、田中さん。",
+    "example_fr": "Bonjour, Mme Tanaka.",
+    "freq_rank": 11,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "konnichiwa",
+    "jp": "こんにちは",
+    "reading": "こんにちは",
+    "meaning_fr": "bonjour (dans la journée)",
+    "pos": "expression",
+    "example_jp": "山田さん、こんにちは。",
+    "example_fr": "Bonjour, M. Yamada.",
+    "freq_rank": 22,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "konbanwa",
+    "jp": "こんばんは",
+    "reading": "こんばんは",
+    "meaning_fr": "bonsoir",
+    "pos": "expression",
+    "freq_rank": 33,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sayounara",
+    "jp": "さようなら",
+    "reading": "さようなら",
+    "meaning_fr": "au revoir",
+    "pos": "expression",
+    "freq_rank": 44,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "oyasuminasai",
+    "jp": "おやすみなさい",
+    "reading": "おやすみなさい",
+    "meaning_fr": "bonne nuit",
+    "pos": "expression",
+    "freq_rank": 55,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "arigatougozaimasu",
+    "jp": "ありがとうございます",
+    "reading": "ありがとうございます",
+    "meaning_fr": "merci (poli)",
+    "pos": "expression",
+    "example_jp": "プレゼントをありがとうございます。",
+    "example_fr": "Merci pour le cadeau.",
+    "freq_rank": 66,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "douitashimashite",
+    "jp": "どういたしまして",
+    "reading": "どういたしまして",
+    "meaning_fr": "de rien ; je vous en prie",
+    "pos": "expression",
+    "freq_rank": 77,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sumimasen",
+    "jp": "すみません",
+    "reading": "すみません",
+    "meaning_fr": "excusez-moi ; pardon",
+    "pos": "expression",
+    "example_jp": "すみません、お寺はどこですか。",
+    "example_fr": "Excusez-moi, où est le temple ?",
+    "freq_rank": 88,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gomennasai",
+    "jp": "ごめんなさい",
+    "reading": "ごめんなさい",
+    "meaning_fr": "désolé",
+    "pos": "expression",
+    "example_jp": "遅くなって、ごめんなさい。",
+    "example_fr": "Désolé d'être en retard.",
+    "freq_rank": 99,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "onegaishimasu",
+    "jp": "お願いします",
+    "reading": "おねがいします",
+    "meaning_fr": "s'il vous plaît (pour demander)",
+    "pos": "expression",
+    "example_jp": "これをお願いします。",
+    "example_fr": "Ceci, s'il vous plaît.",
+    "freq_rank": 110,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "gochisousamadeshita",
+    "jp": "ごちそうさまでした",
+    "reading": "ごちそうさまでした",
+    "meaning_fr": "merci pour ce repas (formule après le repas)",
+    "pos": "expression",
+    "freq_rank": 121,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "ittekimasu",
+    "jp": "いってきます",
+    "reading": "いってきます",
+    "meaning_fr": "j'y vais (formule en quittant la maison)",
+    "pos": "expression",
+    "freq_rank": 131,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "itterasshai",
+    "jp": "いってらっしゃい",
+    "reading": "いってらっしゃい",
+    "meaning_fr": "à tout à l'heure (à qui part de la maison)",
+    "pos": "expression",
+    "freq_rank": 141,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tadaima",
+    "jp": "ただいま",
+    "reading": "ただいま",
+    "meaning_fr": "je suis rentré (en arrivant chez soi)",
+    "pos": "expression",
+    "freq_rank": 150,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "okaerinasai",
+    "jp": "おかえりなさい",
+    "reading": "おかえりなさい",
+    "meaning_fr": "bon retour ; bienvenue à la maison",
+    "pos": "expression",
+    "freq_rank": 158,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hajimemashite",
+    "jp": "はじめまして",
+    "reading": "はじめまして",
+    "meaning_fr": "enchanté (première rencontre)",
+    "pos": "expression",
+    "example_jp": "はじめまして、田中です。",
+    "example_fr": "Enchanté, je m'appelle Tanaka.",
+    "freq_rank": 166,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "yoroshikuonegaishimasu",
+    "jp": "よろしくお願いします",
+    "reading": "よろしくおねがいします",
+    "meaning_fr": "enchanté ; je compte sur vous",
+    "pos": "expression",
+    "example_jp": "どうぞよろしくお願いします。",
+    "example_fr": "Ravi de faire votre connaissance.",
+    "freq_rank": 174,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "douzo",
+    "jp": "どうぞ",
+    "reading": "どうぞ",
+    "meaning_fr": "je vous en prie ; servez-vous",
+    "pos": "expression",
+    "example_jp": "どうぞ、座ってください。",
+    "example_fr": "Je vous en prie, asseyez-vous.",
+    "freq_rank": 181,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "hai",
+    "jp": "はい",
+    "reading": "はい",
+    "meaning_fr": "oui",
+    "pos": "expression",
+    "example_jp": "はい、そうです。",
+    "example_fr": "Oui, c'est cela.",
+    "freq_rank": 187,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "iie",
+    "jp": "いいえ",
+    "reading": "いいえ",
+    "meaning_fr": "non",
+    "pos": "expression",
+    "example_jp": "いいえ、違います。",
+    "example_fr": "Non, ce n'est pas cela.",
+    "freq_rank": 193,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "nani",
+    "jp": "何",
+    "reading": "なに",
+    "meaning_fr": "quoi ; que",
+    "pos": "pronom",
+    "example_jp": "何を食べますか。",
+    "example_fr": "Qu'est-ce que vous mangez ?",
+    "freq_rank": 199,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "doko",
+    "jp": "どこ",
+    "reading": "どこ",
+    "meaning_fr": "où",
+    "pos": "pronom",
+    "example_jp": "お寺はどこですか。",
+    "example_fr": "Où est le temple ?",
+    "freq_rank": 205,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dou",
+    "jp": "どう",
+    "reading": "どう",
+    "meaning_fr": "comment",
+    "pos": "adverbe",
+    "example_jp": "日本はどうですか。",
+    "example_fr": "Comment trouvez-vous le Japon ?",
+    "freq_rank": 211,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "doushite",
+    "jp": "どうして",
+    "reading": "どうして",
+    "meaning_fr": "pourquoi",
+    "pos": "adverbe",
+    "example_jp": "どうして日本語を勉強していますか。",
+    "example_fr": "Pourquoi étudiez-vous le japonais ?",
+    "freq_rank": 217,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "totemo",
+    "jp": "とても",
+    "reading": "とても",
+    "meaning_fr": "très",
+    "pos": "adverbe",
+    "example_jp": "この景色はとてもきれいです。",
+    "example_fr": "Ce paysage est très beau.",
+    "freq_rank": 221,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "takusan",
+    "jp": "たくさん",
+    "reading": "たくさん",
+    "meaning_fr": "beaucoup",
+    "pos": "adverbe",
+    "example_jp": "公園に花がたくさんあります。",
+    "example_fr": "Il y a beaucoup de fleurs dans le parc.",
+    "freq_rank": 225,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sukoshi",
+    "jp": "少し",
+    "reading": "すこし",
+    "meaning_fr": "un peu",
+    "pos": "adverbe",
+    "example_jp": "日本語を少し話せます。",
+    "example_fr": "Je parle un peu japonais.",
+    "freq_rank": 228,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "chotto",
+    "jp": "ちょっと",
+    "reading": "ちょっと",
+    "meaning_fr": "un peu ; un instant",
+    "pos": "adverbe",
+    "example_jp": "ちょっと待ってください。",
+    "example_fr": "Attendez un instant, s'il vous plaît.",
+    "freq_rank": 231,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "amari",
+    "jp": "あまり",
+    "reading": "あまり",
+    "meaning_fr": "pas très ; pas beaucoup (avec la négation)",
+    "pos": "adverbe",
+    "example_jp": "あまり高くないです。",
+    "example_fr": "Ce n'est pas très cher.",
+    "freq_rank": 234,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "demo",
+    "jp": "でも",
+    "reading": "でも",
+    "meaning_fr": "mais",
+    "pos": "adverbe",
+    "example_jp": "日本語は難しいです。でも、面白いです。",
+    "example_fr": "Le japonais est difficile, mais c'est intéressant.",
+    "freq_rank": 236,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "omedetougozaimasu",
+    "jp": "おめでとうございます",
+    "reading": "おめでとうございます",
+    "meaning_fr": "félicitations",
+    "pos": "expression",
+    "example_jp": "お誕生日おめでとうございます。",
+    "example_fr": "Joyeux anniversaire !",
+    "freq_rank": 248,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "irasshaimase",
+    "jp": "いらっしゃいませ",
+    "reading": "いらっしゃいませ",
+    "meaning_fr": "bienvenue (dans un magasin)",
+    "pos": "expression",
+    "freq_rank": 260,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "shitsureishimasu",
+    "jp": "失礼します",
+    "reading": "しつれいします",
+    "meaning_fr": "excusez-moi (en entrant ou en partant)",
+    "pos": "expression",
+    "freq_rank": 272,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "dore",
+    "jp": "どれ",
+    "reading": "どれ",
+    "meaning_fr": "lequel (parmi plusieurs)",
+    "pos": "pronom",
+    "example_jp": "あなたの傘はどれですか。",
+    "example_fr": "Lequel est votre parapluie ?",
+    "freq_rank": 284,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "donna",
+    "jp": "どんな",
+    "reading": "どんな",
+    "meaning_fr": "quel genre de",
+    "pos": "expression",
+    "example_jp": "どんな音楽が好きですか。",
+    "example_fr": "Quel genre de musique aimez-vous ?",
+    "freq_rank": 295,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dochira",
+    "jp": "どちら",
+    "reading": "どちら",
+    "meaning_fr": "lequel (de deux) ; où (poli)",
+    "pos": "pronom",
+    "example_jp": "紅茶とコーヒー、どちらが好きですか。",
+    "example_fr": "Thé noir ou café, lequel préférez-vous ?",
+    "freq_rank": 306,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "motto",
+    "jp": "もっと",
+    "reading": "もっと",
+    "meaning_fr": "plus ; davantage",
+    "pos": "adverbe",
+    "example_jp": "もっとゆっくり話してください。",
+    "example_fr": "Parlez plus lentement, s'il vous plaît.",
+    "freq_rank": 317,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "isshoni",
+    "jp": "一緒に",
+    "reading": "いっしょに",
+    "meaning_fr": "ensemble",
+    "pos": "adverbe",
+    "example_jp": "一緒に行きましょう。",
+    "example_fr": "Allons-y ensemble.",
+    "freq_rank": 328,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "tabun",
+    "jp": "たぶん",
+    "reading": "たぶん",
+    "meaning_fr": "probablement",
+    "pos": "adverbe",
+    "example_jp": "明日はたぶん雨でしょう。",
+    "example_fr": "Demain, il pleuvra probablement.",
+    "freq_rank": 339,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "hontouni",
+    "jp": "本当に",
+    "reading": "ほんとうに",
+    "meaning_fr": "vraiment",
+    "pos": "adverbe",
+    "example_jp": "本当にきれいですね。",
+    "example_fr": "C'est vraiment beau.",
+    "freq_rank": 350,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "soshite",
+    "jp": "そして",
+    "reading": "そして",
+    "meaning_fr": "et puis ; et",
+    "pos": "adverbe",
+    "example_jp": "京都に行きました。そして、奈良にも行きました。",
+    "example_fr": "Je suis allé à Kyoto. Puis je suis aussi allé à Nara.",
+    "freq_rank": 361,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "dakara",
+    "jp": "だから",
+    "reading": "だから",
+    "meaning_fr": "donc ; c'est pourquoi",
+    "pos": "adverbe",
+    "example_jp": "雨です。だから、行きません。",
+    "example_fr": "Il pleut. Donc je n'y vais pas.",
+    "freq_rank": 372,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "sorekara",
+    "jp": "それから",
+    "reading": "それから",
+    "meaning_fr": "ensuite ; et après",
+    "pos": "adverbe",
+    "example_jp": "七時に起きます。それから、顔を洗います。",
+    "example_fr": "Je me lève à sept heures. Ensuite, je me lave le visage.",
+    "freq_rank": 383,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "mata",
+    "jp": "また",
+    "reading": "また",
+    "meaning_fr": "encore ; de nouveau",
+    "pos": "adverbe",
+    "example_jp": "また来てください。",
+    "example_fr": "Revenez nous voir.",
+    "freq_rank": 394,
+    "tags": [
+      "expressions",
+      "jlpt-n5"
+    ]
+  },
+  {
+    "slug": "otsukaresamadesu",
+    "jp": "お疲れ様です",
+    "reading": "おつかれさまです",
+    "meaning_fr": "merci pour votre travail ; bon courage",
+    "pos": "expression",
+    "freq_rank": 488,
+    "tags": [
+      "expressions"
+    ]
+  },
+  {
+    "slug": "odaijini",
+    "jp": "お大事に",
+    "reading": "おだいじに",
+    "meaning_fr": "prenez soin de vous (à un malade)",
+    "pos": "expression",
+    "freq_rank": 500,
+    "tags": [
+      "expressions"
+    ]
+  },
+  {
+    "slug": "kanpai",
+    "jp": "乾杯",
+    "reading": "かんぱい",
+    "meaning_fr": "santé ! (toast)",
+    "pos": "expression",
+    "example_jp": "では、乾杯しましょう。",
+    "example_fr": "Allez, trinquons.",
+    "freq_rank": 512,
+    "tags": [
+      "expressions"
+    ]
+  },
+  {
+    "slug": "kitto",
+    "jp": "きっと",
+    "reading": "きっと",
+    "meaning_fr": "sûrement ; à coup sûr",
+    "pos": "adverbe",
+    "example_jp": "きっと大丈夫です。",
+    "example_fr": "Ça ira sûrement.",
+    "freq_rank": 524,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "yappari",
+    "jp": "やっぱり",
+    "reading": "やっぱり",
+    "meaning_fr": "comme prévu ; finalement",
+    "pos": "adverbe",
+    "example_jp": "やっぱり日本が好きです。",
+    "example_fr": "Décidément, j'aime le Japon.",
+    "freq_rank": 536,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  },
+  {
+    "slug": "tokorode",
+    "jp": "ところで",
+    "reading": "ところで",
+    "meaning_fr": "au fait",
+    "pos": "adverbe",
+    "example_jp": "ところで、明日は暇ですか。",
+    "example_fr": "Au fait, êtes-vous libre demain ?",
+    "freq_rank": 548,
+    "tags": [
+      "expressions",
+      "jlpt-n4"
+    ]
+  }
+]

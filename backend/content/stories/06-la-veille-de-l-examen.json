@@ -1,0 +1,594 @@
+{
+  "slug": "la-veille-de-l-examen",
+  "title_jp": "試験の前の日",
+  "title_fr": "La veille de l'examen",
+  "theme": "quotidien",
+  "level": 2,
+  "sort_order": 6,
+  "segments": [
+    {
+      "t": "明日",
+      "r": "あした",
+      "g": "demain"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "大学",
+      "r": "だいがく",
+      "g": "université"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "歴史",
+      "r": "れきし",
+      "g": "histoire"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "試験",
+      "r": "しけん",
+      "g": "examen"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "先週",
+      "r": "せんしゅう",
+      "g": "la semaine dernière"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "毎晩",
+      "r": "まいばん",
+      "g": "tous les soirs"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "図書館",
+      "r": "としょかん",
+      "g": "bibliothèque"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "勉強しています",
+      "r": "べんきょうしています",
+      "g": "étudier"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今晩",
+      "r": "こんばん",
+      "g": "ce soir"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "勉強します",
+      "r": "べんきょうします",
+      "g": "étudier"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "江戸時代",
+      "r": "えどじだい",
+      "g": "période d'Edo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "明治",
+      "r": "めいじ",
+      "g": "ère Meiji"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "大名",
+      "r": "だいみょう",
+      "g": "daimyo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "将軍",
+      "r": "しょうぐん",
+      "g": "shogun"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "覚える",
+      "r": "おぼえる",
+      "g": "retenir"
+    },
+    {
+      "t": "こと",
+      "g": "chose"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "多い",
+      "r": "おおい",
+      "g": "nombreux"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "あ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "十一時",
+      "r": "じゅういちじ",
+      "g": "onze heures"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très"
+    },
+    {
+      "t": "眠い",
+      "r": "ねむい",
+      "g": "avoir sommeil"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "部屋",
+      "r": "へや",
+      "g": "chambre"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "熱い",
+      "r": "あつい",
+      "g": "chaud"
+    },
+    {
+      "t": "ほうじ茶",
+      "r": "ほうじちゃ",
+      "g": "hojicha"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "持っています",
+      "r": "もっています",
+      "g": "tenir, apporter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "頑張って",
+      "r": "がんばって",
+      "g": "courage"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "寝る",
+      "r": "ねる",
+      "g": "dormir"
+    },
+    {
+      "t": "こと",
+      "g": "chose"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "大切",
+      "r": "たいせつ",
+      "g": "important"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "飲んで",
+      "r": "のんで",
+      "g": "boire"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "そして",
+      "g": "puis"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "すぐ",
+      "g": "tout de suite"
+    },
+    {
+      "t": "寝ました",
+      "r": "ねました",
+      "g": "se coucher"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "次",
+      "r": "つぎ",
+      "g": "suivant"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "日",
+      "r": "ひ",
+      "g": "jour"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "試験",
+      "r": "しけん",
+      "g": "examen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "あまり",
+      "g": "pas très"
+    },
+    {
+      "t": "難しくなかった",
+      "r": "むずかしくなかった",
+      "g": "difficile (négatif passé)"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "一週間後",
+      "r": "いっしゅうかんご",
+      "g": "une semaine plus tard"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "成績",
+      "r": "せいせき",
+      "g": "résultats"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "出ました",
+      "r": "でました",
+      "g": "sortir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "合格",
+      "r": "ごうかく",
+      "g": "réussite"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ありがとう",
+      "g": "merci"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "sourire"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "じゃあ",
+      "g": "alors"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "次",
+      "r": "つぎ",
+      "g": "prochain"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "試験",
+      "r": "しけん",
+      "g": "examen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "avant"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作る",
+      "r": "つくる",
+      "g": "faire"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Demain, c'est l'examen d'histoire à l'université.\nDepuis la semaine dernière, Ken étudie tous les soirs à la bibliothèque. Ce soir, il étudie à la maison.\n« La période d'Edo, l'ère Meiji, les daimyos, les shoguns. Il y a tant de choses à retenir. »\nIl est onze heures. Ken a très sommeil.\nÀ ce moment-là, grand-mère est entrée dans sa chambre. Elle apporte du hojicha chaud et des onigiri.\n« Courage. Mais dormir, c'est important aussi. »\nKen a bu le thé et mangé les onigiri. Puis il s'est couché tout de suite.\nL'examen du lendemain n'était pas très difficile.\nUne semaine plus tard, les résultats sont tombés. Reçu !\n« Merci, grand-mère ! »\nGrand-mère a dit en souriant : « Alors, avant le prochain examen aussi, je te ferai des onigiri. »",
+  "word_slugs": [
+    "ashita",
+    "rekishi",
+    "shiken",
+    "senshuu",
+    "maiban",
+    "toshokan",
+    "benkyou",
+    "edojidai",
+    "meiji",
+    "daimyou",
+    "oboeru",
+    "nemui",
+    "ganbaru",
+    "taisetsu",
+    "goukaku"
+  ]
+}

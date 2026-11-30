@@ -1,41 +1,95 @@
-# template-app-webapp-python-fastapi-react
+# Akane (茜)
 
-## Rôle
+Akane est une appli web pour apprendre le japonais, faite pour un seul apprenant francophone (Brian), d'abord sur téléphone. Chaque jour, une session d'environ 15 minutes : des révisions planifiées par répétition espacée (FSRS), puis une courte histoire originale avec furigana. La progression se mesure en « mots solides » (mots vérifiés dont la mémorisation tient au moins 21 jours) et un objectif de 5 jours sur 7.
 
-Modèle de dépôt applicatif fullstack : backend FastAPI et frontend React/Vite, configurations locales, conteneurs et valeurs de déploiement distinctes pour les deux composants.
+Ce que l'appli n'est pas : pas de série de jours, pas de points ni de classement, pas d'appel à une IA en production (le contenu est préparé à l'avance), pas encore d'audio.
 
-## Technologies
+Adresse : https://akane-akane.3istor.com (derrière la connexion de l'entreprise).
 
-Python, FastAPI, Uvicorn, SQLAlchemy et Pydantic Settings ; JavaScript/JSX, React 19, Vite, Docker/Compose, YAML Helm et GitHub Actions. Les Dockerfiles utilisent Python 3.14 et Node.js 26.
+Elle repose sur le modèle CNP FastAPI + React (voir plus bas). Pour les décisions, la feuille de route et les licences : [docs/roadmap.md](docs/roadmap.md), [docs/decisions/](docs/decisions/), [docs/content-sources.md](docs/content-sources.md). La conception complète est dans [docs/superpowers/specs/2026-11-30-akane-design.md](docs/superpowers/specs/2026-11-30-akane-design.md).
 
-## Entrées
+## Lancer en local
 
-| Origine / destinataire | Contenu et transmission |
-| --- | --- |
-| CMP / app-templates | Sélection comme template GitHub ; lors du provisioning, `k3s-gitops-app` écrit les valeurs du projet dans la copie créée. |
-| Développeurs / environnement applicatif | Code métier, variables d’environnement et base SQLite/PostgreSQL facultative. |
+```bash
+make install            # venv backend et node_modules frontend
+make check              # tests backend, puis build frontend
+docker compose up --build
+```
 
-## Sorties et consommateurs
+Frontend sur http://localhost:3001, API sur http://localhost:8081/docs. SQLite par défaut.
 
-| Origine / destinataire | Contenu et transmission |
-| --- | --- |
-| Dépôts applicatifs / développeurs | Sources backend/frontend, Dockerfiles, CI et configurations copiés par GitHub lors de la création du dépôt. |
-| GHCR / cluster cible | Deux images, `<owner>/<repo>/frontend` et `<owner>/<repo>/backend`, construites par la CI du dépôt. |
-| K3s / Argo CD / infra-templates | `deploy/values-frontend.yaml` et `deploy/values-backend.yaml` de la copie applicative, utilisés pour rendre le chart générique. |
+## Organisation du dépôt
 
-## Documentation CNP
+```text
+backend/
+  migrate               # Alembic, puis synchronisation du contenu
+  content/              # mots et histoires en JSON
+  app/
+    routers/            # me, placement, session, stories, stats
+    services/           # srs (FSRS), session, placement, stats, days, users
+    schemas/            # modèles Pydantic des réponses
+    content/            # validation (schema.py) et chargement (sync.py)
+    security.py         # identité de l'utilisateur depuis le jeton SSO
+frontend/src/           # React (Vite)
+scripts/check_readings.py
+docs/                   # feuille de route, décisions, sources, conception, recherche
+deploy/                 # géré par la plateforme
+```
 
-[Fiche `template-app-webapp-python-fastapi-react` et workflows inter-repo](https://github.com/3-Istor/cnp-docs/blob/main/docs/04-templates/00-github-repositories-landscape.md#template-app-webapp-python-fastapi-react).
+Points d'entrée de l'API : `GET /api/me`, `PATCH /api/me/settings`, `GET` et `POST /api/placement`, `POST /api/session/start`, `POST /api/reviews`, `POST /api/session/complete`, `GET /api/stories`, `GET /api/stories/{slug}`, `POST /api/stories/{slug}/finish`, `GET /api/stats`, plus `GET /health`.
 
-## Installation & Démarrage
+## Ajouter du contenu
 
-### Prérequis
+Les fichiers sont dans `backend/content/`. Les règles complètes sont dans `backend/content/README.md`.
+
+Mots, `words/*.json` : un tableau d'objets
+
+```json
+{"slug": "iku", "jp": "行く", "reading": "いく", "meaning_fr": "aller", "pos": "verbe",
+ "example_jp": "明日、駅に行きます。", "example_fr": "Demain, je vais à la gare.",
+ "freq_rank": 6, "tags": ["actions", "jlpt-n5"]}
+```
+
+Histoires, `stories/*.json` : un objet par fichier
+
+```json
+{"slug": "ramen-sous-la-pluie", "title_jp": "...", "title_fr": "...", "theme": "cuisine",
+ "level": 1, "sort_order": 1,
+ "segments": [{"t": "金曜日", "r": "きんようび", "g": "vendredi"}, {"t": "の"}],
+ "translation_fr": "...", "word_slugs": ["iku"]}
+```
+
+`r` est la lecture (obligatoire si le segment contient un kanji), `g` la glose française au toucher. Les `word_slugs` doivent exister dans les mots.
+
+Ensuite :
+
+```bash
+(cd backend && .venv/bin/python -m pytest app/test_content.py -q)   # valide le contenu
+pip install jamdict jamdict-data
+python3 scripts/check_readings.py   # depuis la racine du dépôt; lectures contre JMdict
+```
+
+Le contenu est chargé en base par `backend/migrate` : un commit, puis une release.
+
+## Faire une release sur CNP
+
+1. Fusionner sur `main` avec la CI au vert.
+2. Poser un tag `vX.Y.Z`, depuis la CMP (https://cmp.3istor.com) ou avec l'outil `cut_release` du MCP `cnp`.
+3. La CI construit les images, puis la plateforme lance `backend/migrate` (Alembic, puis synchronisation du contenu) avant de démarrer la nouvelle version. Si la migration échoue, l'ancienne version continue de tourner.
+
+# Modèle d'origine (CNP FastAPI + React)
+
+Les sections suivantes viennent du modèle et restent valables.
+
+### Installation & Démarrage
+
+#### Prérequis
 
 - Python 3.11 ou supérieur
 - Node.js compatible avec la version de Vite du `frontend/package.json` (le Dockerfile utilise Node.js 26)
 - pip et virtualenv/venv
 
-### Backend en local
+#### Backend en local
 
 ```bash
 cd backend
@@ -45,7 +99,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### Frontend en local
+#### Frontend en local
 
 ```bash
 cd frontend
@@ -53,7 +107,7 @@ npm install
 npm run dev
 ```
 
-### Démarrage avec Docker
+#### Démarrage avec Docker
 
 ```bash
 docker compose up --build
@@ -61,7 +115,7 @@ docker compose up --build
 
 Le backend est exposé sur http://localhost:8081 et le frontend sur http://localhost:3001.
 
-### Base de données
+#### Base de données
 
 La configuration est pilotée par variables d’environnement. Le backend accepte trois modes :
 
@@ -83,7 +137,7 @@ Pour PostgreSQL avec Docker, activez le profil dédié :
 docker compose --profile postgres up --build
 ```
 
-### Migrations de base de données
+#### Migrations de base de données
 
 Le schéma est géré par [Alembic](https://alembic.sqlalchemy.org/), selon le standard de migration CNP v1. `docker compose up` applique les migrations avant de démarrer le backend, comme la plateforme le fait avant chaque release.
 
@@ -119,7 +173,7 @@ La révision qui termine un découpage, par exemple le `drop_column` de la relea
 
 Pour lancer une release, poser un tag `vX.Y.Z` sur main. La CI publie les images avec le tag `X.Y.Z`.
 
-## Structure du projet
+### Structure du projet
 
 Structure actuelle du dépôt :
 
@@ -179,7 +233,7 @@ backend/app/
 
 Règle pratique : les routes restent fines, les validations vivent dans les schémas Pydantic, et la logique métier doit sortir du router dès qu’elle devient non triviale.
 
-## Documentation interactive
+### Documentation interactive
 
 Une fois le backend démarré, ouvrez :
 
@@ -188,24 +242,24 @@ Une fois le backend démarré, ouvrez :
 
 Si vous passez par Docker Compose, l’API reste accessible via http://localhost:8081/docs et http://localhost:8081/redoc.
 
-## Observabilité
+### Observabilité
 
 Le backend arrive instrumenté (`backend/app/telemetry.py`) :
 
 - **Logs JSON** sur stdout, une ligne par événement, avec `trace_id` et `span_id` de la requête en cours. Chaque requête produit une ligne `app.request` (méthode, route, statut, durée).
-- **Métriques Prometheus** sur `GET /metrics` : `http_server_request_duration_seconds` par méthode, modèle de route (`/api/hello/{name}`, jamais le chemin brut) et statut, et `app_greetings_total`, exemple de métrique métier à recopier. `/health` et `/metrics` ne sont pas comptés.
+- **Métriques Prometheus** sur `GET /metrics` : `http_server_request_duration_seconds` par méthode, modèle de route (jamais le chemin brut) et statut. `/health` et `/metrics` ne sont pas comptés.
 - **Traces OpenTelemetry** : FastAPI, appels httpx et requêtes PostgreSQL, envoyées en OTLP/gRPC à `OTEL_EXPORTER_OTLP_ENDPOINT` (par défaut la passerelle de la plateforme). Échantillonnage parent-based, ratio `OTEL_TRACES_SAMPLER_ARG` (1.0 par défaut). `OTEL_SDK_DISABLED=true` coupe les traces ; en local, Docker Compose met `OTEL_TRACES_EXPORTER=none`.
 
 L'app ne déclare que `service.name` (`OTEL_SERVICE_NAME`) et `service.version` (`APP_VERSION`) : le collecteur ajoute lui-même le projet, le namespace et le pod.
 
-## Tests
+### Tests
 
 ```bash
 cd backend
 pytest
 ```
 
-## 🤖 Tu travailles avec une IA ?
+### 🤖 Tu travailles avec une IA ?
 
 Le dépôt contient un harnais d'agent : l'agent trouve seul les commandes, les conventions et l'usage des services de la plateforme, sans qu'on ait à les lui rappeler.
 
