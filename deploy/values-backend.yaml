@@ -56,7 +56,7 @@ db:
 migrations:
   enabled: true
   command: ["/app/migrate"]
-  backupBefore: false
+  backupBefore: true
 
 monitoring:
   enabled: true
