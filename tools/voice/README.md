@@ -1,0 +1,50 @@
+# Génération audio hors ligne (VOICEVOX / AivisSpeech)
+
+Outil de développement, hors de l'app déployée. Il lit les mots et les histoires de `backend/content/` et produit des fichiers audio japonais avec un moteur de synthèse local (VOICEVOX Engine ou AivisSpeech Engine, même API HTTP), plus un `manifest.json`.
+
+Python 3.10+, bibliothèque standard uniquement. Si `ffmpeg` est installé, les WAV sont convertis en AAC `.m4a` (64 kbit/s, mono), sinon les `.wav` sont conservés.
+
+## Étapes pour Brian
+
+1. Lancer un moteur.
+   - VOICEVOX avec le GPU (port 50021) :
+     `docker run --rm --gpus all -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:nvidia-latest`
+   - ou AivisSpeech Engine (port 10101) : voir l'installation dans le README du dépôt https://github.com/Aivis-Project/AivisSpeech-Engine (je n'indique pas de nom d'image Docker, à vérifier là-bas). Ajouter ensuite `--engine http://127.0.0.1:10101` à chaque commande.
+2. Lister les voix (nom, style, identifiant de style) :
+   `python3 tools/voice/akane_voice.py speakers`
+3. Générer des échantillons pour 4 à 6 styles candidats (6 phrases de test par style, vitesse 0.95 par défaut, `--pause` règle la pause finale) :
+   `python3 tools/voice/akane_voice.py samples --styles 3,8,14,20 --out /tmp/akane-samples`
+   Les fichiers sont dans `/tmp/akane-samples/<id-style>/01..06.m4a` (3 mots en kana, 3 phrases).
+4. Écouter, comparer, choisir un style.
+5. Lancer la génération complète, de préférence la nuit :
+   `python3 tools/voice/akane_voice.py build --style 3 --out ~/akane-audio --workers 2`
+   Options : `--only words|examples|stories`, `--limit N` (test rapide), `--speed`, `--pause`.
+
+Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoires, soit près de 1400 fichiers. Sur un RTX 5080 cela devrait se compter en dizaines de minutes à quelques heures selon le moteur ; la progression et l'ETA s'affichent tous les 25 fichiers.
+
+Reprise : relancer la même commande. Les fichiers dont le hash (texte + style + vitesse) n'a pas changé sont ignorés, le manifeste est réécrit de façon atomique. Les erreurs sont listées et comptées, le run continue, le code de sortie est 1 s'il y en a eu.
+
+## Sortie
+
+```
+DIR/manifest.json
+DIR/words/<slug>.m4a            (lecture en kana du champ reading)
+DIR/examples/<slug>.m4a         (example_jp)
+DIR/stories/<slug-histoire>/NN.m4a
+```
+
+Le manifeste contient : moteur, version, style et nom de la voix, vitesse, date, et pour chaque fichier la clé, le chemin, le texte, le sha256. Pour les histoires : `seg_start` et `seg_end` (indices inclusifs des segments couverts par la phrase), pour surligner la phrase lue. Si une phrase se termine au milieu d'un segment, deux phrases voisines peuvent partager cet indice.
+
+## Licences (à vérifier avant publication)
+
+- Chaque voix VOICEVOX a ses propres conditions d'utilisation. Elles exigent en général un crédit affiché dans l'app, du type `VOICEVOX:<nom du personnage>`. Lire la page de la voix choisie avant de publier, y compris pour l'usage commercial.
+- Les modèles AivisSpeech ont aussi chacun leur licence. Vérifier celle du modèle choisi.
+- Garder le crédit et la licence de la voix retenue dans les notes du projet.
+
+## Suite
+
+Le dossier produit n'est pas dans le dépôt. En tranche 2, il sera envoyé vers le stockage de fichiers de la plateforme et lu dans l'app à partir du manifeste.
+
+## Tests
+
+`cd /home/claude/akane && backend/.venv/bin/python -m pytest tools/voice -q` (aucun réseau, faux moteur).

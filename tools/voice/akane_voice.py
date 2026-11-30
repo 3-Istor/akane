@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""Akane offline voice generation (dev tool, not part of the deployed app).
+
+Talks to a VOICEVOX Engine or AivisSpeech Engine (same HTTP API) and writes
+audio files plus a manifest.json. Standard library only. Uses ffmpeg, when
+present, to convert WAV to AAC .m4a (64 kbit/s mono); otherwise keeps .wav.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+DEFAULT_ENGINE = "http://127.0.0.1:50021"
+DEFAULT_SPEED = 0.95
+DEFAULT_CONTENT = Path(__file__).resolve().parents[2] / "backend" / "content"
+TERMINATORS = "。！？"
+CLOSERS = "」』）)”’"
+
+SAMPLE_LINES = [
+    "たべる",
+    "おちゃ",
+    "かさ",
+    "毎朝パンを食べます。",
+    "雨の日は、ラーメンが一番ですね。",
+    "江戸時代の職人は、とても忙しかったです。",
+]
+
+
+# ---------------------------------------------------------------- HTTP
+
+def http(method: str, url: str, params: dict | None = None,
+         body: bytes | None = None, headers: dict | None = None,
+         timeout: float = 300) -> bytes:
+    """Single HTTP entry point (monkeypatched in tests)."""
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            detail = e.read()[:300].decode("utf-8", "replace")
+            raise RuntimeError(f"HTTP {e.code} on {method} {url}: {detail}") from e
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            last = e
+            time.sleep(1 + attempt)
+    raise RuntimeError(f"cannot reach engine ({url}): {last}")
+
+
+def get_json(engine: str, path: str):
+    return json.loads(http("GET", engine.rstrip("/") + path))
+
+
+def list_speakers(engine: str) -> list[dict]:
+    return get_json(engine, "/speakers")
+
+
+def engine_version(engine: str) -> str:
+    try:
+        return str(get_json(engine, "/version"))
+    except Exception as e:  # version is informative only
+        return f"unknown ({e})"
+
+
+def speaker_name_for_style(speakers: list[dict], style_id: int) -> str | None:
+    for sp in speakers:
+        for st in sp.get("styles", []):
+            if st.get("id") == style_id:
+                return f'{sp.get("name")} ({st.get("name")})'
+    return None
+
+
+# ------------------------------------------------------------ synthesis
+
+def tweak_query(query: dict, speed: float | None, pause: float | None) -> dict:
+    """Apply learner-friendly settings to an audio_query result."""
+    if speed is not None:
+        query["speedScale"] = speed
+    if pause is not None:
+        query["postPhonemeLength"] = pause
+    return query
+
+
+def synthesize_wav(engine: str, style: int, text: str,
+                   speed: float | None, pause: float | None) -> bytes:
+    base = engine.rstrip("/")
+    raw = http("POST", base + "/audio_query", params={"text": text, "speaker": style})
+    query = tweak_query(json.loads(raw), speed, pause)
+    return http("POST", base + "/synthesis", params={"speaker": style},
+                body=json.dumps(query).encode("utf-8"),
+                headers={"Content-Type": "application/json"})
+
+
+def encode_audio(wav: bytes, dest_noext: Path) -> Path:
+    """Write audio next to dest_noext (no extension). Returns the final path."""
+    dest_noext.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.which("ffmpeg"):
+        final = dest_noext.with_suffix(".m4a")
+        tmp_wav = None
+        tmp_out = final.with_name(final.name + ".part.m4a")
+        try:
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
+                f.write(wav)
+                tmp_wav = f.name
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp_wav,
+                 "-ac", "1", "-c:a", "aac", "-b:a", "64k", str(tmp_out)],
+                check=True, capture_output=True)
+            os.replace(tmp_out, final)
+        except subprocess.CalledProcessError as e:
+            raise RuntimeError("ffmpeg failed: " + e.stderr.decode("utf-8", "replace")[-300:])
+        finally:
+            if tmp_wav:
+                Path(tmp_wav).unlink(missing_ok=True)
+            tmp_out.unlink(missing_ok=True)
+        return final
+    final = dest_noext.with_suffix(".wav")
+    tmp = final.with_name(final.name + ".part")
+    tmp.write_bytes(wav)
+    os.replace(tmp, final)
+    return final
+
+
+# -------------------------------------------------------------- content
+
+def item_hash(text: str, style: int, speed: float | None, pause: float | None = None) -> str:
+    s = f"{text}\x00{style}\x00{speed}"
+    if pause is not None:
+        s += f"\x00{pause}"
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def split_story(segments: list[dict]) -> list[dict]:
+    """Split a story into sentences.
+
+    Returns [{text, seg_start, seg_end}] with inclusive segment indices.
+    A sentence ends after 。！？ (with any directly following terminators or
+    closing quotes) and at a "\\n". When a terminator sits inside a segment,
+    neighbouring sentences may share that boundary segment index.
+    """
+    chars: list[tuple[str, int]] = []
+    for idx, seg in enumerate(segments):
+        for ch in seg.get("t", ""):
+            chars.append((ch, idx))
+    out: list[dict] = []
+    cur: list[tuple[str, int]] = []
+
+    def emit():
+        nonlocal cur
+        real = [(c, k) for c, k in cur if not c.isspace()]
+        if real:
+            out.append({"text": "".join(c for c, _ in cur).strip(),
+                        "seg_start": real[0][1], "seg_end": real[-1][1]})
+        cur = []
+
+    i, n = 0, len(chars)
+    while i < n:
+        ch, idx = chars[i]
+        i += 1
+        if ch == "\n":
+            emit()
+            continue
+        cur.append((ch, idx))
+        if ch in TERMINATORS:
+            while i < n and chars[i][0] in TERMINATORS + CLOSERS:
+                cur.append(chars[i])
+                i += 1
+            emit()
+    emit()
+    return out
+
+
+def load_json_dir(d: Path) -> list:
+    items: list = []
+    for f in sorted(d.glob("*.json")):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        items.extend(data if isinstance(data, list) else [data])
+    return items
+
+
+def collect_jobs(content: Path, only: str | None) -> list[dict]:
+    """Return jobs: {key, rel (path without extension), text, extra}."""
+    jobs: list[dict] = []
+    seen: set[str] = set()
+
+    def add(job: dict):
+        if job["key"] in seen:
+            print(f"warning: duplicate key {job['key']}, skipped", file=sys.stderr)
+            return
+        seen.add(job["key"])
+        jobs.append(job)
+
+    if only in (None, "words"):
+        for w in load_json_dir(content / "words"):
+            if w.get("reading"):
+                add({"key": f"words/{w['slug']}", "rel": f"words/{w['slug']}",
+                     "text": w["reading"], "extra": {}})
+    if only in (None, "examples"):
+        for w in load_json_dir(content / "words"):
+            if w.get("example_jp"):
+                add({"key": f"examples/{w['slug']}", "rel": f"examples/{w['slug']}",
+                     "text": w["example_jp"], "extra": {}})
+    if only in (None, "stories"):
+        for st in load_json_dir(content / "stories"):
+            for n, sent in enumerate(split_story(st.get("segments", [])), 1):
+                rel = f"stories/{st['slug']}/{n:02d}"
+                add({"key": rel, "rel": rel, "text": sent["text"],
+                     "extra": {"story": st["slug"], "index": n,
+                               "seg_start": sent["seg_start"],
+                               "seg_end": sent["seg_end"]}})
+    return jobs
+
+
+# ------------------------------------------------------------- manifest
+
+def load_manifest(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def write_manifest(path: Path, manifest: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                   encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def is_up_to_date(entry: dict | None, digest: str, out: Path) -> bool:
+    return bool(entry) and entry.get("sha256") == digest and (out / entry["path"]).is_file()
+
+
+# ------------------------------------------------------------- commands
+
+def cmd_speakers(args) -> int:
+    for sp in list_speakers(args.engine):
+        for st in sp.get("styles", []):
+            print(f"{sp['name']}\t{st['name']}\t{st['id']}")
+    return 0
+
+
+def cmd_samples(args) -> int:
+    out = Path(args.out)
+    styles = [int(x) for x in args.styles.split(",") if x.strip()]
+    failed = 0
+    for sid in styles:
+        for n, text in enumerate(SAMPLE_LINES, 1):
+            try:
+                wav = synthesize_wav(args.engine, sid, text, args.speed, args.pause)
+                p = encode_audio(wav, out / str(sid) / f"{n:02d}")
+                print(f"style {sid}: {p}  {text}")
+            except Exception as e:
+                failed += 1
+                print(f"ERROR style {sid} line {n}: {e}", file=sys.stderr)
+    return 1 if failed else 0
+
+
+def fmt_eta(seconds: float) -> str:
+    seconds = int(max(0, seconds))
+    h, r = divmod(seconds, 3600)
+    return f"{h}h{r // 60:02d}m" if h else f"{r // 60}m{r % 60:02d}s"
+
+
+def cmd_build(args) -> int:
+    out = Path(args.out)
+    content = Path(args.content)
+    manifest_path = out / "manifest.json"
+    old = load_manifest(manifest_path)
+    old_files = old.get("files", {}) if old.get("style_id") == args.style else {}
+
+    speakers = []
+    try:
+        speakers = list_speakers(args.engine)
+    except Exception as e:
+        print(f"warning: cannot list speakers: {e}", file=sys.stderr)
+    manifest = {
+        "engine": args.engine,
+        "engine_version": engine_version(args.engine),
+        "style_id": args.style,
+        "speaker_name": speaker_name_for_style(speakers, args.style),
+        "speed": args.speed,
+        "pause": args.pause,
+        "created_at": old.get("created_at") if old_files else None,
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "files": dict(old_files),
+    }
+    manifest["created_at"] = manifest["created_at"] or manifest["updated_at"]
+
+    jobs = collect_jobs(content, args.only)
+    if args.limit:
+        jobs = jobs[:args.limit]
+    todo, skipped = [], 0
+    for j in jobs:
+        j["sha256"] = item_hash(j["text"], args.style, args.speed, args.pause)
+        if is_up_to_date(manifest["files"].get(j["key"]), j["sha256"], out):
+            skipped += 1
+        else:
+            todo.append(j)
+    print(f"{len(jobs)} items, {skipped} up to date, {len(todo)} to generate")
+
+    def work(j):
+        wav = synthesize_wav(args.engine, args.style, j["text"], args.speed, args.pause)
+        return j, encode_audio(wav, out / j["rel"])
+
+    done = failed = 0
+    start = time.time()
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+            futures = {ex.submit(work, j): j for j in todo}
+            for fut in as_completed(futures):
+                j = futures[fut]
+                try:
+                    _, path = fut.result()
+                    entry = {"key": j["key"], "path": path.relative_to(out).as_posix(),
+                             "text": j["text"], "sha256": j["sha256"]}
+                    entry.update(j["extra"])
+                    manifest["files"][j["key"]] = entry
+                except Exception as e:
+                    failed += 1
+                    print(f"ERROR {j['key']}: {e}", file=sys.stderr)
+                done += 1
+                if done % 25 == 0 or done == len(todo):
+                    eta = (time.time() - start) / done * (len(todo) - done)
+                    print(f"[{done}/{len(todo)}] failed={failed} ETA {fmt_eta(eta)}")
+                    write_manifest(manifest_path, manifest)
+    finally:
+        write_manifest(manifest_path, manifest)
+    print(f"done: generated={done - failed} skipped={skipped} failed={failed}")
+    return 1 if failed else 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Akane offline voice generation")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def common(sp):
+        sp.add_argument("--engine", default=DEFAULT_ENGINE,
+                        help=f"engine URL (default {DEFAULT_ENGINE}; AivisSpeech: http://127.0.0.1:10101)")
+
+    sp = sub.add_parser("speakers", help="list speakers and style ids")
+    common(sp)
+    sp.set_defaults(func=cmd_speakers)
+
+    sp = sub.add_parser("samples", help="synthesize test lines for several styles")
+    common(sp)
+    sp.add_argument("--styles", required=True, help="comma-separated style ids")
+    sp.add_argument("--out", required=True)
+    sp.add_argument("--speed", type=float, default=DEFAULT_SPEED)
+    sp.add_argument("--pause", type=float, default=None, help="postPhonemeLength (seconds)")
+    sp.set_defaults(func=cmd_samples)
+
+    sp = sub.add_parser("build", help="generate all audio and manifest.json")
+    common(sp)
+    sp.add_argument("--style", type=int, required=True)
+    sp.add_argument("--out", required=True)
+    sp.add_argument("--only", choices=["words", "examples", "stories"])
+    sp.add_argument("--limit", type=int, default=0)
+    sp.add_argument("--workers", type=int, default=2)
+    sp.add_argument("--speed", type=float, default=DEFAULT_SPEED)
+    sp.add_argument("--pause", type=float, default=None, help="postPhonemeLength (seconds)")
+    sp.add_argument("--content", default=str(DEFAULT_CONTENT))
+    sp.set_defaults(func=cmd_build)
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        print("interrupted (re-run to resume)", file=sys.stderr)
+        return 130
+    except RuntimeError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
