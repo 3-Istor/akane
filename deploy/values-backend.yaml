@@ -97,7 +97,7 @@ tracing:
   sampleRatio: "1.0"
 
 offhours:
-  enabled: true
+  enabled: false
   sleepAt: "0 1 * * *"
   wakeAt: "0 7 * * *"
   timezone: "Europe/Paris"
