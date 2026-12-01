@@ -127,11 +127,81 @@ def glow(kind):
             f'<circle cx="250" cy="516" r="70" fill="#f7c35a" opacity="{op}"/></g>')
 
 
-def scene(kind):
-    parts = list(b3.o)
+# ---- Seasons -----------------------------------------------------------------------------------
+# The matin drawing is autumn (red maple). Each season recolours the maple, the ground and the
+# cedars' lit side, and winter swaps the falling leaves for snow.
+SEASONS = ("printemps", "ete", "automne", "hiver")
+LEAF_COLS = ["#c63a22", "#e2632f", "#d9532a", "#b8301c", "#e98a3a"]
+LEAVES = {
+    "printemps": ["#f4b6c2", "#f7c9d2", "#ee9fb0", "#f9dbe2", "#e98aa0"],
+    "ete": ["#5f8f4e", "#77a45a", "#4f7d43", "#8db86a", "#6a9a52"],
+}
+SNOW = "#eef2f5"
+SNOW_SHADE = "#d6dfe8"
+WINTER_GROUND = {"#8aa06a": SNOW, "#7d9460": SNOW_SHADE, "#6c8452": "#cbd5df", "#5a7444": "#b8c4d0",
+                 "#6f8f4e": SNOW, "#d3cab9": "#e8ecef"}
+
+
+def _swap(part, table):
+    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: table.get(m.group(0).lower(), m.group(0)), part)
+
+
+def flake(x, y, r):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="#9fb0c4" stroke-width="1"/>')
+
+
+def seasonal(parts, season):
+    if season == "automne":
+        return parts
+    out = []
+    for p in parts:
+        is_branch = "M1180 40 Q1060" in p
+        is_fall = 'class="lf"' in p
+        is_cedar = "#4f7556" in p and "#2f4a3a" in p and "<rect" in p
+        is_ground = "M0 590 Q300" in p or "M0 640 Q200" in p or "#5a7444" in p or "#6f8f4e" in p and "q6 -8" in p
+        is_steps = "#d3cab9" in p and "#a39b8c" in p
+        if season in LEAVES and (is_branch or is_fall):
+            p = _swap(p, dict(zip(LEAF_COLS, LEAVES[season])))
+        elif season == "hiver":
+            if is_branch:
+                bare = p[: p.index("/>", p.index('stroke="#5a3a28"')) + 2]
+                p = bare + ('<path d="M1180 36 Q1060 56 980 106 Q930 136 880 146" fill="none" stroke="#ffffff" '
+                            'stroke-width="5" stroke-linecap="round"/><path d="M1040 72 Q1010 26 960 16" fill="none" '
+                            'stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>')
+            elif is_fall:
+                m = re.search(r'translate\((\d+) (\d+)\)"><g class="lf" style="([^"]+)"', p)
+                x, y, style = m.group(1), m.group(2), m.group(3)
+                p = (f'<g transform="translate({x} {y})"><g class="lf" style="{style}">{flake(0, 0, 6)}</g></g>'
+                     f'<g transform="translate({int(x) + 140} {int(y) - 60})"><g class="lf" style="{style};animation-delay:-3s">{flake(0, 0, 4)}</g></g>'
+                     f'<g transform="translate({int(x) - 120} {int(y) + 40})"><g class="lf" style="{style};animation-delay:-6s">{flake(0, 0, 5)}</g></g>')
+            elif is_cedar:
+                p = _swap(p, {"#4f7556": SNOW})
+            elif is_ground or is_steps:
+                p = _swap(p, WINTER_GROUND)
+        if season == "hiver" and 'class="d1"' in p:
+            out.append(SNOW_CAPS)  # just before Kon, so he sits in front of them
+        out.append(p)
+    return out
+
+
+# Snow resting on the main torii's top beam and on the two stone lanterns' roofs.
+SNOW_CAPS = (
+    '<path d="M346 158 Q450 140 560 142 Q670 140 774 158 Q770 150 760 147 Q660 132 560 134 Q460 132 360 147 Q350 150 346 158 Z" '
+    'fill="#ffffff" stroke="#0f1830" stroke-width="2"/>'
+    + "".join(
+        f'<path d="M{x - 50} {y + 8} Q{x - 30} {y - 8} {x} {y - 12} Q{x + 30} {y - 8} {x + 50} {y + 8} '
+        f'Q{x + 30} {y + 2} {x} {y + 1} Q{x - 30} {y + 2} {x - 50} {y + 8} Z" fill="#ffffff" stroke="#0f1830" stroke-width="2"/>'
+        for x, y in ((250, 470), (975, 462))
+    )
+)
+
+
+def scene(kind, season="automne"):
+    parts = seasonal(list(b3.o), season)
     unlit = b3.toro(250, 640, False) + b3.toro(975, 632, True)
     if kind == "matin":
         return "".join(parts)
+    lantern_pair = b3.toro(250, 640, False) + b3.toro(975, 632, True)
     out = []
     for i, p in enumerate(parts):
         if i == 0:
@@ -146,7 +216,7 @@ def scene(kind):
         if i == 4:
             out.append(birds(kind))
             continue
-        if p == unlit and kind in ("soir", "nuit"):
+        if p == unlit and kind in ("soir", "nuit") and p == lantern_pair:
             p = b3.toro(250, 640, True) + b3.toro(975, 632, True)
             out.append(grade(p, kind) + glow(kind))
             continue
@@ -161,9 +231,43 @@ LABELS = {
     "nuit": "Le sanctuaire la nuit sous la lune, lanternes allumées, Kon assis sur les marches",
 }
 
+SEASON_LABELS = {
+    "printemps": "au printemps, cerisiers en fleurs",
+    "ete": "en été, érable vert",
+    "automne": "en automne, érable rouge",
+    "hiver": "en hiver, sous la neige",
+}
+
 if __name__ == "__main__":
     import os
-    for kind in ("matin", "jour", "soir", "nuit"):
-        name = f"scene-{kind}.svg"
-        export.build(name, kind, scene(kind), "0 0 1180 820", LABELS[kind])
-        print(name, os.path.getsize(os.path.join(export.OUT, name)))
+    for season in SEASONS:
+        for kind in ("matin", "jour", "soir", "nuit"):
+            # Autumn keeps the original file names (scene-matin.svg...).
+            name = f"scene-{kind}.svg" if season == "automne" else f"scene-{season}-{kind}.svg"
+            short = kind if season == "automne" else f"{season[:3]}{kind}"
+            label = f"{LABELS[kind]}, {SEASON_LABELS[season]}"
+            if season == "automne":
+                label = LABELS[kind]
+            export.build(name, short, scene(kind, season), "0 0 1180 820", label)
+            print(name, os.path.getsize(os.path.join(export.OUT, name)))
+
+
+def export_story_scenes():
+    """Story backdrops, one per theme drawn so far (the kitchen for cooking)."""
+    import os
+
+    import b4
+
+    name = "scene-cuisine.svg"
+    export.build(
+        name,
+        "cuisine",
+        "".join(b4.o),
+        "0 0 1180 820",
+        "La cuisine de la grand-mère : fenêtre sur les toits, étagères de pots, la grand-mère tanuki louche à la main et Kon près d'une marmite fumante",
+    )
+    print(name, os.path.getsize(os.path.join(export.OUT, name)))
+
+
+if __name__ == "__main__":
+    export_story_scenes()

@@ -12,6 +12,21 @@ export function daypart(date = new Date()) {
   return 'nuit'
 }
 
+// Seasons by month: printemps March-May, été June-August, automne September-November, hiver
+// December-February. The shrine's maple, ground and weather follow them.
+export function season(date = new Date()) {
+  const m = date.getMonth() + 1
+  if (m >= 3 && m <= 5) return 'printemps'
+  if (m >= 6 && m <= 8) return 'ete'
+  if (m >= 9 && m <= 11) return 'automne'
+  return 'hiver'
+}
+
+// The illustration for a season and a time of day (autumn keeps the original names).
+export function sceneName(seasonName, part) {
+  return seasonName === 'automne' ? `scene-${part}` : `scene-${seasonName}-${part}`
+}
+
 // What Kon's shrine says when you arrive. `jp` is read aloud in kana, `fr` is its meaning.
 export const GREETINGS = {
   matin: { jp: 'おはよう', fr: 'Bonjour (le matin)' },
@@ -119,4 +134,11 @@ export function companionForTheme(theme) {
 export function companionsMet(stories = []) {
   const readThemes = new Set(stories.filter((s) => s.read).map((s) => s.theme))
   return COMPANIONS.map((c) => ({ ...c, met: c.id === 'kon' || c.themes.some((t) => readThemes.has(t)) }))
+}
+
+// Backdrops drawn for story themes so far. More come with the Edo workshop and the tea room.
+const STORY_SCENES = { cuisine: 'scene-cuisine' }
+
+export function storyScene(theme) {
+  return STORY_SCENES[theme] ?? null
 }

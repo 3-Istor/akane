@@ -3,7 +3,7 @@ import { finishStory, getStory, logLookup } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
-import { companionForTheme } from '../lib/universe.js'
+import { companionForTheme, storyScene } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
@@ -345,6 +345,10 @@ export default function Story({ slug }) {
           </button>
         )}
       </header>
+
+      {story && phase === 'reading' && storyScene(story.theme) && (
+        <Art name={storyScene(story.theme)} viewBox="60 150 1060 560" className="story__scene" decorative />
+      )}
 
       <Banner
         action={

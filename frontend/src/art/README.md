@@ -21,7 +21,8 @@ SVG autonomes, prêts à intégrer en ligne (`<svg>` inline) ou en `<img>`. Ils 
 | `kon-again.svg` | Réaction à revoir (tête penchée, bulle) | 11.9 Ko | `10 16 232 266` | `akane-kon-again-blink`, `akane-kon-again-breathe`, `akane-kon-again-ear`, `akane-kon-again-tail`, `akane-kon-again-tilt` |
 | `kon-stamp.svg` | Réaction mot solide (tampon 覚) | 12.4 Ko | `10 16 232 266` | `akane-kon-stamp-breathe`, `akane-kon-stamp-ear`, `akane-kon-stamp-ink`, `akane-kon-stamp-stamp`, `akane-kon-stamp-tail` |
 | `kon-done.svg` | Réaction session finie (thé fumant) | 10.6 Ko | `10 16 232 266` | `akane-kon-done-breathe`, `akane-kon-done-ear`, `akane-kon-done-steam`, `akane-kon-done-tail` |
-| `scene-matin.svg`, `scene-jour.svg`, `scene-soir.svg`, `scene-nuit.svg` | Le sanctuaire selon l'heure (même dessin, ciel et lumière changés ; lanternes allumées le soir et la nuit) | 63 Ko chacune | `0 0 1180 820` | `akane-matin-blink`, `akane-matin-breathe`, `akane-matin-ear`, `akane-matin-glow`, `akane-matin-leaf`, `akane-matin-mist`, `akane-matin-sway`, `akane-matin-tail` |
+| `scene-<heure>.svg` (automne) et `scene-<saison>-<heure>.svg` (`printemps`, `ete`, `hiver`) | Le sanctuaire selon la saison et l'heure (`matin`, `jour`, `soir`, `nuit`) : même dessin, ciel, lumière, érable et neige changés | 60 à 65 Ko chacune | `0 0 1180 820` |
+| `scene-cuisine.svg` | La cuisine de la grand-mère, décor des histoires de cuisine | 100 Ko | `0 0 1180 820` | `akane-matin-blink`, `akane-matin-breathe`, `akane-matin-ear`, `akane-matin-glow`, `akane-matin-leaf`, `akane-matin-mist`, `akane-matin-sway`, `akane-matin-tail` |
 
 ## Animations
 

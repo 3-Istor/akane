@@ -360,3 +360,14 @@ body.paper-ground {
   width: 120px;
   height: 138px;
 }
+
+/* The theme's backdrop above the text, like a picture-book plate */
+.story__scene {
+  aspect-ratio: 1060 / 560;
+  margin-right: 6px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background: #f3ead8;
+}

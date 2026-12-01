@@ -10,6 +10,9 @@ import {
   dayKey,
   nextFact,
   omikujiFor,
+  sceneName,
+  storyScene,
+  season,
 } from './universe.js'
 
 const at = (h, m = 0) => new Date(2026, 11, 1, h, m)
@@ -90,5 +93,33 @@ describe('companions', () => {
     expect(met.filter((c) => c.met).map((c) => c.id)).toEqual(['kon', 'obaachan'])
     expect(companionsMet().filter((c) => c.met)).toHaveLength(1)
     expect(met).toHaveLength(COMPANIONS.length)
+  })
+})
+
+describe('season', () => {
+  it.each([
+    [0, 'hiver'],
+    [1, 'hiver'],
+    [2, 'printemps'],
+    [4, 'printemps'],
+    [5, 'ete'],
+    [7, 'ete'],
+    [8, 'automne'],
+    [10, 'automne'],
+    [11, 'hiver'],
+  ])('month index %i is %s', (month, name) => {
+    expect(season(new Date(2026, month, 15))).toBe(name)
+  })
+
+  it('names the scene file', () => {
+    expect(sceneName('automne', 'nuit')).toBe('scene-nuit')
+    expect(sceneName('hiver', 'matin')).toBe('scene-hiver-matin')
+  })
+})
+
+describe('storyScene', () => {
+  it('gives the kitchen to cooking stories only', () => {
+    expect(storyScene('cuisine')).toBe('scene-cuisine')
+    expect(storyScene('thé')).toBeNull()
   })
 })

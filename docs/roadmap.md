@@ -49,8 +49,8 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 ## Tranche 6 : univers
 
 - [x] Personnages originaux et réactions de Kon (v0.3)
-- [ ] Autres décors (cuisine de la grand-mère, atelier d'Edo, salon de thé) pour les histoires et les jours à thème
-- [ ] Saisons du sanctuaire (neige en hiver, cerisiers au printemps)
+- [x] Saisons du sanctuaire et cuisine de la grand-mère pour les histoires de cuisine (v0.3)
+- [ ] Autres décors (atelier d'Edo, salon de thé, rue de Tokyo) pour les histoires et les jours à thème
 - [ ] Petite histoire qui avance avec la progression
 
 ## Tranche 7 : amis

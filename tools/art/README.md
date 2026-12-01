@@ -6,7 +6,7 @@ Les personnages, réactions et scènes d'Akane sont dessinés en code (Python qu
 - `glyph.py` : convertit les kanji en tracés, pour ne dépendre d'aucune police.
 - `b1.py` à `b5.py` : les planches de la direction artistique v2 (variantes de Kon, distribution, sanctuaire, cuisine, réactions). Elles s'écrivent dans `$AKANE_BOARDS` (par défaut `/tmp/akane-boards`).
 - `export.py` : écrit les fichiers de production (personnages, réactions, scène du matin), avec classes préfixées et animations CSS.
-- `scenes.py` : écrit les quatre lumières du sanctuaire (matin, jour, soir, nuit) en étalonnant les couleurs de la scène du matin.
+- `scenes.py` : écrit le sanctuaire pour chaque saison (érable, sol, neige) et chaque heure (matin, jour, soir, nuit, par étalonnage des couleurs), puis les décors des histoires (la cuisine, depuis `b4.py`).
 - `render.py`, `render_anim.py` : captures PNG d'une planche (Playwright et Chrome).
 
 Régénérer tout :

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { daypart, FACTS, GREETINGS, nextFact } from '../lib/universe.js'
+import { daypart, FACTS, GREETINGS, nextFact, sceneName, season } from '../lib/universe.js'
 import Art from './Art.jsx'
 import './Shrine.css'
 
@@ -15,13 +15,17 @@ function startFact() {
 
 export default function Shrine({ name }) {
   const [part, setPart] = useState(daypart)
+  const [time, setTime] = useState(season)
   const [fact, setFact] = useState(null)
   const [calls, setCalls] = useState(0)
   const first = useRef(startFact())
 
   // The light changes if the app stays open across an hour boundary.
   useEffect(() => {
-    const id = setInterval(() => setPart(daypart()), 5 * 60 * 1000)
+    const id = setInterval(() => {
+      setPart(daypart())
+      setTime(season())
+    }, 5 * 60 * 1000)
     return () => clearInterval(id)
   }, [])
 
@@ -32,9 +36,9 @@ export default function Shrine({ name }) {
   }
 
   return (
-    <section className={`shrine shrine--${part}`} aria-label="Le sanctuaire de Kon">
+    <section className={`shrine shrine--${part} shrine--${time}`} aria-label="Le sanctuaire de Kon">
       <button type="button" className="shrine__stage" onClick={tap} aria-label="Toucher Kon pour une anecdote">
-        <Art name={`scene-${part}`} viewBox={CROP} className="shrine__scene" decorative />
+        <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
         <span className="shrine__greeting">
           <span lang="ja" className="shrine__greeting-jp">
             {greeting.jp}
