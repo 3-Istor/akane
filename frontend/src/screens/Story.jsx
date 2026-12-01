@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { finishStory, getStory } from '../api.js'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { finishStory, getStory, logLookup } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -7,19 +7,41 @@ import Kana from '../components/Kana.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
 import { placePopover } from '../lib/popover.js'
+import { firstLookup, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
 import { go } from '../router.js'
 import './Story.css'
 
-const FURIGANA_KEY = 'akane.furigana'
+// v2: furigana everywhere is now off by default, so an earlier "on" is forgotten once.
+const FURIGANA_KEY = 'akane.furigana.v2'
 const GLOSS_ID = 'story-gloss'
 const OFFLINE_FINISH = 'Pas de connexion, réessaie dans un instant'
+const HOVER_LOOKUP_MS = 600 // a mouse passing over a word is not a lookup
 
 function readFurigana() {
   try {
-    return window.localStorage.getItem(FURIGANA_KEY) !== '0'
+    return window.localStorage.getItem(FURIGANA_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function hasFinePointer() {
+  return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)').matches)
+}
+
+function isFocusVisible(element) {
+  try {
+    return element.matches(':focus-visible')
   } catch {
     return true
   }
+}
+
+function readerHint(fine, furigana) {
+  if (furigana) return fine ? 'Clique sur un mot souligné pour voir son sens.' : 'Touche un mot souligné pour voir son sens.'
+  return fine
+    ? 'Survole un mot pour voir sa lecture, clique pour voir son sens.'
+    : 'Touche un mot pour voir sa lecture, touche-le encore pour voir son sens.'
 }
 
 function saveFurigana(on) {
@@ -62,6 +84,29 @@ function Gloss({ gloss, popRef }) {
   )
 }
 
+function LookedUpWords({ words, unchecked, onToggle }) {
+  if (words.length === 0) return <p className="story__none">Tu n'as cherché aucun mot : rien à ajouter.</p>
+  return (
+    <fieldset className="story__words">
+      <legend className="story__words-title">Les mots que tu as cherchés</legend>
+      {words.map((word) => (
+        <label key={word.slug} className="story__word">
+          <input type="checkbox" checked={!unchecked.has(word.slug)} onChange={() => onToggle(word.slug)} />
+          <span className="story__word-text">
+            <span className="story__word-jp" lang="ja">
+              {word.jp}
+              {word.reading && word.reading !== word.jp && (
+                <span className="story__word-reading"> {word.reading}</span>
+              )}
+            </span>
+            {word.gloss && <span className="story__word-gloss">{word.gloss}</span>}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
 function Translation({ text }) {
   return (
     <div className="story__translation" id="story-translation">
@@ -80,8 +125,12 @@ export default function Story({ slug }) {
   const [attempt, setAttempt] = useState(0)
   const [furigana, setFurigana] = useState(readFurigana)
   const [gloss, setGloss] = useState(null) // {index, segment, anchor, place}
+  const [tapReading, setTapReading] = useState(-1) // word whose furigana a tap revealed
+  const [hoverIndex, setHoverIndex] = useState(-1)
+  const [focusIndex, setFocusIndex] = useState(-1)
+  const [looked, setLooked] = useState(() => new Set()) // segment indexes looked up (reading or meaning)
+  const [unchecked, setUnchecked] = useState(() => new Set()) // slugs not to add at the end
   const [showTranslation, setShowTranslation] = useState(false)
-  const [addWords, setAddWords] = useState(true)
   const [busy, setBusy] = useState(false)
   const [added, setAdded] = useState(0)
   const [finishError, setFinishError] = useState('')
@@ -89,12 +138,20 @@ export default function Story({ slug }) {
   const textRef = useRef(null)
   const popRef = useRef(null)
   const doneRef = useRef(null)
+  const seenRef = useRef(new Set()) // lookups already logged in this opening of the story
+  const pointerRef = useRef(null) // pointerType of the last pointerdown on a word
+  const hoverTimer = useRef(null)
+  const fine = useMemo(hasFinePointer, [])
 
   useEffect(() => {
     let ignore = false
     setPhase('loading')
     setGloss(null)
+    setTapReading(-1)
     setShowTranslation(false)
+    seenRef.current = new Set()
+    setLooked(new Set())
+    setUnchecked(new Set())
     getStory(slug)
       .then((data) => {
         if (ignore) return
@@ -116,12 +173,80 @@ export default function Story({ slug }) {
     }
   }, [slug, attempt])
 
-  const onWordTap = (segment, event, index) => {
-    if (gloss?.index === index) {
-      setGloss(null)
-      return
-    }
-    setGloss({ index, segment, anchor: event.currentTarget, place: null })
+  useEffect(() => () => clearTimeout(hoverTimer.current), [])
+
+  // Logged once per word and kind for this opening; the request never holds the reader up.
+  const record = (kind, index, segment) => {
+    if (!firstLookup(seenRef.current, kind, index)) return
+    setLooked((current) => (current.has(index) ? current : new Set(current).add(index)))
+    logLookup(lookupBody(kind, slug, index, segment), () => setBanner(SESSION_EXPIRED))
+  }
+
+  const openGloss = (index, segment, anchor) => {
+    setGloss({ index, segment, anchor, place: null })
+    record('meaning', index, segment)
+  }
+
+  const words = {
+    onPointerDown: (segment, event) => {
+      pointerRef.current = event.pointerType
+    },
+    onClick: (segment, event, index) => {
+      const anchor = event.currentTarget
+      const pointer = pointerRef.current
+      pointerRef.current = null
+      const keyboard = event.detail === 0 // Enter or Space: focus already shows the furigana
+      const mouse = !keyboard && (pointer ? pointer === 'mouse' : fine)
+      if (keyboard || mouse) {
+        if (!segment.g) return
+        if (gloss?.index === index) setGloss(null)
+        else openGloss(index, segment, anchor)
+        return
+      }
+      // Touch: first tap the reading, second tap the meaning. With furigana everywhere the reading is already there.
+      const before = { reading: furigana ? index : tapReading, gloss: gloss?.index ?? -1 }
+      const { state, opened } = tapSegment(before, index, segment)
+      setTapReading(state.reading)
+      if (state.gloss === -1) setGloss(null)
+      else if (opened === 'meaning') openGloss(index, segment, anchor)
+      if (opened === 'reading' && !furigana) record('reading', index, segment)
+    },
+    onPointerEnter: (segment, event, index) => {
+      if (event.pointerType !== 'mouse') return
+      setHoverIndex(index)
+      clearTimeout(hoverTimer.current)
+      if (segment.r && !furigana) hoverTimer.current = setTimeout(() => record('reading', index, segment), HOVER_LOOKUP_MS)
+    },
+    onPointerLeave: (segment, event, index) => {
+      if (event.pointerType !== 'mouse') return
+      clearTimeout(hoverTimer.current)
+      setHoverIndex((current) => (current === index ? -1 : current))
+    },
+    onFocus: (segment, event, index) => {
+      if (!isFocusVisible(event.currentTarget)) return // a tap or a click also focuses: only the keyboard counts
+      setFocusIndex(index)
+      if (segment.r && !furigana) record('reading', index, segment)
+    },
+    onBlur: (segment, event, index) => {
+      setFocusIndex((current) => (current === index ? -1 : current))
+    },
+  }
+
+  const revealed = useMemo(() => new Set([tapReading, hoverIndex, focusIndex].filter((i) => i >= 0)), [
+    tapReading,
+    hoverIndex,
+    focusIndex,
+  ])
+  const lookedWords = useMemo(() => lookedUpWords(story?.segments, looked), [story, looked])
+  const chosen = lookedWords.filter((w) => !unchecked.has(w.slug)).map((w) => w.slug)
+
+  const toggleWord = (wordSlug) => {
+    setUnchecked((current) => {
+      const next = new Set(current)
+      if (next.has(wordSlug)) next.delete(wordSlug)
+      else next.add(wordSlug)
+      return next
+    })
   }
 
   // Once the popover is in the page, measure it and anchor it next to the word.
@@ -135,18 +260,21 @@ export default function Story({ slug }) {
     setGloss((current) => (current && current.index === gloss.index ? { ...current, place } : current))
   }, [gloss])
 
-  // Outside tap, Escape or a resize closes the gloss.
+  // Outside tap, Escape or a resize closes the gloss and hides a tapped word's furigana.
+  const open = Boolean(gloss) || tapReading >= 0
   useEffect(() => {
-    if (!gloss) return
+    if (!open) return
     const onPointerDown = (event) => {
       if (popRef.current?.contains(event.target)) return
       if (event.target.closest?.('.kana__word')) return // the word's own click switches or closes it
       setGloss(null)
+      setTapReading(-1)
     }
     const onKeyDown = (event) => {
       if (event.key !== 'Escape') return
-      gloss.anchor?.focus({ preventScroll: true })
+      gloss?.anchor?.focus({ preventScroll: true })
       setGloss(null)
+      setTapReading(-1)
     }
     // Mobile browsers fire resize when the address bar hides on scroll: only a width change moves the words.
     const width = window.innerWidth
@@ -161,7 +289,7 @@ export default function Story({ slug }) {
       document.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('resize', onResize)
     }
-  }, [gloss])
+  }, [open, gloss])
 
   useEffect(() => {
     if (phase === 'finished') doneRef.current?.focus()
@@ -178,8 +306,10 @@ export default function Story({ slug }) {
     setBusy(true)
     try {
       setFinishError('')
-      const result = await finishStory(slug, addWords)
+      const addWords = chosen.length > 0
+      const result = await finishStory(slug, addWords, addWords ? chosen : undefined)
       setGloss(null)
+      setTapReading(-1)
       setAdded(addWords ? (result?.added ?? 0) : 0)
       setPhase('finished')
     } catch (error) {
@@ -256,7 +386,8 @@ export default function Story({ slug }) {
             <Kana
               segments={story.segments}
               showFurigana={furigana}
-              onWordTap={phase === 'reading' ? onWordTap : undefined}
+              revealed={revealed}
+              on={phase === 'reading' ? words : undefined}
               activeIndex={gloss?.index ?? -1}
               popupId={GLOSS_ID}
               className="story__kana"
@@ -264,7 +395,7 @@ export default function Story({ slug }) {
             {gloss && <Gloss gloss={gloss} popRef={popRef} />}
           </div>
           {phase === 'reading' && (
-            <p className="story__hint">Touche un mot souligné pour voir son sens.</p>
+            <p className="story__hint">{readerHint(fine, furigana)}</p>
           )}
 
           <div className="story__stack">
@@ -282,10 +413,7 @@ export default function Story({ slug }) {
 
           {phase === 'reading' && (
             <section className="story__finish" aria-label="Fin de l'histoire">
-              <label className="story__check">
-                <input type="checkbox" checked={addWords} onChange={(e) => setAddWords(e.target.checked)} />
-                <span>Ajouter les mots de l'histoire à mes révisions</span>
-              </label>
+              <LookedUpWords words={lookedWords} unchecked={unchecked} onToggle={toggleWord} />
               {finishError && (
                 <div className="story__error" role="alert">
                   <p>{finishError}</p>
@@ -297,7 +425,7 @@ export default function Story({ slug }) {
                 </div>
               )}
               <Button variant="primary" size="lg" block onClick={finish} disabled={busy}>
-                {finishError ? 'Réessayer' : "J'ai fini"}
+                {finishError ? 'Réessayer' : chosen.length > 0 ? 'Ajouter ces mots à mes révisions' : "J'ai fini"}
               </Button>
             </section>
           )}

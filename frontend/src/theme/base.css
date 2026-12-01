@@ -220,6 +220,11 @@ a {
   visibility: hidden;
 }
 
+/* One word's furigana, shown by hover, focus or a first tap */
+.kana--no-furigana .kana__reveal rt {
+  visibility: visible;
+}
+
 .kana__word {
   border: 0;
   padding: 0;
@@ -229,6 +234,10 @@ a {
   color: inherit;
   border-bottom: 2px dotted var(--vermilion);
   cursor: pointer;
+}
+
+.kana__word--plain {
+  border-bottom: 0;
 }
 
 .kana__word:active {
