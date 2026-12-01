@@ -1,45 +1,37 @@
 # deploy/values-frontend.yaml
 replicaCount: 1
-
 image:
   repository: ghcr.io/3-istor/akane/frontend
   # Built by the repo's first CI run; Image Updater then writes released versions.
-  tag: "sha-b54acdd"
-
+  tag: "0.1.1"
 service:
   enabled: true
   type: ClusterIP
   ports:
-    - name: http
-      port: 80
-      targetPort: 3001
-
+  - name: http
+    port: 80
+    targetPort: 3001
 secrets:
   enabled: true
   vaultRole: "akane-akane-role"
-
 # Its own pull secret: the backend's app-registry lives in another Argo CD
 # Application, which a fresh cluster may sync later (a move, a new cloud).
 registrySecret:
   create: true
   name: app-registry-frontend
-
 env:
-  # nginx's resolver ignores DNS search domains, so the backend name must be fully
-  # qualified. The namespace comes from the pod: staging runs in <ns>-stg with the same Service name.
-  - name: POD_NAMESPACE
-    valueFrom:
-      fieldRef:
-        fieldPath: metadata.namespace
-  - name: BACKEND_HOST
-    value: "http://akane-akane-backend-cnp-generic-app.$(POD_NAMESPACE).svc.cluster.local:8000"
-
+# nginx's resolver ignores DNS search domains, so the backend name must be fully
+# qualified. The namespace comes from the pod: staging runs in <ns>-stg with the same Service name.
+- name: POD_NAMESPACE
+  valueFrom:
+    fieldRef:
+      fieldPath: metadata.namespace
+- name: BACKEND_HOST
+  value: "http://akane-akane-backend-cnp-generic-app.$(POD_NAMESPACE).svc.cluster.local:8000"
 imagePullSecrets:
-  - name: app-registry-frontend
-
+- name: app-registry-frontend
 project_name: "akane"
 app_name: "akane"
-
 routes:
   akane:
     auth:
@@ -48,7 +40,6 @@ routes:
       vault:
         path: "kvv2/projects/akane/akane/envoy-auth"
         role: "akane-akane-role"
-
 ingress:
   enabled: true
   hostname: "akane-akane.3istor.com"
@@ -63,11 +54,9 @@ ingress:
   gateway:
     name: "akane-gateway"
     namespace: "akane-system"
-
 auth:
   realm: "akane"
   clientId: "cnp-akane-akane"
-
 resources:
   requests:
     cpu: "50m"
@@ -75,18 +64,15 @@ resources:
   limits:
     cpu: "250m"
     memory: "256Mi"
-
 release:
   # rolling | canary. Switch from the CMP Release tab, or here.
   strategy: rolling
   preset: safe
   smoke:
     path: "/"
-
 monitoring:
   enabled: true
   path: "/"
-
 livenessProbe:
   enabled: true
   httpGet:
@@ -96,7 +82,6 @@ livenessProbe:
   periodSeconds: 10
   timeoutSeconds: 3
   failureThreshold: 3
-
 readinessProbe:
   enabled: true
   httpGet:
@@ -106,7 +91,6 @@ readinessProbe:
   periodSeconds: 5
   timeoutSeconds: 3
   failureThreshold: 3
-
 offhours:
   enabled: true
   sleepAt: "0 1 * * *"
