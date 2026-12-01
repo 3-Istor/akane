@@ -1,0 +1,644 @@
+{
+  "slug": "les-voeux-de-tanabata",
+  "title_jp": "七夕の願い",
+  "title_fr": "Les vœux de Tanabata",
+  "theme": "culture",
+  "level": 2,
+  "sort_order": 20,
+  "segments": [
+    {
+      "t": "七月",
+      "r": "しちがつ",
+      "g": "juillet",
+      "s": "shichigatsu"
+    },
+    {
+      "t": "七日",
+      "r": "なのか",
+      "g": "le sept (du mois)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "七夕",
+      "r": "たなばた",
+      "g": "Tanabata (fête des étoiles)"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "devant",
+      "s": "mae"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand",
+      "s": "ookii"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou",
+      "s": "take"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あって",
+      "g": "il y a"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "紙",
+      "r": "かみ",
+      "g": "papier",
+      "s": "kami-papier"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "付いています",
+      "r": "ついています",
+      "g": "être attaché"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "何",
+      "r": "なん",
+      "g": "quoi",
+      "s": "nani"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "か"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "短冊",
+      "r": "たんざく",
+      "g": "bande de papier (pour les vœux)"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "願い",
+      "r": "ねがい",
+      "g": "vœu"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "書いて",
+      "r": "かいて",
+      "g": "écrire",
+      "s": "kaku"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou",
+      "s": "take"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "付ける",
+      "r": "つける",
+      "g": "attacher"
+    },
+    {
+      "t": "ん"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "七夕",
+      "r": "たなばた",
+      "g": "Tanabata (fête des étoiles)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "話",
+      "r": "はなし",
+      "g": "histoire"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "してくれました",
+      "g": "faire (pour moi)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "昔",
+      "r": "むかし",
+      "g": "autrefois",
+      "s": "mukashi"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "空",
+      "r": "そら",
+      "g": "ciel",
+      "s": "sora"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "織姫",
+      "r": "おりひめ",
+      "g": "Orihime (la tisserande)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "彦星",
+      "r": "ひこぼし",
+      "g": "Hikoboshi (le bouvier)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "いた",
+      "g": "il y a (personne)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "いつも",
+      "g": "toujours",
+      "s": "itsumo"
+    },
+    {
+      "t": "一緒に",
+      "r": "いっしょに",
+      "g": "ensemble",
+      "s": "isshoni"
+    },
+    {
+      "t": "遊んで",
+      "r": "あそんで",
+      "g": "s'amuser",
+      "s": "asobu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "働かなかった",
+      "r": "はたらかなかった",
+      "g": "travailler",
+      "s": "hataraku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "だから",
+      "g": "c'est pourquoi",
+      "s": "dakara"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "織姫",
+      "r": "おりひめ",
+      "g": "Orihime (la tisserande)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "お父さん",
+      "r": "おとうさん",
+      "g": "père",
+      "s": "otousan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "天の川",
+      "r": "あまのがわ",
+      "g": "Voie lactée"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "分けた",
+      "r": "わけた",
+      "g": "séparer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今",
+      "r": "いま",
+      "g": "maintenant",
+      "s": "ima"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "一年",
+      "r": "いちねん",
+      "g": "un an"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "一回",
+      "r": "いっかい",
+      "g": "une fois"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "七月",
+      "r": "しちがつ",
+      "g": "juillet",
+      "s": "shichigatsu"
+    },
+    {
+      "t": "七日",
+      "r": "なのか",
+      "g": "le sept (du mois)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "nuit",
+      "s": "yoru"
+    },
+    {
+      "t": "だけ"
+    },
+    {
+      "t": "会える",
+      "r": "あえる",
+      "g": "pouvoir se voir",
+      "s": "au"
+    },
+    {
+      "t": "ん"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "短冊",
+      "r": "たんざく",
+      "g": "bande de papier (pour les vœux)"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "書きました",
+      "r": "かきました",
+      "g": "écrire",
+      "s": "kaku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "寿司",
+      "r": "すし",
+      "g": "sushi",
+      "s": "sushi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "食べたい",
+      "r": "たべたい",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "もう一枚",
+      "r": "もういちまい",
+      "g": "encore une (feuille)"
+    },
+    {
+      "t": "書きました",
+      "r": "かきました",
+      "g": "écrire",
+      "s": "kaku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "織姫",
+      "r": "おりひめ",
+      "g": "Orihime (la tisserande)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "彦星",
+      "r": "ひこぼし",
+      "g": "Hikoboshi (le bouvier)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "今年",
+      "r": "ことし",
+      "g": "cette année",
+      "s": "kotoshi"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "会えます",
+      "r": "あえます",
+      "g": "pouvoir se voir",
+      "s": "au"
+    },
+    {
+      "t": "ように",
+      "g": "pourvu que"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Le 7 juillet, c'est Tanabata.\nKen est allé à la boutique de M. Gen. Devant la boutique, il y a un grand bambou, et beaucoup de petits papiers y sont attachés.\n« Qu'est-ce que c'est ? »\n« Ce sont des tanzaku. On écrit un vœu dessus et on les attache au bambou. »\nM. Gen lui a raconté l'histoire de Tanabata.\n« Autrefois, dans le ciel, vivaient Orihime et Hikoboshi. Tous les deux s'amusaient toujours ensemble et ne travaillaient plus. Alors le père d'Orihime les a séparés par la Voie lactée. Maintenant, ils ne peuvent se voir qu'une fois par an, la nuit du 7 juillet. »\nKen a écrit sur un tanzaku : « Je veux manger beaucoup de bons sushis. »\nM. Gen a ri.\nKen en a écrit un deuxième : « Pourvu qu'Orihime et Hikoboshi puissent se voir cette année aussi. »",
+  "word_slugs": [
+    "shichigatsu",
+    "take",
+    "kami-papier",
+    "kaku",
+    "ima",
+    "mukashi",
+    "sora",
+    "isshoni",
+    "asobu",
+    "hataraku",
+    "dakara",
+    "yoru",
+    "au",
+    "sushi",
+    "kotoshi"
+  ]
+}

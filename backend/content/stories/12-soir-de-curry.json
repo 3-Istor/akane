@@ -1,0 +1,673 @@
+{
+  "slug": "soir-de-curry",
+  "title_jp": "カレーの夜",
+  "title_fr": "Un soir de curry",
+  "theme": "cuisine",
+  "level": 2,
+  "sort_order": 12,
+  "segments": [
+    {
+      "t": "金曜日",
+      "r": "きんようび",
+      "g": "vendredi",
+      "s": "kinyoubi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir",
+      "s": "yoru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "友達",
+      "r": "ともだち",
+      "g": "ami",
+      "s": "tomodachi"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "三人",
+      "r": "さんにん",
+      "g": "trois personnes",
+      "s": "nin"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ます",
+      "r": "きます",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "カレー",
+      "g": "curry"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作りたい",
+      "r": "つくりたい",
+      "g": "vouloir faire",
+      "s": "tsukuru"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "いつも",
+      "g": "d'habitude",
+      "s": "itsumo"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "作ります",
+      "r": "つくります",
+      "g": "faire, préparer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui",
+      "s": "kyou"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "温泉",
+      "r": "おんせん",
+      "g": "source chaude",
+      "s": "onsen"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "行っています",
+      "r": "いっています",
+      "g": "aller (y être)",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "一人",
+      "r": "ひとり",
+      "g": "seul",
+      "s": "hitori"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "野菜",
+      "r": "やさい",
+      "g": "légumes",
+      "s": "yasai"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "肉",
+      "r": "にく",
+      "g": "viande",
+      "s": "niku"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "切って",
+      "r": "きって",
+      "g": "couper",
+      "s": "kiru-couper"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "鍋",
+      "r": "なべ",
+      "g": "casserole",
+      "s": "nabe"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "煮ました",
+      "r": "にました",
+      "g": "mijoter",
+      "s": "niru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "辛い",
+      "r": "からい",
+      "g": "épicé",
+      "s": "karai"
+    },
+    {
+      "t": "カレー",
+      "g": "curry"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "好き",
+      "r": "すき",
+      "g": "aimer",
+      "s": "suki"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "スパイス",
+      "g": "épices"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "入れました",
+      "r": "いれました",
+      "g": "mettre dedans",
+      "s": "ireru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "七時",
+      "r": "しちじ",
+      "g": "sept heures",
+      "s": "shichiji"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "友達",
+      "r": "ともだち",
+      "g": "ami",
+      "s": "tomodachi"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "いただきます",
+      "g": "bon appétit",
+      "s": "itadakimasu"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "辛い",
+      "r": "からい",
+      "g": "épicé",
+      "s": "karai"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "水",
+      "r": "みず",
+      "g": "eau",
+      "s": "mizu"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "水",
+      "r": "みず",
+      "g": "eau",
+      "s": "mizu"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "帰ってきました",
+      "r": "かえってきました",
+      "g": "rentrer",
+      "s": "kaeru-rentrer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "カレー",
+      "g": "curry"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu",
+      "s": "sukoshi"
+    },
+    {
+      "t": "食べて",
+      "r": "たべて",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "冷蔵庫",
+      "r": "れいぞうこ",
+      "g": "réfrigérateur",
+      "s": "reizouko"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "りんご",
+      "g": "pomme",
+      "s": "ringo"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "牛乳",
+      "r": "ぎゅうにゅう",
+      "g": "lait",
+      "s": "gyuunyuu"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出して",
+      "r": "だして",
+      "g": "sortir (qqch)",
+      "s": "dasu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "鍋",
+      "r": "なべ",
+      "g": "casserole",
+      "s": "nabe"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "入れました",
+      "r": "いれました",
+      "g": "mettre dedans",
+      "s": "ireru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "みんな",
+      "g": "tout le monde",
+      "s": "minna"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "もう一度",
+      "r": "もういちど",
+      "g": "encore une fois"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "さっき",
+      "g": "tout à l'heure"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "カレー",
+      "g": "curry"
+    },
+    {
+      "t": "より"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ずっと",
+      "g": "bien plus"
+    },
+    {
+      "t": "甘くて",
+      "r": "あまくて",
+      "g": "doux, sucré",
+      "s": "amai"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "やっぱり",
+      "g": "finalement, comme prévu",
+      "s": "yappari"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "カレー",
+      "g": "curry"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "一番",
+      "r": "いちばん",
+      "g": "le meilleur",
+      "s": "ichiban"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "作った",
+      "r": "つくった",
+      "g": "faire, préparer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Vendredi soir, trois amis de Ken viennent à la maison. Ken veut faire un curry.\nD'habitude, c'est grand-mère qui le fait, mais aujourd'hui elle est partie aux sources chaudes.\nKen a coupé tout seul les légumes et la viande, et les a fait mijoter dans la casserole. Comme il aime le curry épicé, il a mis beaucoup d'épices.\nÀ sept heures, ses amis sont arrivés. « Bon appétit ! »\n« Ça pique ! » « De l'eau ! De l'eau ! »\nÀ ce moment-là, grand-mère est rentrée. Elle a goûté un peu de curry et elle a ri.\nGrand-mère a sorti une pomme et du lait du réfrigérateur, et les a mis dans la casserole. Tout le monde a mangé encore une fois.\n« Il est bien plus doux que tout à l'heure, et délicieux ! »\nKen a dit : « Finalement, c'est le curry de grand-mère le meilleur. »\n« Mais c'est toi qui l'as fait, Ken. »",
+  "word_slugs": [
+    "kinyoubi",
+    "tomodachi",
+    "onsen",
+    "hitori",
+    "yasai",
+    "niku",
+    "niru",
+    "karai",
+    "itadakimasu",
+    "reizouko",
+    "ringo",
+    "gyuunyuu",
+    "amai",
+    "yappari",
+    "ichiban"
+  ]
+}

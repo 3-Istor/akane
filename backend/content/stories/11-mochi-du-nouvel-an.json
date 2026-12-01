@@ -1,0 +1,681 @@
+{
+  "slug": "mochi-du-nouvel-an",
+  "title_jp": "お正月のお餅",
+  "title_fr": "Les mochi du Nouvel An",
+  "theme": "cuisine",
+  "level": 2,
+  "sort_order": 11,
+  "segments": [
+    {
+      "t": "十二月",
+      "r": "じゅうにがつ",
+      "g": "décembre"
+    },
+    {
+      "t": "三十日",
+      "r": "さんじゅうにち",
+      "g": "le trente"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "明後日",
+      "r": "あさって",
+      "g": "après-demain",
+      "s": "asatte"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "お正月",
+      "r": "おしょうがつ",
+      "g": "Nouvel An"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "台所",
+      "r": "だいどころ",
+      "g": "cuisine (pièce)",
+      "s": "daidokoro"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "おせち",
+      "g": "plats du Nouvel An"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作っています",
+      "r": "つくっています",
+      "g": "faire, préparer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "野菜",
+      "r": "やさい",
+      "g": "légumes",
+      "s": "yasai"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "煮て",
+      "r": "にて",
+      "g": "mijoter",
+      "s": "niru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "卵",
+      "r": "たまご",
+      "g": "œuf",
+      "s": "tamago"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "焼いています",
+      "r": "やいています",
+      "g": "griller, cuire",
+      "s": "yaku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "聞きました",
+      "r": "ききました",
+      "g": "demander",
+      "s": "kiku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "昨日",
+      "r": "きのう",
+      "g": "hier",
+      "s": "kinou"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "スーパー",
+      "g": "supermarché",
+      "s": "suupaa"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "買った",
+      "r": "かった",
+      "g": "acheter",
+      "s": "kau"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "あの",
+      "g": "ce ... là-bas"
+    },
+    {
+      "t": "箱",
+      "r": "はこ",
+      "g": "boîte",
+      "s": "hako"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu",
+      "s": "sukoshi"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "sourire",
+      "s": "warau"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "昔",
+      "r": "むかし",
+      "g": "autrefois",
+      "s": "mukashi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "話",
+      "r": "はなし",
+      "g": "histoire, récit"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "しました",
+      "g": "faire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "私",
+      "r": "わたし",
+      "g": "je, moi",
+      "s": "watashi"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "子供",
+      "r": "こども",
+      "g": "enfant",
+      "s": "kodomo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment, quand"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "毎年",
+      "r": "まいとし",
+      "g": "chaque année",
+      "s": "mainen"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "家族",
+      "r": "かぞく",
+      "g": "famille",
+      "s": "kazoku"
+    },
+    {
+      "t": "みんな",
+      "g": "tout le monde",
+      "s": "minna"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "庭",
+      "r": "にわ",
+      "g": "jardin",
+      "s": "niwa"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "ついた",
+      "g": "piler (le riz)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "温かい",
+      "r": "あたたかい",
+      "g": "chaud (nourriture)"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "本当に",
+      "r": "ほんとうに",
+      "g": "vraiment",
+      "s": "hontouni"
+    },
+    {
+      "t": "おいしかった",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "懐かしい",
+      "r": "なつかしい",
+      "g": "qui rappelle de bons souvenirs",
+      "s": "natsukashii"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir",
+      "s": "yoru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "台所",
+      "r": "だいどころ",
+      "g": "cuisine (pièce)",
+      "s": "daidokoro"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "焼いた",
+      "r": "やいた",
+      "g": "griller, cuire",
+      "s": "yaku"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べています",
+      "r": "たべています",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "お正月",
+      "r": "おしょうがつ",
+      "g": "Nouvel An"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "食べる",
+      "r": "たべる",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "もの",
+      "g": "chose"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ごめん",
+      "g": "pardon"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "昔",
+      "r": "むかし",
+      "g": "autrefois",
+      "s": "mukashi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "話",
+      "r": "はなし",
+      "g": "histoire, récit"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "聞いて",
+      "r": "きいて",
+      "g": "écouter",
+      "s": "kiku"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "お腹",
+      "r": "おなか",
+      "g": "ventre",
+      "s": "onaka"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "すいた",
+      "g": "avoir faim (ventre vide)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "来年",
+      "r": "らいねん",
+      "g": "l'année prochaine",
+      "s": "rainen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "一緒に",
+      "r": "いっしょに",
+      "g": "ensemble",
+      "s": "isshoni"
+    },
+    {
+      "t": "お餅",
+      "r": "おもち",
+      "g": "mochi (gâteau de riz)"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "つこう",
+      "g": "piler (le riz)"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Nous sommes le 30 décembre. Après-demain, c'est le Nouvel An.\nGrand-mère et Ken préparent les plats du Nouvel An dans la cuisine. Grand-mère fait mijoter les légumes, Ken fait cuire les œufs.\n« Et les mochi ? » a demandé Ken.\n« Je les ai achetés hier au supermarché. Dans cette boîte, là-bas. »\nGrand-mère a souri un peu et a raconté une histoire d'autrefois.\n« Quand j'étais enfant, chaque année, toute la famille pilait les mochi dans le jardin. Les mochi encore chauds étaient vraiment délicieux. Ça me rappelle de bons souvenirs. »\nLe soir, grand-mère est venue dans la cuisine. Ken est en train de manger un mochi grillé.\n« Ken ! Les mochi, ça se mange au Nouvel An ! »\n« Pardon. D'écouter tes histoires d'autrefois, ça m'a donné faim. »\nGrand-mère a ri. « L'année prochaine, on pilera les mochi ensemble. »",
+  "word_slugs": [
+    "asatte",
+    "daidokoro",
+    "yasai",
+    "niru",
+    "tamago",
+    "yaku",
+    "suupaa",
+    "hako",
+    "mukashi",
+    "kodomo",
+    "mainen",
+    "niwa",
+    "natsukashii",
+    "onaka",
+    "rainen"
+  ]
+}

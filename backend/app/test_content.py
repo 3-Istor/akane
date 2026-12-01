@@ -123,3 +123,15 @@ def test_repository_content_is_valid():
     words = load_words(REPO_CONTENT / "words")
     stories = load_stories(REPO_CONTENT / "stories", {w.slug for w in words})
     assert words and stories
+
+
+def test_repository_word_slugs_are_carried_by_segments():
+    words = load_words(REPO_CONTENT / "words")
+    stories = load_stories(REPO_CONTENT / "stories", {w.slug for w in words})
+    problems = []
+    for st in stories:
+        carried = {seg.s for seg in st.segments if seg.s}
+        missing = [slug for slug in st.word_slugs if slug not in carried]
+        if missing:
+            problems.append(f"{st.slug}: {missing}")
+    assert not problems, "word_slugs without a segment carrying them: " + "; ".join(problems)

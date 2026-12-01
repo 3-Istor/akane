@@ -1,0 +1,716 @@
+{
+  "slug": "le-parapluie-oublie",
+  "title_jp": "忘れ物の傘",
+  "title_fr": "Le parapluie oublié",
+  "theme": "quotidien",
+  "level": 1,
+  "sort_order": 21,
+  "segments": [
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi",
+      "s": "doyoubi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin",
+      "s": "asa"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train",
+      "s": "densha"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville",
+      "s": "machi"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "外",
+      "r": "そと",
+      "g": "dehors"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie",
+      "s": "ame"
+    },
+    {
+      "t": "でした"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "青い",
+      "r": "あおい",
+      "g": "bleu",
+      "s": "aoi"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "持っていました",
+      "r": "もっていました",
+      "g": "avoir avec soi",
+      "s": "motsu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville",
+      "s": "machi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare",
+      "s": "eki"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train",
+      "s": "densha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "降りました",
+      "r": "おりました",
+      "g": "descendre",
+      "s": "oriru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie",
+      "s": "ame"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "もう",
+      "g": "déjà",
+      "s": "mou"
+    },
+    {
+      "t": "止みました",
+      "r": "やみました",
+      "g": "cesser (pluie)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "午後",
+      "r": "ごご",
+      "g": "après-midi",
+      "s": "gogo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "また",
+      "g": "de nouveau",
+      "s": "mata"
+    },
+    {
+      "t": "雨",
+      "r": "あめ",
+      "g": "pluie",
+      "s": "ame"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "降りました",
+      "r": "ふりました",
+      "g": "tomber (pluie)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "あれ",
+      "g": "tiens"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ない",
+      "g": "ne pas y avoir"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train",
+      "s": "densha"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare",
+      "s": "eki"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "走りました",
+      "r": "はしりました",
+      "g": "courir",
+      "s": "hashiru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "すみません",
+      "g": "excusez-moi",
+      "s": "sumimasen"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train",
+      "s": "densha"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "忘れました",
+      "r": "わすれました",
+      "g": "oublier",
+      "s": "wasureru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "駅員",
+      "r": "えきいん",
+      "g": "employé de gare"
+    },
+    {
+      "t": "さん",
+      "g": "M., Mme"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "忘れ物",
+      "r": "わすれもの",
+      "g": "objet oublié"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ちょっと",
+      "g": "un peu",
+      "s": "chotto"
+    },
+    {
+      "t": "待って",
+      "r": "まって",
+      "g": "attendre",
+      "s": "matsu"
+    },
+    {
+      "t": "ください",
+      "g": "s'il vous plaît"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "駅員",
+      "r": "えきいん",
+      "g": "employé de gare"
+    },
+    {
+      "t": "さん"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand",
+      "s": "ookii"
+    },
+    {
+      "t": "箱",
+      "r": "はこ",
+      "g": "boîte",
+      "s": "hako"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "持って来ました",
+      "r": "もってきました",
+      "g": "apporter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "青い",
+      "r": "あおい",
+      "g": "bleu",
+      "s": "aoi"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "五本",
+      "r": "ごほん",
+      "g": "cinq (objets longs)",
+      "s": "hon"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "どれ",
+      "g": "lequel",
+      "s": "dore"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "か"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "よく",
+      "g": "bien",
+      "s": "yoku"
+    },
+    {
+      "t": "見ました",
+      "r": "みました",
+      "g": "regarder",
+      "s": "miru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "一本",
+      "r": "いっぽん",
+      "g": "un (objet long)",
+      "s": "ippon"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "お守り",
+      "r": "おまもり",
+      "g": "amulette",
+      "s": "omamori"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "付いています",
+      "r": "ついています",
+      "g": "être attaché"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "僕",
+      "r": "ぼく",
+      "g": "moi",
+      "s": "boku"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "持って",
+      "r": "もって",
+      "g": "prendre",
+      "s": "motsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare",
+      "s": "eki"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出ました",
+      "r": "でました",
+      "g": "sortir",
+      "s": "deru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "外",
+      "r": "そと",
+      "g": "dehors"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "もう",
+      "g": "déjà",
+      "s": "mou"
+    },
+    {
+      "t": "晴れ",
+      "r": "はれ",
+      "g": "beau temps",
+      "s": "hare"
+    },
+    {
+      "t": "でした"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Samedi matin, Ken est allé en ville en train. Dehors, il pleuvait. Ken avait son parapluie bleu.\nIl est descendu du train à la gare de la ville. La pluie s'était déjà arrêtée.\nL'après-midi, il s'est remis à pleuvoir.\n« Tiens ? Mon parapluie n'est pas là ! »\nLe parapluie est dans le train. Ken a couru jusqu'à la gare.\n« Excusez-moi. J'ai oublié mon parapluie dans le train. »\nL'employé de la gare a dit : « Un objet oublié, alors. Attendez un instant, s'il vous plaît. »\nL'employé a apporté une grande boîte. Dedans, il y a cinq parapluies bleus !\n« Lequel est-ce ? »\nKen a bien regardé les parapluies. À l'un d'eux est accrochée une petite amulette en forme de renard.\n« C'est celui-là ! C'est mon parapluie. »\nKen a pris son parapluie et il est sorti de la gare. Dehors, il faisait déjà beau.",
+  "word_slugs": [
+    "doyoubi",
+    "densha",
+    "aoi",
+    "kasa",
+    "oriru",
+    "ookii",
+    "gogo",
+    "hashiru",
+    "sumimasen",
+    "wasureru",
+    "matsu",
+    "hako",
+    "kitsune",
+    "omamori",
+    "hare"
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "slug": "the-chaud-sous-le-kotatsu",
+  "title_jp": "こたつで熱いお茶",
+  "title_fr": "Du thé chaud sous le kotatsu",
+  "theme": "thé",
+  "level": 1,
+  "sort_order": 15,
+  "segments": [
+    {
+      "t": "冬",
+      "r": "ふゆ",
+      "g": "hiver",
+      "s": "fuyu"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir",
+      "s": "yoru"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "外",
+      "r": "そと",
+      "g": "dehors"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "寒い",
+      "r": "さむい",
+      "g": "froid",
+      "s": "samui"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je t'en prie",
+      "s": "douzo"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "部屋",
+      "r": "へや",
+      "g": "chambre",
+      "s": "heya"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "こたつ",
+      "g": "kotatsu (table chauffante)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "こたつ",
+      "g": "kotatsu (table chauffante)"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "入りました",
+      "r": "はいりました",
+      "g": "entrer",
+      "s": "hairu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "暖かい",
+      "r": "あたたかい",
+      "g": "chaud (agréable)",
+      "s": "atatakai"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "かばん",
+      "g": "sac",
+      "s": "kaban"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "箱",
+      "r": "はこ",
+      "g": "boîte",
+      "s": "hako"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出しました",
+      "r": "だしました",
+      "g": "sortir",
+      "s": "dasu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ほうじ茶",
+      "r": "ほうじちゃ",
+      "g": "hojicha",
+      "s": "houjicha"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "冬",
+      "r": "ふゆ",
+      "g": "hiver",
+      "s": "fuyu"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ほうじ茶",
+      "r": "ほうじちゃ",
+      "g": "hojicha",
+      "s": "houjicha"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "いい",
+      "g": "bon",
+      "s": "ii"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "急須",
+      "r": "きゅうす",
+      "g": "théière japonaise",
+      "s": "kyuusu"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "入れました",
+      "r": "いれました",
+      "g": "préparer (le thé)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "熱い",
+      "r": "あつい",
+      "g": "chaud (au toucher)"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "持って",
+      "r": "もって",
+      "g": "tenir, apporter",
+      "s": "motsu"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je vous en prie",
+      "s": "douzo"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "一つ",
+      "r": "ひとつ",
+      "g": "un",
+      "s": "hitotsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "二つ",
+      "r": "ふたつ",
+      "g": "deux",
+      "s": "futatsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "三つ",
+      "r": "みっつ",
+      "g": "trois",
+      "s": "mittsu"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "もう",
+      "g": "déjà",
+      "s": "mou"
+    },
+    {
+      "t": "四つ目",
+      "r": "よっつめ",
+      "g": "le quatrième"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "だって",
+      "g": "mais c'est que"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "こたつ",
+      "g": "kotatsu (table chauffante)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "みかん",
+      "g": "mandarine"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "特別",
+      "r": "とくべつ",
+      "g": "spécial",
+      "s": "tokubetsu"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "窓",
+      "r": "まど",
+      "g": "fenêtre",
+      "s": "mado"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "外",
+      "r": "そと",
+      "g": "dehors"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "まだ",
+      "g": "encore",
+      "s": "mada"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "三人",
+      "r": "さんにん",
+      "g": "trois personnes",
+      "s": "nin"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "静か",
+      "r": "しずか",
+      "g": "calme",
+      "s": "shizuka"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "C'est un soir d'hiver. Dehors, il neige.\nYuki est venue chez Ken.\n« Il fait froid, hein. Entre. »\nDans la chambre de Ken, il y a un kotatsu. Ils se sont glissés tous les deux sous le kotatsu. Il fait très bon.\nYuki a sorti une petite boîte de son sac. C'est du hojicha.\n« En hiver, le hojicha, c'est bien. »\nYuki a préparé le thé dans la théière. Le thé bien chaud est délicieux.\nGrand-mère est arrivée avec des mandarines.\n« Prenez aussi des mandarines. »\nKen a mangé une, deux, trois mandarines.\n« Ken, tu en es déjà à la quatrième ! »\n« Mais c'est que les mandarines du kotatsu, c'est spécial. »\nDehors, derrière la fenêtre, il neige encore. Tous les trois ont ri doucement.",
+  "word_slugs": [
+    "fuyu",
+    "yoru",
+    "yuki",
+    "ie",
+    "samui",
+    "heya",
+    "futari",
+    "atatakai",
+    "hako",
+    "houjicha",
+    "kyuusu",
+    "obaasan",
+    "mado",
+    "tokubetsu",
+    "shizuka"
+  ]
+}
