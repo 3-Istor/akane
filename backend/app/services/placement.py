@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Card, Item, Story, StoryRead, User
 from app.schemas.learning import FinishOut, PlacementItemOut, StoryFull, StoryListItem
-from app.services import days, srs
+from app.services import achievements, days, srs
 
 PLACEMENT_SIZE = 50
 # Placement cards must not use up the day's new-word quota (introduced_today
@@ -129,7 +129,7 @@ def finish_story(
                 added += 1
         try:
             db.commit()
-            return FinishOut(added=added)
+            return FinishOut(added=added, unlocked=achievements.unlock(db, user, now))
         except IntegrityError:
             db.rollback()  # concurrent request won: retry against fresh state
     return FinishOut(added=0)

@@ -138,3 +138,27 @@ class AnswerLog(Base):
     verdict: Mapped[str] = mapped_column(String(8))
     confused_with_item_id: Mapped[int | None] = mapped_column(ForeignKey("items.id"), default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Profile(Base):
+    """Avatar and public name. No row means the defaults."""
+
+    __tablename__ = "profiles"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    nickname: Mapped[str | None] = mapped_column(String(40), default=None)
+    character: Mapped[str] = mapped_column(String(20), default="kon", server_default="kon")
+    bandana: Mapped[str] = mapped_column(String(20), default="vermillon", server_default="vermillon")
+    accessory: Mapped[str | None] = mapped_column(String(20), default=None)
+    background: Mapped[str] = mapped_column(String(30), default="sanctuaire", server_default="sanctuaire")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Achievement(Base):
+    __tablename__ = "achievements"
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_achievements_user_id_key"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    key: Mapped[str] = mapped_column(String(40))
+    unlocked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

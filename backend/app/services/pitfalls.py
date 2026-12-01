@@ -16,27 +16,33 @@ def _item(item: Item) -> PitfallItem:
     return PitfallItem.model_validate(item, from_attributes=True)
 
 
-def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
-    base = (
+def _base(user: User, since: datetime | None) -> tuple:
+    where = (
         AnswerLog.user_id == user.id,
         AnswerLog.verdict == kana.WRONG,  # "close" answers never count
-        AnswerLog.created_at >= now - timedelta(days=WINDOW_DAYS),
     )
-    count = func.count(AnswerLog.id)
-    last = func.max(AnswerLog.created_at)
+    return where if since is None else (*where, AnswerLog.created_at >= since)
 
-    repeated_rows = db.execute(
-        select(AnswerLog.item_id, AnswerLog.normalized, count, last)
+
+def _repeated_rows(db: Session, base: tuple) -> list:
+    """(item_id, normalized, count, last) of identical wrong answers given MIN_COUNT times or more."""
+    count = func.count(AnswerLog.id)
+    return db.execute(
+        select(AnswerLog.item_id, AnswerLog.normalized, count, func.max(AnswerLog.created_at))
         .where(*base, AnswerLog.normalized != "")
         .group_by(AnswerLog.item_id, AnswerLog.normalized)
         .having(count >= MIN_COUNT)
     ).all()
 
+
+def _confusion_rows(db: Session, base: tuple) -> list:
+    """(item_id, confused_with_item_id, count, last) of confusions seen MIN_COUNT times or more."""
+    count = func.count(AnswerLog.id)
     # (A typed for B) and (B typed for A) are one pair: counts add up, the
     # direction seen most often (then most recently) is the one shown.
     pairs: dict[frozenset, list] = {}
     for i, o, n, at in db.execute(
-        select(AnswerLog.item_id, AnswerLog.confused_with_item_id, count, last)
+        select(AnswerLog.item_id, AnswerLog.confused_with_item_id, count, func.max(AnswerLog.created_at))
         .where(*base, AnswerLog.confused_with_item_id.is_not(None))
         .group_by(AnswerLog.item_id, AnswerLog.confused_with_item_id)
     ).all():
@@ -49,7 +55,24 @@ def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
         if (n, srs.as_utc(at)) > (cur[4], srs.as_utc(cur[3])):
             cur[0], cur[1], cur[4] = i, o, n
         cur[3] = max(srs.as_utc(cur[3]), srs.as_utc(at))
-    confusion_rows = [tuple(p[:4]) for p in pairs.values() if p[2] >= MIN_COUNT]
+    return [tuple(p[:4]) for p in pairs.values() if p[2] >= MIN_COUNT]
+
+
+def pitfall_item_ids(db: Session, user: User, since: datetime | None) -> set[int]:
+    """Items that are pitfalls by the rules of `pitfalls` over answers given
+    since `since` (all answers when None): repeated errors, and both words of
+    a confusion."""
+    base = _base(user, since)
+    ids = {r[0] for r in _repeated_rows(db, base)}
+    for i, o, _, _ in _confusion_rows(db, base):
+        ids |= {i, o}
+    return ids
+
+
+def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
+    base = _base(user, now - timedelta(days=WINDOW_DAYS))
+    repeated_rows = _repeated_rows(db, base)
+    confusion_rows = _confusion_rows(db, base)
 
     ids = {r[0] for r in repeated_rows} | {r[0] for r in confusion_rows} | {r[1] for r in confusion_rows}
     items = {i.id: i for i in db.scalars(select(Item).where(Item.id.in_(ids)))} if ids else {}

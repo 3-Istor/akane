@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import answers, days, srs
+from app.services import achievements, answers, days, srs
 
 DUE_LIMIT = 200
 WEEK_GOAL = 5
@@ -210,13 +210,15 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
     log.duration_ms = duration_ms
     db.add(log)
     db.commit()
-    return ReviewOut(
+    out = ReviewOut(
         card_id=card.id,
         due=srs.as_utc(card.due),
         became_solid=(not was_solid) and srs.is_solid(card),
         solid_count=solid_count(db, user),
         verdict=verdict,
     )
+    out.unlocked = achievements.unlock(db, user, now)
+    return out
 
 
 def week_out(db: Session, user: User, now: datetime) -> WeekOut:
@@ -238,4 +240,7 @@ def complete_session(db: Session, user: User, now: datetime) -> WeekOut:
             db.commit()
         except IntegrityError:
             db.rollback()  # concurrent completion: already recorded
-    return week_out(db, user, now)
+    unlocked = achievements.unlock(db, user, now, session_at=now)
+    week = week_out(db, user, now)
+    week.unlocked = unlocked
+    return week

@@ -6,6 +6,12 @@ from app.services import srs
 from app.test_more_api import NOW, fixed_now, make_items, make_story, me  # noqa: F401
 
 
+def learned(r):
+    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    body = r.json() if hasattr(r, "json") else r
+    return {k: v for k, v in body.items() if k != "unlocked"}
+
+
 def story_with_s(db):
     s = Story(slug="s1", title_jp="話", title_fr="H", theme="t", level=1, translation_fr="tr",
               segments=[{"t": "a"}, {"t": "水", "r": "みず", "s": "w1"}], word_slugs=["w1"], sort_order=1)
@@ -85,7 +91,7 @@ def test_placement_recognized(client, as_user, db):
     as_user()
     make_items(db, 6)
     r = client.post("/api/placement", json={"known": ["w1"], "recognized": ["w2", "w3", "w1", "ghost"]})
-    assert r.json() == {"known_count": 1, "recognized_count": 2}
+    assert learned(r) == {"known_count": 1, "recognized_count": 2}
     cards = {c.item_id: c for c in db.query(Card)}
     assert len(cards) == 3
     w2 = cards[db.query(Item).filter_by(slug="w2").one().id]
@@ -110,7 +116,7 @@ def test_finish_with_word_slugs_subset(client, as_user, db):
     db.add(srs.new_card(u.id, db.query(Item).filter_by(slug="w2").one().id, NOW))
     db.commit()
     r = client.post("/api/stories/s1/finish", json={"add_words": True, "word_slugs": ["w3", "w2", "ghost", "w4"]})
-    assert r.json() == {"added": 2}
+    assert learned(r) == {"added": 2}
     got = {db.get(Item, c.item_id).slug for c in db.query(Card)}
     assert got == {"w2", "w3", "w4"}
     assert client.post("/api/stories/s1/finish", json={"add_words": True, "word_slugs": [f"w{i}" for i in range(51)]}).status_code == 422
@@ -120,7 +126,7 @@ def test_finish_with_empty_word_slugs_adds_nothing(client, as_user, db):
     as_user()
     make_items(db, 3)
     make_story(db)
-    assert client.post("/api/stories/s1/finish", json={"add_words": True, "word_slugs": []}).json() == {"added": 0}
+    assert learned(client.post("/api/stories/s1/finish", json={"add_words": True, "word_slugs": []})) == {"added": 0}
     assert db.query(Card).count() == 0
 
 

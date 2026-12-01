@@ -9,6 +9,12 @@ from app.services import srs
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)  # Wednesday
 
 
+def learned(r):
+    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    body = r.json() if hasattr(r, "json") else r
+    return {k: v for k, v in body.items() if k != "unlocked"}
+
+
 @pytest.fixture(autouse=True)
 def fixed_now():
     from app.main import app
@@ -62,7 +68,7 @@ def test_placement_known_words_are_not_solid(client, as_user, db):
 
     r = client.post("/api/placement", json={"known": ["w1", "w2", "nope"], "unknown": ["w3"]})
 
-    assert r.json() == {"known_count": 2, "recognized_count": 0}
+    assert learned(r) == {"known_count": 2, "recognized_count": 0}
     cards = db.query(Card).all()
     assert len(cards) == 2
     for c in cards:
@@ -83,15 +89,15 @@ def test_placement_sets_done_and_is_idempotent(client, as_user, db):
     first = client.post("/api/placement", json={"known": ["w1"], "unknown": []})
     second = client.post("/api/placement", json={"known": ["w1"], "unknown": []})
 
-    assert first.json() == {"known_count": 1, "recognized_count": 0}
-    assert second.json() == {"known_count": 0, "recognized_count": 0}
+    assert learned(first) == {"known_count": 1, "recognized_count": 0}
+    assert learned(second) == {"known_count": 0, "recognized_count": 0}
     assert db.query(Card).count() == 1
     assert client.get("/api/me").json()["placement_done"] is True
 
 
 def test_placement_skip_sets_done(client, as_user, db):
     as_user()
-    assert client.post("/api/placement", json={"known": [], "unknown": []}).json() == {"known_count": 0, "recognized_count": 0}
+    assert learned(client.post("/api/placement", json={"known": [], "unknown": []})) == {"known_count": 0, "recognized_count": 0}
     assert client.get("/api/me").json()["placement_done"] is True
     assert db.query(Card).count() == 0
 
@@ -124,8 +130,8 @@ def test_story_finish_adds_missing_words_once(client, as_user, db):
     first = client.post("/api/stories/s1/finish", json={"add_words": True})
     second = client.post("/api/stories/s1/finish", json={"add_words": True})
 
-    assert first.json() == {"added": 1}
-    assert second.json() == {"added": 0}
+    assert learned(first) == {"added": 1}
+    assert learned(second) == {"added": 0}
     assert db.query(Card).count() == 2
     assert {c.kind for c in db.query(Card)} == {"meaning"}
     assert db.query(StoryRead).count() == 1
@@ -135,7 +141,7 @@ def test_story_finish_without_add_words(client, as_user, db):
     as_user()
     make_items(db, 3)
     make_story(db)
-    assert client.post("/api/stories/s1/finish", json={"add_words": False}).json() == {"added": 0}
+    assert learned(client.post("/api/stories/s1/finish", json={"add_words": False})) == {"added": 0}
     assert db.query(Card).count() == 0
     assert db.query(StoryRead).count() == 1
 
@@ -168,7 +174,7 @@ def test_stats_per_day_has_14_entries(client, as_user, db):
     assert pd[0] == {"day": "2026-11-19", "reviews": 1}
     assert sum(p["reviews"] for p in pd) == 3
     assert body["total_reviews"] == 4
-    assert set(body["week"]) == {"days", "done", "goal"}
+    assert set(body["week"]) == {"days", "done", "goal", "unlocked"}
 
 
 def test_stats_retention_uses_review_state_before(client, as_user, db):
@@ -308,7 +314,7 @@ def test_story_words_start_tomorrow_three_per_day(client, as_user, db):
     client.get("/api/me")
     me(db).new_per_day = 4
     db.commit()
-    assert client.post("/api/stories/s1/finish", json={"add_words": True}).json() == {"added": 7}
+    assert learned(client.post("/api/stories/s1/finish", json={"add_words": True})) == {"added": 7}
 
     # Today: story words neither due nor eating the quota.
     today = client.post("/api/session/start").json()

@@ -7,6 +7,7 @@ from app.database import get_db
 from app.models import User
 from app.schemas.learning import PlacementIn, PlacementOut, PlacementResult
 from app.security import current_user
+from app.services import achievements
 from app.services import placement as service
 from app.services.clock import get_now
 
@@ -26,4 +27,6 @@ def post_placement(
     now: datetime = Depends(get_now),
 ):
     known, recognized = service.submit_placement(db, user, body.known, now, body.recognized)
-    return PlacementResult(known_count=known, recognized_count=recognized)
+    return PlacementResult(
+        known_count=known, recognized_count=recognized, unlocked=achievements.unlock(db, user, now)
+    )

@@ -8,6 +8,12 @@ from app.services import srs
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)  # Wednesday
 
 
+def learned(r):
+    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    body = r.json() if hasattr(r, "json") else r
+    return {k: v for k, v in body.items() if k != "unlocked"}
+
+
 @pytest.fixture(autouse=True)
 def fixed_now():
     from app.main import app
@@ -184,8 +190,8 @@ def test_complete_is_idempotent_and_counts_week(client, as_user, db):
     first = client.post("/api/session/complete").json()
     second = client.post("/api/session/complete").json()
 
-    assert first == {"days": [True, False, True, False, False, False, False], "done": 2, "goal": 5}
-    assert second == first
+    assert learned(first) == {"days": [True, False, True, False, False, False, False], "done": 2, "goal": 5}
+    assert learned(second) == learned(first)
     assert db.query(DayLog).filter_by(user_id=u.id).count() == 3
     start = client.post("/api/session/start").json()
     assert start["completed_today"] is True
