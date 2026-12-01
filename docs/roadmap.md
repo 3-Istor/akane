@@ -13,6 +13,13 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 - [x] Contenu de départ : environ 700 mots N5 et 8 histoires originales (`backend/content/`)
 - [x] Documentation, décisions, sources de contenu
 
+## Versions livrées après la tranche 1
+
+- [x] v0.1.2 : coups d'œil (furigana au survol ou au premier toucher, traduction au clic), mots proposés en fin d'histoire, « Je reconnais » au placement
+- [ ] v0.2 : cartes de lecture tapées (kana), pièges repérés à partir de deux erreurs identiques ou d'une confusion répétée (`docs/superpowers/specs/2026-12-01-v02-cartes-lecture.md`)
+- [ ] v0.1.3 : Kon et ses réactions, décor du matin sur l'accueil (direction artistique v2)
+- [ ] v0.2.1 : exercices de choix entre deux mots confondus
+
 ## Tranche 2 : voix
 
 - [ ] Audio des mots et des phrases, généré à l'avance sur la machine de Brian (moteur local de type VOICEVOX), stocké dans le stockage de la plateforme

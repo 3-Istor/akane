@@ -11,6 +11,7 @@ describe('parsePath', () => {
   it('matches routes with their params', () => {
     expect(parsePath('#/session')).toEqual({ name: 'session', params: {} })
     expect(parsePath('#/stories')).toEqual({ name: 'stories', params: {} })
+    expect(parsePath('#/pieges')).toEqual({ name: 'pitfalls', params: {} })
     expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
     expect(parsePath('#/story/%E8%8C%B6')).toEqual({ name: 'story', params: { slug: '茶' } })
   })

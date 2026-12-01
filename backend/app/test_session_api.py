@@ -52,6 +52,7 @@ def test_start_introduces_new_per_day(client, as_user, db):
     body = r.json()
     assert [c["item"]["slug"] for c in body["new"]] == ["w1", "w2", "w3"]
     assert all(c["is_new"] for c in body["new"])
+    assert all(c["kind"] == "meaning" for c in body["new"])
     assert set(body["new"][0]["intervals"]) == {"1", "2", "3", "4"}
     assert set(body["new"][0]["item"]) == {
         "slug", "jp", "reading", "meaning_fr", "pos", "example_jp", "example_fr"
@@ -113,6 +114,7 @@ def test_review_moves_due_and_logs(client, as_user, db):
     assert srs.as_utc(datetime.fromisoformat(body["due"].replace("Z", "+00:00"))) == srs.as_utc(card.due)
     log = db.query(ReviewLog).one()
     assert (log.card_id, log.rating, log.duration_ms) == (cid, 3, 1200)
+    assert body["verdict"] is None
     assert srs.as_utc(log.reviewed_at) == NOW
 
 
@@ -200,7 +202,9 @@ def test_complete_uses_paris_day(client, as_user, db):
 
 def test_settings_bounds(client, as_user, db):
     as_user()
-    assert client.get("/api/me").json() == {"display_name": "Brian", "new_per_day": 8, "placement_done": False}
+    assert client.get("/api/me").json() == {
+        "display_name": "Brian", "new_per_day": 8, "reading_per_day": 5, "placement_done": False
+    }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})
     assert ok.status_code == 200
@@ -209,6 +213,13 @@ def test_settings_bounds(client, as_user, db):
     assert client.patch("/api/me/settings", json={"new_per_day": 30}).status_code == 200
     assert client.patch("/api/me/settings", json={"new_per_day": 31}).status_code == 422
     assert client.patch("/api/me/settings", json={"new_per_day": -1}).status_code == 422
+
+    both = client.patch("/api/me/settings", json={"reading_per_day": 0})
+    assert both.status_code == 200
+    assert (both.json()["new_per_day"], both.json()["reading_per_day"]) == (30, 0)
+    assert client.patch("/api/me/settings", json={"reading_per_day": 20}).status_code == 200
+    assert client.patch("/api/me/settings", json={"reading_per_day": 21}).status_code == 422
+    assert client.patch("/api/me/settings", json={"reading_per_day": -1}).status_code == 422
 
 
 def test_routes_require_sign_in(client):

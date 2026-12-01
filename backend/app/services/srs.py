@@ -5,6 +5,8 @@ import fsrs
 from app.models import Card, ReviewLog
 
 SOLID_DAYS = 21
+MEANING = "meaning"
+READING = "reading"
 DESIRED_RETENTION = 0.9
 
 
@@ -17,10 +19,18 @@ def as_utc(dt: datetime) -> datetime:
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
 
 
-def new_card(user_id: int, item_id: int, now: datetime, introduced_at: datetime | None = None) -> Card:
+def new_card(
+    user_id: int,
+    item_id: int,
+    now: datetime,
+    introduced_at: datetime | None = None,
+    *,
+    kind: str = MEANING,
+) -> Card:
     return Card(
         user_id=user_id,
         item_id=item_id,
+        kind=kind,
         state=int(fsrs.State.Learning),
         step=0,
         stability=None,

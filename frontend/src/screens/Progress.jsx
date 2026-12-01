@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { getStats } from '../api.js'
+import { getMe, getPitfalls, getStats, updateSettings } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
+import { pitfallCount } from '../lib/pitfalls.js'
+import { clampSetting } from '../lib/review.js'
 import { chartBars, chartSummary, formatPercent, frenchDate, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
 import './Progress.css'
 
@@ -124,10 +126,118 @@ function Lookups({ summary }) {
   )
 }
 
+// One "solid" counter with its hanko: 覚 for meanings, 読 for readings.
+function Solid({ value, hanko, one, many }) {
+  const n = Math.max(0, Number(value) || 0)
+  return (
+    <div className="progress__solid">
+      <span className="progress__hanko" lang="ja" aria-hidden="true">
+        {hanko}
+      </span>
+      <p className="progress__solid-text">
+        <strong className="progress__solid-count">{n}</strong>
+        <span>{n > 1 ? many : one}</span>
+      </p>
+    </div>
+  )
+}
+
+const SETTINGS = [
+  { key: 'new_per_day', label: 'Nouveaux mots par jour', min: 0, max: 30 },
+  { key: 'reading_per_day', label: 'Nouvelles lectures par jour', min: 0, max: 20 },
+]
+
+function Stepper({ id, label, value, min, max, onChange, busy }) {
+  return (
+    <div className="stepper">
+      <span id={`${id}-label`} className="stepper__label">
+        {label}
+      </span>
+      <div className="stepper__controls" role="group" aria-labelledby={`${id}-label`}>
+        <button
+          type="button"
+          className="stepper__btn"
+          aria-label={`${label} : un de moins`}
+          onClick={() => onChange(value - 1)}
+          disabled={busy || value <= min}
+        >
+          −
+        </button>
+        <output className="stepper__value" aria-live="polite">
+          {value}
+        </output>
+        <button
+          type="button"
+          className="stepper__btn"
+          aria-label={`${label} : un de plus`}
+          onClick={() => onChange(value + 1)}
+          disabled={busy || value >= max}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// Réglages: new words and new readings per day, saved at each step.
+function Settings({ me, onSaved, onError }) {
+  const [busy, setBusy] = useState(false)
+  const change = async (key, min, max, value) => {
+    const next = clampSetting(value, min, max)
+    if (next === me[key]) return
+    setBusy(true)
+    try {
+      const saved = await updateSettings({ [key]: next })
+      onSaved({ ...me, ...(saved && typeof saved === 'object' ? saved : { [key]: next }) })
+    } catch (error) {
+      onError(error)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="card progress__settings" aria-labelledby="settings-title">
+      <h2 id="settings-title" className="progress__card-title">
+        Réglages
+      </h2>
+      {SETTINGS.filter((s) => me[s.key] != null).map((s) => (
+        <Stepper
+          key={s.key}
+          id={`setting-${s.key}`}
+          label={s.label}
+          value={clampSetting(me[s.key], s.min, s.max)}
+          min={s.min}
+          max={s.max}
+          busy={busy}
+          onChange={(v) => change(s.key, s.min, s.max, v)}
+        />
+      ))}
+      <p className="progress__note">Pris en compte à la prochaine session.</p>
+    </section>
+  )
+}
+
 export default function Progress() {
   const [stats, setStats] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
+  const [pitfalls, setPitfalls] = useState(0)
+  const [me, setMe] = useState(null)
+
+  // Pitfalls and settings are extras: the page stands without them.
+  useEffect(() => {
+    let ignore = false
+    getPitfalls()
+      .then((data) => !ignore && setPitfalls(pitfallCount(data)))
+      .catch(() => {})
+    getMe()
+      .then((data) => !ignore && setMe(data))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [attempt])
 
   useEffect(() => {
     let ignore = false
@@ -180,14 +290,9 @@ export default function Progress() {
       {stats && (
         <>
           <section className="card progress__hero" aria-label="Tes mots">
-            <div className="progress__solid">
-              <span className="progress__hanko" lang="ja" aria-hidden="true">
-                覚
-              </span>
-              <p className="progress__solid-text">
-                <strong className="progress__solid-count">{stats.solid}</strong>
-                <span>{stats.solid > 1 ? 'mots solides' : 'mot solide'}</span>
-              </p>
+            <div className="progress__solids">
+              <Solid value={stats.solid_meaning ?? stats.solid} hanko="覚" one="sens solide" many="sens solides" />
+              <Solid value={stats.solid_reading ?? 0} hanko="読" one="lecture solide" many="lectures solides" />
             </div>
             <dl className="progress__figures">
               <div>
@@ -212,6 +317,13 @@ export default function Progress() {
             </section>
           )}
 
+          {pitfalls > 0 && (
+            <a href="#/pieges" className="btn btn--paper btn--md btn--block progress__pitfalls">
+              <span>Tes pièges ({pitfalls})</span>
+              <span className="btn__sub">Les erreurs qui reviennent</span>
+            </a>
+          )}
+
           {lookups && <Lookups summary={lookups} />}
 
           <section className="progress__days" aria-labelledby="days-title">
@@ -229,6 +341,8 @@ export default function Progress() {
           </section>
         </>
       )}
+
+      {me && <Settings me={me} onSaved={setMe} onError={(error) => setBanner(errorMessage(error))} />}
 
       <a href="#/placement" className="link-action progress__retest">
         Refaire le test de niveau

@@ -6,6 +6,7 @@ import Icon from '../components/Icon.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
+import { sessionCounts } from '../lib/review.js'
 import { go } from '../router.js'
 import './Home.css'
 
@@ -29,10 +30,10 @@ function saveLater() {
 
 function sessionSummary(session) {
   if (!session) return "On regarde ce qui t'attend…"
-  const due = session.due?.length ?? 0
-  const fresh = session.new?.length ?? 0
+  const { reviews, readings, fresh } = sessionCounts(session)
   const parts = []
-  if (due) parts.push(count(due, 'révision', 'révisions'))
+  if (reviews) parts.push(count(reviews, 'révision', 'révisions'))
+  if (readings) parts.push(count(readings, 'lecture', 'lectures'))
   if (fresh) parts.push(count(fresh, 'nouveau mot', 'nouveaux mots'))
   if (session.story) parts.push('1 histoire')
   if (parts.length === 0) return session.completed_today ? 'Tu peux revoir tes mots si tu veux' : "Rien à réviser pour l'instant"
@@ -154,8 +155,14 @@ export default function Home() {
               覚
             </span>
             <p>
-              <strong className="home__solid-count">{stats.solid}</strong>{' '}
-              {stats.solid > 1 ? 'mots solides' : 'mot solide'}
+              <strong className="home__solid-count">{stats.solid_meaning ?? stats.solid}</strong>{' '}
+              {(stats.solid_meaning ?? stats.solid) > 1 ? 'sens solides' : 'sens solide'}
+              {stats.solid_reading > 0 && (
+                <span className="home__solid-reading">
+                  {' '}
+                  · {count(stats.solid_reading, 'lecture', 'lectures')}
+                </span>
+              )}
             </p>
           </div>
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}

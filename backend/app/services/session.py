@@ -4,9 +4,10 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import Card, DayLog, Item, ReviewLog, Story, StoryRead, User
+from app.content.schema import has_kanji
+from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import days, srs
+from app.services import answers, days, srs
 
 DUE_LIMIT = 200
 WEEK_GOAL = 5
@@ -15,15 +16,20 @@ WEEK_GOAL = 5
 def card_out(card: Card, item: Item, now: datetime) -> CardOut:
     return CardOut(
         card_id=card.id,
+        kind=card.kind,
         is_new=card.last_review is None,
         item=ItemOut.model_validate(item, from_attributes=True),
         intervals={str(k): v for k, v in srs.preview_intervals(card, now).items()},
     )
 
 
-def introduced_today(db: Session, user: User, now: datetime) -> int:
+class TypedOnMeaningCard(Exception):
+    """A typed answer was sent for a meaning card (only reading cards take one)."""
+
+
+def introduced_today(db: Session, user: User, now: datetime, kind: str = srs.MEANING) -> int:
     today = days.today(now)
-    rows = db.scalars(select(Card.introduced_at).where(Card.user_id == user.id))
+    rows = db.scalars(select(Card.introduced_at).where(Card.user_id == user.id, Card.kind == kind))
     return sum(1 for at in rows if days.today(srs.as_utc(at)) == today)
 
 
@@ -39,6 +45,41 @@ def completed_on(db: Session, user: User, day) -> bool:
     return db.scalar(select(DayLog.id).where(DayLog.user_id == user.id, DayLog.day == day)) is not None
 
 
+def _meaning_busy_today(db: Session, user: User, item_ids: set[int], now: datetime) -> set[int]:
+    """Items whose meaning card is due today or was reviewed today (Paris day):
+    their reading card waits for another day."""
+    if not item_ids:
+        return set()
+    today = days.today(now)
+    rows = db.execute(
+        select(Card.item_id, Card.due, Card.last_review).where(
+            Card.user_id == user.id, Card.kind == srs.MEANING, Card.item_id.in_(item_ids)
+        )
+    ).all()
+    return {
+        item_id
+        for item_id, due, last in rows
+        if days.today(srs.as_utc(due)) <= today
+        or (last is not None and days.today(srs.as_utc(last)) == today)
+    }
+
+
+def _reading_reviewed_today(db: Session, user: User, item_ids: set[int], now: datetime) -> set[int]:
+    """Items whose reading card was reviewed today: their meaning card waits too."""
+    if not item_ids:
+        return set()
+    today = days.today(now)
+    rows = db.execute(
+        select(Card.item_id, Card.last_review).where(
+            Card.user_id == user.id,
+            Card.kind == srs.READING,
+            Card.item_id.in_(item_ids),
+            Card.last_review.is_not(None),
+        )
+    ).all()
+    return {item_id for item_id, last in rows if days.today(srs.as_utc(last)) == today}
+
+
 def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
     rows = db.execute(
         select(Card, Item)
@@ -47,7 +88,68 @@ def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
         .order_by(Card.due, Card.id)
         .limit(DUE_LIMIT)
     ).all()
-    return [card_out(c, i, now) for c, i in rows]
+    # Never the meaning and the reading of a word on the same day: meaning first.
+    busy = _meaning_busy_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.READING}, now)
+    read = _reading_reviewed_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.MEANING}, now)
+    return [
+        card_out(c, i, now)
+        for c, i in rows
+        if not (c.kind == srs.READING and c.item_id in busy)
+        and not (c.kind == srs.MEANING and c.item_id in read)
+    ]
+
+
+def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Card, Item]]:
+    quota = max(0, user.new_per_day - introduced_today(db, user, now))
+    if not quota:
+        return []
+    has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
+    items = db.scalars(
+        select(Item).where(Item.id.not_in(has_card)).order_by(Item.freq_rank).limit(quota)
+    ).all()
+    return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
+
+
+def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Card, Item]]:
+    """Reading cards for kanji words whose meaning card was first reviewed on an
+    earlier Paris day; the words the user looked up the reading of most come first."""
+    quota = max(0, user.reading_per_day - introduced_today(db, user, now, srs.READING))
+    if not quota:
+        return []
+    today = days.today(now)
+    has_reading = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.READING)
+    rows = db.execute(
+        select(Card, Item)
+        .join(Item, Item.id == Card.item_id)
+        .where(
+            Card.user_id == user.id,
+            Card.kind == srs.MEANING,
+            Card.last_review.is_not(None),
+            Card.item_id.not_in(has_reading),
+        )
+    ).all()
+    eligible = [
+        item
+        for card, item in rows
+        if has_kanji(item.jp)
+        and days.today(srs.as_utc(card.last_review)) < today
+        and days.today(srs.as_utc(card.due)) > today  # a meaning card due today is served alone
+    ]
+    if not eligible:
+        return []
+    lookups = dict(
+        db.execute(
+            select(LookupLog.item_id, func.count(LookupLog.id))
+            .where(
+                LookupLog.user_id == user.id,
+                LookupLog.kind == "reading",
+                LookupLog.item_id.in_([i.id for i in eligible]),
+            )
+            .group_by(LookupLog.item_id)
+        ).all()
+    )
+    eligible.sort(key=lambda i: (-lookups.get(i.id, 0), i.freq_rank, i.id))
+    return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
 def start_session_without_new(db: Session, user: User, now: datetime) -> SessionOut:
@@ -62,14 +164,9 @@ def start_session_without_new(db: Session, user: User, now: datetime) -> Session
 def start_session(db: Session, user: User, now: datetime) -> SessionOut:
     due = _due_cards(db, user, now)
 
-    quota = max(0, user.new_per_day - introduced_today(db, user, now))
+    pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []
-    if quota:
-        has_card = select(Card.item_id).where(Card.user_id == user.id)
-        items = db.scalars(
-            select(Item).where(Item.id.not_in(has_card)).order_by(Item.freq_rank).limit(quota)
-        ).all()
-        pairs = [(srs.new_card(user.id, item.id, now), item) for item in items]
+    if pairs:
         db.add_all([c for c, _ in pairs])
         try:
             db.commit()
@@ -87,21 +184,25 @@ def start_session(db: Session, user: User, now: datetime) -> SessionOut:
     )
 
 
-def solid_count(db: Session, user: User) -> int:
-    return db.scalar(
-        select(func.count(Card.id)).where(
-            Card.user_id == user.id,
-            Card.verified.is_(True),
-            Card.stability >= srs.SOLID_DAYS,
-        )
-    ) or 0
+def solid_count(db: Session, user: User, kind: str | None = None) -> int:
+    """Solid cards of one kind, or of both when kind is None."""
+    where = [Card.user_id == user.id, Card.verified.is_(True), Card.stability >= srs.SOLID_DAYS]
+    if kind is not None:
+        where.append(Card.kind == kind)
+    return db.scalar(select(func.count(Card.id)).where(*where)) or 0
 
 
 def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int | None,
-           now: datetime) -> ReviewOut | None:
+           now: datetime, typed: str | None = None) -> ReviewOut | None:
+    """None when the card is not the user's. Raises TypedOnMeaningCard."""
     card = db.scalar(select(Card).where(Card.id == card_id, Card.user_id == user.id))
     if card is None:
         return None
+    verdict = None
+    if typed is not None:
+        if card.kind != srs.READING:
+            raise TypedOnMeaningCard(card.id)
+        verdict = answers.record_answer(db, user, card, typed, now)
     was_solid = srs.is_solid(card)
     state_before = card.state
     log = srs.apply_review(card, rating, now)
@@ -114,6 +215,7 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
         due=srs.as_utc(card.due),
         became_solid=(not was_solid) and srs.is_solid(card),
         solid_count=solid_count(db, user),
+        verdict=verdict,
     )
 
 

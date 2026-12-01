@@ -7,16 +7,19 @@ import Segments from '../components/Segments.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
+import { normalizeKana, verdictFor } from '../lib/reading.js'
+import {
+  isReadingCard,
+  isTextEntry,
+  prefersTyping,
+  preselectFor,
+  RATINGS,
+  ratingLabel,
+  solidAnnouncement,
+} from '../lib/review.js'
 import { go } from '../router.js'
 import ReviewCard, { canPeek } from './ReviewCard.jsx'
 import './Session.css'
-
-const RATINGS = [
-  { value: 1, label: 'À revoir' },
-  { value: 2, label: 'Difficile' },
-  { value: 3, label: 'Bien' },
-  { value: 4, label: 'Facile' },
-]
 
 const STAMP_IN_MS = 400
 const STAMP_HOLD_MS = 900
@@ -65,9 +68,13 @@ export default function Session() {
   const [announce, setAnnounce] = useState('')
   const [week, setWeek] = useState(null)
   const [attempt, setAttempt] = useState(0)
+  const [typingDefault] = useState(() => prefersTyping()) // fine pointer: the field is shown at once
+  const [typing, setTyping] = useState(typingDefault)
+  const [answer, setAnswer] = useState(null) // {typed, verdict} of the current reading card
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
+  const inputRef = useRef(null)
   const shownAt = useRef(0)
   const firstDuration = useRef(null) // time to the first answer, kept across a failed attempt
   const timer = useRef(null)
@@ -85,6 +92,8 @@ export default function Session() {
         setIndex(0)
         setRevealed(false)
         setPeek(false)
+        setTyping(typingDefault)
+        setAnswer(null)
         setBanner('')
         setPhase(all.length > 0 ? 'cards' : 'end')
       })
@@ -96,7 +105,7 @@ export default function Session() {
     return () => {
       ignore = true
     }
-  }, [attempt])
+  }, [attempt, typingDefault])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -105,7 +114,8 @@ export default function Session() {
     if (phase !== 'cards') return
     shownAt.current = performance.now()
     firstDuration.current = null
-    cardRef.current?.focus({ preventScroll: true })
+    // A reading card with its field: the field has the focus (it takes it when it mounts).
+    ;(inputRef.current ?? cardRef.current)?.focus({ preventScroll: true })
   }, [phase, index])
 
   const reveal = useCallback(() => {
@@ -117,11 +127,22 @@ export default function Session() {
   // Shows the reading on the front without turning the card; logged once per card, no effect on the rating.
   const peekReading = () => {
     const current = cards[index]
-    if (revealed || peek || !canPeek(current?.item)) return
+    if (revealed || peek || isReadingCard(current) || !canPeek(current?.item)) return
     setPeek(true)
     logLookup({ kind: 'reading', item_slug: current.item.slug }, () => setBanner(SESSION_EXPIRED))
     cardRef.current?.focus({ preventScroll: true }) // Space or Enter still turns the card
   }
+
+  // Enter in the field: judge the typed reading, turn the card, preselect a rating.
+  const submitTyped = useCallback(
+    (typed) => {
+      const current = cards[index]
+      if (!current || revealed) return
+      setAnswer({ typed, verdict: verdictFor(typed, current.item.reading) })
+      reveal()
+    },
+    [cards, index, revealed, reveal],
+  )
 
   const advance = useCallback(
     (from) => {
@@ -129,11 +150,13 @@ export default function Session() {
       setStamped(false)
       setRevealed(false)
       setPeek(false)
+      setTyping(typingDefault)
+      setAnswer(null)
       setBusy(false)
       if (from + 1 >= cards.length) setPhase('end')
       else setIndex(from + 1)
     },
-    [cards.length],
+    [cards.length, typingDefault],
   )
 
   const rate = useCallback(
@@ -153,10 +176,10 @@ export default function Session() {
       }
       const durationMs = firstDuration.current
       try {
-        const result = await review(card.card_id, rating, durationMs)
+        const result = await review(card.card_id, rating, durationMs, answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined)
         setBanner('')
         if (result?.became_solid) {
-          setAnnounce(`${card.item.jp} est maintenant un mot solide.`)
+          setAnnounce(solidAnnouncement(card))
           setStamped(true)
           const wait = reducedMotion() ? STAMP_HOLD_MS : STAMP_IN_MS + STAMP_HOLD_MS
           timer.current = setTimeout(() => advance(index), wait)
@@ -169,7 +192,7 @@ export default function Session() {
         setBusy(false)
       }
     },
-    [cards, index, busy, stamped, advance],
+    [cards, index, busy, stamped, advance, answer],
   )
 
   const finish = async (thenGo) => {
@@ -190,8 +213,12 @@ export default function Session() {
     }
   }
 
+  const preselected = revealed ? preselectFor(answer?.verdict) : null
+
   const onKeyDown = (event) => {
     if (phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
+    // Letters, digits and Enter typed in the reading field belong to the field.
+    if (isTextEntry(event.target)) return
     const onCardOrScreen = event.target === event.currentTarget || event.target === cardRef.current
     if (stamped) {
       if (event.key === ' ' || event.key === 'Enter' || /^[1-4]$/.test(event.key)) {
@@ -210,6 +237,11 @@ export default function Session() {
         event.preventDefault()
         reveal()
       }
+      return
+    }
+    if (event.key === 'Enter' && preselected !== null) {
+      event.preventDefault()
+      if (!event.repeat) rate(preselected)
       return
     }
     const rating = Number(event.key)
@@ -271,13 +303,20 @@ export default function Session() {
             stamped={stamped}
             peek={peek}
             onPeek={peekReading}
+            typing={typing}
+            onStartTyping={() => setTyping(true)}
+            onTyped={submitTyped}
+            inputRef={inputRef}
+            answer={answer}
           />
           {revealed && (
             <div className="session__ratings" role="group" aria-label="Comment ça s'est passé ?">
               {RATINGS.map((r) => (
                 <Button
                   key={r.value}
-                  variant={r.value === 3 ? 'paper' : 'indigo'}
+                  variant={preselected === null ? (r.value === 3 ? 'paper' : 'indigo') : r.value === preselected ? 'primary' : 'indigo'}
+                  className={r.value === preselected ? 'session__rating--chosen' : undefined}
+                  aria-describedby={r.value === preselected ? 'preselect-note' : undefined}
                   sub={formatInterval(card.intervals?.[String(r.value)])}
                   onClick={() => rate(r.value)}
                   // Not `disabled`: the buttons would flash dimmed on every answer; rate() ignores taps in flight.
@@ -287,6 +326,11 @@ export default function Session() {
                   {r.label}
                 </Button>
               ))}
+              {preselected !== null && (
+                <p id="preselect-note" className="session__preselect">
+                  {typingDefault ? `Entrée pour « ${ratingLabel(preselected)} », ou choisis une autre note.` : 'Note proposée, tu peux en choisir une autre.'}
+                </p>
+              )}
             </div>
           )}
         </>

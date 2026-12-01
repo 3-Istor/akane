@@ -25,7 +25,10 @@ def post_review(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    out = service.review(db, user, body.card_id, body.rating, body.duration_ms, now)
+    try:
+        out = service.review(db, user, body.card_id, body.rating, body.duration_ms, now, body.typed)
+    except service.TypedOnMeaningCard:
+        raise HTTPException(status_code=422, detail="Typed answers are for reading cards only")
     if out is None:
         raise HTTPException(status_code=404, detail="Card not found")
     return out

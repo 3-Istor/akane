@@ -65,11 +65,15 @@ def _lookups(db: Session, user: User, now: datetime) -> tuple[LookupCounts, list
 
 def stats(db: Session, user: User, now: datetime) -> StatsOut:
     total_cards = db.scalar(select(func.count(Card.id)).where(Card.user_id == user.id)) or 0
-    solid = solid_count(db, user)
+    solid_meaning = solid_count(db, user, srs.MEANING)
+    solid_reading = solid_count(db, user, srs.READING)
+    solid = solid_meaning + solid_reading
     total_reviews = db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == user.id)) or 0
     counts, top = _lookups(db, user, now)
     return StatsOut(
         solid=solid,
+        solid_meaning=solid_meaning,
+        solid_reading=solid_reading,
         learning=total_cards - solid,
         total_reviews=total_reviews,
         retention_30d=_retention(db, user, now),
