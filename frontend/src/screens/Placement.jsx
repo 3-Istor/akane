@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getPlacement, postPlacement } from '../api.js'
+import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -44,7 +45,8 @@ export default function Placement() {
     setSending(true)
     try {
       const { known, unknown, recognized } = placementLists(given)
-      await postPlacement(known, unknown, recognized)
+      const result = await postPlacement(known, unknown, recognized)
+      announceUnlocked(result?.unlocked)
       go('/')
     } catch (error) {
       // Answers are kept: the same button sends them again.

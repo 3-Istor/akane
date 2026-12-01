@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.schemas.profile import AchievementBrief
+
 
 class MeOut(BaseModel):
     display_name: str
@@ -68,12 +70,14 @@ class ReviewOut(BaseModel):
     became_solid: bool
     solid_count: int
     verdict: Verdict | None = None
+    unlocked: list[AchievementBrief] = []
 
 
 class WeekOut(BaseModel):
     days: list[bool]
     done: int
     goal: int
+    unlocked: list[AchievementBrief] = []
 
 
 class PlacementItemOut(BaseModel):
@@ -95,6 +99,7 @@ class PlacementIn(BaseModel):
 class PlacementResult(BaseModel):
     known_count: int
     recognized_count: int = 0
+    unlocked: list[AchievementBrief] = []
 
 
 class StoryListItem(BaseModel):
@@ -127,6 +132,7 @@ class FinishIn(BaseModel):
 
 class FinishOut(BaseModel):
     added: int
+    unlocked: list[AchievementBrief] = []
 
 
 class DayCount(BaseModel):

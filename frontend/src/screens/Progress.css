@@ -327,7 +327,8 @@
   font-size: 48px;
 }
 
-.progress__pitfalls {
+.progress__pitfalls,
+.progress__profile {
   margin-right: 6px;
   width: auto;
 }

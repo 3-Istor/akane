@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import answers, days, srs
+from app.services import achievements, answers, days, srs
 
 DUE_LIMIT = 200
 WEEK_GOAL = 5
@@ -210,13 +210,20 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
     log.duration_ms = duration_ms
     db.add(log)
     db.commit()
-    return ReviewOut(
+    out = ReviewOut(
         card_id=card.id,
         due=srs.as_utc(card.due),
         became_solid=(not was_solid) and srs.is_solid(card),
         solid_count=solid_count(db, user),
         verdict=verdict,
     )
+    if verdict is None:
+        out.unlocked = achievements.unlock(db, user, now, achievements.ON_REVIEW)
+    else:
+        out.unlocked = achievements.unlock(
+            db, user, now, achievements.ON_TYPED_REVIEW, item_ids={card.item_id}
+        )
+    return out
 
 
 def week_out(db: Session, user: User, now: datetime) -> WeekOut:
@@ -232,10 +239,18 @@ def week_out(db: Session, user: User, now: datetime) -> WeekOut:
 
 def complete_session(db: Session, user: User, now: datetime) -> WeekOut:
     today = days.today(now)
+    first_today = False
     if not completed_on(db, user, today):
         db.add(DayLog(user_id=user.id, day=today, completed_at=now))
         try:
             db.commit()
+            first_today = True
         except IntegrityError:
             db.rollback()  # concurrent completion: already recorded
-    return week_out(db, user, now)
+    # Moments count for the completion that recorded the day, not for a repeat.
+    unlocked = achievements.unlock(
+        db, user, now, achievements.ON_COMPLETE, session_at=now if first_today else None
+    )
+    week = week_out(db, user, now)
+    week.unlocked = unlocked
+    return week

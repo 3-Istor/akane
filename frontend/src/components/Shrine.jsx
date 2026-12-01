@@ -13,7 +13,8 @@ function startFact() {
   return Math.floor((now - start) / 86400000) % FACTS.length
 }
 
-export default function Shrine({ name }) {
+// `corner`: a link shown at the top right (the avatar), outside the button so it is not nested.
+export default function Shrine({ name, corner }) {
   const [part, setPart] = useState(daypart)
   const [time, setTime] = useState(season)
   const [fact, setFact] = useState(null)
@@ -36,7 +37,7 @@ export default function Shrine({ name }) {
   }
 
   return (
-    <section className={`shrine shrine--${part} shrine--${time}`} aria-label="Le sanctuaire de Kon">
+    <section className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label="Le sanctuaire de Kon">
       <button type="button" className="shrine__stage" onClick={tap} aria-label="Toucher Kon pour une anecdote">
         <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
         <span className="shrine__greeting">
@@ -54,6 +55,7 @@ export default function Shrine({ name }) {
           </span>
         )}
       </button>
+      {corner && <div className="shrine__corner">{corner}</div>}
       {fact !== null && (
         <p className="shrine__fact" aria-live="polite">
           <span className="shrine__fact-kicker">Kon raconte</span>

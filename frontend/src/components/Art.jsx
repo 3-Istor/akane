@@ -46,3 +46,19 @@ export default function Art({ name, className = '', once = false, decorative = f
   // The markup is our own static files, never user input.
   return <span className={classes} dangerouslySetInnerHTML={{ __html: svg }} />
 }
+
+// The same illustration as a plain image (data URL): no inline ids, drawn once. For decorative
+// backdrops that need no CSS from the page, such as the scene behind an avatar.
+const urls = new Map()
+
+export function ArtImg({ name, viewBox, className = '' }) {
+  const svg = useArt(name)
+  const key = `${name}|${viewBox ?? ''}`
+  let url = urls.get(key)
+  if (!url && svg) {
+    const text = viewBox ? svg.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`) : svg
+    url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`
+    urls.set(key, url)
+  }
+  return <span className={`art ${className}`.trim()}>{url && <img src={url} alt="" draggable="false" />}</span>
+}

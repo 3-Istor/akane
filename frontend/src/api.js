@@ -64,7 +64,8 @@ export const review = (cardId, rating, durationMs, typed) =>
     ...(typed != null && typed !== '' ? { typed: typed.slice(0, 40) } : {}),
   })
 
-// -> {days: bool[7], done, goal}
+// -> {days: bool[7], done, goal, unlocked: AchievementBrief[]}
+// AchievementBrief: {key, kanji, title_fr, unlocks: [{kind, id, label_fr}]}; review, finishStory and postPlacement carry `unlocked` too.
 export const completeSession = () => request('POST', '/session/complete')
 
 // -> {items: [{slug, jp, reading}]}
@@ -108,3 +109,14 @@ export function logLookup(body, onExpired) {
     if (error?.status === 401) onExpired?.()
   })
 }
+
+// -> {nickname, display_name, character, bandana, accessory, background,
+//     catalog: {characters, bandanas, accessories, backgrounds}: [{id, label_fr, unlocked, unlock_title_fr, hex?}]}
+export const getProfile = () => request('GET', '/profile')
+
+// body {nickname: string|null, character, bandana, accessory: string|null, background} -> same as getProfile; 422 if locked
+export const saveProfile = (body) => request('PUT', '/profile', body)
+
+// -> {unlocked: AchievementBrief[] (fallen during this request),
+//     achievements: [{key, kanji, title_fr, description_fr, group, unlocked_at|null, unlocks}]}
+export const getAchievements = () => request('GET', '/achievements')

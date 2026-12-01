@@ -1,0 +1,52 @@
+.avatar {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #f3dcc0;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  /* Shields the parent's colour from the layers. */
+  color: var(--ink);
+}
+
+.avatar--40 {
+  width: 40px;
+  height: 48px;
+  border-radius: 9px;
+}
+
+.avatar--64 {
+  width: 64px;
+  height: 77px;
+  border-radius: 12px;
+}
+
+.avatar--160 {
+  width: 160px;
+  height: 192px;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar__scene,
+.avatar__character {
+  position: absolute;
+  inset: 0;
+}
+
+.avatar__scene > img {
+  /* The crop has the box's own 5:6 shape: it fills the box edge to edge. */
+  object-fit: cover;
+}
+
+.avatar__acc {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}
+
+.avatar__acc .art > svg {
+  height: auto;
+}

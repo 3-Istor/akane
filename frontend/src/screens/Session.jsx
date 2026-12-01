@@ -20,6 +20,7 @@ import {
   ratingLabel,
   solidAnnouncement,
 } from '../lib/review.js'
+import { announceUnlocked } from '../lib/unlocked.js'
 import { go } from '../router.js'
 import ReviewCard, { canPeek } from './ReviewCard.jsx'
 import './Session.css'
@@ -184,6 +185,7 @@ export default function Session() {
       try {
         const result = await review(card.card_id, rating, durationMs, answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined)
         setBanner('')
+        announceUnlocked(result?.unlocked)
         setMood(rating === 1 ? 'again' : rating >= 3 ? 'good' : null)
         setBeat((n) => n + 1)
         if (result?.became_solid) {
@@ -208,6 +210,7 @@ export default function Session() {
     try {
       const result = await completeSession()
       setBanner('')
+      announceUnlocked(result?.unlocked)
       if (thenGo) {
         go(thenGo)
         return

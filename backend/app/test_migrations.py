@@ -106,3 +106,32 @@ def test_reading_cards_migration_keeps_old_inserts_working_and_downgrades(tmp_pa
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_profiles_achievements_migration_up_down(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0006")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+
+    upgrade_to(db_path, monkeypatch, "0007")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO profiles (user_id, updated_at) VALUES (1, '2026-12-01')")
+        assert c.execute("SELECT character, bandana, accessory, background FROM profiles").fetchone() == (
+            "kon", "vermillon", None, "sanctuaire")
+        c.execute("INSERT INTO achievements (user_id, key, unlocked_at) VALUES (1, 'neige', '2026-12-01')")
+        try:
+            c.execute("INSERT INTO achievements (user_id, key, unlocked_at) VALUES (1, 'neige', '2026-12-02')")
+            raise AssertionError("achievement unlocked twice")
+        except sqlite3.IntegrityError:
+            pass
+
+    downgrade_to(db_path, monkeypatch, "0006")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert not tables & {"profiles", "achievements"}
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

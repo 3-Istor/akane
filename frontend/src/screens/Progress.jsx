@@ -329,6 +329,11 @@ export default function Progress() {
             </a>
           )}
 
+          <a href="#/profil" className="btn btn--paper btn--md btn--block progress__profile">
+            <span>Ton profil et tes succès</span>
+            <span className="btn__sub">Ton avatar, ton nom et tes sceaux</span>
+          </a>
+
           {stories && <Companions stories={stories} />}
 
           {lookups && <Lookups summary={lookups} />}

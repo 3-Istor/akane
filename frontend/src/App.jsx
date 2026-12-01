@@ -1,8 +1,10 @@
 import Art from './components/Art.jsx'
+import Unlocked from './components/Unlocked.jsx'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
 import Placement from './screens/Placement.jsx'
+import Profile from './screens/Profile.jsx'
 import Progress from './screens/Progress.jsx'
 import Session from './screens/Session.jsx'
 import Stories from './screens/Stories.jsx'
@@ -21,8 +23,7 @@ function NotFound() {
   )
 }
 
-export default function App() {
-  const { name, params } = useRoute()
+function Screen({ name, params }) {
   if (name === 'home') return <Home />
   if (name === 'session') return <Session />
   if (name === 'placement') return <Placement />
@@ -30,5 +31,17 @@ export default function App() {
   if (name === 'story') return <Story key={params.slug} slug={params.slug} />
   if (name === 'progress') return <Progress />
   if (name === 'pitfalls') return <Pitfalls />
+  if (name === 'profile') return <Profile />
   return <NotFound />
+}
+
+export default function App() {
+  const { name, params } = useRoute()
+  // The seals toast lives above the screens, so it survives a navigation (placement -> home).
+  return (
+    <>
+      <Screen name={name} params={params} />
+      <Unlocked />
+    </>
+  )
 }

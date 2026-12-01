@@ -55,6 +55,10 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 
 ## Tranche 7 : amis
 
+- [x] Comptes séparés et inscriptions ouvertes (realm `akane`)
+- [ ] v0.3 : profils (12 personnages, foulard, accessoires, fonds) et 26 succès à sceaux qui débloquent les cosmétiques (`docs/superpowers/specs/2026-12-01-village-design.md`)
+- [ ] v0.4 : le village (apprenants et activité), la place (discussion, stickers maison), la boîte à idées
+
 - [ ] Ouverture de l'accès et vie à plusieurs
 
 ## Hors tranche

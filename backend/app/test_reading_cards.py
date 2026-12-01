@@ -9,6 +9,12 @@ NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)  # Wednesday, 11:00 in P
 YESTERDAY = NOW - timedelta(days=1)
 
 
+def learned(r):
+    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    body = r.json() if hasattr(r, "json") else r
+    return {k: v for k, v in body.items() if k != "unlocked"}
+
+
 @pytest.fixture(autouse=True)
 def fixed_now():
     from app.main import app
@@ -421,7 +427,7 @@ def test_placement_and_story_ignore_reading_cards(client, as_user, db):
                   translation_fr="tr", word_slugs=["hito"], sort_order=1))
 
     assert client.post("/api/placement", json={"known": ["mizu"]}).json()["known_count"] == 1
-    assert client.post("/api/stories/s1/finish", json={"add_words": True}).json() == {"added": 1}
+    assert learned(client.post("/api/stories/s1/finish", json={"add_words": True})) == {"added": 1}
     kinds = sorted((db.get(Item, c.item_id).slug, c.kind) for c in db.query(Card))
     assert kinds == [("hito", "meaning"), ("hito", "reading"), ("mizu", "meaning"), ("mizu", "reading")]
 

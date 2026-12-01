@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
+import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -10,6 +11,7 @@ import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
 import { sessionCounts } from '../lib/review.js'
 import { go } from '../router.js'
+import { loadProfile } from './Profile.jsx'
 import './Home.css'
 
 const LATER_KEY = 'akane.placementLater'
@@ -51,6 +53,8 @@ export default function Home() {
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [sessionFailed, setSessionFailed] = useState(false)
+  const [profile, setProfile] = useState(null)
+  const [profileFailed, setProfileFailed] = useState(false)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -73,6 +77,17 @@ export default function Home() {
     }
     // `me` is read only to skip a reload once it is there; a retry bumps `attempt`.
   }, [attempt])
+
+  // The avatar in the corner. Seals earned by past progress are caught up here and shown.
+  useEffect(() => {
+    let ignore = false
+    loadProfile()
+      .then((p) => !ignore && setProfile(p))
+      .catch(() => !ignore && setProfileFailed(true)) // The corner stays a plain link to the profile.
+    return () => {
+      ignore = true
+    }
+  }, [])
 
   // Starting the session creates today's new cards: wait until the placement test is done or put off,
   // so words he already knows are not introduced as new first.
@@ -104,7 +119,22 @@ export default function Home() {
   return (
     <main className="home">
       <h1 className="visually-hidden">{me ? `Bonjour ${me.display_name}` : 'Bonjour'}</h1>
-      <Shrine name={me?.display_name} />
+      {/* No name until the profile is there, so the account name never flickers into the nickname. */}
+      <Shrine
+        name={profile ? profile.nickname || profile.display_name : profileFailed ? me?.display_name : undefined}
+        corner={
+          <a href="#/profil" className="home__avatar" aria-label="Ton profil et tes succès">
+            <Avatar
+              size={40}
+              character={profile?.character}
+              bandana={profile?.bandana}
+              hex={profile?.catalog?.bandanas?.find((b) => b.id === profile?.bandana)?.hex}
+              accessory={profile?.accessory}
+              background={profile?.background}
+            />
+          </a>
+        }
+      />
 
       <Banner
         action={

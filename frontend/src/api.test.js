@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, finishStory, getMe, logLookup } from './api.js'
+import { ApiError, finishStory, getAchievements, getMe, logLookup, saveProfile } from './api.js'
 import { errorMessage, SESSION_EXPIRED } from './lib/errors.js'
 
 function stubFetch(impl) {
@@ -101,5 +101,22 @@ describe('v0.2 calls', () => {
     expect(fn.mock.calls[0][0]).toBe('/api/pitfalls')
     expect(fn.mock.calls[1][0]).toBe('/api/pitfalls/review-now')
     expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ item_slugs: ['yama', 'kyou'] })
+  })
+})
+
+describe('profile', () => {
+  it('saves the profile with PUT and a JSON body', async () => {
+    const fn = stubFetch(async () => new Response('{}', { status: 200 }))
+    const body = { nickname: null, character: 'kon', bandana: 'indigo', accessory: null, background: 'sanctuaire' }
+    await saveProfile(body)
+    expect(fn.mock.calls[0][0]).toBe('/api/profile')
+    expect(fn.mock.calls[0][1].method).toBe('PUT')
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual(body)
+  })
+
+  it('reads the achievements', async () => {
+    const fn = stubFetch(async () => new Response('{"unlocked":[],"achievements":[]}', { status: 200 }))
+    expect(await getAchievements()).toEqual({ unlocked: [], achievements: [] })
+    expect(fn.mock.calls[0][0]).toBe('/api/achievements')
   })
 })

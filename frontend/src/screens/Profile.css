@@ -1,0 +1,391 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.profile__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.profile__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.profile__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.profile__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.profile__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.profile__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* The big avatar, on the indigo night like a portrait hung at the shrine */
+.profile__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-right: 6px;
+}
+
+.profile__name {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.profile__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+  background: var(--indigo-raised);
+  border: 2px solid var(--indigo-track);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+  text-align: center;
+}
+
+.profile__preview-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: var(--paper);
+}
+
+.profile__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+}
+
+.profile__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile__label,
+.picker__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.profile__input {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 12px;
+  font-size: 17px;
+}
+
+.profile__input::placeholder {
+  color: #8a8270;
+}
+
+.profile__hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Pickers: a row of tiles that scrolls sideways, bleeding to the card's edges */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tiles {
+  position: relative;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 4px var(--space-4) 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.tiles::-webkit-scrollbar {
+  display: none;
+}
+
+.tiles__item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 6px 4px 8px;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: 2px solid #c9bc9f;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform var(--transition-fast);
+}
+
+.tile:active {
+  transform: translate(1px, 1px);
+}
+
+.tile--on {
+  border: 3px solid var(--vermilion);
+  padding: 5px 3px 7px;
+  box-shadow: var(--shadow-small);
+}
+
+.tile__thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efe1c4;
+}
+
+.tile__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tile__unlock {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+/* Locked: grey, with a padlock; it can still be tried on the big avatar */
+.tile--locked {
+  background: #e6e1d6;
+  border-style: dashed;
+}
+
+.tile--locked.tile--on {
+  border-style: solid;
+  border-color: #7b7466;
+}
+
+.tile--locked .tile__thumb > :not(.tile__lock) {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.tile__lock {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--ink);
+  color: var(--warm-white);
+  border-radius: 50%;
+}
+
+.tile__character {
+  width: 72px;
+  height: 86px;
+  margin-top: 16px;
+}
+
+.tile__character .art {
+  width: 100%;
+  height: 100%;
+}
+
+.tile__swatch {
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--outline);
+  border-radius: 50%;
+  box-shadow: inset -4px -5px 0 rgb(15 24 48 / 0.22);
+}
+
+.tile__acc {
+  width: 54px;
+}
+
+.tile__acc > svg {
+  height: auto;
+  max-height: 58px;
+}
+
+.tile__none {
+  width: 36px;
+  height: 36px;
+  border: 2.5px dashed #9c937f;
+  border-radius: 50%;
+}
+
+.tile__scene {
+  width: 72px;
+  height: 86px;
+}
+
+.profile__save {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-right: 6px;
+}
+
+.profile__status {
+  min-height: 1.5em;
+  font-size: 14px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* Achievements: the seals, grouped */
+.achievements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.achievements__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 22px;
+}
+
+.achievements__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.achievements__count {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.achievements__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.achievements__group-title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e3a22;
+}
+
+.achievements__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--touch-min);
+  padding: 10px 4px 8px;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.achievement--open {
+  background: var(--warm-white);
+  border-color: #c9bc9f;
+}
+
+.achievement__title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.achievement--locked .achievement__title {
+  color: #7b7466;
+  font-weight: 500;
+}
+
+.seal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  background: var(--warm-white);
+  border: 2px solid #c9bc9f;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.seal-detail__title {
+  font-weight: 800;
+}
+
+.seal-detail__meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+}

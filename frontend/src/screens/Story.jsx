@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { finishStory, getStory, logLookup } from '../api.js'
+import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
@@ -310,6 +311,7 @@ export default function Story({ slug }) {
       setFinishError('')
       const addWords = chosen.length > 0
       const result = await finishStory(slug, addWords, addWords ? chosen : undefined)
+      announceUnlocked(result?.unlocked)
       setGloss(null)
       setTapReading(-1)
       setAdded(addWords ? (result?.added ?? 0) : 0)
