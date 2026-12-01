@@ -5,13 +5,20 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Segments from '../components/Segments.jsx'
 import { errorMessage } from '../lib/errors.js'
+import { placementLists } from '../lib/placement.js'
 import { go } from '../router.js'
 import './Placement.css'
 
-// One word at a time: "Je connais" / "Je ne connais pas". Sends everything at the end.
+const ANSWERS = [
+  { value: 'known', label: 'Je connais', variant: 'primary' },
+  { value: 'recognized', label: 'Je reconnais', variant: 'paper' },
+  { value: 'unknown', label: 'Je ne connais pas', variant: 'indigo' },
+]
+
+// One word at a time: "Je connais" / "Je reconnais" / "Je ne connais pas". Sends everything at the end.
 export default function Placement() {
   const [items, setItems] = useState(null)
-  const [answers, setAnswers] = useState([]) // [{slug, known}]
+  const [answers, setAnswers] = useState([]) // [{slug, answer: 'known' | 'recognized' | 'unknown'}]
   const [banner, setBanner] = useState('')
   const [sending, setSending] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -36,9 +43,8 @@ export default function Placement() {
   const send = async (given) => {
     setSending(true)
     try {
-      const known = given.filter((a) => a.known).map((a) => a.slug)
-      const unknown = given.filter((a) => !a.known).map((a) => a.slug)
-      await postPlacement(known, unknown)
+      const { known, unknown, recognized } = placementLists(given)
+      await postPlacement(known, unknown, recognized)
       go('/')
     } catch (error) {
       // Answers are kept: the same button sends them again.
@@ -47,11 +53,11 @@ export default function Placement() {
     }
   }
 
-  const answer = (known) => {
+  const answer = (value) => {
     if (sending || !items) return
     const item = items[answers.length]
     if (!item) return
-    const given = [...answers, { slug: item.slug, known }]
+    const given = [...answers, { slug: item.slug, answer: value }]
     setAnswers(given)
     if (given.length >= items.length) send(given)
   }
@@ -88,7 +94,8 @@ export default function Placement() {
       {items && !finished && item && (
         <>
           <p className="placement__intro muted">
-            Tu connais ce mot ? Réponds franchement, c'est juste pour ne pas te faire réviser ce que tu sais déjà.
+            Tu connais ce mot ? « Je reconnais » si tu le comprends sans en être sûr. Réponds franchement, c'est juste
+            pour ne pas te faire réviser ce que tu sais déjà.
           </p>
           <section className="card placement__card" aria-live="polite">
             <p className="placement__word" lang="ja">
@@ -101,12 +108,11 @@ export default function Placement() {
             )}
           </section>
           <div className="placement__answers">
-            <Button variant="primary" onClick={() => answer(true)} disabled={sending}>
-              Je connais
-            </Button>
-            <Button variant="indigo" onClick={() => answer(false)} disabled={sending}>
-              Je ne connais pas
-            </Button>
+            {ANSWERS.map((a) => (
+              <Button key={a.value} variant={a.variant} block onClick={() => answer(a.value)} disabled={sending}>
+                {a.label}
+              </Button>
+            ))}
           </div>
           <button
             type="button"
