@@ -1,4 +1,5 @@
 .shrine {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -64,6 +65,17 @@
 .shrine__greeting-fr {
   font-size: 12px;
   color: var(--ink-muted);
+}
+
+/* The avatar sits in the top right corner; the greeting moves left of it */
+.shrine__corner {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+}
+
+.shrine--corner .shrine__greeting {
+  right: 62px;
 }
 
 /* Kon calls out from the steps */

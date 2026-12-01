@@ -18,3 +18,9 @@
   animation-iteration-count: 1 !important;
   animation-fill-mode: forwards;
 }
+
+.art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

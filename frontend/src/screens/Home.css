@@ -116,3 +116,32 @@
 .home__solid-reading {
   color: var(--ink-soft);
 }
+
+/* The avatar in the shrine's corner, a way to the profile */
+.home__avatar {
+  display: block;
+  border-radius: 11px;
+  box-shadow: 3px 3px 0 var(--outline);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.home__avatar .avatar {
+  display: block;
+  border-width: 2.5px;
+}
+
+.home__avatar:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.home__avatar {
+  position: relative;
+}
+
+/* 40 px wide: a slightly larger hit area for a thumb */
+.home__avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
