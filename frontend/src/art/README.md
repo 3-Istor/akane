@@ -24,6 +24,14 @@ SVG autonomes, prêts à intégrer en ligne (`<svg>` inline) ou en `<img>`. Ils 
 | `scene-<heure>.svg` (automne) et `scene-<saison>-<heure>.svg` (`printemps`, `ete`, `hiver`) | Le sanctuaire selon la saison et l'heure (`matin`, `jour`, `soir`, `nuit`) : même dessin, ciel, lumière, érable et neige changés | 60 à 65 Ko chacune | `0 0 1180 820` |
 | `scene-cuisine.svg` | La cuisine de la grand-mère, décor des histoires de cuisine | 100 Ko | `0 0 1180 820` | `akane-matin-blink`, `akane-matin-breathe`, `akane-matin-ear`, `akane-matin-glow`, `akane-matin-leaf`, `akane-matin-mist`, `akane-matin-sway`, `akane-matin-tail` |
 
+## Avatars
+
+- `avatar-<id>.svg` pour `kon ken yuki obaachan gensan mike shika kero tsuru saru rai kuma` : `viewBox` `0 0 200 240`, personnage assis, pattes avant levées devant la poitrine. Seules la respiration (`-breathe`) et le clignement (`-blink`) sont animés, coupés sous `prefers-reduced-motion`. 9 à 15 Ko.
+- Chaque avatar porte un seul foulard (foulard, écharpe ou bavoir) dont les surfaces ont les classes non préfixées `bandana` et `bandana-shade`, colorées par la variable CSS `--bandana` (défaut vermillon `#c63a22`, le pli en `color-mix` à 70 % avec `#0f1830`). Le SVG doit être inséré en ligne pour que la variable du parent l'atteigne ; en `<img>`, le foulard reste vermillon.
+- `acc-<id>.svg` : `hachimaki mugiwara bonnet sakura momiji` (emplacement `top`, `viewBox` `0 0 100 100`), `megane` (`eyes`, `0 0 100 40`), `kitsune` (`eyes`, `0 0 100 100`), `sensu chochin chawan ramen` (`hand`, `0 0 200 120`), `higasa` (`hand`, `0 0 200 320`). Le point d'accroche de chaque accessoire est le centre de son `viewBox`.
+- `avatar-anchors.json` : `{ "<id>": { "top": [x, y, largeur], "eyes": [...], "hand": [...] } }` dans l'espace 200x240. `top` : centre du sommet de la tête, largeur de la tête. `eyes` : milieu des yeux, deux fois l'écart entre eux (les verres tombent au quart et aux trois quarts). `hand` : entre les deux pattes levées, largeur 200 pour tous (un objet tenu garde la même taille).
+- Composition : l'accessoire a la largeur de l'emplacement (en % de 200), son centre sur le point (`left: x/200`, `top: y/240`, `transform: translate(-50%, -50%)`), au-dessus du personnage.
+
 ## Animations
 
 | Suffixe de classe | Effet | Durée |
