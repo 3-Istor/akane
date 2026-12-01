@@ -305,3 +305,82 @@
 .progress__retest {
   align-self: center;
 }
+
+/* Two solid counters: meanings and readings */
+.progress__solids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+
+.progress__solids .progress__hanko {
+  width: 52px;
+  height: 52px;
+  font-size: 30px;
+}
+
+.progress__solids .progress__solid {
+  gap: var(--space-3);
+}
+
+.progress__solids .progress__solid-count {
+  font-size: 48px;
+}
+
+.progress__pitfalls {
+  margin-right: 6px;
+  width: auto;
+}
+
+/* Réglages */
+.progress__settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stepper__label {
+  font-weight: 700;
+}
+
+.stepper__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepper__btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+  background: var(--warm-white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper__value {
+  min-width: 2.5ch;
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
