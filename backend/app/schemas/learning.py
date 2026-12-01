@@ -94,10 +94,18 @@ class StoryListItem(BaseModel):
     read: bool
 
 
+class StoryWord(BaseModel):
+    jp: str
+    reading: str
+    meaning_fr: str
+
+
 class StoryFull(StoryListItem):
     segments: list
     translation_fr: str
     word_slugs: list[str]
+    # Dictionary form of every word linked from a segment (`s`), keyed by slug.
+    words: dict[str, StoryWord] = {}
 
 
 class FinishIn(BaseModel):

@@ -37,7 +37,7 @@ export function firstLookup(seen, kind, index) {
 
 // Words looked up in the story, for the end-of-story list: only segments with a vocabulary slug `s`,
 // once per slug, in text order. indexes: iterable of looked-up segment indexes.
-export function lookedUpWords(segments, indexes) {
+export function lookedUpWords(segments, indexes, dictionary) {
   const list = segments ?? []
   const sorted = [...new Set(indexes ?? [])].filter((i) => Number.isInteger(i)).sort((a, b) => a - b)
   const seenSlugs = new Set()
@@ -46,7 +46,12 @@ export function lookedUpWords(segments, indexes) {
     const segment = list[i]
     if (!segment?.s || seenSlugs.has(segment.s)) continue
     seenSlugs.add(segment.s)
-    words.push({ slug: segment.s, jp: segment.t, reading: segment.r ?? '', gloss: segment.g ?? '' })
+    const entry = dictionary?.[segment.s]
+    words.push(
+      entry
+        ? { slug: segment.s, jp: entry.jp, reading: entry.reading, gloss: entry.meaning_fr }
+        : { slug: segment.s, jp: segment.t, reading: segment.r ?? '', gloss: segment.g ?? '' },
+    )
   }
   return words
 }

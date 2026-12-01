@@ -237,7 +237,7 @@ export default function Story({ slug }) {
     hoverIndex,
     focusIndex,
   ])
-  const lookedWords = useMemo(() => lookedUpWords(story?.segments, looked), [story, looked])
+  const lookedWords = useMemo(() => lookedUpWords(story?.segments, looked, story?.words), [story, looked])
   const chosen = lookedWords.filter((w) => !unchecked.has(w.slug)).map((w) => w.slug)
 
   const toggleWord = (wordSlug) => {

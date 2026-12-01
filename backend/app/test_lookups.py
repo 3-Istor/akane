@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from sqlalchemy import select
 from app.models import Card, Item, LookupLog, ReviewLog, Story
 from app.services import srs
 from app.test_more_api import NOW, fixed_now, make_items, make_story, me  # noqa: F401
@@ -128,3 +129,12 @@ def test_story_get_returns_s(client, as_user, db):
     make_items(db, 1)
     story_with_s(db)
     assert client.get("/api/stories/s1").json()["segments"][1]["s"] == "w1"
+
+
+def test_story_get_returns_dictionary_forms_of_linked_words(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    story_with_s(db)
+    words = client.get("/api/stories/s1").json()["words"]
+    item = db.scalar(select(Item).where(Item.slug == "w1"))
+    assert words == {"w1": {"jp": item.jp, "reading": item.reading, "meaning_fr": item.meaning_fr}}

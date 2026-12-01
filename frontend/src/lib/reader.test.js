@@ -92,3 +92,13 @@ describe('lookupBody', () => {
     expect(lookupBody('meaning', 'ramen', 5, readingOnly)).toEqual({ kind: 'meaning', story_slug: 'ramen', segment_index: 5 })
   })
 })
+
+describe('lookedUpWords with the story dictionary', () => {
+  it('shows the dictionary form instead of the conjugated segment', () => {
+    const segments = [{ t: '食べ', r: 'たべ', g: 'manger', s: 'taberu' }, { t: 'ます' }]
+    const dictionary = { taberu: { jp: '食べる', reading: 'たべる', meaning_fr: 'manger' } }
+    expect(lookedUpWords(segments, [0], dictionary)).toEqual([
+      { slug: 'taberu', jp: '食べる', reading: 'たべる', gloss: 'manger' },
+    ])
+  })
+})

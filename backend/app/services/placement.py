@@ -85,9 +85,15 @@ def get_story(db: Session, user: User, slug: str) -> StoryFull | None:
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
         return None
+    linked = {seg["s"] for seg in s.segments if isinstance(seg, dict) and seg.get("s")}
+    words = {}
+    if linked:
+        for item in db.scalars(select(Item).where(Item.slug.in_(linked))):
+            words[item.slug] = {"jp": item.jp, "reading": item.reading, "meaning_fr": item.meaning_fr}
     return StoryFull(
         **_brief(s),
         segments=s.segments,
+        words=words,
         translation_fr=s.translation_fr,
         word_slugs=s.word_slugs,
         read=s.id in _read_ids(db, user),
