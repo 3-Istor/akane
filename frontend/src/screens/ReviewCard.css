@@ -21,11 +21,58 @@
   color: var(--ink-muted);
 }
 
+/* Holds the card and the Lecture button laid over its top corner */
+.review-card-wrap {
+  position: relative;
+}
+
 .review-card__word {
   margin-top: var(--space-4);
   font-family: var(--font-jp);
   font-weight: 800;
   line-height: 1.1;
+}
+
+/* The reading peeked at from the front: its line is kept even while hidden, so the word never jumps */
+.review-card__peek {
+  margin-top: var(--space-2);
+  margin-bottom: calc(-1 * var(--space-2));
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  visibility: hidden;
+}
+
+.review-card__peek--shown {
+  visibility: visible;
+}
+
+.review-card__word--peekable {
+  margin-top: 0;
+}
+
+.review-card__peek-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.review-card__peek-btn[aria-pressed='true'] {
+  text-decoration: none;
 }
 
 .review-card__hint {
