@@ -62,6 +62,8 @@ class ProfileOut(BaseModel):
     accessory: str | None
     background: str
     catalog: CatalogOut
+    # GET: seals that fell during this very request (catch-up), shown once. PUT: always [].
+    unlocked: list[AchievementBrief] = []
 
 
 class ProfileIn(BaseModel):

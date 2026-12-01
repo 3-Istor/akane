@@ -146,3 +146,13 @@ export function lockedChoices(draft, catalog) {
 export function unlockedFirst(entries = []) {
   return [...entries.filter((e) => e.unlocked), ...entries.filter((e) => !e.unlocked)]
 }
+
+// French message for a refused PUT /api/profile (422). The server says "Locked character: mike" or
+// "Unknown accessory: x" for a cosmetic; anything else (validation list) is about the nickname.
+export const LOCKED_SAVE = "Ce choix n'est pas encore débloqué."
+export const BAD_NICKNAME = "Ce pseudo n'est pas valable (1 à 40 caractères)."
+
+export function profileSaveError(detail) {
+  if (typeof detail === 'string' && /^(Locked|Unknown) /.test(detail)) return LOCKED_SAVE
+  return BAD_NICKNAME
+}

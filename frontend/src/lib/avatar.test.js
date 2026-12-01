@@ -9,6 +9,7 @@ import {
   groupAchievements,
   lockedChoices,
   profileBody,
+  profileSaveError,
   sceneCrop,
   unlockedFirst,
   unlockLine,
@@ -153,5 +154,14 @@ describe('unlockedFirst', () => {
   it('puts what can be worn first, keeping the order', () => {
     const list = [{ id: 'a', unlocked: false }, { id: 'b', unlocked: true }, { id: 'c', unlocked: false }, { id: 'd', unlocked: true }]
     expect(unlockedFirst(list).map((e) => e.id)).toEqual(['b', 'd', 'a', 'c'])
+  })
+})
+
+describe('profileSaveError', () => {
+  it('maps the server detail', () => {
+    expect(profileSaveError('Locked accessory: megane')).toBe("Ce choix n'est pas encore débloqué.")
+    expect(profileSaveError('Unknown character: godzilla')).toBe("Ce choix n'est pas encore débloqué.")
+    expect(profileSaveError([{ loc: ['body', 'nickname'], msg: 'too long' }])).toBe("Ce pseudo n'est pas valable (1 à 40 caractères).")
+    expect(profileSaveError('Nickname must be 1 to 40 characters')).toBe("Ce pseudo n'est pas valable (1 à 40 caractères).")
   })
 })

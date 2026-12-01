@@ -112,6 +112,7 @@ def test_new_user_gets_default_profile(client, db):
     assert chars["mike"]["unlock_title_fr"] == "Première histoire"
     assert all(not a["unlocked"] for a in body["catalog"]["accessories"])
     assert body["catalog"]["bandanas"][0]["hex"]
+    assert body["unlocked"] == []
     assert "email" not in r.text
 
 
@@ -426,10 +427,12 @@ def test_get_profile_catches_up_so_cosmetics_are_unlocked(client, db):
     items = make_items(db, 10)
     solid_cards(db, u, items)
     body = client.get("/api/profile").json()
-    assert "unlocked" not in body
+    assert keys(body) == ["solides-10"]
+    assert body["unlocked"][0]["unlocks"] == [{"kind": "accessory", "id": "megane", "label_fr": "Lunettes rondes"}]
     acc = {a["id"]: a for a in body["catalog"]["accessories"]}
     assert acc["megane"]["unlocked"]
     assert db.query(Achievement).filter_by(user_id=u.id, key="solides-10").count() == 1
+    assert client.get("/api/profile").json()["unlocked"] == []
     assert client.get("/api/achievements").json()["unlocked"] == []
 
 
@@ -440,6 +443,7 @@ def test_put_catches_up_before_checking_unlocks(client, db):
                                          "accessory": "megane", "background": "sanctuaire"})
     assert r.status_code == 200, r.text
     assert r.json()["accessory"] == "megane"
+    assert r.json()["unlocked"] == []
 
 
 def test_put_answers_409_when_the_save_keeps_failing(client, db, monkeypatch):

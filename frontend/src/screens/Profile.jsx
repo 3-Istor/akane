@@ -6,28 +6,25 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Seal from '../components/Seal.jsx'
-import { backgroundScene, bandanaHex, groupAchievements, lockedChoices, profileBody, sceneCrop, unlockedFirst } from '../lib/avatar.js'
+import { backgroundScene, bandanaHex, groupAchievements, lockedChoices, profileBody, profileSaveError, sceneCrop, unlockedFirst } from '../lib/avatar.js'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { frenchDate } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { dayKey } from '../lib/universe.js'
 import './Profile.css'
 
-const LOCKED_SAVE = "Ce choix n'est pas encore débloqué."
-
-// Seals caught up from past progress come first: GET /api/profile also catches up but does not
-// say what fell, so the achievements are read before the profile.
+// The profile for the avatar; seals caught up from past progress come with it and are shown.
 export async function loadProfile() {
-  let achievements = null
-  try {
-    const data = await getAchievements()
-    announceUnlocked(data?.unlocked)
-    achievements = data?.achievements ?? []
-  } catch (error) {
-    if (error?.status === 401) throw error
-  }
   const profile = await getProfile()
-  return { profile, achievements }
+  announceUnlocked(profile?.unlocked)
+  return profile
+}
+
+// The grid of seals (its `unlocked` is normally empty, the profile has caught up already).
+async function loadAchievements() {
+  const data = await getAchievements()
+  announceUnlocked(data?.unlocked)
+  return data?.achievements ?? []
 }
 
 function draftOf(profile) {
@@ -45,11 +42,13 @@ const sameDraft = (a, b) => JSON.stringify(profileBody(a)) === JSON.stringify(pr
 function Tile({ selected, entry, onPick, children, wide = false }) {
   const locked = entry && !entry.unlocked
   return (
-    <li className="tiles__item">
+    <li className="tiles__item" role="none">
       <button
         type="button"
+        role="radio"
+        aria-checked={selected}
+        tabIndex={selected ? 0 : -1}
         className={`tile${selected ? ' tile--on' : ''}${locked ? ' tile--locked' : ''}${wide ? ' tile--wide' : ''}`}
-        aria-pressed={selected}
         onClick={onPick}
       >
         <span className="tile__thumb" aria-hidden="true">
@@ -77,12 +76,25 @@ function Picker({ id, title, children }) {
     const item = on.parentElement
     if (item.offsetLeft + item.offsetWidth > el.clientWidth) el.scrollLeft = item.offsetLeft - el.clientWidth / 2 + item.offsetWidth / 2
   }, [])
+  // Arrow keys move the choice along the row, like any radio group.
+  const onKeyDown = (event) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
+    if (!step) return
+    const radios = [...row.current.querySelectorAll('[role="radio"]')]
+    const at = radios.indexOf(document.activeElement)
+    if (at === -1) return
+    event.preventDefault()
+    const target = radios[(at + step + radios.length) % radios.length]
+    target.focus()
+    target.click()
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
   return (
     <section className="picker" aria-labelledby={`picker-${id}`}>
       <h3 id={`picker-${id}`} className="picker__title">
         {title}
       </h3>
-      <ul className="tiles" ref={row}>
+      <ul className="tiles" ref={row} role="radiogroup" aria-labelledby={`picker-${id}`} onKeyDown={onKeyDown}>
         {children}
       </ul>
     </section>
@@ -157,12 +169,13 @@ export default function Profile() {
   useEffect(() => {
     let ignore = false
     loadProfile()
-      .then(({ profile: p, achievements: a }) => {
+      .then((p) => {
         if (ignore) return
         setProfile(p)
         setDraft(draftOf(p))
-        setAchievements(a)
         setBanner('')
+        // After the profile, so the catch-up is already done and announced once.
+        return loadAchievements().then((a) => !ignore && setAchievements(a))
       })
       .catch((error) => !ignore && setBanner(errorMessage(error)))
     return () => {
@@ -190,7 +203,7 @@ export default function Profile() {
       setBanner('')
       setStatus("C'est enregistré.")
     } catch (error) {
-      setBanner(error?.status === 422 ? LOCKED_SAVE : errorMessage(error))
+      setBanner(error?.status === 422 ? profileSaveError(error.detail) : errorMessage(error))
     } finally {
       setBusy(false)
     }

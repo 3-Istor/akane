@@ -54,6 +54,7 @@ export default function Home() {
   const [attempt, setAttempt] = useState(0)
   const [sessionFailed, setSessionFailed] = useState(false)
   const [profile, setProfile] = useState(null)
+  const [profileFailed, setProfileFailed] = useState(false)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -81,8 +82,8 @@ export default function Home() {
   useEffect(() => {
     let ignore = false
     loadProfile()
-      .then(({ profile: p }) => !ignore && setProfile(p))
-      .catch(() => {}) // Without it, the corner stays a plain link to the profile.
+      .then((p) => !ignore && setProfile(p))
+      .catch(() => !ignore && setProfileFailed(true)) // The corner stays a plain link to the profile.
     return () => {
       ignore = true
     }
@@ -118,8 +119,9 @@ export default function Home() {
   return (
     <main className="home">
       <h1 className="visually-hidden">{me ? `Bonjour ${me.display_name}` : 'Bonjour'}</h1>
+      {/* No name until the profile is there, so the account name never flickers into the nickname. */}
       <Shrine
-        name={profile?.nickname || me?.display_name}
+        name={profile ? profile.nickname || profile.display_name : profileFailed ? me?.display_name : undefined}
         corner={
           <a href="#/profil" className="home__avatar" aria-label="Ton profil et tes succès">
             <Avatar

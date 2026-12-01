@@ -20,9 +20,12 @@ def get_profile(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    # Catch up on past progress so cosmetics are already unlocked when the profile opens.
-    achievements.unlock(db, user, now, achievements.ON_CATCH_UP)
-    return service.get_profile(db, user)
+    # Catch up on past progress so cosmetics are already unlocked when the profile opens, and
+    # say what fell so the browser can show it once.
+    unlocked = achievements.unlock(db, user, now, achievements.ON_CATCH_UP)
+    out = service.get_profile(db, user)
+    out.unlocked = unlocked
+    return out
 
 
 @router.put("/profile", response_model=ProfileOut)
