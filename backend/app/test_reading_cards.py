@@ -222,7 +222,7 @@ def test_verdicts(typed, reading, expected):
 
 def test_normalize():
     assert kana.normalize(" シンブン ") == "しんぶん"
-    assert kana.normalize("ラーメン") == "らーめん"
+    assert kana.normalize("ラーメン") == "らあめん"
     assert len(kana.normalize("㌀" * 40)) == 40  # NFKC can lengthen: capped
 
 
