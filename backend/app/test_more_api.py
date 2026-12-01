@@ -66,6 +66,7 @@ def test_placement_known_words_are_not_solid(client, as_user, db):
     cards = db.query(Card).all()
     assert len(cards) == 2
     for c in cards:
+        assert c.kind == "meaning"
         assert c.verified is False
         assert c.stability is not None
         assert not srs.is_solid(c)
@@ -126,6 +127,7 @@ def test_story_finish_adds_missing_words_once(client, as_user, db):
     assert first.json() == {"added": 1}
     assert second.json() == {"added": 0}
     assert db.query(Card).count() == 2
+    assert {c.kind for c in db.query(Card)} == {"meaning"}
     assert db.query(StoryRead).count() == 1
 
 
@@ -232,6 +234,7 @@ def test_stats_counts_only_own_rows(client, as_user, db):
     as_user("u2", "Autre")
     body = client.get("/api/stats").json()
     assert (body["solid"], body["learning"], body["total_reviews"], body["retention_30d"]) == (1, 1, 1, 1.0)
+    assert (body["solid_meaning"], body["solid_reading"]) == (1, 0)
     assert u1.id != u2.id
 
 

@@ -35,7 +35,7 @@ def placement_items(db: Session) -> list[PlacementItemOut]:
 def _missing_items(db: Session, user: User, slugs: list[str]) -> list[Item]:
     if not slugs:
         return []
-    has_card = select(Card.item_id).where(Card.user_id == user.id)
+    has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
     return list(db.scalars(select(Item).where(Item.slug.in_(set(slugs)), Item.id.not_in(has_card))))
 
 
@@ -51,7 +51,9 @@ def submit_placement(
         rec_items = [i for i in _missing_items(db, user, recognized) if i.id not in known_ids]
         for items, rating in ((known_items, 4), (rec_items, 3)):
             for item in items:
-                card = srs.new_card(user.id, item.id, now, introduced_at=PLACEMENT_INTRODUCED_AT)
+                card = srs.new_card(
+                    user.id, item.id, now, introduced_at=PLACEMENT_INTRODUCED_AT, kind=srs.MEANING
+                )
                 # apply_review only reads the card; no ReviewLog is stored.
                 srs.apply_review(card, rating, now, fuzz=False)
                 card.verified = False  # solid only after a real successful review
@@ -123,7 +125,7 @@ def finish_story(
             items = sorted(_missing_items(db, user, word_slugs), key=lambda it: order[it.slug])
             for i, item in enumerate(items):
                 # Due and introduced on the same later day: counts toward that day's quota.
-                db.add(srs.new_card(user.id, item.id, story_word_due(now, i)))
+                db.add(srs.new_card(user.id, item.id, story_word_due(now, i), kind=srs.MEANING))
                 added += 1
         try:
             db.commit()

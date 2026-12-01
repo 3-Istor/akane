@@ -36,7 +36,7 @@ docs/                   # feuille de route, décisions, sources, conception, rec
 deploy/                 # géré par la plateforme
 ```
 
-Points d'entrée de l'API : `GET /api/me`, `PATCH /api/me/settings`, `GET` et `POST /api/placement`, `POST /api/session/start`, `POST /api/reviews`, `POST /api/session/complete`, `GET /api/stories`, `GET /api/stories/{slug}`, `POST /api/stories/{slug}/finish`, `GET /api/stats`, plus `GET /health`.
+Points d'entrée de l'API : `GET /api/me`, `PATCH /api/me/settings`, `GET` et `POST /api/placement`, `POST /api/session/start`, `POST /api/reviews`, `POST /api/session/complete`, `GET /api/stories`, `GET /api/stories/{slug}`, `POST /api/stories/{slug}/finish`, `GET /api/stats`, `POST /api/lookups`, `GET /api/pitfalls`, `POST /api/pitfalls/review-now`, plus `GET /health`.
 
 ## Ajouter du contenu
 

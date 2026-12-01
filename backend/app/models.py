@@ -17,6 +17,7 @@ class User(Base):
     sub: Mapped[str] = mapped_column(String(255), unique=True)
     display_name: Mapped[str] = mapped_column(String(255))
     new_per_day: Mapped[int] = mapped_column(Integer, default=8)
+    reading_per_day: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
     placement_done: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
@@ -40,13 +41,15 @@ class Item(Base):
 class Card(Base):
     __tablename__ = "cards"
     __table_args__ = (
-        UniqueConstraint("user_id", "item_id"),
+        Index("uq_cards_user_id_item_id_kind", "user_id", "item_id", "kind", unique=True),
         Index("ix_cards_user_id_due", "user_id", "due"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     item_id: Mapped[int] = mapped_column(ForeignKey("items.id"))
+    # "meaning" (recognise the word) or "reading" (say how a kanji word is read).
+    kind: Mapped[str] = mapped_column(String(16), default="meaning", server_default="meaning")
     state: Mapped[int] = mapped_column(Integer)
     step: Mapped[int | None] = mapped_column(Integer, default=None)
     stability: Mapped[float | None] = mapped_column(default=None)
@@ -116,4 +119,22 @@ class LookupLog(Base):
     item_id: Mapped[int | None] = mapped_column(ForeignKey("items.id"), default=None)
     story_id: Mapped[int | None] = mapped_column(ForeignKey("stories.id"), default=None)
     segment_index: Mapped[int | None] = mapped_column(Integer, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class AnswerLog(Base):
+    """One typed answer to a reading card, with the verdict the server computed."""
+
+    __tablename__ = "answer_logs"
+    __table_args__ = (Index("ix_answer_logs_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    card_id: Mapped[int] = mapped_column(ForeignKey("cards.id"))
+    item_id: Mapped[int] = mapped_column(ForeignKey("items.id"))
+    kind: Mapped[str] = mapped_column(String(16))
+    typed: Mapped[str] = mapped_column(String(40))
+    normalized: Mapped[str] = mapped_column(String(40))
+    verdict: Mapped[str] = mapped_column(String(8))
+    confused_with_item_id: Mapped[int | None] = mapped_column(ForeignKey("items.id"), default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

@@ -7,11 +7,15 @@ from pydantic import BaseModel, Field
 class MeOut(BaseModel):
     display_name: str
     new_per_day: int
+    reading_per_day: int
     placement_done: bool
 
 
 class SettingsIn(BaseModel):
-    new_per_day: int = Field(ge=0, le=30)
+    """Each setting is optional: a missing one is left unchanged."""
+
+    new_per_day: int | None = Field(default=None, ge=0, le=30)
+    reading_per_day: int | None = Field(default=None, ge=0, le=20)
 
 
 class ItemOut(BaseModel):
@@ -24,8 +28,13 @@ class ItemOut(BaseModel):
     example_fr: str | None
 
 
+CardKind = Literal["meaning", "reading"]
+Verdict = Literal["correct", "close", "wrong"]
+
+
 class CardOut(BaseModel):
     card_id: int
+    kind: CardKind
     is_new: bool
     item: ItemOut
     intervals: dict[str, int]
@@ -49,6 +58,8 @@ class ReviewIn(BaseModel):
     card_id: int
     rating: int = Field(ge=1, le=4)
     duration_ms: int | None = Field(default=None, ge=0)
+    # Typed reading (reading cards only); the server computes the verdict.
+    typed: str | None = Field(default=None, min_length=1, max_length=40)
 
 
 class ReviewOut(BaseModel):
@@ -56,6 +67,7 @@ class ReviewOut(BaseModel):
     due: datetime
     became_solid: bool
     solid_count: int
+    verdict: Verdict | None = None
 
 
 class WeekOut(BaseModel):
@@ -143,7 +155,9 @@ class TopLookup(BaseModel):
 
 
 class StatsOut(BaseModel):
-    solid: int
+    solid: int  # solid_meaning + solid_reading
+    solid_meaning: int
+    solid_reading: int
     learning: int
     total_reviews: int
     retention_30d: float | None
@@ -151,3 +165,39 @@ class StatsOut(BaseModel):
     per_day: list[DayCount]
     lookups_30d: LookupCounts
     top_lookups: list[TopLookup]
+
+
+class PitfallItem(BaseModel):
+    slug: str
+    jp: str
+    reading: str
+    meaning_fr: str
+    example_jp: str | None
+    example_fr: str | None
+
+
+class RepeatedError(BaseModel):
+    item: PitfallItem
+    typed: str  # the normalized wrong answer
+    count: int
+    last_at: datetime
+
+
+class Confusion(BaseModel):
+    item: PitfallItem
+    confused_with: PitfallItem
+    count: int
+    last_at: datetime
+
+
+class PitfallsOut(BaseModel):
+    repeated: list[RepeatedError]
+    confusions: list[Confusion]
+
+
+class ReviewNowIn(BaseModel):
+    item_slugs: list[str] = Field(max_length=20)
+
+
+class ReviewNowOut(BaseModel):
+    updated: int

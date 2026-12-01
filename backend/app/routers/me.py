@@ -13,6 +13,7 @@ def _me(user: User) -> MeOut:
     return MeOut(
         display_name=user.display_name,
         new_per_day=user.new_per_day,
+        reading_per_day=user.reading_per_day,
         placement_done=user.placement_done,
     )
 
@@ -24,6 +25,9 @@ def get_me(user: User = Depends(current_user)):
 
 @router.patch("/settings", response_model=MeOut)
 def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
-    user.new_per_day = body.new_per_day
+    if body.new_per_day is not None:
+        user.new_per_day = body.new_per_day
+    if body.reading_per_day is not None:
+        user.reading_per_day = body.reading_per_day
     db.commit()
     return _me(user)

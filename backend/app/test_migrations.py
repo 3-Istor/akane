@@ -44,3 +44,65 @@ def test_migrations_are_idempotent_when_rerun(tmp_path, monkeypatch):
     upgrade_to_head(db_path, monkeypatch)
 
     assert applied_revision(db_path) == head_revision()
+
+
+def downgrade_to(db_path: Path, monkeypatch, revision: str) -> None:
+    monkeypatch.setenv("DB_TYPE", "sqlite")
+    monkeypatch.setenv("SQLITE_PATH", str(db_path))
+    get_settings.cache_clear()
+    try:
+        command.downgrade(Config(str(BACKEND_DIR / "alembic.ini")), revision)
+    finally:
+        get_settings.cache_clear()
+
+
+def upgrade_to(db_path: Path, monkeypatch, revision: str) -> None:
+    monkeypatch.setenv("DB_TYPE", "sqlite")
+    monkeypatch.setenv("SQLITE_PATH", str(db_path))
+    get_settings.cache_clear()
+    try:
+        command.upgrade(Config(str(BACKEND_DIR / "alembic.ini")), revision)
+    finally:
+        get_settings.cache_clear()
+
+
+OLD_CARD_INSERT = (
+    "INSERT INTO cards (user_id, item_id, state, due, verified, introduced_at) "
+    "VALUES (1, 1, 1, '2026-12-01', 0, '2026-12-01')"
+)
+
+
+def test_reading_cards_migration_keeps_old_inserts_working_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0004")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO items (id, slug, kind, jp, reading, meaning_fr, pos, freq_rank, tags) "
+                  "VALUES (1, 'mizu', 'word', '水', 'みず', 'eau', 'n', 1, '[]')")
+        c.execute(OLD_CARD_INSERT)
+
+    upgrade_to_head(db_path, monkeypatch)
+
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT kind FROM cards").fetchall() == [("meaning",)]
+        assert c.execute("SELECT reading_per_day FROM users").fetchone() == (5,)
+        # The previous release inserts without kind: it gets a meaning card, still one per word.
+        try:
+            c.execute(OLD_CARD_INSERT)
+            raise AssertionError("duplicate meaning card accepted")
+        except sqlite3.IntegrityError:
+            pass
+        c.execute(OLD_CARD_INSERT.replace("introduced_at)", "introduced_at, kind)").replace(
+            "'2026-12-01')", "'2026-12-01', 'reading')"))
+        assert c.execute("SELECT count(*) FROM cards").fetchone() == (2,)
+        assert c.execute("SELECT count(*) FROM answer_logs").fetchone() == (0,)
+
+    downgrade_to(db_path, monkeypatch, "0004")
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT count(*) FROM cards").fetchone() == (1,)
+        assert "kind" not in [r[1] for r in c.execute("PRAGMA table_info(cards)")]
+    assert applied_revision(db_path) == "0004"
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
