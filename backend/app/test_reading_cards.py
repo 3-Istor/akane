@@ -421,3 +421,11 @@ def test_placement_and_story_ignore_reading_cards(client, as_user, db):
     assert client.post("/api/stories/s1/finish", json={"add_words": True}).json() == {"added": 1}
     kinds = sorted((db.get(Item, c.item_id).slug, c.kind) for c in db.query(Card))
     assert kinds == [("hito", "meaning"), ("hito", "reading"), ("mizu", "meaning"), ("mizu", "reading")]
+
+
+def test_long_vowel_mark_spelled_out_matches_screen():
+    from app.services.kana import normalize, verdict
+
+    assert verdict(normalize("らあめん"), "らーめん") == "correct"
+    assert verdict(normalize("こおひい"), "コーヒー") == "correct"
+    assert verdict(normalize("らめん"), "らーめん") == "close"

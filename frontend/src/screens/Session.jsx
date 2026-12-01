@@ -7,7 +7,7 @@ import Segments from '../components/Segments.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
-import { verdictFor } from '../lib/reading.js'
+import { normalizeKana, verdictFor } from '../lib/reading.js'
 import {
   isReadingCard,
   isTextEntry,
@@ -176,7 +176,7 @@ export default function Session() {
       }
       const durationMs = firstDuration.current
       try {
-        const result = await review(card.card_id, rating, durationMs, answer?.typed)
+        const result = await review(card.card_id, rating, durationMs, answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined)
         setBanner('')
         if (result?.became_solid) {
           setAnnounce(solidAnnouncement(card))

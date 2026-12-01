@@ -24,8 +24,20 @@ def to_hiragana(text: str) -> str:
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
 
 
+def _spell_long_marks(text: str) -> str:
+    """ー becomes the vowel it lengthens (らーめん -> らあめん), as on the screen."""
+    out: list[str] = []
+    for c in text:
+        if c == "ー" and out and out[-1] in _VOWEL:
+            out.append(_VOWEL_KANA[_VOWEL[out[-1]]])
+            continue
+        out.append(c)
+    return "".join(out)
+
+
 def normalize(text: str) -> str:
-    return to_hiragana(unicodedata.normalize("NFKC", text).strip())[:MAX_LEN]
+    plain = "".join(unicodedata.normalize("NFKC", text).split())
+    return _spell_long_marks(to_hiragana(plain))[:MAX_LEN]
 
 
 def levenshtein(a: str, b: str) -> int:
