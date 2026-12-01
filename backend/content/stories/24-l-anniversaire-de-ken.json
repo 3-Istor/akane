@@ -1,0 +1,662 @@
+{
+  "slug": "l-anniversaire-de-ken",
+  "title_jp": "ケンの誕生日",
+  "title_fr": "L'anniversaire de Ken",
+  "theme": "quotidien",
+  "level": 2,
+  "sort_order": 24,
+  "segments": [
+    {
+      "t": "十月",
+      "r": "じゅうがつ",
+      "g": "octobre"
+    },
+    {
+      "t": "二十日",
+      "r": "はつか",
+      "g": "le vingt (du mois)",
+      "s": "hatsuka"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "誕生日",
+      "r": "たんじょうび",
+      "g": "anniversaire"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "忘れていました",
+      "r": "わすれていました",
+      "g": "oublier",
+      "s": "wasureru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "台所",
+      "r": "だいどころ",
+      "g": "cuisine (pièce)",
+      "s": "daidokoro"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "ケーキ",
+      "g": "gâteau"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作っていました",
+      "r": "つくっていました",
+      "g": "faire",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "甘い",
+      "r": "あまい",
+      "g": "sucré",
+      "s": "amai"
+    },
+    {
+      "t": "物",
+      "r": "もの",
+      "g": "chose"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "大好き",
+      "r": "だいすき",
+      "g": "adorer"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand",
+      "s": "ookii"
+    },
+    {
+      "t": "ケーキ",
+      "g": "gâteau"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "しよう",
+      "g": "choisir (〜にする)"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "プレゼント",
+      "g": "cadeau"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter",
+      "s": "kau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir",
+      "s": "yoru"
+    },
+    {
+      "t": "九時",
+      "r": "くじ",
+      "g": "neuf heures",
+      "s": "kuji"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "帰りました",
+      "r": "かえりました",
+      "g": "rentrer",
+      "s": "kaeru-rentrer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "暗くて",
+      "r": "くらくて",
+      "g": "sombre",
+      "s": "kurai"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "静か",
+      "r": "しずか",
+      "g": "calme",
+      "s": "shizuka"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ただいま",
+      "g": "je suis rentré",
+      "s": "tadaima"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "あれ",
+      "g": "tiens"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "電気",
+      "r": "でんき",
+      "g": "lumière",
+      "s": "denki"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "つきました",
+      "g": "s'allumer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "お誕生日",
+      "r": "おたんじょうび",
+      "g": "anniversaire"
+    },
+    {
+      "t": "おめでとう",
+      "g": "félicitations"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui",
+      "s": "kyou"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "僕",
+      "r": "ぼく",
+      "g": "moi",
+      "s": "boku"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "誕生日",
+      "r": "たんじょうび",
+      "g": "anniversaire"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "忘れていた",
+      "r": "わすれていた",
+      "g": "oublier",
+      "s": "wasureru"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "プレゼント",
+      "g": "cadeau"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "箱",
+      "r": "はこ",
+      "g": "boîte",
+      "s": "hako"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "開ける",
+      "r": "あける",
+      "g": "ouvrir",
+      "s": "akeru"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "新しい",
+      "r": "あたらしい",
+      "g": "neuf",
+      "s": "atarashii"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "入っていました",
+      "r": "はいっていました",
+      "g": "être dedans",
+      "s": "hairu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "よく",
+      "g": "souvent",
+      "s": "yoku"
+    },
+    {
+      "t": "傘",
+      "r": "かさ",
+      "g": "parapluie",
+      "s": "kasa"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "忘れる",
+      "r": "わすれる",
+      "g": "oublier",
+      "s": "wasureru"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "s": "obaasan",
+      "g": "grand-mère"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "ケーキ",
+      "g": "gâteau"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "より",
+      "g": "plus que"
+    },
+    {
+      "t": "おいしかった",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "三つ",
+      "r": "みっつ",
+      "g": "trois",
+      "s": "mittsu"
+    },
+    {
+      "t": "も",
+      "g": "(insiste sur la quantité)"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ありがとう",
+      "g": "merci"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "来年",
+      "r": "らいねん",
+      "g": "l'an prochain",
+      "s": "rainen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "誕生日",
+      "r": "たんじょうび",
+      "g": "anniversaire"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "また",
+      "g": "de nouveau",
+      "s": "mata"
+    },
+    {
+      "t": "忘れたい",
+      "r": "わすれたい",
+      "g": "vouloir oublier",
+      "s": "wasureru"
+    },
+    {
+      "t": "なあ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Le 20 octobre, c'est l'anniversaire de Ken. Mais Ken l'avait oublié.\nGrand-mère et Yuki préparaient un gâteau dans la cuisine.\n« Ken adore les choses sucrées, alors faisons un grand gâteau. »\nYuki a aussi acheté un cadeau.\nÀ neuf heures du soir, Ken est rentré à la maison. Dedans, tout est sombre et silencieux.\n« Je suis rentré. Tiens ? »\nÀ ce moment-là, la lumière s'est allumée.\n« Joyeux anniversaire ! »\n« Aujourd'hui, c'est mon anniversaire ? Je l'avais oublié ! »\nQuand Ken a ouvert la boîte du cadeau de Yuki, il y avait dedans un parapluie neuf.\n« Parce que tu oublies souvent ton parapluie. »\nLe gâteau de grand-mère était meilleur que ceux des pâtisseries. Ken en a mangé trois parts.\n« Merci. L'an prochain aussi, j'aimerais bien oublier mon anniversaire. »",
+  "word_slugs": [
+    "hatsuka",
+    "wasureru",
+    "atarashii",
+    "obaasan",
+    "daidokoro",
+    "amai",
+    "kuji",
+    "kurai",
+    "shizuka",
+    "tadaima",
+    "denki",
+    "kasa",
+    "hako",
+    "mittsu",
+    "rainen"
+  ]
+}

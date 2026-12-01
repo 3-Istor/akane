@@ -1,0 +1,692 @@
+{
+  "slug": "neige-a-tokyo",
+  "title_jp": "東京の雪",
+  "title_fr": "De la neige à Tokyo",
+  "theme": "quotidien",
+  "level": 1,
+  "sort_order": 22,
+  "segments": [
+    {
+      "t": "二月",
+      "r": "にがつ",
+      "g": "février"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin",
+      "s": "asa"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "窓",
+      "r": "まど",
+      "g": "fenêtre",
+      "s": "mado"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "開けました",
+      "r": "あけました",
+      "g": "ouvrir",
+      "s": "akeru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "わあ",
+      "g": "oh"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "東京",
+      "r": "とうきょう",
+      "g": "Tokyo"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "あまり",
+      "g": "pas beaucoup",
+      "s": "amari"
+    },
+    {
+      "t": "降りません",
+      "r": "ふりません",
+      "g": "tomber (neige)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui",
+      "s": "kyou"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville",
+      "s": "machi"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "木",
+      "r": "き",
+      "g": "arbre",
+      "s": "ki"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "屋根",
+      "r": "やね",
+      "g": "toit",
+      "s": "yane"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "白い",
+      "r": "しろい",
+      "g": "blanc",
+      "s": "shiroi"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "テレビ",
+      "g": "télévision",
+      "s": "terebi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見ました",
+      "r": "みました",
+      "g": "regarder",
+      "s": "miru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "電車",
+      "r": "でんしゃ",
+      "g": "train",
+      "s": "densha"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "遅れています",
+      "r": "おくれています",
+      "g": "être en retard"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui",
+      "s": "kyou"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "大学",
+      "r": "だいがく",
+      "g": "université",
+      "s": "daigaku"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "授業",
+      "r": "じゅぎょう",
+      "g": "cours",
+      "s": "jugyou"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "休み",
+      "r": "やすみ",
+      "g": "relâche, congé"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "コート",
+      "g": "manteau",
+      "s": "kooto"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "着て",
+      "r": "きて",
+      "g": "mettre (un vêtement)",
+      "s": "kiru-porter"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "公園",
+      "r": "こうえん",
+      "g": "parc",
+      "s": "kouen"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "公園",
+      "r": "こうえん",
+      "g": "parc",
+      "s": "kouen"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "子供",
+      "r": "こども",
+      "g": "enfant",
+      "s": "kodomo"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "雪",
+      "r": "ゆき",
+      "g": "neige",
+      "s": "yuki"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "遊んでいます",
+      "r": "あそんでいます",
+      "g": "jouer",
+      "s": "asobu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "雪だるま",
+      "r": "ゆきだるま",
+      "g": "bonhomme de neige"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作ろう",
+      "r": "つくろう",
+      "g": "faire, fabriquer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "一時間",
+      "r": "いちじかん",
+      "g": "une heure"
+    },
+    {
+      "t": "頑張りました",
+      "r": "がんばりました",
+      "g": "faire de son mieux",
+      "s": "ganbaru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "寒い",
+      "r": "さむい",
+      "g": "froid",
+      "s": "samui"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "楽しい",
+      "r": "たのしい",
+      "g": "amusant",
+      "s": "tanoshii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "雪だるま",
+      "r": "ゆきだるま",
+      "g": "bonhomme de neige"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand",
+      "s": "ookii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "帽子",
+      "r": "ぼうし",
+      "g": "bonnet, chapeau",
+      "s": "boushi"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "ありません",
+      "g": "ne pas y avoir"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "自分",
+      "r": "じぶん",
+      "g": "soi-même",
+      "s": "jibun"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "帽子",
+      "r": "ぼうし",
+      "g": "bonnet, chapeau",
+      "s": "boushi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "雪だるま",
+      "r": "ゆきだるま",
+      "g": "bonhomme de neige"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "あげました",
+      "g": "donner"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "素敵",
+      "r": "すてき",
+      "g": "magnifique",
+      "s": "suteki"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "はくしょん",
+      "g": "atchoum"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "帽子",
+      "r": "ぼうし",
+      "g": "bonnet, chapeau",
+      "s": "boushi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "返しました",
+      "r": "かえしました",
+      "g": "rendre",
+      "s": "kaesu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "雪だるま",
+      "r": "ゆきだるま",
+      "g": "bonhomme de neige"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "寒くない",
+      "r": "さむくない",
+      "g": "ne pas avoir froid",
+      "s": "samui"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Un matin de février, Ken a ouvert la fenêtre.\n« Oh ! De la neige ! »\nÀ Tokyo, il ne neige pas beaucoup. Mais aujourd'hui, la ville, les arbres et les toits, tout est blanc.\nIl a regardé la télévision. À cause de la neige, les trains sont en retard. Aujourd'hui, pas de cours à l'université.\nKen a mis son manteau et il est allé au parc avec Yuki.\nAu parc, beaucoup d'enfants jouent dans la neige.\n« Ken, faisons un bonhomme de neige. »\nIls y ont travaillé dur pendant une heure. Il fait très froid. Mais c'est amusant.\nLe bonhomme de neige est très grand. Mais il n'a pas de bonnet.\nKen a donné son propre bonnet au bonhomme de neige.\n« Magnifique ! »\nÀ ce moment-là : « Atchoum ! »\nYuki a ri et a rendu le bonnet à Ken.\n« Le bonhomme de neige, lui, n'a pas froid. »",
+  "word_slugs": [
+    "yuki",
+    "mado",
+    "akeru",
+    "amari",
+    "yane",
+    "shiroi",
+    "densha",
+    "jugyou",
+    "kooto",
+    "kiru-porter",
+    "kouen",
+    "asobu",
+    "samui",
+    "boushi",
+    "kaesu"
+  ]
+}

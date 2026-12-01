@@ -1,0 +1,602 @@
+{
+  "slug": "onigiri-pour-le-pique-nique",
+  "title_jp": "ピクニックのおにぎり",
+  "title_fr": "Des onigiri pour le pique-nique",
+  "theme": "cuisine",
+  "level": 1,
+  "sort_order": 10,
+  "segments": [
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi",
+      "s": "doyoubi"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "公園",
+      "r": "こうえん",
+      "g": "parc",
+      "s": "kouen"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "ピクニック",
+      "g": "pique-nique"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "します",
+      "g": "faire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin",
+      "s": "asa"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "台所",
+      "r": "だいどころ",
+      "g": "cuisine (pièce)",
+      "s": "daidokoro"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作りました",
+      "r": "つくりました",
+      "g": "faire, préparer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "三角",
+      "r": "さんかく",
+      "g": "triangle"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "きれい",
+      "g": "joli",
+      "s": "kirei"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "丸くて",
+      "r": "まるくて",
+      "g": "rond"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand, gros",
+      "s": "ookii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "のり",
+      "g": "nori (algue)",
+      "s": "nori"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "使いました",
+      "r": "つかいました",
+      "g": "utiliser",
+      "s": "tsukau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "大丈夫",
+      "r": "だいじょうぶ",
+      "g": "ça va, pas de souci",
+      "s": "daijoubu"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "大丈夫",
+      "r": "だいじょうぶ",
+      "g": "ça va, pas de souci",
+      "s": "daijoubu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "味",
+      "r": "あじ",
+      "g": "goût"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "一番",
+      "r": "いちばん",
+      "g": "le plus important",
+      "s": "ichiban"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "公園",
+      "r": "こうえん",
+      "g": "parc",
+      "s": "kouen"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見て",
+      "r": "みて",
+      "g": "regarder",
+      "s": "miru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "何",
+      "r": "なに",
+      "g": "quoi",
+      "s": "nani"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "ボール",
+      "g": "ballon"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "たぶん",
+      "g": "peut-être",
+      "s": "tabun"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "一つ",
+      "r": "ひとつ",
+      "g": "un",
+      "s": "hitotsu"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "あ"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "六つ",
+      "r": "むっつ",
+      "g": "six",
+      "s": "muttsu"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "また",
+      "g": "encore",
+      "s": "mata"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ピクニック",
+      "g": "pique-nique"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "しよう",
+      "g": "faire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "大きい",
+      "r": "おおきい",
+      "g": "grand, gros",
+      "s": "ookii"
+    },
+    {
+      "t": "おにぎり",
+      "g": "onigiri",
+      "s": "onigiri"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "お願い",
+      "r": "おねがい",
+      "g": "demande, prière"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Samedi, Ken fait un pique-nique au parc avec Yuki.\nLe matin, Ken a préparé des onigiri dans la cuisine avec grand-mère.\nLes onigiri de grand-mère sont en triangle, très jolis.\nMais ceux de Ken sont ronds et très gros. Il a aussi utilisé beaucoup de nori.\n« Grand-mère, ça va, ceux-là ? »\n« Ça va. Pour un onigiri, c'est le goût qui compte le plus. »\nAu parc, Yuki a regardé les onigiri et a ri.\n« Ken, qu'est-ce que c'est ? Un ballon ? »\n« Des onigiri. Enfin, je crois. »\nYuki en a mangé un. « Oh, c'est bon ! »\nÀ eux deux, ils ont mangé six onigiri.\nYuki a dit : « Refaisons un pique-nique. Et tes gros onigiri aussi, s'il te plaît. »",
+  "word_slugs": [
+    "doyoubi",
+    "kouen",
+    "daidokoro",
+    "onigiri",
+    "tsukuru",
+    "kirei",
+    "ookii",
+    "nori",
+    "tsukau",
+    "daijoubu",
+    "ichiban",
+    "nani",
+    "hitotsu",
+    "muttsu",
+    "tabun"
+  ]
+}

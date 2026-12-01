@@ -1,0 +1,630 @@
+{
+  "slug": "champs-de-the-a-shizuoka",
+  "title_jp": "静岡の茶畑",
+  "title_fr": "Les champs de thé de Shizuoka",
+  "theme": "thé",
+  "level": 2,
+  "sort_order": 14,
+  "segments": [
+    {
+      "t": "四月",
+      "r": "しがつ",
+      "g": "avril",
+      "s": "shigatsu"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "週末",
+      "r": "しゅうまつ",
+      "g": "week-end",
+      "s": "shuumatsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "静岡",
+      "r": "しずおか",
+      "g": "Shizuoka"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "茶畑",
+      "r": "ちゃばたけ",
+      "g": "champ de thé"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "見たかった",
+      "r": "みたかった",
+      "g": "vouloir voir",
+      "s": "miru"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "茶畑",
+      "r": "ちゃばたけ",
+      "g": "champ de thé"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "広くて",
+      "r": "ひろくて",
+      "g": "vaste",
+      "s": "hiroi"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "どこ",
+      "g": "où",
+      "s": "doko"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "きれい",
+      "g": "beau",
+      "s": "kirei"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "緑",
+      "r": "みどり",
+      "g": "vert"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "茶畑",
+      "r": "ちゃばたけ",
+      "g": "champ de thé"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "白い",
+      "r": "しろい",
+      "g": "blanc",
+      "s": "shiroi"
+    },
+    {
+      "t": "富士山",
+      "r": "ふじさん",
+      "g": "mont Fuji"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "見えます",
+      "r": "みえます",
+      "g": "être visible"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "わあ",
+      "g": "oh"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "すてき",
+      "g": "magnifique",
+      "s": "suteki"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "茶畑",
+      "r": "ちゃばたけ",
+      "g": "champ de thé"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "おじいさん",
+      "g": "vieux monsieur"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "五十年",
+      "r": "ごじゅうねん",
+      "g": "cinquante ans",
+      "s": "nen"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ここ",
+      "g": "ici"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作っています",
+      "r": "つくっています",
+      "g": "produire",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "新しい",
+      "r": "あたらしい",
+      "g": "nouveau",
+      "s": "atarashii"
+    },
+    {
+      "t": "葉",
+      "r": "は",
+      "g": "feuille",
+      "s": "ha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "三枚",
+      "r": "さんまい",
+      "g": "trois (feuilles)",
+      "s": "mai"
+    },
+    {
+      "t": "だけ",
+      "g": "seulement"
+    },
+    {
+      "t": "取って",
+      "r": "とって",
+      "g": "cueillir",
+      "s": "toru"
+    },
+    {
+      "t": "ください",
+      "g": "s'il vous plaît"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ゆっくり",
+      "g": "lentement"
+    },
+    {
+      "t": "葉",
+      "r": "は",
+      "g": "feuille",
+      "s": "ha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "取りました",
+      "r": "とりました",
+      "g": "cueillir",
+      "s": "toru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "春",
+      "r": "はる",
+      "g": "printemps",
+      "s": "haru"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "風",
+      "r": "かぜ",
+      "g": "vent",
+      "s": "kaze"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "涼しい",
+      "r": "すずしい",
+      "g": "frais",
+      "s": "suzushii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "昼",
+      "r": "ひる",
+      "g": "midi",
+      "s": "hiru"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おじいさん",
+      "g": "vieux monsieur"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "入れて",
+      "r": "いれて",
+      "g": "préparer (le thé)"
+    },
+    {
+      "t": "くれました",
+      "g": "faire pour moi"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今年",
+      "r": "ことし",
+      "g": "cette année",
+      "s": "kotoshi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "新茶",
+      "r": "しんちゃ",
+      "g": "thé nouveau (première récolte)"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "どう",
+      "g": "comment",
+      "s": "dou"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "か"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "甘くて",
+      "r": "あまくて",
+      "g": "doux, sucré",
+      "s": "amai"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "帰る",
+      "r": "かえる",
+      "g": "rentrer",
+      "s": "kaeru-rentrer"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "avant",
+      "s": "mae"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "新茶",
+      "r": "しんちゃ",
+      "g": "thé nouveau (première récolte)"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "二つ",
+      "r": "ふたつ",
+      "g": "deux",
+      "s": "futatsu"
+    },
+    {
+      "t": "買いました",
+      "r": "かいました",
+      "g": "acheter",
+      "s": "kau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "一つ",
+      "r": "ひとつ",
+      "g": "un",
+      "s": "hitotsu"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "自分",
+      "r": "じぶん",
+      "g": "soi-même",
+      "s": "jibun"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "一つ",
+      "r": "ひとつ",
+      "g": "un",
+      "s": "hitotsu"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "きっと",
+      "g": "sûrement",
+      "s": "kitto"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "より",
+      "g": "plus que"
+    },
+    {
+      "t": "お菓子",
+      "r": "おかし",
+      "g": "douceur"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "好き",
+      "r": "すき",
+      "g": "aimer",
+      "s": "suki"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Un week-end d'avril, Yuki est allée à Shizuoka. C'est qu'elle voulait voir des champs de thé.\nLes champs sont très vastes, et partout c'est un beau vert. Depuis les champs, on voit le mont Fuji tout blanc.\n« Oh, magnifique ! »\nLe vieux monsieur des champs fait du thé ici depuis cinquante ans.\n« Ne cueillez que trois feuilles nouvelles, s'il vous plaît. »\nYuki a cueilli les feuilles lentement. Le vent de printemps est frais.\nÀ midi, le vieux monsieur lui a préparé du thé. C'est le thé nouveau de cette année.\n« Alors, comment le trouvez-vous ? »\n« Il est doux et très bon ! »\nAvant de rentrer, Yuki a acheté deux paquets de thé nouveau. Un pour elle, un pour Ken.\nMais Ken, c'est sûr, préfère les douceurs au thé.",
+  "word_slugs": [
+    "shigatsu",
+    "shuumatsu",
+    "hiroi",
+    "shiroi",
+    "suteki",
+    "hiru",
+    "atarashii",
+    "ha",
+    "toru",
+    "haru",
+    "kaze",
+    "suzushii",
+    "kotoshi",
+    "amai",
+    "jibun"
+  ]
+}

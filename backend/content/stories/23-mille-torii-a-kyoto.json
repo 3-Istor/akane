@@ -1,0 +1,688 @@
+{
+  "slug": "mille-torii-a-kyoto",
+  "title_jp": "京都の千本鳥居",
+  "title_fr": "Les mille torii de Kyoto",
+  "theme": "voyage",
+  "level": 2,
+  "sort_order": 23,
+  "segments": [
+    {
+      "t": "秋",
+      "r": "あき",
+      "g": "automne",
+      "s": "aki"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "週末",
+      "r": "しゅうまつ",
+      "g": "week-end",
+      "s": "shuumatsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "京都",
+      "r": "きょうと",
+      "g": "Kyoto"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "有名",
+      "r": "ゆうめい",
+      "g": "célèbre",
+      "s": "yuumei"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "伏見稲荷",
+      "r": "ふしみいなり",
+      "g": "Fushimi Inari (sanctuaire)"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "山",
+      "r": "やま",
+      "g": "montagne",
+      "s": "yama"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "上",
+      "r": "うえ",
+      "g": "haut"
+    },
+    {
+      "t": "まで"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "赤い",
+      "r": "あかい",
+      "g": "rouge, vermillon",
+      "s": "akai"
+    },
+    {
+      "t": "鳥居",
+      "r": "とりい",
+      "g": "torii",
+      "s": "torii"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "並んでいます",
+      "r": "ならんでいます",
+      "g": "être alignés"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "きれい",
+      "g": "beau",
+      "s": "kirei"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "赤い",
+      "r": "あかい",
+      "g": "rouge",
+      "s": "akai"
+    },
+    {
+      "t": "トンネル",
+      "g": "tunnel"
+    },
+    {
+      "t": "みたい",
+      "g": "comme"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "道",
+      "r": "みち",
+      "g": "chemin",
+      "s": "michi"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "石",
+      "r": "いし",
+      "g": "pierre",
+      "s": "ishi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "神様",
+      "r": "かみさま",
+      "g": "divinité",
+      "s": "kamisama"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "使い",
+      "r": "つかい",
+      "g": "messager"
+    },
+    {
+      "t": "なんだ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "教えてくれました",
+      "r": "おしえてくれました",
+      "g": "expliquer (pour moi)",
+      "s": "oshieru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "一時間",
+      "r": "いちじかん",
+      "g": "une heure"
+    },
+    {
+      "t": "ぐらい",
+      "g": "environ",
+      "s": "gurai"
+    },
+    {
+      "t": "階段",
+      "r": "かいだん",
+      "g": "escalier",
+      "s": "kaidan"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "上りました",
+      "r": "のぼりました",
+      "g": "monter"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "疲れた",
+      "r": "つかれた",
+      "g": "être fatigué"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "足",
+      "r": "あし",
+      "g": "jambe"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "痛い",
+      "r": "いたい",
+      "g": "avoir mal",
+      "s": "itai"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "もう",
+      "g": "encore",
+      "s": "mou"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu",
+      "s": "sukoshi"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "頑張って",
+      "r": "がんばって",
+      "g": "faire de son mieux",
+      "s": "ganbaru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "やっと",
+      "g": "enfin"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "高い",
+      "r": "たかい",
+      "g": "haut",
+      "s": "takai"
+    },
+    {
+      "t": "所",
+      "r": "ところ",
+      "g": "endroit"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "着きました",
+      "r": "つきました",
+      "g": "arriver",
+      "s": "tsuku-arriver"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "京都",
+      "r": "きょうと",
+      "g": "Kyoto"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville",
+      "s": "machi"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "よく",
+      "g": "bien",
+      "s": "yoku"
+    },
+    {
+      "t": "見えます",
+      "r": "みえます",
+      "g": "être visible"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "わあ",
+      "g": "oh"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "きれい",
+      "g": "beau",
+      "s": "kirei"
+    },
+    {
+      "t": "な"
+    },
+    {
+      "t": "景色",
+      "r": "けしき",
+      "g": "paysage",
+      "s": "keshiki"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "階段",
+      "r": "かいだん",
+      "g": "escalier",
+      "s": "kaidan"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "いました",
+      "g": "il y a (être vivant)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "石",
+      "r": "いし",
+      "g": "pierre",
+      "s": "ishi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ありません"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "コン",
+      "g": "kon (cri du renard)"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "すぐ",
+      "g": "tout de suite",
+      "s": "sugu"
+    },
+    {
+      "t": "森",
+      "r": "もり",
+      "g": "forêt",
+      "s": "mori"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "走って",
+      "r": "はしって",
+      "g": "courir",
+      "s": "hashiru"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "帰り",
+      "r": "かえり",
+      "g": "retour"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "道",
+      "r": "みち",
+      "g": "chemin",
+      "s": "michi"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "足",
+      "r": "あし",
+      "g": "jambe"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "あまり",
+      "g": "pas très",
+      "s": "amari"
+    },
+    {
+      "t": "痛くなかった",
+      "r": "いたくなかった",
+      "g": "avoir mal",
+      "s": "itai"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Un week-end d'automne, Ken et Yuki sont allés au célèbre sanctuaire de Fushimi Inari, à Kyoto.\nJusqu'en haut de la montagne, des torii vermillon s'alignent en grand nombre.\n« Que c'est beau ! On dirait un tunnel rouge. »\nLe long du chemin, il y a beaucoup de renards de pierre.\n« Les renards sont les messagers de la divinité », a expliqué Yuki.\nIls ont monté les marches pendant une heure environ.\n« Je suis fatigué. J'ai mal aux jambes. »\n« Encore un petit effort. Courage. »\nEnfin, ils sont arrivés en hauteur. On voit bien toute la ville de Kyoto.\n« Oh, quel beau paysage ! »\nÀ ce moment-là, sur les marches, il y avait un petit renard. Pas un renard de pierre.\n« Kon ! »\nLe renard est aussitôt parti en courant dans la forêt.\nIls ont ri tous les deux. Au retour, leurs jambes ne leur faisaient presque plus mal.",
+  "word_slugs": [
+    "aki",
+    "shuumatsu",
+    "futari",
+    "yuumei",
+    "akai",
+    "torii",
+    "ishi",
+    "kitsune",
+    "kamisama",
+    "kaidan",
+    "takusan",
+    "itai",
+    "ganbaru",
+    "keshiki",
+    "mori"
+  ]
+}

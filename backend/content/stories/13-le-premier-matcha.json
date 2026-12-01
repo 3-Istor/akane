@@ -1,0 +1,602 @@
+{
+  "slug": "le-premier-matcha",
+  "title_jp": "はじめての抹茶",
+  "title_fr": "Le premier matcha",
+  "theme": "thé",
+  "level": 1,
+  "sort_order": 13,
+  "segments": [
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi",
+      "s": "doyoubi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "午後",
+      "r": "ごご",
+      "g": "après-midi",
+      "s": "gogo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "お茶",
+      "r": "おちゃ",
+      "g": "thé",
+      "s": "ocha"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "大好き",
+      "r": "だいすき",
+      "g": "adorer"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今日",
+      "r": "きょう",
+      "g": "aujourd'hui",
+      "s": "kyou"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha",
+      "s": "matcha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "教えます",
+      "r": "おしえます",
+      "g": "enseigner",
+      "s": "oshieru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "茶せん",
+      "r": "ちゃせん",
+      "g": "fouet à thé (en bambou)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou",
+      "s": "take"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "作る",
+      "r": "つくる",
+      "g": "fabriquer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "茶碗",
+      "r": "ちゃわん",
+      "g": "bol",
+      "s": "chawan"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha",
+      "s": "matcha"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "お湯",
+      "r": "おゆ",
+      "g": "eau chaude"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "入れました",
+      "r": "いれました",
+      "g": "mettre",
+      "s": "ireru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "そして",
+      "g": "et puis",
+      "s": "soshite"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "茶せん",
+      "r": "ちゃせん",
+      "g": "fouet à thé (en bambou)"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "速く",
+      "r": "はやく",
+      "g": "vite",
+      "s": "hayai"
+    },
+    {
+      "t": "混ぜます",
+      "r": "まぜます",
+      "g": "mélanger"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je t'en prie",
+      "s": "douzo"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "頑張りました",
+      "r": "がんばりました",
+      "g": "faire de son mieux",
+      "s": "ganbaru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha",
+      "s": "matcha"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "あまり",
+      "g": "pas très",
+      "s": "amari"
+    },
+    {
+      "t": "きれいじゃありません",
+      "g": "ne pas être joli",
+      "s": "kirei"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "少し",
+      "r": "すこし",
+      "g": "un peu",
+      "s": "sukoshi"
+    },
+    {
+      "t": "飲みました",
+      "r": "のみました",
+      "g": "boire",
+      "s": "nomu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "苦い",
+      "r": "にがい",
+      "g": "amer",
+      "s": "nigai"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "桜",
+      "r": "さくら",
+      "g": "cerisier en fleurs",
+      "s": "sakura"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "和菓子",
+      "r": "わがし",
+      "g": "pâtisserie japonaise"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "出しました",
+      "r": "だしました",
+      "g": "sortir, servir",
+      "s": "dasu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べて",
+      "r": "たべて",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "飲んで",
+      "r": "のんで",
+      "g": "boire",
+      "s": "nomu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "和菓子",
+      "r": "わがし",
+      "g": "pâtisserie japonaise"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べて",
+      "r": "たべて",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "また",
+      "g": "de nouveau",
+      "s": "mata"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha",
+      "s": "matcha"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "飲みました",
+      "r": "のみました",
+      "g": "boire",
+      "s": "nomu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "あれ",
+      "g": "tiens"
+    },
+    {
+      "t": "？"
+    },
+    {
+      "t": "おいしい",
+      "g": "délicieux",
+      "s": "oishii"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ユキ",
+      "g": "Yuki (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "抹茶",
+      "r": "まっちゃ",
+      "g": "matcha",
+      "s": "matcha"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "和菓子",
+      "r": "わがし",
+      "g": "pâtisserie japonaise"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "いい",
+      "g": "bon",
+      "s": "ii"
+    },
+    {
+      "t": "友達",
+      "r": "ともだち",
+      "g": "ami",
+      "s": "tomodachi"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Samedi après-midi, Ken est allé chez Yuki.\nYuki adore le thé. Aujourd'hui, elle apprend le matcha à Ken.\n« Ça, c'est un chasen, un fouet à thé. C'est fait en bambou. »\nYuki a mis du matcha et de l'eau chaude dans un bol. Puis elle mélange vite avec le fouet.\n« À toi, Ken. »\nKen a fait de son mieux. Mais son matcha n'est pas très joli.\nKen en a bu un peu.\n« C'est amer ! »\nYuki a ri et a sorti une petite pâtisserie japonaise en forme de fleur de cerisier.\n« Mange ça d'abord, et bois ensuite. »\nKen a mangé la pâtisserie et a bu de nouveau le matcha.\n« Tiens ? C'est bon ! »\nYuki a ri. « Le matcha et les pâtisseries japonaises sont de bons amis. »",
+  "word_slugs": [
+    "doyoubi",
+    "gogo",
+    "ie",
+    "ocha",
+    "matcha",
+    "oshieru",
+    "take",
+    "tsukuru",
+    "chawan",
+    "ireru",
+    "ganbaru",
+    "nigai",
+    "sakura",
+    "warau",
+    "tomodachi"
+  ]
+}

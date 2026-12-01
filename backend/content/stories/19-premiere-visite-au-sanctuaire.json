@@ -1,0 +1,567 @@
+{
+  "slug": "premiere-visite-au-sanctuaire",
+  "title_jp": "初詣",
+  "title_fr": "La première visite au sanctuaire",
+  "theme": "culture",
+  "level": 1,
+  "sort_order": 19,
+  "segments": [
+    {
+      "t": "一月",
+      "r": "いちがつ",
+      "g": "janvier"
+    },
+    {
+      "t": "一日",
+      "r": "ついたち",
+      "g": "le premier (du mois)",
+      "s": "tsuitachi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "朝",
+      "r": "あさ",
+      "g": "matin",
+      "s": "asa"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "新しい",
+      "r": "あたらしい",
+      "g": "nouveau",
+      "s": "atarashii"
+    },
+    {
+      "t": "年",
+      "r": "とし",
+      "g": "année"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "はじめて",
+      "g": "pour la première fois"
+    },
+    {
+      "t": "神社",
+      "r": "じんじゃ",
+      "g": "sanctuaire shinto",
+      "s": "jinja"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きます",
+      "r": "いきます",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "これ",
+      "g": "ceci"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "初詣",
+      "r": "はつもうで",
+      "g": "première visite de l'année au sanctuaire"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "家",
+      "r": "いえ",
+      "g": "maison",
+      "s": "ie"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "近く",
+      "r": "ちかく",
+      "g": "près",
+      "s": "chikaku"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "稲荷神社",
+      "r": "いなりじんじゃ",
+      "g": "sanctuaire d'Inari"
+    },
+    {
+      "t": "へ"
+    },
+    {
+      "t": "行きました",
+      "r": "いきました",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "赤い",
+      "r": "あかい",
+      "g": "rouge",
+      "s": "akai"
+    },
+    {
+      "t": "鳥居",
+      "r": "とりい",
+      "g": "portique de sanctuaire",
+      "s": "torii"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "あります",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "寒い",
+      "r": "さむい",
+      "g": "froid",
+      "s": "samui"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens",
+      "s": "hito"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "多い",
+      "r": "おおい",
+      "g": "nombreux",
+      "s": "ooi"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "神様",
+      "r": "かみさま",
+      "g": "dieu, divinité",
+      "s": "kamisama"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "お願い",
+      "r": "おねがい",
+      "g": "prière, vœu"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "しました",
+      "g": "faire"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "それから",
+      "g": "ensuite",
+      "s": "sorekara"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おみくじ",
+      "g": "papier de bonne fortune"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "引きました",
+      "r": "ひきました",
+      "g": "tirer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "やった",
+      "g": "youpi"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "大吉",
+      "r": "だいきち",
+      "g": "grande chance"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "おばあさん",
+      "g": "grand-mère",
+      "s": "obaasan"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "sourire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "今年",
+      "r": "ことし",
+      "g": "cette année",
+      "s": "kotoshi"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "いい",
+      "g": "bon",
+      "s": "ii"
+    },
+    {
+      "t": "年",
+      "r": "とし",
+      "g": "année"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "神社",
+      "r": "じんじゃ",
+      "g": "sanctuaire shinto",
+      "s": "jinja"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "階段",
+      "r": "かいだん",
+      "g": "escalier, marches",
+      "s": "kaidan"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "赤い",
+      "r": "あかい",
+      "g": "roux",
+      "s": "akai"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "座っていました",
+      "r": "すわっていました",
+      "g": "être assis",
+      "s": "suwaru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "見て",
+      "r": "みて",
+      "g": "regarder",
+      "s": "miru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "コン",
+      "g": "kon (cri du renard)"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "神様",
+      "r": "かみさま",
+      "g": "dieu, divinité",
+      "s": "kamisama"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "お使い",
+      "r": "おつかい",
+      "g": "messager"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "きつね",
+      "g": "renard",
+      "s": "kitsune"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "あけまして",
+      "g": "(nouvelle année) qui commence"
+    },
+    {
+      "t": "おめでとうございます",
+      "g": "félicitations",
+      "s": "omedetougozaimasu"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "C'est le matin du 1er janvier.\nAu début de la nouvelle année, on va au sanctuaire pour la première fois. C'est le « hatsumōde ».\nKen et sa grand-mère sont allés au petit sanctuaire d'Inari près de chez eux.\nIl y a beaucoup de portiques rouges. Il fait froid, mais il y a beaucoup de monde.\nTous les deux ont fait une prière aux dieux. Ensuite, ils ont tiré un omikuji.\n« Youpi ! Grande chance ! »\nGrand-mère a souri. « Cette année sera une bonne année. »\nSur les marches du sanctuaire, un renard roux était assis.\nLe renard a regardé Ken et a fait : « Kon ! »\n« C'est le messager du dieu, tu sais. »\nKen a dit au renard : « Bonne année ! »",
+  "word_slugs": [
+    "tsuitachi",
+    "asa",
+    "atarashii",
+    "jinja",
+    "chikaku",
+    "torii",
+    "samui",
+    "ooi",
+    "kamisama",
+    "kotoshi",
+    "kaidan",
+    "kitsune",
+    "suwaru",
+    "akai",
+    "futari"
+  ]
+}

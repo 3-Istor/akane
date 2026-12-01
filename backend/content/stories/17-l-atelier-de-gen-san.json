@@ -1,0 +1,625 @@
+{
+  "slug": "l-atelier-de-gen-san",
+  "title_jp": "源さんの工房",
+  "title_fr": "L'atelier de M. Gen",
+  "theme": "histoire",
+  "level": 1,
+  "sort_order": 17,
+  "segments": [
+    {
+      "t": "日曜日",
+      "r": "にちようび",
+      "g": "dimanche",
+      "s": "nichiyoubi"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "古い",
+      "r": "ふるい",
+      "g": "vieux",
+      "s": "furui"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "quartier",
+      "s": "machi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "歩きました",
+      "r": "あるきました",
+      "g": "marcher",
+      "s": "aruku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "devant",
+      "s": "mae"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "赤い",
+      "r": "あかい",
+      "g": "rouge",
+      "s": "akai"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "ありました",
+      "g": "il y a"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "わあ",
+      "g": "oh !"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "きれい",
+      "g": "beau",
+      "s": "kirei"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "中",
+      "r": "なか",
+      "g": "intérieur"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "おじいさん",
+      "g": "vieux monsieur"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "いました",
+      "g": "il y a (personne)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "職人",
+      "r": "しょくにん",
+      "g": "artisan",
+      "s": "shokunin"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "どうぞ",
+      "g": "je vous en prie",
+      "s": "douzo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "入って",
+      "r": "はいって",
+      "g": "entrer",
+      "s": "hairu"
+    },
+    {
+      "t": "ください",
+      "g": "s'il vous plaît"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou",
+      "s": "take"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "和紙",
+      "r": "わし",
+      "g": "papier japonais",
+      "s": "washi"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "作ります",
+      "r": "つくります",
+      "g": "fabriquer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "まず",
+      "g": "d'abord"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "竹",
+      "r": "たけ",
+      "g": "bambou",
+      "s": "take"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "切ります",
+      "r": "きります",
+      "g": "couper",
+      "s": "kiru-couper"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "それから",
+      "g": "ensuite",
+      "s": "sorekara"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "和紙",
+      "r": "わし",
+      "g": "papier japonais",
+      "s": "washi"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "はります",
+      "g": "coller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "そして",
+      "g": "et puis",
+      "s": "soshite"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "漢字",
+      "r": "かんじ",
+      "g": "kanji",
+      "s": "kanji"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "書きます",
+      "r": "かきます",
+      "g": "écrire",
+      "s": "kaku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "一緒に",
+      "r": "いっしょに",
+      "g": "ensemble",
+      "s": "isshoni"
+    },
+    {
+      "t": "作りませんか",
+      "r": "つくりませんか",
+      "g": "fabriquer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "作りました",
+      "r": "つくりました",
+      "g": "fabriquer",
+      "s": "tsukuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "でも",
+      "g": "mais",
+      "s": "demo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "難しかったです",
+      "r": "むずかしかったです",
+      "g": "difficile",
+      "s": "muzukashii"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "小さくて",
+      "r": "ちいさくて",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "あまり",
+      "g": "pas très (avec négation)",
+      "s": "amari"
+    },
+    {
+      "t": "きれい",
+      "g": "beau",
+      "s": "kirei"
+    },
+    {
+      "t": "じゃありません"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑いました",
+      "r": "わらいました",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "私",
+      "r": "わたし",
+      "g": "je",
+      "s": "watashi"
+    },
+    {
+      "t": "も"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "最初",
+      "r": "さいしょ",
+      "g": "au début"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "下手",
+      "r": "へた",
+      "g": "maladroit",
+      "s": "heta"
+    },
+    {
+      "t": "でした"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "夜",
+      "r": "よる",
+      "g": "soir",
+      "s": "yoru"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "部屋",
+      "r": "へや",
+      "g": "chambre",
+      "s": "heya"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "電気",
+      "r": "でんき",
+      "g": "lumière (électrique)",
+      "s": "denki"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "つけました",
+      "g": "allumer"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "とても",
+      "g": "très",
+      "s": "totemo"
+    },
+    {
+      "t": "明るかったです",
+      "r": "あかるかったです",
+      "g": "lumineux",
+      "s": "akarui"
+    },
+    {
+      "t": "。"
+    }
+  ],
+  "translation_fr": "Dimanche, Ken s'est promené dans un vieux quartier.\nDevant une petite boutique, il y avait beaucoup de lanternes en papier rouges.\n« Oh, que c'est beau ! »\nDans la boutique, il y avait un vieux monsieur. C'est M. Gen, artisan fabricant de lanternes en papier.\n« Je vous en prie, entrez. »\nM. Gen fabrique les lanternes avec du bambou et du papier japonais.\nD'abord, il coupe le bambou. Ensuite, il colle le papier japonais. Et puis il écrit des kanji.\n« Vous en faites une avec moi ? »\nKen en a fabriqué une lui aussi. Mais c'était très difficile. La lanterne de Ken est petite et pas très belle.\nM. Gen a ri.\n« Moi aussi, au début, j'étais maladroit. »\nLe soir, dans sa chambre, Ken a allumé la lumière de sa lanterne. La petite lanterne était très lumineuse.",
+  "word_slugs": [
+    "furui",
+    "machi",
+    "aruku",
+    "akai",
+    "chouchin",
+    "shokunin",
+    "take",
+    "washi",
+    "tsukuru",
+    "kiru-couper",
+    "kanji",
+    "kaku",
+    "muzukashii",
+    "heta",
+    "akarui"
+  ]
+}

@@ -1,0 +1,719 @@
+{
+  "slug": "les-yatai-d-edo",
+  "title_jp": "江戸の屋台",
+  "title_fr": "Les échoppes d'Edo",
+  "theme": "histoire",
+  "level": 2,
+  "sort_order": 18,
+  "segments": [
+    {
+      "t": "土曜日",
+      "r": "どようび",
+      "g": "samedi",
+      "s": "doyoubi"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "午後",
+      "r": "ごご",
+      "g": "après-midi",
+      "s": "gogo"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "boutique",
+      "s": "mise"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "来ました",
+      "r": "きました",
+      "g": "venir",
+      "s": "kuru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "お腹",
+      "r": "おなか",
+      "g": "ventre",
+      "s": "onaka"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "すいていました",
+      "g": "avoir faim (ventre vide)"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "江戸時代",
+      "r": "えどじだい",
+      "g": "période d'Edo",
+      "s": "edojidai"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens",
+      "s": "hito"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "何",
+      "r": "なに",
+      "g": "quoi",
+      "s": "nani"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べていました",
+      "r": "たべていました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "か"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "提灯",
+      "r": "ちょうちん",
+      "g": "lanterne en papier",
+      "s": "chouchin"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "置いて",
+      "r": "おいて",
+      "g": "poser",
+      "s": "oku-poser"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "話しました",
+      "r": "はなしました",
+      "g": "parler",
+      "s": "hanasu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "江戸",
+      "r": "えど",
+      "g": "Edo",
+      "s": "edo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "町",
+      "r": "まち",
+      "g": "ville",
+      "s": "machi"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "屋台",
+      "r": "やたい",
+      "g": "échoppe de rue"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "たくさん",
+      "g": "beaucoup",
+      "s": "takusan"
+    },
+    {
+      "t": "あった",
+      "g": "il y a"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "寿司",
+      "r": "すし",
+      "g": "sushi",
+      "s": "sushi"
+    },
+    {
+      "t": "や"
+    },
+    {
+      "t": "天ぷら",
+      "r": "てんぷら",
+      "g": "tempura",
+      "s": "tenpura"
+    },
+    {
+      "t": "や"
+    },
+    {
+      "t": "そば",
+      "g": "soba (nouilles de sarrasin)",
+      "s": "soba"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "売っていた",
+      "r": "うっていた",
+      "g": "vendre",
+      "s": "uru"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "えっ",
+      "g": "hein ?"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "屋台",
+      "r": "やたい",
+      "g": "échoppe de rue"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "寿司",
+      "r": "すし",
+      "g": "sushi",
+      "s": "sushi"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "か"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "そう",
+      "g": "oui, c'est ça"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "職人",
+      "r": "しょくにん",
+      "g": "artisan",
+      "s": "shokunin"
+    },
+    {
+      "t": "たち",
+      "g": "(pluriel)"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "時間",
+      "r": "じかん",
+      "g": "temps",
+      "s": "jikan"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "なかった",
+      "g": "ne pas avoir"
+    },
+    {
+      "t": "から"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "立って",
+      "r": "たって",
+      "g": "être debout",
+      "s": "tatsu"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "早く",
+      "r": "はやく",
+      "g": "vite"
+    },
+    {
+      "t": "食べた",
+      "r": "たべた",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "今",
+      "r": "いま",
+      "g": "maintenant",
+      "s": "ima"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "ファストフード",
+      "g": "restauration rapide"
+    },
+    {
+      "t": "みたい",
+      "g": "comme"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "それに",
+      "g": "en plus"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "江戸",
+      "r": "えど",
+      "g": "Edo",
+      "s": "edo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "寿司",
+      "r": "すし",
+      "g": "sushi",
+      "s": "sushi"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "今",
+      "r": "いま",
+      "g": "maintenant",
+      "s": "ima"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "寿司",
+      "r": "すし",
+      "g": "sushi",
+      "s": "sushi"
+    },
+    {
+      "t": "より"
+    },
+    {
+      "t": "大きかった",
+      "r": "おおきかった",
+      "g": "grand",
+      "s": "ookii"
+    },
+    {
+      "t": "ん"
+    },
+    {
+      "t": "だ"
+    },
+    {
+      "t": "よ"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "その",
+      "g": "ce"
+    },
+    {
+      "t": "時",
+      "r": "とき",
+      "g": "moment"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "ケン",
+      "g": "Ken (prénom)"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "お腹",
+      "r": "おなか",
+      "g": "ventre",
+      "s": "onaka"
+    },
+    {
+      "t": "が"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "グー",
+      "g": "grrr (ventre)"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "と"
+    },
+    {
+      "t": "鳴りました",
+      "r": "なりました",
+      "g": "gargouiller"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "源さん",
+      "r": "げんさん",
+      "g": "M. Gen"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "笑って",
+      "r": "わらって",
+      "g": "rire",
+      "s": "warau"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "言いました",
+      "r": "いいました",
+      "g": "dire",
+      "s": "iu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "じゃあ",
+      "g": "alors"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "そば",
+      "g": "soba (nouilles de sarrasin)",
+      "s": "soba"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べ",
+      "r": "たべ",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "に"
+    },
+    {
+      "t": "行こう",
+      "r": "いこう",
+      "g": "aller",
+      "s": "iku"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "」"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "駅",
+      "r": "えき",
+      "g": "gare",
+      "s": "eki"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "前",
+      "r": "まえ",
+      "g": "devant",
+      "s": "mae"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "小さい",
+      "r": "ちいさい",
+      "g": "petit",
+      "s": "chiisai"
+    },
+    {
+      "t": "店",
+      "r": "みせ",
+      "g": "restaurant",
+      "s": "mise"
+    },
+    {
+      "t": "で"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "二人",
+      "r": "ふたり",
+      "g": "les deux",
+      "s": "futari"
+    },
+    {
+      "t": "は"
+    },
+    {
+      "t": "立って",
+      "r": "たって",
+      "g": "être debout",
+      "s": "tatsu"
+    },
+    {
+      "t": "そば",
+      "g": "soba (nouilles de sarrasin)",
+      "s": "soba"
+    },
+    {
+      "t": "を"
+    },
+    {
+      "t": "食べました",
+      "r": "たべました",
+      "g": "manger",
+      "s": "taberu"
+    },
+    {
+      "t": "。"
+    },
+    {
+      "t": "\n"
+    },
+    {
+      "t": "「"
+    },
+    {
+      "t": "僕たち",
+      "r": "ぼくたち",
+      "g": "nous"
+    },
+    {
+      "t": "、"
+    },
+    {
+      "t": "江戸",
+      "r": "えど",
+      "g": "Edo",
+      "s": "edo"
+    },
+    {
+      "t": "の"
+    },
+    {
+      "t": "人",
+      "r": "ひと",
+      "g": "gens",
+      "s": "hito"
+    },
+    {
+      "t": "みたい",
+      "g": "comme"
+    },
+    {
+      "t": "です"
+    },
+    {
+      "t": "ね"
+    },
+    {
+      "t": "！"
+    },
+    {
+      "t": "」"
+    }
+  ],
+  "translation_fr": "Un samedi après-midi, Ken est venu à la boutique de M. Gen. Il avait faim.\n« M. Gen, qu'est-ce que les gens mangeaient à l'époque d'Edo ? »\nM. Gen a posé sa lanterne et a raconté.\n« Dans la ville d'Edo, il y avait beaucoup d'échoppes de rue. On y vendait des sushis, des tempura et des soba. »\n« Hein, des sushis dans une échoppe de rue ? »\n« Eh oui. Les artisans n'avaient pas le temps, alors ils mangeaient vite, debout. C'était comme la restauration rapide d'aujourd'hui. En plus, les sushis d'Edo étaient plus gros que ceux d'aujourd'hui. »\nÀ ce moment, le ventre de Ken a gargouillé : « Grrr ».\nM. Gen a ri et a dit : « Bon, allons manger des soba. »\nDans un petit restaurant devant la gare, ils ont mangé des soba debout tous les deux.\n« On dirait des gens d'Edo, nous deux ! »",
+  "word_slugs": [
+    "doyoubi",
+    "gogo",
+    "edojidai",
+    "edo",
+    "machi",
+    "sushi",
+    "tenpura",
+    "soba",
+    "uru",
+    "shokunin",
+    "jikan",
+    "tatsu",
+    "ookii",
+    "onaka",
+    "eki"
+  ]
+}
