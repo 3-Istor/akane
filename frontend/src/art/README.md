@@ -1,0 +1,48 @@
+# Akane : illustrations de production
+
+SVG autonomes, prêts à intégrer en ligne (`<svg>` inline) ou en `<img>`. Ils sont générés par les scripts de `tools/art/` (voir son README) : ne pas les éditer à la main.
+
+- `viewBox` défini, sans `width` ni `height` : la taille vient du CSS du conteneur.
+- Aucune police externe : les textes japonais (必勝, 源, 覚, 稲荷) sont convertis en tracés.
+- Les animations sont des `@keyframes` CSS dans un `<style>` interne. Classes et identifiants sont préfixés par fichier (`akane-<fichier>-…`), sans collision possible si plusieurs SVG sont sur la même page.
+- Sous `prefers-reduced-motion: reduce`, toutes les animations sont coupées et l'image reste sur sa pose de repos.
+- Lumière : personnages et réactions éclairés d'en haut à gauche (liseré clair), la scène par le soleil bas à droite.
+
+## Fichiers
+
+| Fichier | Contenu | Taille | viewBox | Classes d'animation |
+|---|---|---|---|---|
+| `kon-a.svg` | Kon (variante A), la mascotte, assis | 11.1 Ko | `-4 -2 208 246` | `akane-kon-blink`, `akane-kon-breathe`, `akane-kon-ear`, `akane-kon-tail` |
+| `ken.svg` | ケン, shiba inu étudiant | 12.7 Ko | `-4 -2 208 246` | `akane-ken-blink`, `akane-ken-breathe`, `akane-ken-ear`, `akane-ken-tail` |
+| `yuki.svg` | ユキ, lapine blanche au bol de matcha | 9.7 Ko | `-4 -2 208 246` | `akane-yuki-blink`, `akane-yuki-breathe`, `akane-yuki-ear-twitch`, `akane-yuki-steam` |
+| `obaachan.svg` | おばあちゃん, grand-mère tanuki | 9.7 Ko | `-4 -2 208 246` | `akane-obaachan-blink`, `akane-obaachan-breathe`, `akane-obaachan-tail` |
+| `gensan.svg` | 源さん, hibou lanternier | 13.9 Ko | `-4 -2 208 246` | `akane-gensan-blink`, `akane-gensan-breathe`, `akane-gensan-glow`, `akane-gensan-sway` |
+| `kon-correct.svg` | Réaction bonne réponse (saut, étincelles) | 12.2 Ko | `10 16 232 266` | `akane-kon-correct-breathe`, `akane-kon-correct-ear`, `akane-kon-correct-hop`, `akane-kon-correct-sparkle`, `akane-kon-correct-tail-fast` |
+| `kon-again.svg` | Réaction à revoir (tête penchée, bulle) | 11.9 Ko | `10 16 232 266` | `akane-kon-again-blink`, `akane-kon-again-breathe`, `akane-kon-again-ear`, `akane-kon-again-tail`, `akane-kon-again-tilt` |
+| `kon-stamp.svg` | Réaction mot solide (tampon 覚) | 12.4 Ko | `10 16 232 266` | `akane-kon-stamp-breathe`, `akane-kon-stamp-ear`, `akane-kon-stamp-ink`, `akane-kon-stamp-stamp`, `akane-kon-stamp-tail` |
+| `kon-done.svg` | Réaction session finie (thé fumant) | 10.6 Ko | `10 16 232 266` | `akane-kon-done-breathe`, `akane-kon-done-ear`, `akane-kon-done-steam`, `akane-kon-done-tail` |
+| `scene-matin.svg`, `scene-jour.svg`, `scene-soir.svg`, `scene-nuit.svg` | Le sanctuaire selon l'heure (même dessin, ciel et lumière changés ; lanternes allumées le soir et la nuit) | 63 Ko chacune | `0 0 1180 820` | `akane-matin-blink`, `akane-matin-breathe`, `akane-matin-ear`, `akane-matin-glow`, `akane-matin-leaf`, `akane-matin-mist`, `akane-matin-sway`, `akane-matin-tail` |
+
+## Animations
+
+| Suffixe de classe | Effet | Durée |
+|---|---|---|
+| `-breathe` | respiration, légère mise à l'échelle depuis le bas | 3,8 s, en boucle |
+| `-blink` | clignement des yeux | 5,2 s, en boucle |
+| `-tail` | balancement de la queue | 3,4 s, en boucle |
+| `-tail-fast` | queue qui s'emballe (bonne réponse) | 0,55 s, en boucle |
+| `-ear`, `-ear-twitch` | petit frémissement d'oreille | 7 s et 5,5 s |
+| `-steam` | vapeur qui monte et s'efface | 2,8 s, en boucle |
+| `-sway` | balancement (lanterne, papiers shide) | 3,6 s, en boucle |
+| `-glow` | lueur de lanterne | 3 s, en boucle |
+| `-hop` | petit saut | 1,6 s |
+| `-sparkle` | étincelles | 1,6 s |
+| `-tilt` | tête qui penche | 3 s, en boucle |
+| `-stamp`, `-ink` | tampon qui frappe, empreinte qui apparaît | 2,4 s |
+| `-mist`, `-leaf` | brume qui dérive, feuilles d'érable qui tombent | 14 s et 11 s |
+
+Les réactions tournent en boucle dans ces fichiers. Pour les jouer une seule fois dans l'app, surcharger `animation-iteration-count: 1` sur les classes `-hop`, `-sparkle`, `-stamp` et `-ink`.
+
+## Dans l'appli
+
+`src/components/Art.jsx` charge chaque fichier à la demande et l'insère en ligne pour que ses animations tournent. `<Art name="kon-correct" once />` joue une seule fois les gestes d'une réaction.

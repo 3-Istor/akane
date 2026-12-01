@@ -3,6 +3,8 @@ import { getMe, getStats, startSession } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
+import Omikuji from '../components/Omikuji.jsx'
+import Shrine from '../components/Shrine.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
@@ -101,12 +103,8 @@ export default function Home() {
 
   return (
     <main className="home">
-      <header className="home__head">
-        <span lang="ja" className="home__brand" aria-hidden="true">
-          茜
-        </span>
-        <h1 className="home__hello">{me ? `Bonjour ${me.display_name}` : 'Bonjour'}</h1>
-      </header>
+      <h1 className="visually-hidden">{me ? `Bonjour ${me.display_name}` : 'Bonjour'}</h1>
+      <Shrine name={me?.display_name} />
 
       <Banner
         action={
@@ -147,6 +145,8 @@ export default function Home() {
           {session?.completed_today ? "Faite pour aujourd'hui" : 'Session du jour'}
         </Button>
       )}
+
+      {session?.completed_today && <Omikuji />}
 
       {stats && (
         <section className="card home__progress" aria-label="Ta semaine">

@@ -1,0 +1,79 @@
+.kon-trail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kon-trail__path {
+  position: relative;
+  height: 38px;
+  margin-right: 34px;
+}
+
+.kon-trail__kon {
+  position: absolute;
+  bottom: -2px;
+  width: 40px;
+  height: 36px;
+  transition: left 420ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+
+.kon-trail__move {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.kon-trail__move--good {
+  animation: kon-trail-hop 520ms ease-out;
+}
+
+.kon-trail__move--again {
+  animation: kon-trail-tilt 700ms ease-in-out;
+}
+
+.kon-trail__torii {
+  position: absolute;
+  right: -34px;
+  bottom: 0;
+  width: 30px;
+  height: 28px;
+}
+
+@keyframes kon-trail-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+  60% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes kon-trail-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30%,
+  70% {
+    transform: rotate(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kon-trail__kon {
+    transition: none;
+  }
+  .kon-trail__kon--good,
+  .kon-trail__move--again {
+    animation: none;
+  }
+}

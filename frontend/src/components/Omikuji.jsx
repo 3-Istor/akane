@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import { dayKey, omikujiFor } from '../lib/universe.js'
+import './Omikuji.css'
+
+// The daily omikuji, a fortune slip drawn at the shrine once the session is done.
+// The draw is the same all day; whether it was opened is remembered on this device only.
+const KEY = 'akane.omikuji'
+
+function readDrawn(today) {
+  try {
+    return window.localStorage.getItem(KEY) === today
+  } catch {
+    return false
+  }
+}
+
+function saveDrawn(today) {
+  try {
+    window.localStorage.setItem(KEY, today)
+  } catch {
+    // Private mode: the slip stays open until the page is reloaded.
+  }
+}
+
+export default function Omikuji() {
+  const today = dayKey()
+  const [drawn, setDrawn] = useState(() => readDrawn(today))
+  const [fresh, setFresh] = useState(false)
+  const [showReading, setShowReading] = useState(false)
+  const { fortune, item } = omikujiFor(today)
+
+  const draw = () => {
+    saveDrawn(today)
+    setDrawn(true)
+    setFresh(true)
+  }
+
+  if (!drawn) {
+    return (
+      <section className="card omikuji omikuji--closed" aria-labelledby="omikuji-title">
+        <span className="omikuji__box" aria-hidden="true">
+          <span lang="ja">御神籤</span>
+        </span>
+        <div className="omikuji__invite">
+          <h2 id="omikuji-title" className="omikuji__title">
+            L'omikuji du jour
+          </h2>
+          <p className="omikuji__text">Séance faite : Kon t'offre un tirage au sanctuaire.</p>
+          <button type="button" className="btn btn--primary btn--sm" onClick={draw}>
+            <span>Tirer</span>
+          </button>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className={`omikuji omikuji--open${fresh ? ' omikuji--fresh' : ''}`} aria-labelledby="omikuji-rank">
+      <div className="omikuji__slip">
+        <p className="omikuji__rank" id="omikuji-rank">
+          <span lang="ja" className="omikuji__rank-jp">
+            {fortune.rank}
+          </span>
+          <span className="omikuji__rank-fr">{fortune.rankFr}</span>
+        </p>
+        <div className="omikuji__body">
+          <p lang="ja" className="omikuji__jp">
+            {fortune.jp}
+          </p>
+          {showReading ? (
+            <p lang="ja" className="omikuji__reading">
+              {fortune.reading}
+            </p>
+          ) : (
+            <button type="button" className="omikuji__show" onClick={() => setShowReading(true)}>
+              Voir la lecture
+            </button>
+          )}
+          <p className="omikuji__fr">{fortune.fr}</p>
+          <p className="omikuji__item">
+            <span className="omikuji__item-label">ラッキーアイテム</span>{' '}
+            <span lang="ja">{item.jp}</span>
+            {item.reading !== item.jp && (
+              <span lang="ja" className="omikuji__item-reading">
+                {' '}
+                {item.reading}
+              </span>
+            )}{' '}
+            · {item.fr}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}

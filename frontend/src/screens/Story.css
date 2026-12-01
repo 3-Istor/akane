@@ -350,3 +350,13 @@ body.paper-ground {
   font-size: 15px;
   font-weight: 700;
 }
+
+.story__done-head {
+  display: flex;
+  justify-content: center;
+}
+
+.story__teller {
+  width: 120px;
+  height: 138px;
+}

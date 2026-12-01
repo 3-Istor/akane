@@ -1,3 +1,4 @@
+import Art from './components/Art.jsx'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
@@ -10,6 +11,7 @@ import Story from './screens/Story.jsx'
 function NotFound() {
   return (
     <main className="not-found">
+      <Art name="kon-again" className="not-found__kon" decorative />
       <h1>Page introuvable</h1>
       <p className="muted">Cette page n'existe pas, ou plus.</p>
       <a href="#/" className="link-action">

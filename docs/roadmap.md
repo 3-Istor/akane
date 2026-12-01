@@ -17,7 +17,7 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 
 - [x] v0.1.2 : coups d'œil (furigana au survol ou au premier toucher, traduction au clic), mots proposés en fin d'histoire, « Je reconnais » au placement
 - [ ] v0.2 : cartes de lecture tapées (kana), pièges repérés à partir de deux erreurs identiques ou d'une confusion répétée (`docs/superpowers/specs/2026-12-01-v02-cartes-lecture.md`)
-- [ ] v0.1.3 : Kon et ses réactions, décor du matin sur l'accueil (direction artistique v2)
+- [ ] v0.3 : l'univers (direction artistique v2 dans toute l'appli) : sanctuaire selon l'heure sur l'accueil, anecdotes de Kon, semaine en lanternes, omikuji du jour, Kon sur le chemin de la session, conteurs des histoires, compagnons à rencontrer (`docs/superpowers/specs/2026-12-01-v03-univers.md`)
 - [ ] v0.2.1 : exercices de choix entre deux mots confondus
 
 ## Tranche 2 : voix
@@ -48,7 +48,10 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 
 ## Tranche 6 : univers
 
-- [ ] Personnages originaux, petite histoire qui avance avec la progression, thèmes visuels supplémentaires
+- [x] Personnages originaux et réactions de Kon (v0.3)
+- [ ] Autres décors (cuisine de la grand-mère, atelier d'Edo, salon de thé) pour les histoires et les jours à thème
+- [ ] Saisons du sanctuaire (neige en hiver, cerisiers au printemps)
+- [ ] Petite histoire qui avance avec la progression
 
 ## Tranche 7 : amis
 

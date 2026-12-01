@@ -193,3 +193,21 @@
   font-weight: 800;
   letter-spacing: 0.06em;
 }
+
+.pitfalls__kon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pitfalls__kon .art {
+  flex-shrink: 0;
+  width: 92px;
+  height: 106px;
+}
+
+.pitfalls__empty-kon {
+  width: 130px;
+  height: 150px;
+  margin-bottom: var(--space-3);
+}

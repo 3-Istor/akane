@@ -1,0 +1,159 @@
+.shrine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.shrine__stage {
+  position: relative;
+  display: block;
+  width: calc(100% - 6px);
+  aspect-ratio: 960 / 720;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background: #f3dcc0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.shrine--nuit .shrine__stage {
+  background: #16203a;
+}
+
+.shrine__stage:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--outline);
+}
+
+.shrine__stage:focus-visible {
+  outline: 3px solid var(--vermilion-light);
+  outline-offset: 3px;
+}
+
+.shrine__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.shrine__greeting {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 4px 10px 5px;
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--outline);
+}
+
+.shrine__greeting-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.shrine__greeting-fr {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Kon calls out from the steps */
+.shrine__call {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  padding: 4px 10px;
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 14px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 18px;
+  animation: shrine-call 1.4s ease-out forwards;
+}
+
+.shrine__call::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--warm-white);
+  border-right: var(--border);
+  border-bottom: var(--border);
+  transform: rotate(45deg);
+}
+
+@keyframes shrine-call {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  25% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* An ema, the wooden votive plaque, holds the anecdote */
+.shrine__fact {
+  position: relative;
+  margin-right: 6px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: #e9c98f;
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px 6px 12px 12px;
+  box-shadow: var(--shadow-button);
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  font-size: 15px;
+  line-height: 1.55;
+  animation: shrine-fact 240ms ease-out;
+}
+
+.shrine__fact-kicker {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e3a22;
+}
+
+@keyframes shrine-fact {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shrine__call,
+  .shrine__fact {
+    animation: none;
+  }
+  .shrine__call {
+    opacity: 1;
+  }
+}

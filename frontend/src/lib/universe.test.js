@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest'
+import {
+  COMPANIONS,
+  FACTS,
+  FORTUNES,
+  GREETINGS,
+  companionForTheme,
+  companionsMet,
+  daypart,
+  dayKey,
+  nextFact,
+  omikujiFor,
+} from './universe.js'
+
+const at = (h, m = 0) => new Date(2026, 11, 1, h, m)
+
+describe('daypart', () => {
+  it.each([
+    [4, 59, 'nuit'],
+    [5, 0, 'matin'],
+    [10, 59, 'matin'],
+    [11, 0, 'jour'],
+    [16, 59, 'jour'],
+    [17, 0, 'soir'],
+    [19, 59, 'soir'],
+    [20, 0, 'nuit'],
+    [0, 0, 'nuit'],
+  ])('%i:%i is %s', (h, m, part) => {
+    expect(daypart(at(h, m))).toBe(part)
+  })
+
+  it('has a greeting for every part', () => {
+    for (const part of ['matin', 'jour', 'soir', 'nuit']) expect(GREETINGS[part].jp).toBeTruthy()
+  })
+})
+
+describe('facts', () => {
+  it('wraps round', () => {
+    expect(nextFact(0)).toBe(1)
+    expect(nextFact(FACTS.length - 1)).toBe(0)
+  })
+
+  it('never uses an em dash', () => {
+    for (const f of FACTS) expect(f).not.toMatch(/—/)
+  })
+})
+
+describe('omikuji', () => {
+  it('is the same all day and stable', () => {
+    expect(omikujiFor('2026-12-01')).toEqual(omikujiFor('2026-12-01'))
+  })
+
+  it('varies across days', () => {
+    const ranks = new Set()
+    for (let d = 1; d <= 28; d++) ranks.add(omikujiFor(`2026-02-${String(d).padStart(2, '0')}`).fortune.jp)
+    expect(ranks.size).toBeGreaterThan(5)
+  })
+
+  it('always gives a fortune and an item', () => {
+    for (let d = 1; d <= 60; d++) {
+      const { fortune, item } = omikujiFor(`k${d}`)
+      expect(FORTUNES).toContain(fortune)
+      expect(item.jp).toBeTruthy()
+    }
+  })
+
+  it('never draws bad luck', () => {
+    for (const f of FORTUNES) expect(f.rank).not.toMatch(/凶/)
+  })
+
+  it('formats the local day', () => {
+    expect(dayKey(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05')
+  })
+})
+
+describe('companions', () => {
+  it('maps themes to their storyteller', () => {
+    expect(companionForTheme('cuisine').id).toBe('obaachan')
+    expect(companionForTheme('thé').id).toBe('yuki')
+    expect(companionForTheme('histoire').id).toBe('gensan')
+    expect(companionForTheme('quotidien').id).toBe('ken')
+    expect(companionForTheme('inconnu').id).toBe('ken')
+  })
+
+  it('meets Kon at once and the others through read stories', () => {
+    const met = companionsMet([
+      { theme: 'cuisine', read: true },
+      { theme: 'thé', read: false },
+    ])
+    expect(met.filter((c) => c.met).map((c) => c.id)).toEqual(['kon', 'obaachan'])
+    expect(companionsMet().filter((c) => c.met)).toHaveLength(1)
+    expect(met).toHaveLength(COMPANIONS.length)
+  })
+})

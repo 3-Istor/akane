@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getPitfalls, reviewPitfallsNow } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
+import Art from '../components/Art.jsx'
 import Icon from '../components/Icon.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { markShared, pitfallCount, pitfallSlugs, sharedKanji } from '../lib/pitfalls.js'
@@ -169,13 +170,20 @@ export default function Pitfalls() {
 
       {data && pitfallCount(data) === 0 && (
         <p className="pitfalls__empty">
+          <Art name="kon-done" className="pitfalls__empty-kon" decorative />
           Aucun piège pour l'instant. Ils apparaissent quand une même erreur revient au moins deux fois.
         </p>
       )}
 
       {data && pitfallCount(data) > 0 && (
         <>
-          <p className="pitfalls__intro">Les erreurs qui reviennent. Une faute isolée ne compte pas.</p>
+          <div className="pitfalls__kon">
+            <Art name="kon-again" decorative />
+            <p className="pitfalls__intro">
+              Les erreurs qui reviennent. Une faute isolée ne compte pas. Kon les a notées pour qu'on les travaille
+              ensemble.
+            </p>
+          </div>
 
           {confusions.length > 0 && (
             <section className="pitfalls__section" aria-labelledby="confusions-title">

@@ -1,0 +1,20 @@
+.art {
+  display: block;
+  line-height: 0;
+}
+
+.art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* One-shot reactions: the moves play once, then the character rests. Breathing keeps looping. */
+.art--once [class$='-hop'],
+.art--once [class$='-sparkle'],
+.art--once [class$='-stamp'],
+.art--once [class$='-ink'],
+.art--once [class$='-tilt'] {
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards;
+}

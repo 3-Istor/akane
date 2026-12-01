@@ -68,6 +68,50 @@
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+/* The companion who tells the story, peeking from the right of the card */
+.stories__item {
+  padding-right: 104px;
+  overflow: hidden;
+}
+
+.stories__teller {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  width: 96px;
+  height: 112px;
+}
+
+.stories__teller::before {
+  content: '';
+  position: absolute;
+  inset: 18px 4px 6px 10px;
+  border-radius: 50%;
+  background: var(--teller-sun, #f3c9a4);
+}
+
+.stories__teller .art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stories__teller--yuki {
+  --teller-sun: #cfe0c0;
+}
+
+.stories__teller--gensan {
+  --teller-sun: #c9cfe0;
+}
+
+.stories__teller--obaachan {
+  --teller-sun: #f0d29a;
+}
+
+.stories__item--read .stories__teller {
+  opacity: 0.85;
+}
+
 .stories__item:active {
   transform: translate(3px, 3px);
   box-shadow: 3px 3px 0 var(--outline);
