@@ -108,7 +108,7 @@ readinessProbe:
   failureThreshold: 3
 
 offhours:
-  enabled: false
+  enabled: true
   sleepAt: "0 1 * * *"
-  wakeAt: "0 7 * * *"
+  wakeAt: "0 6 * * *"
   timezone: "Europe/Paris"
