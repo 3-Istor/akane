@@ -8,7 +8,9 @@ forgiving weekly goal of 5 days out of 7. The UI is in French.
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
 `backend/content/`), has no streak, no points and no leaderboard, and has no audio yet. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
-is done, and companions met through the stories.
+is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
+bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
+the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 Live at https://akane-akane.3istor.com, behind the company login.
 
 - Tickets: none yet

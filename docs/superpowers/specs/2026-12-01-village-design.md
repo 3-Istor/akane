@@ -32,12 +32,12 @@ Les inscriptions sont ouvertes : des amis de Brian vont apprendre avec lui. Chac
 - **Personnalisation**, en couches au-dessus du personnage :
   - couleur du foulard ou bandana : 8 teintes japonaises (vermillon, indigo, matcha, sakura, kaki, glycine, encre, or) ;
   - un accessoire parmi une douzaine (hachimaki, chapeau de paille, bonnet d'hiver, fleur de cerisier, éventail, ombrelle, lunettes rondes, couronne de feuilles d'érable, masque de kitsune, lanterne, tasse de thé, bol de ramen) ;
-  - un fond parmi les scènes : sanctuaire des quatre saisons, cuisine, Fuji, feux d'artifice, salon de thé, atelier d'Edo.
+  - un fond parmi les scènes : le sanctuaire (selon la saison et l'heure, ou une saison fixée, ou la nuit) et la cuisine. Fuji, feux d'artifice, salon de thé et atelier d'Edo viendront avec leurs décors.
 - Une partie est ouverte d'emblée. Le reste se débloque avec les succès (« Débloqué par : 100 mots solides »).
 
 ### 2. Succès (実績)
 
-Une trentaine de succès, tous calculés par le serveur à partir des données qui existent déjà, chacun avec un sceau (hanko) dessiné :
+26 succès, tous calculés par le serveur à partir des données qui existent déjà, chacun avec un sceau (hanko) dessiné :
 - **premiers pas** : première séance, première histoire lue, test de placement fait ;
 - **mots solides** : 10, 50, 100, 250, 500, 1 000 ;
 - **lectures solides** : 10, 50, 100 ;
