@@ -64,3 +64,13 @@ export function chartSummary(perDay) {
   const totalText = `${total} ${total > 1 ? 'révisions' : 'révision'}`
   return `Révisions par jour du ${first} au ${last} : ${list}. ${totalText} en tout, ${today.reviews} aujourd'hui.`
 }
+
+// stats -> {reading, meaning, top} for "Ce que tu cherches", or null when nothing was looked up in 30 days
+// (or the server does not send the figures yet). top: the 5 most looked-up words.
+export function lookupSummary(stats) {
+  const reading = Math.max(0, Number(stats?.lookups_30d?.reading) || 0)
+  const meaning = Math.max(0, Number(stats?.lookups_30d?.meaning) || 0)
+  if (reading === 0 && meaning === 0) return null
+  const top = Array.isArray(stats?.top_lookups) ? stats.top_lookups.slice(0, 5) : []
+  return { reading, meaning, top }
+}

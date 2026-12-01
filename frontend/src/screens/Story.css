@@ -226,21 +226,71 @@ body.paper-ground {
   border-top: 2px dashed var(--ink-muted);
 }
 
-.story__check {
+.story__none {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* Looked-up words to add */
+.story__words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.story__words-title {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.story__word {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   min-height: var(--touch-min);
+  padding: var(--space-1) 0;
   cursor: pointer;
-  font-size: 15px;
 }
 
-.story__check input {
+.story__word input {
   width: 24px;
   height: 24px;
   margin: 0;
   flex-shrink: 0;
   accent-color: var(--vermilion);
+}
+
+.story__word-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.story__word-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.story__word-reading {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.story__word-gloss {
+  font-size: 15px;
+  color: var(--ink-soft);
 }
 
 .story__done {

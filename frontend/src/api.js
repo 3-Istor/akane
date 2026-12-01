@@ -63,18 +63,34 @@ export const completeSession = () => request('POST', '/session/complete')
 // -> {items: [{slug, jp, reading}]}
 export const getPlacement = () => request('GET', '/placement')
 
-// -> {known_count}
-export const postPlacement = (known, unknown) => request('POST', '/placement', { known, unknown })
+// -> {known_count, recognized_count}
+export const postPlacement = (known, unknown, recognized = []) =>
+  request('POST', '/placement', { known, unknown, recognized })
 
 // -> [{slug, title_jp, title_fr, theme, level, read}]
 export const listStories = () => request('GET', '/stories')
 
-// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?}], translation_fr, word_slugs, ...}
+// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?, s?}], translation_fr, word_slugs, ...}
 export const getStory = (slug) => request('GET', `/stories/${encodeURIComponent(slug)}`)
 
-// -> {added}
-export const finishStory = (slug, addWords) =>
-  request('POST', `/stories/${encodeURIComponent(slug)}/finish`, { add_words: addWords })
+// wordSlugs: only these words are added (those without a card yet); omitted -> every word of the story. -> {added}
+export const finishStory = (slug, addWords, wordSlugs) =>
+  request('POST', `/stories/${encodeURIComponent(slug)}/finish`, {
+    add_words: addWords,
+    ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
+  })
 
-// -> {solid, learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}]}
+// -> {solid, learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
+//     lookups_30d: {reading, meaning}, top_lookups: [{slug, jp, reading, meaning_fr, count}]}
 export const getStats = () => request('GET', '/stats')
+
+// body {kind: 'reading'|'meaning', item_slug?, story_slug?, segment_index?} -> 204
+export const postLookup = (body) => request('POST', '/lookups', body)
+
+// Fire-and-forget lookup log: never blocks the screen, failures are ignored except an expired session,
+// which is handed to onExpired (the screen's usual "Connexion expirée" path).
+export function logLookup(body, onExpired) {
+  postLookup(body).catch((error) => {
+    if (error?.status === 401) onExpired?.()
+  })
+}
