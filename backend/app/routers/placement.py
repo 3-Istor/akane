@@ -27,6 +27,5 @@ def post_placement(
     now: datetime = Depends(get_now),
 ):
     known, recognized = service.submit_placement(db, user, body.known, now, body.recognized)
-    return PlacementResult(
-        known_count=known, recognized_count=recognized, unlocked=achievements.unlock(db, user, now)
-    )
+    unlocked = achievements.unlock(db, user, now, achievements.ON_PLACEMENT)
+    return PlacementResult(known_count=known, recognized_count=recognized, unlocked=unlocked)

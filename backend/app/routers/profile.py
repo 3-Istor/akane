@@ -21,7 +21,7 @@ def get_profile(
     now: datetime = Depends(get_now),
 ):
     # Catch up on past progress so cosmetics are already unlocked when the profile opens.
-    achievements.unlock(db, user, now)
+    achievements.unlock(db, user, now, achievements.ON_CATCH_UP)
     return service.get_profile(db, user)
 
 
@@ -32,10 +32,14 @@ def put_profile(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
+    # Same catch-up as GET: a cosmetic earned by past progress can be chosen at once.
+    achievements.unlock(db, user, now, achievements.ON_CATCH_UP)
     try:
         return service.save_profile(db, user, body, now)
     except service.CosmeticRefused as e:
         raise HTTPException(status_code=422, detail=str(e))
+    except service.ProfileConflict:
+        raise HTTPException(status_code=409, detail="Conflict, retry")
 
 
 @router.get("/achievements", response_model=AchievementsOut)
@@ -45,5 +49,5 @@ def list_achievements(
     now: datetime = Depends(get_now),
 ):
     # Catch up on past progress (moments need a session completion, so never here).
-    unlocked = achievements.unlock(db, user, now)
+    unlocked = achievements.unlock(db, user, now, achievements.ON_CATCH_UP)
     return AchievementsOut(achievements=achievements.list_achievements(db, user), unlocked=unlocked)

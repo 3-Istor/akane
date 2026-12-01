@@ -166,13 +166,21 @@ def _stories(db: Session, user: User, reads: int) -> set[str]:
     return met
 
 
-def _pitfall_vanquished(db: Session, user: User, now: datetime) -> set[str]:
-    """A word that was once a pitfall, is not one any more (pitfalls.py rules),
-    and whose latest typed answer is correct."""
-    ever = pitfalls.pitfall_item_ids(db, user, None)
-    if not ever:
+# Without a word to look at, "was a pitfall" is read over two pitfall windows:
+# a word stops being one when its errors leave the current window.
+PITFALL_LOOKBACK_DAYS = 2 * pitfalls.WINDOW_DAYS
+
+
+def _pitfall_vanquished(db: Session, user: User, now: datetime, item_ids: set[int] | None) -> set[str]:
+    """A word that was a pitfall, is not one any more (pitfalls.py rules), and
+    whose latest typed answer is correct. `item_ids`: only these words (the one
+    just answered); otherwise every word answered in the last two windows."""
+    since = None if item_ids is not None else now - timedelta(days=PITFALL_LOOKBACK_DAYS)
+    was = pitfalls.pitfall_item_ids(db, user, since, item_ids)
+    if not was:
         return set()
-    candidates = ever - pitfalls.pitfall_item_ids(db, user, now - timedelta(days=pitfalls.WINDOW_DAYS))
+    now_window = now - timedelta(days=pitfalls.WINDOW_DAYS)
+    candidates = was - pitfalls.pitfall_item_ids(db, user, now_window, was)
     if not candidates:
         return set()
     latest: dict[int, str] = {}
@@ -199,51 +207,91 @@ def _moments(session_at: datetime) -> set[str]:
     return met
 
 
-def evaluate(db: Session, user: User, now: datetime, session_at: datetime | None = None) -> list[str]:
-    """Insert the achievements now met and not yet unlocked; return their keys
-    in catalogue order. `session_at` is the moment of a session completion: the
-    "moments" group is only evaluated then."""
-    have = unlocked_keys(db, user)
-    missing = {a["group"] for a in CATALOG if a["key"] not in have}
-    if not missing:
-        return []
+GROUPS = list(dict.fromkeys(a["group"] for a in CATALOG))
+# What each action can change. Moments need a session completion.
+ON_REVIEW = {"mots", "lectures"}
+ON_TYPED_REVIEW = ON_REVIEW | {"pieges"}
+ON_COMPLETE = {"premiers-pas", "semaines", "moments"}
+ON_STORY = {"premiers-pas", "histoires"}
+ON_PLACEMENT = {"premiers-pas"}
+ON_CATCH_UP = set(GROUPS) - {"moments"}
+
+
+def _met(db: Session, user: User, now: datetime, groups: set[str], session_at, item_ids) -> set[str]:
     met: set[str] = set()
     reads = None
-    if missing & {"premiers-pas", "histoires"}:
+    if groups & {"premiers-pas", "histoires"}:
         reads = db.scalar(select(func.count(StoryRead.id)).where(StoryRead.user_id == user.id)) or 0
-    if "premiers-pas" in missing:
-        met |= _first_steps(db, user, reads)
-    if "mots" in missing:
-        met |= _words(db, user)
-    if "lectures" in missing:
-        met |= _readings(db, user)
-    if "semaines" in missing:
-        met |= _weeks(db, user)
-    if "histoires" in missing:
-        met |= _stories(db, user, reads)
-    if "pieges" in missing:
-        met |= _pitfall_vanquished(db, user, now)
-    if "moments" in missing and session_at is not None:
-        met |= _moments(session_at)
+    checks = {
+        "premiers-pas": lambda: _first_steps(db, user, reads),
+        "mots": lambda: _words(db, user),
+        "lectures": lambda: _readings(db, user),
+        "semaines": lambda: _weeks(db, user),
+        "histoires": lambda: _stories(db, user, reads),
+        "pieges": lambda: _pitfall_vanquished(db, user, now, item_ids),
+        "moments": lambda: _moments(session_at) if session_at is not None else set(),
+    }
+    for group in GROUPS:
+        if group not in groups:
+            continue
+        try:
+            met |= checks[group]()
+        except Exception:
+            logger.exception("achievement group evaluation failed")
+            db.rollback()
+    return met
+
+
+def evaluate(
+    db: Session,
+    user: User,
+    now: datetime,
+    groups: set[str] | None = None,
+    session_at: datetime | None = None,
+    item_ids: set[int] | None = None,
+) -> list[str]:
+    """Insert the achievements now met and not yet unlocked; return their keys
+    in catalogue order. Only `groups` are computed (all when None), and only
+    those that still hold a locked achievement. `session_at` is the moment of
+    a session completion: moments are only met then. `item_ids` limits the
+    pitfall check to the words just answered."""
+    have = unlocked_keys(db, user)
+    missing = {a["group"] for a in CATALOG if a["key"] not in have}
+    if groups is not None:
+        missing &= groups
+    if not missing:
+        return []
+    met = _met(db, user, now, missing, session_at, item_ids)
 
     new = []
     for a in CATALOG:
         key = a["key"]
-        if key in met and key not in have:
-            db.add(Achievement(user_id=user.id, key=key, unlocked_at=now))
-            try:
-                db.commit()
-                new.append(key)
-            except IntegrityError:
-                db.rollback()  # a concurrent request unlocked it first
+        if key not in met or key in have:
+            continue
+        db.add(Achievement(user_id=user.id, key=key, unlocked_at=now))
+        try:
+            db.commit()
+            new.append(key)
+        except IntegrityError:
+            db.rollback()  # a concurrent request unlocked it first
+        except Exception:
+            db.rollback()  # keep the keys already committed, try the next ones
+            logger.exception("achievement insert failed")
     return new
 
 
-def unlock(db: Session, user: User, now: datetime, session_at: datetime | None = None) -> list[AchievementBrief]:
+def unlock(
+    db: Session,
+    user: User,
+    now: datetime,
+    groups: set[str] | None = None,
+    session_at: datetime | None = None,
+    item_ids: set[int] | None = None,
+) -> list[AchievementBrief]:
     """Evaluate after a learning action has been saved. Never fails the action:
     an error is logged and nothing is reported as unlocked."""
     try:
-        return [brief(k) for k in evaluate(db, user, now, session_at)]
+        return [brief(k) for k in evaluate(db, user, now, groups, session_at, item_ids)]
     except Exception:
         logger.exception("achievement evaluation failed")
         db.rollback()

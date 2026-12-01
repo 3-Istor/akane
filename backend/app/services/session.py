@@ -217,7 +217,12 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
         solid_count=solid_count(db, user),
         verdict=verdict,
     )
-    out.unlocked = achievements.unlock(db, user, now)
+    if verdict is None:
+        out.unlocked = achievements.unlock(db, user, now, achievements.ON_REVIEW)
+    else:
+        out.unlocked = achievements.unlock(
+            db, user, now, achievements.ON_TYPED_REVIEW, item_ids={card.item_id}
+        )
     return out
 
 
@@ -234,13 +239,18 @@ def week_out(db: Session, user: User, now: datetime) -> WeekOut:
 
 def complete_session(db: Session, user: User, now: datetime) -> WeekOut:
     today = days.today(now)
+    first_today = False
     if not completed_on(db, user, today):
         db.add(DayLog(user_id=user.id, day=today, completed_at=now))
         try:
             db.commit()
+            first_today = True
         except IntegrityError:
             db.rollback()  # concurrent completion: already recorded
-    unlocked = achievements.unlock(db, user, now, session_at=now)
+    # Moments count for the completion that recorded the day, not for a repeat.
+    unlocked = achievements.unlock(
+        db, user, now, achievements.ON_COMPLETE, session_at=now if first_today else None
+    )
     week = week_out(db, user, now)
     week.unlocked = unlocked
     return week

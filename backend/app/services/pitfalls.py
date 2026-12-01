@@ -16,12 +16,16 @@ def _item(item: Item) -> PitfallItem:
     return PitfallItem.model_validate(item, from_attributes=True)
 
 
-def _base(user: User, since: datetime | None) -> tuple:
+def _base(user: User, since: datetime | None, item_ids: set[int] | None = None) -> tuple:
     where = (
         AnswerLog.user_id == user.id,
         AnswerLog.verdict == kana.WRONG,  # "close" answers never count
     )
-    return where if since is None else (*where, AnswerLog.created_at >= since)
+    if since is not None:
+        where = (*where, AnswerLog.created_at >= since)
+    if item_ids is not None:
+        where = (*where, AnswerLog.item_id.in_(item_ids))
+    return where
 
 
 def _repeated_rows(db: Session, base: tuple) -> list:
@@ -58,11 +62,13 @@ def _confusion_rows(db: Session, base: tuple) -> list:
     return [tuple(p[:4]) for p in pairs.values() if p[2] >= MIN_COUNT]
 
 
-def pitfall_item_ids(db: Session, user: User, since: datetime | None) -> set[int]:
+def pitfall_item_ids(
+    db: Session, user: User, since: datetime | None, item_ids: set[int] | None = None
+) -> set[int]:
     """Items that are pitfalls by the rules of `pitfalls` over answers given
     since `since` (all answers when None): repeated errors, and both words of
-    a confusion."""
-    base = _base(user, since)
+    a confusion. With `item_ids`, only answers to those items are read."""
+    base = _base(user, since, item_ids)
     ids = {r[0] for r in _repeated_rows(db, base)}
     for i, o, _, _ in _confusion_rows(db, base):
         ids |= {i, o}

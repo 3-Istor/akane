@@ -129,7 +129,8 @@ def finish_story(
                 added += 1
         try:
             db.commit()
-            return FinishOut(added=added, unlocked=achievements.unlock(db, user, now))
+            unlocked = achievements.unlock(db, user, now, achievements.ON_STORY)
+            return FinishOut(added=added, unlocked=unlocked)
         except IntegrityError:
             db.rollback()  # concurrent request won: retry against fresh state
     return FinishOut(added=0)

@@ -431,3 +431,99 @@ def test_get_profile_catches_up_so_cosmetics_are_unlocked(client, db):
     assert acc["megane"]["unlocked"]
     assert db.query(Achievement).filter_by(user_id=u.id, key="solides-10").count() == 1
     assert client.get("/api/achievements").json()["unlocked"] == []
+
+
+def test_put_catches_up_before_checking_unlocks(client, db):
+    u = user(client, db)
+    solid_cards(db, u, make_items(db, 10))  # meets solides-10 (megane), no achievement row yet
+    r = client.put("/api/profile", json={"character": "kon", "bandana": "vermillon",
+                                         "accessory": "megane", "background": "sanctuaire"})
+    assert r.status_code == 200, r.text
+    assert r.json()["accessory"] == "megane"
+
+
+def test_put_answers_409_when_the_save_keeps_failing(client, db, monkeypatch):
+    from sqlalchemy.exc import IntegrityError
+
+    u = user(client, db)
+
+    def conflict():
+        raise IntegrityError("insert", {}, Exception("race"))
+
+    monkeypatch.setattr(db, "commit", conflict)
+    r = client.put("/api/profile", json={"character": "ken", "bandana": "vermillon",
+                                         "accessory": None, "background": "sanctuaire"})
+    assert r.status_code == 409
+    assert r.json() == {"detail": "Conflict, retry"}
+    monkeypatch.undo()
+    db.rollback()
+    assert db.get(Profile, u.id) is None
+
+
+def test_plain_meaning_review_skips_the_pitfall_check(client, db, monkeypatch):
+    u = user(client, db)
+    items = make_items(db, 2)
+    meaning = srs.new_card(u.id, items[0].id, NOW, kind="meaning")
+    reading = srs.new_card(u.id, items[1].id, NOW, kind="reading")
+    db.add_all([meaning, reading])
+    db.commit()
+    calls = []
+    monkeypatch.setattr(achievements, "_pitfall_vanquished", lambda *a: calls.append(a[3]) or set())
+    assert client.post("/api/reviews", json={"card_id": meaning.id, "rating": 3}).status_code == 200
+    assert calls == []
+    client.post("/api/reviews", json={"card_id": reading.id, "rating": 3, "typed": "ご"})
+    assert calls == [{items[1].id}]
+
+
+@pytest.mark.parametrize("method, path, body, groups", [
+    ("post", "/api/session/complete", None, {"premiers-pas", "semaines", "moments"}),
+    ("post", "/api/stories/s0/finish", {}, {"premiers-pas", "histoires"}),
+    ("post", "/api/placement", {"known": []}, {"premiers-pas"}),
+    ("get", "/api/achievements", None, set(achievements.GROUPS) - {"moments"}),
+    ("get", "/api/profile", None, set(achievements.GROUPS) - {"moments"}),
+])
+def test_each_action_evaluates_only_its_groups(client, db, monkeypatch, method, path, body, groups):
+    add_stories(db, ["thé"])
+    user(client, db)
+    seen = []
+    real = achievements._met
+    monkeypatch.setattr(
+        achievements, "_met", lambda db, user, now, g, *a: seen.append(g) or real(db, user, now, g, *a)
+    )
+    r = client.get(path) if method == "get" else client.post(path, json=body)
+    assert r.status_code == 200
+    assert seen == [groups]
+
+
+def test_moments_only_on_the_first_completion_of_the_day(client, db):
+    user(client, db)
+    set_now(datetime(2026, 6, 10, 10, 0, tzinfo=timezone.utc))  # 12:00 in Paris
+    assert keys(client.post("/api/session/complete").json()) == ["premiere-seance"]
+    set_now(datetime(2026, 6, 10, 20, 30, tzinfo=timezone.utc))  # 22:30 the same Paris day
+    assert keys(client.post("/api/session/complete").json()) == []
+    set_now(datetime(2026, 6, 11, 20, 30, tzinfo=timezone.utc))  # next day, first completion
+    assert keys(client.post("/api/session/complete").json()) == ["oiseau-de-nuit"]
+
+
+def test_evaluate_keeps_keys_committed_before_a_failure(db, monkeypatch):
+    u = User(sub="k", display_name="K")
+    db.add(u)
+    db.commit()
+    db.add(DayLog(user_id=u.id, day=NOW.date()))
+    db.commit()
+    real_commit = db.commit
+    state = {"n": 0}
+
+    def flaky():
+        state["n"] += 1
+        if state["n"] == 2:
+            raise RuntimeError("db hiccup")
+        real_commit()
+
+    monkeypatch.setattr(db, "commit", flaky)
+    early = datetime(2026, 12, 2, 6, 30, tzinfo=timezone.utc)  # 07:30 in Paris
+    got = achievements.evaluate(db, u, NOW, {"premiers-pas", "moments"}, session_at=early)
+    # premiere-seance commits, leve-tot fails, neige still commits.
+    assert got == ["premiere-seance", "neige"]
+    monkeypatch.undo()
+    assert {a.key for a in db.query(Achievement).filter_by(user_id=u.id)} == {"premiere-seance", "neige"}

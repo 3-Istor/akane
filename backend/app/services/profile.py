@@ -16,6 +16,10 @@ class CosmeticRefused(Exception):
     """An unknown or locked cosmetic id."""
 
 
+class ProfileConflict(Exception):
+    """Concurrent writes kept the profile from being saved."""
+
+
 def _catalog(unlocked: set[str]) -> CatalogOut:
     def items(kind: str) -> list[dict]:
         return [
@@ -59,7 +63,8 @@ def _check(body: ProfileIn, unlocked: set[str]) -> None:
 
 
 def save_profile(db: Session, user: User, body: ProfileIn, now: datetime) -> ProfileOut:
-    """Raises CosmeticRefused before anything is written."""
+    """Raises CosmeticRefused before anything is written, ProfileConflict when
+    concurrent writes kept it from being saved."""
     _check(body, achievements.unlocked_keys(db, user))
     for _ in range(2):
         p = db.get(Profile, user.id)
@@ -73,7 +78,7 @@ def save_profile(db: Session, user: User, body: ProfileIn, now: datetime) -> Pro
         p.updated_at = now
         try:
             db.commit()
-            break
+            return get_profile(db, user)
         except IntegrityError:
             db.rollback()  # a concurrent request created the row: update it instead
-    return get_profile(db, user)
+    raise ProfileConflict(user.id)
