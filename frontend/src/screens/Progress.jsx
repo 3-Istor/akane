@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { getMe, getPitfalls, getStats, updateSettings } from '../api.js'
+import { getMe, getPitfalls, getStats, listStories, updateSettings } from '../api.js'
+import Companions from '../components/Companions.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -224,6 +225,7 @@ export default function Progress() {
   const [attempt, setAttempt] = useState(0)
   const [pitfalls, setPitfalls] = useState(0)
   const [me, setMe] = useState(null)
+  const [stories, setStories] = useState(null)
 
   // Pitfalls and settings are extras: the page stands without them.
   useEffect(() => {
@@ -233,6 +235,9 @@ export default function Progress() {
       .catch(() => {})
     getMe()
       .then((data) => !ignore && setMe(data))
+      .catch(() => {})
+    listStories()
+      .then((data) => !ignore && setStories(Array.isArray(data) ? data : []))
       .catch(() => {})
     return () => {
       ignore = true
@@ -323,6 +328,8 @@ export default function Progress() {
               <span className="btn__sub">Les erreurs qui reviennent</span>
             </a>
           )}
+
+          {stories && <Companions stories={stories} />}
 
           {lookups && <Lookups summary={lookups} />}
 

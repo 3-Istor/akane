@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { finishStory, getStory, logLookup } from '../api.js'
 import Banner from '../components/Banner.jsx'
+import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
+import { companionForTheme, storyScene } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
@@ -344,6 +346,10 @@ export default function Story({ slug }) {
         )}
       </header>
 
+      {story && phase === 'reading' && storyScene(story.theme) && (
+        <Art name={storyScene(story.theme)} viewBox="60 150 1060 560" className="story__scene" decorative />
+      )}
+
       <Banner
         action={
           banner === SESSION_EXPIRED ? (
@@ -432,14 +438,17 @@ export default function Story({ slug }) {
 
           {phase === 'finished' && (
             <section className="card story__done" aria-labelledby="story-done-title">
-              <span className="story__hanko" lang="ja" aria-hidden="true">
-                読
-              </span>
+              <div className="story__done-head">
+                <Art name={companionForTheme(story.theme).art} className="story__teller" decorative />
+                <span className="story__hanko" lang="ja" aria-hidden="true">
+                  読
+                </span>
+              </div>
               <h2 id="story-done-title" className="story__done-title" tabIndex={-1} ref={doneRef}>
                 {added > 0 ? `${count(added, 'mot ajouté', 'mots ajoutés')}, à partir de demain` : 'Histoire terminée'}
               </h2>
               <p className="muted">
-                {added > 0 ? 'Trois par jour au plus, dans tes prochaines sessions.' : 'Bien lu. À la prochaine histoire.'}
+                {added > 0 ? 'Trois par jour au plus, dans tes prochaines sessions.' : `Bien lu. ${companionForTheme(story.theme).name} t'attend pour la prochaine.`}
               </p>
               <Button variant="primary" block onClick={() => go('/')}>
                 Retour à l'accueil

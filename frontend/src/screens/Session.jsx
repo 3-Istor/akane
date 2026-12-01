@@ -3,8 +3,11 @@ import { completeSession, logLookup, review, startSession } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
-import Segments from '../components/Segments.jsx'
 import WeekDots from '../components/WeekDots.jsx'
+import Art from '../components/Art.jsx'
+import KonTrail from '../components/KonTrail.jsx'
+import Omikuji from '../components/Omikuji.jsx'
+import { companionForTheme } from '../lib/universe.js'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
@@ -40,6 +43,7 @@ function ReloadButton({ message }) {
 function StoryCard({ story, onRead, busy }) {
   return (
     <section className="card session__story" aria-labelledby="story-title">
+      <Art name={companionForTheme(story.theme).art} className="session__teller" decorative />
       <span className="session__kicker">Histoire du jour</span>
       <h2 id="story-title" lang="ja" className="session__story-jp">
         {story.title_jp}
@@ -71,6 +75,8 @@ export default function Session() {
   const [typingDefault] = useState(() => prefersTyping()) // fine pointer: the field is shown at once
   const [typing, setTyping] = useState(typingDefault)
   const [answer, setAnswer] = useState(null) // {typed, verdict} of the current reading card
+  const [mood, setMood] = useState(null) // Kon on the path: 'good' | 'again', replayed by `beat`
+  const [beat, setBeat] = useState(0)
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -178,6 +184,8 @@ export default function Session() {
       try {
         const result = await review(card.card_id, rating, durationMs, answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined)
         setBanner('')
+        setMood(rating === 1 ? 'again' : rating >= 3 ? 'good' : null)
+        setBeat((n) => n + 1)
         if (result?.became_solid) {
           setAnnounce(solidAnnouncement(card))
           setStamped(true)
@@ -275,7 +283,9 @@ export default function Session() {
         )}
       </header>
 
-      {phase === 'cards' && <Segments total={total} done={index} current={index} label="Cartes de la session" />}
+      {phase === 'cards' && (
+        <KonTrail total={total} done={index} current={index} label="Cartes de la session" mood={mood} beat={beat} />
+      )}
 
       <Banner action={<ReloadButton message={banner} />}>{banner}</Banner>
       <p className="visually-hidden" aria-live="polite">
@@ -339,6 +349,7 @@ export default function Session() {
       {phase === 'end' && total === 0 && (
         <div className="session__stack">
           <div className="session__calm">
+            <Art name="kon-done" className="session__kon" decorative />
             <p className="session__calm-title">Rien à réviser pour l'instant</p>
             <p className="muted">
               {completedToday ? 'Ta séance du jour est faite. ' : ''}
@@ -355,6 +366,7 @@ export default function Session() {
       {phase === 'end' && total > 0 && (
         <div className="session__stack">
           <div className="session__calm">
+            <Art name="kon-correct" className="session__kon" once decorative />
             <p className="session__calm-title">Toutes les cartes sont passées</p>
             <p className="muted">{total > 1 ? `${total} cartes revues. Bien joué.` : '1 carte revue. Bien joué.'}</p>
           </div>
@@ -379,12 +391,20 @@ export default function Session() {
 
       {phase === 'done' && week && (
         <div className="session__stack">
+          <div className="session__calm">
+            <Art name="kon-done" className="session__kon" decorative />
+            <p className="session__calm-title">
+              <span lang="ja">お疲れさま</span>
+            </p>
+            <p className="muted">La lanterne du jour est allumée.</p>
+          </div>
           <section className="card session__week" aria-labelledby="week-title">
             <h2 id="week-title" className="session__week-title">
               Séance enregistrée
             </h2>
             <WeekDots days={week.days} done={week.done} goal={week.goal} />
           </section>
+          <Omikuji />
           <Button variant="paper" block onClick={() => go('/')}>
             Retour à l'accueil
           </Button>

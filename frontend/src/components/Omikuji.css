@@ -1,0 +1,172 @@
+.omikuji--closed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The hexagonal wooden box the stick is shaken out of */
+.omikuji__box {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 92px;
+  background: #b98457;
+  border: var(--border);
+  border-radius: 6px;
+  box-shadow: inset 8px 0 0 #a37045, var(--shadow-small);
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--warm-white);
+  letter-spacing: 0.1em;
+  animation: omikuji-shake 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes omikuji-shake {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(-6deg);
+  }
+  88% {
+    transform: rotate(5deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+}
+
+.omikuji__invite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.omikuji__title {
+  font-size: 20px;
+}
+
+.omikuji__text {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* The slip itself: long white paper with a vermilion header band */
+.omikuji__slip {
+  display: flex;
+  margin-right: 6px;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.omikuji--fresh .omikuji__slip {
+  animation: omikuji-unfold 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transform-origin: 50% 0;
+}
+
+@keyframes omikuji-unfold {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+.omikuji__rank {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border-right: var(--border);
+}
+
+.omikuji__rank-jp {
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.omikuji__rank-fr {
+  font-size: 11px;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  opacity: 0.9;
+}
+
+.omikuji__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.omikuji__jp {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.omikuji__reading {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.omikuji__show {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.omikuji__fr {
+  font-size: 15px;
+}
+
+.omikuji__item {
+  padding-top: var(--space-2);
+  border-top: 1.5px dashed #c9bda4;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.omikuji__item-label {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.omikuji__item-reading {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omikuji__box,
+  .omikuji--fresh .omikuji__slip {
+    animation: none;
+  }
+}

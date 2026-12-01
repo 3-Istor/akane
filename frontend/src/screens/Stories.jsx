@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { listStories } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
+import Art from '../components/Art.jsx'
 import Icon from '../components/Icon.jsx'
+import { companionForTheme } from '../lib/universe.js'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import './Stories.css'
 
@@ -74,6 +76,9 @@ export default function Stories() {
                 href={`#/story/${encodeURIComponent(story.slug)}`}
                 className={`card stories__item${story.read ? ' stories__item--read' : ''}`}
               >
+                <span className={`stories__teller stories__teller--${companionForTheme(story.theme).id}`} aria-hidden="true">
+                  <Art name={companionForTheme(story.theme).art} decorative />
+                </span>
                 <span className="stories__meta">
                   {story.theme} · niveau {story.level}
                 </span>

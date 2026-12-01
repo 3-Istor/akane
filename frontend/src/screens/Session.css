@@ -160,3 +160,23 @@
   outline: 3px solid var(--paper);
   outline-offset: 3px;
 }
+
+/* Kon on the calm screens: tea when the day is done, a hop when the cards are through */
+.session__kon {
+  width: 150px;
+  height: 172px;
+  margin-bottom: var(--space-2);
+}
+
+.session__story {
+  position: relative;
+  margin-top: var(--space-5);
+}
+
+.session__teller {
+  position: absolute;
+  top: -52px;
+  right: 10px;
+  width: 78px;
+  height: 90px;
+}

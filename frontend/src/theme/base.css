@@ -311,20 +311,92 @@ a {
   gap: var(--space-1);
 }
 
-.week__dot {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: var(--border);
-  background: var(--warm-white);
+.lantern {
+  width: 32px;
+  height: 45px;
+  overflow: visible;
 }
 
-.week__day--done .week__dot {
-  background: var(--vermilion);
+.lantern__paper {
+  fill: #e9dcc2;
 }
 
-.week__day--today .week__dot {
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--outline);
+.lantern__ribs {
+  stroke: #b9a88a;
+}
+
+.week__day--done .lantern__paper {
+  fill: var(--vermilion);
+}
+
+.week__day--done .lantern__ribs {
+  stroke: #9e2c18;
+}
+
+.lantern__light {
+  stroke: #ffb48a;
+  opacity: 0.8;
+}
+
+.lantern__glow {
+  fill: #f7c35a;
+  opacity: 0.35;
+  animation: lantern-glow 3s ease-in-out infinite;
+}
+
+/* The lanterns sway a little, each at its own pace, from the cord. */
+.week__day--done .lantern {
+  transform-origin: 50% 0;
+  animation: lantern-sway 4.2s ease-in-out infinite;
+}
+
+.week__day--done:nth-child(2n) .lantern {
+  animation-duration: 3.6s;
+  animation-delay: -1.2s;
+}
+
+.week__day--today .week__initial {
+  border-bottom: 2.5px solid var(--vermilion);
+}
+
+@keyframes lantern-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern__glow,
+  .week__day--done .lantern {
+    animation: none;
+  }
+}
+
+.week__seal {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 6px;
+  border: 2px solid var(--vermilion);
+  border-radius: 4px;
+  color: var(--vermilion);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 14px;
+  transform: rotate(-6deg);
 }
 
 .week__initial {
@@ -335,6 +407,7 @@ a {
 
 .week__day--today .week__initial {
   color: var(--ink);
+  line-height: 1.3;
 }
 
 .week__count {
@@ -366,4 +439,34 @@ a {
 
 .card .link-action {
   color: var(--ink-muted);
+}
+
+/* Page not found: Kon tilts his head */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+}
+
+.not-found__kon {
+  width: 140px;
+  height: 160px;
+}
+
+/* Seigaiha waves at the foot of every page, very faint, like a printed paper border */
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23f3ead8' stroke-width='1.6'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0'/%3E%3Cpath d='M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
 }
