@@ -212,6 +212,9 @@ def test_sibling_rule_keeps_reading_for_another_day(client, as_user, db):
         ("ほ", "ほん", "close"),  # missing final ん
         ("いきる", "せんせい", "wrong"),
         ("gakkou", "がっこう", "wrong"),  # romaji is converted by the client, not here
+        ("ほn", "ほん", "correct"),  # a final n the IME has not converted yet
+        ("ほnn", "ほん", "correct"),
+        ("がっこu", "がっこう", "wrong"),  # leftover romaji is never close
         ("て", "め", "wrong"),  # one-kana word: no "close"
         ("", "みず", "wrong"),
     ],
@@ -429,3 +432,45 @@ def test_long_vowel_mark_spelled_out_matches_screen():
     assert verdict(normalize("らあめん"), "らーめん") == "correct"
     assert verdict(normalize("こおひい"), "コーヒー") == "correct"
     assert verdict(normalize("らめん"), "らーめん") == "close"
+
+
+def test_sibling_rule_covers_the_whole_paris_day(client, as_user, db):
+    w = make_words(db)
+    u = user(client, db, reading_per_day=0)
+    past = NOW - timedelta(hours=2)
+    add(
+        db,
+        # Meaning due at 20:00 Paris today: the reading waits for tomorrow.
+        reviewed(u, w["mizu"], due=NOW + timedelta(hours=9)),
+        reviewed(u, w["mizu"], kind="reading", due=past),
+        # Reading reviewed this morning: its meaning, due later today, waits too.
+        reviewed(u, w["gakkou"], due=NOW + timedelta(hours=3)),
+        reviewed(u, w["gakkou"], kind="reading", last=NOW - timedelta(hours=1), due=NOW + timedelta(days=3)),
+    )
+
+    assert due_slugs(client.post("/api/session/start").json()) == []
+    set_now(NOW + timedelta(hours=4))
+    assert due_slugs(client.post("/api/session/start").json()) == []
+    set_now(NOW + timedelta(days=1))
+    later = due_slugs(client.post("/api/session/start").json())
+    assert ("mizu", "meaning") in later and ("gakkou", "meaning") in later
+    assert ("mizu", "reading") not in later  # meaning first; reading the day after
+
+
+def test_pitfalls_confusion_pairs_merge_both_directions(client, as_user, db):
+    w = make_words(db)
+    u = user(client, db)
+    cid = reading_card(db, u, w["sensei"]).id
+    add(
+        db,
+        log(u, w["sensei"], "いきる", confused=w["ikiru"].id, at=YESTERDAY, card_id=cid),
+        log(u, w["ikiru"], "せんせい", confused=w["sensei"].id, at=NOW - timedelta(hours=1), card_id=cid),
+    )
+
+    body = client.get("/api/pitfalls").json()
+
+    assert len(body["confusions"]) == 1
+    entry = body["confusions"][0]
+    assert {entry["item"]["slug"], entry["confused_with"]["slug"]} == {"sensei", "ikiru"}
+    assert entry["count"] == 2
+    assert datetime.fromisoformat(entry["last_at"].replace("Z", "+00:00")) == NOW - timedelta(hours=1)

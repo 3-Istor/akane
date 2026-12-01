@@ -46,7 +46,7 @@ def completed_on(db: Session, user: User, day) -> bool:
 
 
 def _meaning_busy_today(db: Session, user: User, item_ids: set[int], now: datetime) -> set[int]:
-    """Items whose meaning card is due now or was reviewed today (Paris day):
+    """Items whose meaning card is due today or was reviewed today (Paris day):
     their reading card waits for another day."""
     if not item_ids:
         return set()
@@ -59,8 +59,25 @@ def _meaning_busy_today(db: Session, user: User, item_ids: set[int], now: dateti
     return {
         item_id
         for item_id, due, last in rows
-        if srs.as_utc(due) <= now or (last is not None and days.today(srs.as_utc(last)) == today)
+        if days.today(srs.as_utc(due)) <= today
+        or (last is not None and days.today(srs.as_utc(last)) == today)
     }
+
+
+def _reading_reviewed_today(db: Session, user: User, item_ids: set[int], now: datetime) -> set[int]:
+    """Items whose reading card was reviewed today: their meaning card waits too."""
+    if not item_ids:
+        return set()
+    today = days.today(now)
+    rows = db.execute(
+        select(Card.item_id, Card.last_review).where(
+            Card.user_id == user.id,
+            Card.kind == srs.READING,
+            Card.item_id.in_(item_ids),
+            Card.last_review.is_not(None),
+        )
+    ).all()
+    return {item_id for item_id, last in rows if days.today(srs.as_utc(last)) == today}
 
 
 def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
@@ -73,7 +90,13 @@ def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
     ).all()
     # Never the meaning and the reading of a word on the same day: meaning first.
     busy = _meaning_busy_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.READING}, now)
-    return [card_out(c, i, now) for c, i in rows if not (c.kind == srs.READING and c.item_id in busy)]
+    read = _reading_reviewed_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.MEANING}, now)
+    return [
+        card_out(c, i, now)
+        for c, i in rows
+        if not (c.kind == srs.READING and c.item_id in busy)
+        and not (c.kind == srs.MEANING and c.item_id in read)
+    ]
 
 
 def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Card, Item]]:
@@ -110,7 +133,7 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
         for card, item in rows
         if has_kanji(item.jp)
         and days.today(srs.as_utc(card.last_review)) < today
-        and srs.as_utc(card.due) > now  # a due meaning card is served alone today
+        and days.today(srs.as_utc(card.due)) > today  # a meaning card due today is served alone
     ]
     if not eligible:
         return []

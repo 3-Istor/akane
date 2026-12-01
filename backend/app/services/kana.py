@@ -1,4 +1,5 @@
 """Normalising typed kana and judging a typed reading against the expected one."""
+import re
 import unicodedata
 
 CORRECT = "correct"
@@ -35,8 +36,14 @@ def _spell_long_marks(text: str) -> str:
     return "".join(out)
 
 
+_FINAL_N = re.compile(r"n{1,2}$")
+_LATIN = re.compile(r"[a-z]")
+
+
 def normalize(text: str) -> str:
-    plain = "".join(unicodedata.normalize("NFKC", text).split())
+    """A final n or nn the IME has not turned into ん yet becomes ん (ほn -> ほん)."""
+    plain = "".join(unicodedata.normalize("NFKC", text).split()).lower()
+    plain = _FINAL_N.sub("ん", plain)
     return _spell_long_marks(to_hiragana(plain))[:MAX_LEN]
 
 
@@ -78,11 +85,13 @@ def verdict(typed_normalized: str, reading: str) -> str:
     typed = typed_normalized
     if typed == expected:
         return CORRECT
-    if not typed:
+    # Leftover romaji is not a reading: never "close".
+    if not typed or _LATIN.search(typed):
         return WRONG
     # A one-kana word would make any one-kana answer "close": not for those.
     if len(expected) >= 2 and levenshtein(typed, expected) == 1:
         return CLOSE
+    # Long vowels are forgiven, however many (ときょ for とうきょう), like on the screen.
     if _without_long_vowels(typed) == _without_long_vowels(expected):
         return CLOSE
     if typed.replace("っ", "") == expected.replace("っ", ""):

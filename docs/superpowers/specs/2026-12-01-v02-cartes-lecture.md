@@ -9,7 +9,8 @@
 3. **Jamais le même jour.** Si la carte « sens » et la carte « lecture » d'un même mot sont toutes deux dues, seule la carte « sens » est servie ce jour-là ; la carte « lecture » reste due et passe le lendemain.
 4. **Réponse tapée (cartes « lecture »).** Sur ordinateur (pointeur fin), un champ de saisie convertit le romaji en kana pendant la frappe (bibliothèque WanaKana, MIT). Sur téléphone, mode « dans ma tête » par défaut avec un bouton « Taper ». Validation par Entrée :
    - correct : lecture exacte (katakana et hiragana équivalents) ;
-   - presque : une seule différence de kana, ou une différence de voyelle longue, de petit っ, ou ん/ぬ final ; affiché « Presque », pas compté comme une erreur répétée ;
+   - presque : une seule différence de kana, ou des voyelles longues manquantes ou en trop (toutes pardonnées, とうきょう tapé ときょ), de petit っ, ou ん/ぬ final ; affiché « Presque », pas compté comme une erreur répétée. Un reste de romaji (sauf un n final, lu ん) n'est jamais « presque » ;
+   - une confusion n'est cherchée que pour une réponse fausse : un mot à un kana près (きよう pour きょう) reste « presque » et n'est pas noté comme confusion. Les paires (A pour B) et (B pour A) comptent ensemble ;
    - faux : sinon.
    La carte se retourne avec le verdict ; une note est présélectionnée (correct → Bien, presque → Difficile, faux → À revoir) mais Brian peut en choisir une autre. Le serveur recalcule le verdict lui-même.
 5. **Réponses gardées.** Chaque réponse tapée crée une ligne `answer_logs` (user, card, item, kind, typed, normalisé, verdict, `confused_with_item_id` si la réponse fausse est exactement la lecture d'un autre mot du vocabulaire qui partage au moins un kanji ou qui s'écrit pareil en kana, date).
@@ -22,7 +23,7 @@
 
 ## Données
 
-- `cards.kind` (`meaning` | `reading`), non nul, défaut serveur `meaning`. Unicité `(user_id, item_id, kind)` à la place de `(user_id, item_id)`. Migration 0005 compatible avec la v0.1.2 : l'ancien code insère sans `kind` et obtient `meaning` ; l'ancienne contrainte est remplacée dans la même migration.
+- `cards.kind` (`meaning` | `reading`), non nul, défaut serveur `meaning`. Unicité `(user_id, item_id, kind)` à la place de `(user_id, item_id)`. Migrations 0005 (ajouts, en une transaction) et 0006 (nouvel index unique construit sans bloquer, puis retrait de l'ancienne contrainte), séparées pour qu'un échec de la seconde puisse être relancé seul. Compatibles avec la v0.1.2 : l'ancien code insère sans `kind` et obtient `meaning`. Pendant le déploiement, une v0.1.2 encore en service peut montrer une carte de lecture comme une carte de sens, le temps que les nouveaux pods prennent le relais.
 - `users.reading_per_day` int défaut 5.
 - Table `answer_logs` (migration 0005).
 - `CardOut` gagne `kind`. `POST /api/reviews` accepte `typed?: str` (max 40) ; la réponse gagne `verdict?: "correct"|"close"|"wrong"`. Les statistiques renvoient `solid_meaning`, `solid_reading` (et gardent `solid` = somme pour compatibilité).

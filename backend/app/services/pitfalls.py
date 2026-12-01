@@ -31,12 +31,25 @@ def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
         .group_by(AnswerLog.item_id, AnswerLog.normalized)
         .having(count >= MIN_COUNT)
     ).all()
-    confusion_rows = db.execute(
+
+    # (A typed for B) and (B typed for A) are one pair: counts add up, the
+    # direction seen most often (then most recently) is the one shown.
+    pairs: dict[frozenset, list] = {}
+    for i, o, n, at in db.execute(
         select(AnswerLog.item_id, AnswerLog.confused_with_item_id, count, last)
         .where(*base, AnswerLog.confused_with_item_id.is_not(None))
         .group_by(AnswerLog.item_id, AnswerLog.confused_with_item_id)
-        .having(count >= MIN_COUNT)
-    ).all()
+    ).all():
+        key = frozenset((i, o))
+        cur = pairs.get(key)
+        if cur is None:
+            pairs[key] = [i, o, n, at, n]
+            continue
+        cur[2] += n
+        if (n, srs.as_utc(at)) > (cur[4], srs.as_utc(cur[3])):
+            cur[0], cur[1], cur[4] = i, o, n
+        cur[3] = max(srs.as_utc(cur[3]), srs.as_utc(at))
+    confusion_rows = [tuple(p[:4]) for p in pairs.values() if p[2] >= MIN_COUNT]
 
     ids = {r[0] for r in repeated_rows} | {r[0] for r in confusion_rows} | {r[1] for r in confusion_rows}
     items = {i.id: i for i in db.scalars(select(Item).where(Item.id.in_(ids)))} if ids else {}
