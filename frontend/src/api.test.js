@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, getMe } from './api.js'
+import { ApiError, finishStory, getMe, logLookup } from './api.js'
 import { errorMessage, SESSION_EXPIRED } from './lib/errors.js'
 
 function stubFetch(impl) {
@@ -38,5 +38,35 @@ describe('request', () => {
   it('returns parsed JSON on success', async () => {
     stubFetch(async () => new Response('{"display_name":"A"}', { status: 200 }))
     expect(await getMe()).toEqual({ display_name: 'A' })
+  })
+})
+
+describe('logLookup', () => {
+  it('posts the lookup and ignores a server error', async () => {
+    const fn = stubFetch(async () => new Response('{"detail":"x"}', { status: 422 }))
+    const onExpired = vi.fn()
+    logLookup({ kind: 'reading', item_slug: 'ame' }, onExpired)
+    await vi.waitFor(() => expect(fn).toHaveBeenCalledTimes(1))
+    expect(fn.mock.calls[0][0]).toBe('/api/lookups')
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ kind: 'reading', item_slug: 'ame' })
+    await new Promise((r) => setTimeout(r, 0))
+    expect(onExpired).not.toHaveBeenCalled()
+  })
+
+  it('reports an expired session', async () => {
+    stubFetch(async () => ({ type: 'opaqueredirect', status: 0, ok: false, text: async () => '' }))
+    const onExpired = vi.fn()
+    logLookup({ kind: 'meaning' }, onExpired)
+    await vi.waitFor(() => expect(onExpired).toHaveBeenCalledTimes(1))
+  })
+})
+
+describe('finishStory', () => {
+  it('sends word_slugs only when given', async () => {
+    const fn = stubFetch(async () => new Response('{"added":1}', { status: 200 }))
+    await finishStory('s', true, ['ame'])
+    await finishStory('s', false)
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ add_words: true, word_slugs: ['ame'] })
+    expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ add_words: false })
   })
 })

@@ -62,7 +62,7 @@ def test_placement_known_words_are_not_solid(client, as_user, db):
 
     r = client.post("/api/placement", json={"known": ["w1", "w2", "nope"], "unknown": ["w3"]})
 
-    assert r.json() == {"known_count": 2}
+    assert r.json() == {"known_count": 2, "recognized_count": 0}
     cards = db.query(Card).all()
     assert len(cards) == 2
     for c in cards:
@@ -82,15 +82,15 @@ def test_placement_sets_done_and_is_idempotent(client, as_user, db):
     first = client.post("/api/placement", json={"known": ["w1"], "unknown": []})
     second = client.post("/api/placement", json={"known": ["w1"], "unknown": []})
 
-    assert first.json() == {"known_count": 1}
-    assert second.json() == {"known_count": 0}
+    assert first.json() == {"known_count": 1, "recognized_count": 0}
+    assert second.json() == {"known_count": 0, "recognized_count": 0}
     assert db.query(Card).count() == 1
     assert client.get("/api/me").json()["placement_done"] is True
 
 
 def test_placement_skip_sets_done(client, as_user, db):
     as_user()
-    assert client.post("/api/placement", json={"known": [], "unknown": []}).json() == {"known_count": 0}
+    assert client.post("/api/placement", json={"known": [], "unknown": []}).json() == {"known_count": 0, "recognized_count": 0}
     assert client.get("/api/me").json()["placement_done"] is True
     assert db.query(Card).count() == 0
 
@@ -107,7 +107,7 @@ def test_stories_list_and_detail(client, as_user, db):
     assert client.get("/api/stories").json()[0]["read"] is True
     assert client.get("/api/stories/s1").json() == {
         "slug": "s1", "title_jp": "話", "title_fr": "Histoire", "theme": "t", "level": 2,
-        "segments": [{"jp": "a"}], "translation_fr": "tr", "word_slugs": ["w1", "w2"], "read": True,
+        "segments": [{"jp": "a"}], "translation_fr": "tr", "word_slugs": ["w1", "w2"], "read": True, "words": {},
     }
 
 

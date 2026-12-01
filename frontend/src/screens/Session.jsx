@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { completeSession, review, startSession } from '../api.js'
+import { completeSession, logLookup, review, startSession } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -8,7 +8,7 @@ import WeekDots from '../components/WeekDots.jsx'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
 import { go } from '../router.js'
-import ReviewCard from './ReviewCard.jsx'
+import ReviewCard, { canPeek } from './ReviewCard.jsx'
 import './Session.css'
 
 const RATINGS = [
@@ -58,6 +58,7 @@ export default function Session() {
   const [completedToday, setCompletedToday] = useState(false)
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  const [peek, setPeek] = useState(false) // reading shown on the front of the current card
   const [busy, setBusy] = useState(false)
   const [stamped, setStamped] = useState(false)
   const [banner, setBanner] = useState('')
@@ -83,6 +84,7 @@ export default function Session() {
         setCompletedToday(Boolean(data.completed_today))
         setIndex(0)
         setRevealed(false)
+        setPeek(false)
         setBanner('')
         setPhase(all.length > 0 ? 'cards' : 'end')
       })
@@ -112,11 +114,21 @@ export default function Session() {
     screenRef.current?.focus({ preventScroll: true })
   }, [])
 
+  // Shows the reading on the front without turning the card; logged once per card, no effect on the rating.
+  const peekReading = () => {
+    const current = cards[index]
+    if (revealed || peek || !canPeek(current?.item)) return
+    setPeek(true)
+    logLookup({ kind: 'reading', item_slug: current.item.slug }, () => setBanner(SESSION_EXPIRED))
+    cardRef.current?.focus({ preventScroll: true }) // Space or Enter still turns the card
+  }
+
   const advance = useCallback(
     (from) => {
       clearTimeout(timer.current)
       setStamped(false)
       setRevealed(false)
+      setPeek(false)
       setBusy(false)
       if (from + 1 >= cards.length) setPhase('end')
       else setIndex(from + 1)
@@ -189,6 +201,11 @@ export default function Session() {
       return
     }
     if (!revealed) {
+      if (event.key === 'l' || event.key === 'L') {
+        event.preventDefault()
+        peekReading()
+        return
+      }
       if ((event.key === ' ' || event.key === 'Enter') && onCardOrScreen) {
         event.preventDefault()
         reveal()
@@ -245,7 +262,16 @@ export default function Session() {
 
       {phase === 'cards' && card && (
         <>
-          <ReviewCard key={card.card_id} ref={cardRef} card={card} revealed={revealed} onReveal={reveal} stamped={stamped} />
+          <ReviewCard
+            key={card.card_id}
+            ref={cardRef}
+            card={card}
+            revealed={revealed}
+            onReveal={reveal}
+            stamped={stamped}
+            peek={peek}
+            onPeek={peekReading}
+          />
           {revealed && (
             <div className="session__ratings" role="group" aria-label="Comment ça s'est passé ?">
               {RATINGS.map((r) => (

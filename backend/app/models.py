@@ -104,3 +104,16 @@ class DayLog(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     day: Mapped[date] = mapped_column(Date)
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class LookupLog(Base):
+    __tablename__ = "lookup_logs"
+    __table_args__ = (Index("ix_lookup_logs_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    kind: Mapped[str] = mapped_column(String(16))
+    item_id: Mapped[int | None] = mapped_column(ForeignKey("items.id"), default=None)
+    story_id: Mapped[int | None] = mapped_column(ForeignKey("stories.id"), default=None)
+    segment_index: Mapped[int | None] = mapped_column(Integer, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

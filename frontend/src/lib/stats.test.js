@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chartBars, chartSummary, formatPercent, frenchDate } from './stats.js'
+import { chartBars, chartSummary, formatPercent, frenchDate, lookupSummary } from './stats.js'
 import { placePopover } from './popover.js'
 
 describe('formatPercent', () => {
@@ -72,5 +72,22 @@ describe('placePopover', () => {
     const place = placePopover(word, container, 100, { flipBelow: 120, popHeight: 90 })
     expect(place.above).toBe(false)
     expect(place.top).toBe(90 - 100 + 6)
+  })
+})
+
+describe('lookupSummary', () => {
+  const top = [1, 2, 3, 4, 5, 6].map((n) => ({ slug: `w${n}`, jp: '雨', reading: 'あめ', meaning_fr: 'pluie', count: 7 - n }))
+
+  it('is null when nothing was looked up or the figures are missing', () => {
+    expect(lookupSummary({ lookups_30d: { reading: 0, meaning: 0 }, top_lookups: [] })).toBeNull()
+    expect(lookupSummary({})).toBeNull()
+    expect(lookupSummary(null)).toBeNull()
+  })
+
+  it('keeps the two counts and at most 5 words', () => {
+    const summary = lookupSummary({ lookups_30d: { reading: 12, meaning: 0 }, top_lookups: top })
+    expect(summary.reading).toBe(12)
+    expect(summary.meaning).toBe(0)
+    expect(summary.top.map((w) => w.slug)).toEqual(['w1', 'w2', 'w3', 'w4', 'w5'])
   })
 })

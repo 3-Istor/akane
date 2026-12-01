@@ -6,7 +6,7 @@ import Icon from '../components/Icon.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
-import { chartBars, chartSummary, formatPercent, frenchDate, RETENTION_TARGET } from '../lib/stats.js'
+import { chartBars, chartSummary, formatPercent, frenchDate, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
 import './Progress.css'
 
 const CHART = { width: 336, height: 160, top: 20, bottom: 24, slot: 24, bar: 16 }
@@ -81,6 +81,49 @@ function Retention({ ratio }) {
   )
 }
 
+// "Ce que tu cherches": readings and meanings looked up in 30 days, and the most looked-up words.
+function Lookups({ summary }) {
+  return (
+    <section className="card progress__lookups" aria-labelledby="lookups-title">
+      <h2 id="lookups-title" className="progress__card-title">
+        Ce que tu cherches
+      </h2>
+      <dl className="progress__figures progress__figures--plain">
+        <div>
+          <dt>Lectures cherchées</dt>
+          <dd>{summary.reading}</dd>
+        </div>
+        <div>
+          <dt>Sens cherchés</dt>
+          <dd>{summary.meaning}</dd>
+        </div>
+      </dl>
+      <p className="progress__note">Sur les 30 derniers jours.</p>
+      {summary.top.length > 0 && (
+        <>
+          <h3 className="progress__sub-title">Les mots que tu cherches le plus</h3>
+          <ol className="progress__top">
+            {summary.top.map((word) => (
+              <li key={word.slug} className="progress__top-item">
+                <span className="progress__top-word">
+                  <span lang="ja" className="progress__top-jp">
+                    {word.jp}
+                    {word.reading && word.reading !== word.jp && (
+                      <span className="progress__top-reading"> {word.reading}</span>
+                    )}
+                  </span>
+                  <span className="progress__top-fr">{word.meaning_fr}</span>
+                </span>
+                <span className="progress__top-count">{word.count} fois</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+  )
+}
+
 export default function Progress() {
   const [stats, setStats] = useState(null)
   const [banner, setBanner] = useState('')
@@ -99,6 +142,8 @@ export default function Progress() {
       ignore = true
     }
   }, [attempt])
+
+  const lookups = lookupSummary(stats)
 
   return (
     <main className="progress">
@@ -166,6 +211,8 @@ export default function Progress() {
               <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />
             </section>
           )}
+
+          {lookups && <Lookups summary={lookups} />}
 
           <section className="progress__days" aria-labelledby="days-title">
             <h2 id="days-title" className="progress__days-title">

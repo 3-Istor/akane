@@ -9,7 +9,8 @@
     {
       "t": "七月",
       "r": "しちがつ",
-      "g": "juillet"
+      "g": "juillet",
+      "s": "shichigatsu"
     },
     {
       "t": "の"
@@ -17,7 +18,8 @@
     {
       "t": "土曜日",
       "r": "どようび",
-      "g": "samedi"
+      "g": "samedi",
+      "s": "doyoubi"
     },
     {
       "t": "、"
@@ -25,7 +27,8 @@
     {
       "t": "町",
       "r": "まち",
-      "g": "quartier"
+      "g": "quartier",
+      "s": "machi"
     },
     {
       "t": "で"
@@ -57,7 +60,8 @@
     },
     {
       "t": "おばあさん",
-      "g": "grand-mère"
+      "g": "grand-mère",
+      "s": "obaasan"
     },
     {
       "t": "は"
@@ -65,7 +69,8 @@
     {
       "t": "浴衣",
       "r": "ゆかた",
-      "g": "yukata"
+      "g": "yukata",
+      "s": "yukata"
     },
     {
       "t": "を"
@@ -73,7 +78,8 @@
     {
       "t": "着て",
       "r": "きて",
-      "g": "porter"
+      "g": "porter",
+      "s": "kiru-porter"
     },
     {
       "t": "、"
@@ -81,7 +87,8 @@
     {
       "t": "神社",
       "r": "じんじゃ",
-      "g": "sanctuaire shinto"
+      "g": "sanctuaire shinto",
+      "s": "jinja"
     },
     {
       "t": "へ"
@@ -89,7 +96,8 @@
     {
       "t": "行きます",
       "r": "いきます",
-      "g": "aller"
+      "g": "aller",
+      "s": "iku"
     },
     {
       "t": "。"
@@ -100,7 +108,8 @@
     {
       "t": "神社",
       "r": "じんじゃ",
-      "g": "sanctuaire shinto"
+      "g": "sanctuaire shinto",
+      "s": "jinja"
     },
     {
       "t": "の"
@@ -108,7 +117,8 @@
     {
       "t": "前",
       "r": "まえ",
-      "g": "devant"
+      "g": "devant",
+      "s": "mae"
     },
     {
       "t": "に"
@@ -119,14 +129,16 @@
     {
       "t": "店",
       "r": "みせ",
-      "g": "stand"
+      "g": "stand",
+      "s": "mise"
     },
     {
       "t": "が"
     },
     {
       "t": "たくさん",
-      "g": "beaucoup"
+      "g": "beaucoup",
+      "s": "takusan"
     },
     {
       "t": "あります",
@@ -138,7 +150,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "が"
@@ -146,7 +159,8 @@
     {
       "t": "明るい",
       "r": "あかるい",
-      "g": "lumineux"
+      "g": "lumineux",
+      "s": "akarui"
     },
     {
       "t": "です"
@@ -174,13 +188,15 @@
     {
       "t": "食べました",
       "r": "たべました",
-      "g": "manger"
+      "g": "manger",
+      "s": "taberu"
     },
     {
       "t": "。"
     },
     {
-      "t": "おばあさん"
+      "t": "おばあさん",
+      "s": "obaasan"
     },
     {
       "t": "は"
@@ -196,7 +212,8 @@
     {
       "t": "買いました",
       "r": "かいました",
-      "g": "acheter"
+      "g": "acheter",
+      "s": "kau"
     },
     {
       "t": "。"
@@ -217,7 +234,8 @@
     },
     {
       "t": "おいしい",
-      "g": "délicieux"
+      "g": "délicieux",
+      "s": "oishii"
     },
     {
       "t": "ね"
@@ -234,7 +252,8 @@
     {
       "t": "人",
       "r": "ひと",
-      "g": "gens"
+      "g": "gens",
+      "s": "hito"
     },
     {
       "t": "が"
@@ -242,19 +261,22 @@
     {
       "t": "多くて",
       "r": "おおくて",
-      "g": "nombreux"
+      "g": "nombreux",
+      "s": "ooi"
     },
     {
       "t": "、"
     },
     {
       "t": "とても",
-      "g": "très"
+      "g": "très",
+      "s": "totemo"
     },
     {
       "t": "賑やか",
       "r": "にぎやか",
-      "g": "animé"
+      "g": "animé",
+      "s": "nigiyaka"
     },
     {
       "t": "です"
@@ -273,7 +295,8 @@
     {
       "t": "盆踊り",
       "r": "ぼんおどり",
-      "g": "danse de l'Obon"
+      "g": "danse de l'Obon",
+      "s": "bonodori"
     },
     {
       "t": "を"
@@ -303,7 +326,8 @@
     {
       "t": "花火",
       "r": "はなび",
-      "g": "feu d'artifice"
+      "g": "feu d'artifice",
+      "s": "hanabi"
     },
     {
       "t": "が"
@@ -311,7 +335,8 @@
     {
       "t": "始まりました",
       "r": "はじまりました",
-      "g": "commencer"
+      "g": "commencer",
+      "s": "hajimaru"
     },
     {
       "t": "。"
@@ -329,12 +354,14 @@
     {
       "t": "大きい",
       "r": "おおきい",
-      "g": "grand"
+      "g": "grand",
+      "s": "ookii"
     },
     {
       "t": "花火",
       "r": "はなび",
-      "g": "feu d'artifice"
+      "g": "feu d'artifice",
+      "s": "hanabi"
     },
     {
       "t": "が"
@@ -342,7 +369,8 @@
     {
       "t": "空",
       "r": "そら",
-      "g": "ciel"
+      "g": "ciel",
+      "s": "sora"
     },
     {
       "t": "に"
@@ -360,14 +388,16 @@
     },
     {
       "t": "みんな",
-      "g": "tout le monde"
+      "g": "tout le monde",
+      "s": "minna"
     },
     {
       "t": "「"
     },
     {
       "t": "きれい",
-      "g": "beau"
+      "g": "beau",
+      "s": "kirei"
     },
     {
       "t": "！"
@@ -381,7 +411,8 @@
     {
       "t": "言います",
       "r": "いいます",
-      "g": "dire"
+      "g": "dire",
+      "s": "iu"
     },
     {
       "t": "。"
@@ -390,7 +421,8 @@
       "t": "\n"
     },
     {
-      "t": "おばあさん"
+      "t": "おばあさん",
+      "s": "obaasan"
     },
     {
       "t": "は"
@@ -398,7 +430,8 @@
     {
       "t": "空",
       "r": "そら",
-      "g": "ciel"
+      "g": "ciel",
+      "s": "sora"
     },
     {
       "t": "を"
@@ -406,7 +439,8 @@
     {
       "t": "見て",
       "r": "みて",
-      "g": "regarder"
+      "g": "regarder",
+      "s": "miru"
     },
     {
       "t": "、"
@@ -414,7 +448,8 @@
     {
       "t": "静か",
       "r": "しずか",
-      "g": "calme"
+      "g": "calme",
+      "s": "shizuka"
     },
     {
       "t": "に"
@@ -422,7 +457,8 @@
     {
       "t": "言いました",
       "r": "いいました",
-      "g": "dire"
+      "g": "dire",
+      "s": "iu"
     },
     {
       "t": "。"
@@ -436,14 +472,16 @@
     {
       "t": "昔",
       "r": "むかし",
-      "g": "autrefois"
+      "g": "autrefois",
+      "s": "mukashi"
     },
     {
       "t": "、"
     },
     {
       "t": "おじいさん",
-      "g": "grand-père"
+      "g": "grand-père",
+      "s": "ojiisan"
     },
     {
       "t": "と"
@@ -458,7 +496,8 @@
     {
       "t": "花火",
       "r": "はなび",
-      "g": "feu d'artifice"
+      "g": "feu d'artifice",
+      "s": "hanabi"
     },
     {
       "t": "を"
@@ -466,7 +505,8 @@
     {
       "t": "見た",
       "r": "みた",
-      "g": "voir"
+      "g": "voir",
+      "s": "miru"
     },
     {
       "t": "よ"
@@ -489,12 +529,14 @@
     {
       "t": "少し",
       "r": "すこし",
-      "g": "un peu"
+      "g": "un peu",
+      "s": "sukoshi"
     },
     {
       "t": "考えて",
       "r": "かんがえて",
-      "g": "réfléchir"
+      "g": "réfléchir",
+      "s": "kangaeru"
     },
     {
       "t": "、"
@@ -502,7 +544,8 @@
     {
       "t": "言いました",
       "r": "いいました",
-      "g": "dire"
+      "g": "dire",
+      "s": "iu"
     },
     {
       "t": "。"
@@ -516,7 +559,8 @@
     {
       "t": "来年",
       "r": "らいねん",
-      "g": "l'année prochaine"
+      "g": "l'année prochaine",
+      "s": "rainen"
     },
     {
       "t": "も"
@@ -527,12 +571,14 @@
     {
       "t": "一緒に",
       "r": "いっしょに",
-      "g": "ensemble"
+      "g": "ensemble",
+      "s": "isshoni"
     },
     {
       "t": "来よう",
       "r": "こよう",
-      "g": "venons"
+      "g": "venons",
+      "s": "kuru"
     },
     {
       "t": "ね"
@@ -547,7 +593,8 @@
       "t": "\n"
     },
     {
-      "t": "おばあさん"
+      "t": "おばあさん",
+      "s": "obaasan"
     },
     {
       "t": "は"
@@ -555,7 +602,8 @@
     {
       "t": "笑って",
       "r": "わらって",
-      "g": "sourire"
+      "g": "sourire",
+      "s": "warau"
     },
     {
       "t": "、"
@@ -577,7 +625,8 @@
     {
       "t": "取りました",
       "r": "とりました",
-      "g": "prendre"
+      "g": "prendre",
+      "s": "toru"
     },
     {
       "t": "。"

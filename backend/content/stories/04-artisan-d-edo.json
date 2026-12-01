@@ -9,7 +9,8 @@
     {
       "t": "江戸時代",
       "r": "えどじだい",
-      "g": "période d'Edo"
+      "g": "période d'Edo",
+      "s": "edojidai"
     },
     {
       "t": "は"
@@ -25,7 +26,8 @@
     {
       "t": "始まりました",
       "r": "はじまりました",
-      "g": "commencer"
+      "g": "commencer",
+      "s": "hajimaru"
     },
     {
       "t": "。"
@@ -33,7 +35,8 @@
     {
       "t": "将軍",
       "r": "しょうぐん",
-      "g": "shogun"
+      "g": "shogun",
+      "s": "shougun"
     },
     {
       "t": "は"
@@ -41,7 +44,8 @@
     {
       "t": "江戸",
       "r": "えど",
-      "g": "Edo"
+      "g": "Edo",
+      "s": "edo"
     },
     {
       "t": "の"
@@ -49,7 +53,8 @@
     {
       "t": "城",
       "r": "しろ",
-      "g": "château"
+      "g": "château",
+      "s": "shiro"
     },
     {
       "t": "に"
@@ -57,7 +62,8 @@
     {
       "t": "住んでいました",
       "r": "すんでいました",
-      "g": "habiter"
+      "g": "habiter",
+      "s": "sumu"
     },
     {
       "t": "。"
@@ -68,7 +74,8 @@
     {
       "t": "江戸",
       "r": "えど",
-      "g": "Edo"
+      "g": "Edo",
+      "s": "edo"
     },
     {
       "t": "は"
@@ -76,7 +83,8 @@
     {
       "t": "今",
       "r": "いま",
-      "g": "maintenant"
+      "g": "maintenant",
+      "s": "ima"
     },
     {
       "t": "の"
@@ -94,17 +102,20 @@
     },
     {
       "t": "とても",
-      "g": "très"
+      "g": "très",
+      "s": "totemo"
     },
     {
       "t": "大きい",
       "r": "おおきい",
-      "g": "grand"
+      "g": "grand",
+      "s": "ookii"
     },
     {
       "t": "町",
       "r": "まち",
-      "g": "ville"
+      "g": "ville",
+      "s": "machi"
     },
     {
       "t": "でした"
@@ -115,7 +126,8 @@
     {
       "t": "人",
       "r": "ひと",
-      "g": "gens"
+      "g": "gens",
+      "s": "hito"
     },
     {
       "t": "が"
@@ -123,7 +135,8 @@
     {
       "t": "多くて",
       "r": "おおくて",
-      "g": "nombreux"
+      "g": "nombreux",
+      "s": "ooi"
     },
     {
       "t": "、"
@@ -131,14 +144,16 @@
     {
       "t": "職人",
       "r": "しょくにん",
-      "g": "artisan"
+      "g": "artisan",
+      "s": "shokunin"
     },
     {
       "t": "も"
     },
     {
       "t": "たくさん",
-      "g": "beaucoup"
+      "g": "beaucoup",
+      "s": "takusan"
     },
     {
       "t": "いました",
@@ -161,7 +176,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "の"
@@ -169,7 +185,8 @@
     {
       "t": "職人",
       "r": "しょくにん",
-      "g": "artisan"
+      "g": "artisan",
+      "s": "shokunin"
     },
     {
       "t": "です"
@@ -183,7 +200,8 @@
     {
       "t": "毎朝",
       "r": "まいあさ",
-      "g": "tous les matins"
+      "g": "tous les matins",
+      "s": "maiasa"
     },
     {
       "t": "早く",
@@ -193,7 +211,8 @@
     {
       "t": "起きて",
       "r": "おきて",
-      "g": "se lever"
+      "g": "se lever",
+      "s": "okiru"
     },
     {
       "t": "、"
@@ -201,7 +220,8 @@
     {
       "t": "竹",
       "r": "たけ",
-      "g": "bambou"
+      "g": "bambou",
+      "s": "take"
     },
     {
       "t": "と"
@@ -209,7 +229,8 @@
     {
       "t": "和紙",
       "r": "わし",
-      "g": "papier japonais"
+      "g": "papier japonais",
+      "s": "washi"
     },
     {
       "t": "で"
@@ -217,7 +238,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "を"
@@ -225,7 +247,8 @@
     {
       "t": "作ります",
       "r": "つくります",
-      "g": "fabriquer"
+      "g": "fabriquer",
+      "s": "tsukuru"
     },
     {
       "t": "。"
@@ -236,7 +259,8 @@
     {
       "t": "仕事",
       "r": "しごと",
-      "g": "travail"
+      "g": "travail",
+      "s": "shigoto"
     },
     {
       "t": "は"
@@ -244,7 +268,8 @@
     {
       "t": "難しい",
       "r": "むずかしい",
-      "g": "difficile"
+      "g": "difficile",
+      "s": "muzukashii"
     },
     {
       "t": "です"
@@ -265,12 +290,14 @@
     },
     {
       "t": "とても",
-      "g": "très"
+      "g": "très",
+      "s": "totemo"
     },
     {
       "t": "上手",
       "r": "じょうず",
-      "g": "habile"
+      "g": "habile",
+      "s": "jouzu"
     },
     {
       "t": "です"
@@ -284,7 +311,8 @@
     {
       "t": "夏",
       "r": "なつ",
-      "g": "été"
+      "g": "été",
+      "s": "natsu"
     },
     {
       "t": "に"
@@ -295,7 +323,8 @@
     {
       "t": "町",
       "r": "まち",
-      "g": "quartier"
+      "g": "quartier",
+      "s": "machi"
     },
     {
       "t": "で"
@@ -303,7 +332,8 @@
     {
       "t": "祭り",
       "r": "まつり",
-      "g": "fête"
+      "g": "fête",
+      "s": "matsuri"
     },
     {
       "t": "が"
@@ -318,7 +348,8 @@
     {
       "t": "町",
       "r": "まち",
-      "g": "quartier"
+      "g": "quartier",
+      "s": "machi"
     },
     {
       "t": "の"
@@ -326,7 +357,8 @@
     {
       "t": "人",
       "r": "ひと",
-      "g": "gens"
+      "g": "gens",
+      "s": "hito"
     },
     {
       "t": "は"
@@ -342,7 +374,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "を"
@@ -350,7 +383,8 @@
     {
       "t": "買い",
       "r": "かい",
-      "g": "acheter"
+      "g": "acheter",
+      "s": "kau"
     },
     {
       "t": "に"
@@ -358,7 +392,8 @@
     {
       "t": "来ます",
       "r": "きます",
-      "g": "venir"
+      "g": "venir",
+      "s": "kuru"
     },
     {
       "t": "。"
@@ -369,7 +404,8 @@
     {
       "t": "夜",
       "r": "よる",
-      "g": "nuit"
+      "g": "nuit",
+      "s": "yoru"
     },
     {
       "t": "、"
@@ -377,7 +413,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "の"
@@ -392,11 +429,13 @@
     },
     {
       "t": "とても",
-      "g": "très"
+      "g": "très",
+      "s": "totemo"
     },
     {
       "t": "きれい",
-      "g": "beau"
+      "g": "beau",
+      "s": "kirei"
     },
     {
       "t": "です"
@@ -421,7 +460,8 @@
     {
       "t": "提灯",
       "r": "ちょうちん",
-      "g": "lanterne en papier"
+      "g": "lanterne en papier",
+      "s": "chouchin"
     },
     {
       "t": "は"
@@ -429,7 +469,8 @@
     {
       "t": "一番",
       "r": "いちばん",
-      "g": "le meilleur"
+      "g": "le meilleur",
+      "s": "ichiban"
     },
     {
       "t": "だ"
@@ -457,7 +498,8 @@
     {
       "t": "何",
       "r": "なに",
-      "g": "rien (avec négation)"
+      "g": "rien (avec négation)",
+      "s": "nani"
     },
     {
       "t": "も"
@@ -465,14 +507,16 @@
     {
       "t": "言いません",
       "r": "いいません",
-      "g": "dire"
+      "g": "dire",
+      "s": "iu"
     },
     {
       "t": "。"
     },
     {
       "t": "でも",
-      "g": "mais"
+      "g": "mais",
+      "s": "demo"
     },
     {
       "t": "、"
@@ -480,12 +524,14 @@
     {
       "t": "少し",
       "r": "すこし",
-      "g": "un peu"
+      "g": "un peu",
+      "s": "sukoshi"
     },
     {
       "t": "笑いました",
       "r": "わらいました",
-      "g": "sourire"
+      "g": "sourire",
+      "s": "warau"
     },
     {
       "t": "。"

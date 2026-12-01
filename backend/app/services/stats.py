@@ -4,8 +4,8 @@ import fsrs
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
-from app.models import Card, ReviewLog, User
-from app.schemas.learning import DayCount, StatsOut
+from app.models import Card, Item, LookupLog, ReviewLog, User
+from app.schemas.learning import DayCount, LookupCounts, StatsOut, TopLookup
 from app.services import days, srs
 from app.services.session import solid_count, week_out
 
@@ -41,10 +41,33 @@ def _per_day(db: Session, user: User, now: datetime) -> list[DayCount]:
     return [DayCount(day=d.isoformat(), reviews=counts[d]) for d in window]
 
 
+TOP_LOOKUPS = 5
+
+
+def _lookups(db: Session, user: User, now: datetime) -> tuple[LookupCounts, list[TopLookup]]:
+    since = now - timedelta(days=RETENTION_DAYS)
+    base = (LookupLog.user_id == user.id, LookupLog.created_at >= since)
+    by_kind = dict(
+        db.execute(select(LookupLog.kind, func.count(LookupLog.id)).where(*base).group_by(LookupLog.kind)).all()
+    )
+    count = func.count(LookupLog.id)
+    rows = db.execute(
+        select(Item.slug, Item.jp, Item.reading, Item.meaning_fr, count)
+        .join(Item, Item.id == LookupLog.item_id)
+        .where(*base)
+        .group_by(Item.id)
+        .order_by(count.desc(), Item.slug)
+        .limit(TOP_LOOKUPS)
+    ).all()
+    top = [TopLookup(slug=r[0], jp=r[1], reading=r[2], meaning_fr=r[3], count=r[4]) for r in rows]
+    return LookupCounts(reading=by_kind.get("reading", 0), meaning=by_kind.get("meaning", 0)), top
+
+
 def stats(db: Session, user: User, now: datetime) -> StatsOut:
     total_cards = db.scalar(select(func.count(Card.id)).where(Card.user_id == user.id)) or 0
     solid = solid_count(db, user)
     total_reviews = db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == user.id)) or 0
+    counts, top = _lookups(db, user, now)
     return StatsOut(
         solid=solid,
         learning=total_cards - solid,
@@ -52,4 +75,6 @@ def stats(db: Session, user: User, now: datetime) -> StatsOut:
         retention_30d=_retention(db, user, now),
         week=week_out(db, user, now),
         per_day=_per_day(db, user, now),
+        lookups_30d=counts,
+        top_lookups=top,
     )

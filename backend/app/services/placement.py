@@ -39,22 +39,30 @@ def _missing_items(db: Session, user: User, slugs: list[str]) -> list[Item]:
     return list(db.scalars(select(Item).where(Item.slug.in_(set(slugs)), Item.id.not_in(has_card))))
 
 
-def submit_placement(db: Session, user: User, known: list[str], now: datetime) -> int:
+def submit_placement(
+    db: Session, user: User, known: list[str], now: datetime, recognized: list[str] | None = None
+) -> tuple[int, int]:
+    """Returns (known_count, recognized_count). Known words get an Easy review,
+    recognized words a Good one; neither is verified nor logged."""
+    recognized = recognized or []
     for _ in range(2):
-        items = _missing_items(db, user, known)
-        for item in items:
-            card = srs.new_card(user.id, item.id, now, introduced_at=PLACEMENT_INTRODUCED_AT)
-            # apply_review only reads the card; no ReviewLog is stored.
-            srs.apply_review(card, 4, now, fuzz=False)
-            card.verified = False  # solid only after a real successful review
-            db.add(card)
+        known_items = _missing_items(db, user, known)
+        known_ids = {i.id for i in known_items}
+        rec_items = [i for i in _missing_items(db, user, recognized) if i.id not in known_ids]
+        for items, rating in ((known_items, 4), (rec_items, 3)):
+            for item in items:
+                card = srs.new_card(user.id, item.id, now, introduced_at=PLACEMENT_INTRODUCED_AT)
+                # apply_review only reads the card; no ReviewLog is stored.
+                srs.apply_review(card, rating, now, fuzz=False)
+                card.verified = False  # solid only after a real successful review
+                db.add(card)
         user.placement_done = True
         try:
             db.commit()
-            return len(items)
+            return len(known_items), len(rec_items)
         except IntegrityError:
             db.rollback()  # concurrent request created some cards: retry with fresh state
-    return 0
+    return 0, 0
 
 
 def _read_ids(db: Session, user: User) -> set[int]:
@@ -77,26 +85,41 @@ def get_story(db: Session, user: User, slug: str) -> StoryFull | None:
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
         return None
+    linked = {seg["s"] for seg in s.segments if isinstance(seg, dict) and seg.get("s")}
+    words = {}
+    if linked:
+        for item in db.scalars(select(Item).where(Item.slug.in_(linked))):
+            words[item.slug] = {"jp": item.jp, "reading": item.reading, "meaning_fr": item.meaning_fr}
     return StoryFull(
         **_brief(s),
         segments=s.segments,
+        words=words,
         translation_fr=s.translation_fr,
         word_slugs=s.word_slugs,
         read=s.id in _read_ids(db, user),
     )
 
 
-def finish_story(db: Session, user: User, slug: str, add_words: bool, now: datetime) -> FinishOut | None:
+def finish_story(
+    db: Session,
+    user: User,
+    slug: str,
+    add_words: bool,
+    now: datetime,
+    only_slugs: list[str] | None = None,
+) -> FinishOut | None:
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
         return None
-    story_id, word_slugs = s.id, list(s.word_slugs)
+    story_id = s.id
+    # Explicit word_slugs: only those (unknown ones are simply not found); else the story's words.
+    word_slugs = list(only_slugs) if only_slugs is not None else list(s.word_slugs)
     for _ in range(2):
         if story_id not in _read_ids(db, user):
             db.add(StoryRead(user_id=user.id, story_id=story_id, finished_at=now))
         added = 0
         if add_words:
-            order = {slug: n for n, slug in enumerate(word_slugs)}
+            order = {slug: n for n, slug in reversed(list(enumerate(word_slugs)))}
             items = sorted(_missing_items(db, user, word_slugs), key=lambda it: order[it.slug])
             for i, item in enumerate(items):
                 # Due and introduced on the same later day: counts toward that day's quota.

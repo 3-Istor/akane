@@ -79,6 +79,12 @@ class Segment(_Strict):
     t: str
     r: str | None = None
     g: str | None = None
+    s: str | None = None  # slug of the vocabulary word this segment represents
+
+    @field_validator("s")
+    @classmethod
+    def _s(cls, v):
+        return v if v is None else _check_slug(v)
 
     @field_validator("r")
     @classmethod
@@ -177,6 +183,9 @@ def load_stories(directory: Path, word_slugs: set[str] | None = None) -> list[St
         for ws in s.word_slugs:
             if ws not in word_slugs:
                 errors.append(f"{path.name} [{s.slug}]: unknown word slug {ws!r}")
+        for n, seg in enumerate(s.segments):
+            if seg.s is not None and seg.s not in word_slugs:
+                errors.append(f"{path.name} [{s.slug}]: segment {n} has unknown word slug {seg.s!r}")
         stories.append(s)
     if errors:
         raise ContentError("\n".join(errors))
