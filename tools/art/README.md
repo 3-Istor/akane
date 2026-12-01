@@ -6,13 +6,15 @@ Les personnages, réactions et scènes d'Akane sont dessinés en code (Python qu
 - `glyph.py` : convertit les kanji en tracés, pour ne dépendre d'aucune police.
 - `b1.py` à `b5.py` : les planches de la direction artistique v2 (variantes de Kon, distribution, sanctuaire, cuisine, réactions). Elles s'écrivent dans `$AKANE_BOARDS` (par défaut `/tmp/akane-boards`).
 - `export.py` : écrit les fichiers de production (personnages, réactions, scène du matin), avec classes préfixées et animations CSS.
+- `cast2.py` : les sept nouveaux personnages des avatars (`mike`, `shika`, `kero`, `tsuru`, `saru`, `rai`, `kuma`), au trait de `kit.py`, pattes avant levées et un foulard.
+- `avatars.py` : écrit les 12 avatars (`avatar-<id>.svg`), les 12 accessoires (`acc-<id>.svg`) et `avatar-anchors.json`. Les cinq personnages existants y sont habillés pour l'avatar par des options de `kit.py` qui, laissées à leur valeur par défaut, ne changent rien aux autres fichiers. `python3 avatars.py --sheet` réécrit seulement la planche de contrôle `/tmp/akane-avatars-sheet.html` (chaque accessoire sur les 12 personnages, composé comme dans l'appli).
 - `scenes.py` : écrit le sanctuaire pour chaque saison (érable, sol, neige) et chaque heure (matin, jour, soir, nuit, par étalonnage des couleurs), puis les décors des histoires (la cuisine, depuis `b4.py`).
 - `render.py`, `render_anim.py` : captures PNG d'une planche (Playwright et Chrome).
 
 Régénérer tout :
 
 ```sh
-cd tools/art && python3 scenes.py
+cd tools/art && python3 scenes.py && python3 avatars.py
 ```
 
 `scenes.py` importe `export.py`, qui réécrit aussi les personnages et les réactions. Le résultat doit être identique octet pour octet tant que les dessins n'ont pas changé (`git status frontend/src/art`).

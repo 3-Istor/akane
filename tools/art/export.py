@@ -27,7 +27,8 @@ def texts(svg):
         g=lambda n,d=None:(re.search(n+r'="([^"]*)"',a) or [None,d])[1]
         return text_path(t,float(g("x")),float(g("y")),float(g("font-size")),g("text-anchor","start"),g("fill","#0f1830"))
     return re.sub(r'<text([^>]*)>([^<]*)</text>',rep,svg)
-def build(name,short,inner,vb,label):
+def build(name,short,inner,vb,label,anims=None,keep=(),css_extra=""):
+    """anims: animation classes to keep (None keeps all); keep: class names written as they are, unprefixed."""
     inner=texts(inner)
     inner=re.sub(r'class="st st2"','class="st" style="animation-delay:-1.3s"',inner)
     inner=re.sub(r'class="st st3"','class="st" style="animation-delay:-.6s"',inner)
@@ -43,7 +44,8 @@ def build(name,short,inner,vb,label):
             if c=="st2": out.append(pre+"steam");extra.append(("st2",-1.3));continue
             if c=="st3": out.append(pre+"steam");extra.append(("st3",-.6));continue
             if c=="mi2": continue
-            if c in SHORT:
+            if c in keep: out.append(c); continue
+            if c in SHORT and (anims is None or c in anims):
                 out.append(pre+SHORT[c]); used.append(SHORT[c])
         return f'class="{" ".join(out)}"' if out else ""
     inner=re.sub(r'class="([^"]*)"',crep,inner)
@@ -54,6 +56,7 @@ def build(name,short,inner,vb,label):
     used=sorted(set(used))
     css="".join(f'@keyframes {pre}{u}{{{KF[u][2]}}}.{pre}{u}{{{KF[u][1].format(k=pre+u)}}}' for u in used)
     if used: css+="@media (prefers-reduced-motion:reduce){"+",".join("."+pre+u for u in used)+"{animation:none}}"
+    css+=css_extra
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="{label}"><style>{css}</style>{inner}</svg>\n'
     open(os.path.join(OUT,name),"w").write(svg)
     return name,used

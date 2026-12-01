@@ -235,7 +235,7 @@ def _kon(p,variant,shadow_on,k,statue):
     return f'<g>{shadow() if shadow_on else ""}{tailg}<g class="br">{body}<g transform="rotate({t} 100 132)"><g class="{hc}" style="transform-origin:50% 90%">{ears}{face}</g></g>{POSE.get("front","")}</g></g>'
 
 # ---------------- KEN (shiba) ----------------
-def ken(p,shadow_on=True):
+def ken(p,shadow_on=True,neck=None,front=None):
     O,OS,C,CS,IE,D="#d98b3a","#ad6627","#fbefd9","#e6d0ae","#f0c49a","#5a3418"
     s=shadow() if shadow_on else ""
     tail_d="M132 214 C162 218 186 198 180 170 C174 146 140 146 138 168 C137 182 152 188 160 178 C154 194 140 198 128 196 Z"
@@ -247,7 +247,8 @@ def ken(p,shadow_on=True):
     b=part(p,"hl",hl,O)+part(p,"hr",mirror(hl),O,f'<rect x="100" y="150" width="100" height="100" fill="{OS}"/>')
     b+=part(p,"body","M54 232 C48 200 56 150 100 140 C144 150 152 200 146 232 Z",O,sh)
     leg="M76 190 C75 210 74 222 74 231 C81 236 91 236 95 231 C95 220 95 206 96 192"
-    b+=paws(p,leg,O,OS,C,220)
+    if neck: b+=neck
+    b+=paws(p,leg,O,OS,C,220) if front is None else front
     ear="M50 88 C46 68 48 50 56 36 C70 42 82 52 90 62 Z"; ie="M58 78 C56 64 57 54 60 46 C68 52 76 58 82 64 Z"
     h=part(p,"el",ear,O,f'<path d="{ie}" fill="{IE}"/>')+f'<g class="ea" style="transform-origin:30% 100%">'+part(p,"er",mirror(ear),O,f'<path d="M100 0 H200 V120 H100 Z" fill="{OS}" opacity=".4"/><path d="{mirror(ie)}" fill="{IE}"/>')+'</g>'
     head="M100 52 C136 52 158 72 160 100 C162 116 156 128 146 136 C134 146 118 150 100 150 C82 150 66 146 54 136 C44 128 38 116 40 100 C42 72 64 52 100 52 Z"
@@ -272,7 +273,7 @@ def ken(p,shadow_on=True):
     return f'<g>{s}<g class="br">{b}<g class="hd">{h}</g></g></g>'
 
 # ---------------- YUKI (rabbit) ----------------
-def yuki(p,shadow_on=True):
+def yuki(p,shadow_on=True,bowl=True):
     W,WS,P,E="#fbf7ef","#dcd3c3","#f2b8b0","#3a1f2a"
     s=shadow(rx=56) if shadow_on else ""
     ear_l="M74 86 C62 62 60 28 70 8 C84 2 92 30 94 78 Z"
@@ -296,6 +297,9 @@ def yuki(p,shadow_on=True):
     b+=part(p,"scarf","M64 152 Q100 172 136 152 L136 164 Q100 184 64 164 Z","#7fa35a",'<path d="M100 150 H200 V200 H100 Z" fill="#5f8243"/>'+"".join(f'<circle cx="{x}" cy="{163+((x-64)/72*2-1)**2*-6+6:.1f}" r="1.5" fill="#f3ead8"/>' for x in range(72,132,10)))
     b+=part(p,"knot","M120 164 L134 182 L124 184 Z","#7fa35a")
     b+=f'<ellipse cx="82" cy="230" rx="15" ry="6.5" fill="{W}" stroke="{INK}" stroke-width="3"/><ellipse cx="118" cy="230" rx="15" ry="6.5" fill="{WS}" stroke="{INK}" stroke-width="3"/>'
+    if not bowl:
+        b+=f'<ellipse cx="84" cy="186" rx="8" ry="7" fill="{W}" stroke="{INK}" stroke-width="3"/><ellipse cx="116" cy="186" rx="8" ry="7" fill="{WS}" stroke="{INK}" stroke-width="3"/>'
+        return f'<g>{s}<g class="br">{b}<g class="hd">{h}</g></g></g>'
     bowl="M78 178 H122 C122 196 113 205 100 205 C87 205 78 196 78 178 Z"
     b+=part(p,"bowl",bowl,"#2f4a3a",'<path d="M78 186 Q86 192 92 186 Q98 196 104 188 Q112 194 122 186 V176 H78 Z" fill="#4f6b52"/><path d="M110 180 H124 V210 H110 Z" fill="#1f3326" opacity=".6"/>')
     b+=f'<ellipse cx="100" cy="178" rx="22" ry="4.5" fill="#a3c46e" stroke="{INK}" stroke-width="2.6"/>'
@@ -304,7 +308,7 @@ def yuki(p,shadow_on=True):
     return f'<g>{s}<g class="br">{b}<g class="hd">{h}</g></g></g>'
 
 # ---------------- OBAACHAN (tanuki) ----------------
-def baachan(p,shadow_on=True,ladle=False):
+def baachan(p,shadow_on=True,ladle=False,neck=None,front=None):
     F,FS,M,Cr,CrS="#9a8068","#77614d","#3e342c","#efe3cf","#d9c8ad"
     s=shadow(rx=74) if shadow_on else ""
     tail="M64 224 C30 230 8 210 14 186 C20 166 46 168 54 184 C60 198 62 210 76 214 Z"
@@ -318,12 +322,15 @@ def baachan(p,shadow_on=True,ladle=False):
     b+=part(p,"pocket2","M84 200 H116 V214 Q100 220 84 214 Z","#f3ead8",sw=2.6)
     b+=f'<ellipse cx="76" cy="232" rx="15" ry="6" fill="{M}" stroke="{INK}" stroke-width="3"/><ellipse cx="124" cy="232" rx="15" ry="6" fill="{M}" stroke="{INK}" stroke-width="3"/>'
     arm="M50 184 C42 198 46 214 60 216 C70 214 72 202 66 190 Z"
-    b+=part(p,"al",arm,F,f'<path d="M30 206 H80 V230 H30 Z" fill="{M}"/>')
-    if ladle:
-        b+=ln("M158 192 L190 112",w=7)+ln("M158 192 L190 112",c="#c9a46e",w=3.6)+f'<path d="M178 112 Q176 92 194 90 Q210 92 208 110 Z" fill="#c9a46e" stroke="{INK}" stroke-width="2.8" stroke-linejoin="round"/>'
-        b+=part(p,"ar","M150 184 C160 172 172 172 174 186 C174 196 164 202 154 198 Z",F,f'<path d="M150 160 H200 V188 H150 Z" fill="{M}" opacity="0"/><path d="M160 170 H190 V200 H160 Z" fill="{FS}"/>')
+    if neck: b+=neck
+    if front is not None: b+=front
     else:
-        b+=part(p,"ar",mirror(arm),F,f'<path d="M120 206 H170 V230 H120 Z" fill="{M}"/><path d="M130 180 H170 V206 H130 Z" fill="{FS}"/>')
+        b+=part(p,"al",arm,F,f'<path d="M30 206 H80 V230 H30 Z" fill="{M}"/>')
+        if ladle:
+            b+=ln("M158 192 L190 112",w=7)+ln("M158 192 L190 112",c="#c9a46e",w=3.6)+f'<path d="M178 112 Q176 92 194 90 Q210 92 208 110 Z" fill="#c9a46e" stroke="{INK}" stroke-width="2.8" stroke-linejoin="round"/>'
+            b+=part(p,"ar","M150 184 C160 172 172 172 174 186 C174 196 164 202 154 198 Z",F,f'<path d="M150 160 H200 V188 H150 Z" fill="{M}" opacity="0"/><path d="M160 170 H190 V200 H160 Z" fill="{FS}"/>')
+        else:
+            b+=part(p,"ar",mirror(arm),F,f'<path d="M120 206 H170 V230 H120 Z" fill="{M}"/><path d="M130 180 H170 V206 H130 Z" fill="{FS}"/>')
     h=f'<circle cx="100" cy="70" r="15" fill="#ece6dc" stroke="{INK}" stroke-width="3"/>'+ln("M90 66 Q100 58 110 66 M88 74 Q100 66 112 74",c="#c4bcae",w=2)
     h+=ln("M80 64 L122 78",c="#c63a22",w=3.6)+f'<circle cx="80" cy="64" r="3.6" fill="#c63a22" stroke="{INK}" stroke-width="2"/>'
     for cx in (54,146):
@@ -348,7 +355,7 @@ def baachan(p,shadow_on=True,ladle=False):
     return f'<g>{s}<g class="br">{b}<g class="hd">{h}</g></g></g>'
 
 # ---------------- GEN-SAN (owl) ----------------
-def gen(p,shadow_on=True,lantern=True):
+def gen(p,shadow_on=True,lantern=True,neck=None,front=None):
     B,BS,BL,BLS,DS,IND="#9a6b45","#74502f","#dcbb92","#c49f74","#f3e3c4","#2a3a63"
     s=shadow(rx=64) if shadow_on else ""
     tuft="M60 72 L44 30 L86 56 Z"
@@ -371,11 +378,13 @@ def gen(p,shadow_on=True,lantern=True):
     body+=ln("M62 86 Q72 80 88 86",w=3.6)+ln("M138 86 Q128 80 112 86",w=3.6)
     body+=f'<path d="M93 116 Q100 111 107 116 L100 130 Z" fill="#e8a23a" stroke="{INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M100 116 L100 130 L107 116 Z" fill="#c4802a"/>'
     body+=f'<ellipse cx="62" cy="128" rx="7" ry="3.6" fill="#f2937a" opacity=".6"/><ellipse cx="138" cy="128" rx="7" ry="3.6" fill="#f2937a" opacity=".6"/>'
+    if neck: body+=neck
     wl="M40 134 C26 156 28 194 48 210 C52 204 56 200 56 192 C60 196 62 188 62 180 C64 164 62 148 56 138 Z"
     body+=part(p,"wl",wl,BS,ln("M40 180 q6 4 12 2 M38 196 q6 3 12 1",c="#5c3f25",w=2.2))
     wr=mirror(wl)
     body+=part(p,"wr",wr,BS,ln("M160 180 q-6 4 -12 2 M162 196 q-6 3 -12 1",c="#5c3f25",w=2.2))
     body+=f'<g fill="#e8a23a" stroke="{INK}" stroke-width="2.6">'+"".join(f'<ellipse cx="{x}" cy="230" rx="4" ry="5"/>' for x in (80,88,96,104,112,120))+'</g>'
+    if front: body+=front
     if lantern:
         L=ln("M160 186 L176 188",w=2.4)+f'<g class="sw" style="transform-origin:50% 0%">'+ln("M176 188 V198",w=2.4)
         L+=f'<rect x="168" y="196" width="16" height="5" rx="1.5" fill="{INK}"/>'
