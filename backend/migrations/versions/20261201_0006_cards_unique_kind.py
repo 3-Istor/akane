@@ -62,9 +62,11 @@ def upgrade() -> None:
         op.create_index(NEW_UNIQUE, "cards", ["user_id", "item_id", "kind"], unique=True)
         return
 
+    # Offline (--sql, used by the migration lint) there is no database to ask.
+    online = not op.get_context().as_sql
     with op.get_context().autocommit_block():
         bind = op.get_bind()
-        if _index_valid(bind) is False:
+        if online and _index_valid(bind) is False:
             op.execute(f"DROP INDEX CONCURRENTLY IF EXISTS {NEW_UNIQUE}")
         op.execute(f"SET lock_timeout = '{BUILD_LOCK_TIMEOUT}'")
         try:
@@ -78,7 +80,7 @@ def upgrade() -> None:
             )
         finally:
             op.execute("RESET lock_timeout")
-        if not _index_valid(bind):
+        if online and not _index_valid(bind):
             raise RuntimeError(f"{NEW_UNIQUE} is not valid; the old constraint is kept")
     # Short ACCESS EXCLUSIVE lock, bounded by the migration's lock_timeout.
     op.execute(f"ALTER TABLE cards DROP CONSTRAINT IF EXISTS {OLD_UNIQUE_PG}")
