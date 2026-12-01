@@ -85,6 +85,27 @@ def test_story_segment_with_kanji_needs_reading(tmp_path):
     assert "s-one" in str(e.value)
 
 
+def test_segment_s_valid_is_synced(db, tmp_path):
+    make_dir(tmp_path, stories=[story(segments=[{"t": "水", "r": "みず", "s": "a-b"}, {"t": "です"}])])
+    assert load_stories(tmp_path / "stories", {"a-b"})[0].segments[0].s == "a-b"
+    sync(db, tmp_path)
+    db.commit()
+    assert db.query(Story).one().segments[0]["s"] == "a-b"
+
+
+def test_segment_s_unknown_is_rejected(tmp_path):
+    make_dir(tmp_path, stories=[story(segments=[{"t": "水", "r": "みず", "s": "ghost"}])])
+    with pytest.raises(ContentError) as e:
+        load_stories(tmp_path / "stories", {"a-b"})
+    assert "ghost" in str(e.value) and "s-one" in str(e.value)
+
+
+def test_segment_s_bad_format_is_rejected(tmp_path):
+    make_dir(tmp_path, stories=[story(segments=[{"t": "水", "r": "みず", "s": "Bad Slug"}])])
+    with pytest.raises(ContentError):
+        load_stories(tmp_path / "stories", {"a-b"})
+
+
 def test_unknown_word_slug_in_story_is_rejected(tmp_path):
     make_dir(tmp_path, stories=[story(word_slugs=["nope"])])
     with pytest.raises(ContentError) as e:

@@ -25,4 +25,5 @@ def post_placement(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    return PlacementResult(known_count=service.submit_placement(db, user, body.known, now))
+    known, recognized = service.submit_placement(db, user, body.known, now, body.recognized)
+    return PlacementResult(known_count=known, recognized_count=recognized)

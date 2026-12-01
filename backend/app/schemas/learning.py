@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -76,10 +77,12 @@ class PlacementOut(BaseModel):
 class PlacementIn(BaseModel):
     known: list[str] = Field(default_factory=list, max_length=100)
     unknown: list[str] = Field(default_factory=list, max_length=100)
+    recognized: list[str] = Field(default_factory=list, max_length=100)
 
 
 class PlacementResult(BaseModel):
     known_count: int
+    recognized_count: int = 0
 
 
 class StoryListItem(BaseModel):
@@ -99,6 +102,7 @@ class StoryFull(StoryListItem):
 
 class FinishIn(BaseModel):
     add_words: bool = False
+    word_slugs: list[str] | None = Field(default=None, max_length=50)
 
 
 class FinishOut(BaseModel):
@@ -110,6 +114,26 @@ class DayCount(BaseModel):
     reviews: int
 
 
+class LookupIn(BaseModel):
+    kind: Literal["reading", "meaning"]
+    item_slug: str | None = None
+    story_slug: str | None = None
+    segment_index: int | None = Field(default=None, ge=0)
+
+
+class LookupCounts(BaseModel):
+    reading: int
+    meaning: int
+
+
+class TopLookup(BaseModel):
+    slug: str
+    jp: str
+    reading: str
+    meaning_fr: str
+    count: int
+
+
 class StatsOut(BaseModel):
     solid: int
     learning: int
@@ -117,3 +141,5 @@ class StatsOut(BaseModel):
     retention_30d: float | None
     week: WeekOut
     per_day: list[DayCount]
+    lookups_30d: LookupCounts
+    top_lookups: list[TopLookup]
