@@ -178,3 +178,121 @@
     animation: none;
   }
 }
+
+/* Reading cards */
+.review-card__label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.review-card__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border: 2px solid var(--vermilion);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+}
+
+.review-card__question {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.review-card__word--small {
+  margin-top: var(--space-2);
+  font-size: 40px;
+}
+
+.review-card__reading--big {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.review-card__verdict {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 16px;
+}
+
+.review-card__verdict strong {
+  font-size: 18px;
+}
+
+.review-card__verdict--correct strong {
+  color: var(--ink);
+}
+
+.review-card__verdict--close strong,
+.review-card__verdict--wrong strong {
+  color: var(--vermilion);
+}
+
+.review-card__typed {
+  font-size: 20px;
+  color: var(--ink-muted);
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 2px;
+}
+
+.review-card__typed-close {
+  color: var(--ink-muted);
+}
+
+/* Typing field under a reading card */
+.review-card__type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  margin-right: 6px;
+}
+
+.review-card__type-label {
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+.review-card__input {
+  min-height: 56px;
+  padding: 0 var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.review-card__input:focus-visible {
+  outline: 3px solid var(--vermilion-light);
+  outline-offset: 2px;
+}
+
+.review-card__type-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  margin-right: 6px;
+}
+
+.review-card__type-note {
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}

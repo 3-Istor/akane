@@ -70,3 +70,36 @@ describe('finishStory', () => {
     expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ add_words: false })
   })
 })
+
+describe('v0.2 calls', () => {
+  it('sends typed only when there is one', async () => {
+    const { review } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{"card_id":1}', { status: 200 }))
+    await review(1, 3, 1200, 'やま')
+    await review(2, 1, 900)
+    await review(3, 2, 900, '')
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ card_id: 1, rating: 3, duration_ms: 1200, typed: 'やま' })
+    expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ card_id: 2, rating: 1, duration_ms: 900 })
+    expect(JSON.parse(fn.mock.calls[2][1].body)).toEqual({ card_id: 3, rating: 2, duration_ms: 900 })
+  })
+
+  it('patches settings from an object or a number', async () => {
+    const { updateSettings } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{}', { status: 200 }))
+    await updateSettings({ reading_per_day: 7 })
+    await updateSettings(12)
+    expect(fn.mock.calls[0][1].method).toBe('PATCH')
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ reading_per_day: 7 })
+    expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ new_per_day: 12 })
+  })
+
+  it('asks for the pitfalls and moves them forward', async () => {
+    const { getPitfalls, reviewPitfallsNow } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{"updated":2}', { status: 200 }))
+    await getPitfalls()
+    await reviewPitfallsNow(['yama', 'kyou'])
+    expect(fn.mock.calls[0][0]).toBe('/api/pitfalls')
+    expect(fn.mock.calls[1][0]).toBe('/api/pitfalls/review-now')
+    expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ item_slugs: ['yama', 'kyou'] })
+  })
+})

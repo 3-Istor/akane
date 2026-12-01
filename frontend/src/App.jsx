@@ -1,5 +1,6 @@
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
+import Pitfalls from './screens/Pitfalls.jsx'
 import Placement from './screens/Placement.jsx'
 import Progress from './screens/Progress.jsx'
 import Session from './screens/Session.jsx'
@@ -26,5 +27,6 @@ export default function App() {
   if (name === 'stories') return <Stories />
   if (name === 'story') return <Story key={params.slug} slug={params.slug} />
   if (name === 'progress') return <Progress />
+  if (name === 'pitfalls') return <Pitfalls />
   return <NotFound />
 }

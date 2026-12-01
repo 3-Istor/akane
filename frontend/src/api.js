@@ -43,19 +43,26 @@ async function request(method, path, body) {
   return data
 }
 
-// -> {display_name, new_per_day, placement_done}
+// -> {display_name, new_per_day, reading_per_day, placement_done}
 export const getMe = () => request('GET', '/me')
 
-// n: new words per day, 0 to 30 -> same shape as getMe
-export const updateSettings = (n) => request('PATCH', '/me/settings', { new_per_day: n })
+// {new_per_day?: 0..30, reading_per_day?: 0..20} (a bare number is new_per_day) -> same shape as getMe
+export const updateSettings = (settings) =>
+  request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings)
 
 // -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme} | null, completed_today}
-// Card: {card_id, is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}
+// Card: {card_id, kind: 'meaning'|'reading', is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}
 export const startSession = () => request('POST', '/session/start')
 
-// rating 1..4 -> {card_id, due, became_solid, solid_count}
-export const review = (cardId, rating, durationMs) =>
-  request('POST', '/reviews', { card_id: cardId, rating, duration_ms: durationMs ?? null })
+// rating 1..4, typed: the reading typed on a reading card (omitted otherwise)
+// -> {card_id, due, became_solid, solid_count, verdict?: 'correct'|'close'|'wrong'}
+export const review = (cardId, rating, durationMs, typed) =>
+  request('POST', '/reviews', {
+    card_id: cardId,
+    rating,
+    duration_ms: durationMs ?? null,
+    ...(typed != null && typed !== '' ? { typed: typed.slice(0, 40) } : {}),
+  })
 
 // -> {days: bool[7], done, goal}
 export const completeSession = () => request('POST', '/session/complete')
@@ -80,9 +87,16 @@ export const finishStory = (slug, addWords, wordSlugs) =>
     ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
   })
 
-// -> {solid, learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
+// -> {solid, solid_meaning, solid_reading, learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
 //     lookups_30d: {reading, meaning}, top_lookups: [{slug, jp, reading, meaning_fr, count}]}
 export const getStats = () => request('GET', '/stats')
+
+// Item: {slug, jp, reading, meaning_fr, example_jp, example_fr}
+// -> {repeated: [{item, typed, count, last_at}], confusions: [{item, confused_with, count, last_at}]}
+export const getPitfalls = () => request('GET', '/pitfalls')
+
+// Makes the reading cards of these words due now -> {updated}
+export const reviewPitfallsNow = (itemSlugs) => request('POST', '/pitfalls/review-now', { item_slugs: itemSlugs })
 
 // body {kind: 'reading'|'meaning', item_slug?, story_slug?, segment_index?} -> 204
 export const postLookup = (body) => request('POST', '/lookups', body)
