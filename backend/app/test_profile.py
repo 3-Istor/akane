@@ -232,7 +232,8 @@ def test_achievements_list(client, db):
     unlock(db, u, "placement")
     r = client.get("/api/achievements")
     assert r.status_code == 200
-    body = r.json()
+    assert r.json()["unlocked"] == []
+    body = r.json()["achievements"]
     assert [a["key"] for a in body] == [a["key"] for a in achievements.CATALOG]
     by_key = {a["key"]: a for a in body}
     assert by_key["placement"]["unlocked_at"] is not None
@@ -245,7 +246,7 @@ def test_achievements_list_is_per_user(client, db):
     other = user(client, db, sub="other")
     unlock(db, other, "placement")
     user(client, db, sub="me")
-    assert all(a["unlocked_at"] is None for a in client.get("/api/achievements").json())
+    assert all(a["unlocked_at"] is None for a in client.get("/api/achievements").json()["achievements"])
 
 
 def test_placement_unlocks_placement(client, db):
@@ -395,3 +396,38 @@ def test_evaluation_failure_does_not_fail_the_action(client, db, monkeypatch):
     assert r.status_code == 200
     assert r.json()["unlocked"] == []
     assert r.json()["done"] == 1
+
+
+def test_get_achievements_catches_up_on_past_progress_once(client, db):
+    other = user(client, db, sub="other")
+    items = make_items(db, 10)
+    solid_cards(db, other, items)
+    u = user(client, db, sub="me")
+    solid_cards(db, u, items)
+    assert db.query(Achievement).filter_by(user_id=u.id).count() == 0
+    r = client.get("/api/achievements")
+    assert r.status_code == 200
+    assert keys(r.json()) == ["solides-10"]
+    by_key = {a["key"]: a for a in r.json()["achievements"]}
+    assert by_key["solides-10"]["unlocked_at"] is not None
+    assert by_key["solides-50"]["unlocked_at"] is None
+    assert client.get("/api/achievements").json()["unlocked"] == []
+    assert db.query(Achievement).filter_by(user_id=u.id, key="solides-10").count() == 1
+
+
+def test_get_achievements_never_unlocks_moments(client, db):
+    user(client, db)
+    set_now(datetime(2026, 1, 1, 22, 30, tzinfo=timezone.utc))
+    assert client.get("/api/achievements").json()["unlocked"] == []
+
+
+def test_get_profile_catches_up_so_cosmetics_are_unlocked(client, db):
+    u = user(client, db)
+    items = make_items(db, 10)
+    solid_cards(db, u, items)
+    body = client.get("/api/profile").json()
+    assert "unlocked" not in body
+    acc = {a["id"]: a for a in body["catalog"]["accessories"]}
+    assert acc["megane"]["unlocked"]
+    assert db.query(Achievement).filter_by(user_id=u.id, key="solides-10").count() == 1
+    assert client.get("/api/achievements").json()["unlocked"] == []

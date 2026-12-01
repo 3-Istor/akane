@@ -31,6 +31,11 @@ class AchievementOut(BaseModel):
     unlocks: list[UnlockOut]
 
 
+class AchievementsOut(BaseModel):
+    achievements: list[AchievementOut]
+    unlocked: list[AchievementBrief] = []  # unlocked by this very request (past progress caught up)
+
+
 class CosmeticOut(BaseModel):
     id: str
     label_fr: str

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.profile import AchievementOut, ProfileIn, ProfileOut
+from app.schemas.profile import AchievementsOut, ProfileIn, ProfileOut
 from app.security import current_user
 from app.services import achievements
 from app.services import profile as service
@@ -15,7 +15,13 @@ router = APIRouter(prefix="/api", tags=["profile"])
 
 
 @router.get("/profile", response_model=ProfileOut)
-def get_profile(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_profile(
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    # Catch up on past progress so cosmetics are already unlocked when the profile opens.
+    achievements.unlock(db, user, now)
     return service.get_profile(db, user)
 
 
@@ -32,6 +38,12 @@ def put_profile(
         raise HTTPException(status_code=422, detail=str(e))
 
 
-@router.get("/achievements", response_model=list[AchievementOut])
-def list_achievements(user: User = Depends(current_user), db: Session = Depends(get_db)):
-    return achievements.list_achievements(db, user)
+@router.get("/achievements", response_model=AchievementsOut)
+def list_achievements(
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    # Catch up on past progress (moments need a session completion, so never here).
+    unlocked = achievements.unlock(db, user, now)
+    return AchievementsOut(achievements=achievements.list_achievements(db, user), unlocked=unlocked)
