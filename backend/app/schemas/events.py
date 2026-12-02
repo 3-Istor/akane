@@ -1,0 +1,54 @@
+import json
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+EventName = Literal[
+    "screen_view", "lab_open", "lab_try", "lab_vote", "lab_toggle", "audio_play", "hint_shown", "golden_error"
+]
+FLAGS = {"golden": True, "hint": True}  # the test switches and their defaults
+RETENTION_DAYS = 180
+MAX_PROPS_BYTES = 1024
+MAX_BATCH = 20
+
+
+def props_size(props: dict) -> int:
+    return len(json.dumps(props, ensure_ascii=False).encode("utf-8"))
+
+
+class EventIn(BaseModel):
+    name: EventName
+    feature: str | None = Field(default=None, min_length=1, max_length=40, pattern=r"^[a-z0-9_]+$")
+    props: dict | None = None
+
+    @field_validator("props")
+    @classmethod
+    def _small(cls, value):
+        if value is not None and props_size(value) > MAX_PROPS_BYTES:
+            raise ValueError("props are limited to 1 KB")
+        return value
+
+
+class EventsIn(BaseModel):
+    events: list[EventIn] = Field(min_length=1, max_length=MAX_BATCH)
+
+
+class UserUsage(BaseModel):
+    id: int
+    name: str
+    active_days: int
+    reviews: int
+    retention: float | None
+    retained_words: int
+    events: dict[str, int]
+
+
+class VoteCount(BaseModel):
+    like: int
+    bof: int
+
+
+class UsageOut(BaseModel):
+    days: int
+    users: list[UserUsage]
+    votes: dict[str, VoteCount]

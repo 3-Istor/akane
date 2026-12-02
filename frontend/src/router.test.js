@@ -13,6 +13,7 @@ describe('parsePath', () => {
     expect(parsePath('#/stories')).toEqual({ name: 'stories', params: {} })
     expect(parsePath('#/pieges')).toEqual({ name: 'pitfalls', params: {} })
     expect(parsePath('#/profil')).toEqual({ name: 'profile', params: {} })
+    expect(parsePath('#/labo')).toEqual({ name: 'labo', params: {} })
     expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
     expect(parsePath('#/story/%E8%8C%B6')).toEqual({ name: 'story', params: { slug: '茶' } })
   })

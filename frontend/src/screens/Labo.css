@@ -1,0 +1,749 @@
+/* The Labo: a hub of paper slips pinned under the shrine, one per feature */
+.labo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---------------------------------------------------------------- hero */
+
+.labo-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.labo-hero__stage {
+  position: relative;
+  width: calc(100% - 6px);
+  aspect-ratio: 960 / 540;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background: #f3dcc0;
+}
+
+.labo-hero__stage--nuit {
+  background: var(--indigo-deep);
+}
+
+.labo-hero__scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Three lit lanterns hang from the top edge, swaying like the week's */
+.labo-hero__lanterns {
+  position: absolute;
+  top: -4px;
+  left: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.labo-hero__lanterns .lantern {
+  width: 26px;
+  height: 37px;
+  transform-origin: 50% 0;
+  animation: lantern-sway 4.2s ease-in-out infinite;
+}
+
+.labo-hero__lanterns .lantern:nth-child(2) {
+  margin-top: 8px;
+  animation-duration: 3.6s;
+  animation-delay: -1.2s;
+}
+
+.labo-hero__lanterns .lantern:nth-child(3) {
+  animation-delay: -2.1s;
+}
+
+.labo-hero__lanterns .lantern__paper {
+  fill: var(--vermilion);
+}
+
+.labo-hero__lanterns .lantern__ribs {
+  stroke: #9e2c18;
+}
+
+/* Kon's flask: a paper medallion in the corner, bubbling gently */
+.labo-hero__flask {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--warm-white);
+  color: var(--vermilion);
+  box-shadow: 3px 3px 0 var(--outline);
+  animation: labo-bob 3.4s ease-in-out infinite;
+}
+
+@keyframes labo-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+.labo-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.labo-hero__jp {
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--vermilion-light);
+}
+
+.labo-hero__title {
+  font-size: 30px;
+}
+
+.labo-hero__intro {
+  font-size: 16px;
+  color: var(--on-indigo-muted);
+}
+
+.labo-hero__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--indigo-raised);
+  font-size: 14px;
+}
+
+.labo-chip strong {
+  font-weight: 800;
+}
+
+.labo-chip--live {
+  background: var(--vermilion);
+  color: var(--warm-white);
+}
+
+.labo-chip--test {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- groups */
+
+.labo-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.labo-group__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.labo-group__jp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--paper);
+  border-radius: 8px;
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--paper);
+  transform: rotate(-4deg);
+}
+
+.labo-group--live .labo-group__jp {
+  background: var(--vermilion);
+  border-color: #8e2a17;
+}
+
+.labo-group--test .labo-group__jp {
+  background: var(--gold);
+  border-color: var(--gold-deep);
+  color: var(--ink);
+}
+
+.labo-group--soon .labo-group__jp {
+  border-style: dashed;
+  color: var(--on-indigo-muted);
+  border-color: var(--on-indigo-muted);
+}
+
+.labo-group__title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 22px;
+}
+
+.labo-group__count {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.labo-group__text {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--on-indigo-muted);
+}
+
+.labo-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- one feature */
+
+.lab-card {
+  margin-right: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--outline);
+  overflow-wrap: anywhere;
+}
+
+.lab-card--soon {
+  background: #ebe1cb;
+}
+
+.lab-card__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 68px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: calc(var(--radius-card) - 3px);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.lab-card__summary::-webkit-details-marker {
+  display: none;
+}
+
+.lab-card__summary:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.lab-card__summary .seal {
+  margin: 0 2px;
+}
+
+/* The gold seal of the features being tested */
+.seal--gold {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
+  color: var(--ink);
+  border-color: var(--gold-deep);
+}
+
+.lab-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-card__name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.lab-card--soon .lab-card__name {
+  color: var(--ink-soft);
+}
+
+.lab-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lab-tag {
+  padding: 1px 8px;
+  border: 1.5px solid var(--outline);
+  border-radius: 999px;
+  background: var(--warm-white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lab-tag--on {
+  background: var(--gold);
+}
+
+.lab-tag--off {
+  background: transparent;
+  color: var(--ink-muted);
+  border-style: dashed;
+}
+
+.lab-card__chevron {
+  color: var(--ink-muted);
+  transition: transform 160ms ease-out;
+}
+
+details[open] > .lab-card__summary .lab-card__chevron {
+  transform: rotate(90deg);
+}
+
+details[open] > .lab-card__summary {
+  border-bottom: 2px dashed #c9bb9c;
+  border-radius: calc(var(--radius-card) - 3px) calc(var(--radius-card) - 3px) 0 0;
+}
+
+.lab-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  font-size: 16px;
+  line-height: 1.55;
+  animation: lab-unfold 200ms ease-out;
+}
+
+@keyframes lab-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lab-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-block__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+/* The "why": a strip of warm paper with a vermilion edge, like a note pinned on the slip */
+.lab-block--why {
+  padding: var(--space-3) var(--space-4);
+  background: var(--warm-white);
+  border-left: 5px solid var(--vermilion);
+  border-radius: 4px 10px 10px 4px;
+}
+
+.lab-block__source {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.lab-block__source a {
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.lab-block__note {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.lab-block__go {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch-min);
+  margin-top: 4px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.lab-block__go:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+/* The demo tray: lantern paper, its own dashed frame, so it reads as a sandbox */
+.lab-block--try {
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px dashed #9c937f;
+  border-radius: var(--radius-button);
+  background: #e9dcc2;
+}
+
+/* ---------------------------------------------------------------- switch */
+
+.lab-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+}
+
+.lab-switch__label {
+  font-weight: 800;
+}
+
+.lab-switch__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* The track, drawn by ::before; the knob slides over it */
+.lab-switch__toggle::before {
+  content: '';
+  width: 56px;
+  height: 32px;
+  border: 2.5px solid var(--outline);
+  border-radius: 999px;
+  background: #d6cbb3;
+  transition: background var(--transition-fast);
+}
+
+.lab-switch__toggle {
+  position: relative;
+}
+
+.lab-switch__knob {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border: 2.5px solid var(--outline);
+  border-radius: 50%;
+  background: var(--warm-white);
+  transition: transform 140ms ease-out;
+}
+
+.lab-switch__toggle--on {
+  color: var(--ink);
+}
+
+.lab-switch__toggle--on::before {
+  background: var(--gold);
+}
+
+.lab-switch__toggle--on .lab-switch__knob {
+  transform: translateX(24px);
+}
+
+.lab-switch__toggle:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.lab-switch__toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lab-switch__failed {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--vermilion);
+}
+
+/* ---------------------------------------------------------------- votes */
+
+.lab-votes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lab-votes__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.lab-vote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 2.5px solid var(--outline);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.lab-vote:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.lab-vote--like.lab-vote--on {
+  background: var(--vermilion);
+  color: var(--warm-white);
+}
+
+.lab-vote--bof.lab-vote--on {
+  background: var(--indigo-raised);
+  color: var(--paper);
+}
+
+.lab-vote:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.lab-votes__thanks {
+  min-height: 1.4em;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- admin */
+
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.admin__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 22px;
+}
+
+.admin__title-jp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  background: var(--indigo);
+  color: var(--paper);
+  font-size: 22px;
+  transform: rotate(-5deg);
+}
+
+.admin__intro,
+.admin__note {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.admin__subtitle {
+  margin-top: var(--space-3);
+  font-size: 18px;
+}
+
+.admin__kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.admin__users,
+.admin__votes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-user {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+}
+
+.admin-user__name {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.admin-user__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.admin-user__stats dt {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.admin-user__stats dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.admin-user__none {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.admin-user__events {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-user__top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.admin-user__top li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-user__event {
+  min-width: 0;
+}
+
+.admin-user__count {
+  font-weight: 800;
+}
+
+.admin-user__warn {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--gold-deep);
+  background: #f7ecc6;
+  border-radius: 4px 8px 8px 4px;
+  font-size: 14px;
+}
+
+.admin-vote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-vote__name {
+  font-weight: 700;
+}
+
+.admin-vote__bar {
+  display: flex;
+  height: 10px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: #d6cbb3;
+  overflow: hidden;
+}
+
+.admin-vote__like {
+  background: var(--vermilion);
+}
+
+.admin-vote__bof {
+  background: var(--indigo-raised);
+}
+
+.admin-vote__counts {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labo-hero__lanterns .lantern,
+  .labo-hero__flask,
+  .lab-card__body {
+    animation: none;
+  }
+}

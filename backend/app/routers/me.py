@@ -5,6 +5,7 @@ from app.database import get_db
 from app.models import User
 from app.schemas.learning import MeOut, SettingsIn
 from app.security import current_user
+from app.services import events
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
@@ -16,6 +17,8 @@ def _me(user: User) -> MeOut:
         reading_per_day=user.reading_per_day,
         placement_done=user.placement_done,
         language=user.language,
+        is_admin=events.is_admin(user),
+        flags=events.flags_of(user),
     )
 
 
@@ -30,5 +33,7 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
         user.new_per_day = body.new_per_day
     if body.reading_per_day is not None:
         user.reading_per_day = body.reading_per_day
+    if body.flags is not None:
+        user.flags = {**(user.flags or {}), **body.flags}
     db.commit()
     return _me(user)

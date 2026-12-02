@@ -161,3 +161,33 @@ def test_english_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_labo_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0008")
+    upgrade_to(db_path, monkeypatch, "0009")
+    with sqlite3.connect(db_path) as c:
+        # The previous release's inserts, without the new columns, still work.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO items (id, slug, kind, jp, reading, meaning_fr, pos, freq_rank, tags) "
+                  "VALUES (1, 'mizu', 'word', '水', 'みず', 'eau', 'nom', 1, '[]')")
+        c.execute("INSERT INTO cards (id, user_id, item_id, state, due, verified, introduced_at) "
+                  "VALUES (1, 1, 1, 1, '2026-12-01', 0, '2026-12-01')")
+        c.execute("INSERT INTO answer_logs (user_id, card_id, item_id, kind, typed, normalized, verdict, "
+                  "created_at) VALUES (1, 1, 1, 'reading', 'みす', 'みす', 'close', '2026-12-01')")
+        assert c.execute("SELECT flags FROM users").fetchone() == (None,)
+        assert c.execute("SELECT confident, first_typed FROM answer_logs").fetchone() == (None, None)
+        assert c.execute("SELECT count(*) FROM events").fetchone() == (0,)
+
+    downgrade_to(db_path, monkeypatch, "0008")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert "events" not in tables
+        assert "flags" not in [r[1] for r in c.execute("PRAGMA table_info(users)")]
+        assert "confident" not in [r[1] for r in c.execute("PRAGMA table_info(answer_logs)")]
+        assert c.execute("SELECT count(*) FROM answer_logs").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

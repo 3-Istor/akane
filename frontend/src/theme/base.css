@@ -94,6 +94,13 @@ a {
   color: var(--ink-muted);
 }
 
+/* The middle dot of inclusive writing (Sûr·e), visible in a Latin font (see MidDot.jsx) */
+.middot {
+  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
+  font-weight: 900;
+  margin: 0 0.06em;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -21,6 +21,8 @@ class User(Base):
     placement_done: Mapped[bool] = mapped_column(default=False)
     # 'fr', 'en', or None: the language of the device (Accept-Language).
     language: Mapped[str | None] = mapped_column(String(2), default=None)
+    # Per-user test switches (Labo), e.g. {"golden": false}; missing keys mean the default.
+    flags: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -143,6 +145,9 @@ class AnswerLog(Base):
     normalized: Mapped[str] = mapped_column(String(40))
     verdict: Mapped[str] = mapped_column(String(8))
     confused_with_item_id: Mapped[int | None] = mapped_column(ForeignKey("items.id"), default=None)
+    # Golden error test: the learner said they were sure. first_typed: the try before a hint.
+    confident: Mapped[bool | None] = mapped_column(default=None)
+    first_typed: Mapped[str | None] = mapped_column(String(40), default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -168,3 +173,21 @@ class Achievement(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     key: Mapped[str] = mapped_column(String(40))
     unlocked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Event(Base):
+    """One usage event (see services/events.py for the allowed names)."""
+
+    __tablename__ = "events"
+    __table_args__ = (
+        Index("ix_events_created_at", "created_at"),
+        Index("ix_events_name_created_at", "name", "created_at"),
+        Index("ix_events_user_id_created_at", "user_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    name: Mapped[str] = mapped_column(String(24))
+    feature: Mapped[str | None] = mapped_column(String(40), default=None)
+    props: Mapped[dict | None] = mapped_column(JSON, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

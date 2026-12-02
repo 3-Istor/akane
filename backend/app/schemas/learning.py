@@ -1,9 +1,10 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictBool, field_validator
 
 from app.schemas.profile import AchievementBrief
+from app.schemas.events import FLAGS
 
 
 class MeOut(BaseModel):
@@ -12,6 +13,8 @@ class MeOut(BaseModel):
     reading_per_day: int
     placement_done: bool
     language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
+    is_admin: bool = False
+    flags: dict[str, bool] = {"golden": True, "hint": True}
 
 
 class SettingsIn(BaseModel):
@@ -19,6 +22,16 @@ class SettingsIn(BaseModel):
 
     new_per_day: int | None = Field(default=None, ge=0, le=30)
     reading_per_day: int | None = Field(default=None, ge=0, le=20)
+    # Test switches of the Labo; only the keys in schemas.events.FLAGS.
+    flags: dict[str, StrictBool] | None = None
+
+    @field_validator("flags")
+    @classmethod
+    def _known_flags(cls, value):
+        unknown = set(value or {}) - set(FLAGS)
+        if unknown:
+            raise ValueError(f"unknown flags: {sorted(unknown)}")
+        return value
 
 
 # Fields named *_fr carry the text in the language of the request (French when
@@ -65,6 +78,10 @@ class ReviewIn(BaseModel):
     duration_ms: int | None = Field(default=None, ge=0)
     # Typed reading (reading cards only); the server computes the verdict.
     typed: str | None = Field(default=None, min_length=1, max_length=40)
+    # Golden error test: the learner said they were sure (reading cards only).
+    confident: bool | None = None
+    # Hint test: the first try, when a hint was shown and `typed` is the second.
+    first_typed: str | None = Field(default=None, min_length=1, max_length=40)
 
 
 class ReviewOut(BaseModel):
@@ -73,7 +90,18 @@ class ReviewOut(BaseModel):
     became_solid: bool
     solid_count: int
     verdict: Verdict | None = None
+    golden: bool = False
     unlocked: list[AchievementBrief] = []
+
+
+class CheckIn(BaseModel):
+    card_id: int
+    typed: str = Field(min_length=1, max_length=40)
+
+
+class CheckOut(BaseModel):
+    verdict: Verdict
+    hint: str | None = None  # a code (romaji, long_vowel, small_tsu, ...), never the reading
 
 
 class WeekOut(BaseModel):
