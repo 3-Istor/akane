@@ -2,7 +2,7 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
 
 ## Contexte
 
-- Dépôt : https://github.com/3-Istor/akane (public). Clone-le, ou mets à jour un clone existant, sur `main`.
+- Dépôt : https://github.com/3-Istor/akane (public). Clone-le, ou mets à jour un clone existant. Pars de `main` s'il contient `backend/content/dojo/pairs.json`, sinon de la branche `dojo` (pas encore fusionnée).
 - Le dojo fait entendre des paires minimales (おばさん et おばあさん, きて et きって, 橋 et 箸...) dites par plusieurs voix. Les mots sont dans `backend/content/dojo/pairs.json` (environ 140 mots, champ `words`). Les mots d'accent tonal ont un champ `accent` (nombre du dictionnaire).
 - L'outil existe déjà : `tools/voice/dojo_voices.py`, qui s'appuie sur `tools/voice/akane_voice.py`. Lis d'abord `tools/voice/README.md` en entier, en particulier la section « Dojo de l'oreille ». Bibliothèque standard Python, ffmpeg s'il est présent (sortie AAC `.m4a`), reprise là où il s'est arrêté.
 - Les six voix (trois de femmes, trois d'hommes), trouvées par nom sur le moteur : 四国めたん ノーマル, ずんだもん ノーマル, 春日部つむぎ ノーマル, 玄野武宏 ノーマル, 白上虎太郎 ふつう, 雀松朱司 ノーマル. Ne change pas cette liste sans le dire à Brian.
@@ -28,9 +28,9 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
    - la taille totale (`du -sh frontend/public/audio/dojo`) est notée.
 8. Licences : ouvre la page officielle de chaque voix (liens dans `CREDITS.md` et dans `VOICES` de `dojo_voices.py`) et ses conditions. Vérifie pour chacune : usage commercial avec crédit autorisé, crédit exact exigé (`VOICEVOX:<nom>`), restrictions particulières. Si un lien de conditions a changé, corrige-le dans `VOICES` puis relance `python3 tools/voice/dojo_voices.py index`. Si une voix n'autorise pas cet usage, retire-la (`build --voices ...` avec les cinq autres, après avoir supprimé son dossier et ses entrées du manifeste) et dis-le à Brian.
 9. Apporter l'audio au dépôt :
-   - Crée une branche `audio-dojo` depuis `main` à jour.
+   - Crée une branche `audio-dojo` depuis la branche de départ (`main` ou `dojo`, voir plus haut).
    - Ajoute seulement `frontend/public/audio/dojo/` (fichiers audio, `manifest.json`, `index.json`, `CREDITS.md`), et les éventuelles corrections de liens de l'étape 8 dans `tools/voice/dojo_voices.py`.
-   - Commit avec un message clair. Pousse la branche et ouvre une pull request vers `main` intitulée « Audio : six voix VOICEVOX pour le dojo de l'oreille ». Mets dans la description les chiffres de l'étape 7, les six crédits et le résultat de l'écoute de l'étape 5.
+   - Commit avec un message clair. Pousse la branche et ouvre une pull request vers la branche de départ intitulée « Audio : six voix VOICEVOX pour le dojo de l'oreille ». Mets dans la description les chiffres de l'étape 7, les six crédits et le résultat de l'écoute de l'étape 5.
    - Ne modifie AUCUN autre fichier du dépôt. L'écran du dojo détecte `index.json` tout seul et passe de « les voix arrivent » au vrai entraînement.
 10. Arrêter le moteur : `docker stop voicevox`.
 
