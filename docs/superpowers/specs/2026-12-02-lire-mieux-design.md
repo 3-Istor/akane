@@ -21,12 +21,16 @@ Un mot sans carte de lecture (mot en kana, ou carte pas encore introduite) garde
 moment de servir l'histoire (`GET /api/stories/{slug}` renvoie `fade: {slug: "pale" | "gone"}`, vide quand
 l'interrupteur est coupé).
 
+**Typographie.** Les questions, choix et réponses passent par `nbsp()` (`lib/lire.js`) : espace insécable avant
+`? ! : ; »` et après `«`, pour qu'un point d'interrogation ne commence jamais une ligne.
+
 **Affichage.** Le bouton « Furigana » garde son sens et sa valeur par défaut (coupé, choix de la v0.1.2). Allumé, il
 montre les furigana des mots pas encore connus, pâlit ceux des mots en bonne voie, et cache ceux des mots retenus.
 Un toucher (ou le survol, ou le focus clavier) sur un mot effacé montre sa lecture, puis un second toucher son sens,
 comme pour un mot sans furigana aujourd'hui. Ce coup d'œil est consigné comme les autres (`lookup_logs`) et compté
-(`furigana_peek`). Sous le texte, une ligne discrète avec le sceau 消 : « Tu lis 4 mots de cette histoire sans
-furigana : ils s'effacent à mesure que tu les retiens. »
+(`furigana_peek`). Sous le texte, une ligne discrète avec le sceau 消 : « Tu lis 3 mots de cette histoire sans
+furigana : ils s'effacent à mesure que tu retiens les lectures. Un toucher les fait revenir. » Bouton coupé, la
+ligne invite à l'allumer : « ceux des mots dont tu connais la lecture resteront effacés ».
 
 ## 2. Le pré-test et le quiz (`story_quiz`)
 
@@ -69,6 +73,8 @@ précédente ne les lit pas.
 Une question de curiosité par histoire, écrite hors ligne (`mystery: {q_fr, q_en, a_fr, a_en, seg}`), dont la réponse
 est dans une phrase qui n'est pas la première du texte (vérifié par le schéma).
 
+- **Pré-test** : la bande n'apparaît qu'avec la lecture, jamais pendant « Devine ! », car la question peut donner le
+  sens d'un mot à deviner (« Ken n'a pas de parapluie » et 傘).
 - **Accueil** : tant que la séance du jour n'est pas faite, une carte « 謎 Le mystère du jour » montre la question
   de l'histoire du jour (`session.story.mystery`) : « La réponse se cache dans l'histoire du jour. »
 - **Histoire** : la question reste en haut du texte, sur une bande de papier. Quand la phrase-réponse est restée
@@ -81,9 +87,10 @@ est dans une phrase qui n'est pas la première du texte (vérifié par le schém
 ## Preuves (pour les fiches du Labo)
 
 - Furigana : Satori Reader n'en met que sur les kanji inconnus ; pas d'étude contrôlée sur les furigana.
-- Pré-test : revue de 2023 sur le pré-questionnement (Educational Psychology Review), citée dans
-  `idees-recherche.md` ; poser une question avant l'étude aide souvent à retenir ce qui est questionné, si la
-  réponse est étudiée ensuite.
+- Pré-test et quiz : `idees-recherche.md` cite une revue de 2023 sur le pré-questionnement (Educational
+  Psychology Review) et Hulme et Rodd (2021) pour le test juste après la lecture. Les fiches du Labo ne citent que
+  les sources de `2026-12-02-idees-hors-norme.md`, qui n'en donne pas pour ces deux idées : la fiche dit donc
+  « Pas d'étude citée ici ». À relier si l'on élargit la règle.
 - Mystère : Gruber, Gelman et Ranganath (2014), la curiosité éveillée par une question aide à retenir la réponse.
 
 ## Hors de cette tranche
