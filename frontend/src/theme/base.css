@@ -234,6 +234,44 @@ a {
   visibility: visible;
 }
 
+/* Furigana that fade (Lire mieux): paler on a word on its way, gone on a word retained.
+   A tap, hover or focus (kana__reveal) still shows them. */
+.kana .kana__fade--pale rt {
+  opacity: 0.45;
+}
+
+.kana .kana__fade--gone:not(.kana__reveal) rt {
+  visibility: hidden;
+}
+
+.kana .kana__reveal.kana__fade--pale rt {
+  opacity: 1;
+}
+
+/* A sentence lit up: the mystery's answer, or the sentence a quiz question points to */
+.kana__marked {
+  background: color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 2px;
+  transition: background 400ms ease-out;
+}
+
+/* A word guessed before reading: a small vermilion diamond under it, to hunt in the text */
+.kana__word--hunt {
+  position: relative;
+}
+
+.kana__word--hunt::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--vermilion);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 .kana__word {
   border: 0;
   padding: 0;
