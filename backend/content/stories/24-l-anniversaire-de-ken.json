@@ -729,5 +729,65 @@
     "hako",
     "mittsu",
     "rainen"
+  ],
+  "mystery": {
+    "q_fr": "Quel cadeau Yuki a-t-elle choisi pour Ken, et pourquoi ?",
+    "q_en": "What present did Yuki choose for Ken, and why?",
+    "a_fr": "Un parapluie neuf, parce que Ken oublie souvent le sien.",
+    "a_en": "A new umbrella, because Ken often forgets his.",
+    "seg": 115
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Ken savait-il que c'était son anniversaire ?",
+      "q_en": "Did Ken know it was his birthday?",
+      "choices_fr": [
+        "Oui, il l'attendait",
+        "Non, il l'avait oublié",
+        "Il croyait que c'était demain"
+      ],
+      "choices_en": [
+        "Yes, he was waiting for it",
+        "No, he had forgotten",
+        "He thought it was tomorrow"
+      ],
+      "answer": 1,
+      "seg": 9
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien de parts de gâteau Ken mange-t-il ?",
+      "q_en": "How many slices of cake does Ken eat?",
+      "choices_fr": [
+        "Une",
+        "Deux",
+        "Trois"
+      ],
+      "choices_en": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 2,
+      "seg": 143
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 誕生日 veut dire :",
+      "q_en": "In the story, 誕生日 means:",
+      "choices_fr": [
+        "anniversaire",
+        "gâteau",
+        "cadeau"
+      ],
+      "choices_en": [
+        "birthday",
+        "cake",
+        "present"
+      ],
+      "answer": 0,
+      "seg": 6
+    }
   ]
 }

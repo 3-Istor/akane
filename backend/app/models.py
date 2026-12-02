@@ -95,6 +95,9 @@ class Story(Base):
     translation_en: Mapped[str | None] = mapped_column(Text, default=None)
     word_slugs: Mapped[list] = mapped_column(JSON, default=list)
     sort_order: Mapped[int] = mapped_column(Integer)
+    # Lire mieux: three questions after the story and the mystery of the day (content schema).
+    quiz: Mapped[list | None] = mapped_column(JSON, default=None)
+    mystery: Mapped[dict | None] = mapped_column(JSON, default=None)
 
 
 class StoryRead(Base):
@@ -105,6 +108,23 @@ class StoryRead(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     story_id: Mapped[int] = mapped_column(ForeignKey("stories.id"))
     finished_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class StoryAnswer(Base):
+    """One answer to a story question: `pre` (a guess on a word before reading, `ref` is its slug)
+    or `post` (the quiz after the story, `ref` is the question's number)."""
+
+    __tablename__ = "story_answers"
+    __table_args__ = (Index("ix_story_answers_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    story_id: Mapped[int] = mapped_column(ForeignKey("stories.id"))
+    phase: Mapped[str] = mapped_column(String(8))
+    ref: Mapped[str] = mapped_column(String(60))
+    choice: Mapped[int] = mapped_column(Integer)
+    correct: Mapped[bool] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class DayLog(Base):

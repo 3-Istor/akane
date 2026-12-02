@@ -590,5 +590,65 @@
     "sukoshi",
     "takusan",
     "asagohan"
+  ],
+  "mystery": {
+    "q_fr": "Grand-mère goûte la soupe et pousse un cri. Pourquoi ?",
+    "q_en": "Grandma tastes the soup and cries out. Why?",
+    "a_fr": "Elle est trop salée : Ken a mis beaucoup trop de miso.",
+    "a_en": "It's far too salty: Ken put in much too much miso.",
+    "seg": 86
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Qu'est-ce que Ken coupe en petits morceaux ?",
+      "q_en": "What does Ken cut into small pieces?",
+      "choices_fr": [
+        "Le tofu",
+        "Les poireaux",
+        "Le poisson"
+      ],
+      "choices_en": [
+        "The tofu",
+        "The leeks",
+        "The fish"
+      ],
+      "answer": 0,
+      "seg": 32
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que font-ils pour réparer la soupe ?",
+      "q_en": "What do they do to fix the soup?",
+      "choices_fr": [
+        "Ils ajoutent du miso",
+        "Ils ajoutent beaucoup d'eau",
+        "Ils la jettent"
+      ],
+      "choices_en": [
+        "They add miso",
+        "They add lots of water",
+        "They throw it away"
+      ],
+      "answer": 1,
+      "seg": 93
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 鍋 veut dire :",
+      "q_en": "In the story, 鍋 means:",
+      "choices_fr": [
+        "eau",
+        "cuisine",
+        "casserole"
+      ],
+      "choices_en": [
+        "water",
+        "kitchen",
+        "pot"
+      ],
+      "answer": 2,
+      "seg": 21
+    }
   ]
 }

@@ -703,5 +703,65 @@
     "ganbaru",
     "taisetsu",
     "goukaku"
+  ],
+  "mystery": {
+    "q_fr": "À onze heures, Ken tombe de sommeil. Qui vient à son secours, et avec quoi ?",
+    "q_en": "At eleven, Ken can barely stay awake. Who comes to help, and with what?",
+    "a_fr": "Grand-mère, avec du hojicha chaud et des onigiri.",
+    "a_en": "Grandma, with hot hojicha and onigiri.",
+    "seg": 64
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Où Ken étudie-t-il depuis la semaine dernière ?",
+      "q_en": "Where has Ken been studying since last week?",
+      "choices_fr": [
+        "À la bibliothèque",
+        "Au café",
+        "Chez Yuki"
+      ],
+      "choices_en": [
+        "At the library",
+        "At the café",
+        "At Yuki's"
+      ],
+      "answer": 0,
+      "seg": 10
+    },
+    {
+      "kind": "story",
+      "q_fr": "Comment se termine l'examen ?",
+      "q_en": "How does the exam turn out?",
+      "choices_fr": [
+        "L'examen est annulé",
+        "Ken échoue",
+        "Ken est reçu"
+      ],
+      "choices_en": [
+        "The exam is cancelled",
+        "Ken fails",
+        "Ken passes"
+      ],
+      "answer": 2,
+      "seg": 121
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 試験 veut dire :",
+      "q_en": "In the story, 試験 means:",
+      "choices_fr": [
+        "histoire",
+        "examen",
+        "bibliothèque"
+      ],
+      "choices_en": [
+        "history",
+        "exam",
+        "library"
+      ],
+      "answer": 1,
+      "seg": 6
+    }
   ]
 }

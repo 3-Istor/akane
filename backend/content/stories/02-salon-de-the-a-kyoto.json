@@ -625,5 +625,65 @@
     "nigai",
     "amai",
     "houjicha"
+  ],
+  "mystery": {
+    "q_fr": "Ken trouve son premier matcha un peu amer. Qu'est-ce qui va tout changer ?",
+    "q_en": "Ken finds his first matcha a little bitter. What will change everything?",
+    "a_fr": "Une douceur sucrée que la femme lui sert : avec elle, le matcha devient bon.",
+    "a_en": "A sweet treat the woman serves him: with it, the matcha tastes good.",
+    "seg": 85
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Quel thé grand-mère aime-t-elle ?",
+      "q_en": "Which tea does Grandma like?",
+      "choices_fr": [
+        "Le matcha",
+        "Le sencha",
+        "Le hojicha"
+      ],
+      "choices_en": [
+        "Matcha",
+        "Sencha",
+        "Hojicha"
+      ],
+      "answer": 1,
+      "seg": 40
+    },
+    {
+      "kind": "story",
+      "q_fr": "Qu'achètent-ils avant de rentrer ?",
+      "q_en": "What do they buy before going home?",
+      "choices_fr": [
+        "Du hojicha",
+        "Une théière",
+        "Des tasses blanches"
+      ],
+      "choices_en": [
+        "Hojicha",
+        "A teapot",
+        "White cups"
+      ],
+      "answer": 0,
+      "seg": 125
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 急須 veut dire :",
+      "q_en": "In the story, 急須 means:",
+      "choices_fr": [
+        "une théière japonaise",
+        "une tasse à thé",
+        "une douceur"
+      ],
+      "choices_en": [
+        "a Japanese teapot",
+        "a teacup",
+        "a sweet"
+      ],
+      "answer": 0,
+      "seg": 57
+    }
   ]
 }
