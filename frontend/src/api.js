@@ -58,7 +58,7 @@ export const getMe = () => request('GET', '/me').then(adoptServerLanguage)
 export const updateSettings = (settings) =>
   request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings)
 
-// -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme} | null, completed_today}
+// -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme, mystery: string | null} | null, completed_today}
 // Card: {card_id, kind: 'meaning'|'reading', is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}
 export const startSession = () => request('POST', '/session/start')
 
@@ -92,7 +92,9 @@ export const postPlacement = (known, unknown, recognized = []) =>
 // -> [{slug, title_jp, title_fr, theme, level, read}]
 export const listStories = () => request('GET', '/stories')
 
-// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?, s?}], translation_fr, word_slugs, ...}
+// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?, s?}], translation_fr, word_slugs, words,
+//     fade: {slug: 'pale'|'gone'}, pretest: [{word, jp, reading, choices, answer}],
+//     quiz: [{kind, q, choices, answer, seg}] | null, mystery: {q, a, seg} | null}
 export const getStory = (slug) => request('GET', `/stories/${encodeURIComponent(slug)}`)
 
 // wordSlugs: only these words are added (those without a card yet); omitted -> every word of the story. -> {added}
@@ -101,6 +103,10 @@ export const finishStory = (slug, addWords, wordSlugs) =>
     add_words: addWords,
     ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
   })
+
+// phase 'pre' (answers [{ref: word slug, choice}]) or 'post' (ref: question number) -> {results, right, total}
+export const postStoryAnswers = (slug, phase, answers) =>
+  request('POST', `/stories/${encodeURIComponent(slug)}/answers`, { phase, answers })
 
 // -> {solid, solid_meaning, solid_reading, learning, meaning_learning, reading_learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
 //     lookups_30d: {reading, meaning}, top_lookups: [{slug, jp, reading, meaning_fr, count}]}

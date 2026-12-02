@@ -44,7 +44,7 @@ Sections 3 à 6 de `2026-12-01-village-design.md` (les sections 1 et 2, profils 
 - `ideas` (user, body, category, mood, screen, status, status_at, created_at)
 - `idea_votes` (idea, user ; unique)
 
-L'ancienne version ne lit aucune de ces tables : la migration est compatible avec elle. La révision s'appelle `0011` et descend pour l'instant de `0009` : le chantier lecture prend `0010` en même temps, les deux sont enchaînées à la fusion.
+L'ancienne version ne lit aucune de ces tables : la migration est compatible avec elle. La révision s'appelle `0011` et descend de `0010` (le chantier « Lire mieux »).
 
 ## Mesure d'usage
 

@@ -27,13 +27,14 @@ L'onglet Labo montre chaque fonctionnalité (ce que c'est, pourquoi ça marche a
 - [x] Onglet Labo : fiches « En place », « En test », « Bientôt », démos isolées, votes
 - [x] Mesure d'usage maison : événements en liste blanche (`POST /api/events`), gardés 180 jours ; tableau de bord réservé aux ids de `ADMIN_USER_IDS` (`GET /api/admin/usage`)
 - [x] En test, interrupteur par apprenant (`users.flags`) : l'erreur dorée (« Sûr·e » ou « Je tente », verso doré pour une erreur faite en étant sûr·e) et l'indice avant la réponse (`POST /api/reviews/check`, second essai)
+- [x] Lire mieux, trois tests de plus (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`) : les furigana qui s'effacent (carte de lecture en révision à 7 jours ou plus : pâlis ; retenue : effacés), le pré-test « Devine ! » et le quiz de trois questions écrit pour les 24 histoires (`POST /api/stories/{slug}/answers`, table `story_answers`), le mystère du jour (accueil, révélé dans l'histoire, rappelé à la fin)
 - [ ] Lire les votes et l'usage après quelques semaines, garder ou retirer chaque test
 
 Prochaines étapes, dans l'ordre de la sélection :
 
-- [ ] Les furigana qui s'effacent à mesure que le mot devient solide
-- [ ] Quiz éclair après l'histoire et pré-test avant (rejoint la tranche 3)
-- [ ] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais
+- [x] Les furigana qui s'effacent à mesure que le mot devient solide (en test)
+- [x] Quiz éclair après l'histoire et pré-test avant (en test)
+- [x] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais (en test)
 - [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
 - [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
 - [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
@@ -54,8 +55,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Session Claude planifiée : lit les stats, prépare l'histoire et les mots du lendemain, met en ligne
 - [ ] Histoires tissées depuis la file FSRS, avec vérificateur de vocabulaire sans IA (recherche 5, idée 7)
 - [ ] Tableau de bord honnête : mots solides, rétention réelle, couverture de texte (recherche 7, idée 19)
-- [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3)
-- [ ] Pré-test avant chaque histoire (recherche 2, idée 2)
+- [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3) ; le quiz est en test au Labo, à écrire aussi pour les histoires de la nuit
+- [x] Pré-test avant chaque histoire (recherche 2, idée 2), en test au Labo
 
 ## Tranche 4 : semaine à thèmes
 

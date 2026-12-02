@@ -721,5 +721,65 @@
     "shiroi",
     "shashin",
     "hare"
+  ],
+  "mystery": {
+    "q_fr": "Ken veut prendre le mont Fuji en photo. Y arrive-t-il ?",
+    "q_en": "Ken wants a photo of Mount Fuji. Does he get one?",
+    "a_fr": "Non : le temps de sortir son téléphone, la montagne était déjà dans les nuages.",
+    "a_en": "No: by the time he took out his phone, the mountain was back in the clouds.",
+    "seg": 133
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Avec qui Ken voyage-t-il ?",
+      "q_en": "Who is Ken travelling with?",
+      "choices_fr": [
+        "Sa grand-mère",
+        "Yuki",
+        "M. Gen"
+      ],
+      "choices_en": [
+        "His grandmother",
+        "Yuki",
+        "Mr Gen"
+      ],
+      "answer": 1,
+      "seg": 0
+    },
+    {
+      "kind": "story",
+      "q_fr": "De quel côté voit-on le Fuji ?",
+      "q_en": "On which side can you see Mount Fuji?",
+      "choices_fr": [
+        "À droite",
+        "À gauche",
+        "Derrière"
+      ],
+      "choices_en": [
+        "On the right",
+        "On the left",
+        "Behind"
+      ],
+      "answer": 0,
+      "seg": 41
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 曇り veut dire :",
+      "q_en": "In the story, 曇り means:",
+      "choices_fr": [
+        "beau temps",
+        "neige",
+        "temps nuageux"
+      ],
+      "choices_en": [
+        "sunny weather",
+        "snow",
+        "cloudy weather"
+      ],
+      "answer": 2,
+      "seg": 64
+    }
   ]
 }

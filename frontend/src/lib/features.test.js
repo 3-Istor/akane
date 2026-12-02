@@ -3,7 +3,7 @@ import en from '../i18n/en.js'
 import fr from '../i18n/fr.js'
 import { FEATURES, FLAG_FEATURES, featuresByStatus, STATUSES, TEXT_FIELDS, textKey } from './features.js'
 
-const DEMOS = ['kana', 'audio', 'golden', 'hint']
+const DEMOS = ['kana', 'audio', 'golden', 'hint', 'fade', 'quiz', 'mystery']
 
 describe('FEATURES', () => {
   it('have unique ids the event API accepts', () => {
@@ -26,11 +26,11 @@ describe('FEATURES', () => {
     expect(of('live')).toEqual(
       expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement', 'village']),
     )
-    expect(of('test')).toEqual(['golden', 'hint'])
+    expect(of('test')).toEqual(['golden', 'hint', 'furigana_fade', 'story_quiz', 'mystery'])
     expect(of('soon')).toEqual(
-      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'night_ai']),
+      expect.arrayContaining(['ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'night_ai']),
     )
-    expect(FLAG_FEATURES).toEqual(['golden', 'hint'])
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'furigana_fade', 'story_quiz', 'mystery'])
   })
 
   it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
@@ -46,6 +46,11 @@ describe('FEATURES', () => {
     }
     expect(FEATURES.find((x) => x.id === 'golden').demo).toBe('golden')
     expect(FEATURES.find((x) => x.id === 'hint').demo).toBe('hint')
+    expect(FEATURES.find((x) => x.id === 'furigana_fade').demo).toBe('fade')
+    expect(FEATURES.find((x) => x.id === 'story_quiz').demo).toBe('quiz')
+    // The pretesting review listed in docs/research/idees-recherche.md (idea 2).
+    expect(FEATURES.find((x) => x.id === 'story_quiz').source.url).toBe('https://link.springer.com/10.1007/s10648-023-09814-5')
+    expect(FEATURES.find((x) => x.id === 'mystery').demo).toBe('mystery')
   })
 
   it('group by status in the order live, test, soon', () => {

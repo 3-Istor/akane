@@ -193,9 +193,31 @@ def test_labo_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
     assert applied_revision(db_path) == head_revision()
 
 
-def test_village_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+def test_lire_mieux_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
     db_path = tmp_path / "app.db"
     upgrade_to(db_path, monkeypatch, "0009")
+    upgrade_to(db_path, monkeypatch, "0010")
+    with sqlite3.connect(db_path) as c:
+        # The previous release's story insert, without quiz or mystery, still works.
+        c.execute("INSERT INTO stories (id, slug, title_jp, title_fr, theme, level, segments, translation_fr, "
+                  "word_slugs, sort_order) VALUES (1, 's', '話', 'H', 't', 1, '[]', 'tr', '[]', 1)")
+        assert c.execute("SELECT quiz, mystery FROM stories").fetchone() == (None, None)
+        assert c.execute("SELECT count(*) FROM story_answers").fetchone() == (0,)
+
+    downgrade_to(db_path, monkeypatch, "0009")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert "story_answers" not in tables
+        assert "quiz" not in [r[1] for r in c.execute("PRAGMA table_info(stories)")]
+        assert c.execute("SELECT count(*) FROM stories").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_village_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0010")
     upgrade_to(db_path, monkeypatch, "0011")
     with sqlite3.connect(db_path) as c:
         # The previous release's inserts still work; the new tables start empty.
@@ -212,7 +234,7 @@ def test_village_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
         for table in ("messages", "reactions"):
             assert c.execute(f"SELECT count(*) FROM {table}").fetchone() == (0,)
 
-    downgrade_to(db_path, monkeypatch, "0009")
+    downgrade_to(db_path, monkeypatch, "0010")
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
         assert not tables & {"messages", "reactions", "ideas", "idea_votes"}

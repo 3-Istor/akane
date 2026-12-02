@@ -14,7 +14,7 @@ class MeOut(BaseModel):
     placement_done: bool
     language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
     is_admin: bool = False
-    flags: dict[str, bool] = {"golden": True, "hint": True}
+    flags: dict[str, bool] = dict(FLAGS)
 
 
 class SettingsIn(BaseModel):
@@ -63,6 +63,8 @@ class StoryBrief(BaseModel):
     title_jp: str
     title_fr: str
     theme: str
+    # The mystery of the day's question, in the request's language; None when switched off or absent.
+    mystery: str | None = None
 
 
 class SessionOut(BaseModel):
@@ -154,6 +156,52 @@ class StoryFull(StoryListItem):
     word_slugs: list[str]
     # Dictionary form of every word linked from a segment (`s`), keyed by slug.
     words: dict[str, StoryWord] = {}
+    # Lire mieux (each empty or None when its switch is off): words whose furigana fade, by slug;
+    # guesses before reading; the quiz after it; the mystery of the day.
+    fade: dict[str, Literal["pale", "gone"]] = {}
+    pretest: list["PretestQuestion"] = []
+    quiz: list["QuizOut"] | None = None
+    mystery: "MysteryOut | None" = None
+
+
+class PretestQuestion(BaseModel):
+    word: str
+    jp: str
+    reading: str
+    choices: list[str]
+    answer: int
+
+
+class QuizOut(BaseModel):
+    kind: Literal["story", "word"]
+    q: str
+    choices: list[str]
+    answer: int
+    seg: int
+
+
+class MysteryOut(BaseModel):
+    q: str
+    a: str
+    seg: int
+
+
+class StoryAnswerIn(BaseModel):
+    # The word's slug before reading, the question's number after it.
+    ref: str = Field(pattern=r"^[a-z0-9-]{1,60}$")
+    choice: int = Field(ge=0, le=2)
+
+
+class StoryAnswersIn(BaseModel):
+    # "skip": the pre-test was passed without an answer (no answers); like "pre", it is asked only once.
+    phase: Literal["pre", "post", "skip"]
+    answers: list[StoryAnswerIn] = Field(default=[], max_length=5)
+
+
+class StoryAnswersOut(BaseModel):
+    results: list[bool]
+    right: int
+    total: int
 
 
 class FinishIn(BaseModel):
@@ -240,3 +288,6 @@ class ReviewNowIn(BaseModel):
 
 class ReviewNowOut(BaseModel):
     updated: int
+
+
+StoryFull.model_rebuild()

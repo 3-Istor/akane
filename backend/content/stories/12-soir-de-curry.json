@@ -739,5 +739,65 @@
     "amai",
     "yappari",
     "ichiban"
+  ],
+  "mystery": {
+    "q_fr": "Le curry de Ken est bien trop épicé. Qu'est-ce que grand-mère ajoute pour le sauver ?",
+    "q_en": "Ken's curry is far too spicy. What does Grandma add to save it?",
+    "a_fr": "Une pomme et du lait, sortis du réfrigérateur.",
+    "a_en": "An apple and some milk from the fridge.",
+    "seg": 100
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Où est grand-mère au début de l'histoire ?",
+      "q_en": "Where is Grandma at the start of the story?",
+      "choices_fr": [
+        "Aux sources chaudes",
+        "Au marché",
+        "Chez Yuki"
+      ],
+      "choices_en": [
+        "At the hot springs",
+        "At the market",
+        "At Yuki's"
+      ],
+      "answer": 0,
+      "seg": 22
+    },
+    {
+      "kind": "story",
+      "q_fr": "D'après grand-mère, qui a fait le curry ?",
+      "q_en": "According to Grandma, who made the curry?",
+      "choices_fr": [
+        "Grand-mère",
+        "Les amis",
+        "Ken"
+      ],
+      "choices_en": [
+        "Grandma",
+        "The friends",
+        "Ken"
+      ],
+      "answer": 2,
+      "seg": 150
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 辛い veut dire :",
+      "q_en": "In the story, 辛い means:",
+      "choices_fr": [
+        "sucré",
+        "épicé",
+        "froid"
+      ],
+      "choices_en": [
+        "sweet",
+        "spicy",
+        "cold"
+      ],
+      "answer": 1,
+      "seg": 50
+    }
   ]
 }

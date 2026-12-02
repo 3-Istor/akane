@@ -36,10 +36,16 @@ have a per-learner switch stored in `users.flags` (`GET /api/me` `flags`, `PATCH
 default): `golden` (the golden error: "Sûr·e" or "Je tente" before a typed reading, a wrong reading given while
 sure turns the back gold) and `hint` (the hint before the answer: `POST /api/reviews/check` judges a first try
 without saving it and names the slip, never the reading, for a second try). Both off, a reading card works
-exactly as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
+exactly as before. Three more test switches read stories better (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`):
+`furigana_fade` (with the Furigana button on, a word's furigana pale once its reading card is in review at 7 days or more
+and disappear once it is solid; meaning cards never count), `story_quiz` (two "Devine !" guesses on unmet words before a
+story, asked once per story whether answered or skipped, three questions after it, written in each story's JSON `quiz` and answered through
+`POST /api/stories/{slug}/answers`, table `story_answers`) and `mystery` (a curiosity question per story, JSON `mystery`,
+on Home until the day's session is done, revealed in the story when its sentence is read). Off, the story is as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
-empty by default: nobody) may call; the Labo shows them a dashboard.
+empty by default: nobody) may call; the Labo shows them a dashboard (each learner under their nickname, else their
+account name cut at the "@": never an e-mail address).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)

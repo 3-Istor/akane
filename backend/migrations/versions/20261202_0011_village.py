@@ -1,11 +1,11 @@
 """village: messages of la place, reactions, idea box and its votes
 
 Revision ID: 0011
-Revises: 0009
+Revises: 0010
 Create Date: 2026-12-02
 
-New tables only: the previous release never reads them. (The reading batch
-uses 0010 at the same time; the two are chained when merged.)
+New tables only: the previous release never reads them. Chained after the
+reading batch's 0010.
 """
 from typing import Sequence, Union
 
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0011"
-down_revision: Union[str, Sequence[str], None] = "0009"
+down_revision: Union[str, Sequence[str], None] = "0010"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
