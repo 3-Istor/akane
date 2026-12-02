@@ -230,3 +230,23 @@
   background: var(--warm-white);
   transform: translateX(12px);
 }
+
+/* La veillée (Labo): the morning wake-up before the cards */
+.session__wake {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.session__wake-title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 20px;
+}
+
+.session__wake-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--on-indigo-muted);
+}

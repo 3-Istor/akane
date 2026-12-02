@@ -26,6 +26,7 @@ const TAB_OF = {
   jlpt: 'progress',
   kanjiList: 'progress',
   kanji: 'progress',
+  survival: 'home',
 }
 
 export function tabFor(routeName) {

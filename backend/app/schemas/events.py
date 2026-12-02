@@ -8,12 +8,13 @@ EventName = Literal[
     "jlpt_test", "jlpt_drill",
     "furigana_peek", "pretest_done", "quiz_done", "mystery_seen", "mystery_found",
     "place_post", "village_react", "idea_post",
+    "kon_lesson", "vigil_done", "vigil_wake", "survival_add", "expedition_log",
     "kanji_open", "kanji_trace", "kanji_guess",
 ]
 # The test switches and their defaults.
 FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
-    "ear_dojo": True,
+    "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True,
     "kanji": True,
 }
 RETENTION_DAYS = 180

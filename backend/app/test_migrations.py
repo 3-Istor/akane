@@ -284,4 +284,21 @@ def test_ear_dojo_migration_adds_ear_trials_and_downgrades(tmp_path, monkeypatch
         assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
 
     upgrade_to_head(db_path, monkeypatch)
-    assert applied_revision(db_path) == head_revision() == "0013"
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_kon_vigil_survival_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert {"vigils", "expedition_logs"} <= tables
+
+    downgrade_to(db_path, monkeypatch, "0013")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert not {"vigils", "expedition_logs"} & tables
+    assert applied_revision(db_path) == "0013"
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision() == "0014"

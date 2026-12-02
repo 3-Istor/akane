@@ -26,7 +26,7 @@ def story_word_due(now: datetime, i: int) -> datetime:
 
 
 def placement_items(db: Session) -> list[PlacementItemOut]:
-    items = db.scalars(select(Item).order_by(Item.freq_rank, Item.id)).all()
+    items = db.scalars(select(Item).where(Item.kind == "word").order_by(Item.freq_rank, Item.id)).all()
     n = len(items)
     if n > PLACEMENT_SIZE:
         items = [items[i * n // PLACEMENT_SIZE] for i in range(PLACEMENT_SIZE)]

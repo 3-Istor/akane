@@ -81,7 +81,7 @@ def pretest_question(db: Session, story: Story, item: Item, lang: str) -> Pretes
     right = _meaning(item, lang)
     taken = set(_linked(story)) | set(story.word_slugs or [])
     pool: list[str] = []
-    for other in db.scalars(select(Item).where(Item.pos == item.pos).order_by(Item.freq_rank, Item.id)):
+    for other in db.scalars(select(Item).where(Item.pos == item.pos, Item.kind == "word").order_by(Item.freq_rank, Item.id)):
         text = _meaning(other, lang)
         if other.slug in taken or not text or text == right or text in pool:
             continue

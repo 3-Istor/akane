@@ -13,8 +13,11 @@ import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
 import KanjiDemo from '../components/labo/KanjiDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
+import KonDemo from '../components/labo/KonDemo.jsx'
 import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
+import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
+import VigilDemo from '../components/labo/VigilDemo.jsx'
 import { useT } from '../i18n/index.js'
 import { featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
 import { loadIndex } from '../lib/dojo.js'
@@ -32,6 +35,9 @@ const DEMOS = {
   fade: FadeDemo,
   quiz: QuizDemo,
   mystery: MysteryDemo,
+  kon: KonDemo,
+  vigil: VigilDemo,
+  survival: SurvivalDemo,
   dojo: DojoDemo,
   kanji: KanjiDemo,
 }

@@ -38,11 +38,14 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [x] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix : écran `#/dojo` (manches de 12 écoutes, un intrus toutes les quatre, réponse et réécoute dans la même voix, progrès par type de son), 74 paires et ensembles sur 8 contrastes (`backend/content/dojo/pairs.json`), table `ear_trials` (migration 0013), interrupteur `ear_dojo`
 - [ ] Audio du dojo en six voix VOICEVOX : à générer sur la workstation avec `tools/voice/prompt-dojo.md` ; d'ici là l'écran dit que les voix arrivent et la fiche reste « Bientôt » avec une démo à une voix
 - [ ] Mesure du dojo : test AXB avec des mots et des voix jamais entendus, avant puis toutes les deux semaines (d')
-- [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
-- [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
+- [x] Kon apprend aussi, en test : une fois par jour après la dernière carte, Kon fait une des erreurs de lecture récentes de l'apprenant et celui-ci le corrige (effet protégé), sans note FSRS (`docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`)
+- [ ] Kon apprend aussi, suite : phrases fausses complètes (particules, conjugaisons) préparées la nuit et vérifiées
+- [x] La veillée de Kon, en test : après 18 h, séance faite, les mots nouveaux et ratés du jour feuilletés sans note (`#/veillee`, table `vigils`), puis un réveil d'une minute et ces mots en tête de la séance du lendemain
+- [ ] La veillée, mesure : tirage par mot pour comparer le rappel du matin
 - [x] Le cap JLPT, en test : test adaptatif de 25 à 30 questions (Rasch, EAP) sur une banque originale de 157 items N5 à N3, estimation en fourchette par section, entraînement par section avec explications, sessions en France et plan d'étude (`#/jlpt`, `docs/superpowers/specs/2026-12-02-jlpt-design.md`)
 - [ ] Le cap JLPT, suite : audio des 12 items d'écoute (`tools/voice/prompt-jlpt.md`), calibration des difficultés avec des volontaires de niveau connu, plus d'items N3 puis N2, vérifier les dates de juillet 2027 sur jlpt.jp et inalco.fr
-- [ ] Expédition survie : cinq jours de mots de survie, puis Minecraft ou Pokémon en japonais, et un journal de bord
+- [x] Expédition survie, en test : kit de 85 mots (`backend/content/packs/survie.json`, items `pack`), première nuit de 15 mots en cinq jours, carnet de bord privé (`#/survie`, table `expedition_logs`), mode d'emploi pour passer le jeu en 日本語
+- [ ] Expédition survie, suite : l'histoire « la nuit de Kon dans la grotte » avec les mots du kit, variante Pokémon en kana, audio des mots du kit
 - [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
 - [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)
 

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, reading_aids, srs
+from app.services import achievements, answers, days, reading_aids, srs, vigil
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
@@ -114,7 +114,8 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
         return []
     has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
     items = db.scalars(
-        select(Item).where(Item.id.not_in(has_card)).order_by(Item.freq_rank).limit(quota)
+        # Words of a themed pack (kind "pack") come only when the learner adds them.
+        select(Item).where(Item.id.not_in(has_card), Item.kind == "word").order_by(Item.freq_rank).limit(quota)
     ).all()
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
 
@@ -161,9 +162,14 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
+def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
+    # La veillée (Labo): last night's vigil words come first in the morning.
+    return vigil.morning_first(db, user, now, _due_cards(db, user, now, lang))
+
+
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
     return SessionOut(
-        due=_due_cards(db, user, now, lang),
+        due=_ordered_due(db, user, now, lang),
         new=[],
         story=_next_story(db, user, lang),
         completed_today=completed_on(db, user, days.today(now)),
@@ -171,7 +177,7 @@ def start_session_without_new(db: Session, user: User, now: datetime, lang: str 
 
 
 def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
-    due = _due_cards(db, user, now, lang)
+    due = _ordered_due(db, user, now, lang)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []

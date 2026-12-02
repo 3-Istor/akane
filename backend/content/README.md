@@ -43,3 +43,14 @@ one `（　）` in gap sentences, sentence order stems with three `＿＿` and o
 `sentence` with the `ok` piece in the star slot, `word` an existing word slug, no em dash.
 `jlpt/listening/*.json`: listening scripts waiting for audio (`tools/voice/prompt-jlpt.md`).
 The sync validates both; the app reads the bank from the files.
+
+## Word packs
+
+`packs/*.json`: themed packs the learner adds to the reviews by hand (first one: `survie.json`, the survival kit of
+the expedition, Labo flag `survival`; `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`).
+`{slug, title_fr, title_en, groups: [{id, name_fr, name_en, jp}], words}`; each word is a new word (the fields of
+`words/*.json` plus `group`, `in_game?`, `first_night?`) or a reference to an existing one, `{ref, group, in_game?,
+first_night?}`. New words are loaded by the sync as items of kind `pack` (tags `pack-<slug>`, `<slug>-<group>`,
+`in-game-ui`), which never come as daily new words, in the placement test or as pre-test choices. `in_game`: the word
+is shown as such in the game's Japanese interface; set it only when sure, never invent a game string. Checked by
+`app/content/packs.py`: known groups, existing references, slugs and `freq_rank` used by no word, no em dash.

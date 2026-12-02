@@ -385,3 +385,51 @@
 .demo--mystery .mystery-band {
   margin: 0;
 }
+
+/* Kon apprend, la veillée, l'expédition survie */
+.demo__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.demo--kon .kon-notebook__ask,
+.demo--kon .kon-notebook__links .link-action {
+  color: var(--ink);
+}
+
+.demo-survival__camp {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border);
+  border-radius: 10px;
+}
+
+.demo-survival__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.demo-survival__form .btn {
+  align-self: flex-start;
+}
+
+.demo-survival__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.demo-survival__word {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}

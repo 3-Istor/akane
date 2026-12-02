@@ -64,6 +64,20 @@ per-contrast accuracy this week, last week and overall. Its audio is several VOI
 stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
 and its Labo fiche stays "soon". Migration `0013` (after `0012`).
 
+Three more Labo tests (flags on by default, design in `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`):
+`kon_learns` (once a Paris day, after the last card of the session, Kon's notebook shows one of the learner's own
+typed-reading mistakes from 1 to 30 days ago, golden first, then confusions, then slips; the learner taps or types the
+right reading; `GET /api/kon/mistake`, `POST /api/kon/lessons`; no FSRS rating, only a `kon_lesson` event), `vigil`
+(la veillée: after 18:00 Paris, once the day's session is done, an optional flip-through of the day's new and missed
+words with no rating, `#/veillee`, offered quietly on Home with "Pas ce soir", never a notification; table `vigils`;
+the next morning a one-minute wake-up before the cards and those words first in `POST /api/session/start`;
+`GET/POST /api/vigil`, `POST /api/vigil/morning`) and `survival` (l'expédition survie, `#/survie`, which says it is off with a link to the Labo when the switch is off, adding answering 409: the survival kit
+`backend/content/packs/survie.json`, 85 entries, loaded by the sync as items of kind `pack` that never come as daily new
+words or in the placement, added by the learner three a day from tomorrow with `POST /api/survival/words`; a private
+expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /api/survival/log/{id}`, never shown to
+anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
+the evening vigil or the morning wake-up).
+
 Les kanji (`#/kanji` from Progress, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
 switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
 Akane's words: components with hand-written keywords (`backend/content/kanji/meanings.json`), short keywords in place

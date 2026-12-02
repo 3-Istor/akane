@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
+import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -7,6 +8,9 @@ import WeekDots from '../components/WeekDots.jsx'
 import Art from '../components/Art.jsx'
 import KonTrail from '../components/KonTrail.jsx'
 import Omikuji from '../components/Omikuji.jsx'
+import KonNotebook from '../components/KonNotebook.jsx'
+import WordFlip from '../components/WordFlip.jsx'
+import { isKonMistake } from '../lib/kon.js'
 import { useT } from '../i18n/index.js'
 import { companionForTheme } from '../lib/universe.js'
 import { formatInterval } from '../lib/format.js'
@@ -48,6 +52,26 @@ function ReloadButton({ message }) {
     <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
       {t('common.reload')}
     </Button>
+  )
+}
+
+// La veillée (Labo): last night's vigil words, flipped through before the cards.
+function WakeUp({ words, onDone }) {
+  const t = useT()
+  return (
+    <section className="session__wake" aria-labelledby="wake-title">
+      <h2 id="wake-title" className="session__wake-title">
+        <span lang="ja" aria-hidden="true">
+          お目覚め
+        </span>{' '}
+        {t('wake.kicker')}
+      </h2>
+      <p className="session__wake-text">{t('wake.text', { n: words.length })}</p>
+      <WordFlip words={words} doneLabel={t('wake.start')} onDone={onDone} />
+      <button type="button" className="link-action" onClick={onDone}>
+        {t('wake.skip')}
+      </button>
+    </section>
   )
 }
 
@@ -97,6 +121,10 @@ export default function Session() {
   const [mood, setMood] = useState(null) // Kon on the path: 'good' | 'again', replayed by `beat`
   const [beat, setBeat] = useState(0)
   const [autoListen, setAutoListen] = useState(readAutoListen) // the word is heard as the card turns
+  // Labo tests, decided by the server (each answers empty when switched off): the morning wake-up of
+  // la veillée before the cards, and Kon's notebook after the last card.
+  const [wake, setWake] = useState(null)
+  const [kon, setKon] = useState(null)
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -152,14 +180,32 @@ export default function Session() {
     }
   }, [])
 
+  useEffect(() => {
+    let ignore = false
+    getVigil()
+      .then((data) => !ignore && setWake(data?.morning?.length ? data.morning : null))
+      .catch(() => {})
+    getKonMistake()
+      .then((data) => !ignore && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  const wakeUp = () => {
+    setWake(null)
+    postVigilMorning().catch(() => {})
+  }
+
   // A new card is on screen: start its clock and give it the focus for the keyboard.
   useEffect(() => {
-    if (phase !== 'cards') return
+    if (phase !== 'cards' || wake) return
     shownAt.current = performance.now()
     firstDuration.current = null
     // A reading card with its field: the field has the focus (it takes it when it mounts).
     ;(inputRef.current ?? cardRef.current)?.focus({ preventScroll: true })
-  }, [phase, index])
+  }, [phase, index, wake])
 
   // Always called from a tap or a key, so the browser lets the word play.
   const reveal = useCallback(() => {
@@ -331,8 +377,11 @@ export default function Session() {
 
   const preselected = revealed ? preselectAfterHint(answer?.verdict, Boolean(answer?.firstTyped)) : null
 
+  const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
+  const showKon = Boolean(kon) && !showWake && phase === 'end' && cards.length > 0
+
   const onKeyDown = (event) => {
-    if (phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
+    if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
     // Letters, digits and Enter typed in the reading field belong to the field.
     if (isTextEntry(event.target)) return
     // Enter or Space on a speaker button plays it instead of rating the card.
@@ -386,14 +435,25 @@ export default function Session() {
           </span>
           <h1 className="session__title-fr">{t('session.title')}</h1>
         </div>
-        {phase === 'cards' && (
+        {phase === 'cards' && !showWake && (
           <span className="session__count" aria-label={t('session.cardOf', { n: index + 1, total })}>
             {index + 1} / {total}
           </span>
         )}
       </header>
 
-      {phase === 'cards' && (
+      {showWake && <WakeUp words={wake} onDone={wakeUp} />}
+
+      {showKon && (
+        <KonNotebook
+          mistake={kon}
+          judge={(typed, via) => postKonLesson(kon.answer_id, typed, via)}
+          doneLabel={t('kon.continue')}
+          onDone={() => setKon(null)}
+        />
+      )}
+
+      {phase === 'cards' && !showWake && (
         <KonTrail total={total} done={index} current={index} label={t('session.trail')} mood={mood} beat={beat} />
       )}
 
@@ -412,7 +472,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'cards' && card && (
+      {phase === 'cards' && card && !showWake && (
         <>
           <ReviewCard
             key={card.card_id}
@@ -471,7 +531,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && total === 0 && (
+      {phase === 'end' && total === 0 && !showWake && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -488,7 +548,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && total > 0 && (
+      {phase === 'end' && total > 0 && !showWake && !showKon && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />
