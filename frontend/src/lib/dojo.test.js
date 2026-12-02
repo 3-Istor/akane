@@ -37,11 +37,11 @@ const INDEX = {
   voices: [
     { id: 'metan', name: '四国めたん', credit: 'VOICEVOX:四国めたん' },
     { id: 'zundamon', name: 'ずんだもん', credit: 'VOICEVOX:ずんだもん' },
-    { id: 'ryusei', name: '青山龍星', credit: 'VOICEVOX:青山龍星' },
+    { id: 'akashi', name: '雀松朱司', credit: 'VOICEVOX:雀松朱司' },
   ],
   words: {
-    yuki: ['metan', 'zundamon', 'ryusei'],
-    yuuki: ['metan', 'zundamon', 'ryusei'],
+    yuki: ['metan', 'zundamon', 'akashi'],
+    yuuki: ['metan', 'zundamon', 'akashi'],
     kin: ['metan', 'zundamon'],
     gin: ['zundamon'],
     ie: ['metan'],
@@ -89,7 +89,7 @@ describe('index', () => {
   })
 
   it('finds the voices common to every word of a pair, and the ready pairs', () => {
-    expect(commonVoices(PAIRS[0], INDEX)).toEqual(['metan', 'zundamon', 'ryusei'])
+    expect(commonVoices(PAIRS[0], INDEX)).toEqual(['metan', 'zundamon', 'akashi'])
     expect(commonVoices(PAIRS[2], INDEX)).toEqual(['zundamon'])
     expect(commonVoices(PAIRS[1], INDEX)).toEqual([])
     expect(readyPairs(PAIRS, INDEX).map((p) => p.id)).toEqual(['yuki-yuuki', 'kin-gin'])
@@ -182,7 +182,7 @@ describe('results', () => {
     const pick = { pair: PAIRS[0], kind: 'pick', target: 'yuki', voice: 'metan' }
     expect(toResult(pick, 'yuuki')).toEqual({ pair_id: 'yuki-yuuki', kind: 'pick', voice: 'metan', target: 'yuki', answer: 'yuuki', correct: false })
     const odd = { pair: PAIRS[0], kind: 'odd', target: 'yuuki', voice: 'zundamon', slots: [
-      { slug: 'yuki', voice: 'metan' }, { slug: 'yuuki', voice: 'zundamon' }, { slug: 'yuki', voice: 'ryusei' }] }
+      { slug: 'yuki', voice: 'metan' }, { slug: 'yuuki', voice: 'zundamon' }, { slug: 'yuki', voice: 'akashi' }] }
     expect(toResult(odd, 1)).toMatchObject({ answer: 'yuuki', correct: true })
     expect(toResult(odd, 2)).toMatchObject({ answer: 'yuki', correct: false })
     expect(toResult({ ...pick, voice: 'demo' }, 'yuki').voice).toBe(null)

@@ -178,8 +178,8 @@
    "slug": "suji",
    "jp": "筋",
    "reading": "すじ",
-   "meaning_fr": "fil, nerf, logique",
-   "meaning_en": "line, sinew, logic"
+   "meaning_fr": "ligne, tendon, logique",
+   "meaning_en": "line, tendon, logic"
   },
   {
    "slug": "suuji",
@@ -187,20 +187,6 @@
    "reading": "すうじ",
    "meaning_fr": "chiffre",
    "meaning_en": "number, digit"
-  },
-  {
-   "slug": "shujin",
-   "jp": "主人",
-   "reading": "しゅじん",
-   "meaning_fr": "mari, patron",
-   "meaning_en": "husband, master"
-  },
-  {
-   "slug": "shuujin",
-   "jp": "囚人",
-   "reading": "しゅうじん",
-   "meaning_fr": "prisonnier",
-   "meaning_en": "prisoner"
   },
   {
    "slug": "e",
@@ -217,6 +203,28 @@
    "meaning_en": "yes"
   },
   {
+   "slug": "sukii",
+   "jp": "スキー",
+   "reading": "スキー",
+   "meaning_fr": "ski",
+   "meaning_en": "skiing"
+  },
+  {
+   "slug": "suteki",
+   "jp": "素敵",
+   "reading": "すてき",
+   "meaning_fr": "joli, chouette",
+   "meaning_en": "lovely, nice",
+   "audio_slug": "suteki"
+  },
+  {
+   "slug": "suteeki",
+   "jp": "ステーキ",
+   "reading": "ステーキ",
+   "meaning_fr": "steak",
+   "meaning_en": "steak"
+  },
+  {
    "slug": "kite",
    "jp": "来て",
    "reading": "きて",
@@ -229,21 +237,6 @@
    "reading": "きいて",
    "meaning_fr": "écoute",
    "meaning_en": "listen"
-  },
-  {
-   "slug": "kado",
-   "jp": "角",
-   "reading": "かど",
-   "meaning_fr": "coin de rue",
-   "meaning_en": "street corner",
-   "audio_slug": "kado"
-  },
-  {
-   "slug": "kadou",
-   "jp": "華道",
-   "reading": "かどう",
-   "meaning_fr": "art floral",
-   "meaning_en": "flower arranging"
   },
   {
    "slug": "kitte",
@@ -326,6 +319,21 @@
    "meaning_en": "cut"
   },
   {
+   "slug": "machi",
+   "jp": "町",
+   "reading": "まち",
+   "meaning_fr": "ville, quartier",
+   "meaning_en": "town",
+   "audio_slug": "machi"
+  },
+  {
+   "slug": "macchi",
+   "jp": "マッチ",
+   "reading": "マッチ",
+   "meaning_fr": "allumette",
+   "meaning_en": "match (to light)"
+  },
+  {
    "slug": "moto",
    "jp": "元",
    "reading": "もと",
@@ -369,21 +377,6 @@
    "meaning_en": "wait (please)"
   },
   {
-   "slug": "ichi",
-   "jp": "一",
-   "reading": "いち",
-   "meaning_fr": "un",
-   "meaning_en": "one",
-   "audio_slug": "ichi"
-  },
-  {
-   "slug": "icchi",
-   "jp": "一致",
-   "reading": "いっち",
-   "meaning_fr": "accord, concordance",
-   "meaning_en": "agreement, match"
-  },
-  {
    "slug": "shita",
    "jp": "下",
    "reading": "した",
@@ -398,19 +391,18 @@
    "meaning_en": "learned (found out)"
   },
   {
-   "slug": "ato",
-   "jp": "後",
-   "reading": "あと",
-   "meaning_fr": "après",
-   "meaning_en": "after",
-   "audio_slug": "ato"
+   "slug": "supai",
+   "jp": "スパイ",
+   "reading": "スパイ",
+   "meaning_fr": "espion",
+   "meaning_en": "spy"
   },
   {
-   "slug": "atto",
-   "jp": "あっと",
-   "reading": "あっと",
-   "meaning_fr": "ah ! (surprise)",
-   "meaning_en": "oh! (surprise)"
+   "slug": "suppai",
+   "jp": "すっぱい",
+   "reading": "すっぱい",
+   "meaning_fr": "acide (goût)",
+   "meaning_en": "sour"
   },
   {
    "slug": "kona",
@@ -427,18 +419,19 @@
    "meaning_en": "this kind of"
   },
   {
-   "slug": "tanin",
-   "jp": "他人",
-   "reading": "たにん",
-   "meaning_fr": "un inconnu",
-   "meaning_en": "stranger"
+   "slug": "mina",
+   "jp": "皆",
+   "reading": "みな",
+   "meaning_fr": "tout le monde (soutenu)",
+   "meaning_en": "everyone (formal)"
   },
   {
-   "slug": "tannin",
-   "jp": "担任",
-   "reading": "たんにん",
-   "meaning_fr": "professeur principal",
-   "meaning_en": "homeroom teacher"
+   "slug": "minna",
+   "jp": "みんな",
+   "reading": "みんな",
+   "meaning_fr": "tout le monde",
+   "meaning_en": "everyone",
+   "audio_slug": "minna"
   },
   {
    "slug": "geki",
@@ -869,19 +862,18 @@
    "meaning_en": "freedom"
   },
   {
-   "slug": "hyaku",
-   "jp": "百",
-   "reading": "ひゃく",
-   "meaning_fr": "cent",
-   "meaning_en": "hundred",
-   "audio_slug": "hyaku"
+   "slug": "ryuu",
+   "jp": "竜",
+   "reading": "りゅう",
+   "meaning_fr": "dragon",
+   "meaning_en": "dragon"
   },
   {
-   "slug": "hiyaku",
-   "jp": "飛躍",
-   "reading": "ひやく",
-   "meaning_fr": "bond en avant",
-   "meaning_en": "leap"
+   "slug": "riyuu",
+   "jp": "理由",
+   "reading": "りゆう",
+   "meaning_fr": "raison",
+   "meaning_en": "reason"
   },
   {
    "slug": "isha",
@@ -1163,11 +1155,11 @@
    ]
   },
   {
-   "id": "shujin-shuujin",
+   "id": "suki-sukii",
    "contrast": "long_vowel",
    "words": [
-    "shujin",
-    "shuujin"
+    "suki",
+    "sukii"
    ]
   },
   {
@@ -1187,11 +1179,11 @@
    ]
   },
   {
-   "id": "kado-kadou",
+   "id": "suteki-suteeki",
    "contrast": "long_vowel",
    "words": [
-    "kado",
-    "kadou"
+    "suteki",
+    "suteeki"
    ]
   },
   {
@@ -1267,11 +1259,11 @@
    ]
   },
   {
-   "id": "ichi-icchi",
+   "id": "machi-macchi",
    "contrast": "geminate",
    "words": [
-    "ichi",
-    "icchi"
+    "machi",
+    "macchi"
    ]
   },
   {
@@ -1283,11 +1275,11 @@
    ]
   },
   {
-   "id": "ato-atto",
+   "id": "supai-suppai",
    "contrast": "geminate",
    "words": [
-    "ato",
-    "atto"
+    "supai",
+    "suppai"
    ]
   },
   {
@@ -1308,11 +1300,11 @@
    ]
   },
   {
-   "id": "tanin-tannin",
+   "id": "mina-minna",
    "contrast": "moraic_n",
    "words": [
-    "tanin",
-    "tannin"
+    "mina",
+    "minna"
    ]
   },
   {
@@ -1556,11 +1548,11 @@
    ]
   },
   {
-   "id": "hyaku-hiyaku",
+   "id": "ryuu-riyuu",
    "contrast": "yoon",
    "words": [
-    "hyaku",
-    "hiyaku"
+    "ryuu",
+    "riyuu"
    ]
   },
   {

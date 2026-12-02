@@ -79,6 +79,21 @@ def test_voices_are_credited_and_four_to_six():
     assert len({v["id"] for v in dv.VOICES}) == len(dv.VOICES)
 
 
+def test_terms_are_the_policy_urls_of_voicevox():
+    # From voicevox_resource character_info/*/policy.md (checked 2026-12-02).
+    expected = {
+        "四国めたん": "https://zunko.jp/con_ongen_kiyaku.html",
+        "ずんだもん": "https://zunko.jp/con_ongen_kiyaku.html",
+        "春日部つむぎ": "https://tsumugi-official.studio.site/rule",
+        "玄野武宏": "https://www.virvoxproject.com/voicevoxの利用規約",
+        "白上虎太郎": "https://www.virvoxproject.com/voicevoxの利用規約",
+        "雀松朱司": "https://www.virvoxproject.com/voicevoxの利用規約",
+    }
+    assert {v["speaker"]: v["terms"] for v in dv.VOICES} == expected
+    # 青山龍星 needs prior approval when a company is involved: not used.
+    assert all(v["speaker"] != "青山龍星" for v in dv.VOICES)
+
+
 def run(tmp_path, *extra):
     pairs = tmp_path / "pairs.json"
     pairs.write_text(json.dumps(PAIRS, ensure_ascii=False), encoding="utf-8")
@@ -139,7 +154,7 @@ def test_unknown_voice_and_missing_engine_voices(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(av, "http", FakeEngine())
     assert run(tmp_path, "--voices", "nobody") == 1
     assert "unknown voices" in capsys.readouterr().err
-    assert run(tmp_path, "--voices", "ryusei") == 1  # not on this engine
+    assert run(tmp_path, "--voices", "akashi") == 1  # not on this engine
     assert dv.main(["voices", "--engine", "http://x"]) == 1
     assert "MISSING" in capsys.readouterr().out
 
@@ -148,11 +163,11 @@ def test_index_command_rewrites_from_manifest(tmp_path):
     out = tmp_path / "dojo"
     out.mkdir()
     (out / "manifest.json").write_text(json.dumps({"files": {
-        "ryusei/kin": {"voice": "ryusei", "slug": "kin"}, "metan/kin": {"voice": "metan", "slug": "kin"}}}),
+        "akashi/kin": {"voice": "akashi", "slug": "kin"}, "metan/kin": {"voice": "metan", "slug": "kin"}}}),
         encoding="utf-8")
     assert dv.main(["index", "--out", str(out)]) == 0
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
-    assert index["words"] == {"kin": ["metan", "ryusei"]}
+    assert index["words"] == {"kin": ["metan", "akashi"]}
 
 
 def test_repository_pairs_load():

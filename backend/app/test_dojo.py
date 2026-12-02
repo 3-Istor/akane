@@ -36,6 +36,25 @@ def test_repository_pairs_are_valid_and_cover_every_contrast():
     assert "—" not in dojo.DOJO_FILE.read_text(encoding="utf-8")
 
 
+# Tokyo accents (NHK dictionary numbers) checked by hand: a wrong number would teach the wrong melody.
+TOKYO_ACCENTS = {
+    "hashi-pont": 2, "hashi-baguettes": 1, "ame-pluie": 1, "ame-bonbon": 0, "kaki": 0, "kaki-huitre": 1,
+    "kami-dieu": 1, "kami-papier": 2, "sake-alcool": 0, "sake-saumon": 1, "kiru-porter": 0, "kiru-couper": 1,
+    "kaeru-rentrer": 1, "kaeru-changer": 0, "aki-automne": 1, "aki-libre": 0, "atsui-epais": 0,
+    "atsui-brulant": 2, "ishi-pierre": 2, "ishi-volonte": 1,
+}
+
+
+def test_pitch_accents_are_the_tokyo_ones():
+    words = {w.slug: w for w in dojo.load().words}
+    assert {s: w.accent for s, w in words.items() if w.accent is not None} == TOKYO_ACCENTS
+
+
+def test_no_word_above_the_level_that_was_replaced():
+    jp = {w.jp for w in dojo.load().words}
+    assert not jp & {"飛躍", "囚人", "華道", "一致", "担任", "あっと"}
+
+
 def test_audio_slugs_name_a_word_read_the_same_way_and_never_a_pitch_word():
     words = {w.slug: w for w in load_words(REPO_WORDS)}
     c = dojo.load()

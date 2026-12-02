@@ -38,9 +38,11 @@ INDEX_VERSION = 1
 
 # Six voices, three women's and three men's, each free for commercial use with the credit shown.
 # Speaker and style are matched by name on the engine (style ids change between engine versions).
-# Terms: read each page again before publishing; prompt-dojo.md asks for it.
+# Terms: the policyUrl of each character in VOICEVOX's own resources (voicevox_resource character_info/*/policy.md,
+# checked 2026-12-02): "「VOICEVOX:<name>」とクレジットを記載すれば、商用・非商用で利用可能". Read again before publishing.
+# 青山龍星 is left out: his terms ask for prior approval from ななはぴ whenever a company is involved.
 ZUNKO = "https://zunko.jp/con_ongen_kiyaku.html"
-VIRVOX = "https://virvoxproject.wixsite.com/official/voicevoxの利用規約"
+VIRVOX = "https://www.virvoxproject.com/voicevoxの利用規約"
 VOICES = [
     {"id": "metan", "speaker": "四国めたん", "style": "ノーマル", "credit": "VOICEVOX:四国めたん",
      "terms": ZUNKO, "page": "https://voicevox.hiroshiba.jp/product/shikoku_metan/"},
@@ -53,8 +55,8 @@ VOICES = [
      "terms": VIRVOX, "page": "https://voicevox.hiroshiba.jp/product/kurono_takehiro/"},
     {"id": "kotarou", "speaker": "白上虎太郎", "style": "ふつう", "credit": "VOICEVOX:白上虎太郎",
      "terms": VIRVOX, "page": "https://voicevox.hiroshiba.jp/product/shirakami_kotarou/"},
-    {"id": "ryusei", "speaker": "青山龍星", "style": "ノーマル", "credit": "VOICEVOX:青山龍星",
-     "terms": VIRVOX, "page": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/"},
+    {"id": "akashi", "speaker": "雀松朱司", "style": "ノーマル", "credit": "VOICEVOX:雀松朱司",
+     "terms": VIRVOX, "page": "https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/"},
 ]
 VOICE_BY_ID = {v["id"]: v for v in VOICES}
 

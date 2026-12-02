@@ -589,7 +589,7 @@ export default {
   'dojo.listenAgain': 'Listen again',
   'dojo.listenThree': 'Listen to all three',
   'dojo.askPick': 'Which word did you hear?',
-  'dojo.askOdd': 'Three voices. Which one says another word?',
+  'dojo.askOdd': 'Three sounds. Which one says another word?',
   'dojo.slot': 'Sound {n}',
   'dojo.slotLabel': 'Sound {n} is different',
   'dojo.answerLabel': '{reading}, {meaning}',

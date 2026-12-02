@@ -5,7 +5,7 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
 - Dépôt : https://github.com/3-Istor/akane (public). Clone-le, ou mets à jour un clone existant, sur `main`.
 - Le dojo fait entendre des paires minimales (おばさん et おばあさん, きて et きって, 橋 et 箸...) dites par plusieurs voix. Les mots sont dans `backend/content/dojo/pairs.json` (environ 140 mots, champ `words`). Les mots d'accent tonal ont un champ `accent` (nombre du dictionnaire).
 - L'outil existe déjà : `tools/voice/dojo_voices.py`, qui s'appuie sur `tools/voice/akane_voice.py`. Lis d'abord `tools/voice/README.md` en entier, en particulier la section « Dojo de l'oreille ». Bibliothèque standard Python, ffmpeg s'il est présent (sortie AAC `.m4a`), reprise là où il s'est arrêté.
-- Les six voix (trois de femmes, trois d'hommes), trouvées par nom sur le moteur : 四国めたん ノーマル, ずんだもん ノーマル, 春日部つむぎ ノーマル, 玄野武宏 ノーマル, 白上虎太郎 ふつう, 青山龍星 ノーマル. Ne change pas cette liste sans le dire à Brian.
+- Les six voix (trois de femmes, trois d'hommes), trouvées par nom sur le moteur : 四国めたん ノーマル, ずんだもん ノーマル, 春日部つむぎ ノーマル, 玄野武宏 ノーマル, 白上虎太郎 ふつう, 雀松朱司 ノーマル. Ne change pas cette liste sans le dire à Brian.
 
 ## Étapes
 

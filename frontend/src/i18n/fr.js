@@ -590,7 +590,7 @@ export default {
   'dojo.listenAgain': 'Réécouter',
   'dojo.listenThree': 'Écouter les trois',
   'dojo.askPick': 'Quel mot as-tu entendu ?',
-  'dojo.askOdd': 'Trois voix. Laquelle dit un autre mot ?',
+  'dojo.askOdd': 'Trois sons. Lequel dit un autre mot ?',
   'dojo.slot': 'Son {n}',
   'dojo.slotLabel': 'Le son {n} est différent',
   'dojo.answerLabel': '{reading}, {meaning}',
