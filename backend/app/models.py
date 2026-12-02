@@ -191,3 +191,62 @@ class Event(Base):
     feature: Mapped[str | None] = mapped_column(String(40), default=None)
     props: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Message(Base):
+    """A message on la place (広場), the shared chat. Deleting one empties its text for good."""
+
+    __tablename__ = "messages"
+    __table_args__ = (Index("ix_messages_user_id_created_at", "user_id", "created_at"),
+                      Index("ix_messages_deleted_at", "deleted_at"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    body: Mapped[str] = mapped_column(Text, default="")
+    sticker: Mapped[str | None] = mapped_column(String(40), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    deleted_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), default=None)
+
+
+class Reaction(Base):
+    """A reaction to a village activity: target is 'achievement:<id>', 'story:<id>' or 'session:<id>'."""
+
+    __tablename__ = "reactions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "target", "reaction", name="uq_reactions_user_id_target_reaction"),
+        Index("ix_reactions_target", "target"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    target: Mapped[str] = mapped_column(String(40))
+    reaction: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Idea(Base):
+    """An idea or some feedback in the idea box (意見箱)."""
+
+    __tablename__ = "ideas"
+    __table_args__ = (Index("ix_ideas_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    body: Mapped[str] = mapped_column(Text)
+    category: Mapped[str | None] = mapped_column(String(20), default=None)
+    mood: Mapped[str | None] = mapped_column(String(20), default=None)
+    screen: Mapped[str | None] = mapped_column(String(40), default=None)
+    status: Mapped[str] = mapped_column(String(20), default="nouvelle", server_default="nouvelle")
+    status_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class IdeaVote(Base):
+    __tablename__ = "idea_votes"
+    __table_args__ = (UniqueConstraint("idea_id", "user_id", name="uq_idea_votes_idea_id_user_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    idea_id: Mapped[int] = mapped_column(ForeignKey("ideas.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

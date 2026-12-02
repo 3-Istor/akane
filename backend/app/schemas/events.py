@@ -4,7 +4,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 EventName = Literal[
-    "screen_view", "lab_open", "lab_try", "lab_vote", "lab_toggle", "audio_play", "hint_shown", "golden_error"
+    "screen_view", "lab_open", "lab_try", "lab_vote", "lab_toggle", "audio_play", "hint_shown", "golden_error",
+    "place_post", "village_react", "idea_post",
 ]
 FLAGS = {"golden": True, "hint": True}  # the test switches and their defaults
 RETENTION_DAYS = 180
