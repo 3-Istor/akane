@@ -26,9 +26,9 @@ Lot du 2 décembre 2026, en test au Labo (interrupteur `kanji`, allumé par déf
   décomposition structurée (晴 : 日 + 青).
 - Les mots-clés des 356 composants (`backend/content/kanji/meanings.json`) sont écrits à la main, en français et en
   anglais, courts et mémorables.
-- Sortie : `backend/content/kanji/kanji.json` (546 kanji, environ 600 Ko, lu au démarrage comme le dojo, jamais
-  synchronisé en base). Une famille = les kanji jōyō qui partagent un élément phonétique (l'élément compris s'il est
-  jōyō) ; sa lecture est la lecture on la plus partagée. Le serveur compte en plus les lectures « presque pareilles »
+- Sortie : `backend/content/kanji/kanji.json` (546 kanji, 212 familles, environ 590 Ko, lu au démarrage comme le dojo,
+  jamais synchronisé en base). Une famille = les kanji jōyō qui partagent un élément phonétique (l'élément compris
+  s'il est jōyō) ; sa lecture est la lecture on la plus partagée, et il faut qu'au moins deux membres la partagent. Le serveur compte en plus les lectures « presque pareilles »
   (à un dakuten près : ボウ et ホウ).
 
 ## API

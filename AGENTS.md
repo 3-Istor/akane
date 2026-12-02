@@ -64,6 +64,15 @@ per-contrast accuracy this week, last week and overall. Its audio is several VOI
 stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
 and its Labo fiche stays "soon". Migration `0013` (after `0012`).
 
+Les kanji (`#/kanji` from Progress, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
+switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
+Akane's words: components with hand-written keywords (`backend/content/kanji/meanings.json`), the words using it, the
+families that sound alike with honest counts, the stroke order and an optional tracing pad (finger, stylus or mouse,
+`frontend/src/lib/kanji.js`, no score), and Kon asks the reading of a new kanji of a known family first.
+`backend/content/kanji/kanji.json` is built offline by `tools/kanji/build_kanji.py` from KanjiVG (CC BY-SA 3.0) and
+KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
+`GET /api/kanji`, `GET /api/kanji/{char}`; no table.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
