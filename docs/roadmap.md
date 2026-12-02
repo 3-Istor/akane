@@ -37,7 +37,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
 - [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
 - [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
-- [ ] Test adaptatif de niveau JLPT (`docs/research/2026-12-02-jlpt.md`)
+- [x] Le cap JLPT, en test : test adaptatif de 25 à 30 questions (Rasch, EAP) sur une banque originale de 157 items N5 à N3, estimation en fourchette par section, entraînement par section avec explications, sessions en France et plan d'étude (`#/jlpt`, `docs/superpowers/specs/2026-12-02-jlpt-design.md`)
+- [ ] Le cap JLPT, suite : audio des 12 items d'écoute (`tools/voice/prompt-jlpt.md`), calibration des difficultés avec des volontaires de niveau connu, plus d'items N3 puis N2, vérifier les dates de juillet 2027 sur jlpt.jp et inalco.fr
 - [ ] Expédition survie : cinq jours de mots de survie, puis Minecraft ou Pokémon en japonais, et un journal de bord
 - [ ] Le village (tranche 7, v0.4)
 - [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)

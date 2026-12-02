@@ -31,6 +31,14 @@ whitelisted events in batches to `POST /api/events` (table `events`; rows older 
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
 empty by default: nobody) may call; the Labo shows them a dashboard.
 
+Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
+short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`) over an original item bank in
+`backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
+sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
+and `jlpt_responses` and a retest is suggested after two weeks. Drills by section explain each answer; a missed word of
+Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
+`akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
