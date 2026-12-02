@@ -72,12 +72,10 @@ def test_check_judges_without_writing(client, as_user, db):
 def test_hint_never_contains_the_reading(client, as_user, db):
     u, w, card = setup_card(client, db)
 
-    for typed in ("がこう", "かっこう", "gakkou", "がっこ", "がっこお"):
-        hint = check(client, card.id, typed).json()["hint"]
-        assert hint is None or hint in {
-            "romaji", "long_vowel", "small_tsu", "dakuten", "small_kana", "final_n", "one_kana"
-        }
-        assert hint is None or "がっこう" not in hint
+    for typed in ("がこう", "かっこう", "gakkou", "がっこ", "がっこお", "さかな"):
+        r = check(client, card.id, typed)
+        assert r.json()["verdict"] != "correct"
+        assert "がっこう" not in r.text
 
 
 def test_check_other_users_card_is_404(client, as_user, db):
@@ -98,6 +96,11 @@ def test_check_meaning_card_is_422(client, as_user, db):
 
 def test_check_typed_length(client, as_user, db):
     u, w, card = setup_card(client, db)
+
+    r = check(client, card.id, "   ")
+    assert r.status_code == 200
+    assert r.json() == {"verdict": "wrong", "hint": None}
+    assert db.query(AnswerLog).count() == 0
 
     assert check(client, card.id, "").status_code == 422
     assert check(client, card.id, "あ" * 41).status_code == 422
@@ -168,3 +171,14 @@ def test_first_typed_bounds(client, as_user, db):
 
     assert review(client, card.id, "がっこう", first_typed="").status_code == 422
     assert review(client, card.id, "がっこう", first_typed="あ" * 41).status_code == 422
+
+
+def test_no_hint_event_when_the_first_try_was_correct(client, as_user, db):
+    u, w, card = setup_card(client, db)
+
+    client.post(
+        "/api/reviews", json={"card_id": card.id, "rating": 3, "typed": "がっこう", "first_typed": "がっこう"}
+    )
+
+    assert db.query(Event).count() == 0
+    assert db.query(AnswerLog).one().first_typed == "がっこう"

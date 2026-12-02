@@ -28,6 +28,7 @@ def upgrade() -> None:
         sa.Column("props", sa.JSON(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
     )
+    op.create_index("ix_events_created_at", "events", ["created_at"])
     op.create_index("ix_events_name_created_at", "events", ["name", "created_at"])
     op.create_index("ix_events_user_id_created_at", "events", ["user_id", "created_at"])
     op.add_column("users", sa.Column("flags", sa.JSON(), nullable=True))
@@ -43,4 +44,5 @@ def downgrade() -> None:
         batch.drop_column("flags")
     op.drop_index("ix_events_user_id_created_at", table_name="events")
     op.drop_index("ix_events_name_created_at", table_name="events")
+    op.drop_index("ix_events_created_at", table_name="events")
     op.drop_table("events")

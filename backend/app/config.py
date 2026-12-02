@@ -11,8 +11,8 @@ class Settings(BaseSettings):
     db_name: str = "app_db"
     db_user: str = "postgres"
     db_password: str = "postgres"
-    # Comma-separated user ids who can read the usage dashboard.
-    admin_user_ids: str = "1"
+    # Comma-separated user ids who can read the usage dashboard; empty: nobody.
+    admin_user_ids: str = ""
     oidc_issuer: str = "https://auth.3istor.com/realms/akane"
 
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), env_file_encoding="utf-8")

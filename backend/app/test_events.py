@@ -10,12 +10,18 @@ NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
 
 
 @pytest.fixture(autouse=True)
-def fixed_now():
+def fixed_now(monkeypatch):
+    from app.config import get_settings
     from app.main import app
+    from app.services import events
     from app.services.clock import get_now
 
     app.dependency_overrides[get_now] = lambda: NOW
+    monkeypatch.setenv("ADMIN_USER_IDS", "1")  # user u1 (id 1) is the admin
+    get_settings.cache_clear()
+    monkeypatch.setattr(events, "_last_purge", None)
     yield
+    get_settings.cache_clear()
 
 
 def sign_in(client, sub):
@@ -96,9 +102,18 @@ def test_writing_purges_events_older_than_180_days(client, db):
 
     post(client, {"name": "lab_open"})
 
-    names = sorted((e.name, srs.as_utc(e.created_at)) for e in db.query(Event))
-    assert len(names) == 2
-    assert NOW - timedelta(days=181) not in [n[1] for n in names]
+    times = sorted(srs.as_utc(e.created_at) for e in db.query(Event))
+    assert times == [NOW - timedelta(days=179), NOW]
+
+
+def test_purge_runs_at_most_once_an_hour(client, db):
+    sign_in(client, "u1")
+    post(client, {"name": "lab_open"})
+    add(db, Event(user_id=1, name="audio_play", created_at=NOW - timedelta(days=181)))
+
+    post(client, {"name": "lab_open"})
+
+    assert db.query(Event).count() == 3  # the old row is not purged again within the hour
 
 
 def test_me_has_default_flags_and_is_admin(client, db):
@@ -129,6 +144,8 @@ def test_unknown_flag_is_rejected(client):
 
     assert client.patch("/api/me/settings", json={"flags": {"nope": True}}).status_code == 422
     assert client.patch("/api/me/settings", json={"flags": {"golden": "yes please"}}).status_code == 422
+    assert client.patch("/api/me/settings", json={"flags": {"golden": "true"}}).status_code == 422
+    assert client.patch("/api/me/settings", json={"flags": {"golden": 1}}).status_code == 422
 
 
 def test_admin_usage_is_forbidden_for_others(client):
@@ -145,13 +162,20 @@ def test_admin_ids_come_from_settings(client, monkeypatch):
     sign_in(client, "u2")
     monkeypatch.setenv("ADMIN_USER_IDS", "2, 7")
     get_settings.cache_clear()
-    try:
-        assert client.get("/api/admin/usage").status_code == 200
-        sign_in(client, "u1")
-        assert client.get("/api/admin/usage").status_code == 403
-    finally:
-        monkeypatch.delenv("ADMIN_USER_IDS")
-        get_settings.cache_clear()
+    assert client.get("/api/admin/usage").status_code == 200
+    sign_in(client, "u1")
+    assert client.get("/api/admin/usage").status_code == 403
+
+
+def test_nobody_is_admin_by_default(client, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setenv("ADMIN_USER_IDS", "")
+    get_settings.cache_clear()
+    sign_in(client, "u1")
+
+    assert client.get("/api/me").json()["is_admin"] is False
+    assert client.get("/api/admin/usage").status_code == 403
 
 
 def test_admin_usage_days_bounds(client):

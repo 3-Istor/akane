@@ -1,12 +1,19 @@
+import json
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.services.events import MAX_BATCH, MAX_PROPS_BYTES, props_size
-
 EventName = Literal[
     "screen_view", "lab_open", "lab_try", "lab_vote", "lab_toggle", "audio_play", "hint_shown", "golden_error"
 ]
+FLAGS = {"golden": True, "hint": True}  # the test switches and their defaults
+RETENTION_DAYS = 180
+MAX_PROPS_BYTES = 1024
+MAX_BATCH = 20
+
+
+def props_size(props: dict) -> int:
+    return len(json.dumps(props, ensure_ascii=False).encode("utf-8"))
 
 
 class EventIn(BaseModel):

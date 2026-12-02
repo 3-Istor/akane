@@ -70,7 +70,7 @@ def record_answer(db: Session, user: User, card: Card, typed: str, now: datetime
     )
     if confident is True and verdict == kana.WRONG:
         events.add_event(db, user, "golden_error", now, feature="golden")
-    if first_typed:
+    if first_typed and kana.verdict(kana.normalize(first_typed), item.reading) != kana.CORRECT:
         code = kana.diagnose(kana.normalize(first_typed), item.reading)
         events.add_event(db, user, "hint_shown", now, feature="hint", props={"code": code})
     return verdict

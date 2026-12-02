@@ -1,5 +1,4 @@
 """Usage events, the Labo test switches and the admin usage dashboard."""
-import json
 from datetime import datetime, timedelta
 
 from sqlalchemy import delete, func, select
@@ -7,26 +6,11 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Card, DayLog, Event, ReviewLog, User
+from app.schemas.events import FLAGS, RETENTION_DAYS
 from app.services import days
 
-EVENT_NAMES = (
-    "screen_view",
-    "lab_open",
-    "lab_try",
-    "lab_vote",
-    "lab_toggle",
-    "audio_play",
-    "hint_shown",
-    "golden_error",
-)
-FLAGS = {"golden": True, "hint": True}  # the test switches and their defaults
-RETENTION_DAYS = 180
-MAX_PROPS_BYTES = 1024
-MAX_BATCH = 20
-
-
-def props_size(props: dict) -> int:
-    return len(json.dumps(props, ensure_ascii=False).encode("utf-8"))
+_PURGE_EVERY = timedelta(hours=1)
+_last_purge: datetime | None = None  # per process; pods are stateless, so a restart purges again
 
 
 def is_admin(user: User) -> bool:
@@ -39,6 +23,11 @@ def flags_of(user: User) -> dict[str, bool]:
 
 
 def purge(db: Session, now: datetime) -> None:
+    """Drop events older than 180 days, at most once an hour per process."""
+    global _last_purge
+    if _last_purge is not None and now - _last_purge < _PURGE_EVERY:
+        return
+    _last_purge = now
     db.execute(delete(Event).where(Event.created_at < now - timedelta(days=RETENTION_DAYS)))
 
 

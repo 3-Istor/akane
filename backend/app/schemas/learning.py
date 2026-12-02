@@ -1,10 +1,10 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, StrictBool, field_validator
 
 from app.schemas.profile import AchievementBrief
-from app.services.events import FLAGS
+from app.schemas.events import FLAGS
 
 
 class MeOut(BaseModel):
@@ -22,8 +22,8 @@ class SettingsIn(BaseModel):
 
     new_per_day: int | None = Field(default=None, ge=0, le=30)
     reading_per_day: int | None = Field(default=None, ge=0, le=20)
-    # Test switches of the Labo; only the keys in services.events.FLAGS.
-    flags: dict[str, bool] | None = None
+    # Test switches of the Labo; only the keys in schemas.events.FLAGS.
+    flags: dict[str, StrictBool] | None = None
 
     @field_validator("flags")
     @classmethod
