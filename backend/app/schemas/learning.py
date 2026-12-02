@@ -1,9 +1,10 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.schemas.profile import AchievementBrief
+from app.services.events import FLAGS
 
 
 class MeOut(BaseModel):
@@ -12,6 +13,8 @@ class MeOut(BaseModel):
     reading_per_day: int
     placement_done: bool
     language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
+    is_admin: bool = False
+    flags: dict[str, bool] = {"golden": True, "hint": True}
 
 
 class SettingsIn(BaseModel):
@@ -19,6 +22,16 @@ class SettingsIn(BaseModel):
 
     new_per_day: int | None = Field(default=None, ge=0, le=30)
     reading_per_day: int | None = Field(default=None, ge=0, le=20)
+    # Test switches of the Labo; only the keys in services.events.FLAGS.
+    flags: dict[str, bool] | None = None
+
+    @field_validator("flags")
+    @classmethod
+    def _known_flags(cls, value):
+        unknown = set(value or {}) - set(FLAGS)
+        if unknown:
+            raise ValueError(f"unknown flags: {sorted(unknown)}")
+        return value
 
 
 # Fields named *_fr carry the text in the language of the request (French when
