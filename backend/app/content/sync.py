@@ -6,6 +6,8 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.content.jlpt import load_bank, load_listening
+from app.content.packs import item_data, load_packs
 from app.content.schema import load_stories, load_words
 from app.models import Item, Story
 
@@ -18,6 +20,8 @@ class SyncReport:
     words_updated: int = 0
     stories_added: int = 0
     stories_updated: int = 0
+    jlpt_items: int = 0
+    pack_words_added: int = 0
 
 
 def _upsert(db: Session, model, existing: dict, data: dict) -> str:
@@ -37,7 +41,11 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     content_dir = Path(content_dir)
     words = load_words(content_dir / "words")
     stories = load_stories(content_dir / "stories", {w.slug for w in words})
-    report = SyncReport()
+    # The JLPT bank stays in its files (read by the app); a broken one stops the release here.
+    jlpt = load_bank(content_dir / "jlpt" / "items", {w.slug for w in words})
+    load_listening(content_dir / "jlpt" / "listening")
+    packs = load_packs(content_dir / "packs", {w.slug for w in words}, {w.freq_rank for w in words})
+    report = SyncReport(jlpt_items=len(jlpt))
 
     items = {i.slug: i for i in db.scalars(select(Item))}
     for w in words:
@@ -46,12 +54,21 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
             report.words_added += 1
         elif res == "updated":
             report.words_updated += 1
+    # Themed packs (kind "pack"): out of the daily new words and the placement test.
+    for pack in packs:
+        for w in pack.new_words():
+            res = _upsert(db, Item, items, item_data(pack, w))
+            if res == "added":
+                report.pack_words_added += 1
+            elif res == "updated":
+                report.words_updated += 1
     db.flush()
 
     existing = {s.slug: s for s in db.scalars(select(Story))}
     for s in stories:
-        # Segments drop their empty keys; an English field taken out of the file is emptied.
-        data = {"title_en": None, "translation_en": None, **s.model_dump(exclude_none=True)}
+        # Segments drop their empty keys; an English field, a quiz or a mystery taken out of the file is emptied.
+        data = {"title_en": None, "translation_en": None, "quiz": None, "mystery": None,
+                **s.model_dump(exclude_none=True)}
         res = _upsert(db, Story, existing, data)
         if res == "added":
             report.stories_added += 1

@@ -75,11 +75,18 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
+    # A fixed clock for the API, e.g. 2026-12-02T19:30:00+00:00 to see the evening vigil.
+    parser.add_argument("--now", type=datetime.fromisoformat, default=None)
     args = parser.parse_args()
     migrate()
     if args.seed:
         seed()
     app.dependency_overrides[current_claims] = lambda: DEV_CLAIMS
+    if args.now is not None:
+        from app.services.clock import get_now
+
+        fixed = args.now if args.now.tzinfo else args.now.replace(tzinfo=timezone.utc)
+        app.dependency_overrides[get_now] = lambda: fixed
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 
 

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, srs
+from app.services import achievements, answers, days, night, reading_aids, srs, vigil
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
@@ -46,6 +46,7 @@ def _next_story(db: Session, user: User, lang: str = FR) -> StoryBrief | None:
         title_jp=story.title_jp,
         title_fr=pick(story.title_fr, story.title_en, lang),
         theme=story.theme,
+        mystery=reading_aids.mystery_question(user, story, lang),
     )
 
 
@@ -112,9 +113,21 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     if not quota:
         return []
     has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
-    items = db.scalars(
-        select(Item).where(Item.id.not_in(has_card)).order_by(Item.freq_rank).limit(quota)
-    ).all()
+    # La boucle de nuit: new words the night plan put in focus come first, within the same quota.
+    focus = night.focus_ids(db, user, now)
+    first = db.scalars(
+        select(Item).where(Item.id.in_(focus), Item.id.not_in(has_card), Item.kind == "word")
+    ).all() if focus else []
+    first = sorted(first, key=lambda i: focus.index(i.id))[:quota]
+    items = list(first)
+    if quota > len(first):
+        items += db.scalars(
+            # Words of a themed pack (kind "pack") come only when the learner adds them.
+            select(Item)
+            .where(Item.id.not_in(has_card), Item.id.not_in([i.id for i in first]), Item.kind == "word")
+            .order_by(Item.freq_rank)
+            .limit(quota - len(first))
+        ).all()
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
 
 
@@ -160,9 +173,14 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
+def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
+    # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
+    return night.focus_first(db, user, now, vigil.morning_first(db, user, now, _due_cards(db, user, now, lang)))
+
+
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
     return SessionOut(
-        due=_due_cards(db, user, now, lang),
+        due=_ordered_due(db, user, now, lang),
         new=[],
         story=_next_story(db, user, lang),
         completed_today=completed_on(db, user, days.today(now)),
@@ -170,7 +188,8 @@ def start_session_without_new(db: Session, user: User, now: datetime, lang: str 
 
 
 def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
-    due = _due_cards(db, user, now, lang)
+    night.mark_started(db, user, now)
+    due = _ordered_due(db, user, now, lang)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []

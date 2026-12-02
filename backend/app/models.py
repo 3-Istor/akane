@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 
+from sqlalchemy import false as sa_false
 from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -23,6 +24,9 @@ class User(Base):
     language: Mapped[str | None] = mapped_column(String(2), default=None)
     # Per-user test switches (Labo), e.g. {"golden": false}; missing keys mean the default.
     flags: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # La boucle de nuit: an admin chose this learner for a plan prepared at night (the learner can
+    # still opt out with the Labo flag night_plan).
+    ai_plan: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -95,6 +99,9 @@ class Story(Base):
     translation_en: Mapped[str | None] = mapped_column(Text, default=None)
     word_slugs: Mapped[list] = mapped_column(JSON, default=list)
     sort_order: Mapped[int] = mapped_column(Integer)
+    # Lire mieux: three questions after the story and the mystery of the day (content schema).
+    quiz: Mapped[list | None] = mapped_column(JSON, default=None)
+    mystery: Mapped[dict | None] = mapped_column(JSON, default=None)
 
 
 class StoryRead(Base):
@@ -105,6 +112,23 @@ class StoryRead(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     story_id: Mapped[int] = mapped_column(ForeignKey("stories.id"))
     finished_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class StoryAnswer(Base):
+    """One answer to a story question: `pre` (a guess on a word before reading, `ref` is its slug)
+    or `post` (the quiz after the story, `ref` is the question's number)."""
+
+    __tablename__ = "story_answers"
+    __table_args__ = (Index("ix_story_answers_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    story_id: Mapped[int] = mapped_column(ForeignKey("stories.id"))
+    phase: Mapped[str] = mapped_column(String(8))
+    ref: Mapped[str] = mapped_column(String(60))
+    choice: Mapped[int] = mapped_column(Integer)
+    correct: Mapped[bool] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class DayLog(Base):
@@ -191,3 +215,173 @@ class Event(Base):
     feature: Mapped[str | None] = mapped_column(String(40), default=None)
     props: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class EarTrial(Base):
+    """One trial of the ear dojo: which word was said, by which voice, and whether the learner heard it."""
+
+    __tablename__ = "ear_trials"
+    __table_args__ = (Index("ix_ear_trials_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    pair_id: Mapped[str] = mapped_column(String(80))
+    contrast: Mapped[str] = mapped_column(String(20))
+    kind: Mapped[str] = mapped_column(String(8))  # "pick" (which word?) or "odd" (which one differs?)
+    voice: Mapped[str | None] = mapped_column(String(24), default=None)
+    target: Mapped[str] = mapped_column(String(40))
+    answer: Mapped[str] = mapped_column(String(40))
+    correct: Mapped[bool] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class JlptAttempt(Base):
+    """One adaptive JLPT test. The items come from the bank files (app/content/jlpt.py)."""
+
+    __tablename__ = "jlpt_attempts"
+    __table_args__ = (Index("ix_jlpt_attempts_user_id_started_at", "user_id", "started_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    seed: Mapped[int] = mapped_column(Integer)
+    # Items of the previous test, avoided while others remain.
+    avoid: Mapped[list] = mapped_column(JSON, default=list)
+    pending_item: Mapped[str | None] = mapped_column(String(40), default=None)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    theta: Mapped[float | None] = mapped_column(default=None)
+    se: Mapped[float | None] = mapped_column(default=None)
+    # The estimate as shown: overall and per section (services/jlpt_cat.summarize).
+    result: Mapped[dict | None] = mapped_column(JSON, default=None)
+
+
+class JlptResponse(Base):
+    """One answer to a bank item, in a test (attempt_id) or a drill (attempt_id empty)."""
+
+    __tablename__ = "jlpt_responses"
+    __table_args__ = (
+        Index("ix_jlpt_responses_user_id_created_at", "user_id", "created_at"),
+        Index("ix_jlpt_responses_attempt_id", "attempt_id"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    attempt_id: Mapped[int | None] = mapped_column(ForeignKey("jlpt_attempts.id"), default=None)
+    mode: Mapped[str] = mapped_column(String(8))  # "test" or "drill"
+    item_id: Mapped[str] = mapped_column(String(40))
+    level: Mapped[str] = mapped_column(String(2))
+    section: Mapped[str] = mapped_column(String(8))
+    b: Mapped[float]
+    choice: Mapped[int | None] = mapped_column(Integer, default=None)  # None: "I don't know"
+    correct: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Message(Base):
+    """A message on la place (広場), the shared chat. Deleting one empties its text for good."""
+
+    __tablename__ = "messages"
+    __table_args__ = (Index("ix_messages_user_id_created_at", "user_id", "created_at"),
+                      Index("ix_messages_deleted_at", "deleted_at"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    body: Mapped[str] = mapped_column(Text, default="")
+    sticker: Mapped[str | None] = mapped_column(String(40), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    deleted_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), default=None)
+
+
+class Reaction(Base):
+    """A reaction to a village activity: target is 'achievement:<id>', 'story:<id>' or 'session:<id>'."""
+
+    __tablename__ = "reactions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "target", "reaction", name="uq_reactions_user_id_target_reaction"),
+        Index("ix_reactions_target", "target"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    target: Mapped[str] = mapped_column(String(40))
+    reaction: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Idea(Base):
+    """An idea or some feedback in the idea box (意見箱)."""
+
+    __tablename__ = "ideas"
+    __table_args__ = (Index("ix_ideas_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    body: Mapped[str] = mapped_column(Text)
+    category: Mapped[str | None] = mapped_column(String(20), default=None)
+    mood: Mapped[str | None] = mapped_column(String(20), default=None)
+    screen: Mapped[str | None] = mapped_column(String(40), default=None)
+    status: Mapped[str] = mapped_column(String(20), default="nouvelle", server_default="nouvelle")
+    status_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class IdeaVote(Base):
+    __tablename__ = "idea_votes"
+    __table_args__ = (UniqueConstraint("idea_id", "user_id", name="uq_idea_votes_idea_id_user_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    idea_id: Mapped[int] = mapped_column(ForeignKey("ideas.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Vigil(Base):
+    """La veillée de Kon: the evening recap of one Paris day (the words shown), and the morning wake-up after it."""
+
+    __tablename__ = "vigils"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_vigils_user_id_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    item_ids: Mapped[list] = mapped_column(JSON, default=list)
+    done_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    morning_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class ExpeditionLog(Base):
+    """One entry of a learner's private expedition log: three words met in a game and a one-line note."""
+
+    __tablename__ = "expedition_logs"
+    __table_args__ = (Index("ix_expedition_logs_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    words: Mapped[list] = mapped_column(JSON, default=list)
+    note: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class NightPlan(Base):
+    """La boucle de nuit: the session the night agent prepared for one learner and one Paris day.
+    Written only through the MCP tool save_plan, validated (services/night.py); one per learner and day."""
+
+    __tablename__ = "night_plans"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_night_plans_user_id_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    focus_item_ids: Mapped[list] = mapped_column(JSON, default=list)
+    story_slug: Mapped[str | None] = mapped_column(String(255), default=None)
+    blocks: Mapped[list] = mapped_column(JSON, default=list)
+    message_fr: Mapped[str] = mapped_column(String(300))
+    message_en: Mapped[str] = mapped_column(String(300))
+    rationale: Mapped[str] = mapped_column(String(220), default="")
+    # Estimated tokens of the run for this learner (digest + plan + a fixed share), for the admin.
+    est_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    # When the learner first started a session on the plan's day (followed or not, for the next night).
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)

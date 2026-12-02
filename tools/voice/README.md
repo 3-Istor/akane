@@ -18,7 +18,9 @@ Python 3.10+, bibliothèque standard uniquement. Si `ffmpeg` est installé, les 
 4. Écouter, comparer, choisir un style.
 5. Lancer la génération complète, de préférence la nuit :
    `python3 tools/voice/akane_voice.py build --style 3 --out ~/akane-audio --workers 2`
-   Options : `--only words|examples|stories`, `--limit N` (test rapide), `--speed`, `--pause`.
+   Options : `--only words|examples|stories|jlpt`, `--limit N` (test rapide), `--speed`, `--pause`.
+   `--only jlpt` lit les scripts d'écoute du cap JLPT (`backend/content/jlpt/listening/`) et écrit
+   `jlpt/<id>.m4a` ; le mode d'emploi pour la workstation est dans `tools/voice/prompt-jlpt.md`.
 
 Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoires, soit près de 1400 fichiers. Sur un RTX 5080 cela devrait se compter en dizaines de minutes à quelques heures selon le moteur ; la progression et l'ETA s'affichent tous les 25 fichiers.
 
@@ -55,6 +57,18 @@ Après une régénération :
 
 Les noms de fichiers ne changent pas d'une génération à l'autre : un navigateur peut garder l'ancien son jusqu'à une semaine.
 
+## Dojo de l'oreille (plusieurs voix)
+
+`dojo_voices.py` fait dire chaque mot de `backend/content/dojo/pairs.json` par six voix VOICEVOX (trois de femmes, trois d'hommes), parce que l'entraînement à voix multiples généralise mieux qu'une seule voix. Les paires d'accent tonal (橋 et 箸) sont dites avec leur accent du dictionnaire (`accent` dans le contenu) : l'outil envoie à `/accent_phrases` la lecture en katakana marquée à la manière d'AquesTalk (`ハ'シ`, `ハシ'`) et remplace les phrases accentuelles de la requête. Les autres mots gardent l'accent choisi par le moteur.
+
+- `python3 tools/voice/dojo_voices.py voices` : les six voix, leur identifiant de style sur ce moteur (trouvé par nom de personnage et de style), MISSING si absente.
+- `python3 tools/voice/dojo_voices.py build` : écrit `frontend/public/audio/dojo/<voix>/<slug>.m4a`, `manifest.json`, `index.json` (ce que l'appli charge : voix utilisées et, par mot, les voix disponibles) et `CREDITS.md`. Options `--voices metan,zundamon`, `--limit`, `--workers`, `--speed`, `--out`. Reprise comme `build` ci-dessus.
+- `python3 tools/voice/dojo_voices.py index` : réécrit `index.json` et `CREDITS.md` depuis le manifeste.
+
+Voix et crédits (conditions à relire avant publication) : VOICEVOX:四国めたん, VOICEVOX:ずんだもん (https://zunko.jp/con_ongen_kiyaku.html), VOICEVOX:春日部つむぎ (https://tsumugi-official.studio.site/rule), VOICEVOX:玄野武宏, VOICEVOX:白上虎太郎, VOICEVOX:雀松朱司 (VirVox Project, https://www.virvoxproject.com/voicevoxの利用規約). Ces liens sont ceux des fichiers `policy.md` de VOICEVOX (dépôt voicevox_resource), vérifiés le 2026-12-02 : crédit `VOICEVOX:<nom>`, usage commercial et non commercial permis. 青山龍星 est écarté : ses conditions exigent l'accord préalable de ななはぴ dès qu'une entreprise est impliquée. L'écran du dojo affiche les crédits des voix présentes dans `index.json`.
+
+Tant que `frontend/public/audio/dojo/index.json` n'existe pas, le dojo dit que les voix arrivent. Le prompt à coller dans Claude Code sur la workstation : `tools/voice/prompt-dojo.md`.
+
 ## Tests
 
-`backend/.venv/bin/python -m pytest tools/voice -q` depuis la racine du dépôt (aucun réseau, faux moteur ; couvre aussi `make_index.py`).
+`backend/.venv/bin/python -m pytest tools/voice -q` depuis la racine du dépôt (aucun réseau, faux moteur ; couvre aussi `make_index.py` et `dojo_voices.py`).

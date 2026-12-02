@@ -27,20 +27,28 @@ L'onglet Labo montre chaque fonctionnalité (ce que c'est, pourquoi ça marche a
 - [x] Onglet Labo : fiches « En place », « En test », « Bientôt », démos isolées, votes
 - [x] Mesure d'usage maison : événements en liste blanche (`POST /api/events`), gardés 180 jours ; tableau de bord réservé aux ids de `ADMIN_USER_IDS` (`GET /api/admin/usage`)
 - [x] En test, interrupteur par apprenant (`users.flags`) : l'erreur dorée (« Sûr·e » ou « Je tente », verso doré pour une erreur faite en étant sûr·e) et l'indice avant la réponse (`POST /api/reviews/check`, second essai)
+- [x] Lire mieux, trois tests de plus (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`) : les furigana qui s'effacent (carte de lecture en révision à 7 jours ou plus : pâlis ; retenue : effacés), le pré-test « Devine ! » et le quiz de trois questions écrit pour les 24 histoires (`POST /api/stories/{slug}/answers`, table `story_answers`), le mystère du jour (accueil, révélé dans l'histoire, rappelé à la fin)
 - [ ] Lire les votes et l'usage après quelques semaines, garder ou retirer chaque test
 
 Prochaines étapes, dans l'ordre de la sélection :
 
-- [ ] Les furigana qui s'effacent à mesure que le mot devient solide
-- [ ] Quiz éclair après l'histoire et pré-test avant (rejoint la tranche 3)
-- [ ] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais
-- [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
-- [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
-- [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
-- [ ] Test adaptatif de niveau JLPT (`docs/research/2026-12-02-jlpt.md`)
-- [ ] Expédition survie : cinq jours de mots de survie, puis Minecraft ou Pokémon en japonais, et un journal de bord
-- [ ] Le village (tranche 7, v0.4)
-- [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)
+- [x] Les furigana qui s'effacent à mesure que le mot devient solide (en test)
+- [x] Quiz éclair après l'histoire et pré-test avant (en test)
+- [x] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais (en test)
+- [x] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix : écran `#/dojo` (manches de 12 écoutes, un intrus toutes les quatre, réponse et réécoute dans la même voix, progrès par type de son), 74 paires et ensembles sur 8 contrastes (`backend/content/dojo/pairs.json`), table `ear_trials` (migration 0013), interrupteur `ear_dojo`
+- [ ] Audio du dojo en six voix VOICEVOX : à générer sur la workstation avec `tools/voice/prompt-dojo.md` ; d'ici là l'écran dit que les voix arrivent et la fiche reste « Bientôt » avec une démo à une voix
+- [ ] Mesure du dojo : test AXB avec des mots et des voix jamais entendus, avant puis toutes les deux semaines (d')
+- [x] Kon apprend aussi, en test : une fois par jour après la dernière carte, Kon fait une des erreurs de lecture récentes de l'apprenant et celui-ci le corrige (effet protégé), sans note FSRS (`docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`)
+- [ ] Kon apprend aussi, suite : phrases fausses complètes (particules, conjugaisons) préparées la nuit et vérifiées
+- [x] La veillée de Kon, en test : après 18 h, séance faite, les mots nouveaux et ratés du jour feuilletés sans note (`#/veillee`, table `vigils`), puis un réveil d'une minute et ces mots en tête de la séance du lendemain
+- [ ] La veillée, mesure : tirage par mot pour comparer le rappel du matin
+- [x] Le cap JLPT, en test : test adaptatif de 25 à 30 questions (Rasch, EAP) sur une banque originale de 157 items N5 à N3, estimation en fourchette par section, entraînement par section avec explications, sessions en France et plan d'étude (`#/jlpt`, `docs/superpowers/specs/2026-12-02-jlpt-design.md`)
+- [ ] Le cap JLPT, suite : audio des 12 items d'écoute (`tools/voice/prompt-jlpt.md`), calibration des difficultés avec des volontaires de niveau connu, plus d'items N3 puis N2, vérifier les dates de juillet 2027 sur jlpt.jp et inalco.fr
+- [x] Expédition survie, en test : kit de 85 mots (`backend/content/packs/survie.json`, items `pack`), première nuit de 15 mots en cinq jours, carnet de bord privé (`#/survie`, table `expedition_logs`), mode d'emploi pour passer le jeu en 日本語
+- [ ] Expédition survie, suite : l'histoire « la nuit de Kon dans la grotte » avec les mots du kit, variante Pokémon en kana, audio des mots du kit
+- [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
+- [x] Boucle IA de nuit pour les seuls apprenants choisis par un admin, en test (`night_plan`) : agent CNP Claude Haiku à 00:20, trois outils MCP servis par le backend (`/mcp`, même port que l'API), plan validé par apprenant et par jour, carte « Kon a préparé ta séance » sur l'accueil, cases à cocher et estimation de tokens dans le tableau de bord (`docs/superpowers/specs/2026-12-02-boucle-de-nuit-design.md`, `docs/runbooks/boucle-de-nuit.md`, décision 0006)
+- [ ] Boucle de nuit, suite : activer l'IA du projet et créer l'agent dans le CMP (runbook), confirmer le client `azp` de l'agent, lire après deux semaines combien de plans sont suivis
 
 ## Tranche 2 : voix
 
@@ -51,11 +59,11 @@ Prochaines étapes, dans l'ordre de la sélection :
 
 ## Tranche 3 : boucle de nuit
 
-- [ ] Session Claude planifiée : lit les stats, prépare l'histoire et les mots du lendemain, met en ligne
+- [x] Session Claude planifiée : lit les stats et prépare la séance du lendemain (la boucle de nuit, en test ; les histoires restent écrites hors ligne)
 - [ ] Histoires tissées depuis la file FSRS, avec vérificateur de vocabulaire sans IA (recherche 5, idée 7)
 - [ ] Tableau de bord honnête : mots solides, rétention réelle, couverture de texte (recherche 7, idée 19)
-- [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3)
-- [ ] Pré-test avant chaque histoire (recherche 2, idée 2)
+- [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3) ; le quiz est en test au Labo, à écrire aussi pour les histoires de la nuit
+- [x] Pré-test avant chaque histoire (recherche 2, idée 2), en test au Labo
 
 ## Tranche 4 : semaine à thèmes
 
@@ -66,8 +74,10 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 5 : kanji
 
 - [ ] Mini-jeux kanji, dont les « kanji jumeaux » (idée 6)
-- [ ] Kanji par composants avec mnémonique écrite par Brian (recherche 6, idée 4)
-- [ ] Tracé au stylet avec contrôle de l'ordre des traits, KanjiVG (idée 5)
+- [x] Kanji par composants, en test au Labo (`#/kanji`, interrupteur `kanji`) : 546 kanji, mots-clés des composants écrits à la main, familles qui chantent pareil avec leur consistance réelle, Kon demande la lecture d'un nouveau kanji d'une famille connue (`docs/superpowers/specs/2026-12-02-kanji-design.md`)
+- [ ] Mnémonique écrite par Brian pour chaque kanji (recherche 6, idée 4)
+- [x] Tracé au doigt ou au stylet avec contrôle du sens et de la forme de chaque trait, ordre des traits animé, KanjiVG (idée 5)
+- [ ] Mesurer les devinettes de lecture (`kanji_guess`) après quelques semaines
 
 ## Tranche 6 : univers
 
@@ -79,8 +89,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 7 : amis
 
 - [x] Comptes séparés et inscriptions ouvertes (realm `akane`)
-- [ ] v0.3 : profils (12 personnages, foulard, accessoires, fonds) et 26 succès à sceaux qui débloquent les cosmétiques (`docs/superpowers/specs/2026-12-01-village-design.md`)
-- [ ] v0.4 : le village (apprenants et activité), la place (discussion, stickers maison), la boîte à idées
+- [x] v0.3 : profils (12 personnages, foulard, accessoires, fonds) et 26 succès à sceaux qui débloquent les cosmétiques (`docs/superpowers/specs/2026-12-01-village-design.md`)
+- [x] Le village (apprenants et activité, réactions), la place (discussion, stickers maison), la boîte à idées ; l'onglet Village remplace l'onglet Profil
 
 - [ ] Ouverture de l'accès et vie à plusieurs
 

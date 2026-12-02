@@ -191,3 +191,140 @@ def test_labo_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_lire_mieux_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0009")
+    upgrade_to(db_path, monkeypatch, "0010")
+    with sqlite3.connect(db_path) as c:
+        # The previous release's story insert, without quiz or mystery, still works.
+        c.execute("INSERT INTO stories (id, slug, title_jp, title_fr, theme, level, segments, translation_fr, "
+                  "word_slugs, sort_order) VALUES (1, 's', '話', 'H', 't', 1, '[]', 'tr', '[]', 1)")
+        assert c.execute("SELECT quiz, mystery FROM stories").fetchone() == (None, None)
+        assert c.execute("SELECT count(*) FROM story_answers").fetchone() == (0,)
+
+    downgrade_to(db_path, monkeypatch, "0009")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert "story_answers" not in tables
+        assert "quiz" not in [r[1] for r in c.execute("PRAGMA table_info(stories)")]
+        assert c.execute("SELECT count(*) FROM stories").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_village_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0010")
+    upgrade_to(db_path, monkeypatch, "0011")
+    with sqlite3.connect(db_path) as c:
+        # The previous release's inserts still work; the new tables start empty.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO ideas (user_id, body, created_at) VALUES (1, 'idée', '2026-12-01')")
+        assert c.execute("SELECT status FROM ideas").fetchone() == ("nouvelle",)
+        c.execute("INSERT INTO idea_votes (idea_id, user_id, created_at) VALUES (1, 1, '2026-12-01')")
+        try:
+            c.execute("INSERT INTO idea_votes (idea_id, user_id, created_at) VALUES (1, 1, '2026-12-02')")
+            raise AssertionError("two votes from one user")
+        except sqlite3.IntegrityError:
+            pass
+        for table in ("messages", "reactions"):
+            assert c.execute(f"SELECT count(*) FROM {table}").fetchone() == (0,)
+
+    downgrade_to(db_path, monkeypatch, "0010")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert not tables & {"messages", "reactions", "ideas", "idea_votes"}
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_jlpt_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0011")
+    upgrade_to(db_path, monkeypatch, "0012")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO jlpt_attempts (id, user_id, seed, avoid, started_at) "
+                  "VALUES (1, 1, 7, '[]', '2026-12-02')")
+        c.execute("INSERT INTO jlpt_responses (user_id, attempt_id, mode, item_id, level, section, b, choice, "
+                  "correct, created_at) VALUES (1, 1, 'test', 'n5-kr-01', 'N5', 'vocab', -2.3, 0, 1, '2026-12-02')")
+        assert c.execute("SELECT count(*) FROM jlpt_responses").fetchone() == (1,)
+
+    downgrade_to(db_path, monkeypatch, "0011")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert not tables & {"jlpt_attempts", "jlpt_responses"}
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_ear_dojo_migration_adds_ear_trials_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0012")
+    upgrade_to(db_path, monkeypatch, "0013")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(ear_trials)")}
+        assert {"user_id", "pair_id", "contrast", "kind", "voice", "target", "answer", "correct", "created_at"} <= cols
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+
+    downgrade_to(db_path, monkeypatch, "0012")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert "ear_trials" not in tables and "jlpt_attempts" in tables
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_kon_vigil_survival_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert {"vigils", "expedition_logs"} <= tables
+
+    downgrade_to(db_path, monkeypatch, "0013")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert not {"vigils", "expedition_logs"} & tables
+    assert applied_revision(db_path) == "0013"
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_night_loop_migration_adds_ai_plan_and_night_plans_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        # A user written by the previous release, which knows nothing of ai_plan.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0016")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "night_plans" in tables
+        assert c.execute("SELECT ai_plan FROM users WHERE id = 1").fetchone()[0] == 0
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (2, 't', 'C', 8, 0, '2026-12-01')")  # the previous release still inserts users
+        assert c.execute("SELECT ai_plan FROM users WHERE id = 2").fetchone()[0] == 0
+
+    downgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        columns = {r[1] for r in c.execute("PRAGMA table_info(users)")}
+    assert "night_plans" not in tables and "ai_plan" not in columns
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "n4-rd-01",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.7,
+    "passage": "来週の 土曜日に 引っ越しを します。新しい アパートは 駅から 少し 遠いですが、部屋が 広くて 静かです。前の アパートより 家賃も 安いです。",
+    "question": "新しい アパートに ついて 正しいのは どれですか。",
+    "options": [
+      {
+        "t": "うるさい。"
+      },
+      {
+        "t": "部屋が せまい。"
+      },
+      {
+        "t": "駅から 近い。"
+      },
+      {
+        "t": "前の アパートより 安い。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "家賃も 安い : le loyer est aussi moins cher. Elle est loin de la gare, spacieuse et calme.",
+    "explanation_en": "家賃も 安い: the rent is cheaper too. It is far from the station, spacious and quiet."
+  },
+  {
+    "id": "n4-rd-02",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.3,
+    "passage": "リンさん\nきのうは 手伝って くれて ありがとう。おかげで 仕事が 早く 終わりました。今度 お礼に 晩ご飯を ごちそうさせて ください。来週の 金曜日は どうですか。\n山田",
+    "question": "山田さんは どうして メールを 書きましたか。",
+    "options": [
+      {
+        "t": "晩ご飯を 作って もらう ため"
+      },
+      {
+        "t": "金曜日に 会議が ある ため"
+      },
+      {
+        "t": "お礼を 言って、食事に 誘う ため",
+        "ok": true
+      },
+      {
+        "t": "仕事を 手伝って もらう ため"
+      }
+    ],
+    "explanation_fr": "Il remercie (ありがとう) et invite à dîner (ごちそうさせて ください).",
+    "explanation_en": "He says thank you (ありがとう) and invites Lin to dinner (ごちそうさせて ください)."
+  },
+  {
+    "id": "n4-rd-03",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.5,
+    "passage": "私は 毎朝 公園を 30分 走って います。始めた ころは 10分で 疲れて しまいましたが、今は 楽に 走れるように なりました。来年は 町の マラソン大会に 出る つもりです。",
+    "question": "この 人は 今 どうですか。",
+    "options": [
+      {
+        "t": "走るのを やめた。"
+      },
+      {
+        "t": "マラソン大会に 出た。"
+      },
+      {
+        "t": "10分しか 走れない。"
+      },
+      {
+        "t": "30分 走っても あまり 疲れない。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "今は 楽に 走れるように なりました : maintenant il court sans peine. Le marathon, c'est pour l'an prochain.",
+    "explanation_en": "今は 楽に 走れるように なりました: now running is easy. The marathon is next year."
+  },
+  {
+    "id": "n4-rd-04",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.6,
+    "passage": "ゴミの 出し方\n燃える ゴミは 月曜日と 木曜日、朝 8時までに 出して ください。びんと かんは 水曜日です。前の 晩に 出さないで ください。",
+    "question": "びんを 出したい 人は いつ 出しますか。",
+    "options": [
+      {
+        "t": "水曜日の 朝",
+        "ok": true
+      },
+      {
+        "t": "木曜日の 朝 8時すぎ"
+      },
+      {
+        "t": "火曜日の 夜"
+      },
+      {
+        "t": "月曜日の 朝"
+      }
+    ],
+    "explanation_fr": "Bouteilles le mercredi, et pas la veille au soir : le mercredi matin.",
+    "explanation_en": "Bottles go out on Wednesday, not the night before: Wednesday morning."
+  },
+  {
+    "id": "n4-rd-05",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.2,
+    "passage": "日本の 電車は 時間に 正確だと よく 言われます。しかし、雪の 多い 日や 事故が あった 日は、遅れる ことも あります。そんな 日は、駅で 「遅延証明書」を もらう ことが できます。会社や 学校に 遅れた 理由を 説明する ための 紙です。",
+    "question": "「遅延証明書」は 何の ための ものですか。",
+    "options": [
+      {
+        "t": "遅れた 理由を 伝える ため",
+        "ok": true
+      },
+      {
+        "t": "電車の 時間を 調べる ため"
+      },
+      {
+        "t": "切符を 安く する ため"
+      },
+      {
+        "t": "雪の 日に 電車に 乗る ため"
+      }
+    ],
+    "explanation_fr": "La dernière phrase le dit : un papier pour expliquer pourquoi on est en retard.",
+    "explanation_en": "The last sentence says it: a paper to explain why you are late."
+  },
+  {
+    "id": "n4-rd-06",
+    "level": "N4",
+    "type": "reading_short",
+    "b": -0.8,
+    "passage": "母は 料理が 上手ですが、魚を 焼くのは 苦手です。だから、うちでは 魚料理は 父が 作ります。父は 料理を あまり しませんが、魚だけは とても 上手に 焼きます。",
+    "question": "うちで 魚を 焼くのは だれですか。",
+    "options": [
+      {
+        "t": "母"
+      },
+      {
+        "t": "私"
+      },
+      {
+        "t": "父",
+        "ok": true
+      },
+      {
+        "t": "母と 父"
+      }
+    ],
+    "explanation_fr": "魚料理は 父が 作ります : c'est le père qui cuisine le poisson.",
+    "explanation_en": "魚料理は 父が 作ります: the father cooks the fish."
+  }
+]

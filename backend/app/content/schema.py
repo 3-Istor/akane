@@ -2,7 +2,9 @@ import json
 import re
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, ValidationError, field_validator, model_validator
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")
 EM_DASH = "—"
@@ -105,6 +107,54 @@ class Segment(_Strict):
         return self
 
 
+SENTENCE_END = ("。", "！", "？", "\n")
+
+
+def first_sentence_end(segments: list) -> int:
+    """Index of the segment that closes the first sentence (the last index if none does)."""
+    for i, seg in enumerate(segments):
+        if seg.t in SENTENCE_END:
+            return i
+    return len(segments) - 1
+
+
+def _three_distinct(name: str, choices: list[str]) -> list[str]:
+    if len(choices) != 3:
+        raise ValueError(f"{name}: three choices are needed")
+    if any(not c.strip() for c in choices) or len(set(choices)) != 3:
+        raise ValueError(f"{name}: the three choices must be distinct and not empty")
+    return choices
+
+
+class QuizQuestion(_Strict):
+    """A multiple-choice question after the story: `answer` is the index of the right choice,
+    `seg` the segment where the answer is found."""
+
+    kind: Literal["story", "word"]
+    q_fr: str = Field(min_length=1)
+    q_en: str = Field(min_length=1)
+    choices_fr: list[str]
+    choices_en: list[str]
+    answer: int = Field(ge=0, le=2)
+    seg: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def _choices(self):
+        _three_distinct("choices_fr", self.choices_fr)
+        _three_distinct("choices_en", self.choices_en)
+        return self
+
+
+class Mystery(_Strict):
+    """The curiosity question of the day; its answer is in segment `seg`, past the first sentence."""
+
+    q_fr: str = Field(min_length=1)
+    q_en: str = Field(min_length=1)
+    a_fr: str = Field(min_length=1)
+    a_en: str = Field(min_length=1)
+    seg: int = Field(ge=0)
+
+
 class StoryIn(_Strict):
     slug: str
     title_jp: str
@@ -117,8 +167,28 @@ class StoryIn(_Strict):
     translation_fr: str
     translation_en: str | None = None
     word_slugs: list[str]
+    quiz: list[QuizQuestion] | None = None
+    mystery: Mystery | None = None
 
     _slug = field_validator("slug")(_check_slug)
+
+    @model_validator(mode="after")
+    def _quiz_and_mystery(self):
+        n = len(self.segments)
+        if self.quiz is not None:
+            if len(self.quiz) != 3:
+                raise ValueError("quiz: three questions are needed")
+            if sum(q.kind == "word" for q in self.quiz) != 1:
+                raise ValueError("quiz: exactly one word question is needed")
+            for i, q in enumerate(self.quiz):
+                if q.seg >= n:
+                    raise ValueError(f"quiz[{i}].seg is past the last segment")
+        if self.mystery is not None:
+            if self.mystery.seg >= n:
+                raise ValueError("mystery.seg is past the last segment")
+            if self.mystery.seg <= first_sentence_end(self.segments):
+                raise ValueError("mystery.seg must not be in the first sentence")
+        return self
 
 
 def _json_files(directory: Path) -> list[Path]:

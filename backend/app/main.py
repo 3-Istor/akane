@@ -1,15 +1,30 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app import telemetry
+from app import mcp_server, telemetry
 from app.config import get_settings
 from app.database import check_database_connection, is_database_enabled
-from app.routers import admin, events, lookups, me, pitfalls, placement, profile, session, stats, stories
+from app.routers import (
+    admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
+)
+from app.routers import kanji
+from app.routers import kon, night, survival, vigil
 
 telemetry.configure_logging()
 
 settings = get_settings()
-app = FastAPI(title="Cloud Native Template API", telemetry=telemetry.configure_tracing())
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # La boucle de nuit: the MCP session manager runs for the life of the API (nothing when MCP_ENABLED is off).
+    async with mcp_server.endpoint.running():
+        yield
+
+
+app = FastAPI(title="Cloud Native Template API", telemetry=telemetry.configure_tracing(), lifespan=lifespan)
 telemetry.instrument(app)
 
 app.add_middleware(
@@ -29,6 +44,17 @@ app.include_router(pitfalls.router)
 app.include_router(profile.router)
 app.include_router(events.router)
 app.include_router(admin.router)
+app.include_router(dojo.router)
+app.include_router(jlpt.router)
+app.include_router(village.router)
+app.include_router(kanji.router)
+app.include_router(kon.router)
+app.include_router(vigil.router)
+app.include_router(survival.router)
+app.include_router(night.router)
+# The night agent's MCP tools, on the API's port. The public nginx forwards only /api/*: the AI gateway alone reaches
+# /mcp, and the endpoint checks its token anyway (app/mcp_server.py).
+app.add_route(mcp_server.MCP_PATH, mcp_server.endpoint, include_in_schema=False)
 
 
 @app.get("/")

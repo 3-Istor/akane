@@ -96,11 +96,45 @@ def tweak_query(query: dict, speed: float | None, pause: float | None) -> dict:
     return query
 
 
+SMALL_KANA = set("ゃゅょぁぃぅぇぉャュョァィゥェォ")
+
+
+def morae(kana: str) -> list[str]:
+    """Split kana into morae: a small ゃ/ゅ/ょ (or small vowel) joins the kana before it."""
+    out: list[str] = []
+    for c in kana:
+        if c in SMALL_KANA and out:
+            out[-1] += c
+        else:
+            out.append(c)
+    return out
+
+
+def accent_kana(reading: str, accent: int) -> str:
+    """VOICEVOX's AquesTalk-like kana for one accent phrase: katakana, with ' after the accented mora.
+
+    accent is a dictionary number: 0 flat (written as a fall after the last mora, which a word said alone
+    cannot tell apart), n: the pitch falls after mora n. はし, 1 -> ハ'シ (chopsticks); 2 -> ハシ' (bridge).
+    """
+    kata = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in reading)
+    ms = morae(kata)
+    if not 0 <= accent <= len(ms):
+        raise ValueError(f"accent {accent} does not fit {reading}")
+    n = accent or len(ms)
+    return "".join(ms[:n]) + "'" + "".join(ms[n:])
+
+
 def synthesize_wav(engine: str, style: int, text: str,
-                   speed: float | None, pause: float | None) -> bytes:
+                   speed: float | None, pause: float | None, accent: int | None = None) -> bytes:
+    """With accent (a dictionary number), text is kana and is said with that pitch accent."""
     base = engine.rstrip("/")
     raw = http("POST", base + "/audio_query", params={"text": text, "speaker": style})
-    query = tweak_query(json.loads(raw), speed, pause)
+    query = json.loads(raw)
+    if accent is not None:
+        phrases = http("POST", base + "/accent_phrases",
+                       params={"text": accent_kana(text, accent), "speaker": style, "is_kana": "true"})
+        query["accent_phrases"] = json.loads(phrases)
+    query = tweak_query(query, speed, pause)
     return http("POST", base + "/synthesis", params={"speaker": style},
                 body=json.dumps(query).encode("utf-8"),
                 headers={"Content-Type": "application/json"})
@@ -223,6 +257,12 @@ def collect_jobs(content: Path, only: str | None) -> list[dict]:
                      "extra": {"story": st["slug"], "index": n,
                                "seg_start": sent["seg_start"],
                                "seg_end": sent["seg_end"]}})
+    if only in (None, "jlpt"):
+        # JLPT listening scripts (backend/content/jlpt/listening): one file per item, lines read in a row.
+        for it in load_json_dir(content / "jlpt" / "listening"):
+            rel = f"jlpt/{it['id']}"
+            add({"key": rel, "rel": rel, "text": "".join(it["script"]),
+                 "extra": {"level": it.get("level"), "type": it.get("type")}})
     return jobs
 
 
@@ -370,7 +410,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("--style", type=int, required=True)
     sp.add_argument("--out", required=True)
-    sp.add_argument("--only", choices=["words", "examples", "stories"])
+    sp.add_argument("--only", choices=["words", "examples", "stories", "jlpt"])
     sp.add_argument("--limit", type=int, default=0)
     sp.add_argument("--workers", type=int, default=2)
     sp.add_argument("--speed", type=float, default=DEFAULT_SPEED)

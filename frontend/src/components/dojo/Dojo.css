@@ -1,0 +1,635 @@
+/* The ear dojo: a taiko to listen, paper answer cards, Kon's feedback. Phone first (390 px). */
+.dojo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dojo__head,
+.dojo-round__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dojo__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.dojo__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dojo__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dojo__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+/* Hero: Kon beside the drum */
+.dojo-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dojo-hero__stage {
+  position: relative;
+  flex: 0 0 112px;
+  height: 112px;
+}
+
+.dojo-hero__kon {
+  position: absolute;
+  inset: 0 12px 0 0;
+}
+
+.dojo-hero__kon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dojo-hero__taiko {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0 52%, var(--vermilion) 53% 100%);
+  border: var(--border);
+  box-shadow: var(--shadow-small);
+}
+
+.dojo-hero__intro {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--paper);
+}
+
+.dojo__ready,
+.dojo__why,
+.dojo__credits,
+.dojo__keys {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--on-indigo-muted);
+}
+
+.dojo__ready {
+  margin-top: calc(-1 * var(--space-2));
+  text-align: center;
+}
+
+.dojo__why a,
+.dojo__credits a {
+  color: var(--paper);
+}
+
+/* The voices are coming */
+.dojo-notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dojo-notice--coming {
+  position: relative;
+  padding-top: var(--space-5);
+}
+
+.dojo-notice__seal {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: var(--border);
+  border-radius: 8px;
+  transform: rotate(6deg);
+  box-shadow: var(--shadow-small);
+}
+
+.dojo-notice__title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* What your ear tells apart */
+.dojo-ear__title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.dojo-ear__empty {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.dojo-ear__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dojo-ear__line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-2);
+  font-size: 15px;
+}
+
+.dojo-ear__name {
+  font-weight: 700;
+}
+
+.dojo-ear__value {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.dojo-ear__line--none .dojo-ear__name,
+.dojo-ear__line--none .dojo-ear__value {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.dojo-ear__meter {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: #e4d8bf;
+  border: 1.5px solid var(--outline);
+  overflow: hidden;
+}
+
+.dojo-ear__fill {
+  display: block;
+  height: 100%;
+  background: var(--vermilion);
+}
+
+/* Round */
+.dojo-round__count {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.dojo-round__demo {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  color: var(--ink);
+  background: var(--gold-light);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+}
+
+.dojo-round__beads {
+  display: flex;
+  gap: 6px;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.dojo-bead {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--indigo-track);
+}
+
+.dojo-bead--done {
+  background: var(--paper);
+}
+
+.dojo-bead--now {
+  background: var(--vermilion-light);
+}
+
+.dojo-trial {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.dojo-trial__contrast {
+  align-self: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  color: var(--paper);
+  border: 2px solid var(--on-indigo-muted);
+  border-radius: 999px;
+}
+
+/* The taiko: the listen button */
+.dojo-drum {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  color: var(--paper);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dojo-drum__skin {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  color: var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0 58%, var(--vermilion) 59% 100%);
+  border: var(--border);
+  box-shadow: var(--shadow-button);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dojo-drum:active .dojo-drum__skin {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-button-pressed);
+}
+
+.dojo-drum--playing .dojo-drum__skin {
+  animation: dojo-beat 0.5s ease-out infinite alternate;
+}
+
+@keyframes dojo-beat {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dojo-drum--playing .dojo-drum__skin {
+    animation: none;
+    outline: 4px solid var(--gold);
+  }
+}
+
+.dojo-drum__label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dojo-drum:focus-visible {
+  outline: none;
+}
+
+.dojo-drum:focus-visible .dojo-drum__skin {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.dojo-trial__ask {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--paper);
+}
+
+.dojo-trial__hint {
+  margin-top: calc(-1 * var(--space-2));
+  font-size: 13px;
+  text-align: center;
+  color: var(--on-indigo-muted);
+}
+
+/* Answers: paper cards, big kana */
+.dojo-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-right: 4px;
+}
+
+.dojo-answers--3 {
+  grid-template-columns: 1fr;
+}
+
+.dojo-answers--odd {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dojo-answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 112px;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--ink);
+  text-align: center;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dojo-answers--3 .dojo-answer {
+  min-height: 84px;
+}
+
+.dojo-answer:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-button-pressed);
+}
+
+.dojo-answer:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.dojo-answer:disabled {
+  cursor: default;
+}
+
+.dojo-answer__num {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.dojo-answer__kana {
+  font-family: var(--font-jp);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.dojo-answer--slot .dojo-answer__kana {
+  font-family: var(--font-body);
+  font-size: 17px;
+}
+
+.dojo-answer__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dojo-answer__jp {
+  font-family: var(--font-jp);
+  font-size: 18px;
+}
+
+.dojo-answer__meaning {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.dojo-answer--playing {
+  background: var(--warm-white);
+  outline: 3px solid var(--vermilion-light);
+  outline-offset: 2px;
+}
+
+.dojo-answer--right {
+  background: var(--warm-white);
+  box-shadow: 0 0 0 3px var(--vermilion), var(--shadow-button);
+}
+
+.dojo-answer--wrong {
+  background: #d9cdb4;
+  box-shadow: var(--shadow-small);
+}
+
+.dojo-answer--wrong .dojo-answer__kana {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.dojo-answer--done {
+  box-shadow: var(--shadow-small);
+}
+
+.dojo-answer__check {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+}
+
+/* Feedback */
+.dojo-feedback:empty {
+  display: none;
+}
+
+.dojo-feedback__failed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: 14px;
+  color: var(--paper);
+  border: 2px dashed var(--on-indigo-muted);
+  border-radius: var(--radius-button);
+}
+
+.dojo-feedback__card {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-2);
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-small);
+  margin-right: 4px;
+}
+
+.dojo-feedback__card--wrong {
+  background: var(--paper);
+}
+
+.dojo-feedback__kon {
+  flex: 0 0 64px;
+  height: 64px;
+}
+
+.dojo-feedback__kon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dojo-feedback__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dojo-feedback__verdict {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dojo-feedback__compare,
+.dojo-feedback__voice {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.dojo-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dojo-compare__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.dojo-compare__btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dojo-next {
+  margin-top: var(--space-1);
+}
+
+/* Done */
+.dojo-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.dojo-done__kon {
+  width: 120px;
+  height: 120px;
+}
+
+.dojo-done__kon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dojo-done__title {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.dojo-done__text,
+.dojo-done__note {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.dojo-done__list {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dojo-done__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  font-size: 15px;
+  text-align: left;
+  border-bottom: 1.5px dashed #c9b994;
+}
+
+/* Labo demo: same trial, inside the paper tray */
+.demo--dojo .dojo-trial__contrast,
+.demo--dojo .dojo-trial__ask,
+.demo--dojo .dojo-drum {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+.demo--dojo .dojo-trial__hint {
+  color: var(--ink-muted);
+}
+
+.demo--dojo .dojo-drum__skin {
+  width: 84px;
+  height: 84px;
+}
+
+.demo--dojo .dojo-answer {
+  min-height: 96px;
+}

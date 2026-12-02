@@ -5,20 +5,43 @@ import Icon from '../components/Icon.jsx'
 import MidDot from '../components/MidDot.jsx'
 import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
+import AdminNight from '../components/labo/AdminNight.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
+import DojoDemo from '../components/labo/DojoDemo.jsx'
+import FadeDemo from '../components/labo/FadeDemo.jsx'
 import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
+import KanjiDemo from '../components/labo/KanjiDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
-import { useT } from '../i18n/index.js'
-import { featuresByStatus, textKey } from '../lib/features.js'
+import KonDemo from '../components/labo/KonDemo.jsx'
+import MysteryDemo from '../components/labo/MysteryDemo.jsx'
+import QuizDemo from '../components/labo/QuizDemo.jsx'
+import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
+import VigilDemo from '../components/labo/VigilDemo.jsx'
+import { has, useT } from '../i18n/index.js'
+import { EXTRA_FIELDS, featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
+import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
 import { track } from '../lib/track.js'
 import { daypart, sceneName, season } from '../lib/universe.js'
 import '../components/labo/Demos.css'
 import './Labo.css'
 
-const DEMOS = { kana: KanaDemo, audio: AudioDemo, golden: GoldenDemo, hint: HintDemo }
+const DEMOS = {
+  kana: KanaDemo,
+  audio: AudioDemo,
+  golden: GoldenDemo,
+  hint: HintDemo,
+  fade: FadeDemo,
+  quiz: QuizDemo,
+  mystery: MysteryDemo,
+  kon: KonDemo,
+  vigil: VigilDemo,
+  survival: SurvivalDemo,
+  dojo: DojoDemo,
+  kanji: KanjiDemo,
+}
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.
 const CROP = '150 250 960 540'
@@ -169,6 +192,12 @@ function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
               </a>
             )}
           </section>
+          {EXTRA_FIELDS.filter((field) => has(textKey(id, field))).map((field) => (
+            <section key={field} className={`lab-block lab-block--${field}`}>
+              <h3 className="lab-block__kicker">{t(`lab.${field}`)}</h3>
+              <p>{t(textKey(id, field))}</p>
+            </section>
+          ))}
           {Demo && (
             <section className="lab-block lab-block--try">
               <h3 className="lab-block__kicker">{t('lab.try')}</h3>
@@ -190,6 +219,8 @@ export default function Labo() {
   const [flags, setFlags] = useState(() => flagsOf(null))
   const [flagState, setFlagState] = useState({}) // id -> {busy, failed}
   const [votes, setVotes] = useState(readVotes)
+  // The ear dojo is tested once its voices exist (/audio/dojo/index.json); until then it stays "soon".
+  const [dojoReady, setDojoReady] = useState(false)
   const tried = useRef(new Set())
   const opened = useRef(new Set())
 
@@ -203,6 +234,7 @@ export default function Labo() {
         setFlags(flagsOf(data))
       })
       .catch(() => {}) // Without /api/me the switches stay on and there is no admin section.
+    loadIndex().then((index) => !ignore && setDojoReady(index !== null))
     return () => {
       ignore = true
     }
@@ -243,7 +275,7 @@ export default function Labo() {
     }
   }
 
-  const groups = featuresByStatus()
+  const groups = featuresByStatus(withDojoAudio(undefined, dojoReady))
   return (
     <main className="labo">
       <Hero counts={groups.map((g) => ({ status: g.status, n: g.items.length }))} />
@@ -279,7 +311,12 @@ export default function Labo() {
         </section>
       ))}
 
+      <a href="#/village/idees?from=labo" className="link-action labo__ideas">
+        {t('ideas.link')}
+      </a>
+
       {me?.is_admin === true && <AdminUsage />}
+      {me?.is_admin === true && <AdminNight />}
     </main>
   )
 }

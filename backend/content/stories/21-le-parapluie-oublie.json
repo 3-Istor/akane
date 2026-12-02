@@ -788,5 +788,65 @@
     "kitsune",
     "omamori",
     "hare"
+  ],
+  "mystery": {
+    "q_fr": "Dans la boîte des objets oubliés, il y a cinq parapluies bleus. Comment Ken reconnaît-il le sien ?",
+    "q_en": "In the lost property box there are five blue umbrellas. How does Ken recognise his?",
+    "a_fr": "Une petite amulette en forme de renard y est accrochée.",
+    "a_en": "A small fox charm hangs from it.",
+    "seg": 129
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Où Ken a-t-il oublié son parapluie ?",
+      "q_en": "Where did Ken leave his umbrella?",
+      "choices_fr": [
+        "Dans le train",
+        "Au café",
+        "Au parc"
+      ],
+      "choices_en": [
+        "On the train",
+        "At the café",
+        "In the park"
+      ],
+      "answer": 0,
+      "seg": 56
+    },
+    {
+      "kind": "story",
+      "q_fr": "Quel temps fait-il quand Ken sort de la gare ?",
+      "q_en": "What is the weather like when Ken leaves the station?",
+      "choices_fr": [
+        "Il pleut",
+        "Il neige",
+        "Il fait beau"
+      ],
+      "choices_en": [
+        "It is raining",
+        "It is snowing",
+        "It is sunny"
+      ],
+      "answer": 2,
+      "seg": 163
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 傘 veut dire :",
+      "q_en": "In the story, 傘 means:",
+      "choices_fr": [
+        "gare",
+        "parapluie",
+        "train"
+      ],
+      "choices_en": [
+        "station",
+        "umbrella",
+        "train"
+      ],
+      "answer": 1,
+      "seg": 20
+    }
   ]
 }

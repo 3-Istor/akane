@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
+import { getNightPlan, getVigil } from '../api.js'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -10,9 +11,16 @@ import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { t, useT } from '../i18n/index.js'
 import { sessionCounts } from '../lib/review.js'
+import { nbsp } from '../lib/lire.js'
+import { track } from '../lib/track.js'
 import { go } from '../router.js'
+import { offerVigil, parisDay, readNotTonight, saveNotTonight } from '../lib/vigil.js'
+import { Lantern } from '../components/WeekDots.jsx'
+import Icon from '../components/Icon.jsx'
 import { loadProfile } from './Profile.jsx'
+import { NIGHT_FEATURE, blockLabel, planBlocks, showPlan } from '../lib/nightplan.js'
 import './Home.css'
+import './Vigil.css'
 
 const LATER_KEY = 'akane.placementLater'
 
@@ -45,6 +53,120 @@ function sessionSummary(session) {
   return session.completed_today ? t('home.moreIfYouLike', { list: parts.join(' · ') }) : parts.join(' · ')
 }
 
+// The mystery of the day: a curiosity question whose answer hides in today's story (Lire mieux).
+// Shown until the day's session is done, which leads to the story.
+function MysteryCard({ question }) {
+  const t = useT()
+  const seen = useRef(false)
+  useEffect(() => {
+    if (seen.current) return
+    seen.current = true
+    track('mystery_seen', { feature: 'mystery' })
+  }, [])
+  return (
+    <section className="home__mystery" aria-labelledby="mystery-title">
+      <span className="home__mystery-seal" lang="ja" aria-hidden="true">
+        謎
+      </span>
+      <div className="home__mystery-text">
+        <h2 id="mystery-title" className="home__mystery-kicker">
+          {t('mystery.kicker')}
+        </h2>
+        <p className="home__mystery-q">{nbsp(question)}</p>
+        <p className="home__mystery-hint">{t('mystery.homeHint')}</p>
+      </div>
+    </section>
+  )
+}
+
+// La veillée de Kon (Labo): in the evening, once the day's session is done, a quiet offer. "Pas ce soir"
+// puts it away until tomorrow on this device. Never a notification.
+function VigilCard({ count, onLater }) {
+  const t = useT()
+  return (
+    <section className="home__vigil" aria-labelledby="vigil-title">
+      <span className="home__vigil-lantern" aria-hidden="true">
+        <Lantern lit />
+      </span>
+      <div className="home__vigil-text">
+        <h2 id="vigil-title" className="home__vigil-kicker">
+          {t('vigil.kicker')}
+        </h2>
+        <p className="home__vigil-offer">{t('vigil.offer', { n: count })}</p>
+        <div className="home__vigil-actions">
+          <Button variant="primary" size="sm" onClick={() => go('/veillee')}>
+            {t('vigil.start')}
+          </Button>
+          <button type="button" className="link-action" onClick={onLater}>
+            {t('vigil.notTonight')}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// La boucle de nuit (Labo): the session Kon prepared overnight from the learner's own stats, with its message and
+// up to four steps, each a link to a screen the app already has. Shown until the day's session is done.
+function NightPlanCard({ plan }) {
+  const t = useT()
+  const seen = useRef(false)
+  useEffect(() => {
+    if (seen.current) return
+    seen.current = true
+    track('night_plan_seen', { feature: NIGHT_FEATURE })
+  }, [])
+  const blocks = planBlocks(plan)
+  const focus = (plan.focus ?? []).slice(0, 8)
+  return (
+    <section className="home__night" aria-labelledby="night-title">
+      <div className="home__night-head">
+        <span className="home__night-seal" lang="ja" aria-hidden="true">
+          備
+        </span>
+        <h2 id="night-title" className="home__night-kicker">
+          {t('night.kicker')}
+        </h2>
+      </div>
+      <p className="home__night-message">{plan.message}</p>
+      {focus.length > 0 && (
+        <p className="home__night-focus">
+          <span>{t('night.focus', { n: focus.length })}</span>{' '}
+          <span lang="ja" className="home__night-words">
+            {focus.map((f) => f.jp).join('・')}
+          </span>
+        </p>
+      )}
+      {blocks.length > 0 && (
+        <ol className="home__night-steps">
+          {blocks.map((block) => {
+            const { key, vars } = blockLabel(block)
+            const filled = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, k === 'what' ? t(v) : v]))
+            return (
+              <li key={block.id}>
+                <a
+                  href={block.href}
+                  className="home__night-step"
+                  onClick={() => track('night_plan_block', { feature: NIGHT_FEATURE, props: { block: block.id } })}
+                >
+                  <span>{t(key, filled)}</span>
+                  <Icon name="chevron-right" size={20} />
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+      <p className="home__night-note">
+        {t('night.note')}{' '}
+        <a href="#/labo" className="home__night-labo">
+          {t('night.noteLink')}
+        </a>
+      </p>
+    </section>
+  )
+}
+
 export default function Home() {
   const t = useT()
   const [me, setMe] = useState(null)
@@ -57,6 +179,9 @@ export default function Home() {
   const [profile, setProfile] = useState(null)
   const [profileFailed, setProfileFailed] = useState(false)
   const [help, setHelp] = useState(false)
+  const [vigil, setVigil] = useState(null)
+  const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
+  const [night, setNight] = useState(null)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -112,6 +237,35 @@ export default function Home() {
       ignore = true
     }
   }, [me, showInvite, attempt])
+
+  // La boucle de nuit: only learners an admin chose have a plan; for the others the answer is empty.
+  useEffect(() => {
+    if (!me?.ai_plan) return
+    let ignore = false
+    getNightPlan()
+      .then((data) => !ignore && setNight(data))
+      .catch(() => {}) // Without the plan, Home is as usual.
+    return () => {
+      ignore = true
+    }
+  }, [me?.ai_plan])
+
+  // The vigil is asked for only once the day's session is done; the server says whether it is evening.
+  useEffect(() => {
+    if (!session?.completed_today) return
+    let ignore = false
+    getVigil()
+      .then((data) => !ignore && setVigil(data))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [session?.completed_today])
+
+  const putOffVigil = () => {
+    saveNotTonight(parisDay())
+    setNotTonight(true)
+  }
 
   const retained = stats ? (stats.solid_meaning ?? stats.solid ?? 0) : 0
 
@@ -177,6 +331,12 @@ export default function Home() {
         </Button>
       )}
 
+      {!showInvite && showPlan(night, session) && <NightPlanCard plan={night.plan} />}
+
+      {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
+
+      {offerVigil(vigil, notTonight) && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+
       {session?.completed_today && <Omikuji />}
 
       {stats && (
@@ -201,6 +361,17 @@ export default function Home() {
           <HelpText id="home-retained-help" open={help} />
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
         </section>
+      )}
+
+      {me?.flags?.survival === true && (
+        <a href="#/survie" className="home__survival">
+          <span className="home__survival-block" aria-hidden="true" />
+          <span className="home__survival-text">
+            <strong>{t('survival.homeLink')}</strong>
+            <span>{t('survival.homeLinkSub')}</span>
+          </span>
+          <Icon name="chevron-right" size={20} />
+        </a>
       )}
 
       {placementPending && later && (

@@ -1,7 +1,8 @@
 // Home-made usage measure: track() queues an event, the queue is sent in batches of up to 20
 // (every 10 s, and when the tab is hidden, with keepalive so the request outlives the page).
 // The server keeps a fixed list of names (screen_view, lab_open, lab_try, lab_vote, lab_toggle,
-// audio_play, hint_shown, golden_error). Sending never shows an error: a failed batch is dropped.
+// audio_play, hint_shown, golden_error, furigana_peek, pretest_done, quiz_done, mystery_seen, mystery_found).
+// Sending never shows an error: a failed batch is dropped.
 import { postEvents } from '../api.js'
 
 export const BATCH = 20

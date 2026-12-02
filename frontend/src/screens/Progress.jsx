@@ -344,6 +344,27 @@ export default function Progress() {
             </a>
           )}
 
+          {me && me.flags?.ear_dojo !== false && (
+            <a href="#/dojo" className="btn btn--paper btn--md btn--block progress__dojo">
+              <span>{t('progress.dojo')}</span>
+              <span className="btn__sub">{t('progress.dojoSub')}</span>
+            </a>
+          )}
+
+          {me && me.flags?.kanji !== false && (
+            <a href="#/kanji" className="btn btn--paper btn--md btn--block progress__kanji">
+              <span>{t('kanji.progressLink')}</span>
+              <span className="btn__sub">{t('kanji.progressSub')}</span>
+            </a>
+          )}
+
+          {me?.flags?.jlpt !== false && (
+            <a href="#/jlpt" className="btn btn--paper btn--md btn--block progress__jlpt">
+              <span>{t('jlpt.progressLink')}</span>
+              <span className="btn__sub">{t('jlpt.progressSub')}</span>
+            </a>
+          )}
+
           <a href="#/profil" className="btn btn--paper btn--md btn--block progress__profile">
             <span>{t('home.profileLink')}</span>
             <span className="btn__sub">{t('progress.profileSub')}</span>

@@ -694,5 +694,65 @@
     "kotoshi",
     "amai",
     "jibun"
+  ],
+  "mystery": {
+    "q_fr": "Yuki achète deux paquets de thé nouveau. Pour qui est le second ?",
+    "q_en": "Yuki buys two packs of new tea. Who is the second one for?",
+    "a_fr": "Pour Ken, même s'il préfère sans doute les douceurs au thé.",
+    "a_en": "For Ken, even though he surely prefers sweets to tea.",
+    "seg": 127
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Que voit-on depuis les champs de thé ?",
+      "q_en": "What can you see from the tea fields?",
+      "choices_fr": [
+        "La mer",
+        "Le mont Fuji",
+        "Kyoto"
+      ],
+      "choices_en": [
+        "The sea",
+        "Mount Fuji",
+        "Kyoto"
+      ],
+      "answer": 1,
+      "seg": 29
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien de feuilles faut-il cueillir ?",
+      "q_en": "How many leaves should be picked?",
+      "choices_fr": [
+        "Trois",
+        "Cinq",
+        "Dix"
+      ],
+      "choices_en": [
+        "Three",
+        "Five",
+        "Ten"
+      ],
+      "answer": 0,
+      "seg": 58
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 茶畑 veut dire :",
+      "q_en": "In the story, 茶畑 means:",
+      "choices_fr": [
+        "thé nouveau",
+        "champ de thé",
+        "vent de printemps"
+      ],
+      "choices_en": [
+        "new tea",
+        "tea field",
+        "spring wind"
+      ],
+      "answer": 1,
+      "seg": 10
+    }
   ]
 }

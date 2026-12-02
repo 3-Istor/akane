@@ -688,5 +688,65 @@
     "muzukashii",
     "heta",
     "akarui"
+  ],
+  "mystery": {
+    "q_fr": "Ken trouve sa lanterne petite et pas très belle. Que se passe-t-il quand il l'allume le soir ?",
+    "q_en": "Ken thinks his lantern is small and not very pretty. What happens when he lights it at night?",
+    "a_fr": "Elle est très lumineuse.",
+    "a_en": "It shines very brightly.",
+    "seg": 140
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Que fait M. Gen en dernier sur une lanterne ?",
+      "q_en": "What does Mr Gen do last on a lantern?",
+      "choices_fr": [
+        "Il coupe le bambou",
+        "Il colle le papier",
+        "Il écrit des kanji"
+      ],
+      "choices_en": [
+        "He cuts the bamboo",
+        "He glues the paper",
+        "He writes kanji"
+      ],
+      "answer": 2,
+      "seg": 78
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que dit M. Gen à Ken ?",
+      "q_en": "What does Mr Gen tell Ken?",
+      "choices_fr": [
+        "Qu'il était maladroit, lui aussi, au début",
+        "Que sa lanterne est la meilleure",
+        "De revenir demain"
+      ],
+      "choices_en": [
+        "That he was clumsy at first too",
+        "That his lantern is the best",
+        "To come back tomorrow"
+      ],
+      "answer": 0,
+      "seg": 116
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 提灯 veut dire :",
+      "q_en": "In the story, 提灯 means:",
+      "choices_fr": [
+        "bambou",
+        "lanterne en papier",
+        "papier japonais"
+      ],
+      "choices_en": [
+        "bamboo",
+        "paper lantern",
+        "Japanese paper"
+      ],
+      "answer": 1,
+      "seg": 17
+    }
   ]
 }

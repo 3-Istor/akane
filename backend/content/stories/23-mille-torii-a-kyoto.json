@@ -757,5 +757,65 @@
     "ganbaru",
     "keshiki",
     "mori"
+  ],
+  "mystery": {
+    "q_fr": "Sur les marches, Ken et Yuki croisent un petit renard. Qu'a-t-il de spécial ?",
+    "q_en": "On the steps, Ken and Yuki meet a small fox. What is special about it?",
+    "a_fr": "Ce n'est pas un renard de pierre : il est vivant, fait « Kon ! » et file dans la forêt.",
+    "a_en": "It is not a stone fox: it is alive, says \"Kon!\" and runs off into the forest.",
+    "seg": 129
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "À quoi ressemble l'allée de torii, d'après Yuki ?",
+      "q_en": "What does the row of torii look like, says Yuki?",
+      "choices_fr": [
+        "À un tunnel rouge",
+        "À une rivière",
+        "À un pont"
+      ],
+      "choices_en": [
+        "A red tunnel",
+        "A river",
+        "A bridge"
+      ],
+      "answer": 0,
+      "seg": 32
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien de temps montent-ils les marches ?",
+      "q_en": "How long do they climb the steps?",
+      "choices_fr": [
+        "Dix minutes",
+        "Une heure environ",
+        "Trois heures"
+      ],
+      "choices_en": [
+        "Ten minutes",
+        "About an hour",
+        "Three hours"
+      ],
+      "answer": 1,
+      "seg": 67
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 階段 veut dire :",
+      "q_en": "In the story, 階段 means:",
+      "choices_fr": [
+        "forêt",
+        "montagne",
+        "marches"
+      ],
+      "choices_en": [
+        "forest",
+        "mountain",
+        "steps"
+      ],
+      "answer": 2,
+      "seg": 71
+    }
   ]
 }

@@ -1,0 +1,352 @@
+/* Le cap JLPT: stone steps to N2, a paper band for the estimate, exam slips for the questions */
+
+.seal.jlpt-path__seal,
+.seal--sm.jlpt-path__seal {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.seal--gold {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
+  color: var(--ink);
+  border-color: var(--gold-deep);
+}
+
+/* ---------------------------------------------------------------- the path */
+
+.jlpt-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: var(--space-2);
+  height: 178px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  list-style: none;
+}
+
+/* The steps climb from left to right, like the stone stairs of the shrine */
+.jlpt-path__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: calc(64px + var(--step) * 30px);
+}
+
+.jlpt-path__stone {
+  width: 100%;
+  height: calc(18px + var(--step) * 30px);
+  background: linear-gradient(180deg, #d8ccb4, #b9ad94);
+  border: var(--border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.jlpt-path__step--solid .jlpt-path__stone {
+  background: linear-gradient(180deg, #f2c7b9, #e2a08c);
+}
+
+.jlpt-path__step--in_progress .jlpt-path__stone {
+  background: linear-gradient(180deg, var(--gold-light), #e8cf7a);
+}
+
+.jlpt-path__kon {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: 50%;
+  width: 62px;
+  transform: translateX(-50%);
+}
+
+.jlpt-path__step .seal--locked {
+  background: var(--warm-white);
+}
+
+/* ---------------------------------------------------------------- the estimate */
+
+.jlpt-estimate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.jlpt-estimate__summary {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.jlpt-estimate__range,
+.jlpt-estimate__date {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.jlpt-estimate__note,
+.jlpt-estimate__caveat {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.jlpt-estimate__caveat {
+  padding-top: var(--space-3);
+  border-top: 2px dashed #c9bda4;
+}
+
+.jlpt-estimate__sub {
+  margin-top: var(--space-2);
+  font-size: 17px;
+}
+
+.jlpt-band {
+  padding: var(--space-3) 0 var(--space-1);
+}
+
+.jlpt-band__track {
+  position: relative;
+  height: 22px;
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+/* The 90 % range: vermilion washed on the paper */
+.jlpt-band__range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(-45deg, rgb(198 58 34 / 0.28) 0 6px, rgb(198 58 34 / 0.16) 6px 12px);
+}
+
+.jlpt-band__point {
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: var(--vermilion);
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+}
+
+.jlpt-band__cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--outline);
+  opacity: 0.45;
+}
+
+.jlpt-band__labels {
+  position: relative;
+  height: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.jlpt-band__labels span {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+}
+
+.jlpt-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jlpt-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.jlpt-section__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jlpt-section__name {
+  font-weight: 800;
+}
+
+.jlpt-section__status {
+  font-size: 15px;
+}
+
+.jlpt-section--quiet .jlpt-section__status,
+.jlpt-section__note {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- one question */
+
+.jq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--warm-white);
+}
+
+.jq__ask {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.jq__passage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--paper);
+  border-left: 4px solid var(--vermilion);
+  border-radius: 6px;
+  font-family: var(--font-jp);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.jq__question,
+.jq__stem {
+  font-family: var(--font-jp);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.jq__target {
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--vermilion);
+  text-underline-offset: 6px;
+}
+
+.jq__blank {
+  display: inline-block;
+  width: 2.2em;
+  margin: 0 2px;
+  border-bottom: 2.5px solid var(--outline);
+  text-align: center;
+  vertical-align: baseline;
+  line-height: 1.2;
+}
+
+.jq__blank--star {
+  color: var(--vermilion);
+  font-size: 16px;
+}
+
+.jq__gap {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.jq__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.jq__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: calc(100% - 4px);
+  min-height: 54px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-button);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.jq__opt:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-button-pressed);
+}
+
+.jq__opt:disabled {
+  cursor: default;
+}
+
+.jq__opt--on {
+  background: var(--gold-light);
+  border-color: var(--gold-deep);
+  box-shadow: 4px 4px 0 var(--gold-deep);
+}
+
+.jq__opt--right {
+  background: var(--warm-white);
+  border-color: var(--vermilion);
+  box-shadow: 4px 4px 0 var(--vermilion);
+}
+
+.jq__opt--wrong {
+  opacity: 0.75;
+}
+
+.jq__opt--wrong .jq__text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.jq__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.jq__opt--on .jq__num,
+.jq__opt--right .jq__num {
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border-color: var(--vermilion);
+}
+
+.jq__text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-jp);
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.jq__mark {
+  color: var(--vermilion);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jq__opt {
+    transition: none;
+  }
+}

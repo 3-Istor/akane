@@ -337,3 +337,99 @@
     display: none;
   }
 }
+
+/* Lire mieux demos: a strip of story paper, and the weeks of the fading furigana */
+.demo-paper {
+  padding: var(--space-3) var(--space-4);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 12px;
+  margin-right: 4px;
+}
+
+.demo-paper__kana {
+  margin: 0;
+  font-size: 24px;
+}
+
+.demo-paper .kana__word {
+  border-bottom-color: transparent;
+}
+
+.demo-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-right: 4px;
+}
+
+.demo-steps__step {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-steps__step--on {
+  background: var(--indigo);
+  color: var(--warm-white);
+}
+
+.demo--mystery .mystery-band {
+  margin: 0;
+}
+
+/* Kon apprend, la veillée, l'expédition survie */
+.demo__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.demo--kon .kon-notebook__ask,
+.demo--kon .kon-notebook__links .link-action {
+  color: var(--ink);
+}
+
+.demo-survival__camp {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border);
+  border-radius: 10px;
+}
+
+.demo-survival__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.demo-survival__form .btn {
+  align-self: flex-start;
+}
+
+.demo-survival__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.demo-survival__word {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}

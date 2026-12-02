@@ -1,0 +1,114 @@
+/* La veillée: the night shrine, one paper lantern, a warm glow behind the cards */
+.vigil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.vigil__glow {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 194, 79, 0.22), rgba(233, 194, 79, 0) 70%);
+  pointer-events: none;
+}
+
+.vigil > :not(.vigil__glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.vigil__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.vigil__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.vigil__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vigil__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.vigil__title-fr {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.vigil__lantern {
+  flex-shrink: 0;
+}
+
+.vigil__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.vigil__kon {
+  width: 150px;
+}
+
+.vigil__intro,
+.vigil__calm {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--on-indigo-muted);
+}
+
+.vigil__done-title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.vigil__moon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: inset -10px -4px 0 var(--gold);
+}
+
+.vigil__lantern .lantern__paper,
+.home__vigil-lantern .lantern__paper {
+  fill: var(--vermilion);
+}
+
+.vigil__lantern .lantern__ribs,
+.home__vigil-lantern .lantern__ribs {
+  stroke: #9e2c18;
+}

@@ -10,13 +10,37 @@ same keys, `t(key, vars)`), and the API answers in the language of the request (
 language.
 
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
-`backend/content/`), and has no streak, no points and no leaderboard. Japanese audio (one VOICEVOX voice,
+`backend/content/`), and has no streak, no points and no leaderboard. The single, explicit exception is la boucle
+de nuit (decision `docs/decisions/0006-boucle-de-nuit.md`): a CNP-hosted agent (`deploy/values-akane-nuit.yaml`,
+Claude Haiku, 00:20 Europe/Paris) prepares the next session of the learners an admin ticked, never inside a user
+request. The backend only serves it three MCP tools (`backend/app/mcp_server.py`, official `mcp` SDK, streamable
+HTTP mounted in the FastAPI app at `/mcp` on port 8000 when `MCP_ENABLED`; the public nginx forwards only `/api/*`,
+so browsers never reach it): `list_learners`, `get_learner_digest` (aggregated numbers and content ids only, never names or text a
+user wrote) and `save_plan` (strict Pydantic `PlanIn`, checked against the content and the learner's cards, one per
+learner and Paris day, table `night_plans`). Callers carry a Keycloak token of realm `3istor` (`MCP_ISSUER`) with
+`project` = `MCP_PROJECT`; writing also needs `azp` = `MCP_WRITE_AZP` (empty: nobody writes). Admins tick learners
+(`users.ai_plan`) in the Labo dashboard (`GET /api/admin/night`, `PUT /api/admin/night/{id}`, with estimated tokens
+from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api/night-plan` gives Home its card
+"Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
+and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
+tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
+`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
+The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
+the Profil tab (the profile, `#/profil`, is your card in the village and lights that tab). It has three parts: the
+neighbours (avatars standing on an illustrated square, each learner's card, activity computed from achievements, stories
+read and sessions, never stored twice, with six fixed reactions), la place (`#/village/place`, one shared chat: plain
+text of 500 characters and/or one of 21 home-made stickers, polled every 4 s with `GET /api/place?after=&since=`,
+6 messages a minute and 200 a day per learner, deletion of one's own message or of any by an admin) and the idea box
+(`#/village/idees`: anyone posts, others give one +1, an admin sets the status). Others see a learner's public name
+(nickname, else the account's first name, never anything with an `@`), avatar, counts of sessions, stories read and
+words retained, seals and companions, never mistakes or detailed stats. API in `backend/app/routers/village.py`,
+stickers listed in `backend/app/services/stickers.py` and `frontend/src/lib/village.js`, drawn by `tools/art/stickers.py`.
 Live at https://akane-akane.3istor.com, behind the company login.
 
 The fifth tab, Labo (`#/labo`, `frontend/src/screens/Labo.jsx`, catalogue in `frontend/src/lib/features.js`),
@@ -26,10 +50,57 @@ have a per-learner switch stored in `users.flags` (`GET /api/me` `flags`, `PATCH
 default): `golden` (the golden error: "Sûr·e" or "Je tente" before a typed reading, a wrong reading given while
 sure turns the back gold) and `hint` (the hint before the answer: `POST /api/reviews/check` judges a first try
 without saving it and names the slip, never the reading, for a second try). Both off, a reading card works
-exactly as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
+exactly as before. Three more test switches read stories better (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`):
+`furigana_fade` (with the Furigana button on, a word's furigana pale once its reading card is in review at 7 days or more
+and disappear once it is solid; meaning cards never count), `story_quiz` (two "Devine !" guesses on unmet words before a
+story, asked once per story whether answered or skipped, three questions after it, written in each story's JSON `quiz` and answered through
+`POST /api/stories/{slug}/answers`, table `story_answers`) and `mystery` (a curiosity question per story, JSON `mystery`,
+on Home until the day's session is done, revealed in the story when its sentence is read). Off, the story is as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
-empty by default: nobody) may call; the Labo shows them a dashboard.
+empty by default: nobody) may call; the Labo shows them a dashboard (each learner under their nickname, else their
+account name cut at the "@": never an e-mail address).
+
+Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
+short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`) over an original item bank in
+`backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
+sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
+and `jlpt_responses` and a retest is suggested after two weeks. Drills by section explain each answer; a missed word of
+Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
+`akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
+
+The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
+trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
+validated by `app/content/dojo.py`; pitch pairs carry a dictionary `accent`). `GET /api/dojo` serves them, `POST /api/dojo/rounds`
+stores a round of trials judged by the server (table `ear_trials`, 403 when the switch is off), `GET /api/dojo/progress` gives
+per-contrast accuracy this week, last week and overall. Its audio is several VOICEVOX voices made offline by
+`tools/voice/dojo_voices.py` into `frontend/public/audio/dojo/` (`index.json` lists voices and credits; every credit shown must
+stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
+and its Labo fiche stays "soon". Migration `0013` (after `0012`).
+
+Three more Labo tests (flags on by default, design in `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`):
+`kon_learns` (once a Paris day, after the last card of the session, Kon's notebook shows one of the learner's own
+typed-reading mistakes from 1 to 30 days ago, golden first, then confusions, then slips; the learner taps or types the
+right reading; `GET /api/kon/mistake`, `POST /api/kon/lessons`; no FSRS rating, only a `kon_lesson` event), `vigil`
+(la veillée: after 18:00 Paris, once the day's session is done, an optional flip-through of the day's new and missed
+words with no rating, `#/veillee`, offered quietly on Home with "Pas ce soir", never a notification; table `vigils`;
+the next morning a one-minute wake-up before the cards and those words first in `POST /api/session/start`;
+`GET/POST /api/vigil`, `POST /api/vigil/morning`) and `survival` (l'expédition survie, `#/survie`, which says it is off with a link to the Labo when the switch is off, adding answering 409: the survival kit
+`backend/content/packs/survie.json`, 85 entries, loaded by the sync as items of kind `pack` that never come as daily new
+words or in the placement, added by the learner three a day from tomorrow with `POST /api/survival/words`; a private
+expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /api/survival/log/{id}`, never shown to
+anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
+the evening vigil or the morning wake-up).
+
+Les kanji (`#/kanji` from Progress, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
+switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
+Akane's words: components with hand-written keywords (`backend/content/kanji/meanings.json`), short keywords in place
+of the KANJIDIC2 meanings that read oddly (`keywords.json`, applied at load), the words using it, the families that
+sound alike with honest counts (each kanji by its main on reading), the stroke order and an optional tracing pad (finger, stylus or mouse,
+`frontend/src/lib/kanji.js`, no score), and Kon asks the reading of a new kanji of a known family first.
+`backend/content/kanji/kanji.json` is built offline by `tools/kanji/build_kanji.py` from KanjiVG (CC BY-SA 3.0) and
+KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
+`GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
@@ -41,7 +112,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 ## Commands
 
 - First time: `make install` (backend venv in `backend/.venv`, frontend `node_modules`)
-- Check everything: `make check` (backend tests, then frontend build). Run it
+- Check everything: `make check` (backend tests, the tests of `tools/kanji` and `tools/voice`, then frontend build). Run it
   before calling a task done, and show its output.
 - One test: `cd backend && .venv/bin/python -m pytest app/test_main.py::test_health_check -q`
 - Run locally: `docker compose up --build`. Frontend at http://localhost:3001,
@@ -52,7 +123,8 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   (fixed user, SQLite in `/tmp/akane-dev.db`), then `cd frontend && npx vite`. Never deployed.
   `--port` picks the backend port (point vite at it with `BACKEND_HOST=http://127.0.0.1:<port>`), and
   `ADMIN_USER_IDS=1` (the fixed user on a fresh database) shows it the Labo's dashboard.
-- Illustrations: generated by `tools/art/` into `frontend/src/art/`; regenerate, never edit by hand.
+- Illustrations: generated by `tools/art/` into `frontend/src/art/`; regenerate, never edit by hand
+  (`stickers.py` for the stickers, `village.py` for the village square).
 
 ## How the platform runs this app
 
