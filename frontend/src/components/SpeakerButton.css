@@ -1,0 +1,55 @@
+/* Speaker: outline, hard shadow, vermilion while it plays */
+.speaker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.speaker--sm {
+  width: 38px;
+  height: 38px;
+}
+
+/* Keep a 44px target around the smaller circle */
+.speaker--sm::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
+.speaker:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.speaker--playing {
+  background: var(--vermilion);
+  color: var(--warm-white);
+}
+
+.speaker--playing .icon path:last-child {
+  animation: speaker-wave 900ms ease-in-out infinite;
+}
+
+@keyframes speaker-wave {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speaker--playing .icon path:last-child {
+    animation: none;
+  }
+}

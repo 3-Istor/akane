@@ -1,0 +1,46 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { getSnapshot, isMissing, play, probe, stop, subscribe } from '../lib/audio.js'
+import Icon from './Icon.jsx'
+import './SpeakerButton.css'
+
+export function useAudioState() {
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+}
+
+// Round outline button that plays `url`; vermilion while it plays, a second tap stops it.
+// Hidden when the file turns out to be missing (HEAD probe, or an error while playing).
+export default function SpeakerButton({ url, label = 'Écouter', size = 'md', className = '' }) {
+  const state = useAudioState()
+  const [absent, setAbsent] = useState(() => isMissing(url))
+
+  useEffect(() => {
+    let ignore = false
+    setAbsent(isMissing(url))
+    probe(url).then((ok) => {
+      if (!ignore && !ok) setAbsent(true)
+    })
+    return () => {
+      ignore = true
+    }
+  }, [url])
+
+  if (absent) return null
+  const playing = state.url === url && state.status === 'playing'
+  const onClick = (event) => {
+    event.stopPropagation()
+    if (playing) stop()
+    else play(url, { onError: () => setAbsent(isMissing(url)) })
+  }
+  return (
+    <button
+      type="button"
+      className={`speaker speaker--${size}${playing ? ' speaker--playing' : ''} ${className}`.trim()}
+      aria-label={label}
+      title={label}
+      data-playing={playing || undefined}
+      onClick={onClick}
+    >
+      <Icon name="speaker" size={size === 'sm' ? 18 : 22} />
+    </button>
+  )
+}

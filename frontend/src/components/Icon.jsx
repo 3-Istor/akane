@@ -5,6 +5,13 @@ const PATHS = {
       <path d="M16.5 8.5a5 5 0 0 1 0 7" />
     </>
   ),
+  play: <path d="M8 5.5v13l10.5-6.5z" />,
+  pause: (
+    <>
+      <path d="M9 5.5v13" />
+      <path d="M15 5.5v13" />
+    </>
+  ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   'chevron-left': <path d="M15 5l-7 7 7 7" />,
   'chevron-right': <path d="M9 5l7 7-7 7" />,

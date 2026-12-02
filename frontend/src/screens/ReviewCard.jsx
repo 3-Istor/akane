@@ -1,5 +1,7 @@
 import { forwardRef, useEffect } from 'react'
 import { bind, unbind } from 'wanakana'
+import SpeakerButton from '../components/SpeakerButton.jsx'
+import { exampleUrl, wordUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
 import { VERDICTS } from '../lib/review.js'
 import './ReviewCard.css'
@@ -15,17 +17,20 @@ function Example({ item }) {
   if (parts.length === 0) return null
   return (
     <div className="review-card__example">
-      <p lang="ja" className="review-card__example-jp">
-        {parts.map((part, i) =>
-          part.hit ? (
-            <span key={i} className="review-card__hit">
-              {part.text}
-            </span>
-          ) : (
-            part.text
-          ),
-        )}
-      </p>
+      <div className="review-card__example-row">
+        <p lang="ja" className="review-card__example-jp">
+          {parts.map((part, i) =>
+            part.hit ? (
+              <span key={i} className="review-card__hit">
+                {part.text}
+              </span>
+            ) : (
+              part.text
+            ),
+          )}
+        </p>
+        <SpeakerButton url={exampleUrl(item.slug)} label="Écouter l'exemple" size="sm" />
+      </div>
       {item.example_fr && <p className="review-card__example-fr">{item.example_fr}</p>}
     </div>
   )
@@ -178,13 +183,17 @@ const ReviewCard = forwardRef(function ReviewCard(
           <p className="review-card__hint">{hint}</p>
         ) : (
           <div className="review-card__back">
-            <p
-              className={`review-card__reading${reading ? ' review-card__reading--big' : ''}`}
-              lang="ja"
-              style={reading ? { fontSize: readingSize(item.reading) } : undefined}
-            >
-              {item.reading}
-            </p>
+            {/* Audio only on the back: heard before the turn, the word would give the answer away. */}
+            <div className="review-card__reading-row">
+              <p
+                className={`review-card__reading${reading ? ' review-card__reading--big' : ''}`}
+                lang="ja"
+                style={reading ? { fontSize: readingSize(item.reading) } : undefined}
+              >
+                {item.reading}
+              </p>
+              <SpeakerButton url={wordUrl(item.slug)} label="Écouter le mot" />
+            </div>
             {reading && <Verdict answer={answer} />}
             <hr className="review-card__rule" />
             <p className="review-card__meaning">{item.meaning_fr}</p>
