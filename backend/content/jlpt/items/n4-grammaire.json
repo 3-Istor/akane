@@ -1,0 +1,506 @@
+[
+  {
+    "id": "n4-gf-01",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.8,
+    "stem": "にほんごが はなせる（　）なりました。",
+    "options": [
+      {
+        "t": "ように",
+        "ok": true
+      },
+      {
+        "t": "ことに"
+      },
+      {
+        "t": "そうに"
+      },
+      {
+        "t": "ために"
+      }
+    ],
+    "explanation_fr": "Forme potentielle + ように なる : devenir capable de. ことに なる annonce une décision prise.",
+    "explanation_en": "Potential form + ように なる: to become able to. ことに なる tells of a decision made."
+  },
+  {
+    "id": "n4-gf-02",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.4,
+    "stem": "まどを あけた（　）ねて しまいました。",
+    "options": [
+      {
+        "t": "ながら"
+      },
+      {
+        "t": "ほど"
+      },
+      {
+        "t": "まま",
+        "ok": true
+      },
+      {
+        "t": "ために"
+      }
+    ],
+    "explanation_fr": "Passé + まま : en laissant l'état tel quel. La fenêtre est restée ouverte.",
+    "explanation_en": "Past + まま: leaving things as they are. The window stayed open."
+  },
+  {
+    "id": "n4-gf-03",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.8,
+    "stem": "あめが ふり（　）です。かさを もって いきましょう。",
+    "options": [
+      {
+        "t": "らしい"
+      },
+      {
+        "t": "みたい"
+      },
+      {
+        "t": "そう",
+        "ok": true
+      },
+      {
+        "t": "よう"
+      }
+    ],
+    "explanation_fr": "Radical + そう : on dirait que. ふりそう, il va sans doute pleuvoir. よう et らしい suivent la forme complète.",
+    "explanation_en": "Stem + そう: it looks like. ふりそう, it looks like rain. よう and らしい follow the full form."
+  },
+  {
+    "id": "n4-gf-04",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.6,
+    "stem": "せんせいに しゅくだいを みて（　）。",
+    "options": [
+      {
+        "t": "くれました"
+      },
+      {
+        "t": "もらいました",
+        "ok": true
+      },
+      {
+        "t": "やりました"
+      },
+      {
+        "t": "あげました"
+      }
+    ],
+    "explanation_fr": "Quelqu'un に て もらう : se faire rendre un service. くれる n'utilise pas に pour celui qui donne.",
+    "explanation_en": "Someone に て もらう: to have someone do you a favour. くれる does not mark the giver with に."
+  },
+  {
+    "id": "n4-gf-05",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.5,
+    "stem": "ドアに かぎが かけて（　）。",
+    "options": [
+      {
+        "t": "あります",
+        "ok": true
+      },
+      {
+        "t": "います"
+      },
+      {
+        "t": "おきます"
+      },
+      {
+        "t": "みます"
+      }
+    ],
+    "explanation_fr": "Transitif en て + あります : un état laissé exprès. La porte a été fermée à clé.",
+    "explanation_en": "Transitive て-form + あります: a state someone left on purpose. The door has been locked."
+  },
+  {
+    "id": "n4-gf-06",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.9,
+    "stem": "もし じかんが あっ（　）、てつだって ください。",
+    "options": [
+      {
+        "t": "たら",
+        "ok": true
+      },
+      {
+        "t": "て"
+      },
+      {
+        "t": "ながら"
+      },
+      {
+        "t": "たり"
+      }
+    ],
+    "explanation_fr": "もし ... たら : si. もし あったら, si tu as le temps.",
+    "explanation_en": "もし ... たら: if. もし あったら, if you have time."
+  },
+  {
+    "id": "n4-gf-07",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.4,
+    "stem": "この くすりを のむ（　）、ねつが さがりました。",
+    "options": [
+      {
+        "t": "から"
+      },
+      {
+        "t": "ば"
+      },
+      {
+        "t": "と",
+        "ok": true
+      },
+      {
+        "t": "なら"
+      }
+    ],
+    "explanation_fr": "Forme du dictionnaire + と : quand on fait A, B arrive. ば demanderait のめば.",
+    "explanation_en": "Dictionary form + と: when A happens, B follows. ば would need のめば."
+  },
+  {
+    "id": "n4-gf-08",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.3,
+    "stem": "わたしは あめに（　）、かぜを ひきました。",
+    "options": [
+      {
+        "t": "ふられて",
+        "ok": true
+      },
+      {
+        "t": "ふりて"
+      },
+      {
+        "t": "ふらせて"
+      },
+      {
+        "t": "ふって"
+      }
+    ],
+    "explanation_fr": "Passif de gêne : あめに ふられる, se faire surprendre par la pluie.",
+    "explanation_en": "Passive of nuisance: あめに ふられる, to get caught in the rain."
+  },
+  {
+    "id": "n4-gf-09",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.6,
+    "stem": "ははは わたしに へやを そうじ（　）。",
+    "options": [
+      {
+        "t": "されました"
+      },
+      {
+        "t": "できました"
+      },
+      {
+        "t": "させました",
+        "ok": true
+      },
+      {
+        "t": "しました"
+      }
+    ],
+    "explanation_fr": "Causatif : A は B に させる, A fait faire à B. Ma mère m'a fait ranger.",
+    "explanation_en": "Causative: A は B に させる, A makes B do. My mother made me clean."
+  },
+  {
+    "id": "n4-gf-10",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.9,
+    "stem": "この かばんは （　）すぎて、もてません。",
+    "options": [
+      {
+        "t": "おもくて"
+      },
+      {
+        "t": "おもい"
+      },
+      {
+        "t": "おもく"
+      },
+      {
+        "t": "おも",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Adjectif en い sans い + すぎる : trop. おもすぎる, trop lourd.",
+    "explanation_en": "い-adjective without い + すぎる: too much. おもすぎる, too heavy."
+  },
+  {
+    "id": "n4-gf-11",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -1.0,
+    "stem": "あしたは はやく おきなければ（　）。",
+    "options": [
+      {
+        "t": "ありません"
+      },
+      {
+        "t": "いけます"
+      },
+      {
+        "t": "しません"
+      },
+      {
+        "t": "なりません",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "なければ なりません : il faut. On doit se lever tôt.",
+    "explanation_en": "なければ なりません: must. I have to get up early."
+  },
+  {
+    "id": "n4-gf-12",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -1.0,
+    "stem": "せんせいが （　） ほんを よみました。",
+    "options": [
+      {
+        "t": "かきて"
+      },
+      {
+        "t": "かいて"
+      },
+      {
+        "t": "かいた",
+        "ok": true
+      },
+      {
+        "t": "かきに"
+      }
+    ],
+    "explanation_fr": "Une proposition devant un nom prend la forme simple : せんせいが かいた ほん.",
+    "explanation_en": "A clause before a noun takes the plain form: せんせいが かいた ほん."
+  },
+  {
+    "id": "n4-gf-13",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -1.0,
+    "stem": "ピアノを ひく（　）が できます。",
+    "options": [
+      {
+        "t": "こと",
+        "ok": true
+      },
+      {
+        "t": "の"
+      },
+      {
+        "t": "ところ"
+      },
+      {
+        "t": "もの"
+      }
+    ],
+    "explanation_fr": "Forme du dictionnaire + ことが できる : savoir faire, pouvoir faire.",
+    "explanation_en": "Dictionary form + ことが できる: can do."
+  },
+  {
+    "id": "n4-gf-14",
+    "level": "N4",
+    "type": "grammar_form",
+    "b": -0.6,
+    "stem": "この へやは ひろい（　）、あかるいです。",
+    "options": [
+      {
+        "t": "たら"
+      },
+      {
+        "t": "ながら"
+      },
+      {
+        "t": "し",
+        "ok": true
+      },
+      {
+        "t": "ても"
+      }
+    ],
+    "explanation_fr": "し énumère des raisons ou des qualités : spacieuse, et en plus claire.",
+    "explanation_en": "し lists reasons or qualities: spacious, and bright too."
+  },
+  {
+    "id": "n4-so-01",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.5,
+    "stem": "これは ＿＿ ＿＿ ＿★＿ ＿＿ です。",
+    "sentence": "これは ははが わたしに くれた とけい です。",
+    "options": [
+      {
+        "t": "くれた",
+        "ok": true
+      },
+      {
+        "t": "ははが",
+        "ok": false
+      },
+      {
+        "t": "わたしに",
+        "ok": false
+      },
+      {
+        "t": "とけい",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : ははが わたしに くれた とけいです. La proposition くれた décrit とけい.",
+    "explanation_en": "Sentence: ははが わたしに くれた とけいです. The clause くれた describes とけい."
+  },
+  {
+    "id": "n4-so-02",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.5,
+    "stem": "かぜの ときは ＿＿ ＿＿ ＿★＿ ＿＿ いいですよ。",
+    "sentence": "かぜの ときは くすりを のんで ねた ほうが いいですよ。",
+    "options": [
+      {
+        "t": "くすりを",
+        "ok": false
+      },
+      {
+        "t": "ほうが",
+        "ok": false
+      },
+      {
+        "t": "ねた",
+        "ok": true
+      },
+      {
+        "t": "のんで",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : くすりを のんで ねた ほうが いい. Passé + ほうが いい : conseil.",
+    "explanation_en": "Sentence: くすりを のんで ねた ほうが いい. Past + ほうが いい: advice."
+  },
+  {
+    "id": "n4-so-03",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.6,
+    "stem": "にほんへ ＿＿ ＿★＿ ＿＿ ＿＿ かいました。",
+    "sentence": "にほんへ いく まえに あたらしい かばんを かいました。",
+    "options": [
+      {
+        "t": "かばんを",
+        "ok": false
+      },
+      {
+        "t": "いく",
+        "ok": false
+      },
+      {
+        "t": "あたらしい",
+        "ok": false
+      },
+      {
+        "t": "まえに",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : にほんへ いく まえに あたらしい かばんを かいました. Dictionnaire + まえに : avant de.",
+    "explanation_en": "Sentence: にほんへ いく まえに あたらしい かばんを かいました. Dictionary form + まえに: before."
+  },
+  {
+    "id": "n4-so-04",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.3,
+    "stem": "わからない ことが ＿＿ ＿＿ ＿★＿ ＿＿ ください。",
+    "sentence": "わからない ことが あったら わたしに きいて みて ください。",
+    "options": [
+      {
+        "t": "みて",
+        "ok": false
+      },
+      {
+        "t": "あったら",
+        "ok": false
+      },
+      {
+        "t": "わたしに",
+        "ok": false
+      },
+      {
+        "t": "きいて",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : あったら わたしに きいて みて ください. て みる : essayer de faire.",
+    "explanation_en": "Sentence: あったら わたしに きいて みて ください. て みる: to try doing."
+  },
+  {
+    "id": "n4-so-05",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.1,
+    "stem": "ははに ＿＿ ＿＿ ＿★＿ ＿＿ しまいました。",
+    "sentence": "ははに たのまれた かいものを すっかり わすれて しまいました。",
+    "options": [
+      {
+        "t": "わすれて",
+        "ok": false
+      },
+      {
+        "t": "すっかり",
+        "ok": true
+      },
+      {
+        "t": "たのまれた",
+        "ok": false
+      },
+      {
+        "t": "かいものを",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : たのまれた かいものを すっかり わすれて しまいました. すっかり se place devant le verbe.",
+    "explanation_en": "Sentence: たのまれた かいものを すっかり わすれて しまいました. すっかり comes before the verb."
+  },
+  {
+    "id": "n4-so-06",
+    "level": "N4",
+    "type": "sentence_order",
+    "b": -0.6,
+    "stem": "あした ＿★＿ ＿＿ ＿＿ ＿＿ でかけます。",
+    "sentence": "あした てんきが よければ ともだちと いっしょに でかけます。",
+    "options": [
+      {
+        "t": "ともだちと",
+        "ok": false
+      },
+      {
+        "t": "いっしょに",
+        "ok": false
+      },
+      {
+        "t": "よければ",
+        "ok": false
+      },
+      {
+        "t": "てんきが",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : てんきが よければ ともだちと いっしょに でかけます. La condition vient d'abord.",
+    "explanation_en": "Sentence: てんきが よければ ともだちと いっしょに でかけます. The condition comes first."
+  }
+]

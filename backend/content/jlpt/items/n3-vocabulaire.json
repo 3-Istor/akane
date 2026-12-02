@@ -1,0 +1,498 @@
+[
+  {
+    "id": "n3-kr-01",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.6,
+    "stem": "部長の意見に賛成です。",
+    "target": "賛成",
+    "options": [
+      {
+        "t": "ざんせい"
+      },
+      {
+        "t": "さんせ"
+      },
+      {
+        "t": "さんせい",
+        "ok": true
+      },
+      {
+        "t": "さんぜい"
+      }
+    ],
+    "explanation_fr": "賛成 se lit さんせい (être d'accord), sans son voisé.",
+    "explanation_en": "賛成 is read さんせい (to agree), with no voiced sound."
+  },
+  {
+    "id": "n3-kr-02",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.3,
+    "stem": "説明書をよく読んでから使ってください。",
+    "target": "説明書",
+    "options": [
+      {
+        "t": "せつめいしょう"
+      },
+      {
+        "t": "せつめいしょ",
+        "ok": true
+      },
+      {
+        "t": "せつめしょ"
+      },
+      {
+        "t": "せつみょうしょ"
+      }
+    ],
+    "explanation_fr": "説明書 se lit せつめいしょ (le mode d'emploi). 書 se lit しょ, son court.",
+    "explanation_en": "説明書 is read せつめいしょ (instructions). 書 is read しょ, short."
+  },
+  {
+    "id": "n3-kr-03",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.6,
+    "stem": "経済のニュースを毎日チェックしています。",
+    "target": "経済",
+    "options": [
+      {
+        "t": "けいざい",
+        "ok": true
+      },
+      {
+        "t": "きょうざい"
+      },
+      {
+        "t": "けいざつ"
+      },
+      {
+        "t": "けいさい"
+      }
+    ],
+    "explanation_fr": "経済 se lit けいざい (l'économie) : 済 devient ざい.",
+    "explanation_en": "経済 is read けいざい (economy): 済 becomes ざい."
+  },
+  {
+    "id": "n3-kr-04",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.4,
+    "stem": "列に並んでください。",
+    "target": "並んで",
+    "options": [
+      {
+        "t": "ならんで",
+        "ok": true
+      },
+      {
+        "t": "ころんで"
+      },
+      {
+        "t": "ならべて"
+      },
+      {
+        "t": "なやんで"
+      }
+    ],
+    "explanation_fr": "並ぶ se lit ならぶ (faire la queue). ならべる (並べる) est la forme transitive : aligner des objets.",
+    "explanation_en": "並ぶ is read ならぶ (to line up). ならべる (並べる) is the transitive form: to line things up."
+  },
+  {
+    "id": "n3-kr-05",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.6,
+    "stem": "彼女は優しい性格です。",
+    "target": "性格",
+    "options": [
+      {
+        "t": "せいがく"
+      },
+      {
+        "t": "せいかく",
+        "ok": true
+      },
+      {
+        "t": "しょうかく"
+      },
+      {
+        "t": "せかく"
+      }
+    ],
+    "explanation_fr": "性格 se lit せいかく (le caractère d'une personne).",
+    "explanation_en": "性格 is read せいかく (a person's character)."
+  },
+  {
+    "id": "n3-kr-06",
+    "level": "N3",
+    "type": "kanji_reading",
+    "b": 0.9,
+    "stem": "窓から景色を眺めました。",
+    "target": "眺めました",
+    "options": [
+      {
+        "t": "みつめました"
+      },
+      {
+        "t": "ながめいました"
+      },
+      {
+        "t": "ながめました",
+        "ok": true
+      },
+      {
+        "t": "ちょうめました"
+      }
+    ],
+    "explanation_fr": "眺める se lit ながめる : contempler un paysage. みつめる (見つめる) veut dire fixer du regard.",
+    "explanation_en": "眺める is read ながめる: to gaze at a view. みつめる (見つめる) means to stare."
+  },
+  {
+    "id": "n3-or-01",
+    "level": "N3",
+    "type": "orthography",
+    "b": 0.5,
+    "stem": "かのじょはけっこんして、いまはとうきょうにすんでいます。",
+    "target": "けっこん",
+    "options": [
+      {
+        "t": "結昏"
+      },
+      {
+        "t": "決婚"
+      },
+      {
+        "t": "給婚"
+      },
+      {
+        "t": "結婚",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "けっこん (le mariage) s'écrit 結婚 : 結 (nouer) et 婚 (avec la clé de la femme 女).",
+    "explanation_en": "けっこん (marriage) is written 結婚: 結 (to tie) and 婚 (with the woman radical 女)."
+  },
+  {
+    "id": "n3-or-02",
+    "level": "N3",
+    "type": "orthography",
+    "b": 0.8,
+    "stem": "しょうらいのゆめはいしゃになることです。",
+    "target": "しょうらい",
+    "options": [
+      {
+        "t": "招来"
+      },
+      {
+        "t": "将来",
+        "ok": true
+      },
+      {
+        "t": "将末"
+      },
+      {
+        "t": "奨来"
+      }
+    ],
+    "explanation_fr": "しょうらい (l'avenir) s'écrit 将来. 末 (la fin) ressemble à 来.",
+    "explanation_en": "しょうらい (future) is written 将来. 末 (end) looks like 来."
+  },
+  {
+    "id": "n3-or-03",
+    "level": "N3",
+    "type": "orthography",
+    "b": 0.6,
+    "stem": "このしょるいにサインをしてください。",
+    "target": "しょるい",
+    "options": [
+      {
+        "t": "書頼"
+      },
+      {
+        "t": "書数"
+      },
+      {
+        "t": "晝類"
+      },
+      {
+        "t": "書類",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "しょるい (des papiers, un document) s'écrit 書類. 頼 (demander) ressemble à 類.",
+    "explanation_en": "しょるい (documents) is written 書類. 頼 (to ask) looks like 類.",
+    "word": "shorui"
+  },
+  {
+    "id": "n3-or-04",
+    "level": "N3",
+    "type": "orthography",
+    "b": 0.9,
+    "stem": "かいがいではたらくことにきょうみがあります。",
+    "target": "きょうみ",
+    "options": [
+      {
+        "t": "共味"
+      },
+      {
+        "t": "輿味"
+      },
+      {
+        "t": "興未"
+      },
+      {
+        "t": "興味",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "きょうみ (l'intérêt) s'écrit 興味. 輿 ressemble beaucoup à 興 : regarde le bas.",
+    "explanation_en": "きょうみ (interest) is written 興味. 輿 looks very like 興: look at the bottom."
+  },
+  {
+    "id": "n3-cx-01",
+    "level": "N3",
+    "type": "context",
+    "b": 0.6,
+    "stem": "道が（　）いて、約束の時間に遅れてしまった。",
+    "options": [
+      {
+        "t": "すいて"
+      },
+      {
+        "t": "まがって"
+      },
+      {
+        "t": "ならんで"
+      },
+      {
+        "t": "こんで",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "道が こむ : la route est encombrée, d'où le retard. すく dit le contraire.",
+    "explanation_en": "道が こむ: the road is congested, hence the delay. すく says the opposite."
+  },
+  {
+    "id": "n3-cx-02",
+    "level": "N3",
+    "type": "context",
+    "b": 0.8,
+    "stem": "彼はいつも（　）に話を聞いてくれる。",
+    "options": [
+      {
+        "t": "ざんねん"
+      },
+      {
+        "t": "ふあん"
+      },
+      {
+        "t": "らく"
+      },
+      {
+        "t": "まじめ",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "まじめに 聞く : écouter sérieusement, avec attention.",
+    "explanation_en": "まじめに 聞く: to listen seriously, attentively.",
+    "word": "majime"
+  },
+  {
+    "id": "n3-cx-03",
+    "level": "N3",
+    "type": "context",
+    "b": 0.7,
+    "stem": "新しい仕事にまだ（　）いないので、毎日疲れます。",
+    "options": [
+      {
+        "t": "あきて"
+      },
+      {
+        "t": "たりて"
+      },
+      {
+        "t": "しまって"
+      },
+      {
+        "t": "なれて",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "〜に なれる : s'habituer. Pas encore habitué, donc fatigué.",
+    "explanation_en": "〜に なれる: to get used to. Not used to it yet, so tired."
+  },
+  {
+    "id": "n3-cx-04",
+    "level": "N3",
+    "type": "context",
+    "b": 0.9,
+    "stem": "雨で試合が（　）になった。",
+    "options": [
+      {
+        "t": "ちゅうもん"
+      },
+      {
+        "t": "ちゅうし",
+        "ok": true
+      },
+      {
+        "t": "ちゅうい"
+      },
+      {
+        "t": "ちゅうしん"
+      }
+    ],
+    "explanation_fr": "ちゅうし (中止) : annulation. ちゅうい (注意) est une mise en garde.",
+    "explanation_en": "ちゅうし (中止): cancellation. ちゅうい (注意) is a warning."
+  },
+  {
+    "id": "n3-cx-05",
+    "level": "N3",
+    "type": "context",
+    "b": 1.0,
+    "stem": "会議の時間を3時から4時に（　）しました。",
+    "options": [
+      {
+        "t": "へんじ"
+      },
+      {
+        "t": "ちゅうもん"
+      },
+      {
+        "t": "かくにん"
+      },
+      {
+        "t": "へんこう",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "A から B に へんこうする : changer de A à B. へんじ (返事) est une réponse.",
+    "explanation_en": "A から B に へんこうする: to change from A to B. へんじ (返事) is a reply."
+  },
+  {
+    "id": "n3-cx-06",
+    "level": "N3",
+    "type": "context",
+    "b": 1.1,
+    "stem": "この仕事は明日までに（　）できそうにない。",
+    "options": [
+      {
+        "t": "とても",
+        "ok": true
+      },
+      {
+        "t": "もっと"
+      },
+      {
+        "t": "ぜひ"
+      },
+      {
+        "t": "どうぞ"
+      }
+    ],
+    "explanation_fr": "とても + négation : pas du tout possible. ぜひ va avec un souhait.",
+    "explanation_en": "とても + negative: not at all possible. ぜひ goes with a wish."
+  },
+  {
+    "id": "n3-pa-01",
+    "level": "N3",
+    "type": "paraphrase",
+    "b": 0.9,
+    "stem": "この計画は中止になった。",
+    "target": "中止になった",
+    "options": [
+      {
+        "t": "この計画は延びた。"
+      },
+      {
+        "t": "この計画はやめることになった。",
+        "ok": true
+      },
+      {
+        "t": "この計画は始まった。"
+      },
+      {
+        "t": "この計画は続けることになった。"
+      }
+    ],
+    "explanation_fr": "中止 : on arrête, on annule. やめる ことに なった.",
+    "explanation_en": "中止: it is called off. やめる ことに なった."
+  },
+  {
+    "id": "n3-pa-02",
+    "level": "N3",
+    "type": "paraphrase",
+    "b": 1.2,
+    "stem": "彼の話はおおげさだ。",
+    "target": "おおげさだ",
+    "options": [
+      {
+        "t": "彼は実際より大きく話す。",
+        "ok": true
+      },
+      {
+        "t": "彼の話は正しい。"
+      },
+      {
+        "t": "彼は声が大きい。"
+      },
+      {
+        "t": "彼の話は長い。"
+      }
+    ],
+    "explanation_fr": "おおげさ : exagéré. Il présente les choses plus grandes qu'elles ne sont.",
+    "explanation_en": "おおげさ: exaggerated. He makes things sound bigger than they are."
+  },
+  {
+    "id": "n3-pa-03",
+    "level": "N3",
+    "type": "paraphrase",
+    "b": 1.0,
+    "stem": "その知らせを聞いてほっとした。",
+    "target": "ほっとした",
+    "options": [
+      {
+        "t": "その知らせを聞いてびっくりした。"
+      },
+      {
+        "t": "その知らせを聞いてがっかりした。"
+      },
+      {
+        "t": "その知らせを聞いて安心した。",
+        "ok": true
+      },
+      {
+        "t": "その知らせを聞いて腹が立った。"
+      }
+    ],
+    "explanation_fr": "ほっとする : être soulagé, あんしんする.",
+    "explanation_en": "ほっとする: to feel relieved, あんしんする."
+  },
+  {
+    "id": "n3-pa-04",
+    "level": "N3",
+    "type": "paraphrase",
+    "b": 0.8,
+    "stem": "田中さんはたまにジムに行く。",
+    "target": "たまに",
+    "options": [
+      {
+        "t": "田中さんは毎日ジムに行く。"
+      },
+      {
+        "t": "田中さんはよくジムに行く。"
+      },
+      {
+        "t": "田中さんは一度もジムに行かない。"
+      },
+      {
+        "t": "田中さんはときどきジムに行く。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "たまに : de temps en temps, plutôt rarement. Le plus proche est ときどき.",
+    "explanation_en": "たまに: once in a while. The closest is ときどき."
+  }
+]

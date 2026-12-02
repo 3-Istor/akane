@@ -1,0 +1,921 @@
+[
+  {
+    "id": "n5-kr-01",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.3,
+    "stem": "まいあさ 新聞を よみます。",
+    "target": "新聞",
+    "options": [
+      {
+        "t": "しんぶん",
+        "ok": true
+      },
+      {
+        "t": "しんもん"
+      },
+      {
+        "t": "しぶん"
+      },
+      {
+        "t": "じんぶん"
+      }
+    ],
+    "explanation_fr": "新聞 se lit しんぶん (le journal). 聞 se lit ぶん ici, pas もん.",
+    "explanation_en": "新聞 is read しんぶん (newspaper). Here 聞 is read ぶん, not もん.",
+    "word": "shinbun"
+  },
+  {
+    "id": "n5-kr-02",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.5,
+    "stem": "あの 山は とても たかいです。",
+    "target": "山",
+    "options": [
+      {
+        "t": "やま",
+        "ok": true
+      },
+      {
+        "t": "しま"
+      },
+      {
+        "t": "かわ"
+      },
+      {
+        "t": "もり"
+      }
+    ],
+    "explanation_fr": "山 se lit やま (la montagne). かわ est la rivière, もり la forêt, しま l'île.",
+    "explanation_en": "山 is read やま (mountain). かわ is river, もり forest, しま island.",
+    "word": "yama"
+  },
+  {
+    "id": "n5-kr-03",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.1,
+    "stem": "来週 にほんへ いきます。",
+    "target": "来週",
+    "options": [
+      {
+        "t": "らいしょう"
+      },
+      {
+        "t": "らいしゅ"
+      },
+      {
+        "t": "きしゅう"
+      },
+      {
+        "t": "らいしゅう",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "来週 se lit らいしゅう (la semaine prochaine), avec un う long à la fin.",
+    "explanation_en": "来週 is read らいしゅう (next week), with a long う at the end.",
+    "word": "raishuu"
+  },
+  {
+    "id": "n5-kr-04",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.2,
+    "stem": "えきの 北に ぎんこうが あります。",
+    "target": "北",
+    "options": [
+      {
+        "t": "きた",
+        "ok": true
+      },
+      {
+        "t": "にし"
+      },
+      {
+        "t": "ひがし"
+      },
+      {
+        "t": "みなみ"
+      }
+    ],
+    "explanation_fr": "北 se lit きた (le nord). みなみ = sud, にし = ouest, ひがし = est.",
+    "explanation_en": "北 is read きた (north). みなみ = south, にし = west, ひがし = east.",
+    "word": "kita"
+  },
+  {
+    "id": "n5-kr-05",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -1.9,
+    "stem": "この りんごは 三百えんです。",
+    "target": "三百",
+    "options": [
+      {
+        "t": "さんびゃく",
+        "ok": true
+      },
+      {
+        "t": "みひゃく"
+      },
+      {
+        "t": "さんひゃく"
+      },
+      {
+        "t": "さんぴゃく"
+      }
+    ],
+    "explanation_fr": "三百 se lit さんびゃく : après さん, ひゃく devient びゃく.",
+    "explanation_en": "三百 is read さんびゃく: after さん, ひゃく becomes びゃく.",
+    "word": "sanbyaku"
+  },
+  {
+    "id": "n5-kr-06",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.1,
+    "stem": "ともだちと 公園で あそびました。",
+    "target": "公園",
+    "options": [
+      {
+        "t": "こうえい"
+      },
+      {
+        "t": "こえん"
+      },
+      {
+        "t": "こうえん",
+        "ok": true
+      },
+      {
+        "t": "こうえ"
+      }
+    ],
+    "explanation_fr": "公園 se lit こうえん (le parc), avec un o long.",
+    "explanation_en": "公園 is read こうえん (park), with a long o.",
+    "word": "kouen"
+  },
+  {
+    "id": "n5-kr-07",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.4,
+    "stem": "父は ぎんこうで はたらいて います。",
+    "target": "父",
+    "options": [
+      {
+        "t": "あに"
+      },
+      {
+        "t": "はは"
+      },
+      {
+        "t": "おとうと"
+      },
+      {
+        "t": "ちち",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "父 se lit ちち (mon père). はは = ma mère, あに = mon grand frère.",
+    "explanation_en": "父 is read ちち (my father). はは = my mother, あに = my older brother.",
+    "word": "chichi"
+  },
+  {
+    "id": "n5-kr-08",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.5,
+    "stem": "まいにち 水を たくさん のみます。",
+    "target": "水",
+    "options": [
+      {
+        "t": "みず",
+        "ok": true
+      },
+      {
+        "t": "みつ"
+      },
+      {
+        "t": "すい"
+      },
+      {
+        "t": "こおり"
+      }
+    ],
+    "explanation_fr": "Seul, 水 se lit みず (l'eau). すい est la lecture des mots composés comme 水曜日.",
+    "explanation_en": "On its own, 水 is read みず (water). すい is used in compounds such as 水曜日.",
+    "word": "mizu"
+  },
+  {
+    "id": "n5-kr-09",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.4,
+    "stem": "きのう 雨が ふりました。",
+    "target": "雨",
+    "options": [
+      {
+        "t": "あま"
+      },
+      {
+        "t": "かぜ"
+      },
+      {
+        "t": "あめ",
+        "ok": true
+      },
+      {
+        "t": "ゆき"
+      }
+    ],
+    "explanation_fr": "雨 se lit あめ (la pluie). あま n'apparaît que dans des composés comme 雨水.",
+    "explanation_en": "雨 is read あめ (rain). あま only appears in compounds such as 雨水.",
+    "word": "ame"
+  },
+  {
+    "id": "n5-kr-10",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.3,
+    "stem": "この かばんは 高いです。",
+    "target": "高い",
+    "options": [
+      {
+        "t": "ながい"
+      },
+      {
+        "t": "たかい",
+        "ok": true
+      },
+      {
+        "t": "やすい"
+      },
+      {
+        "t": "ひくい"
+      }
+    ],
+    "explanation_fr": "高い se lit たかい : cher ou haut. やすい = bon marché, ひくい = bas.",
+    "explanation_en": "高い is read たかい: expensive or tall. やすい = cheap, ひくい = low.",
+    "word": "takai"
+  },
+  {
+    "id": "n5-kr-11",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.0,
+    "stem": "午後 三じに あいましょう。",
+    "target": "午後",
+    "options": [
+      {
+        "t": "ごぜん"
+      },
+      {
+        "t": "ごごう"
+      },
+      {
+        "t": "ここ"
+      },
+      {
+        "t": "ごご",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "午後 se lit ごご (l'après-midi). ごぜん (午前) est le matin.",
+    "explanation_en": "午後 is read ごご (afternoon). ごぜん (午前) is the morning.",
+    "word": "gogo"
+  },
+  {
+    "id": "n5-kr-12",
+    "level": "N5",
+    "type": "kanji_reading",
+    "b": -2.0,
+    "stem": "毎朝 シャワーを あびます。",
+    "target": "毎朝",
+    "options": [
+      {
+        "t": "まいばん"
+      },
+      {
+        "t": "まいにち"
+      },
+      {
+        "t": "まいあした"
+      },
+      {
+        "t": "まいあさ",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "毎朝 se lit まいあさ (chaque matin). まいばん (毎晩) = chaque soir.",
+    "explanation_en": "毎朝 is read まいあさ (every morning). まいばん (毎晩) = every evening.",
+    "word": "maiasa"
+  },
+  {
+    "id": "n5-or-01",
+    "level": "N5",
+    "type": "orthography",
+    "b": -2.0,
+    "stem": "あした がっこうへ いきます。",
+    "target": "がっこう",
+    "options": [
+      {
+        "t": "字校"
+      },
+      {
+        "t": "学校",
+        "ok": true
+      },
+      {
+        "t": "学交"
+      },
+      {
+        "t": "学枚"
+      }
+    ],
+    "explanation_fr": "がっこう s'écrit 学校. 字 ressemble à 学 mais veut dire « caractère ».",
+    "explanation_en": "がっこう is written 学校. 字 looks like 学 but means \"character\".",
+    "word": "gakkou"
+  },
+  {
+    "id": "n5-or-02",
+    "level": "N5",
+    "type": "orthography",
+    "b": -1.9,
+    "stem": "この みせの パンは おいしいです。",
+    "target": "みせ",
+    "options": [
+      {
+        "t": "床"
+      },
+      {
+        "t": "占"
+      },
+      {
+        "t": "店",
+        "ok": true
+      },
+      {
+        "t": "后"
+      }
+    ],
+    "explanation_fr": "みせ (la boutique) s'écrit 店. 占 (deviner) et 床 (le sol) se ressemblent.",
+    "explanation_en": "みせ (shop) is written 店. 占 (fortune) and 床 (floor) look alike.",
+    "word": "mise"
+  },
+  {
+    "id": "n5-or-03",
+    "level": "N5",
+    "type": "orthography",
+    "b": -2.2,
+    "stem": "くるまで かいしゃへ いきます。",
+    "target": "くるま",
+    "options": [
+      {
+        "t": "東"
+      },
+      {
+        "t": "軍"
+      },
+      {
+        "t": "単"
+      },
+      {
+        "t": "車",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "くるま (la voiture) s'écrit 車. 東 est l'est, 軍 l'armée.",
+    "explanation_en": "くるま (car) is written 車. 東 is east, 軍 army."
+  },
+  {
+    "id": "n5-or-04",
+    "level": "N5",
+    "type": "orthography",
+    "b": -2.2,
+    "stem": "よる テレビを みます。",
+    "target": "みます",
+    "options": [
+      {
+        "t": "見ます",
+        "ok": true
+      },
+      {
+        "t": "目ます"
+      },
+      {
+        "t": "買ます"
+      },
+      {
+        "t": "貝ます"
+      }
+    ],
+    "explanation_fr": "みます (regarder) s'écrit 見ます : un œil 目 sur des jambes. 買 est « acheter ».",
+    "explanation_en": "みます (to watch) is written 見ます: an eye 目 on legs. 買 means \"to buy\".",
+    "word": "miru"
+  },
+  {
+    "id": "n5-or-05",
+    "level": "N5",
+    "type": "orthography",
+    "b": -2.1,
+    "stem": "あさ こーひーを のみます。",
+    "target": "こーひー",
+    "options": [
+      {
+        "t": "コーヒー",
+        "ok": true
+      },
+      {
+        "t": "コヒー"
+      },
+      {
+        "t": "ユーヒー"
+      },
+      {
+        "t": "コーヒ"
+      }
+    ],
+    "explanation_fr": "Les mots étrangers s'écrivent en katakana : コーヒー, avec deux traits d'allongement.",
+    "explanation_en": "Loanwords are written in katakana: コーヒー, with two long-vowel marks."
+  },
+  {
+    "id": "n5-or-06",
+    "level": "N5",
+    "type": "orthography",
+    "b": -1.8,
+    "stem": "やまださんは せが たかいです。",
+    "target": "たかい",
+    "options": [
+      {
+        "t": "亭い"
+      },
+      {
+        "t": "高い",
+        "ok": true
+      },
+      {
+        "t": "商い"
+      },
+      {
+        "t": "京い"
+      }
+    ],
+    "explanation_fr": "たかい s'écrit 高い. 亭, 京 et 商 partagent le haut du caractère.",
+    "explanation_en": "たかい is written 高い. 亭, 京 and 商 share the top of the character.",
+    "word": "takai"
+  },
+  {
+    "id": "n5-or-07",
+    "level": "N5",
+    "type": "orthography",
+    "b": -1.8,
+    "stem": "ここに なまえを かいて ください。",
+    "target": "なまえ",
+    "options": [
+      {
+        "t": "名後"
+      },
+      {
+        "t": "石前"
+      },
+      {
+        "t": "各前"
+      },
+      {
+        "t": "名前",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "なまえ (le nom) s'écrit 名前. 後 veut dire « après », 各 « chaque ».",
+    "explanation_en": "なまえ (name) is written 名前. 後 means \"after\", 各 \"each\"."
+  },
+  {
+    "id": "n5-or-08",
+    "level": "N5",
+    "type": "orthography",
+    "b": -2.0,
+    "stem": "まいにち にほんごを べんきょうします。",
+    "target": "にほんご",
+    "options": [
+      {
+        "t": "目本語"
+      },
+      {
+        "t": "日本語",
+        "ok": true
+      },
+      {
+        "t": "日木語"
+      },
+      {
+        "t": "日本話"
+      }
+    ],
+    "explanation_fr": "にほんご s'écrit 日本語 : 日 (soleil), 本 (origine), 語 (langue). 話 veut dire « parler ».",
+    "explanation_en": "にほんご is written 日本語: 日 (sun), 本 (origin), 語 (language). 話 means \"to talk\".",
+    "word": "nihongo"
+  },
+  {
+    "id": "n5-cx-01",
+    "level": "N5",
+    "type": "context",
+    "b": -1.9,
+    "stem": "さむいですから、まどを （　） ください。",
+    "options": [
+      {
+        "t": "けして"
+      },
+      {
+        "t": "しめて",
+        "ok": true
+      },
+      {
+        "t": "きて"
+      },
+      {
+        "t": "あけて"
+      }
+    ],
+    "explanation_fr": "Il fait froid, donc on ferme la fenêtre : しめて. あけて (ouvrir) dit le contraire.",
+    "explanation_en": "It is cold, so you close the window: しめて. あけて (open) says the opposite.",
+    "word": "shimeru"
+  },
+  {
+    "id": "n5-cx-02",
+    "level": "N5",
+    "type": "context",
+    "b": -2.3,
+    "stem": "のどが かわきました。（　）を のみたいです。",
+    "options": [
+      {
+        "t": "パン"
+      },
+      {
+        "t": "みず",
+        "ok": true
+      },
+      {
+        "t": "ほん"
+      },
+      {
+        "t": "くつ"
+      }
+    ],
+    "explanation_fr": "On a soif (のどが かわく) : on veut boire de l'eau. Le pain se mange, il ne se boit pas.",
+    "explanation_en": "You are thirsty (のどが かわく): you want to drink water. Bread is eaten, not drunk.",
+    "word": "mizu"
+  },
+  {
+    "id": "n5-cx-03",
+    "level": "N5",
+    "type": "context",
+    "b": -1.7,
+    "stem": "わたしの へやは せまいですが、とても （　）です。",
+    "options": [
+      {
+        "t": "ひろい"
+      },
+      {
+        "t": "きれい",
+        "ok": true
+      },
+      {
+        "t": "おおきい"
+      },
+      {
+        "t": "せまい"
+      }
+    ],
+    "explanation_fr": "が marque une opposition : petite, mais très propre (きれい). ひろい contredirait せまい.",
+    "explanation_en": "が marks a contrast: small, but very clean (きれい). ひろい would contradict せまい."
+  },
+  {
+    "id": "n5-cx-04",
+    "level": "N5",
+    "type": "context",
+    "b": -1.6,
+    "stem": "としょかんで ほんを 2さつ （　）。",
+    "options": [
+      {
+        "t": "あげました"
+      },
+      {
+        "t": "かりました",
+        "ok": true
+      },
+      {
+        "t": "うりました"
+      },
+      {
+        "t": "かしました"
+      }
+    ],
+    "explanation_fr": "À la bibliothèque, on emprunte : かりました. かしました veut dire « j'ai prêté ».",
+    "explanation_en": "At a library you borrow: かりました. かしました means \"I lent\".",
+    "word": "kariru"
+  },
+  {
+    "id": "n5-cx-05",
+    "level": "N5",
+    "type": "context",
+    "b": -2.0,
+    "stem": "あしたは にちようびですから、がっこうへ （　）。",
+    "options": [
+      {
+        "t": "いきます"
+      },
+      {
+        "t": "かえります"
+      },
+      {
+        "t": "いきません",
+        "ok": true
+      },
+      {
+        "t": "きます"
+      }
+    ],
+    "explanation_fr": "Le dimanche, pas d'école : いきません. から (parce que) appelle une conséquence logique.",
+    "explanation_en": "No school on Sunday: いきません. から (because) calls for a logical result."
+  },
+  {
+    "id": "n5-cx-06",
+    "level": "N5",
+    "type": "context",
+    "b": -1.8,
+    "stem": "おなかが （　）。なにか たべたいです。",
+    "options": [
+      {
+        "t": "いっぱいです"
+      },
+      {
+        "t": "ふとりました"
+      },
+      {
+        "t": "すきました",
+        "ok": true
+      },
+      {
+        "t": "いたいです"
+      }
+    ],
+    "explanation_fr": "おなかが すきました : j'ai faim. いっぱい (le ventre plein) dit le contraire.",
+    "explanation_en": "おなかが すきました: I am hungry. いっぱい (full) says the opposite."
+  },
+  {
+    "id": "n5-cx-07",
+    "level": "N5",
+    "type": "context",
+    "b": -1.8,
+    "stem": "へやが くらいですから、でんきを （　） ください。",
+    "options": [
+      {
+        "t": "きって"
+      },
+      {
+        "t": "しめて"
+      },
+      {
+        "t": "つけて",
+        "ok": true
+      },
+      {
+        "t": "けして"
+      }
+    ],
+    "explanation_fr": "Il fait sombre : on allume la lumière, でんきを つける. けす veut dire éteindre.",
+    "explanation_en": "It is dark: you turn the light on, でんきを つける. けす means to turn off."
+  },
+  {
+    "id": "n5-cx-08",
+    "level": "N5",
+    "type": "context",
+    "b": -2.2,
+    "stem": "きょうは かようびです。（　）は すいようびです。",
+    "options": [
+      {
+        "t": "ゆうべ"
+      },
+      {
+        "t": "あした",
+        "ok": true
+      },
+      {
+        "t": "きのう"
+      },
+      {
+        "t": "けさ"
+      }
+    ],
+    "explanation_fr": "Après mardi vient mercredi : demain, あした. きのう serait lundi.",
+    "explanation_en": "Wednesday comes after Tuesday: tomorrow, あした. きのう would be Monday.",
+    "word": "ashita"
+  },
+  {
+    "id": "n5-cx-09",
+    "level": "N5",
+    "type": "context",
+    "b": -2.0,
+    "stem": "えきまで （　） 10ぷんです。",
+    "options": [
+      {
+        "t": "ねて"
+      },
+      {
+        "t": "あるいて",
+        "ok": true
+      },
+      {
+        "t": "おきて"
+      },
+      {
+        "t": "すわって"
+      }
+    ],
+    "explanation_fr": "あるいて 10ぷん : dix minutes à pied. Les autres verbes ne disent pas comment on y va.",
+    "explanation_en": "あるいて 10ぷん: ten minutes on foot. The other verbs do not say how you get there.",
+    "word": "aruku"
+  },
+  {
+    "id": "n5-cx-10",
+    "level": "N5",
+    "type": "context",
+    "b": -1.7,
+    "stem": "わたしは えいがが だいすきで、まいしゅう （　）へ いきます。",
+    "options": [
+      {
+        "t": "びょういん"
+      },
+      {
+        "t": "ゆうびんきょく"
+      },
+      {
+        "t": "ぎんこう"
+      },
+      {
+        "t": "えいがかん",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "On aime les films, on va donc au cinéma : えいがかん.",
+    "explanation_en": "You love films, so you go to the cinema: えいがかん.",
+    "word": "eigakan"
+  },
+  {
+    "id": "n5-pa-01",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.6,
+    "stem": "これは ちちの ははです。",
+    "target": "ちちの はは",
+    "options": [
+      {
+        "t": "これは あねです。"
+      },
+      {
+        "t": "これは おばです。"
+      },
+      {
+        "t": "これは そぼです。",
+        "ok": true
+      },
+      {
+        "t": "これは そふです。"
+      }
+    ],
+    "explanation_fr": "La mère de mon père, c'est ma grand-mère : そぼ. そふ est le grand-père.",
+    "explanation_en": "My father's mother is my grandmother: そぼ. そふ is the grandfather.",
+    "word": "sobo"
+  },
+  {
+    "id": "n5-pa-02",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.7,
+    "stem": "きのうは あつくなかったです。",
+    "target": "あつくなかった",
+    "options": [
+      {
+        "t": "きのうは すずしかったです。",
+        "ok": true
+      },
+      {
+        "t": "きのうは あめでした。"
+      },
+      {
+        "t": "きのうは あつかったです。"
+      },
+      {
+        "t": "きのうは はれでした。"
+      }
+    ],
+    "explanation_fr": "« Il ne faisait pas chaud » est le plus proche de « il faisait frais », すずしかった.",
+    "explanation_en": "\"It was not hot\" is closest to \"it was cool\", すずしかった.",
+    "word": "suzushii"
+  },
+  {
+    "id": "n5-pa-03",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.5,
+    "stem": "やまださんは りょうりが じょうずです。",
+    "target": "りょうりが じょうず",
+    "options": [
+      {
+        "t": "やまださんは りょうりが へたです。"
+      },
+      {
+        "t": "やまださんは おいしい りょうりを つくります。",
+        "ok": true
+      },
+      {
+        "t": "やまださんは りょうりが きらいです。"
+      },
+      {
+        "t": "やまださんは りょうりを たべません。"
+      }
+    ],
+    "explanation_fr": "Être doué en cuisine (じょうず), c'est faire de bons plats. へた est le contraire.",
+    "explanation_en": "Being good at cooking (じょうず) means making tasty food. へた is the opposite.",
+    "word": "jouzu"
+  },
+  {
+    "id": "n5-pa-04",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.8,
+    "stem": "この へやは しずかでは ありません。",
+    "target": "しずかでは ありません",
+    "options": [
+      {
+        "t": "この へやは あかるいです。"
+      },
+      {
+        "t": "この へやは きれいです。"
+      },
+      {
+        "t": "この へやは うるさいです。",
+        "ok": true
+      },
+      {
+        "t": "この へやは ひろいです。"
+      }
+    ],
+    "explanation_fr": "Pas calme (しずかでは ない) = bruyant, うるさい.",
+    "explanation_en": "Not quiet (しずかでは ない) = noisy, うるさい.",
+    "word": "shizuka"
+  },
+  {
+    "id": "n5-pa-05",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.4,
+    "stem": "おととい デパートへ いきました。",
+    "target": "おととい",
+    "options": [
+      {
+        "t": "せんしゅう デパートへ いきました。"
+      },
+      {
+        "t": "あさって デパートへ いきます。"
+      },
+      {
+        "t": "ふつかまえに デパートへ いきました。",
+        "ok": true
+      },
+      {
+        "t": "きのう デパートへ いきました。"
+      }
+    ],
+    "explanation_fr": "おととい, c'est avant-hier : il y a deux jours, ふつかまえ.",
+    "explanation_en": "おととい is the day before yesterday: two days ago, ふつかまえ.",
+    "word": "ototoi"
+  },
+  {
+    "id": "n5-pa-06",
+    "level": "N5",
+    "type": "paraphrase",
+    "b": -1.6,
+    "stem": "たなかさんは がくせいに えいごを おしえて います。",
+    "target": "がくせいに えいごを おしえて います",
+    "options": [
+      {
+        "t": "たなかさんは えいごの がくせいです。"
+      },
+      {
+        "t": "たなかさんは えいごの せんせいです。",
+        "ok": true
+      },
+      {
+        "t": "たなかさんは えいごが わかりません。"
+      },
+      {
+        "t": "たなかさんは えいごを ならって います。"
+      }
+    ],
+    "explanation_fr": "Qui enseigne l'anglais à des élèves est professeur d'anglais. ならう veut dire apprendre.",
+    "explanation_en": "Someone who teaches English to students is an English teacher. ならう means to learn.",
+    "word": "oshieru"
+  }
+]

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "n5-gf-01",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.4,
+    "stem": "わたしは まいあさ パン（　）たべます。",
+    "options": [
+      {
+        "t": "を",
+        "ok": true
+      },
+      {
+        "t": "で"
+      },
+      {
+        "t": "が"
+      },
+      {
+        "t": "に"
+      }
+    ],
+    "explanation_fr": "を marque ce que l'on mange : パンを たべます.",
+    "explanation_en": "を marks what you eat: パンを たべます."
+  },
+  {
+    "id": "n5-gf-02",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.2,
+    "stem": "としょかん（　）べんきょうします。",
+    "options": [
+      {
+        "t": "へ"
+      },
+      {
+        "t": "を"
+      },
+      {
+        "t": "に"
+      },
+      {
+        "t": "で",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "で marque le lieu d'une action : としょかんで べんきょうします. に marque le lieu où l'on est ou va.",
+    "explanation_en": "で marks where an action happens: としょかんで べんきょうします. に marks where something is or goes."
+  },
+  {
+    "id": "n5-gf-03",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.2,
+    "stem": "にちようびに ともだち（　）えいがを みました。",
+    "options": [
+      {
+        "t": "で"
+      },
+      {
+        "t": "へ"
+      },
+      {
+        "t": "と",
+        "ok": true
+      },
+      {
+        "t": "を"
+      }
+    ],
+    "explanation_fr": "と veut dire « avec » : ともだちと, avec un ami.",
+    "explanation_en": "と means \"with\": ともだちと, with a friend."
+  },
+  {
+    "id": "n5-gf-04",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.0,
+    "stem": "つくえの うえ（　）ねこが います。",
+    "options": [
+      {
+        "t": "に",
+        "ok": true
+      },
+      {
+        "t": "へ"
+      },
+      {
+        "t": "で"
+      },
+      {
+        "t": "を"
+      }
+    ],
+    "explanation_fr": "Avec います et あります, le lieu prend に : うえに ねこが います.",
+    "explanation_en": "With います and あります, the place takes に: うえに ねこが います."
+  },
+  {
+    "id": "n5-gf-05",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.3,
+    "stem": "これは だれ（　）かさですか。",
+    "options": [
+      {
+        "t": "の",
+        "ok": true
+      },
+      {
+        "t": "に"
+      },
+      {
+        "t": "が"
+      },
+      {
+        "t": "を"
+      }
+    ],
+    "explanation_fr": "の marque l'appartenance : だれの かさ, le parapluie de qui.",
+    "explanation_en": "の marks belonging: だれの かさ, whose umbrella."
+  },
+  {
+    "id": "n5-gf-06",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.7,
+    "stem": "きのうは さむ（　）です。",
+    "options": [
+      {
+        "t": "かった",
+        "ok": true
+      },
+      {
+        "t": "くないでした"
+      },
+      {
+        "t": "いでした"
+      },
+      {
+        "t": "いかった"
+      }
+    ],
+    "explanation_fr": "Le passé d'un adjectif en い : さむい devient さむかったです. さむいでした est une faute courante.",
+    "explanation_en": "The past of an い-adjective: さむい becomes さむかったです. さむいでした is a common mistake."
+  },
+  {
+    "id": "n5-gf-07",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.9,
+    "stem": "「もう ひるごはんを たべましたか。」「いいえ、（　） たべて いません。」",
+    "options": [
+      {
+        "t": "まだ",
+        "ok": true
+      },
+      {
+        "t": "すぐ"
+      },
+      {
+        "t": "もう"
+      },
+      {
+        "t": "よく"
+      }
+    ],
+    "explanation_fr": "まだ + forme négative : pas encore. もう va avec une action faite.",
+    "explanation_en": "まだ + negative: not yet. もう goes with something already done."
+  },
+  {
+    "id": "n5-gf-08",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.8,
+    "stem": "コーヒーと こうちゃと、（　）が すきですか。",
+    "options": [
+      {
+        "t": "どれ"
+      },
+      {
+        "t": "どこ"
+      },
+      {
+        "t": "だれ"
+      },
+      {
+        "t": "どちら",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Pour choisir entre deux choses, on dit どちら. どれ sert pour trois choses ou plus.",
+    "explanation_en": "To choose between two things, use どちら. どれ is for three or more."
+  },
+  {
+    "id": "n5-gf-09",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.7,
+    "stem": "へやを そうじして（　）、でかけます。",
+    "options": [
+      {
+        "t": "とき"
+      },
+      {
+        "t": "まで"
+      },
+      {
+        "t": "ので"
+      },
+      {
+        "t": "から",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Forme en て + から : après avoir fait. Je fais le ménage, puis je sors.",
+    "explanation_en": "て-form + から: after doing. I clean the room, then I go out."
+  },
+  {
+    "id": "n5-gf-10",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.6,
+    "stem": "ここで しゃしんを とって（　）いけません。",
+    "options": [
+      {
+        "t": "が"
+      },
+      {
+        "t": "も"
+      },
+      {
+        "t": "は",
+        "ok": true
+      },
+      {
+        "t": "を"
+      }
+    ],
+    "explanation_fr": "て + は いけません : interdiction. Ici, on ne doit pas prendre de photos.",
+    "explanation_en": "て + は いけません: something is not allowed. No photos here."
+  },
+  {
+    "id": "n5-gf-11",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.9,
+    "stem": "あの レストランは やすくて （　）です。",
+    "options": [
+      {
+        "t": "おいしい",
+        "ok": true
+      },
+      {
+        "t": "おいしく"
+      },
+      {
+        "t": "おいしいの"
+      },
+      {
+        "t": "おいしくて"
+      }
+    ],
+    "explanation_fr": "やすくて relie deux adjectifs ; le dernier garde sa forme pleine : おいしいです.",
+    "explanation_en": "やすくて links two adjectives; the last one keeps its full form: おいしいです."
+  },
+  {
+    "id": "n5-gf-12",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.8,
+    "stem": "にほんへ なにを し（　） いきますか。",
+    "options": [
+      {
+        "t": "で"
+      },
+      {
+        "t": "て"
+      },
+      {
+        "t": "を"
+      },
+      {
+        "t": "に",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Radical du verbe + に いく : aller pour faire quelque chose. なにを しに いきますか.",
+    "explanation_en": "Verb stem + に いく: go in order to do something. なにを しに いきますか."
+  },
+  {
+    "id": "n5-gf-13",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -1.9,
+    "stem": "この みせは あまり （　）。",
+    "options": [
+      {
+        "t": "たかくないです",
+        "ok": true
+      },
+      {
+        "t": "たかくです"
+      },
+      {
+        "t": "たかいです"
+      },
+      {
+        "t": "たかいでした"
+      }
+    ],
+    "explanation_fr": "あまり va avec une forme négative : あまり たかくないです, pas très cher.",
+    "explanation_en": "あまり goes with a negative: あまり たかくないです, not very expensive."
+  },
+  {
+    "id": "n5-gf-14",
+    "level": "N5",
+    "type": "grammar_form",
+    "b": -2.2,
+    "stem": "わたしは いもうとが ふたり（　）。",
+    "options": [
+      {
+        "t": "です"
+      },
+      {
+        "t": "あります"
+      },
+      {
+        "t": "います",
+        "ok": true
+      },
+      {
+        "t": "いきます"
+      }
+    ],
+    "explanation_fr": "Pour des personnes ou des animaux, on dit います. あります est pour les choses.",
+    "explanation_en": "For people and animals, use います. あります is for things."
+  },
+  {
+    "id": "n5-so-01",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.8,
+    "stem": "きのう ＿＿ ＿＿ ＿★＿ ＿＿ かいました。",
+    "sentence": "きのう デパートで あかい かさを かいました。",
+    "options": [
+      {
+        "t": "で",
+        "ok": false
+      },
+      {
+        "t": "あかい",
+        "ok": true
+      },
+      {
+        "t": "デパート",
+        "ok": false
+      },
+      {
+        "t": "かさを",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : きのう デパートで あかい かさを かいました. Le lieu avec で, puis l'adjectif devant le nom.",
+    "explanation_en": "Sentence: きのう デパートで あかい かさを かいました. The place with で, then the adjective before the noun."
+  },
+  {
+    "id": "n5-so-02",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.9,
+    "stem": "わたしの いえは ＿＿ ＿＿ ＿★＿ ＿＿。",
+    "sentence": "わたしの いえは えきの ちかくに あります。",
+    "options": [
+      {
+        "t": "に",
+        "ok": true
+      },
+      {
+        "t": "あります",
+        "ok": false
+      },
+      {
+        "t": "ちかく",
+        "ok": false
+      },
+      {
+        "t": "えきの",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : わたしの いえは えきの ちかくに あります. Le lieu avec に devant あります.",
+    "explanation_en": "Sentence: わたしの いえは えきの ちかくに あります. The place with に before あります."
+  },
+  {
+    "id": "n5-so-03",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.7,
+    "stem": "＿＿ ＿★＿ ＿＿ ＿＿ ください。",
+    "sentence": "その ペンを とって ください。",
+    "options": [
+      {
+        "t": "その",
+        "ok": false
+      },
+      {
+        "t": "ペン",
+        "ok": true
+      },
+      {
+        "t": "を",
+        "ok": false
+      },
+      {
+        "t": "とって",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : その ペンを とって ください. その se place devant le nom.",
+    "explanation_en": "Sentence: その ペンを とって ください. その comes before the noun."
+  },
+  {
+    "id": "n5-so-04",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.5,
+    "stem": "ここから えきまで ＿＿ ＿＿ ＿★＿ ＿＿ か。",
+    "sentence": "ここから えきまで あるいて なんぷん ぐらい かかります か。",
+    "options": [
+      {
+        "t": "かかります",
+        "ok": false
+      },
+      {
+        "t": "あるいて",
+        "ok": false
+      },
+      {
+        "t": "ぐらい",
+        "ok": true
+      },
+      {
+        "t": "なんぷん",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : あるいて なんぷん ぐらい かかりますか. ぐらい suit la durée.",
+    "explanation_en": "Sentence: あるいて なんぷん ぐらい かかりますか. ぐらい follows the length of time."
+  },
+  {
+    "id": "n5-so-05",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.6,
+    "stem": "わたしは ＿＿ ＿★＿ ＿＿ ＿＿ すきです。",
+    "sentence": "わたしは にほんの うたを きくの が すきです。",
+    "options": [
+      {
+        "t": "きくの",
+        "ok": false
+      },
+      {
+        "t": "うたを",
+        "ok": true
+      },
+      {
+        "t": "が",
+        "ok": false
+      },
+      {
+        "t": "にほんの",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : にほんの うたを きくのが すきです. の transforme le verbe en nom devant が.",
+    "explanation_en": "Sentence: にほんの うたを きくのが すきです. の turns the verb into a noun before が."
+  },
+  {
+    "id": "n5-so-06",
+    "level": "N5",
+    "type": "sentence_order",
+    "b": -1.8,
+    "stem": "きのうは ＿＿ ＿＿ ＿★＿ ＿＿。",
+    "sentence": "きのうは おふろに はいって から ねました。",
+    "options": [
+      {
+        "t": "おふろに",
+        "ok": false
+      },
+      {
+        "t": "ねました",
+        "ok": false
+      },
+      {
+        "t": "から",
+        "ok": true
+      },
+      {
+        "t": "はいって",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : おふろに はいって から ねました. Forme en て + から : après.",
+    "explanation_en": "Sentence: おふろに はいって から ねました. て-form + から: after."
+  }
+]

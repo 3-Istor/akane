@@ -16,3 +16,18 @@ requires them all (marked xfail until the translations are in).
 
 `python -m app.content.sync` validates and upserts by slug (never deletes). It runs from
 `backend/migrate` after the migrations. The `sample-` files are placeholders.
+
+## JLPT bank
+
+`jlpt/items/*.json`: JSON arrays of original items for the adaptive JLPT test and the drills
+(never copied or closely paraphrased from official or commercial questions):
+`{id, level: N5|N4|N3, type, b, stem?, target?, sentence?, passage?, question?, options: [{t, ok?}] x4,
+explanation_fr, explanation_en, word?}`. Types: `kanji_reading`, `orthography`, `context`, `paraphrase`
+(vocabulary), `grammar_form`, `sentence_order` (grammar), `reading_short` (reading). `b` is the Rasch
+difficulty, within 0.5 of the seed of its level and type (`app/content/jlpt.py`, `seed_b`). Rules checked by
+`app/content/jlpt.py`: unique ids, four distinct options and exactly one `ok`, `target` once in `stem`, kanji
+reading targets with kanji and kana options, orthography targets in kana and options in kanji or katakana,
+one `（　）` in gap sentences, sentence order stems with three `＿＿` and one `＿★＿` whose pieces rebuild
+`sentence` with the `ok` piece in the star slot, `word` an existing word slug, no em dash.
+`jlpt/listening/*.json`: listening scripts waiting for audio (`tools/voice/prompt-jlpt.md`).
+The sync validates both; the app reads the bank from the files.
