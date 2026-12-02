@@ -354,6 +354,7 @@ export default {
   'profile.pickUnlocked': 'Choisis ce qui est débloqué pour enregistrer.',
   'profile.lockedSave': "Ce choix n'est pas encore débloqué.",
   'profile.badNickname': "Ce pseudo n'est pas valable (1 à 40 caractères).",
+  'profile.nicknameAt': "Pas de @ dans un pseudo : les autres le prendraient pour une adresse e-mail.",
   'profile.language': 'Langue / Language',
   'profile.languageDevice': 'Appareil',
   'profile.languageFr': 'Français',

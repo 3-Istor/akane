@@ -1,8 +1,9 @@
 """The village, la place and the idea box. Every route needs a signed-in user; admin-only
 actions check ADMIN_USER_IDS (services/events.is_admin)."""
 from datetime import datetime
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -19,6 +20,10 @@ from app.services.events import is_admin
 from app.services.language import get_lang
 
 router = APIRouter(prefix="/api", tags=["village"])
+
+# Ids fit a PostgreSQL integer: a larger one is a 422, not a database error.
+ID_MAX = 2**31 - 1
+Id = Annotated[int, Path(ge=1, le=ID_MAX)]
 
 
 def _http(error: Exception) -> HTTPException:
@@ -44,7 +49,7 @@ def get_village(user: User = Depends(current_user), db: Session = Depends(get_db
 
 
 @router.get("/village/{user_id}", response_model=VillagerOut)
-def get_villager(user_id: int, user: User = Depends(current_user), db: Session = Depends(get_db),
+def get_villager(user_id: Id, user: User = Depends(current_user), db: Session = Depends(get_db),
                  lang: str = Depends(get_lang)):
     try:
         return service.villager(db, user, user_id, lang)
@@ -66,7 +71,7 @@ def post_reaction(body: ReactionIn, user: User = Depends(current_user), db: Sess
 
 
 @router.get("/place", response_model=PlaceOut)
-def get_place(after: int = Query(0, ge=0), since: datetime | None = None, user: User = Depends(current_user),
+def get_place(after: int = Query(0, ge=0, le=ID_MAX), since: datetime | None = None, user: User = Depends(current_user),
               db: Session = Depends(get_db), now: datetime = Depends(get_now)):
     return place.read(db, user, is_admin(user), now, after, since)
 
@@ -81,7 +86,7 @@ def post_message(body: MessageIn, user: User = Depends(current_user), db: Sessio
 
 
 @router.delete("/place/{message_id}", status_code=204)
-def delete_message(message_id: int, user: User = Depends(current_user), db: Session = Depends(get_db),
+def delete_message(message_id: Id, user: User = Depends(current_user), db: Session = Depends(get_db),
                    now: datetime = Depends(get_now)):
     try:
         place.remove(db, user, message_id, now, is_admin(user))
@@ -109,7 +114,7 @@ def post_idea(body: IdeaIn, user: User = Depends(current_user), db: Session = De
 
 
 @router.put("/ideas/{idea_id}/vote", response_model=IdeaOut)
-def put_vote(idea_id: int, user: User = Depends(current_user), db: Session = Depends(get_db),
+def put_vote(idea_id: Id, user: User = Depends(current_user), db: Session = Depends(get_db),
              now: datetime = Depends(get_now)):
     try:
         return ideas.vote(db, user, idea_id, True, now, is_admin(user))
@@ -118,7 +123,7 @@ def put_vote(idea_id: int, user: User = Depends(current_user), db: Session = Dep
 
 
 @router.delete("/ideas/{idea_id}/vote", response_model=IdeaOut)
-def delete_vote(idea_id: int, user: User = Depends(current_user), db: Session = Depends(get_db),
+def delete_vote(idea_id: Id, user: User = Depends(current_user), db: Session = Depends(get_db),
                 now: datetime = Depends(get_now)):
     try:
         return ideas.vote(db, user, idea_id, False, now, is_admin(user))
@@ -127,7 +132,7 @@ def delete_vote(idea_id: int, user: User = Depends(current_user), db: Session = 
 
 
 @router.patch("/ideas/{idea_id}", response_model=IdeaOut)
-def patch_idea(idea_id: int, body: IdeaStatusIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+def patch_idea(idea_id: Id, body: IdeaStatusIn, user: User = Depends(current_user), db: Session = Depends(get_db),
                now: datetime = Depends(get_now)):
     if not is_admin(user):
         raise HTTPException(status_code=403, detail="Admin only")
@@ -138,7 +143,7 @@ def patch_idea(idea_id: int, body: IdeaStatusIn, user: User = Depends(current_us
 
 
 @router.delete("/ideas/{idea_id}", status_code=204)
-def delete_idea(idea_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def delete_idea(idea_id: Id, user: User = Depends(current_user), db: Session = Depends(get_db)):
     try:
         ideas.remove(db, user, idea_id, is_admin(user))
     except ERRORS as e:

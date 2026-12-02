@@ -332,3 +332,58 @@ def test_sticker_catalogue():
 def test_usage_events_of_the_village_are_accepted(client, db, three):
     r = client.post("/api/events", json={"events": [{"name": n} for n in ("place_post", "village_react", "idea_post")]})
     assert r.status_code == 204
+
+
+# ---------------------------------------------------------------- review: access, input bounds, names
+
+
+@pytest.mark.parametrize("method,url", [
+    ("get", "/api/village/1"), ("post", "/api/village/reactions"), ("delete", "/api/place/1"),
+    ("get", "/api/ideas"), ("post", "/api/ideas"), ("put", "/api/ideas/1/vote"), ("delete", "/api/ideas/1/vote"),
+    ("patch", "/api/ideas/1"), ("delete", "/api/ideas/1"),
+])
+def test_every_village_route_needs_a_signed_in_user(client, method, url):
+    kwargs = {"json": {}} if method in ("post", "patch") else {}
+    assert getattr(client, method)(url, **kwargs).status_code == 401
+
+
+def test_odd_ids_and_targets_are_refused_not_crashed(client, db, three):
+    for target in ("story:²", "story:٣", "story:99999999999", "story:-1", "story:"):
+        assert client.post("/api/village/reactions", json={"target": target, "reaction": "sugoi"}).status_code == 422
+    assert client.get("/api/village/2147483648").status_code == 422
+    assert client.get("/api/village/0").status_code == 422
+    assert client.delete("/api/place/2147483648").status_code == 422
+    assert client.put("/api/ideas/2147483648/vote").status_code == 422
+    assert client.get("/api/place", params={"after": 2**31}).status_code == 422
+
+
+def test_a_deletion_just_before_the_cursor_is_still_seen(client, db, three):
+    first = client.post("/api/place", json={"body": "un"}).json()
+    client.delete(f"/api/place/{first['id']}")  # deleted at NOW by a pod whose clock lags a little
+    cursor = (NOW + timedelta(seconds=2)).isoformat()
+    page = client.get("/api/place", params={"after": first["id"], "since": cursor}).json()
+    assert page["deleted"] == [first["id"]]
+
+
+def test_html_and_bidi_in_a_message_stay_inert_text(client, db, three):
+    r = client.post("/api/place", json={"body": "<img src=x onerror=alert(1)>‮\x07ok"})
+    assert r.status_code == 201
+    assert r.json()["body"] == "<img src=x onerror=alert(1)>ok"  # stored as text, React shows it as text
+
+
+def test_nickname_is_sanitized_and_never_an_address(client, db, three):
+    base = {"character": "kon", "bandana": "vermillon", "accessory": None, "background": "sanctuaire"}
+    assert client.put("/api/profile", json={**base, "nickname": "ana@corp.fr"}).status_code == 422
+    r = client.put("/api/profile", json={**base, "nickname": " A‮na\n\tla\x00 fourmi "})
+    assert r.status_code == 200
+    assert r.json()["nickname"] == "Ana la fourmi"
+    assert client.put("/api/profile", json={**base, "nickname": "‮⁦"}).status_code == 422
+
+
+def test_a_stored_nickname_that_looks_like_an_address_is_not_shown(client, db, three):
+    db.add(Profile(user_id=three["leo"].id, nickname="leo@corp.fr"))
+    db.commit()
+    body = client.get("/api/village").json()
+    leo = next(x for x in body["learners"] if x["id"] == three["leo"].id)
+    assert leo["name"] == "Léo"
+    assert "corp.fr" not in str(body)

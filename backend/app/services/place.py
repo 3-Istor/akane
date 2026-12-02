@@ -4,7 +4,6 @@ Nothing is kept in memory: the rate limit counts rows, and a poll says which
 messages are new (ids after the last one seen) and which were deleted since the
 previous poll (its cursor), so any pod can answer and nights asleep change nothing.
 """
-import re
 from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
@@ -13,22 +12,15 @@ from sqlalchemy.orm import Session
 from app.models import Message, User
 from app.schemas.village import MESSAGE_MAX, MessageOut, PlaceOut, PersonOut
 from app.services import srs, stickers
+from app.services.text import clean
 from app.services.village import Forbidden, Invalid, NotFound, RateLimited, people
 
 PAGE = 50  # the latest messages a first load shows
 POLL_MAX = 100
+CURSOR_OVERLAP = timedelta(seconds=30)
 # Per user: at most 6 messages a minute and 200 a day.
 LIMITS = [(timedelta(minutes=1), 6), (timedelta(days=1), 200)]
 
-# Control characters other than the line feed and the tab; also the bidi overrides.
-_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f‪-‮⁦-⁩]")
-
-
-def clean(text: str) -> str:
-    """Plain text as it is stored: no control characters, at most one blank line in a row, trimmed."""
-    text = _CONTROL.sub("", (text or "").replace("\r\n", "\n").replace("\r", "\n"))
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
 
 
 def _out(m: Message, author: PersonOut, viewer: User, admin: bool) -> MessageOut:
@@ -51,7 +43,10 @@ def read(db: Session, viewer: User, admin: bool, now: datetime, after: int = 0,
         rows = list(reversed(db.scalars(live.order_by(Message.id.desc()).limit(PAGE)).all()))
     deleted = []
     if since is not None:
-        deleted = list(db.scalars(select(Message.id).where(Message.deleted_at >= since).order_by(Message.id)))
+        # A little overlap: a pod's clock may lag behind the one that gave the cursor. Seeing a
+        # deletion twice changes nothing in the browser.
+        deleted = list(db.scalars(select(Message.id).where(Message.deleted_at >= since - CURSOR_OVERLAP)
+                                  .order_by(Message.id)))
     return PlaceOut(messages=_outs(db, rows, viewer, admin), deleted=deleted, cursor=now)
 
 

@@ -5,9 +5,10 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Card, DayLog, Event, ReviewLog, User
+from app.models import Card, DayLog, Event, Profile, ReviewLog, User
 from app.schemas.events import FLAGS, RETENTION_DAYS
 from app.services import days
+from app.services.text import one_line, without_address
 
 _PURGE_EVERY = timedelta(hours=1)
 _last_purge: datetime | None = None  # per process; pods are stateless, so a restart purges again
@@ -16,6 +17,12 @@ _last_purge: datetime | None = None  # per process; pods are stateless, so a res
 def is_admin(user: User) -> bool:
     ids = {part.strip() for part in get_settings().admin_user_ids.split(",")}
     return str(user.id) in ids
+
+
+def admin_name(user: User, nickname: str | None) -> str:
+    """The name the usage dashboard shows: the profile nickname, else the account name with anything
+    from an "@" on removed, so that no e-mail address is shown (else "#<id>")."""
+    return one_line(nickname) or without_address(user.display_name) or f"#{user.id}"
 
 
 def flags_of(user: User) -> dict[str, bool]:
@@ -55,6 +62,7 @@ def usage(db: Session, now: datetime, period: int) -> dict:
     since = now - timedelta(days=period)
     first_day = days.today(since)
     users = db.scalars(select(User).order_by(User.id)).all()
+    nicknames = dict(db.execute(select(Profile.user_id, Profile.nickname)).all())
 
     active: dict[int, set] = {}
     for uid, day in db.execute(select(DayLog.user_id, DayLog.day).where(DayLog.day >= first_day)):
@@ -99,7 +107,7 @@ def usage(db: Session, now: datetime, period: int) -> dict:
         out.append(
             {
                 "id": u.id,
-                "name": u.display_name,
+                "name": admin_name(u, nicknames.get(u.id)),
                 "active_days": len(active.get(u.id, ())),
                 "reviews": len(reviews.get(u.id, ())),
                 "retention": sum(1 for r in mine if r >= 2) / len(mine) if mine else None,

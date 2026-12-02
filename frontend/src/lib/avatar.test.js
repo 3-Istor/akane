@@ -171,5 +171,7 @@ describe('profileSaveError', () => {
     expect(profileSaveError('Unknown character: godzilla')).toBe("Ce choix n'est pas encore débloqué.")
     expect(profileSaveError([{ loc: ['body', 'nickname'], msg: 'too long' }])).toBe("Ce pseudo n'est pas valable (1 à 40 caractères).")
     expect(profileSaveError('Nickname must be 1 to 40 characters')).toBe("Ce pseudo n'est pas valable (1 à 40 caractères).")
+    expect(profileSaveError([{ loc: ['body', 'nickname'], msg: 'Value error, nickname cannot hold an @: others would read it as an e-mail address' }]))
+      .toBe('Pas de @ dans un pseudo : les autres le prendraient pour une adresse e-mail.')
   })
 })

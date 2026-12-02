@@ -5,6 +5,7 @@ day_logs), never stored twice. What others may see of a learner: public name,
 avatar, arrival date, counts of sessions, stories read and words retained, seals
 earned and companions met. Never their mistakes, reviews, retention or lookups.
 """
+import re
 from datetime import datetime, timedelta
 
 from sqlalchemy import delete, func, select
@@ -18,6 +19,7 @@ from app.schemas.village import (
 )
 from app.services import achievements, cosmetics, language, srs, stickers
 from app.services import session as learning
+from app.services.text import one_line
 
 ACTIVITY_DAYS = 30
 ACTIVITY_MAX = 40
@@ -52,9 +54,10 @@ class RateLimited(Exception):
 def public_name(user: User, profile: Profile | None) -> str | None:
     """The chosen nickname, else the account's first name; never something that looks like an
     e-mail address (None: the browser shows a neutral name)."""
-    if profile is not None and profile.nickname:
-        return profile.nickname
-    name = (user.display_name or "").strip()
+    nickname = one_line(profile.nickname if profile is not None else None)
+    if nickname and "@" not in nickname:
+        return nickname
+    name = one_line(user.display_name)
     return name if name and "@" not in name else None
 
 
@@ -193,7 +196,7 @@ def villager(db: Session, viewer: User, user_id: int, lang: str) -> VillagerOut:
 
 def _owner(db: Session, target: str) -> int:
     kind, _, raw = target.partition(":")
-    if kind not in KINDS or not raw.isdigit():
+    if kind not in KINDS or not re.fullmatch(r"[0-9]{1,9}", raw):
         raise Invalid(f"Unknown target: {target}")
     row = db.get(KINDS[kind], int(raw))
     if row is None:

@@ -353,6 +353,7 @@ export default {
   'profile.pickUnlocked': 'Pick unlocked items to save.',
   'profile.lockedSave': "That choice isn't unlocked yet.",
   'profile.badNickname': "That name won't work (1 to 40 characters).",
+  'profile.nicknameAt': "No @ in a name: others would take it for an e-mail address.",
   'profile.language': 'Langue / Language',
   'profile.languageDevice': 'Device',
   'profile.languageFr': 'Français',

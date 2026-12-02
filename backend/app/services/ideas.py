@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.models import Idea, IdeaVote, User
 from app.schemas.village import IDEA_MAX, IdeaIn, IdeaOut
 from app.services import srs
-from app.services.place import clean
+from app.services.text import clean
 from app.services.village import Forbidden, Invalid, NotFound, RateLimited, people
 
 PER_DAY = 10

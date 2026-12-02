@@ -249,3 +249,25 @@ def test_admin_usage_aggregates(client, db):
     assert by_id[2]["retained_words"] == 0
     assert by_id[2]["events"] == {"audio_play": 1, "lab_vote:golden": 1}
     assert body["votes"] == {"golden": {"like": 1, "bof": 1}, "hint": {"like": 1, "bof": 0}}
+
+
+def test_admin_usage_never_shows_an_email_address(client, db):
+    from app.models import Profile
+
+    sign_in(client, "u1")  # the admin, display name "u1"
+    sign_in(client, "brian.martin@corp.fr")
+    sign_in(client, "kenji@corp.fr")
+    db.add(Profile(user_id=3, nickname="Kenji"))
+    db.commit()
+    sign_in(client, "u1")
+
+    names = {u["id"]: u["name"] for u in client.get("/api/admin/usage").json()["users"]}
+    assert names == {1: "u1", 2: "brian.martin", 3: "Kenji"}
+    assert not any("@" in n for n in names.values())
+
+
+def test_admin_name_falls_back_to_the_id():
+    from app.services.events import admin_name
+
+    assert admin_name(User(id=9, display_name="@corp.fr"), None) == "#9"
+    assert admin_name(User(id=9, display_name="a@b"), "  Bri‮  ") == "Bri"
