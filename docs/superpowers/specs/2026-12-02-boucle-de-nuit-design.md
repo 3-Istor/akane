@@ -44,7 +44,7 @@ L'agent ne choisit que parmi ce qu'Akane fait déjà et dont la preuve est dans 
 
 ## 6. Coût
 
-Estimation par plan enregistrée (`night_plans.est_tokens`) : taille du résumé plus taille du plan plus 900 tokens de part fixe (consigne et schémas répartis, appels). Visible par apprenant dans le tableau de bord. Ordre de grandeur : 3 000 à 4 000 tokens par apprenant et par nuit ; 5 apprenants, environ 20 000 tokens par nuit, loin du budget suggéré de 200 000 par jour.
+Estimation par plan enregistrée (`night_plans.est_tokens`) : trois fois (résumé + plan), car l'agent renvoie tout son contexte à chaque étape et un résumé reste dans le contexte des étapes suivantes, plus 1 500 tokens de part fixe (consigne et schémas des outils renvoyés à chaque étape). Visible par apprenant dans le tableau de bord, et le total des apprenants cochés. Ordre de grandeur : 3 000 à 4 000 tokens par apprenant et par nuit ; le contexte grandit avec le nombre d'apprenants, donc pour 5 apprenants compter 20 000 à 40 000 tokens par nuit, loin du budget suggéré de 200 000 par jour. Le vrai compte est celui de la passerelle (CMP, usage IA du projet).
 
 ## 7. Migration
 

@@ -47,7 +47,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [x] Expédition survie, en test : kit de 85 mots (`backend/content/packs/survie.json`, items `pack`), première nuit de 15 mots en cinq jours, carnet de bord privé (`#/survie`, table `expedition_logs`), mode d'emploi pour passer le jeu en 日本語
 - [ ] Expédition survie, suite : l'histoire « la nuit de Kon dans la grotte » avec les mots du kit, variante Pokémon en kana, audio des mots du kit
 - [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
-- [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)
+- [x] Boucle IA de nuit pour les seuls apprenants choisis par un admin, en test (`night_plan`) : agent CNP Claude Haiku à 00:20, trois outils MCP servis par le backend (port 8001), plan validé par apprenant et par jour, carte « Kon a préparé ta séance » sur l'accueil, cases à cocher et estimation de tokens dans le tableau de bord (`docs/superpowers/specs/2026-12-02-boucle-de-nuit-design.md`, `docs/runbooks/boucle-de-nuit.md`, décision 0006)
+- [ ] Boucle de nuit, suite : activer l'IA du projet et créer l'agent dans le CMP (runbook), confirmer le client `azp` de l'agent, lire après deux semaines combien de plans sont suivis
 
 ## Tranche 2 : voix
 
@@ -58,7 +59,7 @@ Prochaines étapes, dans l'ordre de la sélection :
 
 ## Tranche 3 : boucle de nuit
 
-- [ ] Session Claude planifiée : lit les stats, prépare l'histoire et les mots du lendemain, met en ligne
+- [x] Session Claude planifiée : lit les stats et prépare la séance du lendemain (la boucle de nuit, en test ; les histoires restent écrites hors ligne)
 - [ ] Histoires tissées depuis la file FSRS, avec vérificateur de vocabulaire sans IA (recherche 5, idée 7)
 - [ ] Tableau de bord honnête : mots solides, rétention réelle, couverture de texte (recherche 7, idée 19)
 - [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3) ; le quiz est en test au Labo, à écrire aussi pour les histoires de la nuit

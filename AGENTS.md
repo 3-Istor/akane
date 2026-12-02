@@ -10,7 +10,21 @@ same keys, `t(key, vars)`), and the API answers in the language of the request (
 language.
 
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
-`backend/content/`), and has no streak, no points and no leaderboard. Japanese audio (one VOICEVOX voice,
+`backend/content/`), and has no streak, no points and no leaderboard. The single, explicit exception is la boucle
+de nuit (decision `docs/decisions/0006-boucle-de-nuit.md`): a CNP-hosted agent (`deploy/values-akane-nuit.yaml`,
+Claude Haiku, 00:20 Europe/Paris) prepares the next session of the learners an admin ticked, never inside a user
+request. The backend only serves it three MCP tools (`backend/app/mcp_server.py`, official `mcp` SDK, streamable
+HTTP on port 8001 path `/mcp`, started next to the API by `python -m app.serve` when `MCP_ENABLED`; never behind the
+public nginx): `list_learners`, `get_learner_digest` (aggregated numbers and content ids only, never names or text a
+user wrote) and `save_plan` (strict Pydantic `PlanIn`, checked against the content and the learner's cards, one per
+learner and Paris day, table `night_plans`). Callers carry a Keycloak token of realm `3istor` (`MCP_ISSUER`) with
+`project` = `MCP_PROJECT`; writing also needs `azp` = `MCP_WRITE_AZP` (empty: nobody writes). Admins tick learners
+(`users.ai_plan`) in the Labo dashboard (`GET /api/admin/night`, `PUT /api/admin/night/{id}`, with estimated tokens
+from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api/night-plan` gives Home its card
+"Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
+and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
+tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
+`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session

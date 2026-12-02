@@ -19,3 +19,4 @@ L'appli en production n'appelle aucun modèle d'IA. Le contenu est préparé hor
 - Pas de clé d'API dans la configuration de l'appli.
 - Les histoires adaptées à la file de révision (voir la feuille de route) seront produites par un script hors ligne avec un vérificateur, pas par l'appli.
 - Les lectures du contenu sont contrôlées hors ligne contre JMdict (`scripts/check_readings.py`).
+- Exception unique, hors de toute requête : la boucle de nuit (voir 0006).

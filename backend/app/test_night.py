@@ -127,7 +127,7 @@ def test_admin_sees_token_estimate_and_rationale_from_stored_runs(client, db, wo
     aiko = client.get("/api/admin/night").json()["users"][1]
     assert aiko["plans"] == 1 and aiko["last_day"] == "2026-12-03"
     assert aiko["last_rationale"] == "Two confusions, long vowels at 62 %."
-    assert night.OVERHEAD_TOKENS < aiko["avg_tokens"] < 2500
+    assert night.OVERHEAD_TOKENS < aiko["avg_tokens"] < 6000
 
 
 # ------------------------------------------------------------------ the learner
@@ -381,6 +381,12 @@ def test_messages_are_plain_text(world):
     assert plan.message_fr == "Bravo, va voir ou ici et !"
     assert "—" not in plan.message_fr and "<" not in plan.message_fr and "http" not in plan.message_fr
     assert plan.message_en == "Line break and done"
+
+
+def test_plain_keeps_comparisons_and_never_rebuilds_a_tag():
+    assert plain("stabilité < 5 j, rétention > 80 %") == "stabilité ‹ 5 j, rétention › 80 %"
+    assert "<" not in plain("<scr<b>ipt>alert(1)</scr</b>ipt>")
+    assert plain("fin <img src=x onerror=alert(1)") == "fin"
 
 
 def test_plain_keeps_japanese_and_punctuation():

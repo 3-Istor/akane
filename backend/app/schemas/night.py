@@ -23,7 +23,7 @@ BLOCK = re.compile(
 
 # Markup and addresses never reach a learner's screen: tags, links in any common form, bare domains.
 _BLOCK_TAG = re.compile(r"(?is)<(script|style)\b.*?(</\1\s*>|$)")
-_TAG = re.compile(r"<[^>]*>?")
+_TAG = re.compile(r"</?[a-zA-Z!?][^<>]*(?:>|$)")
 _MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(
     r"(?i)(?:\b(?:https?|ftp|javascript|data|mailto|file):\S*"
@@ -37,9 +37,12 @@ def plain(text: str) -> str:
     """Plain text for a learner: no tags, links or addresses, no control characters, no em dash, one line."""
     text = _MD_LINK.sub(r"\1", text or "")
     text = _BLOCK_TAG.sub(" ", text)
-    text = _TAG.sub(" ", text)
+    previous = None
+    while previous != text:  # "<scr<b>ipt>" must not grow back into a tag
+        previous, text = text, _TAG.sub(" ", text)
     text = _URL.sub(" ", text)
-    text = text.replace("<", " ").replace(">", " ").replace("—", ", ").replace("`", "")
+    # A lone < or > stays readable ("stabilité < 5 j") without ever reading as markup.
+    text = text.replace("<", "‹").replace(">", "›").replace("—", ", ").replace("`", "")
     text = " ".join(CONTROL.sub("", text).split())
     text = _SPACE_BEFORE_PUNCT.sub(r"\1", text)
     return re.sub(r"(,\s*){2,}", ", ", text).strip(" ,")

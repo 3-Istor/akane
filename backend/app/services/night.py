@@ -28,7 +28,11 @@ WINDOW_DAYS = 14
 CONFUSION_DAYS = 30
 EVENING_HOUR = 18  # from 18:00 Paris a plan is for the next day
 REVIEW_STATE = 2  # fsrs.State.Review
-OVERHEAD_TOKENS = 900  # per learner: share of the instructions and tool schemas, and the calls themselves
+# The agent resends its whole context at each step: the instructions and tool schemas at each of a learner's
+# steps, and a digest stays in the context of the steps after it. Per learner, roughly:
+# CONTEXT_FACTOR x (digest + plan) + OVERHEAD_TOKENS. An estimate for the admin, not a bill.
+CONTEXT_FACTOR = 3
+OVERHEAD_TOKENS = 1500
 DEFAULT_TOKENS = 3500  # a chosen learner with no stored run yet
 ADMIN_DAYS = 30
 # Kana a learner typed, shown to the agent only when it is nothing but kana (never free text).
@@ -322,7 +326,7 @@ def save_plan(db: Session, user_id: int, plan: PlanIn, now: datetime) -> dict:
     _check_against_content(db, user, plan)
     day = plan_day(now)
     fields = plan.model_dump()
-    est = (estimate_tokens(compact(build_digest(db, user, now))) + estimate_tokens(compact(fields))
+    est = (CONTEXT_FACTOR * (estimate_tokens(compact(build_digest(db, user, now))) + estimate_tokens(compact(fields)))
            + OVERHEAD_TOKENS)
     row = db.scalar(select(NightPlan).where(NightPlan.user_id == user.id, NightPlan.day == day))
     if row is None:
