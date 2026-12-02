@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Card, Item, Story, StoryRead, User
 from app.schemas.learning import FinishOut, PlacementItemOut, StoryFull, StoryListItem
-from app.services import achievements, days, srs
+from app.services import achievements, days, reading_aids, srs
 from app.services.language import FR, pick, segments as localized_segments
 
 PLACEMENT_SIZE = 50
@@ -112,6 +112,10 @@ def get_story(db: Session, user: User, slug: str, lang: str = FR) -> StoryFull |
         translation_fr=pick(s.translation_fr, s.translation_en, lang),
         word_slugs=s.word_slugs,
         read=s.id in _read_ids(db, user),
+        fade=reading_aids.fade(db, user, s),
+        pretest=reading_aids.pretest(db, user, s, lang),
+        quiz=reading_aids.quiz(user, s, lang),
+        mystery=reading_aids.mystery(user, s, lang),
     )
 
 
