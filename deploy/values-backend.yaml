@@ -85,3 +85,7 @@ offhours:
   sleepAt: "0 1 * * *"
   wakeAt: "0 6 * * *"
   timezone: "Europe/Paris"
+# Who sees the usage dashboard in the Labo (users.id, comma-separated). Not a secret.
+env:
+- name: ADMIN_USER_IDS
+  value: "1"
