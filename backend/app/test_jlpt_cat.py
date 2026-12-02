@@ -168,3 +168,17 @@ def test_a_section_with_too_few_answers_has_no_result():
 
 def test_drill_target_aims_at_about_seventy_percent():
     assert cat.p_correct(0.0, cat.drill_target(0.0)) == pytest.approx(0.7, abs=0.01)
+
+
+def test_the_status_words_never_contradict_the_range():
+    rng = random.Random(3)
+    bs = [-2.5 + 0.2 * i for i in range(20)]
+    for _ in range(60):
+        pairs = [(b, rng.random() < cat.p_correct(rng.uniform(-3, 1.5), b)) for b in rng.sample(bs, 12)]
+        s = cat.summarize(pairs)
+        order = cat.BANDS
+        for level, info in s["levels"].items():
+            if info["status"] == "solid":
+                assert order.index(s["low"]) >= order.index(level), (s, level)
+            if info["status"] == "not_yet":
+                assert order.index(s["high"]) < order.index(level), (s, level)

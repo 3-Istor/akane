@@ -50,8 +50,8 @@ devinette sur 4 choix, c'est une limite connue). Pas de correction pendant le te
 montrées à la fin, item par item.
 
 **Résultat honnête.** Seuil d'un niveau L = sa difficulté de départ (50 % de réussite attendue sur les items de L).
-Pour N5, N4 et N3 : probabilité a posteriori d'être au-dessus du seuil. 80 % ou plus : « solide » ; 20 % ou moins :
-« pas encore » ; entre les deux : « en cours ». Résumé : « N5 solide, N4 en cours ». Fourchette : niveau atteint aux
+Pour N5, N4 et N3 : probabilité a posteriori d'être au-dessus du seuil. 95 % ou plus : « solide » ; 5 % ou moins :
+« pas encore » ; entre les deux : « en cours ». Ces seuils correspondent aux bords de la fourchette à 90 % : les mots ne contredisent jamais la fourchette (un premier essai à 80 % disait « N4 solide » avec une fourchette « de N5 à N4 »). Résumé : « N5 solide, N4 en cours ». Fourchette : niveau atteint aux
 deux bouts de l'intervalle à 90 % (« entre N5 et N4 »). Par section : même calcul sur les seules réponses de la
 section, montré seulement à partir de 4 réponses. N2 : jamais estimé (la banque s'arrête à N3, « au-delà de ce que le
 test mesure »). Jamais de score sur 180, jamais « tu aurais réussi ». L'écran dit ce que le test ne mesure pas.

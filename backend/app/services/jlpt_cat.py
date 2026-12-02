@@ -25,8 +25,10 @@ MIN_SECTION_ITEMS = 4
 CUTS = {"N5": -2.0, "N4": -0.7, "N3": 0.7}
 CEILING = 2.0  # N2: the bank stops at N3, so it is never estimated
 BANDS = ("pre_n5", "N5", "N4", "N3")
-SOLID_P = 0.8
-NOT_YET_P = 0.2
+# Matched to the 90 % range shown: "solid" only when the whole range is above the cut,
+# "not yet" when it is all below; otherwise "in progress". So the words never contradict the range.
+SOLID_P = 0.95
+NOT_YET_P = 0.05
 Z90 = 1.645
 DRILL_SUCCESS = 0.7
 
