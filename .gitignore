@@ -30,3 +30,7 @@ Thumbs.db
 backend/app.db
 frontend/node_modules/
 frontend/package-lock.json
+
+# Symlinks to shared dependency folders in git worktrees
+/frontend/node_modules
+/backend/.venv
