@@ -2,6 +2,7 @@
   "slug": "premiere-visite-au-sanctuaire",
   "title_jp": "初詣",
   "title_fr": "La première visite au sanctuaire",
+  "title_en": "The First Shrine Visit of the Year",
   "theme": "culture",
   "level": 1,
   "sort_order": 19,
@@ -9,12 +10,14 @@
     {
       "t": "一月",
       "r": "いちがつ",
-      "g": "janvier"
+      "g": "janvier",
+      "ge": "January"
     },
     {
       "t": "一日",
       "r": "ついたち",
       "g": "le premier (du mois)",
+      "ge": "the first (of the month)",
       "s": "tsuitachi"
     },
     {
@@ -24,6 +27,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -39,12 +43,14 @@
       "t": "新しい",
       "r": "あたらしい",
       "g": "nouveau",
+      "ge": "new",
       "s": "atarashii"
     },
     {
       "t": "年",
       "r": "とし",
-      "g": "année"
+      "g": "année",
+      "ge": "year"
     },
     {
       "t": "に"
@@ -54,12 +60,14 @@
     },
     {
       "t": "はじめて",
-      "g": "pour la première fois"
+      "g": "pour la première fois",
+      "ge": "for the first time"
     },
     {
       "t": "神社",
       "r": "じんじゃ",
       "g": "sanctuaire shinto",
+      "ge": "Shinto shrine",
       "s": "jinja"
     },
     {
@@ -69,6 +77,7 @@
       "t": "行きます",
       "r": "いきます",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -76,7 +85,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -87,7 +97,8 @@
     {
       "t": "初詣",
       "r": "はつもうで",
-      "g": "première visite de l'année au sanctuaire"
+      "g": "première visite de l'année au sanctuaire",
+      "ge": "first shrine visit of the year"
     },
     {
       "t": "」"
@@ -103,7 +114,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "と"
@@ -111,6 +123,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -123,6 +136,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -132,6 +146,7 @@
       "t": "近く",
       "r": "ちかく",
       "g": "près",
+      "ge": "near",
       "s": "chikaku"
     },
     {
@@ -141,12 +156,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "稲荷神社",
       "r": "いなりじんじゃ",
-      "g": "sanctuaire d'Inari"
+      "g": "sanctuaire d'Inari",
+      "ge": "Inari shrine"
     },
     {
       "t": "へ"
@@ -155,6 +172,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -167,12 +185,14 @@
       "t": "赤い",
       "r": "あかい",
       "g": "rouge",
+      "ge": "red",
       "s": "akai"
     },
     {
       "t": "鳥居",
       "r": "とりい",
       "g": "portique de sanctuaire",
+      "ge": "shrine gate",
       "s": "torii"
     },
     {
@@ -181,11 +201,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -194,6 +216,7 @@
       "t": "寒い",
       "r": "さむい",
       "g": "froid",
+      "ge": "cold",
       "s": "samui"
     },
     {
@@ -209,6 +232,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -218,6 +242,7 @@
       "t": "多い",
       "r": "おおい",
       "g": "nombreux",
+      "ge": "many",
       "s": "ooi"
     },
     {
@@ -233,6 +258,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -242,6 +268,7 @@
       "t": "神様",
       "r": "かみさま",
       "g": "dieu, divinité",
+      "ge": "god, deity",
       "s": "kamisama"
     },
     {
@@ -250,14 +277,16 @@
     {
       "t": "お願い",
       "r": "おねがい",
-      "g": "prière, vœu"
+      "g": "prière, vœu",
+      "ge": "prayer, wish"
     },
     {
       "t": "を"
     },
     {
       "t": "しました",
-      "g": "faire"
+      "g": "faire",
+      "ge": "to do"
     },
     {
       "t": "。"
@@ -265,6 +294,7 @@
     {
       "t": "それから",
       "g": "ensuite",
+      "ge": "then",
       "s": "sorekara"
     },
     {
@@ -272,7 +302,8 @@
     },
     {
       "t": "おみくじ",
-      "g": "papier de bonne fortune"
+      "g": "papier de bonne fortune",
+      "ge": "fortune slip"
     },
     {
       "t": "を"
@@ -280,7 +311,8 @@
     {
       "t": "引きました",
       "r": "ひきました",
-      "g": "tirer"
+      "g": "tirer",
+      "ge": "to draw"
     },
     {
       "t": "。"
@@ -293,7 +325,8 @@
     },
     {
       "t": "やった",
-      "g": "youpi"
+      "g": "youpi",
+      "ge": "yay"
     },
     {
       "t": "！"
@@ -301,7 +334,8 @@
     {
       "t": "大吉",
       "r": "だいきち",
-      "g": "grande chance"
+      "g": "grande chance",
+      "ge": "great luck"
     },
     {
       "t": "だ"
@@ -318,6 +352,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -327,6 +362,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
@@ -339,6 +375,7 @@
       "t": "今年",
       "r": "ことし",
       "g": "cette année",
+      "ge": "this year",
       "s": "kotoshi"
     },
     {
@@ -350,12 +387,14 @@
     {
       "t": "いい",
       "g": "bon",
+      "ge": "good",
       "s": "ii"
     },
     {
       "t": "年",
       "r": "とし",
-      "g": "année"
+      "g": "année",
+      "ge": "year"
     },
     {
       "t": "だ"
@@ -376,6 +415,7 @@
       "t": "神社",
       "r": "じんじゃ",
       "g": "sanctuaire shinto",
+      "ge": "Shinto shrine",
       "s": "jinja"
     },
     {
@@ -385,6 +425,7 @@
       "t": "階段",
       "r": "かいだん",
       "g": "escalier, marches",
+      "ge": "stairs, steps",
       "s": "kaidan"
     },
     {
@@ -397,11 +438,13 @@
       "t": "赤い",
       "r": "あかい",
       "g": "roux",
+      "ge": "red (fur)",
       "s": "akai"
     },
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -411,6 +454,7 @@
       "t": "座っていました",
       "r": "すわっていました",
       "g": "être assis",
+      "ge": "to be sitting",
       "s": "suwaru"
     },
     {
@@ -422,6 +466,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -429,7 +474,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "を"
@@ -438,6 +484,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
+      "ge": "to look",
       "s": "miru"
     },
     {
@@ -448,7 +495,8 @@
     },
     {
       "t": "コン",
-      "g": "kon (cri du renard)"
+      "g": "kon (cri du renard)",
+      "ge": "kon (fox's cry)"
     },
     {
       "t": "！"
@@ -463,6 +511,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -478,6 +527,7 @@
       "t": "神様",
       "r": "かみさま",
       "g": "dieu, divinité",
+      "ge": "god, deity",
       "s": "kamisama"
     },
     {
@@ -486,7 +536,8 @@
     {
       "t": "お使い",
       "r": "おつかい",
-      "g": "messager"
+      "g": "messager",
+      "ge": "messenger"
     },
     {
       "t": "だ"
@@ -505,7 +556,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -513,6 +565,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -522,6 +575,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -532,11 +586,13 @@
     },
     {
       "t": "あけまして",
-      "g": "(nouvelle année) qui commence"
+      "g": "(nouvelle année) qui commence",
+      "ge": "(the new year) beginning"
     },
     {
       "t": "おめでとうございます",
       "g": "félicitations",
+      "ge": "congratulations",
       "s": "omedetougozaimasu"
     },
     {
@@ -547,6 +603,7 @@
     }
   ],
   "translation_fr": "C'est le matin du 1er janvier.\nAu début de la nouvelle année, on va au sanctuaire pour la première fois. C'est le « hatsumōde ».\nKen et sa grand-mère sont allés au petit sanctuaire d'Inari près de chez eux.\nIl y a beaucoup de portiques rouges. Il fait froid, mais il y a beaucoup de monde.\nTous les deux ont fait une prière aux dieux. Ensuite, ils ont tiré un omikuji.\n« Youpi ! Grande chance ! »\nGrand-mère a souri. « Cette année sera une bonne année. »\nSur les marches du sanctuaire, un renard roux était assis.\nLe renard a regardé Ken et a fait : « Kon ! »\n« C'est le messager du dieu, tu sais. »\nKen a dit au renard : « Bonne année ! »",
+  "translation_en": "It is the morning of January 1.\nIn the new year, people go to a shrine for the first time. This is called “hatsumode.”\nKen and his grandmother went to the small Inari shrine near their house.\nThere are a lot of red torii. It is cold, but there are many people.\nThe two of them made a wish to the gods. Then they drew omikuji.\n“Yay! Great luck!”\nGrandmother smiled. “This year will be a good year.”\nOn the shrine steps, a red fox was sitting.\nThe fox looked at Ken and said, “Kon!”\n“It's the gods' messenger, you know.”\nKen said to the fox, “Happy New Year!”",
   "word_slugs": [
     "tsuitachi",
     "asa",

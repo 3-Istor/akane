@@ -2,6 +2,7 @@
   "slug": "le-premier-matcha",
   "title_jp": "はじめての抹茶",
   "title_fr": "Le premier matcha",
+  "title_en": "My First Matcha",
   "theme": "thé",
   "level": 1,
   "sort_order": 13,
@@ -10,6 +11,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "午後",
       "r": "ごご",
       "g": "après-midi",
+      "ge": "afternoon",
       "s": "gogo"
     },
     {
@@ -26,14 +29,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "の"
@@ -42,6 +47,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -51,6 +57,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -61,7 +68,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -70,6 +78,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -78,7 +87,8 @@
     {
       "t": "大好き",
       "r": "だいすき",
-      "g": "adorer"
+      "g": "adorer",
+      "ge": "to love"
     },
     {
       "t": "です"
@@ -90,6 +100,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -97,7 +108,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "に"
@@ -106,6 +118,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -115,6 +128,7 @@
       "t": "教えます",
       "r": "おしえます",
       "g": "enseigner",
+      "ge": "to teach",
       "s": "oshieru"
     },
     {
@@ -128,7 +142,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -136,7 +151,8 @@
     {
       "t": "茶せん",
       "r": "ちゃせん",
-      "g": "fouet à thé (en bambou)"
+      "g": "fouet à thé (en bambou)",
+      "ge": "tea whisk (bamboo)"
     },
     {
       "t": "。"
@@ -145,6 +161,7 @@
       "t": "竹",
       "r": "たけ",
       "g": "bambou",
+      "ge": "bamboo",
       "s": "take"
     },
     {
@@ -154,6 +171,7 @@
       "t": "作る",
       "r": "つくる",
       "g": "fabriquer",
+      "ge": "to make",
       "s": "tsukuru"
     },
     {
@@ -170,7 +188,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -179,6 +198,7 @@
       "t": "茶碗",
       "r": "ちゃわん",
       "g": "bol",
+      "ge": "bowl",
       "s": "chawan"
     },
     {
@@ -188,6 +208,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -196,7 +217,8 @@
     {
       "t": "お湯",
       "r": "おゆ",
-      "g": "eau chaude"
+      "g": "eau chaude",
+      "ge": "hot water"
     },
     {
       "t": "を"
@@ -205,6 +227,7 @@
       "t": "入れました",
       "r": "いれました",
       "g": "mettre",
+      "ge": "to put",
       "s": "ireru"
     },
     {
@@ -213,6 +236,7 @@
     {
       "t": "そして",
       "g": "et puis",
+      "ge": "and then",
       "s": "soshite"
     },
     {
@@ -221,7 +245,8 @@
     {
       "t": "茶せん",
       "r": "ちゃせん",
-      "g": "fouet à thé (en bambou)"
+      "g": "fouet à thé (en bambou)",
+      "ge": "tea whisk (bamboo)"
     },
     {
       "t": "で"
@@ -230,12 +255,14 @@
       "t": "速く",
       "r": "はやく",
       "g": "vite",
+      "ge": "quickly",
       "s": "hayai"
     },
     {
       "t": "混ぜます",
       "r": "まぜます",
-      "g": "mélanger"
+      "g": "mélanger",
+      "ge": "to mix"
     },
     {
       "t": "。"
@@ -248,7 +275,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "も"
@@ -256,6 +284,7 @@
     {
       "t": "どうぞ",
       "g": "je t'en prie",
+      "ge": "here you go",
       "s": "douzo"
     },
     {
@@ -269,7 +298,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -278,6 +308,7 @@
       "t": "頑張りました",
       "r": "がんばりました",
       "g": "faire de son mieux",
+      "ge": "to do your best",
       "s": "ganbaru"
     },
     {
@@ -286,6 +317,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -295,6 +327,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -303,11 +336,13 @@
     {
       "t": "あまり",
       "g": "pas très",
+      "ge": "not very",
       "s": "amari"
     },
     {
       "t": "きれいじゃありません",
       "g": "ne pas être joli",
+      "ge": "to not be pretty",
       "s": "kirei"
     },
     {
@@ -318,7 +353,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -327,12 +363,14 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "飲みました",
       "r": "のみました",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -348,6 +386,7 @@
       "t": "苦い",
       "r": "にがい",
       "g": "amer",
+      "ge": "bitter",
       "s": "nigai"
     },
     {
@@ -361,7 +400,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -370,6 +410,7 @@
       "t": "笑って",
       "r": "わらって",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -379,12 +420,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "桜",
       "r": "さくら",
       "g": "cerisier en fleurs",
+      "ge": "cherry blossoms",
       "s": "sakura"
     },
     {
@@ -393,7 +436,8 @@
     {
       "t": "和菓子",
       "r": "わがし",
-      "g": "pâtisserie japonaise"
+      "g": "pâtisserie japonaise",
+      "ge": "Japanese sweet"
     },
     {
       "t": "を"
@@ -402,6 +446,7 @@
       "t": "出しました",
       "r": "だしました",
       "g": "sortir, servir",
+      "ge": "to take out, to serve",
       "s": "dasu"
     },
     {
@@ -415,7 +460,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "を"
@@ -424,6 +470,7 @@
       "t": "食べて",
       "r": "たべて",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -436,6 +483,7 @@
       "t": "飲んで",
       "r": "のんで",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -449,7 +497,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -457,7 +506,8 @@
     {
       "t": "和菓子",
       "r": "わがし",
-      "g": "pâtisserie japonaise"
+      "g": "pâtisserie japonaise",
+      "ge": "Japanese sweet"
     },
     {
       "t": "を"
@@ -466,6 +516,7 @@
       "t": "食べて",
       "r": "たべて",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -474,12 +525,14 @@
     {
       "t": "また",
       "g": "de nouveau",
+      "ge": "again",
       "s": "mata"
     },
     {
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -489,6 +542,7 @@
       "t": "飲みました",
       "r": "のみました",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -502,7 +556,8 @@
     },
     {
       "t": "あれ",
-      "g": "tiens"
+      "g": "tiens",
+      "ge": "huh"
     },
     {
       "t": "？"
@@ -510,6 +565,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -523,7 +579,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -532,6 +589,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -544,6 +602,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -552,7 +611,8 @@
     {
       "t": "和菓子",
       "r": "わがし",
-      "g": "pâtisserie japonaise"
+      "g": "pâtisserie japonaise",
+      "ge": "Japanese sweet"
     },
     {
       "t": "は"
@@ -560,12 +620,14 @@
     {
       "t": "いい",
       "g": "bon",
+      "ge": "good",
       "s": "ii"
     },
     {
       "t": "友達",
       "r": "ともだち",
       "g": "ami",
+      "ge": "friend",
       "s": "tomodachi"
     },
     {
@@ -582,6 +644,7 @@
     }
   ],
   "translation_fr": "Samedi après-midi, Ken est allé chez Yuki.\nYuki adore le thé. Aujourd'hui, elle apprend le matcha à Ken.\n« Ça, c'est un chasen, un fouet à thé. C'est fait en bambou. »\nYuki a mis du matcha et de l'eau chaude dans un bol. Puis elle mélange vite avec le fouet.\n« À toi, Ken. »\nKen a fait de son mieux. Mais son matcha n'est pas très joli.\nKen en a bu un peu.\n« C'est amer ! »\nYuki a ri et a sorti une petite pâtisserie japonaise en forme de fleur de cerisier.\n« Mange ça d'abord, et bois ensuite. »\nKen a mangé la pâtisserie et a bu de nouveau le matcha.\n« Tiens ? C'est bon ! »\nYuki a ri. « Le matcha et les pâtisseries japonaises sont de bons amis. »",
+  "translation_en": "On Saturday afternoon, Ken went to Yuki's house.\nYuki loves tea. Today she is teaching Ken about matcha.\n“This is a chasen, a tea whisk. It's made of bamboo.”\nYuki put matcha and hot water in a bowl. Then she whisks it quickly with the chasen.\n“Your turn, Ken.”\nKen did his best. But his matcha isn't very pretty.\nKen drank a little.\n“It's bitter!”\nYuki laughed and brought out a small Japanese sweet shaped like a cherry blossom.\n“Eat this first, then drink.”\nKen ate the sweet and drank the matcha again.\n“Huh? It's delicious!”\nYuki laughed. “Matcha and Japanese sweets are good friends.”",
   "word_slugs": [
     "doyoubi",
     "gogo",

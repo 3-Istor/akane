@@ -2,6 +2,7 @@
   "slug": "un-matin-a-tokyo",
   "title_jp": "東京の朝",
   "title_fr": "Un matin à Tokyo",
+  "title_en": "Morning in Tokyo",
   "theme": "quotidien",
   "level": 1,
   "sort_order": 3,
@@ -10,6 +11,7 @@
       "t": "月曜日",
       "r": "げつようび",
       "g": "lundi",
+      "ge": "Monday",
       "s": "getsuyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -28,6 +31,7 @@
       "t": "七時",
       "r": "しちじ",
       "g": "sept heures",
+      "ge": "seven o'clock",
       "s": "shichiji"
     },
     {
@@ -41,7 +45,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -50,6 +55,7 @@
       "t": "起きて",
       "r": "おきて",
       "g": "se lever",
+      "ge": "to get up",
       "s": "okiru"
     },
     {
@@ -58,12 +64,14 @@
     {
       "t": "すぐ",
       "g": "tout de suite",
+      "ge": "right away",
       "s": "sugu"
     },
     {
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -73,6 +81,7 @@
       "t": "出ます",
       "r": "でます",
       "g": "sortir, quitter",
+      "ge": "to leave",
       "s": "deru"
     },
     {
@@ -82,6 +91,7 @@
       "t": "朝ご飯",
       "r": "あさごはん",
       "g": "petit-déjeuner",
+      "ge": "breakfast",
       "s": "asagohan"
     },
     {
@@ -91,12 +101,14 @@
       "t": "食べる",
       "r": "たべる",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
       "t": "時間",
       "r": "じかん",
       "g": "temps",
+      "ge": "time",
       "s": "jikan"
     },
     {
@@ -104,7 +116,8 @@
     },
     {
       "t": "ありません",
-      "g": "ne pas avoir"
+      "g": "ne pas avoir",
+      "ge": "to not have"
     },
     {
       "t": "。"
@@ -116,6 +129,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -125,6 +139,7 @@
       "t": "前",
       "r": "まえ",
       "g": "devant",
+      "ge": "in front of",
       "s": "mae"
     },
     {
@@ -133,6 +148,7 @@
     {
       "t": "コンビニ",
       "g": "supérette",
+      "ge": "convenience store",
       "s": "konbini"
     },
     {
@@ -144,6 +160,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -153,6 +170,7 @@
       "t": "二つ",
       "r": "ふたつ",
       "g": "deux",
+      "ge": "two",
       "s": "futatsu"
     },
     {
@@ -162,6 +180,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -171,6 +190,7 @@
       "t": "買います",
       "r": "かいます",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -183,6 +203,7 @@
       "t": "電車",
       "r": "でんしゃ",
       "g": "train",
+      "ge": "train",
       "s": "densha"
     },
     {
@@ -191,12 +212,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "込んでいます",
       "r": "こんでいます",
-      "g": "être bondé"
+      "g": "être bondé",
+      "ge": "to be crowded"
     },
     {
       "t": "。"
@@ -205,6 +228,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -213,11 +237,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "います",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -235,6 +261,7 @@
       "t": "立って",
       "r": "たって",
       "g": "être debout",
+      "ge": "to stand",
       "s": "tatsu"
     },
     {
@@ -244,6 +271,7 @@
       "t": "窓",
       "r": "まど",
       "g": "fenêtre",
+      "ge": "window",
       "s": "mado"
     },
     {
@@ -252,7 +280,8 @@
     {
       "t": "東京",
       "r": "とうきょう",
-      "g": "Tokyo"
+      "g": "Tokyo",
+      "ge": "Tokyo"
     },
     {
       "t": "の"
@@ -261,6 +290,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "town",
       "s": "machi"
     },
     {
@@ -270,6 +300,7 @@
       "t": "見ます",
       "r": "みます",
       "g": "regarder",
+      "ge": "to look",
       "s": "miru"
     },
     {
@@ -279,6 +310,7 @@
       "t": "お腹",
       "r": "おなか",
       "g": "ventre",
+      "ge": "stomach",
       "s": "onaka"
     },
     {
@@ -287,7 +319,8 @@
     {
       "t": "鳴ります",
       "r": "なります",
-      "g": "gargouiller"
+      "g": "gargouiller",
+      "ge": "to growl"
     },
     {
       "t": "。"
@@ -299,6 +332,7 @@
       "t": "大学",
       "r": "だいがく",
       "g": "université",
+      "ge": "university",
       "s": "daigaku"
     },
     {
@@ -308,6 +342,7 @@
       "t": "近く",
       "r": "ちかく",
       "g": "près",
+      "ge": "near",
       "s": "chikaku"
     },
     {
@@ -317,6 +352,7 @@
       "t": "公園",
       "r": "こうえん",
       "g": "parc",
+      "ge": "park",
       "s": "kouen"
     },
     {
@@ -327,7 +363,8 @@
     },
     {
       "t": "ベンチ",
-      "g": "banc"
+      "g": "banc",
+      "ge": "bench"
     },
     {
       "t": "に"
@@ -336,6 +373,7 @@
       "t": "座ります",
       "r": "すわります",
       "g": "s'asseoir",
+      "ge": "to sit",
       "s": "suwaru"
     },
     {
@@ -343,12 +381,14 @@
     },
     {
       "t": "やっと",
-      "g": "enfin"
+      "g": "enfin",
+      "ge": "at last"
     },
     {
       "t": "朝ご飯",
       "r": "あさごはん",
       "g": "petit-déjeuner",
+      "ge": "breakfast",
       "s": "asagohan"
     },
     {
@@ -363,6 +403,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -372,12 +413,14 @@
       "t": "一つ",
       "r": "ひとつ",
       "g": "un",
+      "ge": "one",
       "s": "hitotsu"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -385,12 +428,14 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
@@ -399,6 +444,7 @@
       "t": "鳥",
       "r": "とり",
       "g": "oiseau",
+      "ge": "bird",
       "s": "tori"
     },
     {
@@ -408,6 +454,7 @@
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -420,6 +467,7 @@
       "t": "鳥",
       "r": "とり",
       "g": "oiseau",
+      "ge": "bird",
       "s": "tori"
     },
     {
@@ -434,6 +482,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -441,12 +490,14 @@
     },
     {
       "t": "じっと",
-      "g": "fixement"
+      "g": "fixement",
+      "ge": "intently"
     },
     {
       "t": "見ています",
       "r": "みています",
       "g": "regarder",
+      "ge": "to look",
       "s": "miru"
     },
     {
@@ -460,7 +511,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -469,6 +521,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
+      "ge": "me",
       "s": "boku"
     },
     {
@@ -478,6 +531,7 @@
       "t": "朝ご飯",
       "r": "あさごはん",
       "g": "petit-déjeuner",
+      "ge": "breakfast",
       "s": "asagohan"
     },
     {
@@ -505,6 +559,7 @@
       "t": "笑って",
       "r": "わらって",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -513,7 +568,8 @@
     {
       "t": "二つ目",
       "r": "ふたつめ",
-      "g": "le deuxième"
+      "g": "le deuxième",
+      "ge": "the second one"
     },
     {
       "t": "も"
@@ -521,12 +577,14 @@
     {
       "t": "すぐ",
       "g": "tout de suite",
+      "ge": "right away",
       "s": "sugu"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -534,6 +592,7 @@
     }
   ],
   "translation_fr": "C'est lundi matin, il est sept heures.\nKen se lève et quitte tout de suite la maison. Il n'a pas le temps de prendre son petit-déjeuner.\nAu konbini devant la gare, il achète deux onigiri et du thé.\nLe train est bondé. Il y a beaucoup de monde.\nKen, debout, regarde la ville de Tokyo par la fenêtre. Son ventre gargouille.\nDans un parc près de l'université, il s'assoit sur un banc. Enfin le petit-déjeuner.\nIl a mangé un onigiri. À ce moment-là, un oiseau est arrivé.\nL'oiseau fixe l'onigiri de Ken.\n« Ça, c'est mon petit-déjeuner. »\nKen a ri et a aussitôt mangé le deuxième.",
+  "translation_en": "It is Monday morning, seven o'clock.\nKen gets up and leaves the house right away. He has no time to eat breakfast.\nAt the convenience store in front of the station, he buys two onigiri and some tea.\nThe train is very crowded. There are a lot of people.\nStanding, Ken looks out the window at the city of Tokyo. His stomach growls.\nIn a park near the university, he sits down on a bench. Breakfast at last.\nHe ate one onigiri. Just then, a bird came.\nThe bird is staring at Ken's onigiri.\n“This is my breakfast, you know.”\nKen laughed and quickly ate the second one too.",
   "word_slugs": [
     "getsuyoubi",
     "asa",

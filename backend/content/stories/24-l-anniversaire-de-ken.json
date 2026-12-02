@@ -2,6 +2,7 @@
   "slug": "l-anniversaire-de-ken",
   "title_jp": "ケンの誕生日",
   "title_fr": "L'anniversaire de Ken",
+  "title_en": "Ken's Birthday",
   "theme": "quotidien",
   "level": 2,
   "sort_order": 24,
@@ -9,12 +10,14 @@
     {
       "t": "十月",
       "r": "じゅうがつ",
-      "g": "octobre"
+      "g": "octobre",
+      "ge": "October"
     },
     {
       "t": "二十日",
       "r": "はつか",
       "g": "le vingt (du mois)",
+      "ge": "the twentieth (of the month)",
       "s": "hatsuka"
     },
     {
@@ -25,7 +28,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -33,7 +37,8 @@
     {
       "t": "誕生日",
       "r": "たんじょうび",
-      "g": "anniversaire"
+      "g": "anniversaire",
+      "ge": "birthday"
     },
     {
       "t": "です"
@@ -44,6 +49,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -51,7 +57,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -60,6 +67,7 @@
       "t": "忘れていました",
       "r": "わすれていました",
       "g": "oublier",
+      "ge": "to forget",
       "s": "wasureru"
     },
     {
@@ -71,6 +79,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -78,7 +87,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -87,6 +97,7 @@
       "t": "台所",
       "r": "だいどころ",
       "g": "cuisine (pièce)",
+      "ge": "kitchen",
       "s": "daidokoro"
     },
     {
@@ -94,7 +105,8 @@
     },
     {
       "t": "ケーキ",
-      "g": "gâteau"
+      "g": "gâteau",
+      "ge": "cake"
     },
     {
       "t": "を"
@@ -103,6 +115,7 @@
       "t": "作っていました",
       "r": "つくっていました",
       "g": "faire",
+      "ge": "to make",
       "s": "tsukuru"
     },
     {
@@ -116,7 +129,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -125,12 +139,14 @@
       "t": "甘い",
       "r": "あまい",
       "g": "sucré",
+      "ge": "sweet",
       "s": "amai"
     },
     {
       "t": "物",
       "r": "もの",
-      "g": "chose"
+      "g": "chose",
+      "ge": "thing"
     },
     {
       "t": "が"
@@ -138,7 +154,8 @@
     {
       "t": "大好き",
       "r": "だいすき",
-      "g": "adorer"
+      "g": "adorer",
+      "ge": "to love"
     },
     {
       "t": "だ"
@@ -153,18 +170,21 @@
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "ケーキ",
-      "g": "gâteau"
+      "g": "gâteau",
+      "ge": "cake"
     },
     {
       "t": "に"
     },
     {
       "t": "しよう",
-      "g": "choisir (〜にする)"
+      "g": "choisir (〜にする)",
+      "ge": "to choose (〜にする)"
     },
     {
       "t": "ね"
@@ -180,14 +200,16 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "プレゼント",
-      "g": "cadeau"
+      "g": "cadeau",
+      "ge": "present"
     },
     {
       "t": "も"
@@ -196,6 +218,7 @@
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -208,12 +231,14 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
+      "ge": "evening",
       "s": "yoru"
     },
     {
       "t": "九時",
       "r": "くじ",
       "g": "neuf heures",
+      "ge": "nine o'clock",
       "s": "kuji"
     },
     {
@@ -221,7 +246,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -230,6 +256,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -239,6 +266,7 @@
       "t": "帰りました",
       "r": "かえりました",
       "g": "rentrer",
+      "ge": "to go home",
       "s": "kaeru-rentrer"
     },
     {
@@ -248,6 +276,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -256,7 +285,8 @@
     {
       "t": "中",
       "r": "なか",
-      "g": "intérieur"
+      "g": "intérieur",
+      "ge": "inside"
     },
     {
       "t": "は"
@@ -265,6 +295,7 @@
       "t": "暗くて",
       "r": "くらくて",
       "g": "sombre",
+      "ge": "dark",
       "s": "kurai"
     },
     {
@@ -274,6 +305,7 @@
       "t": "静か",
       "r": "しずか",
       "g": "calme",
+      "ge": "quiet",
       "s": "shizuka"
     },
     {
@@ -291,6 +323,7 @@
     {
       "t": "ただいま",
       "g": "je suis rentré",
+      "ge": "I'm home",
       "s": "tadaima"
     },
     {
@@ -298,7 +331,8 @@
     },
     {
       "t": "あれ",
-      "g": "tiens"
+      "g": "tiens",
+      "ge": "huh"
     },
     {
       "t": "？"
@@ -311,12 +345,14 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
@@ -325,6 +361,7 @@
       "t": "電気",
       "r": "でんき",
       "g": "lumière",
+      "ge": "light",
       "s": "denki"
     },
     {
@@ -332,7 +369,8 @@
     },
     {
       "t": "つきました",
-      "g": "s'allumer"
+      "g": "s'allumer",
+      "ge": "to come on (light)"
     },
     {
       "t": "。"
@@ -346,11 +384,13 @@
     {
       "t": "お誕生日",
       "r": "おたんじょうび",
-      "g": "anniversaire"
+      "g": "anniversaire",
+      "ge": "birthday"
     },
     {
       "t": "おめでとう",
-      "g": "félicitations"
+      "g": "félicitations",
+      "ge": "congratulations"
     },
     {
       "t": "！"
@@ -368,6 +408,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -377,6 +418,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
+      "ge": "me",
       "s": "boku"
     },
     {
@@ -385,7 +427,8 @@
     {
       "t": "誕生日",
       "r": "たんじょうび",
-      "g": "anniversaire"
+      "g": "anniversaire",
+      "ge": "birthday"
     },
     {
       "t": "？"
@@ -394,6 +437,7 @@
       "t": "忘れていた",
       "r": "わすれていた",
       "g": "oublier",
+      "ge": "to forget",
       "s": "wasureru"
     },
     {
@@ -407,21 +451,24 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "が"
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "の"
     },
     {
       "t": "プレゼント",
-      "g": "cadeau"
+      "g": "cadeau",
+      "ge": "present"
     },
     {
       "t": "の"
@@ -430,6 +477,7 @@
       "t": "箱",
       "r": "はこ",
       "g": "boîte",
+      "ge": "box",
       "s": "hako"
     },
     {
@@ -439,6 +487,7 @@
       "t": "開ける",
       "r": "あける",
       "g": "ouvrir",
+      "ge": "to open",
       "s": "akeru"
     },
     {
@@ -451,12 +500,14 @@
       "t": "新しい",
       "r": "あたらしい",
       "g": "neuf",
+      "ge": "new",
       "s": "atarashii"
     },
     {
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -466,6 +517,7 @@
       "t": "入っていました",
       "r": "はいっていました",
       "g": "être dedans",
+      "ge": "to be inside",
       "s": "hairu"
     },
     {
@@ -479,7 +531,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -487,12 +540,14 @@
     {
       "t": "よく",
       "g": "souvent",
+      "ge": "often",
       "s": "yoku"
     },
     {
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -502,6 +557,7 @@
       "t": "忘れる",
       "r": "わすれる",
       "g": "oublier",
+      "ge": "to forget",
       "s": "wasureru"
     },
     {
@@ -522,14 +578,16 @@
     {
       "t": "おばあさん",
       "s": "obaasan",
-      "g": "grand-mère"
+      "g": "grand-mère",
+      "ge": "grandmother"
     },
     {
       "t": "の"
     },
     {
       "t": "ケーキ",
-      "g": "gâteau"
+      "g": "gâteau",
+      "ge": "cake"
     },
     {
       "t": "は"
@@ -541,6 +599,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -548,11 +607,13 @@
     },
     {
       "t": "より",
-      "g": "plus que"
+      "g": "plus que",
+      "ge": "more than"
     },
     {
       "t": "おいしかった",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -563,7 +624,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -572,16 +634,19 @@
       "t": "三つ",
       "r": "みっつ",
       "g": "trois",
+      "ge": "three",
       "s": "mittsu"
     },
     {
       "t": "も",
-      "g": "(insiste sur la quantité)"
+      "g": "(insiste sur la quantité)",
+      "ge": "(stresses the amount)"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -595,7 +660,8 @@
     },
     {
       "t": "ありがとう",
-      "g": "merci"
+      "g": "merci",
+      "ge": "thank you"
     },
     {
       "t": "。"
@@ -604,6 +670,7 @@
       "t": "来年",
       "r": "らいねん",
       "g": "l'an prochain",
+      "ge": "next year",
       "s": "rainen"
     },
     {
@@ -612,7 +679,8 @@
     {
       "t": "誕生日",
       "r": "たんじょうび",
-      "g": "anniversaire"
+      "g": "anniversaire",
+      "ge": "birthday"
     },
     {
       "t": "も"
@@ -623,12 +691,14 @@
     {
       "t": "また",
       "g": "de nouveau",
+      "ge": "again",
       "s": "mata"
     },
     {
       "t": "忘れたい",
       "r": "わすれたい",
       "g": "vouloir oublier",
+      "ge": "to want to forget",
       "s": "wasureru"
     },
     {
@@ -642,6 +712,7 @@
     }
   ],
   "translation_fr": "Le 20 octobre, c'est l'anniversaire de Ken. Mais Ken l'avait oublié.\nGrand-mère et Yuki préparaient un gâteau dans la cuisine.\n« Ken adore les choses sucrées, alors faisons un grand gâteau. »\nYuki a aussi acheté un cadeau.\nÀ neuf heures du soir, Ken est rentré à la maison. Dedans, tout est sombre et silencieux.\n« Je suis rentré. Tiens ? »\nÀ ce moment-là, la lumière s'est allumée.\n« Joyeux anniversaire ! »\n« Aujourd'hui, c'est mon anniversaire ? Je l'avais oublié ! »\nQuand Ken a ouvert la boîte du cadeau de Yuki, il y avait dedans un parapluie neuf.\n« Parce que tu oublies souvent ton parapluie. »\nLe gâteau de grand-mère était meilleur que ceux des pâtisseries. Ken en a mangé trois parts.\n« Merci. L'an prochain aussi, j'aimerais bien oublier mon anniversaire. »",
+  "translation_en": "October 20 is Ken's birthday. But Ken had forgotten.\nGrandmother and Yuki were making a cake in the kitchen.\n“Ken loves sweet things, so let's make a big cake.”\nYuki bought a present too.\nAt nine o'clock at night, Ken came home. Inside the house, it is dark and quiet.\n“I'm home. Huh?”\nJust then, the lights came on.\n“Happy birthday!”\n“Today is my birthday? I forgot!”\nWhen Ken opened the box of Yuki's present, there was a new umbrella inside.\n“Because you often forget your umbrella, Ken.”\nGrandmother's cake was more delicious than a store-bought one. Ken ate three pieces.\n“Thank you. I'd like to forget my birthday again next year too.”",
   "word_slugs": [
     "hatsuka",
     "wasureru",

@@ -2,6 +2,7 @@
   "slug": "the-chaud-sous-le-kotatsu",
   "title_jp": "こたつで熱いお茶",
   "title_fr": "Du thé chaud sous le kotatsu",
+  "title_en": "Hot Tea at the Kotatsu",
   "theme": "thé",
   "level": 1,
   "sort_order": 15,
@@ -10,6 +11,7 @@
       "t": "冬",
       "r": "ふゆ",
       "g": "hiver",
+      "ge": "winter",
       "s": "fuyu"
     },
     {
@@ -19,6 +21,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
+      "ge": "evening",
       "s": "yoru"
     },
     {
@@ -30,7 +33,8 @@
     {
       "t": "外",
       "r": "そと",
-      "g": "dehors"
+      "g": "dehors",
+      "ge": "outside"
     },
     {
       "t": "は"
@@ -39,6 +43,7 @@
       "t": "雪",
       "r": "ゆき",
       "g": "neige",
+      "ge": "snow",
       "s": "yuki"
     },
     {
@@ -52,14 +57,16 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -68,6 +75,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -77,6 +85,7 @@
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -92,6 +101,7 @@
       "t": "寒い",
       "r": "さむい",
       "g": "froid",
+      "ge": "cold",
       "s": "samui"
     },
     {
@@ -103,6 +113,7 @@
     {
       "t": "どうぞ",
       "g": "je t'en prie",
+      "ge": "here you go",
       "s": "douzo"
     },
     {
@@ -116,7 +127,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -125,6 +137,7 @@
       "t": "部屋",
       "r": "へや",
       "g": "chambre",
+      "ge": "room",
       "s": "heya"
     },
     {
@@ -135,14 +148,16 @@
     },
     {
       "t": "こたつ",
-      "g": "kotatsu (table chauffante)"
+      "g": "kotatsu (table chauffante)",
+      "ge": "kotatsu (heated table)"
     },
     {
       "t": "が"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -151,6 +166,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -158,7 +174,8 @@
     },
     {
       "t": "こたつ",
-      "g": "kotatsu (table chauffante)"
+      "g": "kotatsu (table chauffante)",
+      "ge": "kotatsu (heated table)"
     },
     {
       "t": "に"
@@ -167,6 +184,7 @@
       "t": "入りました",
       "r": "はいりました",
       "g": "entrer",
+      "ge": "to enter",
       "s": "hairu"
     },
     {
@@ -175,12 +193,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "暖かい",
       "r": "あたたかい",
       "g": "chaud (agréable)",
+      "ge": "warm (pleasant)",
       "s": "atatakai"
     },
     {
@@ -194,7 +214,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -202,6 +223,7 @@
     {
       "t": "かばん",
       "g": "sac",
+      "ge": "bag",
       "s": "kaban"
     },
     {
@@ -211,12 +233,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "箱",
       "r": "はこ",
       "g": "boîte",
+      "ge": "box",
       "s": "hako"
     },
     {
@@ -226,6 +250,7 @@
       "t": "出しました",
       "r": "だしました",
       "g": "sortir",
+      "ge": "to take out",
       "s": "dasu"
     },
     {
@@ -235,6 +260,7 @@
       "t": "ほうじ茶",
       "r": "ほうじちゃ",
       "g": "hojicha",
+      "ge": "hojicha",
       "s": "houjicha"
     },
     {
@@ -253,6 +279,7 @@
       "t": "冬",
       "r": "ふゆ",
       "g": "hiver",
+      "ge": "winter",
       "s": "fuyu"
     },
     {
@@ -262,6 +289,7 @@
       "t": "ほうじ茶",
       "r": "ほうじちゃ",
       "g": "hojicha",
+      "ge": "hojicha",
       "s": "houjicha"
     },
     {
@@ -270,6 +298,7 @@
     {
       "t": "いい",
       "g": "bon",
+      "ge": "good",
       "s": "ii"
     },
     {
@@ -286,7 +315,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -295,6 +325,7 @@
       "t": "急須",
       "r": "きゅうす",
       "g": "théière japonaise",
+      "ge": "Japanese teapot",
       "s": "kyuusu"
     },
     {
@@ -304,6 +335,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -312,7 +344,8 @@
     {
       "t": "入れました",
       "r": "いれました",
-      "g": "préparer (le thé)"
+      "g": "préparer (le thé)",
+      "ge": "to make (tea)"
     },
     {
       "t": "。"
@@ -320,12 +353,14 @@
     {
       "t": "熱い",
       "r": "あつい",
-      "g": "chaud (au toucher)"
+      "g": "chaud (au toucher)",
+      "ge": "hot (to the touch)"
     },
     {
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -334,6 +369,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -348,6 +384,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -355,7 +392,8 @@
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "を"
@@ -364,12 +402,14 @@
       "t": "持って",
       "r": "もって",
       "g": "tenir, apporter",
+      "ge": "to hold, to bring",
       "s": "motsu"
     },
     {
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -383,7 +423,8 @@
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "も"
@@ -391,6 +432,7 @@
     {
       "t": "どうぞ",
       "g": "je vous en prie",
+      "ge": "please",
       "s": "douzo"
     },
     {
@@ -404,14 +446,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "を"
@@ -420,6 +464,7 @@
       "t": "一つ",
       "r": "ひとつ",
       "g": "un",
+      "ge": "one",
       "s": "hitotsu"
     },
     {
@@ -429,6 +474,7 @@
       "t": "二つ",
       "r": "ふたつ",
       "g": "deux",
+      "ge": "two",
       "s": "futatsu"
     },
     {
@@ -438,12 +484,14 @@
       "t": "三つ",
       "r": "みっつ",
       "g": "trois",
+      "ge": "three",
       "s": "mittsu"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -457,7 +505,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "、"
@@ -465,12 +514,14 @@
     {
       "t": "もう",
       "g": "déjà",
+      "ge": "already",
       "s": "mou"
     },
     {
       "t": "四つ目",
       "r": "よっつめ",
-      "g": "le quatrième"
+      "g": "le quatrième",
+      "ge": "the fourth"
     },
     {
       "t": "だ"
@@ -492,21 +543,24 @@
     },
     {
       "t": "だって",
-      "g": "mais c'est que"
+      "g": "mais c'est que",
+      "ge": "but, because"
     },
     {
       "t": "、"
     },
     {
       "t": "こたつ",
-      "g": "kotatsu (table chauffante)"
+      "g": "kotatsu (table chauffante)",
+      "ge": "kotatsu (heated table)"
     },
     {
       "t": "の"
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "は"
@@ -515,6 +569,7 @@
       "t": "特別",
       "r": "とくべつ",
       "g": "spécial",
+      "ge": "special",
       "s": "tokubetsu"
     },
     {
@@ -536,6 +591,7 @@
       "t": "窓",
       "r": "まど",
       "g": "fenêtre",
+      "ge": "window",
       "s": "mado"
     },
     {
@@ -544,7 +600,8 @@
     {
       "t": "外",
       "r": "そと",
-      "g": "dehors"
+      "g": "dehors",
+      "ge": "outside"
     },
     {
       "t": "は"
@@ -555,12 +612,14 @@
     {
       "t": "まだ",
       "g": "encore",
+      "ge": "still",
       "s": "mada"
     },
     {
       "t": "雪",
       "r": "ゆき",
       "g": "neige",
+      "ge": "snow",
       "s": "yuki"
     },
     {
@@ -573,6 +632,7 @@
       "t": "三人",
       "r": "さんにん",
       "g": "trois personnes",
+      "ge": "three people",
       "s": "nin"
     },
     {
@@ -582,6 +642,7 @@
       "t": "静か",
       "r": "しずか",
       "g": "calme",
+      "ge": "quiet",
       "s": "shizuka"
     },
     {
@@ -591,6 +652,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -598,6 +660,7 @@
     }
   ],
   "translation_fr": "C'est un soir d'hiver. Dehors, il neige.\nYuki est venue chez Ken.\n« Il fait froid, hein. Entre. »\nDans la chambre de Ken, il y a un kotatsu. Ils se sont glissés tous les deux sous le kotatsu. Il fait très bon.\nYuki a sorti une petite boîte de son sac. C'est du hojicha.\n« En hiver, le hojicha, c'est bien. »\nYuki a préparé le thé dans la théière. Le thé bien chaud est délicieux.\nGrand-mère est arrivée avec des mandarines.\n« Prenez aussi des mandarines. »\nKen a mangé une, deux, trois mandarines.\n« Ken, tu en es déjà à la quatrième ! »\n« Mais c'est que les mandarines du kotatsu, c'est spécial. »\nDehors, derrière la fenêtre, il neige encore. Tous les trois ont ri doucement.",
+  "translation_en": "It is a winter night. Outside, it is snowing.\nYuki came to Ken's house.\n“It's cold, isn't it. Come in.”\nIn Ken's room, there is a kotatsu. The two of them got under the kotatsu. It is very warm.\nYuki took a small box out of her bag. It is hojicha.\n“In winter, hojicha is nice.”\nYuki made the tea in a Japanese teapot. The hot tea is delicious.\nGrandmother brought some mandarin oranges.\n“Have some mandarin oranges too.”\nKen ate one, two, three mandarin oranges.\n“Ken, that's already your fourth.”\n“But mandarin oranges at the kotatsu are special.”\nOutside the window, it is still snowing. The three of them laughed quietly.",
   "word_slugs": [
     "fuyu",
     "yoru",

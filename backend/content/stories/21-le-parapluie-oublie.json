@@ -2,6 +2,7 @@
   "slug": "le-parapluie-oublie",
   "title_jp": "忘れ物の傘",
   "title_fr": "Le parapluie oublié",
+  "title_en": "The Forgotten Umbrella",
   "theme": "quotidien",
   "level": 1,
   "sort_order": 21,
@@ -10,6 +11,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -26,7 +29,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -35,6 +39,7 @@
       "t": "電車",
       "r": "でんしゃ",
       "g": "train",
+      "ge": "train",
       "s": "densha"
     },
     {
@@ -44,6 +49,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "town",
       "s": "machi"
     },
     {
@@ -53,6 +59,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -61,7 +68,8 @@
     {
       "t": "外",
       "r": "そと",
-      "g": "dehors"
+      "g": "dehors",
+      "ge": "outside"
     },
     {
       "t": "は"
@@ -70,6 +78,7 @@
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -80,7 +89,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -89,12 +99,14 @@
       "t": "青い",
       "r": "あおい",
       "g": "bleu",
+      "ge": "blue",
       "s": "aoi"
     },
     {
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -104,6 +116,7 @@
       "t": "持っていました",
       "r": "もっていました",
       "g": "avoir avec soi",
+      "ge": "to have with you",
       "s": "motsu"
     },
     {
@@ -116,6 +129,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "town",
       "s": "machi"
     },
     {
@@ -125,6 +139,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -134,6 +149,7 @@
       "t": "電車",
       "r": "でんしゃ",
       "g": "train",
+      "ge": "train",
       "s": "densha"
     },
     {
@@ -143,6 +159,7 @@
       "t": "降りました",
       "r": "おりました",
       "g": "descendre",
+      "ge": "to get off",
       "s": "oriru"
     },
     {
@@ -152,6 +169,7 @@
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -160,12 +178,14 @@
     {
       "t": "もう",
       "g": "déjà",
+      "ge": "already",
       "s": "mou"
     },
     {
       "t": "止みました",
       "r": "やみました",
-      "g": "cesser (pluie)"
+      "g": "cesser (pluie)",
+      "ge": "to stop (rain)"
     },
     {
       "t": "。"
@@ -177,6 +197,7 @@
       "t": "午後",
       "r": "ごご",
       "g": "après-midi",
+      "ge": "afternoon",
       "s": "gogo"
     },
     {
@@ -185,12 +206,14 @@
     {
       "t": "また",
       "g": "de nouveau",
+      "ge": "again",
       "s": "mata"
     },
     {
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -199,7 +222,8 @@
     {
       "t": "降りました",
       "r": "ふりました",
-      "g": "tomber (pluie)"
+      "g": "tomber (pluie)",
+      "ge": "to fall (rain)"
     },
     {
       "t": "。"
@@ -212,7 +236,8 @@
     },
     {
       "t": "あれ",
-      "g": "tiens"
+      "g": "tiens",
+      "ge": "huh"
     },
     {
       "t": "？"
@@ -221,6 +246,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -228,7 +254,8 @@
     },
     {
       "t": "ない",
-      "g": "ne pas y avoir"
+      "g": "ne pas y avoir",
+      "ge": "there is not"
     },
     {
       "t": "！"
@@ -243,6 +270,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -252,6 +280,7 @@
       "t": "電車",
       "r": "でんしゃ",
       "g": "train",
+      "ge": "train",
       "s": "densha"
     },
     {
@@ -260,7 +289,8 @@
     {
       "t": "中",
       "r": "なか",
-      "g": "intérieur"
+      "g": "intérieur",
+      "ge": "inside"
     },
     {
       "t": "です"
@@ -270,7 +300,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -279,6 +310,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -288,6 +320,7 @@
       "t": "走りました",
       "r": "はしりました",
       "g": "courir",
+      "ge": "to run",
       "s": "hashiru"
     },
     {
@@ -302,6 +335,7 @@
     {
       "t": "すみません",
       "g": "excusez-moi",
+      "ge": "excuse me",
       "s": "sumimasen"
     },
     {
@@ -311,6 +345,7 @@
       "t": "電車",
       "r": "でんしゃ",
       "g": "train",
+      "ge": "train",
       "s": "densha"
     },
     {
@@ -320,6 +355,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -329,6 +365,7 @@
       "t": "忘れました",
       "r": "わすれました",
       "g": "oublier",
+      "ge": "to forget",
       "s": "wasureru"
     },
     {
@@ -343,11 +380,13 @@
     {
       "t": "駅員",
       "r": "えきいん",
-      "g": "employé de gare"
+      "g": "employé de gare",
+      "ge": "station employee"
     },
     {
       "t": "さん",
-      "g": "M., Mme"
+      "g": "M., Mme",
+      "ge": "Mr., Ms."
     },
     {
       "t": "は"
@@ -356,6 +395,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -367,7 +407,8 @@
     {
       "t": "忘れ物",
       "r": "わすれもの",
-      "g": "objet oublié"
+      "g": "objet oublié",
+      "ge": "lost item"
     },
     {
       "t": "です"
@@ -381,17 +422,20 @@
     {
       "t": "ちょっと",
       "g": "un peu",
+      "ge": "a little",
       "s": "chotto"
     },
     {
       "t": "待って",
       "r": "まって",
       "g": "attendre",
+      "ge": "to wait",
       "s": "matsu"
     },
     {
       "t": "ください",
-      "g": "s'il vous plaît"
+      "g": "s'il vous plaît",
+      "ge": "please"
     },
     {
       "t": "。"
@@ -405,7 +449,8 @@
     {
       "t": "駅員",
       "r": "えきいん",
-      "g": "employé de gare"
+      "g": "employé de gare",
+      "ge": "station employee"
     },
     {
       "t": "さん"
@@ -417,12 +462,14 @@
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "箱",
       "r": "はこ",
       "g": "boîte",
+      "ge": "box",
       "s": "hako"
     },
     {
@@ -431,7 +478,8 @@
     {
       "t": "持って来ました",
       "r": "もってきました",
-      "g": "apporter"
+      "g": "apporter",
+      "ge": "to bring"
     },
     {
       "t": "。"
@@ -439,7 +487,8 @@
     {
       "t": "中",
       "r": "なか",
-      "g": "intérieur"
+      "g": "intérieur",
+      "ge": "inside"
     },
     {
       "t": "に"
@@ -451,12 +500,14 @@
       "t": "青い",
       "r": "あおい",
       "g": "bleu",
+      "ge": "blue",
       "s": "aoi"
     },
     {
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -466,11 +517,13 @@
       "t": "五本",
       "r": "ごほん",
       "g": "cinq (objets longs)",
+      "ge": "five (long objects)",
       "s": "hon"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "！"
@@ -484,6 +537,7 @@
     {
       "t": "どれ",
       "g": "lequel",
+      "ge": "which one",
       "s": "dore"
     },
     {
@@ -503,7 +557,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -512,6 +567,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -520,12 +576,14 @@
     {
       "t": "よく",
       "g": "bien",
+      "ge": "well",
       "s": "yoku"
     },
     {
       "t": "見ました",
       "r": "みました",
       "g": "regarder",
+      "ge": "to look",
       "s": "miru"
     },
     {
@@ -535,6 +593,7 @@
       "t": "一本",
       "r": "いっぽん",
       "g": "un (objet long)",
+      "ge": "one (long object)",
       "s": "ippon"
     },
     {
@@ -544,6 +603,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -556,11 +616,13 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -570,6 +632,7 @@
       "t": "お守り",
       "r": "おまもり",
       "g": "amulette",
+      "ge": "amulet",
       "s": "omamori"
     },
     {
@@ -578,7 +641,8 @@
     {
       "t": "付いています",
       "r": "ついています",
-      "g": "être attaché"
+      "g": "être attaché",
+      "ge": "to be attached"
     },
     {
       "t": "。"
@@ -591,7 +655,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "です"
@@ -603,6 +668,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
+      "ge": "me",
       "s": "boku"
     },
     {
@@ -612,6 +678,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -628,7 +695,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -637,6 +705,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -646,6 +715,7 @@
       "t": "持って",
       "r": "もって",
       "g": "prendre",
+      "ge": "to take",
       "s": "motsu"
     },
     {
@@ -655,6 +725,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -664,6 +735,7 @@
       "t": "出ました",
       "r": "でました",
       "g": "sortir",
+      "ge": "to go out",
       "s": "deru"
     },
     {
@@ -672,7 +744,8 @@
     {
       "t": "外",
       "r": "そと",
-      "g": "dehors"
+      "g": "dehors",
+      "ge": "outside"
     },
     {
       "t": "は"
@@ -680,12 +753,14 @@
     {
       "t": "もう",
       "g": "déjà",
+      "ge": "already",
       "s": "mou"
     },
     {
       "t": "晴れ",
       "r": "はれ",
       "g": "beau temps",
+      "ge": "sunny weather",
       "s": "hare"
     },
     {
@@ -696,6 +771,7 @@
     }
   ],
   "translation_fr": "Samedi matin, Ken est allé en ville en train. Dehors, il pleuvait. Ken avait son parapluie bleu.\nIl est descendu du train à la gare de la ville. La pluie s'était déjà arrêtée.\nL'après-midi, il s'est remis à pleuvoir.\n« Tiens ? Mon parapluie n'est pas là ! »\nLe parapluie est dans le train. Ken a couru jusqu'à la gare.\n« Excusez-moi. J'ai oublié mon parapluie dans le train. »\nL'employé de la gare a dit : « Un objet oublié, alors. Attendez un instant, s'il vous plaît. »\nL'employé a apporté une grande boîte. Dedans, il y a cinq parapluies bleus !\n« Lequel est-ce ? »\nKen a bien regardé les parapluies. À l'un d'eux est accrochée une petite amulette en forme de renard.\n« C'est celui-là ! C'est mon parapluie. »\nKen a pris son parapluie et il est sorti de la gare. Dehors, il faisait déjà beau.",
+  "translation_en": "On Saturday morning, Ken went into town by train. Outside, it was raining. Ken had his blue umbrella with him.\nHe got off the train at the town station. The rain had already stopped.\nIn the afternoon, it rained again.\n“Huh? My umbrella's gone!”\nThe umbrella is on the train. Ken ran to the station.\n“Excuse me. I left my umbrella on the train.”\nThe station employee said, “A lost item, then. Please wait a moment.”\nThe station employee brought a big box. Inside, there are five blue umbrellas!\n“Which one is it?”\nKen looked carefully at the umbrellas. One umbrella has a small fox amulet attached to it.\n“This one! It's my umbrella.”\nKen took his umbrella and left the station. Outside, it was already sunny.",
   "word_slugs": [
     "doyoubi",
     "densha",
