@@ -20,6 +20,28 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 - [ ] v0.3 : l'univers (direction artistique v2 dans toute l'appli) : sanctuaire selon l'heure sur l'accueil, anecdotes de Kon, semaine en lanternes, omikuji du jour, Kon sur le chemin de la session, conteurs des histoires, compagnons à rencontrer (`docs/superpowers/specs/2026-12-01-v03-univers.md`)
 - [ ] v0.2.1 : exercices de choix entre deux mots confondus
 
+## Labo (v0.4)
+
+L'onglet Labo montre chaque fonctionnalité (ce que c'est, pourquoi ça marche avec sa source, où la trouver, une démo, un vote « Ça me plaît / Bof »), mesure l'usage sans outil tiers et teste de nouvelles mécaniques sur les cartes de lecture. Plan : `docs/superpowers/plans/2026-12-02-labo.md` ; recherche : `docs/research/2026-12-02-idees-hors-norme.md`, `docs/research/2026-12-02-analytics.md`.
+
+- [x] Onglet Labo : fiches « En place », « En test », « Bientôt », démos isolées, votes
+- [x] Mesure d'usage maison : événements en liste blanche (`POST /api/events`), gardés 180 jours ; tableau de bord réservé aux ids de `ADMIN_USER_IDS` (`GET /api/admin/usage`)
+- [x] En test, interrupteur par apprenant (`users.flags`) : l'erreur dorée (« Sûr·e » ou « Je tente », verso doré pour une erreur faite en étant sûr·e) et l'indice avant la réponse (`POST /api/reviews/check`, second essai)
+- [ ] Lire les votes et l'usage après quelques semaines, garder ou retirer chaque test
+
+Prochaines étapes, dans l'ordre de la sélection :
+
+- [ ] Les furigana qui s'effacent à mesure que le mot devient solide
+- [ ] Quiz éclair après l'histoire et pré-test avant (rejoint la tranche 3)
+- [ ] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais
+- [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
+- [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
+- [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
+- [ ] Test adaptatif de niveau JLPT (`docs/research/2026-12-02-jlpt.md`)
+- [ ] Expédition survie : cinq jours de mots de survie, puis Minecraft ou Pokémon en japonais, et un journal de bord
+- [ ] Le village (tranche 7, v0.4)
+- [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)
+
 ## Tranche 2 : voix
 
 - [x] Audio des mots, des exemples et des phrases d'histoires, généré à l'avance sur la machine de Brian (VOICEVOX, une seule voix : 四国めたん), servi avec le frontend (`frontend/public/audio/`, `tools/voice/`) ; bouton « Écouter » au dos des cartes et « Écoute automatique »
