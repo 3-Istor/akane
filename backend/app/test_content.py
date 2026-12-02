@@ -188,7 +188,6 @@ def test_english_em_dash_is_rejected(tmp_path):
 
 # The English content is being written in parallel: flip to a plain test (drop
 # the mark) once every file carries it. The server falls back to French until then.
-@pytest.mark.xfail(strict=False, reason="English content not filled in yet")
 def test_repository_content_is_all_in_english():
     words = load_words(REPO_CONTENT / "words")
     stories = load_stories(REPO_CONTENT / "stories", {w.slug for w in words})
