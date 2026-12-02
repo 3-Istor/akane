@@ -39,3 +39,12 @@ describe('parsePath', () => {
     expect(parsePath('#/story/')).toEqual({ name: 'notFound', params: {} })
   })
 })
+
+describe('JLPT routes', () => {
+  it('match the overview, the test and a drill of a known section', () => {
+    expect(parsePath('#/jlpt')).toEqual({ name: 'jlpt', params: {} })
+    expect(parsePath('#/jlpt/test')).toEqual({ name: 'jlptTest', params: {} })
+    expect(parsePath('#/jlpt/drill/grammar')).toEqual({ name: 'jlptDrill', params: { section: 'grammar' } })
+    expect(parsePath('#/jlpt/drill/music')).toEqual({ name: 'notFound', params: {} })
+  })
+})

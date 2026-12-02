@@ -145,3 +145,24 @@ export const postEvents = (events, { keepalive = false } = {}) => request('POST'
 // {days, users: [{id, name, active_days, reviews, retention: number|null, retained_words, events: {"name[:feature]": n}}],
 //  votes: {feature: {like, bof}}}
 export const getAdminUsage = (days = 30) => request('GET', `/admin/usage?days=${encodeURIComponent(days)}`)
+
+// Le cap JLPT. Item: {id, level, section, type, stem, target, passage, question, options: string[4]} (never the answer).
+// Estimate: {theta, se, n, reached, low, high, beyond, levels: {N5|N4|N3: {p, status: 'solid'|'in_progress'|'not_yet'}}}
+// -> {last: {id, finished_at, overall: Estimate}|null, last_result: {overall, sections: {vocab|grammar|reading|listening: Estimate|null}}|null,
+//     history: [{id, finished_at, overall}], in_progress: {id, answered}|null, next_test_at, weakest, bank: {N5, N4, N3}}
+export const getJlpt = () => request('GET', '/jlpt')
+
+// Starts a test, or resumes the one in progress.
+// -> {id, started_at, finished_at, answered, min_items, max_items, item: Item|null, result?, answers?}
+export const startJlptTest = () => request('POST', '/jlpt/tests')
+export const getJlptTest = (id) => request('GET', `/jlpt/tests/${encodeURIComponent(id)}`)
+// choice 0..3, or null for "I don't know" -> same shape as startJlptTest (item null and result set at the end)
+export const answerJlptTest = (id, itemId, choice) =>
+  request('POST', `/jlpt/tests/${encodeURIComponent(id)}/answer`, { item_id: itemId, choice })
+
+// section 'vocab'|'grammar'|'reading', or omitted for the weakest -> {section, items: Item[8]}
+export const getJlptDrill = (section) => request('GET', `/jlpt/drill${section ? `?section=${encodeURIComponent(section)}` : ''}`)
+// -> {correct, answer, explanation_fr, word: {slug, jp, reading, meaning_fr}|null, can_add}
+export const answerJlptDrill = (itemId, choice) => request('POST', '/jlpt/drill/answer', { item_id: itemId, choice })
+// The word the item tests joins the reviews (from tomorrow) -> {added}
+export const addJlptWord = (itemId) => request('POST', '/jlpt/drill/add-word', { item_id: itemId })

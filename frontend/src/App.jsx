@@ -7,6 +7,9 @@ import { useT } from './i18n/index.js'
 import { track } from './lib/track.js'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
+import Jlpt from './screens/Jlpt.jsx'
+import JlptDrill from './screens/JlptDrill.jsx'
+import JlptTest from './screens/JlptTest.jsx'
 import Labo from './screens/Labo.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
 import Placement from './screens/Placement.jsx'
@@ -40,6 +43,9 @@ function Screen({ name, params }) {
   if (name === 'pitfalls') return <Pitfalls />
   if (name === 'profile') return <Profile />
   if (name === 'labo') return <Labo />
+  if (name === 'jlpt') return <Jlpt />
+  if (name === 'jlptTest') return <JlptTest />
+  if (name === 'jlptDrill') return <JlptDrill key={params.section} section={params.section} />
   return <NotFound />
 }
 

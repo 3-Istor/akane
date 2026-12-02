@@ -11,7 +11,7 @@ export const TABS = [
 ]
 
 // Screens that show the bar, and the tab each one lights. Focus screens (session, story, placement) have none.
-const TAB_OF = { home: 'home', stories: 'stories', progress: 'progress', pitfalls: 'progress', profile: 'profile', labo: 'labo' }
+const TAB_OF = { home: 'home', stories: 'stories', progress: 'progress', pitfalls: 'progress', profile: 'profile', labo: 'labo', jlpt: 'progress' }
 
 export function tabFor(routeName) {
   return TAB_OF[routeName] ?? null

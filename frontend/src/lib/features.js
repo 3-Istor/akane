@@ -1,7 +1,8 @@
 // The Labo's catalogue: every feature of Akane, in place, being tested, or coming.
 // Texts live in i18n under lab.<id>.name | what | why | where. `icon` is the kanji of the
 // feature's hanko seal. `source` backs the "why" sentence and comes only from
-// docs/research/2026-12-02-idees-hors-norme.md; null when that research holds none for it.
+// docs/research/2026-12-02-idees-hors-norme.md (the JLPT path: docs/research/2026-12-02-jlpt.md);
+// null when that research holds none for it.
 // `demo`: the try-it-here panel (components/labo), none touches the real reviews.
 
 export const STATUSES = ['live', 'test', 'soon']
@@ -22,6 +23,7 @@ const S = {
   chase: { label: 'Chase et al., 2009', url: 'https://link.springer.com/doi/10.1007/s10956-009-9180-4' },
   mazza: { label: 'Mazza et al., 2016', url: 'https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html' },
   dehaan: { label: 'deHaan, Reed & Kuwada, 2010', url: 'https://www.lltjournal.org/item-detail/543/' },
+  cat: { label: 'Cambridge Psychometrics Centre', url: 'https://www.psychometrics.cam.ac.uk/system/files/documents/catr-workshop-session-1.pdf' },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -41,6 +43,7 @@ export const FEATURES = [
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),
+  f('jlpt', 'test', '試', { href: '#/jlpt', source: S.cat }),
   // Coming
   f('furigana_fade', 'soon', '消', { source: S.satori }),
   f('story_quiz', 'soon', '問'),
@@ -48,7 +51,6 @@ export const FEATURES = [
   f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
   f('kon_learns', 'soon', '教', { source: S.chase }),
   f('vigil', 'soon', '夜', { source: S.mazza }),
-  f('jlpt', 'soon', '試'),
   f('survival', 'soon', '旅', { source: S.dehaan }),
   f('village', 'soon', '村'),
   f('night_ai', 'soon', '夢', { source: S.bastani }),

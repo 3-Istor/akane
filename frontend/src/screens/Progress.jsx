@@ -344,6 +344,13 @@ export default function Progress() {
             </a>
           )}
 
+          {me?.flags?.jlpt !== false && (
+            <a href="#/jlpt" className="btn btn--paper btn--md btn--block progress__jlpt">
+              <span>{t('jlpt.progressLink')}</span>
+              <span className="btn__sub">{t('jlpt.progressSub')}</span>
+            </a>
+          )}
+
           <a href="#/profil" className="btn btn--paper btn--md btn--block progress__profile">
             <span>{t('home.profileLink')}</span>
             <span className="btn__sub">{t('progress.profileSub')}</span>

@@ -26,11 +26,11 @@ describe('FEATURES', () => {
     expect(of('live')).toEqual(
       expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement']),
     )
-    expect(of('test')).toEqual(['golden', 'hint'])
+    expect(of('test')).toEqual(['golden', 'hint', 'jlpt'])
     expect(of('soon')).toEqual(
-      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'village', 'night_ai']),
+      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'survival', 'village', 'night_ai']),
     )
-    expect(FLAG_FEATURES).toEqual(['golden', 'hint'])
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'jlpt'])
   })
 
   it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
