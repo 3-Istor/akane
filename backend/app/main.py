@@ -5,6 +5,7 @@ from app import telemetry
 from app.config import get_settings
 from app.database import check_database_connection, is_database_enabled
 from app.routers import admin, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village
+from app.routers import kon, survival, vigil
 
 telemetry.configure_logging()
 
@@ -31,6 +32,9 @@ app.include_router(events.router)
 app.include_router(admin.router)
 app.include_router(jlpt.router)
 app.include_router(village.router)
+app.include_router(kon.router)
+app.include_router(vigil.router)
+app.include_router(survival.router)
 
 
 @app.get("/")

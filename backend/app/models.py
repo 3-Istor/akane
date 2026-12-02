@@ -312,3 +312,30 @@ class IdeaVote(Base):
     idea_id: Mapped[int] = mapped_column(ForeignKey("ideas.id", ondelete="CASCADE"))
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Vigil(Base):
+    """La veillée de Kon: the evening recap of one Paris day (the words shown), and the morning wake-up after it."""
+
+    __tablename__ = "vigils"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_vigils_user_id_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    item_ids: Mapped[list] = mapped_column(JSON, default=list)
+    done_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    morning_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class ExpeditionLog(Base):
+    """One entry of a learner's private expedition log: three words met in a game and a one-line note."""
+
+    __tablename__ = "expedition_logs"
+    __table_args__ = (Index("ix_expedition_logs_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    words: Mapped[list] = mapped_column(JSON, default=list)
+    note: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

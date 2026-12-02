@@ -62,7 +62,7 @@ def test_me_lists_the_three_new_flags_on_by_default(client, as_user):
     as_user()
     client.get("/api/me")  # creates the user
     flags = client.get("/api/me").json()["flags"]
-    assert flags == {"golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True}
+    assert flags.items() >= {"golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True}.items()
 
 
 def test_new_flags_can_be_switched_off(client, as_user):

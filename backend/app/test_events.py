@@ -117,6 +117,7 @@ def test_purge_runs_at_most_once_an_hour(client, db):
 
 
 NEW_FLAGS = {"jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True}  # test_lire.py
+NEW_FLAGS = {**NEW_FLAGS, "kon_learns": True, "vigil": True, "survival": True}  # test_kon_vigil_survival.py
 
 
 def test_me_has_default_flags_and_is_admin(client, db):
