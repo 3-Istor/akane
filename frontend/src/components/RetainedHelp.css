@@ -1,0 +1,51 @@
+/* A small round "?" stamp; its hit area reaches 44 px without looking big */
+.help-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--warm-white);
+  color: var(--outline);
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.help-btn--open {
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border-color: var(--vermilion);
+}
+
+.help-btn:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.help-text {
+  padding: var(--space-3);
+  background: var(--warm-white);
+  border: 2px solid #c9bc9f;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.help-text[hidden] {
+  display: none;
+}

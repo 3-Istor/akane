@@ -33,6 +33,8 @@ body {
     calc(env(safe-area-inset-bottom) + var(--space-5))
     calc(env(safe-area-inset-left) + 22px);
   overflow-x: hidden;
+  /* clip, not hidden, where supported: hidden makes #root a scroll box and breaks position: sticky */
+  overflow-x: clip;
 }
 
 h1,

@@ -3,8 +3,8 @@ import { getMe, getStats, startSession } from '../api.js'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
-import Icon from '../components/Icon.jsx'
 import Omikuji from '../components/Omikuji.jsx'
+import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import Shrine from '../components/Shrine.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
@@ -55,6 +55,7 @@ export default function Home() {
   const [sessionFailed, setSessionFailed] = useState(false)
   const [profile, setProfile] = useState(null)
   const [profileFailed, setProfileFailed] = useState(false)
+  const [help, setHelp] = useState(false)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -110,6 +111,8 @@ export default function Home() {
       ignore = true
     }
   }, [me, showInvite, attempt])
+
+  const retained = stats ? (stats.solid_meaning ?? stats.solid ?? 0) : 0
 
   const putOff = () => {
     saveLater()
@@ -184,33 +187,23 @@ export default function Home() {
             <span className="home__hanko" lang="ja" aria-hidden="true">
               覚
             </span>
-            <p>
-              <strong className="home__solid-count">{stats.solid_meaning ?? stats.solid}</strong>{' '}
-              {(stats.solid_meaning ?? stats.solid) > 1 ? 'sens solides' : 'sens solide'}
-              {stats.solid_reading > 0 && (
-                <span className="home__solid-reading">
-                  {' '}
-                  · {count(stats.solid_reading, 'lecture', 'lectures')}
+            <div className="home__solid-text">
+              <p className="home__solid-line">
+                <span>
+                  <strong className="home__solid-count">{retained}</strong> {retained > 1 ? 'mots retenus' : 'mot retenu'}
                 </span>
-              )}
-            </p>
+                <HelpButton open={help} onToggle={() => setHelp((o) => !o)} controls="home-retained-help" />
+              </p>
+              <p className="home__solid-more">
+                {stats.solid_reading > 0 && <>{count(stats.solid_reading, 'lecture retenue', 'lectures retenues')} · </>}
+                en route : {stats.meaning_learning ?? 0}
+              </p>
+            </div>
           </div>
+          <HelpText id="home-retained-help" open={help} />
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
         </section>
       )}
-
-      <nav className="home__links" aria-label="Autres pages">
-        <a href="#/progress" className="btn btn--indigo btn--md">
-          <span className="home__inline">
-            <Icon name="chart" /> Progression
-          </span>
-        </a>
-        <a href="#/stories" className="btn btn--indigo btn--md">
-          <span className="home__inline">
-            <Icon name="book" /> Histoires
-          </span>
-        </a>
-      </nav>
 
       {placementPending && later && (
         <a href="#/placement" className="link-action home__retest">

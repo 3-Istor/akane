@@ -60,27 +60,24 @@ function Tile({ selected, entry, onPick, children, wide = false }) {
           )}
         </span>
         <span className="tile__label">{entry ? entry.label_fr : 'Aucun'}</span>
-        {locked && <span className="tile__unlock">Débloqué par : {entry.unlock_title_fr}</span>}
+        {locked && (
+          <span className="tile__unlock">
+            <span className="visually-hidden">Débloqué par : </span>
+            {entry.unlock_title_fr}
+          </span>
+        )}
       </button>
     </li>
   )
 }
 
 function Picker({ id, title, children }) {
-  const row = useRef(null)
-  // The chosen tile is in view when the page opens, without scrolling the page itself.
-  useEffect(() => {
-    const el = row.current
-    const on = el?.querySelector('.tile--on')
-    if (!el || !on) return
-    const item = on.parentElement
-    if (item.offsetLeft + item.offsetWidth > el.clientWidth) el.scrollLeft = item.offsetLeft - el.clientWidth / 2 + item.offsetWidth / 2
-  }, [])
-  // Arrow keys move the choice along the row, like any radio group.
+  const grid = useRef(null)
+  // Arrow keys move the choice through the grid in reading order, like any radio group.
   const onKeyDown = (event) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
     if (!step) return
-    const radios = [...row.current.querySelectorAll('[role="radio"]')]
+    const radios = [...grid.current.querySelectorAll('[role="radio"]')]
     const at = radios.indexOf(document.activeElement)
     if (at === -1) return
     event.preventDefault()
@@ -94,7 +91,7 @@ function Picker({ id, title, children }) {
       <h3 id={`picker-${id}`} className="picker__title">
         {title}
       </h3>
-      <ul className="tiles" ref={row} role="radiogroup" aria-labelledby={`picker-${id}`} onKeyDown={onKeyDown}>
+      <ul className="tiles" ref={grid} role="radiogroup" aria-labelledby={`picker-${id}`} onKeyDown={onKeyDown}>
         {children}
       </ul>
     </section>
@@ -327,7 +324,7 @@ export default function Profile() {
               ))}
             </Picker>
 
-            <div className="profile__save">
+            <div className={`profile__save${changed || locked.length > 0 ? ' profile__save--pending' : ''}`}>
               <Button type="submit" variant="primary" block disabled={busy || locked.length > 0 || !changed}>
                 {busy ? 'On enregistre…' : 'Enregistrer'}
               </Button>

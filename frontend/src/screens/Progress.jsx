@@ -4,6 +4,7 @@ import Companions from '../components/Companions.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
+import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
@@ -127,18 +128,23 @@ function Lookups({ summary }) {
   )
 }
 
-// One "solid" counter with its hanko: 覚 for meanings, 読 for readings.
-function Solid({ value, hanko, one, many }) {
+// One "retained" counter with its hanko: 覚 for meanings, 読 for readings; below it, the cards on their way.
+function Solid({ value, learning, hanko, one, many, children }) {
   const n = Math.max(0, Number(value) || 0)
+  const onWay = Math.max(0, Number(learning) || 0)
   return (
     <div className="progress__solid">
       <span className="progress__hanko" lang="ja" aria-hidden="true">
         {hanko}
       </span>
-      <p className="progress__solid-text">
+      <div className="progress__solid-text">
         <strong className="progress__solid-count">{n}</strong>
-        <span>{n > 1 ? many : one}</span>
-      </p>
+        <span className="progress__solid-label">
+          {n > 1 ? many : one}
+          {children}
+        </span>
+        <span className="progress__solid-way">en route : {onWay}</span>
+      </div>
     </div>
   )
 }
@@ -226,6 +232,7 @@ export default function Progress() {
   const [pitfalls, setPitfalls] = useState(0)
   const [me, setMe] = useState(null)
   const [stories, setStories] = useState(null)
+  const [help, setHelp] = useState(false)
 
   // Pitfalls and settings are extras: the page stands without them.
   useEffect(() => {
@@ -296,9 +303,12 @@ export default function Progress() {
         <>
           <section className="card progress__hero" aria-label="Tes mots">
             <div className="progress__solids">
-              <Solid value={stats.solid_meaning ?? stats.solid} hanko="覚" one="sens solide" many="sens solides" />
-              <Solid value={stats.solid_reading ?? 0} hanko="読" one="lecture solide" many="lectures solides" />
+              <Solid value={stats.solid_meaning ?? stats.solid} learning={stats.meaning_learning} hanko="覚" one="mot retenu" many="mots retenus">
+                <HelpButton open={help} onToggle={() => setHelp((o) => !o)} controls="progress-retained-help" />
+              </Solid>
+              <Solid value={stats.solid_reading ?? 0} learning={stats.reading_learning} hanko="読" one="lecture retenue" many="lectures retenues" />
             </div>
+            <HelpText id="progress-retained-help" open={help} />
             <dl className="progress__figures">
               <div>
                 <dt>En cours</dt>

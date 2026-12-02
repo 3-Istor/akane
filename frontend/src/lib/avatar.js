@@ -88,8 +88,8 @@ export function unlockLine(unlock) {
 // Achievement groups as sent by the server, with their French headings, in display order.
 export const GROUP_TITLES = {
   'premiers-pas': 'Premiers pas',
-  mots: 'Mots solides',
-  lectures: 'Lectures solides',
+  mots: 'Mots retenus',
+  lectures: 'Lectures retenues',
   semaines: 'Semaines',
   histoires: 'Histoires',
   pieges: 'Pièges',

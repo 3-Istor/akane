@@ -108,7 +108,7 @@ describe('groupAchievements', () => {
     ]
     expect(groupAchievements(list)).toEqual([
       { group: 'premiers-pas', title: 'Premiers pas', items: [list[1]] },
-      { group: 'mots', title: 'Mots solides', items: [list[0], list[2]] },
+      { group: 'mots', title: 'Mots retenus', items: [list[0], list[2]] },
       { group: 'inconnu', title: 'inconnu', items: [list[3]] },
     ])
   })
@@ -126,7 +126,7 @@ describe('lockedChoices', () => {
   const catalog = {
     characters: [{ id: 'kon', unlocked: true }, { id: 'mike', unlocked: false, label_fr: 'Mike', unlock_title_fr: 'Première histoire' }],
     bandanas: [{ id: 'vermillon', unlocked: true }],
-    accessories: [{ id: 'megane', unlocked: false, label_fr: 'Lunettes rondes', unlock_title_fr: '10 mots solides' }],
+    accessories: [{ id: 'megane', unlocked: false, label_fr: 'Lunettes rondes', unlock_title_fr: '10 mots retenus' }],
     backgrounds: [{ id: 'sanctuaire', unlocked: true }],
   }
 

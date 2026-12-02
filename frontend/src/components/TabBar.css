@@ -1,0 +1,73 @@
+/* The tab bar: a strip of paper pinned to the foot of the screen, outlined like the cards */
+:root {
+  --tabbar-height: 64px;
+}
+
+.tabbar-spacer {
+  height: calc(var(--tabbar-height) + var(--space-3));
+}
+
+.tabbar {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--paper);
+  border-top: var(--border);
+  box-shadow: 0 -3px 0 rgb(15 24 48 / 0.35);
+}
+
+.tabbar__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+.tabbar__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--tabbar-height);
+  min-width: var(--touch-min);
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.tabbar__tab--on {
+  color: var(--vermilion);
+  font-weight: 800;
+}
+
+/* A short vermilion tab on the top edge marks the current page */
+.tabbar__tab--on::before {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  width: 32px;
+  height: 4px;
+  margin-left: -16px;
+  background: var(--vermilion);
+  border-radius: 0 0 3px 3px;
+}
+
+.tabbar__tab:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+
+.tabbar__label {
+  white-space: nowrap;
+}

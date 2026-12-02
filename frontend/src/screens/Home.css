@@ -96,24 +96,22 @@
   line-height: 1;
 }
 
-.home__links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-right: 6px;
+.home__solid-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.home__links .btn {
-  padding: 0 var(--space-2);
-}
-
-.home__inline {
-  display: inline-flex;
+.home__solid-line {
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
-.home__solid-reading {
+.home__solid-more {
+  font-size: 14px;
   color: var(--ink-soft);
 }
 

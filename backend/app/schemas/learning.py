@@ -165,6 +165,8 @@ class StatsOut(BaseModel):
     solid_meaning: int
     solid_reading: int
     learning: int
+    meaning_learning: int  # meaning cards reviewed at least once, not solid yet ("en route")
+    reading_learning: int  # same for reading cards
     total_reviews: int
     retention_30d: float | None
     week: WeekOut

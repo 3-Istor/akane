@@ -416,6 +416,27 @@ def test_stats_split_solid_by_kind(client, as_user, db):
     assert (body["solid_meaning"], body["solid_reading"], body["solid"], body["learning"]) == (1, 1, 2, 1)
 
 
+def test_stats_count_words_on_their_way_by_kind(client, as_user, db):
+    w = make_words(db)
+    u = user(client, db)
+    on_way = reviewed(u, w["mizu"])  # reviewed, not solid yet
+    solid = reviewed(u, w["hito"])
+    solid.verified, solid.stability = True, 30.0
+    placed = reviewed(u, w["sensei"])  # from placement: no review logged
+    unverified = reviewed(u, w["mizu"], kind="reading")
+    unverified.stability = 30.0  # stable but never really passed: still on its way
+    add(db, on_way, solid, placed, unverified)
+    for c in (on_way, solid, unverified):
+        db.add(ReviewLog(user_id=u.id, card_id=c.id, rating=3, reviewed_at=YESTERDAY,
+                         stability_after=c.stability, due_after=NOW))
+    db.commit()
+
+    body = client.get("/api/stats").json()
+
+    assert (body["meaning_learning"], body["reading_learning"]) == (1, 1)
+    assert (body["solid_meaning"], body["solid_reading"]) == (1, 0)
+
+
 def test_placement_and_story_ignore_reading_cards(client, as_user, db):
     from app.models import Story
 
