@@ -39,7 +39,7 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
 - [ ] Test adaptatif de niveau JLPT (`docs/research/2026-12-02-jlpt.md`)
 - [ ] Expédition survie : cinq jours de mots de survie, puis Minecraft ou Pokémon en japonais, et un journal de bord
-- [ ] Le village (tranche 7, v0.4)
+- [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
 - [ ] Boucle IA de nuit pour les seuls apprenants choisis par un admin (rejoint la tranche 3)
 
 ## Tranche 2 : voix
@@ -79,8 +79,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 7 : amis
 
 - [x] Comptes séparés et inscriptions ouvertes (realm `akane`)
-- [ ] v0.3 : profils (12 personnages, foulard, accessoires, fonds) et 26 succès à sceaux qui débloquent les cosmétiques (`docs/superpowers/specs/2026-12-01-village-design.md`)
-- [ ] v0.4 : le village (apprenants et activité), la place (discussion, stickers maison), la boîte à idées
+- [x] v0.3 : profils (12 personnages, foulard, accessoires, fonds) et 26 succès à sceaux qui débloquent les cosmétiques (`docs/superpowers/specs/2026-12-01-village-design.md`)
+- [x] Le village (apprenants et activité, réactions), la place (discussion, stickers maison), la boîte à idées ; l'onglet Village remplace l'onglet Profil
 
 - [ ] Ouverture de l'accès et vie à plusieurs
 
