@@ -1,0 +1,73 @@
+from typing import Literal
+
+from pydantic import BaseModel
+
+# Fields named `meaning` carry the text in the language of the request.
+
+
+class KanjiBrief(BaseModel):
+    char: str
+    meaning: str
+    strokes: int
+    met: bool  # a word that uses it is in the learner's reviews
+    solid: bool  # one of those words is retained (solid)
+
+
+class KanjiListOut(BaseModel):
+    kanji: list[KanjiBrief]
+
+
+class ComponentOut(BaseModel):
+    char: str
+    meaning: str  # the hand-written keyword
+    original: str | None  # the full form of a variant (氵 is 水)
+    phonetic: bool  # KanjiVG marks it as the element that gives the sound
+    in_akane: bool  # it is also a kanji of Akane, with its own page
+
+
+class KanjiWordOut(BaseModel):
+    slug: str
+    jp: str
+    reading: str
+    meaning: str
+    status: Literal["solid", "learning"] | None  # None: not in the reviews yet
+
+
+class MemberOut(BaseModel):
+    char: str
+    on: list[str]
+    meaning: str
+    match: Literal["same", "near", "other"]  # its on reading is the family's, the family's but for a dakuten, or another
+    in_akane: bool
+    met: bool
+
+
+class FamilyOut(BaseModel):
+    phonetic: str
+    phonetic_meaning: str
+    role: Literal["member", "head"]  # the kanji has this phonetic element, or is it
+    reading: str
+    same: int
+    near: int
+    near_readings: list[str]
+    total: int
+    members: list[MemberOut]
+
+
+class GuessOut(BaseModel):
+    family: str  # the phonetic element whose family the learner knows
+    known: list[str]  # members already met, as clues
+    choices: list[str]
+
+
+class KanjiOut(BaseModel):
+    char: str
+    meaning: str
+    on: list[str]
+    kun: list[str]
+    strokes: list[str]  # SVG paths in order, in a 109 x 109 box (KanjiVG)
+    components: list[ComponentOut]
+    words: list[KanjiWordOut]
+    families: list[FamilyOut]
+    met: bool
+    guess: GuessOut | None  # Kon asks the reading first: a new kanji of a family already met (switch `kanji`)

@@ -116,7 +116,7 @@ def test_purge_runs_at_most_once_an_hour(client, db):
     assert db.query(Event).count() == 3  # the old row is not purged again within the hour
 
 
-NEW_FLAGS = {"jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True, "ear_dojo": True}  # test_lire.py
+NEW_FLAGS = {"jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True, "ear_dojo": True, "kanji": True}  # test_lire.py
 
 
 def test_me_has_default_flags_and_is_admin(client, db):

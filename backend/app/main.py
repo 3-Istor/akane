@@ -7,6 +7,7 @@ from app.database import check_database_connection, is_database_enabled
 from app.routers import (
     admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
 )
+from app.routers import kanji
 
 telemetry.configure_logging()
 
@@ -34,6 +35,7 @@ app.include_router(admin.router)
 app.include_router(dojo.router)
 app.include_router(jlpt.router)
 app.include_router(village.router)
+app.include_router(kanji.router)
 
 
 @app.get("/")
