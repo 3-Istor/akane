@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import random
-import unicodedata
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -17,19 +16,8 @@ from app.services.language import pick
 MAX_CHOICES = 4
 
 
-def plain(kana: str) -> str:
-    """The reading without its dakuten and handakuten: ボウ -> ホウ, ジ -> シ."""
-    return unicodedata.normalize("NFC", "".join(
-        ch for ch in unicodedata.normalize("NFD", kana) if ch not in ("゙", "゚")
-    ))
-
-
-def match(on: list[str], reading: str) -> str:
-    if reading in on:
-        return "same"
-    if any(plain(r) == plain(reading) for r in on):
-        return "near"
-    return "other"
+plain = content.plain
+match = content.match
 
 
 def word_status(db: Session, user: User) -> dict[int, str]:
@@ -77,9 +65,7 @@ def _family(c: content.KanjiContent, key: str, role: str, met: dict, lang: str) 
             "match": match(m["on"], reading), "in_akane": m["c"] in c.kanji, "met": m["c"] in met,
         })
     near = [m for m in members if m["match"] == "near"]
-    near_readings = list(dict.fromkeys(
-        r for m in near for r in m["on"] if plain(r) == plain(reading) and r != reading
-    ))
+    near_readings = list(dict.fromkeys(m["on"][0] for m in near))
     head = fam["head"]
     keyword = c.meanings.get(head)
     head_meaning = pick(keyword["fr"], keyword["en"], lang) if keyword else None

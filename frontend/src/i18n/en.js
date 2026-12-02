@@ -1000,6 +1000,7 @@ export default {
   'kanji.close': 'Close',
   'kanji.credits.strokes': 'Strokes:',
   'kanji.credits.readings': 'Kanji readings and meanings:',
+  'kanji.credits.edited': '; some meanings reworded for Akane',
   'lab.kanji.name': 'Kanji',
   'lab.kanji.what': 'Every kanji of your words in parts (日 + 青 = 晴), with the kanji sharing the sound part and an honest count of those read alike, the stroke order and tracing with a finger or a stylus.',
   'lab.kanji.why': 'A shared part often points to the reading: a study with learners of Japanese shows that the more faithful a family, the more it helps reading.',

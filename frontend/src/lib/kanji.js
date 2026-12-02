@@ -162,3 +162,29 @@ export function traceReducer(state, action) {
 export function familyCount({ same, near, total }) {
   return { same, near, other: total - same - near, total }
 }
+
+// Apple Pencil and other styluses: while a pen is on or near the pad (and for a moment after its last event),
+// a touch is a palm resting on the glass, not a stroke. A pen that lands while a touch stroke is going on
+// takes over: the palm landed first.
+export const PALM_MS = 1000
+
+// What to do with a pointerdown: 'start' a stroke, 'ignore' it, or 'replace' the stroke in progress.
+// `drawing`: the stroke in progress ({id, type}) or null; `penAt`: time of the last pen event (or -Infinity).
+export function pointerDown({ drawing, penAt }, { pointerType, button }, now) {
+  if (pointerType === 'mouse' && button !== 0) return 'ignore'
+  if (pointerType === 'pen') return drawing?.type === 'touch' ? 'replace' : drawing ? 'ignore' : 'start'
+  if (drawing) return 'ignore'
+  if (pointerType === 'touch' && now - penAt < PALM_MS) return 'ignore'
+  return 'start'
+}
+
+const stripMarks = (s) => s.normalize('NFD').replace(/[゙゚]/g, '').normalize('NFC')
+
+// The kun readings worth showing: KANJIDIC lists は.れ and は.れ- apart (the same, shown), and suffix forms
+// with a dakuten (-ば.れ of 秋晴れ, -どき of 時) that only repeat another reading.
+export function uniqueKun(kun) {
+  const bare = (k) => k.replace(/^-|-$/g, '')
+  const plainOf = new Set(kun.filter((k) => !k.startsWith('-')).map((k) => stripMarks(bare(k))))
+  const kept = kun.filter((k) => !(k.startsWith('-') && plainOf.has(stripMarks(bare(k)))))
+  return [...new Map(kept.map((k) => [bare(k), k])).values()]
+}

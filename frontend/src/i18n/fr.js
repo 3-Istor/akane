@@ -1001,6 +1001,7 @@ export default {
   'kanji.close': 'Fermer',
   'kanji.credits.strokes': 'Tracés :',
   'kanji.credits.readings': 'Lectures et sens des kanji :',
+  'kanji.credits.edited': ' ; certains sens reformulés pour Akane',
   'lab.kanji.name': 'Les kanji',
   'lab.kanji.what': "Chaque kanji de tes mots en morceaux (日 + 青 = 晴), avec les kanji qui partagent le morceau du son et le compte honnête de ceux qui se lisent pareil, l'ordre des traits et un tracé au doigt ou au stylet.",
   'lab.kanji.why': "Un morceau commun indique souvent la lecture : une étude chez des apprenants du japonais montre que plus une famille est fidèle, mieux elle aide à lire.",

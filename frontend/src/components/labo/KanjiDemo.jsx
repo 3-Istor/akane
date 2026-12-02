@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useT } from '../../i18n/index.js'
-import KanjiView from '../kanji/KanjiView.jsx'
+import KanjiView from '../kanji/LazyKanjiView.jsx'
 
 const DEMO = ['晴', '時', '海']
 

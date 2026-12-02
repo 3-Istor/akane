@@ -99,6 +99,36 @@ def test_family_tie_prefers_the_phonetic_reading_and_needs_two_members():
     assert bk.head_of("戋/戔V") == "戋"
 
 
+def test_family_counts_main_readings_only():
+    # 聞 is ブン first: KANJIDIC2 also lists モン, but the family of 門 must not claim it.
+    dic = {"門": entry(["モン"]), "問": entry(["モン"]), "聞": entry(["ブン", "モン"])}
+    fam = bk.family("門", ["問", "聞"], dic)
+    assert fam["reading"] == "モン" and fam["same"] == 2
+    # 会 and 絵 are カイ first, エ second: the family is カイ, not エ (kana order used to pick エ).
+    dic = {"会": entry(["カイ", "エ"]), "絵": entry(["カイ", "エ"])}
+    assert bk.family("会", ["絵"], dic)["reading"] == "カイ"
+    # 山 (サン, セン) and 仙 (セン): nobody shares a main reading, so no family.
+    assert bk.family("山", ["仙"], {"山": entry(["サン", "セン"]), "仙": entry(["セン"])}) is None
+
+
+def test_main_readings_a_dakuten_apart_make_a_family():
+    dic = {"度": entry(["ド", "ト"]), "渡": entry(["ト"])}
+    fam = bk.family("度", ["渡"], dic)
+    assert fam["reading"] == "ド" and fam["same"] == 1  # the phonetic's own reading wins the tie
+    assert bk.plain("ボウ") == "ホウ" and bk.plain("パン") == "ハン"
+
+
+def test_refamily_counts_an_existing_file_again():
+    data = {"families": {
+        "門": {"phon": "門", "head": "門", "reading": "モン", "same": 3, "members": [
+            {"c": "門", "on": ["モン"]}, {"c": "問", "on": ["モン"]}, {"c": "聞", "on": ["ブン", "モン"]}]},
+        "山": {"phon": "山", "head": "山", "reading": "セン", "same": 2, "members": [
+            {"c": "山", "on": ["サン", "セン"]}, {"c": "仙", "on": ["セン"]}]},
+    }}
+    out = bk.refamily(data)
+    assert set(out) == {"門"} and out["門"]["same"] == 2 and len(out["門"]["members"]) == 3
+
+
 def test_kanjidic_entry():
     r = lambda t, v: NS(r_type=t, value=v)  # noqa: E731
     m = lambda lang, v: NS(m_lang=lang, value=v)  # noqa: E731

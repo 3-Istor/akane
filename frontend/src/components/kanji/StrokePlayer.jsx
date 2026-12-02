@@ -3,8 +3,24 @@ import { useT } from '../../i18n/index.js'
 import { BOX, pathPoints } from '../../lib/kanji.js'
 import Icon from '../Icon.jsx'
 
+const REDUCE = '(prefers-reduced-motion: reduce)'
+
 export function reducedMotion() {
-  return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  return typeof window !== 'undefined' && Boolean(window.matchMedia?.(REDUCE).matches)
+}
+
+// Follows the system setting while the page is open: the CSS stops the drawing animation at once, so the
+// player must switch to whole strokes at the same moment (an animation that never ends would hide a stroke).
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(reducedMotion)
+  useEffect(() => {
+    const query = typeof window !== 'undefined' ? window.matchMedia?.(REDUCE) : null
+    if (!query?.addEventListener) return undefined
+    const onChange = () => setReduced(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+  return reduced
 }
 
 // The writing grid of a practice sheet: a frame and a dashed cross.
@@ -25,7 +41,7 @@ const DRAW_MS = 650
 // strokes appear whole, one by one.
 export default function StrokePlayer({ char, strokes, size = 220 }) {
   const t = useT()
-  const reduced = useMemo(reducedMotion, [])
+  const reduced = useReducedMotion()
   const [shown, setShown] = useState(reduced ? strokes.length : 0) // strokes fully drawn
   const [playing, setPlaying] = useState(!reduced)
   const timer = useRef(null)

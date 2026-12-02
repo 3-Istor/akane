@@ -10,5 +10,12 @@ de KANJIDIC2 (EDRDG, CC BY-SA 4.0). Les mots-clés des composants sont écrits �
     /tmp/kanji-venv/bin/python -I tools/kanji/build_kanji.py --kanjivg /tmp/kanjivg/kanji --missing   # composants sans mot-clé
     /tmp/kanji-venv/bin/python -I tools/kanji/build_kanji.py --kanjivg /tmp/kanjivg/kanji
 
-Tests : `backend/.venv/bin/python -m pytest tools/kanji -q`. À relancer quand des mots arrivent dans `backend/content/words/`
+Les familles se recomptent sans KanjiVG ni KANJIDIC2 (quand la règle de lecture change) :
+
+    python3 tools/kanji/build_kanji.py --refamily
+
+Les sens retouchés à la main (`backend/content/kanji/keywords.json`) ne passent pas par cet outil : le backend les
+applique au chargement.
+
+Tests : `backend/.venv/bin/python -m pytest tools/kanji -q` (lancés aussi par `make check`). À relancer quand des mots arrivent dans `backend/content/words/`
 (`test_every_kanji_of_akane_has_strokes_and_every_component_a_keyword` le rappelle).

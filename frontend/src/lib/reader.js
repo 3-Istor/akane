@@ -62,3 +62,16 @@ export function lookupBody(kind, storySlug, index, segment) {
   if (segment?.s) body.item_slug = segment.s
   return body
 }
+
+// The keyboard path into a gloss that holds buttons ("Voir le kanji"): the gloss comes after the whole text in
+// the page, so Tab would skip it. From its word, Tab goes to the gloss's first button ('first'); Shift+Tab on
+// that first button goes back to the word ('anchor'); Tab on the last button goes on to the word after it
+// ('after': focus the word, and let the browser's Tab move on from there). null: the browser's own Tab.
+// `at`: 'anchor', the index of the focused gloss button, or null (focus elsewhere).
+export function glossTab(at, count, shift) {
+  if (!count || at == null) return null
+  if (at === 'anchor') return shift ? null : 'first'
+  if (shift && at === 0) return 'anchor'
+  if (!shift && at === count - 1) return 'after'
+  return null
+}

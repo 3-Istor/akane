@@ -34,6 +34,13 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
   kanji jōyō dans les familles), lus hors ligne avec `jamdict` et copiés dans `backend/content/kanji/kanji.json`
   pour les seuls kanji utiles (546 kanji d'Akane et les membres jōyō de leurs familles).
 - Attribution visible au même endroit que KanjiVG.
+- Sens retouchés : là où le sens de KANJIDIC2 se lit mal comme mot-clé (晴 « éclaircir », 話 « tale », 侍 « waiter »,
+  sens restés en anglais dans la colonne française), un mot-clé court, en français et en anglais, le remplace :
+  `backend/content/kanji/keywords.json` (351 kanji, écrits à la main avec Claude, appliqués au chargement ;
+  `kanji.json` garde les sens de KANJIDIC2 tels que construits). Ces sens modifiés sont une œuvre dérivée de
+  KANJIDIC2 et restent sous CC BY-SA 4.0 ; l'appli le dit dans son crédit (« certains sens reformulés pour Akane »).
+- Familles : chaque kanji y compte par sa lecture on principale (la première que donne KANJIDIC2), pas par une
+  lecture rare ; voir la note de conception des kanji.
 - KRADFILE et RADKFILE (EDRDG) ne sont pas utilisés : leur liste plate de radicaux se lit moins bien que la
   décomposition structurée de KanjiVG.
 

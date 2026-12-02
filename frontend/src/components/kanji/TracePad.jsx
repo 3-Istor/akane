@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
-import { BOX, matchStroke, pathPoints, toBox, traceReducer, TRACE_START } from '../../lib/kanji.js'
-import { Grid, reducedMotion } from './StrokePlayer.jsx'
+import { BOX, matchStroke, pathPoints, pointerDown, toBox, traceReducer, TRACE_START } from '../../lib/kanji.js'
+import { Grid, useReducedMotion } from './StrokePlayer.jsx'
 
 const INK = '#c63a22' // vermilion, the live stroke under the finger
 
@@ -9,14 +9,17 @@ const INK = '#c63a22' // vermilion, the live stroke under the finger
 // and rough shape; a good one is inked in, a missed one gets a gentle word, and after two misses the
 // expected stroke shows dashed with its starting point. No score, nothing recorded but the measure event.
 // Optional: everything it teaches is also in the stroke order player above it.
+// With a stylus (Apple Pencil), a palm on the glass is ignored while the pen is down or hovering, and for a
+// moment after (see `pointerDown`); `touch-action: none` on the canvas keeps the page from scrolling under a stroke.
 export default function TracePad({ char, strokes, onDone, size = 260 }) {
   const t = useT()
   const expected = useMemo(() => strokes.map(pathPoints), [strokes])
   const [state, dispatch] = useReducer(traceReducer, { ...TRACE_START, total: strokes.length })
   const [model, setModel] = useState(true)
   const canvasRef = useRef(null)
-  const drawing = useRef(null) // {id, points: [[x, y] in box units]}
-  const reduced = useMemo(reducedMotion, [])
+  const drawing = useRef(null) // {id, type, points: [[x, y] in box units]}
+  const penAt = useRef(-Infinity) // time of the last pen event: palm rejection
+  const reduced = useReducedMotion()
   const reported = useRef(false)
 
   useEffect(() => {
@@ -56,20 +59,25 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
   }
 
   const onPointerDown = (event) => {
-    if (state.done || drawing.current) return
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (state.done) return
+    const now = event.timeStamp || performance.now()
+    const action = pointerDown({ drawing: drawing.current, penAt: penAt.current }, event, now)
+    if (event.pointerType === 'pen') penAt.current = now
+    if (action === 'ignore') return
     event.preventDefault()
+    if (action === 'replace') clear() // the palm's stroke goes, the pen's begins
     try {
       event.currentTarget.setPointerCapture?.(event.pointerId)
     } catch {
       // A pointer the browser no longer tracks: the stroke still draws while it stays on the pad.
     }
     const p = toBox(event.clientX, event.clientY, event.currentTarget.getBoundingClientRect())
-    drawing.current = { id: event.pointerId, points: [p] }
+    drawing.current = { id: event.pointerId, type: event.pointerType, points: [p] }
     lineTo(p, p)
   }
 
   const onPointerMove = (event) => {
+    if (event.pointerType === 'pen') penAt.current = event.timeStamp || performance.now() // hovering counts
     const current = drawing.current
     if (!current || current.id !== event.pointerId) return
     const rect = event.currentTarget.getBoundingClientRect()
@@ -82,11 +90,12 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
   }
 
   const onPointerUp = (event) => {
+    if (event.pointerType === 'pen') penAt.current = event.timeStamp || performance.now()
     const current = drawing.current
     if (!current || current.id !== event.pointerId) return
     drawing.current = null
     clear()
-    if (event.type === 'pointercancel') return
+    if (event.type !== 'pointerup') return // cancelled, or the capture was lost: no verdict
     const result = matchStroke(current.points, expected[state.index])
     dispatch({ type: 'stroke', ok: result.ok, reason: result.reason })
   }
@@ -136,6 +145,7 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
+          onLostPointerCapture={onPointerUp}
           aria-hidden="true"
         />
         {state.done && (

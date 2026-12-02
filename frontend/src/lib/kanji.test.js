@@ -4,12 +4,15 @@ import {
   familyCount,
   kanjiIn,
   matchStroke,
+  PALM_MS,
   pathLength,
+  pointerDown,
   pathPoints,
   resample,
   toBox,
   traceReducer,
   TRACE_START,
+  uniqueKun,
 } from './kanji.js'
 
 const line = (x1, y1, x2, y2, n = 10) =>
@@ -136,6 +139,36 @@ describe('traceReducer', () => {
   it('starts again from scratch', () => {
     const s = traceReducer({ ...start, index: 2, hints: 2 }, { type: 'reset', total: 3 })
     expect(s).toEqual({ ...TRACE_START, total: 3 })
+  })
+})
+
+describe('pointerDown (palm rejection)', () => {
+  const idle = { drawing: null, penAt: -Infinity }
+  it('starts a stroke with a finger, a pen or the main mouse button', () => {
+    expect(pointerDown(idle, { pointerType: 'touch' }, 0)).toBe('start')
+    expect(pointerDown(idle, { pointerType: 'pen', button: 0 }, 0)).toBe('start')
+    expect(pointerDown(idle, { pointerType: 'mouse', button: 0 }, 0)).toBe('start')
+    expect(pointerDown(idle, { pointerType: 'mouse', button: 2 }, 0)).toBe('ignore')
+  })
+  it('ignores a palm while the pen is down or was just there', () => {
+    const pen = { drawing: { id: 1, type: 'pen' }, penAt: 100 }
+    expect(pointerDown(pen, { pointerType: 'touch' }, 150)).toBe('ignore')
+    const lifted = { drawing: null, penAt: 100 }
+    expect(pointerDown(lifted, { pointerType: 'touch' }, 100 + PALM_MS - 1)).toBe('ignore')
+    expect(pointerDown(lifted, { pointerType: 'touch' }, 100 + PALM_MS + 1)).toBe('start')
+  })
+  it('lets the pen take over from a palm that landed first, never a second finger', () => {
+    const palm = { drawing: { id: 1, type: 'touch' }, penAt: -Infinity }
+    expect(pointerDown(palm, { pointerType: 'pen', button: 0 }, 0)).toBe('replace')
+    expect(pointerDown(palm, { pointerType: 'touch' }, 0)).toBe('ignore')
+  })
+})
+
+describe('uniqueKun', () => {
+  it('drops repeats and suffix forms that only add a dakuten', () => {
+    expect(uniqueKun(['は.れる', 'は.れ', 'は.れ-', '-ば.れ', 'は.らす'])).toEqual(['は.れる', 'は.れ-', 'は.らす'])
+    expect(uniqueKun(['とき', '-どき'])).toEqual(['とき'])
+    expect(uniqueKun(['-ばこ'])).toEqual(['-ばこ'])
   })
 })
 

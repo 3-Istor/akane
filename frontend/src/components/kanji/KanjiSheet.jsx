@@ -5,7 +5,7 @@ import { useT } from '../../i18n/index.js'
 import { flagsOf } from '../../lib/labo.js'
 import { track } from '../../lib/track.js'
 import Icon from '../Icon.jsx'
-import KanjiView from './KanjiView.jsx'
+import KanjiView from './LazyKanjiView.jsx'
 import './Kanji.css'
 
 // The `kanji` switch of the Labo (on by default, and while /api/me is on its way).
@@ -39,24 +39,57 @@ export function KanjiButtons({ chars, onOpen, className = '' }) {
   )
 }
 
-// A sheet over the current screen (a review, a story): the screen underneath keeps its state.
-// Escape or the close button closes it and gives the focus back; keys typed inside never reach the
-// screen underneath (the session rates cards with 1 to 4).
-export default function KanjiSheet({ char, from, onClose }) {
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+
+// Tab and Shift+Tab go round inside the panel: the next element after the last is the first.
+export function cycleFocus(panel, event) {
+  if (event.key !== 'Tab' || !panel) return
+  const items = [...panel.querySelectorAll(FOCUSABLE)].filter((el) => !el.closest('[inert]'))
+  if (!items.length) return
+  const first = items[0]
+  const last = items.at(-1)
+  const active = panel.ownerDocument.activeElement
+  if (event.shiftKey && (active === first || !panel.contains(active))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+// A sheet over the current screen (a review, a story): the screen underneath keeps its state but is inert
+// while the sheet is open (no focus, no screen reader, no click), and Tab goes round inside the sheet.
+// Escape or the close button closes it and gives the focus back to what opened it, or to `returnTo` when
+// that is gone (the story's gloss closes on a tap in the sheet). Keys typed inside never reach the screen
+// underneath (the session rates cards with 1 to 4).
+export default function KanjiSheet({ char, from, onClose, returnTo = null }) {
   const t = useT()
   const [current, setCurrent] = useState(char)
   const [trail, setTrail] = useState([])
+  const rootRef = useRef(null)
+  const panelRef = useRef(null)
   const closeRef = useRef(null)
   const back = useRef(typeof document !== 'undefined' ? document.activeElement : null)
+  const fallback = useRef(returnTo)
+  fallback.current = returnTo
 
   useEffect(() => {
     track('kanji_open', { feature: 'kanji', props: { from } })
-    closeRef.current?.focus()
     const previous = back.current
+    const made = [...document.body.children].filter((el) => el !== rootRef.current && !el.inert)
+    made.forEach((el) => {
+      el.inert = true
+    })
+    closeRef.current?.focus()
     document.body.classList.add('kanji-sheet-open')
     return () => {
       document.body.classList.remove('kanji-sheet-open')
-      previous?.focus?.({ preventScroll: true })
+      made.forEach((el) => {
+        el.inert = false
+      })
+      const target = previous?.isConnected ? previous : fallback.current
+      target?.focus?.({ preventScroll: true })
     }
   }, [from])
 
@@ -70,12 +103,17 @@ export default function KanjiSheet({ char, from, onClose }) {
   }
 
   return createPortal(
-    <div className="kanji-sheet" onKeyDown={(e) => {
-      e.stopPropagation()
-      if (e.key === 'Escape') onClose()
-    }}>
+    <div
+      ref={rootRef}
+      className="kanji-sheet"
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.key === 'Escape') onClose()
+        cycleFocus(panelRef.current, e)
+      }}
+    >
       <div className="kanji-sheet__scrim" onClick={onClose} aria-hidden="true" />
-      <div className="kanji-sheet__panel" role="dialog" aria-modal="true" aria-label={t('kanji.sheetAria', { char: current })}>
+      <div ref={panelRef} className="kanji-sheet__panel" role="dialog" aria-modal="true" aria-label={t('kanji.sheetAria', { char: current })}>
         <div className="kanji-sheet__bar">
           {trail.length > 0 ? (
             <button type="button" className="kanji-ctl kanji-ctl--quiet" onClick={goBack}>

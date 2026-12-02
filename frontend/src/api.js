@@ -241,4 +241,19 @@ export const getKanjiList = () => request('GET', '/kanji')
 //     families: [{phonetic, phonetic_meaning, role: 'member'|'head', reading, same, near, near_readings, total,
 //                 members: [{char, on, meaning, match: 'same'|'near'|'other', in_akane, met}]}],
 //     guess: {family, known: string[], choices: string[]} | null}; 404 for a kanji outside Akane's words
-export const getKanji = (char) => request('GET', `/kanji/${encodeURIComponent(char)}`)
+// Kept a few minutes per kanji and language: going back and forth between a kanji and its components or its
+// family (the sheet's "back" trail) asks the server once. A failure is not kept.
+export const KANJI_CACHE_MS = 5 * 60 * 1000
+const kanjiCache = new Map()
+export function getKanji(char, now = Date.now()) {
+  const key = `${getLanguage()}:${char}`
+  const hit = kanjiCache.get(key)
+  if (hit && now - hit.at < KANJI_CACHE_MS) return hit.promise
+  const promise = request('GET', `/kanji/${encodeURIComponent(char)}`)
+  kanjiCache.set(key, { at: now, promise })
+  promise.catch(() => {
+    if (kanjiCache.get(key)?.promise === promise) kanjiCache.delete(key)
+  })
+  return promise
+}
+export const clearKanjiCache = () => kanjiCache.clear()

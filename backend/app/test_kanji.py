@@ -84,7 +84,8 @@ def test_bad_content_is_refused():
     with pytest.raises(ContentError, match="nobody"):
         kc.validate(d, meanings)
     d = copy.deepcopy(data)
-    d["families"]["青"]["same"] = 1
+    for m in d["families"]["青"]["members"][1:]:
+        m["on"] = ["ナイ"]
     with pytest.raises(ContentError, match="read alike"):
         kc.validate(d, meanings)
     d = copy.deepcopy(data)
@@ -98,6 +99,38 @@ def test_plain_and_match():
     assert service.match(["ホウ"], "ホウ") == "same"
     assert service.match(["ボウ"], "ホウ") == "near"
     assert service.match(["タイ"], "ジ") == "other"
+    # Only the main reading counts: 聞 is ブン, even if KANJIDIC2 also lists モン.
+    assert service.match(["ブン", "モン"], "モン") == "other"
+    assert service.match([], "モン") == "other"
+
+
+def test_hand_written_keywords_replace_the_kanjidic_meanings():
+    c = kc.load()
+    assert (c.kanji["晴"]["meaning_fr"], c.kanji["晴"]["meaning_en"]) == ("beau temps", "clear sky")
+    assert c.kanji["話"]["meaning_en"] == "talk"
+    # In the families too, for a kanji outside Akane's words.
+    members = {m["c"]: m for f in c.families.values() for m in f["members"]}
+    assert members["頂"]["meaning_fr"] == "sommet"
+    raw = json.loads(kc.DATA_FILE.read_text(encoding="utf-8"))
+    assert raw["kanji"]["晴"]["meaning_fr"] == "éclaircir"  # kanji.json keeps KANJIDIC2 as built
+
+
+def test_bad_keywords_are_refused():
+    data = json.loads(kc.DATA_FILE.read_text(encoding="utf-8"))
+    meanings = json.loads(kc.MEANINGS_FILE.read_text(encoding="utf-8"))
+    with pytest.raises(ContentError, match="em dash"):
+        kc.validate(copy.deepcopy(data), meanings, {"晴": {"fr": "beau — temps", "en": "clear sky"}})
+    with pytest.raises(ContentError, match="French and English"):
+        kc.validate(copy.deepcopy(data), meanings, {"晴": {"fr": "beau temps"}})
+    with pytest.raises(ContentError, match="neither"):
+        kc.validate(copy.deepcopy(data), meanings, {"鬱": {"fr": "x", "en": "x"}})
+
+
+def test_every_keyword_is_short_and_has_no_em_dash():
+    keywords = json.loads(kc.KEYWORDS_FILE.read_text(encoding="utf-8"))
+    for c, kw in keywords.items():
+        for value in (kw["fr"], kw["en"]):
+            assert len(value) <= 24 and "—" not in value, (c, value)
 
 
 # ---------------------------------------------------------------- API
@@ -111,7 +144,7 @@ def test_kanji_page_in_french(client, as_user, db):
     assert r.status_code == 200
     body = r.json()
     assert body["char"] == "晴" and body["on"] == ["セイ"] and len(body["strokes"]) == 12
-    assert body["meaning"] == "éclaircir"
+    assert body["meaning"] == "beau temps"
     assert [(c["char"], c["phonetic"], c["page"]) for c in body["components"]] == [("日", False, "日"), ("青", True, "青")]
     parts = client.get("/api/kanji/海").json()["components"]
     assert parts[0]["char"] == "氵" and parts[0]["original"] == "水" and parts[0]["page"] == "水"
@@ -119,8 +152,9 @@ def test_kanji_page_in_french(client, as_user, db):
     assert body["words"] == [{"slug": "hare", "jp": "晴れ", "reading": "はれ", "meaning": "beau temps", "status": "solid"}]
     fam = body["families"][0]
     assert fam["phonetic"] == "青" and fam["role"] == "member" and fam["reading"] == "セイ"
-    assert fam["same"] == 7 and fam["total"] == 7
+    assert fam["same"] == 6 and fam["total"] == 7  # 情 reads ジョウ first
     members = {m["char"]: m for m in fam["members"]}
+    assert members["情"]["match"] == "other"
     assert members["晴"]["met"] and members["晴"]["in_akane"] and not members["清"]["in_akane"]
     assert body["met"] is True and body["guess"] is None
 
@@ -181,7 +215,7 @@ def test_list_marks_the_kanji_met(client, as_user, db):
     body = client.get("/api/kanji").json()["kanji"]
     assert len(body) == len(kc.content().kanji)
     by = {k["char"]: k for k in body}
-    assert by["時"] == {"char": "時", "meaning": "temps", "strokes": 10, "met": True, "solid": True}
+    assert by["時"] == {"char": "時", "meaning": "heure, temps", "strokes": 10, "met": True, "solid": True}
     assert by["間"]["solid"] and by["待"]["met"] and not by["待"]["solid"] and not by["晴"]["met"]
 
 

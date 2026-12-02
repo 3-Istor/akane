@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { getKanji } from '../../api.js'
 import { useT } from '../../i18n/index.js'
 import { errorMessage } from '../../lib/errors.js'
-import { familyCount } from '../../lib/kanji.js'
+import { familyCount, uniqueKun } from '../../lib/kanji.js'
 import { track } from '../../lib/track.js'
 import Art from '../Art.jsx'
+import Credits from './Credits.jsx'
 import StrokePlayer from './StrokePlayer.jsx'
 import TracePad from './TracePad.jsx'
 import './Kanji.css'
@@ -120,16 +121,8 @@ function Components({ items, onOpen }) {
   )
 }
 
-// The member's reading that tells its place in the family: the family's own, else the near one, else its first.
-function shownReading(member, family) {
-  if (member.on.includes(family.reading)) return family.reading
-  return member.on.find((r) => family.near_readings.includes(r)) ?? member.on[0] ?? ''
-}
-
-// KANJIDIC lists は.れ and は.れ- apart: shown, they are the same.
-function uniqueKun(kun) {
-  return [...new Map(kun.map((k) => [k.replace(/^-|-$/g, ''), k])).values()]
-}
+// A member shows its main reading: the one the family is counted on (聞 shows ブン in the family of 門).
+const shownReading = (member) => member.on[0] ?? ''
 
 function Family({ family, current, onOpen }) {
   const t = useT()
@@ -166,7 +159,7 @@ function Family({ family, current, onOpen }) {
                 {m.char}
               </span>
               <span className="kanji-member__on" lang="ja">
-                {shownReading(m, family)}
+                {shownReading(m)}
               </span>
               {m.met && <span className="kanji-member__met" aria-hidden="true" />}
             </>
@@ -189,23 +182,6 @@ function Family({ family, current, onOpen }) {
       </ul>
       <p className="kanji-note">{t(steady ? 'kanji.family.steady' : 'kanji.family.loose')}</p>
     </section>
-  )
-}
-
-export function Credits() {
-  const t = useT()
-  return (
-    <p className="kanji-credits">
-      {t('kanji.credits.strokes')}{' '}
-      <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener noreferrer">
-        KanjiVG
-      </a>{' '}
-      (Ulrich Apel, CC BY-SA 3.0). {t('kanji.credits.readings')}{' '}
-      <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer">
-        KANJIDIC2, EDRDG
-      </a>{' '}
-      (CC BY-SA 4.0).
-    </p>
   )
 }
 
@@ -312,9 +288,12 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
                 <span className="kanji-word__jp" lang="ja">
                   {w.jp}
                 </span>
-                <span className="kanji-word__reading" lang="ja">
-                  {w.reading}
-                </span>
+                {/* While Kon waits for a guess, a word's reading would give the answer away. */}
+                {!guess && (
+                  <span className="kanji-word__reading" lang="ja">
+                    {w.reading}
+                  </span>
+                )}
                 <span className="kanji-word__meaning">{w.meaning}</span>
                 {w.status && <span className="kanji-word__status">{t(`kanji.status.${w.status}`)}</span>}
               </li>

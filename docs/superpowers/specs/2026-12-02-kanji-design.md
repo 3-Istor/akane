@@ -26,10 +26,20 @@ Lot du 2 décembre 2026, en test au Labo (interrupteur `kanji`, allumé par déf
   décomposition structurée (晴 : 日 + 青).
 - Les mots-clés des 356 composants (`backend/content/kanji/meanings.json`) sont écrits à la main, en français et en
   anglais, courts et mémorables.
-- Sortie : `backend/content/kanji/kanji.json` (546 kanji, 212 familles, environ 590 Ko, lu au démarrage comme le dojo,
-  jamais synchronisé en base). Une famille = les kanji jōyō qui partagent un élément phonétique (l'élément compris
-  s'il est jōyō) ; sa lecture est la lecture on la plus partagée, et il faut qu'au moins deux membres la partagent. Le serveur compte en plus les lectures « presque pareilles »
-  (à un dakuten près : ボウ et ホウ).
+- Sens des kanji : celui de KANJIDIC2, sauf là où il se lit mal comme mot-clé (晴 « éclaircir », 話 « tale »,
+  機 « métier à tisser ») ; `backend/content/kanji/keywords.json` (écrit à la main, revu sur les 546 kanji et les
+  membres des familles) le remplace au chargement par un mot-clé court et naturel (晴 « beau temps », 機 « machine »).
+  Dérivé de KANJIDIC2, sous CC BY-SA 4.0, signalé dans le crédit.
+- Sortie : `backend/content/kanji/kanji.json` (546 kanji, 197 familles, environ 590 Ko, lu par le backend à la
+  première demande puis gardé en mémoire, jamais synchronisé en base). Le navigateur ne le reçoit jamais entier : une
+  page de kanji demande `GET /api/kanji/<char>` (quelques Ko, gardés cinq minutes côté client), et le code de la page
+  (tracés, canevas) est un morceau à part du bundle, chargé au premier kanji ouvert. Une famille = les kanji jōyō qui partagent un élément phonétique (l'élément compris
+  s'il est jōyō). Chaque membre y compte par sa lecture on principale (la première de KANJIDIC2) : 聞 est ブン, même
+  si KANJIDIC2 connaît aussi モン, et 情 (ジョウ) n'est pas compté セイ dans la famille de 青. La famille est le plus
+  grand groupe de lectures principales pareilles ou presque pareilles (à un dakuten près : ボウ et ホウ), il en faut
+  au moins deux ; sa lecture est la plus fréquente du groupe (à égalité, celle de l'élément lui-même). Revue du
+  2 décembre : compter toutes les lectures gonflait les familles (6 sur 6 pour 交 avec 較 カク) ou en inventait
+  (山 セン avec 仙) ; 197 familles restent sur 212.
 
 ## API
 
@@ -50,7 +60,13 @@ Lot du 2 décembre 2026, en test au Labo (interrupteur `kanji`, allumé par déf
   trait sur un canevas (pointer events, `touch-action: none`). Vérificateur simple : sens (début et fin), puis
   distance moyenne entre les deux tracés rééchantillonnés à 16 points. Retour doux ; après deux essais manqués,
   le trait attendu apparaît en pointillé avec son point de départ. Aucun score.
-- `prefers-reduced-motion` : pas d'animation, le trait suivant s'affiche d'un coup. Au clavier, l'animation se
+- Stylet (Apple Pencil) : tant que le stylet touche ou survole le canevas, et une seconde après, un contact du doigt
+  est une paume posée et ne trace rien ; un stylet qui se pose pendant un tracé au doigt le remplace.
+- Feuille : l'écran dessous est `inert`, Tab tourne dans la feuille, le focus revient à ce qui l'a ouverte (au mot
+  de l'histoire si le coup d'œil s'est refermé). Dans une histoire, Tab depuis un mot ouvert au clavier mène aux
+  boutons « Voir le kanji » de son coup d'œil, puis au mot suivant.
+- `prefers-reduced-motion` : pas d'animation, le trait suivant s'affiche d'un coup (suivi en direct si le réglage
+  change pendant que la page est ouverte). Au clavier, l'animation se
   lit avec des boutons et le tracé reste facultatif.
 
 ## Mesure

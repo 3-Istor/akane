@@ -1,5 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, finishStory, getAchievements, getMe, logLookup, saveProfile } from './api.js'
+import {
+  ApiError,
+  clearKanjiCache,
+  finishStory,
+  getAchievements,
+  getKanji,
+  getMe,
+  KANJI_CACHE_MS,
+  logLookup,
+  saveProfile,
+} from './api.js'
 import { errorMessage, sessionExpired } from './lib/errors.js'
 import { setLanguage } from './i18n/index.js'
 
@@ -191,5 +201,31 @@ describe('labo calls', () => {
     const fn = stubFetch(async () => new Response('{}', { status: 200 }))
     await updateSettings({ flags: { golden: false } })
     expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ flags: { golden: false } })
+  })
+})
+
+describe('getKanji', () => {
+  afterEach(() => clearKanjiCache())
+
+  it('asks the server once per kanji and language for a few minutes', async () => {
+    const fn = stubFetch(async () => new Response('{"char":"晴"}', { status: 200 }))
+    setLanguage('fr')
+    expect(await getKanji('晴', 0)).toEqual({ char: '晴' })
+    await getKanji('晴', 1000)
+    expect(fn).toHaveBeenCalledTimes(1)
+    expect(fn.mock.calls[0][0]).toBe(`/api/kanji/${encodeURIComponent('晴')}`)
+    setLanguage('en')
+    await getKanji('晴', 1000)
+    expect(fn).toHaveBeenCalledTimes(2)
+    setLanguage('fr')
+    await getKanji('晴', KANJI_CACHE_MS + 1)
+    expect(fn).toHaveBeenCalledTimes(3)
+  })
+
+  it('does not keep a failure', async () => {
+    const fn = stubFetch(async () => new Response('{"detail":"no"}', { status: 500 }))
+    await getKanji('雨', 0).catch(() => {})
+    await getKanji('雨', 1).catch(() => {})
+    expect(fn).toHaveBeenCalledTimes(2)
   })
 })

@@ -570,12 +570,17 @@ button.kanji-member {
 
 .trace-pad__stage {
   position: relative;
+  /* A stylus held still must not select text or open the iOS magnifier or callout. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .trace-pad__canvas {
   position: absolute;
   inset: 0;
   touch-action: none;
+  overscroll-behavior: contain;
   cursor: crosshair;
   border-radius: 12px;
 }
@@ -916,8 +921,40 @@ body.kanji-sheet-open {
   padding: var(--space-3);
 }
 
+/* At 390 px the demo frame is narrow: the readings go under the kanji and its keyword, across the whole width. */
 .demo-kanji__paper .kanji-hero {
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-areas:
+    'paper meaning'
+    'paper strokes'
+    'readings readings';
+  column-gap: var(--space-3);
+  row-gap: 6px;
+  align-items: center;
+}
+
+.demo-kanji__paper .kanji-hero__text {
+  display: contents;
+}
+
+.demo-kanji__paper .kanji-hero__paper {
+  grid-area: paper;
+}
+
+.demo-kanji__paper .kanji-hero__meaning {
+  grid-area: meaning;
+  align-self: end;
+}
+
+.demo-kanji__paper .kanji-hero__strokes {
+  grid-area: strokes;
+  align-self: start;
+}
+
+.demo-kanji__paper .kanji-readings {
+  grid-area: readings;
+  margin-top: var(--space-2);
 }
 
 .demo-kanji__paper .kanji-hero__paper {

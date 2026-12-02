@@ -14,6 +14,7 @@ The keywords of the components (`meanings.json`) are written by hand for Akane. 
 that still need one.
 
     python3 tools/kanji/build_kanji.py --kanjivg /tmp/kanjivg/kanji [--missing]
+    python3 tools/kanji/build_kanji.py --refamily   # count the families of kanji.json again
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -185,33 +187,71 @@ def head_of(phon: str) -> str:
     return phon.split("/")[0][0]
 
 
+def plain(kana: str) -> str:
+    """The reading without its dakuten and handakuten: ボウ -> ホウ, ジ -> シ (as the server counts "near")."""
+    return unicodedata.normalize("NFC", "".join(
+        ch for ch in unicodedata.normalize("NFD", kana) if ch not in ("\u3099", "\u309a")
+    ))
+
+
+def family_reading(members: list[dict], head_on: list[str]) -> tuple[str, int] | None:
+    """The reading a family sings, and how many members it is the main reading of.
+
+    Each member counts by its main on reading only (the first KANJIDIC2 lists): 聞 is ブン, not モン, even though
+    KANJIDIC2 also knows モン. Main readings that differ by a dakuten only (ホウ, ボウ) sing together: the family
+    is the largest such group, and its reading the most common main reading in it (ties: the phonetic's own main
+    reading, then kana order). None when no two members share a main reading, even nearly."""
+    mains = [m["on"][0] for m in members if m["on"]]
+    if not mains:
+        return None
+    head_main = head_on[0] if head_on else None
+    groups = Counter(plain(r) for r in mains)
+    exact = Counter(mains)
+    group = max(groups, key=lambda g: (groups[g], head_main is not None and plain(head_main) == g,
+                                       -ord(g[0])))
+    if groups[group] < 2:
+        return None
+    best = max((r for r in exact if plain(r) == group), key=lambda r: (exact[r], r == head_main, -ord(r[0])))
+    return best, exact[best]
+
+
 def family(phon: str, members: list[str], dic: dict) -> dict | None:
     """The jōyō kanji sharing the phonetic element `phon`, and how consistently they are read.
 
     `dic`: char -> {on: [...], grade, meaning_fr, meaning_en}. The phonetic itself counts as a member when it is a
-    jōyō kanji. The family reading is the on reading shared by the most members (ties: the phonetic's own
-    reading, then kana order). None when fewer than two members are jōyō or share a reading."""
+    jōyō kanji. The family reading is the main on reading of the most members (see `family_reading`).
+    None when fewer than two members are jōyō or share a main reading."""
     head = head_of(phon)
     chars = [c for c in dict.fromkeys([head, *members]) if c in dic and dic[c].get("grade") in JOYO_GRADES]
     if len(chars) < 2:
         return None
-    counts = Counter(r for c in chars for r in dict.fromkeys(dic[c]["on"]))
-    if not counts:
+    entries = [
+        {"c": c, "on": dic[c]["on"], "meaning_fr": dic[c]["meaning_fr"], "meaning_en": dic[c]["meaning_en"]}
+        for c in chars
+    ]
+    return _family_of(phon, head, entries, dic.get(head, {}).get("on", []))
+
+
+def _family_of(phon: str, head: str, entries: list[dict], head_on: list[str]) -> dict | None:
+    found = family_reading(entries, head_on)
+    if found is None:
         return None
-    head_on = dic.get(head, {}).get("on", [])
-    best = max(counts, key=lambda r: (counts[r], r in head_on, -ord(r[0])))
-    if counts[best] < 2:  # nobody sings together: not a family
-        return None
-    return {
-        "phon": phon,
-        "head": head,
-        "reading": best,
-        "same": counts[best],
-        "members": [
-            {"c": c, "on": dic[c]["on"], "meaning_fr": dic[c]["meaning_fr"], "meaning_en": dic[c]["meaning_en"]}
-            for c in chars
-        ],
-    }
+    reading, same = found
+    return {"phon": phon, "head": head, "reading": reading, "same": same, "members": entries}
+
+
+def refamily(data: dict) -> dict:
+    """The families of an existing kanji.json, their readings counted again (members and their readings kept).
+
+    Lets the reading rule change without KanjiVG or KANJIDIC2 at hand: a family's members already carry their on
+    readings, and the head's own readings are those of its member entry, if it is one."""
+    out = {}
+    for key, fam in data["families"].items():
+        head_on = next((m["on"] for m in fam["members"] if m["c"] == fam["head"]), [])
+        new = _family_of(fam["phon"], fam["head"], fam["members"], head_on)
+        if new:
+            out[key] = new
+    return out
 
 
 # ---------------------------------------------------------------- KANJIDIC2
@@ -295,10 +335,21 @@ def component_chars(kanji: dict) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--kanjivg", type=Path, required=True, help="the kanji/ folder of a KanjiVG clone")
+    ap.add_argument("--kanjivg", type=Path, help="the kanji/ folder of a KanjiVG clone")
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--missing", action="store_true", help="list the components without a keyword, and stop")
+    ap.add_argument("--refamily", action="store_true",
+                    help="count the families of the existing kanji.json again (no KanjiVG or KANJIDIC2 needed)")
     args = ap.parse_args(argv)
+    out = args.out / "kanji.json"
+    if args.refamily:
+        data = json.loads(out.read_text(encoding="utf-8"))
+        data["families"] = refamily(data)
+        out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"{len(data['families'])} families -> {out}")
+        return 0
+    if args.kanjivg is None:
+        ap.error("--kanjivg is required (or --refamily)")
 
     words = [w for f in sorted(WORDS_DIR.glob("*.json")) for w in json.loads(f.read_text(encoding="utf-8"))]
     meanings_file = args.out / "meanings.json"
@@ -323,7 +374,6 @@ def main(argv=None) -> int:
         "kanjidic": "KANJIDIC2, Electronic Dictionary Research and Development Group, CC BY-SA 4.0, "
                     "https://www.edrdg.org/edrdg/licence.html",
     }
-    out = args.out / "kanji.json"
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(data['kanji'])} kanji, {len(comps)} components, {len(data['families'])} families -> {out}"
           f" ({out.stat().st_size // 1024} KB)")
