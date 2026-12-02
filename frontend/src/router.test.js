@@ -19,6 +19,7 @@ describe('parsePath', () => {
     expect(parsePath('#/village/12')).toEqual({ name: 'villager', params: { id: '12' } })
     expect(parsePath('#/village/abc').name).toBe('notFound')
     expect(parsePath('#/labo')).toEqual({ name: 'labo', params: {} })
+    expect(parsePath('#/dojo')).toEqual({ name: 'dojo', params: {} })
     expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
     expect(parsePath('#/story/%E8%8C%B6')).toEqual({ name: 'story', params: { slug: '茶' } })
   })

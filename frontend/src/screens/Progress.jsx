@@ -344,6 +344,13 @@ export default function Progress() {
             </a>
           )}
 
+          {me && me.flags?.ear_dojo !== false && (
+            <a href="#/dojo" className="btn btn--paper btn--md btn--block progress__dojo">
+              <span>{t('progress.dojo')}</span>
+              <span className="btn__sub">{t('progress.dojoSub')}</span>
+            </a>
+          )}
+
           {me?.flags?.jlpt !== false && (
             <a href="#/jlpt" className="btn btn--paper btn--md btn--block progress__jlpt">
               <span>{t('jlpt.progressLink')}</span>

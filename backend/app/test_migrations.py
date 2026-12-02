@@ -266,6 +266,27 @@ def test_jlpt_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
 
+
+def test_ear_dojo_migration_adds_ear_trials_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0012")
+    upgrade_to(db_path, monkeypatch, "0013")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(ear_trials)")}
+        assert {"user_id", "pair_id", "contrast", "kind", "voice", "target", "answer", "correct", "created_at"} <= cols
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+
+    downgrade_to(db_path, monkeypatch, "0012")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert "ear_trials" not in tables and "jlpt_attempts" in tables
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_kon_vigil_survival_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
     db_path = tmp_path / "app.db"
     upgrade_to(db_path, monkeypatch, "0014")
@@ -273,8 +294,11 @@ def test_kon_vigil_survival_migration_adds_two_tables_and_downgrades(tmp_path, m
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"vigils", "expedition_logs"} <= tables
 
-    downgrade_to(db_path, monkeypatch, "0012")
+    downgrade_to(db_path, monkeypatch, "0013")
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert not {"vigils", "expedition_logs"} & tables
-    assert applied_revision(db_path) == "0012"
+    assert applied_revision(db_path) == "0013"
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision() == "0014"

@@ -55,6 +55,15 @@ and `jlpt_responses` and a retest is suggested after two weeks. Drills by sectio
 Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
 `akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
 
+The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
+trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
+validated by `app/content/dojo.py`; pitch pairs carry a dictionary `accent`). `GET /api/dojo` serves them, `POST /api/dojo/rounds`
+stores a round of trials judged by the server (table `ear_trials`, 403 when the switch is off), `GET /api/dojo/progress` gives
+per-contrast accuracy this week, last week and overall. Its audio is several VOICEVOX voices made offline by
+`tools/voice/dojo_voices.py` into `frontend/public/audio/dojo/` (`index.json` lists voices and credits; every credit shown must
+stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
+and its Labo fiche stays "soon". Migration `0013` (after `0012`).
+
 Three more Labo tests (flags on by default, design in `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`):
 `kon_learns` (once a Paris day, after the last card of the session, Kon's notebook shows one of the learner's own
 typed-reading mistakes from 1 to 30 days ago, golden first, then confusions, then slips; the learner taps or types the
@@ -62,7 +71,7 @@ right reading; `GET /api/kon/mistake`, `POST /api/kon/lessons`; no FSRS rating, 
 (la veillée: after 18:00 Paris, once the day's session is done, an optional flip-through of the day's new and missed
 words with no rating, `#/veillee`, offered quietly on Home with "Pas ce soir", never a notification; table `vigils`;
 the next morning a one-minute wake-up before the cards and those words first in `POST /api/session/start`;
-`GET/POST /api/vigil`, `POST /api/vigil/morning`) and `survival` (l'expédition survie, `#/survie`: the survival kit
+`GET/POST /api/vigil`, `POST /api/vigil/morning`) and `survival` (l'expédition survie, `#/survie`, which says it is off with a link to the Labo when the switch is off, adding answering 409: the survival kit
 `backend/content/packs/survie.json`, 85 entries, loaded by the sync as items of kind `pack` that never come as daily new
 words or in the placement, added by the learner three a day from tomorrow with `POST /api/survival/words`; a private
 expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /api/survival/log/{id}`, never shown to

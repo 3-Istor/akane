@@ -11,8 +11,10 @@ EventName = Literal[
     "kon_lesson", "vigil_done", "vigil_wake", "survival_add", "expedition_log",
 ]
 # The test switches and their defaults.
-FLAGS = {"golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
-         "kon_learns": True, "vigil": True, "survival": True}
+FLAGS = {
+    "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
+    "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True,
+}
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024
 MAX_BATCH = 20

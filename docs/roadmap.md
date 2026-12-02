@@ -35,7 +35,9 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [x] Les furigana qui s'effacent à mesure que le mot devient solide (en test)
 - [x] Quiz éclair après l'histoire et pré-test avant (en test)
 - [x] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais (en test)
-- [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
+- [x] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix : écran `#/dojo` (manches de 12 écoutes, un intrus toutes les quatre, réponse et réécoute dans la même voix, progrès par type de son), 74 paires et ensembles sur 8 contrastes (`backend/content/dojo/pairs.json`), table `ear_trials` (migration 0013), interrupteur `ear_dojo`
+- [ ] Audio du dojo en six voix VOICEVOX : à générer sur la workstation avec `tools/voice/prompt-dojo.md` ; d'ici là l'écran dit que les voix arrivent et la fiche reste « Bientôt » avec une démo à une voix
+- [ ] Mesure du dojo : test AXB avec des mots et des voix jamais entendus, avant puis toutes les deux semaines (d')
 - [x] Kon apprend aussi, en test : une fois par jour après la dernière carte, Kon fait une des erreurs de lecture récentes de l'apprenant et celui-ci le corrige (effet protégé), sans note FSRS (`docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`)
 - [ ] Kon apprend aussi, suite : phrases fausses complètes (particules, conjugaisons) préparées la nuit et vérifiées
 - [x] La veillée de Kon, en test : après 18 h, séance faite, les mots nouveaux et ratés du jour feuilletés sans note (`#/veillee`, table `vigils`), puis un réveil d'une minute et ces mots en tête de la séance du lendemain

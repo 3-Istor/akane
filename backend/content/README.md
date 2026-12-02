@@ -23,6 +23,12 @@ requires them all (marked xfail until the translations are in).
 `python -m app.content.sync` validates and upserts by slug (never deletes). It runs from
 `backend/migrate` after the migrations. The `sample-` files are placeholders.
 
+Ear dojo: `dojo/pairs.json`, one object `{contrasts, words: [{slug, jp, reading, meaning_fr, meaning_en, accent?, audio_slug?}],
+pairs: [{id, contrast, words: [2 or 3 slugs]}]}`, read at runtime by `app/content/dojo.py` (never synced to the database).
+Words of a pair are read differently, except pitch pairs (one reading, an `accent` each, 0 flat or n: falls after mora n, which
+must sound different on a word said alone). `audio_slug` names a word of `words/` read the same way whose single-voice audio the
+demo may play (never on a pitch pair). Every word belongs to a pair; no em dash.
+
 ## JLPT bank
 
 `jlpt/items/*.json`: JSON arrays of original items for the adaptive JLPT test and the drills

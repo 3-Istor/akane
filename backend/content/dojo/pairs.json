@@ -1,0 +1,1655 @@
+{
+ "contrasts": [
+  "long_vowel",
+  "geminate",
+  "moraic_n",
+  "tsu_su",
+  "ra_da",
+  "voicing",
+  "yoon",
+  "pitch"
+ ],
+ "words": [
+  {
+   "slug": "obasan",
+   "jp": "おばさん",
+   "reading": "おばさん",
+   "meaning_fr": "tante, une dame",
+   "meaning_en": "aunt, a lady"
+  },
+  {
+   "slug": "obaasan",
+   "jp": "おばあさん",
+   "reading": "おばあさん",
+   "meaning_fr": "grand-mère, une vieille dame",
+   "meaning_en": "grandmother, an old lady",
+   "audio_slug": "obaasan"
+  },
+  {
+   "slug": "ojisan",
+   "jp": "おじさん",
+   "reading": "おじさん",
+   "meaning_fr": "oncle, un monsieur",
+   "meaning_en": "uncle, a man"
+  },
+  {
+   "slug": "ojiisan",
+   "jp": "おじいさん",
+   "reading": "おじいさん",
+   "meaning_fr": "grand-père, un vieil homme",
+   "meaning_en": "grandfather, an old man",
+   "audio_slug": "ojiisan"
+  },
+  {
+   "slug": "yuki",
+   "jp": "雪",
+   "reading": "ゆき",
+   "meaning_fr": "neige",
+   "meaning_en": "snow",
+   "audio_slug": "yuki"
+  },
+  {
+   "slug": "yuuki",
+   "jp": "勇気",
+   "reading": "ゆうき",
+   "meaning_fr": "courage",
+   "meaning_en": "courage"
+  },
+  {
+   "slug": "biru",
+   "jp": "ビル",
+   "reading": "ビル",
+   "meaning_fr": "immeuble",
+   "meaning_en": "building"
+  },
+  {
+   "slug": "biiru",
+   "jp": "ビール",
+   "reading": "ビール",
+   "meaning_fr": "bière",
+   "meaning_en": "beer",
+   "audio_slug": "biiru"
+  },
+  {
+   "slug": "tori",
+   "jp": "鳥",
+   "reading": "とり",
+   "meaning_fr": "oiseau",
+   "meaning_en": "bird",
+   "audio_slug": "tori"
+  },
+  {
+   "slug": "toori",
+   "jp": "通り",
+   "reading": "とおり",
+   "meaning_fr": "rue, avenue",
+   "meaning_en": "street, avenue"
+  },
+  {
+   "slug": "heya",
+   "jp": "部屋",
+   "reading": "へや",
+   "meaning_fr": "chambre, pièce",
+   "meaning_en": "room",
+   "audio_slug": "heya"
+  },
+  {
+   "slug": "heiya",
+   "jp": "平野",
+   "reading": "へいや",
+   "meaning_fr": "plaine",
+   "meaning_en": "plain"
+  },
+  {
+   "slug": "ie",
+   "jp": "家",
+   "reading": "いえ",
+   "meaning_fr": "maison",
+   "meaning_en": "house",
+   "audio_slug": "ie"
+  },
+  {
+   "slug": "iie",
+   "jp": "いいえ",
+   "reading": "いいえ",
+   "meaning_fr": "non",
+   "meaning_en": "no",
+   "audio_slug": "iie"
+  },
+  {
+   "slug": "sato",
+   "jp": "里",
+   "reading": "さと",
+   "meaning_fr": "village natal",
+   "meaning_en": "home village"
+  },
+  {
+   "slug": "satou",
+   "jp": "砂糖",
+   "reading": "さとう",
+   "meaning_fr": "sucre",
+   "meaning_en": "sugar",
+   "audio_slug": "satou"
+  },
+  {
+   "slug": "chizu",
+   "jp": "地図",
+   "reading": "ちず",
+   "meaning_fr": "carte, plan",
+   "meaning_en": "map",
+   "audio_slug": "chizu"
+  },
+  {
+   "slug": "chiizu",
+   "jp": "チーズ",
+   "reading": "チーズ",
+   "meaning_fr": "fromage",
+   "meaning_en": "cheese"
+  },
+  {
+   "slug": "koko",
+   "jp": "ここ",
+   "reading": "ここ",
+   "meaning_fr": "ici",
+   "meaning_en": "here"
+  },
+  {
+   "slug": "koukou",
+   "jp": "高校",
+   "reading": "こうこう",
+   "meaning_fr": "lycée",
+   "meaning_en": "high school"
+  },
+  {
+   "slug": "kuro",
+   "jp": "黒",
+   "reading": "くろ",
+   "meaning_fr": "le noir",
+   "meaning_en": "black"
+  },
+  {
+   "slug": "kurou",
+   "jp": "苦労",
+   "reading": "くろう",
+   "meaning_fr": "peine, difficultés",
+   "meaning_en": "hardship"
+  },
+  {
+   "slug": "suji",
+   "jp": "筋",
+   "reading": "すじ",
+   "meaning_fr": "ligne, tendon, logique",
+   "meaning_en": "line, tendon, logic"
+  },
+  {
+   "slug": "suuji",
+   "jp": "数字",
+   "reading": "すうじ",
+   "meaning_fr": "chiffre",
+   "meaning_en": "number, digit"
+  },
+  {
+   "slug": "e",
+   "jp": "絵",
+   "reading": "え",
+   "meaning_fr": "dessin, tableau",
+   "meaning_en": "picture, painting"
+  },
+  {
+   "slug": "ee",
+   "jp": "ええ",
+   "reading": "ええ",
+   "meaning_fr": "oui",
+   "meaning_en": "yes"
+  },
+  {
+   "slug": "sukii",
+   "jp": "スキー",
+   "reading": "スキー",
+   "meaning_fr": "ski",
+   "meaning_en": "skiing"
+  },
+  {
+   "slug": "suteki",
+   "jp": "素敵",
+   "reading": "すてき",
+   "meaning_fr": "joli, chouette",
+   "meaning_en": "lovely, nice",
+   "audio_slug": "suteki"
+  },
+  {
+   "slug": "suteeki",
+   "jp": "ステーキ",
+   "reading": "ステーキ",
+   "meaning_fr": "steak",
+   "meaning_en": "steak"
+  },
+  {
+   "slug": "kite",
+   "jp": "来て",
+   "reading": "きて",
+   "meaning_fr": "viens",
+   "meaning_en": "come (please)"
+  },
+  {
+   "slug": "kiite",
+   "jp": "聞いて",
+   "reading": "きいて",
+   "meaning_fr": "écoute",
+   "meaning_en": "listen"
+  },
+  {
+   "slug": "kitte",
+   "jp": "切手",
+   "reading": "きって",
+   "meaning_fr": "timbre",
+   "meaning_en": "stamp",
+   "audio_slug": "kitte"
+  },
+  {
+   "slug": "saka",
+   "jp": "坂",
+   "reading": "さか",
+   "meaning_fr": "pente, côte",
+   "meaning_en": "slope"
+  },
+  {
+   "slug": "sakka",
+   "jp": "作家",
+   "reading": "さっか",
+   "meaning_fr": "écrivain",
+   "meaning_en": "writer"
+  },
+  {
+   "slug": "kata",
+   "jp": "肩",
+   "reading": "かた",
+   "meaning_fr": "épaule",
+   "meaning_en": "shoulder"
+  },
+  {
+   "slug": "katta",
+   "jp": "買った",
+   "reading": "かった",
+   "meaning_fr": "j'ai acheté",
+   "meaning_en": "bought"
+  },
+  {
+   "slug": "ita",
+   "jp": "いた",
+   "reading": "いた",
+   "meaning_fr": "j'étais là",
+   "meaning_en": "was there"
+  },
+  {
+   "slug": "itta",
+   "jp": "行った",
+   "reading": "いった",
+   "meaning_fr": "je suis allé",
+   "meaning_en": "went"
+  },
+  {
+   "slug": "oto",
+   "jp": "音",
+   "reading": "おと",
+   "meaning_fr": "son, bruit",
+   "meaning_en": "sound"
+  },
+  {
+   "slug": "otto",
+   "jp": "夫",
+   "reading": "おっと",
+   "meaning_fr": "mari",
+   "meaning_en": "husband",
+   "audio_slug": "otto"
+  },
+  {
+   "slug": "kita",
+   "jp": "北",
+   "reading": "きた",
+   "meaning_fr": "nord",
+   "meaning_en": "north",
+   "audio_slug": "kita"
+  },
+  {
+   "slug": "kitta",
+   "jp": "切った",
+   "reading": "きった",
+   "meaning_fr": "j'ai coupé",
+   "meaning_en": "cut"
+  },
+  {
+   "slug": "machi",
+   "jp": "町",
+   "reading": "まち",
+   "meaning_fr": "ville, quartier",
+   "meaning_en": "town",
+   "audio_slug": "machi"
+  },
+  {
+   "slug": "macchi",
+   "jp": "マッチ",
+   "reading": "マッチ",
+   "meaning_fr": "allumette",
+   "meaning_en": "match (to light)"
+  },
+  {
+   "slug": "moto",
+   "jp": "元",
+   "reading": "もと",
+   "meaning_fr": "origine",
+   "meaning_en": "origin"
+  },
+  {
+   "slug": "motto",
+   "jp": "もっと",
+   "reading": "もっと",
+   "meaning_fr": "davantage",
+   "meaning_en": "more",
+   "audio_slug": "motto"
+  },
+  {
+   "slug": "kako",
+   "jp": "過去",
+   "reading": "かこ",
+   "meaning_fr": "le passé",
+   "meaning_en": "the past"
+  },
+  {
+   "slug": "kakko",
+   "jp": "括弧",
+   "reading": "かっこ",
+   "meaning_fr": "parenthèse",
+   "meaning_en": "bracket"
+  },
+  {
+   "slug": "mate",
+   "jp": "待て",
+   "reading": "まて",
+   "meaning_fr": "attends ! (sec)",
+   "meaning_en": "wait! (blunt)"
+  },
+  {
+   "slug": "matte",
+   "jp": "待って",
+   "reading": "まって",
+   "meaning_fr": "attends (s'il te plaît)",
+   "meaning_en": "wait (please)"
+  },
+  {
+   "slug": "shita",
+   "jp": "下",
+   "reading": "した",
+   "meaning_fr": "dessous",
+   "meaning_en": "below"
+  },
+  {
+   "slug": "shitta",
+   "jp": "知った",
+   "reading": "しった",
+   "meaning_fr": "j'ai appris",
+   "meaning_en": "learned (found out)"
+  },
+  {
+   "slug": "supai",
+   "jp": "スパイ",
+   "reading": "スパイ",
+   "meaning_fr": "espion",
+   "meaning_en": "spy"
+  },
+  {
+   "slug": "suppai",
+   "jp": "すっぱい",
+   "reading": "すっぱい",
+   "meaning_fr": "acide (goût)",
+   "meaning_en": "sour"
+  },
+  {
+   "slug": "kona",
+   "jp": "粉",
+   "reading": "こな",
+   "meaning_fr": "farine, poudre",
+   "meaning_en": "flour, powder"
+  },
+  {
+   "slug": "konna",
+   "jp": "こんな",
+   "reading": "こんな",
+   "meaning_fr": "comme ça",
+   "meaning_en": "this kind of"
+  },
+  {
+   "slug": "mina",
+   "jp": "皆",
+   "reading": "みな",
+   "meaning_fr": "tout le monde (soutenu)",
+   "meaning_en": "everyone (formal)"
+  },
+  {
+   "slug": "minna",
+   "jp": "みんな",
+   "reading": "みんな",
+   "meaning_fr": "tout le monde",
+   "meaning_en": "everyone",
+   "audio_slug": "minna"
+  },
+  {
+   "slug": "geki",
+   "jp": "劇",
+   "reading": "げき",
+   "meaning_fr": "pièce de théâtre",
+   "meaning_en": "play (theatre)"
+  },
+  {
+   "slug": "genki",
+   "jp": "元気",
+   "reading": "げんき",
+   "meaning_fr": "en forme",
+   "meaning_en": "well, lively",
+   "audio_slug": "genki"
+  },
+  {
+   "slug": "kaji",
+   "jp": "火事",
+   "reading": "かじ",
+   "meaning_fr": "incendie",
+   "meaning_en": "fire (blaze)"
+  },
+  {
+   "slug": "kanji",
+   "jp": "漢字",
+   "reading": "かんじ",
+   "meaning_fr": "kanji",
+   "meaning_en": "kanji",
+   "audio_slug": "kanji"
+  },
+  {
+   "slug": "teki",
+   "jp": "敵",
+   "reading": "てき",
+   "meaning_fr": "ennemi",
+   "meaning_en": "enemy"
+  },
+  {
+   "slug": "tenki",
+   "jp": "天気",
+   "reading": "てんき",
+   "meaning_fr": "le temps qu'il fait",
+   "meaning_en": "weather",
+   "audio_slug": "tenki"
+  },
+  {
+   "slug": "kiyou",
+   "jp": "器用",
+   "reading": "きよう",
+   "meaning_fr": "adroit",
+   "meaning_en": "skilful"
+  },
+  {
+   "slug": "kinyou",
+   "jp": "金曜",
+   "reading": "きんよう",
+   "meaning_fr": "vendredi",
+   "meaning_en": "Friday"
+  },
+  {
+   "slug": "eki",
+   "jp": "駅",
+   "reading": "えき",
+   "meaning_fr": "gare",
+   "meaning_en": "station",
+   "audio_slug": "eki"
+  },
+  {
+   "slug": "enki",
+   "jp": "延期",
+   "reading": "えんき",
+   "meaning_fr": "report",
+   "meaning_en": "postponement"
+  },
+  {
+   "slug": "tsuki",
+   "jp": "月",
+   "reading": "つき",
+   "meaning_fr": "lune",
+   "meaning_en": "moon",
+   "audio_slug": "tsuki"
+  },
+  {
+   "slug": "suki",
+   "jp": "好き",
+   "reading": "すき",
+   "meaning_fr": "aimer bien",
+   "meaning_en": "to like",
+   "audio_slug": "suki"
+  },
+  {
+   "slug": "tsuru",
+   "jp": "鶴",
+   "reading": "つる",
+   "meaning_fr": "grue (oiseau)",
+   "meaning_en": "crane (bird)"
+  },
+  {
+   "slug": "suru",
+   "jp": "する",
+   "reading": "する",
+   "meaning_fr": "faire",
+   "meaning_en": "to do"
+  },
+  {
+   "slug": "itsu",
+   "jp": "いつ",
+   "reading": "いつ",
+   "meaning_fr": "quand",
+   "meaning_en": "when",
+   "audio_slug": "itsu"
+  },
+  {
+   "slug": "isu",
+   "jp": "いす",
+   "reading": "いす",
+   "meaning_fr": "chaise",
+   "meaning_en": "chair",
+   "audio_slug": "isu"
+  },
+  {
+   "slug": "tsumi",
+   "jp": "罪",
+   "reading": "つみ",
+   "meaning_fr": "faute, crime",
+   "meaning_en": "sin, crime"
+  },
+  {
+   "slug": "sumi",
+   "jp": "隅",
+   "reading": "すみ",
+   "meaning_fr": "coin (d'une pièce)",
+   "meaning_en": "corner (of a room)"
+  },
+  {
+   "slug": "tsuna",
+   "jp": "綱",
+   "reading": "つな",
+   "meaning_fr": "corde",
+   "meaning_en": "rope"
+  },
+  {
+   "slug": "suna",
+   "jp": "砂",
+   "reading": "すな",
+   "meaning_fr": "sable",
+   "meaning_en": "sand"
+  },
+  {
+   "slug": "natsu",
+   "jp": "夏",
+   "reading": "なつ",
+   "meaning_fr": "été",
+   "meaning_en": "summer",
+   "audio_slug": "natsu"
+  },
+  {
+   "slug": "nasu",
+   "jp": "なす",
+   "reading": "なす",
+   "meaning_fr": "aubergine",
+   "meaning_en": "aubergine"
+  },
+  {
+   "slug": "katsu",
+   "jp": "勝つ",
+   "reading": "かつ",
+   "meaning_fr": "gagner",
+   "meaning_en": "to win"
+  },
+  {
+   "slug": "kasu",
+   "jp": "貸す",
+   "reading": "かす",
+   "meaning_fr": "prêter",
+   "meaning_en": "to lend",
+   "audio_slug": "kasu"
+  },
+  {
+   "slug": "hara",
+   "jp": "腹",
+   "reading": "はら",
+   "meaning_fr": "ventre",
+   "meaning_en": "belly"
+  },
+  {
+   "slug": "hada",
+   "jp": "肌",
+   "reading": "はだ",
+   "meaning_fr": "peau",
+   "meaning_en": "skin"
+  },
+  {
+   "slug": "roku",
+   "jp": "六",
+   "reading": "ろく",
+   "meaning_fr": "six",
+   "meaning_en": "six",
+   "audio_slug": "roku"
+  },
+  {
+   "slug": "doku",
+   "jp": "毒",
+   "reading": "どく",
+   "meaning_fr": "poison",
+   "meaning_en": "poison"
+  },
+  {
+   "slug": "raku",
+   "jp": "楽",
+   "reading": "らく",
+   "meaning_fr": "facile, confortable",
+   "meaning_en": "easy, comfortable"
+  },
+  {
+   "slug": "daku",
+   "jp": "抱く",
+   "reading": "だく",
+   "meaning_fr": "serrer dans ses bras",
+   "meaning_en": "to hug"
+  },
+  {
+   "slug": "iro",
+   "jp": "色",
+   "reading": "いろ",
+   "meaning_fr": "couleur",
+   "meaning_en": "colour"
+  },
+  {
+   "slug": "ido",
+   "jp": "井戸",
+   "reading": "いど",
+   "meaning_fr": "puits",
+   "meaning_en": "well (water)"
+  },
+  {
+   "slug": "rouka",
+   "jp": "廊下",
+   "reading": "ろうか",
+   "meaning_fr": "couloir",
+   "meaning_en": "corridor"
+  },
+  {
+   "slug": "douka",
+   "jp": "どうか",
+   "reading": "どうか",
+   "meaning_fr": "je vous en prie",
+   "meaning_en": "please, somehow"
+  },
+  {
+   "slug": "sore",
+   "jp": "それ",
+   "reading": "それ",
+   "meaning_fr": "cela",
+   "meaning_en": "that"
+  },
+  {
+   "slug": "sode",
+   "jp": "袖",
+   "reading": "そで",
+   "meaning_fr": "manche",
+   "meaning_en": "sleeve"
+  },
+  {
+   "slug": "kaki",
+   "jp": "柿",
+   "reading": "かき",
+   "meaning_fr": "kaki (fruit)",
+   "meaning_en": "persimmon",
+   "accent": 0
+  },
+  {
+   "slug": "kagi",
+   "jp": "鍵",
+   "reading": "かぎ",
+   "meaning_fr": "clé",
+   "meaning_en": "key",
+   "audio_slug": "kagi"
+  },
+  {
+   "slug": "denki",
+   "jp": "電気",
+   "reading": "でんき",
+   "meaning_fr": "électricité, lumière",
+   "meaning_en": "electricity, light",
+   "audio_slug": "denki"
+  },
+  {
+   "slug": "kakkou",
+   "jp": "格好",
+   "reading": "かっこう",
+   "meaning_fr": "allure, tenue",
+   "meaning_en": "appearance, outfit"
+  },
+  {
+   "slug": "gakkou",
+   "jp": "学校",
+   "reading": "がっこう",
+   "meaning_fr": "école",
+   "meaning_en": "school",
+   "audio_slug": "gakkou"
+  },
+  {
+   "slug": "kin",
+   "jp": "金",
+   "reading": "きん",
+   "meaning_fr": "or",
+   "meaning_en": "gold"
+  },
+  {
+   "slug": "gin",
+   "jp": "銀",
+   "reading": "ぎん",
+   "meaning_fr": "argent (métal)",
+   "meaning_en": "silver"
+  },
+  {
+   "slug": "futa",
+   "jp": "蓋",
+   "reading": "ふた",
+   "meaning_fr": "couvercle",
+   "meaning_en": "lid"
+  },
+  {
+   "slug": "buta",
+   "jp": "豚",
+   "reading": "ぶた",
+   "meaning_fr": "cochon",
+   "meaning_en": "pig"
+  },
+  {
+   "slug": "tango",
+   "jp": "単語",
+   "reading": "たんご",
+   "meaning_fr": "mot de vocabulaire",
+   "meaning_en": "word",
+   "audio_slug": "tango"
+  },
+  {
+   "slug": "dango",
+   "jp": "団子",
+   "reading": "だんご",
+   "meaning_fr": "boulette de riz",
+   "meaning_en": "rice dumpling"
+  },
+  {
+   "slug": "taigaku",
+   "jp": "退学",
+   "reading": "たいがく",
+   "meaning_fr": "quitter l'école",
+   "meaning_en": "leaving school"
+  },
+  {
+   "slug": "daigaku",
+   "jp": "大学",
+   "reading": "だいがく",
+   "meaning_fr": "université",
+   "meaning_en": "university",
+   "audio_slug": "daigaku"
+  },
+  {
+   "slug": "saru",
+   "jp": "猿",
+   "reading": "さる",
+   "meaning_fr": "singe",
+   "meaning_en": "monkey",
+   "audio_slug": "saru"
+  },
+  {
+   "slug": "zaru",
+   "jp": "ざる",
+   "reading": "ざる",
+   "meaning_fr": "passoire",
+   "meaning_en": "colander"
+  },
+  {
+   "slug": "kaisha",
+   "jp": "会社",
+   "reading": "かいしゃ",
+   "meaning_fr": "entreprise",
+   "meaning_en": "company",
+   "audio_slug": "kaisha"
+  },
+  {
+   "slug": "gaisha",
+   "jp": "外車",
+   "reading": "がいしゃ",
+   "meaning_fr": "voiture étrangère",
+   "meaning_en": "foreign car"
+  },
+  {
+   "slug": "kyou",
+   "jp": "今日",
+   "reading": "きょう",
+   "meaning_fr": "aujourd'hui",
+   "meaning_en": "today",
+   "audio_slug": "kyou"
+  },
+  {
+   "slug": "byouin",
+   "jp": "病院",
+   "reading": "びょういん",
+   "meaning_fr": "hôpital",
+   "meaning_en": "hospital",
+   "audio_slug": "byouin"
+  },
+  {
+   "slug": "biyouin",
+   "jp": "美容院",
+   "reading": "びよういん",
+   "meaning_fr": "salon de coiffure",
+   "meaning_en": "beauty salon"
+  },
+  {
+   "slug": "juu",
+   "jp": "十",
+   "reading": "じゅう",
+   "meaning_fr": "dix",
+   "meaning_en": "ten",
+   "audio_slug": "juu"
+  },
+  {
+   "slug": "jiyuu",
+   "jp": "自由",
+   "reading": "じゆう",
+   "meaning_fr": "liberté",
+   "meaning_en": "freedom"
+  },
+  {
+   "slug": "ryuu",
+   "jp": "竜",
+   "reading": "りゅう",
+   "meaning_fr": "dragon",
+   "meaning_en": "dragon"
+  },
+  {
+   "slug": "riyuu",
+   "jp": "理由",
+   "reading": "りゆう",
+   "meaning_fr": "raison",
+   "meaning_en": "reason"
+  },
+  {
+   "slug": "isha",
+   "jp": "医者",
+   "reading": "いしゃ",
+   "meaning_fr": "médecin",
+   "meaning_en": "doctor",
+   "audio_slug": "isha"
+  },
+  {
+   "slug": "ishiya",
+   "jp": "石屋",
+   "reading": "いしや",
+   "meaning_fr": "tailleur de pierre",
+   "meaning_en": "stonemason"
+  },
+  {
+   "slug": "ryou",
+   "jp": "寮",
+   "reading": "りょう",
+   "meaning_fr": "internat, foyer",
+   "meaning_en": "dormitory"
+  },
+  {
+   "slug": "riyou",
+   "jp": "利用",
+   "reading": "りよう",
+   "meaning_fr": "utilisation",
+   "meaning_en": "use"
+  },
+  {
+   "slug": "hashi-pont",
+   "jp": "橋",
+   "reading": "はし",
+   "meaning_fr": "pont",
+   "meaning_en": "bridge",
+   "accent": 2
+  },
+  {
+   "slug": "hashi-baguettes",
+   "jp": "箸",
+   "reading": "はし",
+   "meaning_fr": "baguettes",
+   "meaning_en": "chopsticks",
+   "accent": 1
+  },
+  {
+   "slug": "ame-pluie",
+   "jp": "雨",
+   "reading": "あめ",
+   "meaning_fr": "pluie",
+   "meaning_en": "rain",
+   "accent": 1
+  },
+  {
+   "slug": "ame-bonbon",
+   "jp": "飴",
+   "reading": "あめ",
+   "meaning_fr": "bonbon",
+   "meaning_en": "candy",
+   "accent": 0
+  },
+  {
+   "slug": "kaki-huitre",
+   "jp": "牡蠣",
+   "reading": "かき",
+   "meaning_fr": "huître",
+   "meaning_en": "oyster",
+   "accent": 1
+  },
+  {
+   "slug": "kami-dieu",
+   "jp": "神",
+   "reading": "かみ",
+   "meaning_fr": "dieu, divinité",
+   "meaning_en": "god",
+   "accent": 1
+  },
+  {
+   "slug": "kami-papier",
+   "jp": "紙",
+   "reading": "かみ",
+   "meaning_fr": "papier",
+   "meaning_en": "paper",
+   "accent": 2
+  },
+  {
+   "slug": "sake-alcool",
+   "jp": "酒",
+   "reading": "さけ",
+   "meaning_fr": "saké, alcool",
+   "meaning_en": "sake, alcohol",
+   "accent": 0
+  },
+  {
+   "slug": "sake-saumon",
+   "jp": "鮭",
+   "reading": "さけ",
+   "meaning_fr": "saumon",
+   "meaning_en": "salmon",
+   "accent": 1
+  },
+  {
+   "slug": "kiru-porter",
+   "jp": "着る",
+   "reading": "きる",
+   "meaning_fr": "porter (un vêtement)",
+   "meaning_en": "to wear",
+   "accent": 0
+  },
+  {
+   "slug": "kiru-couper",
+   "jp": "切る",
+   "reading": "きる",
+   "meaning_fr": "couper",
+   "meaning_en": "to cut",
+   "accent": 1
+  },
+  {
+   "slug": "kaeru-rentrer",
+   "jp": "帰る",
+   "reading": "かえる",
+   "meaning_fr": "rentrer",
+   "meaning_en": "to go home",
+   "accent": 1
+  },
+  {
+   "slug": "kaeru-changer",
+   "jp": "変える",
+   "reading": "かえる",
+   "meaning_fr": "changer",
+   "meaning_en": "to change",
+   "accent": 0
+  },
+  {
+   "slug": "aki-automne",
+   "jp": "秋",
+   "reading": "あき",
+   "meaning_fr": "automne",
+   "meaning_en": "autumn",
+   "accent": 1
+  },
+  {
+   "slug": "aki-libre",
+   "jp": "空き",
+   "reading": "あき",
+   "meaning_fr": "place libre",
+   "meaning_en": "vacancy",
+   "accent": 0
+  },
+  {
+   "slug": "atsui-epais",
+   "jp": "厚い",
+   "reading": "あつい",
+   "meaning_fr": "épais",
+   "meaning_en": "thick",
+   "accent": 0
+  },
+  {
+   "slug": "atsui-brulant",
+   "jp": "熱い",
+   "reading": "あつい",
+   "meaning_fr": "brûlant",
+   "meaning_en": "hot (to the touch)",
+   "accent": 2
+  },
+  {
+   "slug": "ishi-pierre",
+   "jp": "石",
+   "reading": "いし",
+   "meaning_fr": "pierre",
+   "meaning_en": "stone",
+   "accent": 2
+  },
+  {
+   "slug": "ishi-volonte",
+   "jp": "意志",
+   "reading": "いし",
+   "meaning_fr": "volonté",
+   "meaning_en": "will",
+   "accent": 1
+  }
+ ],
+ "pairs": [
+  {
+   "id": "obasan-obaasan",
+   "contrast": "long_vowel",
+   "words": [
+    "obasan",
+    "obaasan"
+   ]
+  },
+  {
+   "id": "ojisan-ojiisan",
+   "contrast": "long_vowel",
+   "words": [
+    "ojisan",
+    "ojiisan"
+   ]
+  },
+  {
+   "id": "yuki-yuuki",
+   "contrast": "long_vowel",
+   "words": [
+    "yuki",
+    "yuuki"
+   ]
+  },
+  {
+   "id": "biru-biiru",
+   "contrast": "long_vowel",
+   "words": [
+    "biru",
+    "biiru"
+   ]
+  },
+  {
+   "id": "tori-toori",
+   "contrast": "long_vowel",
+   "words": [
+    "tori",
+    "toori"
+   ]
+  },
+  {
+   "id": "heya-heiya",
+   "contrast": "long_vowel",
+   "words": [
+    "heya",
+    "heiya"
+   ]
+  },
+  {
+   "id": "ie-iie",
+   "contrast": "long_vowel",
+   "words": [
+    "ie",
+    "iie"
+   ]
+  },
+  {
+   "id": "sato-satou",
+   "contrast": "long_vowel",
+   "words": [
+    "sato",
+    "satou"
+   ]
+  },
+  {
+   "id": "chizu-chiizu",
+   "contrast": "long_vowel",
+   "words": [
+    "chizu",
+    "chiizu"
+   ]
+  },
+  {
+   "id": "koko-koukou",
+   "contrast": "long_vowel",
+   "words": [
+    "koko",
+    "koukou"
+   ]
+  },
+  {
+   "id": "kuro-kurou",
+   "contrast": "long_vowel",
+   "words": [
+    "kuro",
+    "kurou"
+   ]
+  },
+  {
+   "id": "suji-suuji",
+   "contrast": "long_vowel",
+   "words": [
+    "suji",
+    "suuji"
+   ]
+  },
+  {
+   "id": "suki-sukii",
+   "contrast": "long_vowel",
+   "words": [
+    "suki",
+    "sukii"
+   ]
+  },
+  {
+   "id": "e-ee",
+   "contrast": "long_vowel",
+   "words": [
+    "e",
+    "ee"
+   ]
+  },
+  {
+   "id": "kite-kiite",
+   "contrast": "long_vowel",
+   "words": [
+    "kite",
+    "kiite"
+   ]
+  },
+  {
+   "id": "suteki-suteeki",
+   "contrast": "long_vowel",
+   "words": [
+    "suteki",
+    "suteeki"
+   ]
+  },
+  {
+   "id": "kite-kitte",
+   "contrast": "geminate",
+   "words": [
+    "kite",
+    "kitte"
+   ]
+  },
+  {
+   "id": "saka-sakka",
+   "contrast": "geminate",
+   "words": [
+    "saka",
+    "sakka"
+   ]
+  },
+  {
+   "id": "kata-katta",
+   "contrast": "geminate",
+   "words": [
+    "kata",
+    "katta"
+   ]
+  },
+  {
+   "id": "ita-itta",
+   "contrast": "geminate",
+   "words": [
+    "ita",
+    "itta"
+   ]
+  },
+  {
+   "id": "oto-otto",
+   "contrast": "geminate",
+   "words": [
+    "oto",
+    "otto"
+   ]
+  },
+  {
+   "id": "kita-kitta",
+   "contrast": "geminate",
+   "words": [
+    "kita",
+    "kitta"
+   ]
+  },
+  {
+   "id": "moto-motto",
+   "contrast": "geminate",
+   "words": [
+    "moto",
+    "motto"
+   ]
+  },
+  {
+   "id": "kako-kakko",
+   "contrast": "geminate",
+   "words": [
+    "kako",
+    "kakko"
+   ]
+  },
+  {
+   "id": "mate-matte",
+   "contrast": "geminate",
+   "words": [
+    "mate",
+    "matte"
+   ]
+  },
+  {
+   "id": "machi-macchi",
+   "contrast": "geminate",
+   "words": [
+    "machi",
+    "macchi"
+   ]
+  },
+  {
+   "id": "shita-shitta",
+   "contrast": "geminate",
+   "words": [
+    "shita",
+    "shitta"
+   ]
+  },
+  {
+   "id": "supai-suppai",
+   "contrast": "geminate",
+   "words": [
+    "supai",
+    "suppai"
+   ]
+  },
+  {
+   "id": "kite-kiite-kitte",
+   "contrast": "geminate",
+   "words": [
+    "kite",
+    "kiite",
+    "kitte"
+   ]
+  },
+  {
+   "id": "kona-konna",
+   "contrast": "moraic_n",
+   "words": [
+    "kona",
+    "konna"
+   ]
+  },
+  {
+   "id": "mina-minna",
+   "contrast": "moraic_n",
+   "words": [
+    "mina",
+    "minna"
+   ]
+  },
+  {
+   "id": "geki-genki",
+   "contrast": "moraic_n",
+   "words": [
+    "geki",
+    "genki"
+   ]
+  },
+  {
+   "id": "kaji-kanji",
+   "contrast": "moraic_n",
+   "words": [
+    "kaji",
+    "kanji"
+   ]
+  },
+  {
+   "id": "teki-tenki",
+   "contrast": "moraic_n",
+   "words": [
+    "teki",
+    "tenki"
+   ]
+  },
+  {
+   "id": "kiyou-kinyou",
+   "contrast": "moraic_n",
+   "words": [
+    "kiyou",
+    "kinyou"
+   ]
+  },
+  {
+   "id": "eki-enki",
+   "contrast": "moraic_n",
+   "words": [
+    "eki",
+    "enki"
+   ]
+  },
+  {
+   "id": "tsuki-suki",
+   "contrast": "tsu_su",
+   "words": [
+    "tsuki",
+    "suki"
+   ]
+  },
+  {
+   "id": "tsuru-suru",
+   "contrast": "tsu_su",
+   "words": [
+    "tsuru",
+    "suru"
+   ]
+  },
+  {
+   "id": "itsu-isu",
+   "contrast": "tsu_su",
+   "words": [
+    "itsu",
+    "isu"
+   ]
+  },
+  {
+   "id": "tsumi-sumi",
+   "contrast": "tsu_su",
+   "words": [
+    "tsumi",
+    "sumi"
+   ]
+  },
+  {
+   "id": "tsuna-suna",
+   "contrast": "tsu_su",
+   "words": [
+    "tsuna",
+    "suna"
+   ]
+  },
+  {
+   "id": "natsu-nasu",
+   "contrast": "tsu_su",
+   "words": [
+    "natsu",
+    "nasu"
+   ]
+  },
+  {
+   "id": "katsu-kasu",
+   "contrast": "tsu_su",
+   "words": [
+    "katsu",
+    "kasu"
+   ]
+  },
+  {
+   "id": "hara-hada",
+   "contrast": "ra_da",
+   "words": [
+    "hara",
+    "hada"
+   ]
+  },
+  {
+   "id": "roku-doku",
+   "contrast": "ra_da",
+   "words": [
+    "roku",
+    "doku"
+   ]
+  },
+  {
+   "id": "raku-daku",
+   "contrast": "ra_da",
+   "words": [
+    "raku",
+    "daku"
+   ]
+  },
+  {
+   "id": "iro-ido",
+   "contrast": "ra_da",
+   "words": [
+    "iro",
+    "ido"
+   ]
+  },
+  {
+   "id": "rouka-douka",
+   "contrast": "ra_da",
+   "words": [
+    "rouka",
+    "douka"
+   ]
+  },
+  {
+   "id": "sore-sode",
+   "contrast": "ra_da",
+   "words": [
+    "sore",
+    "sode"
+   ]
+  },
+  {
+   "id": "kaki-kagi",
+   "contrast": "voicing",
+   "words": [
+    "kaki",
+    "kagi"
+   ]
+  },
+  {
+   "id": "tenki-denki",
+   "contrast": "voicing",
+   "words": [
+    "tenki",
+    "denki"
+   ]
+  },
+  {
+   "id": "kakkou-gakkou",
+   "contrast": "voicing",
+   "words": [
+    "kakkou",
+    "gakkou"
+   ]
+  },
+  {
+   "id": "kin-gin",
+   "contrast": "voicing",
+   "words": [
+    "kin",
+    "gin"
+   ]
+  },
+  {
+   "id": "futa-buta",
+   "contrast": "voicing",
+   "words": [
+    "futa",
+    "buta"
+   ]
+  },
+  {
+   "id": "tango-dango",
+   "contrast": "voicing",
+   "words": [
+    "tango",
+    "dango"
+   ]
+  },
+  {
+   "id": "taigaku-daigaku",
+   "contrast": "voicing",
+   "words": [
+    "taigaku",
+    "daigaku"
+   ]
+  },
+  {
+   "id": "saru-zaru",
+   "contrast": "voicing",
+   "words": [
+    "saru",
+    "zaru"
+   ]
+  },
+  {
+   "id": "kaisha-gaisha",
+   "contrast": "voicing",
+   "words": [
+    "kaisha",
+    "gaisha"
+   ]
+  },
+  {
+   "id": "kyou-kiyou",
+   "contrast": "yoon",
+   "words": [
+    "kyou",
+    "kiyou"
+   ]
+  },
+  {
+   "id": "byouin-biyouin",
+   "contrast": "yoon",
+   "words": [
+    "byouin",
+    "biyouin"
+   ]
+  },
+  {
+   "id": "juu-jiyuu",
+   "contrast": "yoon",
+   "words": [
+    "juu",
+    "jiyuu"
+   ]
+  },
+  {
+   "id": "ryuu-riyuu",
+   "contrast": "yoon",
+   "words": [
+    "ryuu",
+    "riyuu"
+   ]
+  },
+  {
+   "id": "isha-ishiya",
+   "contrast": "yoon",
+   "words": [
+    "isha",
+    "ishiya"
+   ]
+  },
+  {
+   "id": "ryou-riyou",
+   "contrast": "yoon",
+   "words": [
+    "ryou",
+    "riyou"
+   ]
+  },
+  {
+   "id": "hashi-pont-hashi-baguettes",
+   "contrast": "pitch",
+   "words": [
+    "hashi-pont",
+    "hashi-baguettes"
+   ]
+  },
+  {
+   "id": "ame-pluie-ame-bonbon",
+   "contrast": "pitch",
+   "words": [
+    "ame-pluie",
+    "ame-bonbon"
+   ]
+  },
+  {
+   "id": "kaki-kaki-huitre",
+   "contrast": "pitch",
+   "words": [
+    "kaki",
+    "kaki-huitre"
+   ]
+  },
+  {
+   "id": "kami-dieu-kami-papier",
+   "contrast": "pitch",
+   "words": [
+    "kami-dieu",
+    "kami-papier"
+   ]
+  },
+  {
+   "id": "sake-alcool-sake-saumon",
+   "contrast": "pitch",
+   "words": [
+    "sake-alcool",
+    "sake-saumon"
+   ]
+  },
+  {
+   "id": "kiru-porter-kiru-couper",
+   "contrast": "pitch",
+   "words": [
+    "kiru-porter",
+    "kiru-couper"
+   ]
+  },
+  {
+   "id": "kaeru-rentrer-kaeru-changer",
+   "contrast": "pitch",
+   "words": [
+    "kaeru-rentrer",
+    "kaeru-changer"
+   ]
+  },
+  {
+   "id": "aki-automne-aki-libre",
+   "contrast": "pitch",
+   "words": [
+    "aki-automne",
+    "aki-libre"
+   ]
+  },
+  {
+   "id": "atsui-epais-atsui-brulant",
+   "contrast": "pitch",
+   "words": [
+    "atsui-epais",
+    "atsui-brulant"
+   ]
+  },
+  {
+   "id": "ishi-pierre-ishi-volonte",
+   "contrast": "pitch",
+   "words": [
+    "ishi-pierre",
+    "ishi-volonte"
+   ]
+  }
+ ]
+}

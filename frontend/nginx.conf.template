@@ -29,6 +29,12 @@ server {
         try_files $uri =404;
     }
 
+    # Voices of the ear dojo (tools/voice/dojo_voices.py): its arrival switches the dojo on.
+    location = /audio/dojo/index.json {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
     # The SPA shell must be revalidated so a deploy reaches the phone; the
     # fallback below redirects internally here, so every route gets the header.
     location = /index.html {

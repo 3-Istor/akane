@@ -1,12 +1,11 @@
 """kon, veillée, survie: evening vigils and the private expedition log
 
 Revision ID: 0014
-Revises: 0012
+Revises: 0013
 Create Date: 2026-12-02
 
-New tables only: the previous release never reads them. Built at the same time as
-another batch that adds 0013; down_revision is "0012" for now and is re-chained onto
-0013 when the two are merged. The survival word pack arrives through the content sync
+New tables only: the previous release never reads them. Chained onto 0013 (ear dojo)
+at the merge. The survival word pack arrives through the content sync
 (items of kind "pack"), not through this migration.
 """
 from typing import Sequence, Union
@@ -15,7 +14,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0014"
-down_revision: Union[str, Sequence[str], None] = "0012"
+down_revision: Union[str, Sequence[str], None] = "0013"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
