@@ -5,6 +5,8 @@ function segmentGap(count) {
   return 4
 }
 
+import { t } from '../i18n/index.js'
+
 // Segmented progress bar: `done` segments in paper, the `current` one in vermilion.
 export default function Segments({ total, done = 0, current, label }) {
   const count = Math.max(0, total | 0)
@@ -13,7 +15,7 @@ export default function Segments({ total, done = 0, current, label }) {
     <div
       className="segments"
       role="progressbar"
-      aria-label={label ?? 'Progression'}
+      aria-label={label ?? t('common.progress')}
       aria-valuemin={0}
       aria-valuemax={count}
       aria-valuenow={Math.min(done, count)}

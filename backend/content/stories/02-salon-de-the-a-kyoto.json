@@ -2,6 +2,7 @@
   "slug": "salon-de-the-a-kyoto",
   "title_jp": "京都のお茶の店",
   "title_fr": "Une boutique de thé à Kyoto",
+  "title_en": "A Tea Shop in Kyoto",
   "theme": "thé",
   "level": 1,
   "sort_order": 2,
@@ -10,6 +11,7 @@
       "t": "日曜日",
       "r": "にちようび",
       "g": "dimanche",
+      "ge": "Sunday",
       "s": "nichiyoubi"
     },
     {
@@ -17,7 +19,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "と"
@@ -25,6 +28,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -33,7 +37,8 @@
     {
       "t": "京都",
       "r": "きょうと",
-      "g": "Kyoto"
+      "g": "Kyoto",
+      "ge": "Kyoto"
     },
     {
       "t": "へ"
@@ -42,6 +47,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -54,12 +60,14 @@
       "t": "古い",
       "r": "ふるい",
       "g": "ancien",
+      "ge": "old",
       "s": "furui"
     },
     {
       "t": "町",
       "r": "まち",
       "g": "quartier",
+      "ge": "neighborhood",
       "s": "machi"
     },
     {
@@ -72,12 +80,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -87,6 +97,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -94,7 +105,8 @@
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -108,6 +120,7 @@
     {
       "t": "いらっしゃいませ",
       "g": "bienvenue",
+      "ge": "welcome",
       "s": "irasshaimase"
     },
     {
@@ -116,6 +129,7 @@
     {
       "t": "どうぞ",
       "g": "je vous en prie",
+      "ge": "please (go ahead)",
       "s": "douzo"
     },
     {
@@ -131,6 +145,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -140,6 +155,7 @@
       "t": "人",
       "r": "ひと",
       "g": "personne",
+      "ge": "person",
       "s": "hito"
     },
     {
@@ -149,6 +165,7 @@
       "t": "親切",
       "r": "しんせつ",
       "g": "gentil",
+      "ge": "kind",
       "s": "shinsetsu"
     },
     {
@@ -158,6 +175,7 @@
       "t": "女の人",
       "r": "おんなのひと",
       "g": "femme",
+      "ge": "woman",
       "s": "onna-no-hito"
     },
     {
@@ -180,6 +198,7 @@
       "t": "煎茶",
       "r": "せんちゃ",
       "g": "sencha",
+      "ge": "sencha",
       "s": "sencha"
     },
     {
@@ -189,6 +208,7 @@
       "t": "好き",
       "r": "すき",
       "g": "aimer",
+      "ge": "to like",
       "s": "suki"
     },
     {
@@ -207,6 +227,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -216,6 +237,7 @@
       "t": "飲みたい",
       "r": "のみたい",
       "g": "vouloir boire",
+      "ge": "to want to drink",
       "s": "nomu"
     },
     {
@@ -231,6 +253,7 @@
       "t": "女の人",
       "r": "おんなのひと",
       "g": "femme",
+      "ge": "woman",
       "s": "onna-no-hito"
     },
     {
@@ -240,6 +263,7 @@
       "t": "急須",
       "r": "きゅうす",
       "g": "théière japonaise",
+      "ge": "Japanese teapot",
       "s": "kyuusu"
     },
     {
@@ -249,6 +273,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -258,6 +283,7 @@
       "t": "入れます",
       "r": "いれます",
       "g": "préparer (le thé)",
+      "ge": "to make (tea)",
       "s": "ireru"
     },
     {
@@ -267,6 +293,7 @@
       "t": "湯のみ",
       "r": "ゆのみ",
       "g": "tasse à thé",
+      "ge": "teacup",
       "s": "yunomi"
     },
     {
@@ -276,6 +303,7 @@
       "t": "白くて",
       "r": "しろくて",
       "g": "blanc",
+      "ge": "white",
       "s": "shiroi"
     },
     {
@@ -285,6 +313,7 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
@@ -306,6 +335,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -314,12 +344,14 @@
     {
       "t": "一口",
       "r": "ひとくち",
-      "g": "une gorgée"
+      "g": "une gorgée",
+      "ge": "a sip"
     },
     {
       "t": "飲みます",
       "r": "のみます",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -334,12 +366,14 @@
     {
       "t": "ちょっと",
       "g": "un peu",
+      "ge": "a little",
       "s": "chotto"
     },
     {
       "t": "苦い",
       "r": "にがい",
       "g": "amer",
+      "ge": "bitter",
       "s": "nigai"
     },
     {
@@ -355,6 +389,7 @@
       "t": "女の人",
       "r": "おんなのひと",
       "g": "femme",
+      "ge": "woman",
       "s": "onna-no-hito"
     },
     {
@@ -364,6 +399,7 @@
       "t": "笑って",
       "r": "わらって",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
@@ -373,12 +409,14 @@
       "t": "甘い",
       "r": "あまい",
       "g": "sucré",
+      "ge": "sweet",
       "s": "amai"
     },
     {
       "t": "お菓子",
       "r": "おかし",
-      "g": "gâteau, douceur"
+      "g": "gâteau, douceur",
+      "ge": "sweets"
     },
     {
       "t": "を"
@@ -387,6 +425,7 @@
       "t": "出しました",
       "r": "だしました",
       "g": "servir",
+      "ge": "to serve",
       "s": "dasu"
     },
     {
@@ -401,7 +440,8 @@
     {
       "t": "お菓子",
       "r": "おかし",
-      "g": "gâteau, douceur"
+      "g": "gâteau, douceur",
+      "ge": "sweets"
     },
     {
       "t": "と"
@@ -410,6 +450,7 @@
       "t": "一緒に",
       "r": "いっしょに",
       "g": "ensemble",
+      "ge": "together",
       "s": "isshoni"
     },
     {
@@ -418,6 +459,7 @@
     {
       "t": "どうぞ",
       "g": "je vous en prie",
+      "ge": "please (go ahead)",
       "s": "douzo"
     },
     {
@@ -438,7 +480,8 @@
     {
       "t": "お菓子",
       "r": "おかし",
-      "g": "gâteau, douceur"
+      "g": "gâteau, douceur",
+      "ge": "sweets"
     },
     {
       "t": "を"
@@ -447,6 +490,7 @@
       "t": "食べて",
       "r": "たべて",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -455,12 +499,14 @@
     {
       "t": "もう一度",
       "r": "もういちど",
-      "g": "encore une fois"
+      "g": "encore une fois",
+      "ge": "once more"
     },
     {
       "t": "飲みます",
       "r": "のみます",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -481,6 +527,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -503,6 +550,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -512,12 +560,14 @@
       "t": "帰る",
       "r": "かえる",
       "g": "rentrer",
+      "ge": "to go home",
       "s": "kaeru-rentrer"
     },
     {
       "t": "前",
       "r": "まえ",
       "g": "avant",
+      "ge": "before",
       "s": "mae"
     },
     {
@@ -530,6 +580,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -539,6 +590,7 @@
       "t": "ほうじ茶",
       "r": "ほうじちゃ",
       "g": "hojicha",
+      "ge": "hojicha",
       "s": "houjicha"
     },
     {
@@ -548,6 +600,7 @@
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -555,6 +608,7 @@
     }
   ],
   "translation_fr": "Dimanche, Ken et sa grand-mère sont allés à Kyoto.\nDans un vieux quartier, il y a une petite boutique de thé.\n« Bienvenue. Entrez, je vous en prie. »\nLa personne de la boutique est une femme aimable.\nGrand-mère aime le sencha. Ken a envie de boire du matcha.\nLa femme prépare le thé dans une théière japonaise. Les tasses à thé sont blanches et petites.\nKen boit une gorgée de matcha.\n« C'est un peu amer. »\nLa femme sourit et sert une douceur sucrée.\n« Avec la douceur, je vous en prie. »\nKen mange la douceur et boit encore une fois.\n« Ah, c'est bon ! »\nGrand-mère a ri, elle aussi. Avant de rentrer, ils ont aussi acheté du hojicha.",
+  "translation_en": "On Sunday, Ken and his grandmother went to Kyoto.\nIn an old neighborhood, there is a small tea shop.\n“Welcome. Please come in.”\nThe person at the shop is a kind woman.\nGrandmother likes sencha. Ken wants to drink matcha.\nThe woman makes the tea in a Japanese teapot. The teacups are white and small.\nKen takes a sip of matcha.\n“It's a little bitter.”\nThe woman smiled and served a sweet treat.\n“Please, have it with the sweet.”\nKen eats the sweet and drinks once more.\n“Oh, it's delicious!”\nGrandmother laughed too. Before going home, they also bought some hojicha.",
   "word_slugs": [
     "nichiyoubi",
     "obaasan",

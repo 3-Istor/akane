@@ -1,16 +1,13 @@
 // Helpers of the review flow (session screen), kept pure for the tests.
+import { t } from '../i18n/index.js'
 
-export const RATINGS = [
-  { value: 1, label: 'À revoir' },
-  { value: 2, label: 'Difficile' },
-  { value: 3, label: 'Bien' },
-  { value: 4, label: 'Facile' },
-]
+// Labels come from the dictionaries: ratingLabel(value).
+export const RATINGS = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }]
 
-export const VERDICTS = {
-  correct: 'Exact',
-  close: 'Presque',
-  wrong: 'Pas cette fois',
+export const VERDICT_KEYS = ['correct', 'close', 'wrong']
+
+export function verdictLabel(verdict) {
+  return VERDICT_KEYS.includes(verdict) ? t(`verdict.${verdict}`) : ''
 }
 
 // Verdict of a typed reading -> the rating preselected after the flip (null: none).
@@ -19,7 +16,7 @@ export function preselectFor(verdict) {
 }
 
 export function ratingLabel(value) {
-  return RATINGS.find((r) => r.value === value)?.label ?? ''
+  return RATINGS.some((r) => r.value === value) ? t(`rating.${value}`) : ''
 }
 
 export function isReadingCard(card) {
@@ -36,7 +33,7 @@ export function isTextEntry(target) {
 
 export const FINE_POINTER = '(hover: hover) and (pointer: fine)'
 
-// Mouse and keyboard: the typing field is shown at once. Touch: "dans ma tête", with a Taper button.
+// Mouse and keyboard: the typing field is shown at once. Touch: "in your head", with a Type button.
 export function prefersTyping(matchMedia = typeof window !== 'undefined' ? window.matchMedia : undefined) {
   try {
     return Boolean(matchMedia?.(FINE_POINTER).matches)
@@ -60,7 +57,7 @@ export function sessionCounts(session) {
 // What the live region says when a card becomes solid.
 export function solidAnnouncement(card) {
   const jp = card?.item?.jp ?? ''
-  return isReadingCard(card) ? `La lecture de ${jp} est maintenant solide.` : `${jp} est maintenant un mot solide.`
+  return t(isReadingCard(card) ? 'review.solidReading' : 'review.solidWord', { jp })
 }
 
 // Clamp a setting stepper value.

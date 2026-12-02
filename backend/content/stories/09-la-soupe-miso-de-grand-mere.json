@@ -2,6 +2,7 @@
   "slug": "la-soupe-miso-de-grand-mere",
   "title_jp": "おばあさんのみそ汁",
   "title_fr": "La soupe miso de grand-mère",
+  "title_en": "Grandmother's Miso Soup",
   "theme": "cuisine",
   "level": 1,
   "sort_order": 9,
@@ -10,6 +11,7 @@
       "t": "日曜日",
       "r": "にちようび",
       "g": "dimanche",
+      "ge": "Sunday",
       "s": "nichiyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -27,6 +30,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -36,6 +40,7 @@
       "t": "台所",
       "r": "だいどころ",
       "g": "cuisine (pièce)",
+      "ge": "kitchen",
       "s": "daidokoro"
     },
     {
@@ -45,6 +50,7 @@
       "t": "みそ汁",
       "r": "みそしる",
       "g": "soupe miso",
+      "ge": "miso soup",
       "s": "misoshiru"
     },
     {
@@ -54,6 +60,7 @@
       "t": "作ります",
       "r": "つくります",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -67,7 +74,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "、"
@@ -76,12 +84,14 @@
       "t": "一緒に",
       "r": "いっしょに",
       "g": "ensemble",
+      "ge": "together",
       "s": "isshoni"
     },
     {
       "t": "作ろう",
       "r": "つくろう",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -97,6 +107,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "casserole",
+      "ge": "pot",
       "s": "nabe"
     },
     {
@@ -106,6 +117,7 @@
       "t": "水",
       "r": "みず",
       "g": "eau",
+      "ge": "water",
       "s": "mizu"
     },
     {
@@ -115,6 +127,7 @@
       "t": "入れて",
       "r": "いれて",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -123,6 +136,7 @@
     {
       "t": "だし",
       "g": "dashi (bouillon)",
+      "ge": "dashi (broth)",
       "s": "dashi"
     },
     {
@@ -132,6 +146,7 @@
       "t": "作ります",
       "r": "つくります",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -142,7 +157,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -151,6 +167,7 @@
       "t": "豆腐",
       "r": "とうふ",
       "g": "tofu",
+      "ge": "tofu",
       "s": "toufu"
     },
     {
@@ -160,12 +177,14 @@
       "t": "小さく",
       "r": "ちいさく",
       "g": "petit",
+      "ge": "small (here: into small pieces)",
       "s": "chiisai"
     },
     {
       "t": "切って",
       "r": "きって",
       "g": "couper",
+      "ge": "to cut",
       "s": "kiru-couper"
     },
     {
@@ -175,6 +194,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "casserole",
+      "ge": "pot",
       "s": "nabe"
     },
     {
@@ -184,6 +204,7 @@
       "t": "入れました",
       "r": "いれました",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -191,7 +212,8 @@
     },
     {
       "t": "わかめ",
-      "g": "wakame (algue)"
+      "g": "wakame (algue)",
+      "ge": "wakame (seaweed)"
     },
     {
       "t": "も"
@@ -200,6 +222,7 @@
       "t": "入れました",
       "r": "いれました",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -214,6 +237,7 @@
     {
       "t": "みそ",
       "g": "miso",
+      "ge": "miso",
       "s": "miso"
     },
     {
@@ -223,11 +247,13 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "だけ",
-      "g": "seulement"
+      "g": "seulement",
+      "ge": "only"
     },
     {
       "t": "ね"
@@ -247,6 +273,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -256,6 +283,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -267,6 +295,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -274,7 +303,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -282,6 +312,7 @@
     {
       "t": "みそ",
       "g": "miso",
+      "ge": "miso",
       "s": "miso"
     },
     {
@@ -290,7 +321,8 @@
     {
       "t": "大好き",
       "r": "だいすき",
-      "g": "adorer"
+      "g": "adorer",
+      "ge": "to love"
     },
     {
       "t": "です"
@@ -301,6 +333,7 @@
     {
       "t": "みそ",
       "g": "miso",
+      "ge": "miso",
       "s": "miso"
     },
     {
@@ -309,12 +342,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "入れました",
       "r": "いれました",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -326,6 +361,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -335,6 +371,7 @@
       "t": "みそ汁",
       "r": "みそしる",
       "g": "soupe miso",
+      "ge": "miso soup",
       "s": "misoshiru"
     },
     {
@@ -344,12 +381,14 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "飲みました",
       "r": "のみました",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -363,14 +402,16 @@
     },
     {
       "t": "あら",
-      "g": "oh là"
+      "g": "oh là",
+      "ge": "oh my"
     },
     {
       "t": "、"
     },
     {
       "t": "しょっぱい",
-      "g": "trop salé"
+      "g": "trop salé",
+      "ge": "salty"
     },
     {
       "t": "！"
@@ -385,6 +426,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -394,6 +436,7 @@
       "t": "水",
       "r": "みず",
       "g": "eau",
+      "ge": "water",
       "s": "mizu"
     },
     {
@@ -402,12 +445,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "足しました",
       "r": "たしました",
-      "g": "ajouter"
+      "g": "ajouter",
+      "ge": "to add"
     },
     {
       "t": "。"
@@ -416,6 +461,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "casserole",
+      "ge": "pot",
       "s": "nabe"
     },
     {
@@ -425,6 +471,7 @@
       "t": "みそ汁",
       "r": "みそしる",
       "g": "soupe miso",
+      "ge": "miso soup",
       "s": "misoshiru"
     },
     {
@@ -432,7 +479,8 @@
     },
     {
       "t": "いっぱい",
-      "g": "plein"
+      "g": "plein",
+      "ge": "full"
     },
     {
       "t": "です"
@@ -446,6 +494,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -455,6 +504,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -470,6 +520,7 @@
       "t": "明日",
       "r": "あした",
       "g": "demain",
+      "ge": "tomorrow",
       "s": "ashita"
     },
     {
@@ -479,6 +530,7 @@
       "t": "朝ご飯",
       "r": "あさごはん",
       "g": "petit-déjeuner",
+      "ge": "breakfast",
       "s": "asagohan"
     },
     {
@@ -491,6 +543,7 @@
       "t": "昼ご飯",
       "r": "ひるごはん",
       "g": "déjeuner",
+      "ge": "lunch",
       "s": "hirugohan"
     },
     {
@@ -503,6 +556,7 @@
       "t": "みそ汁",
       "r": "みそしる",
       "g": "soupe miso",
+      "ge": "miso soup",
       "s": "misoshiru"
     },
     {
@@ -519,6 +573,7 @@
     }
   ],
   "translation_fr": "Dimanche matin, grand-mère prépare la soupe miso dans la cuisine.\n« Ken, faisons-la ensemble. »\nOn met de l'eau dans la casserole et on prépare le dashi.\nKen a coupé le tofu en petits morceaux et l'a mis dans la casserole. Il a mis aussi la wakame.\n« Pour le miso, juste un peu, hein », a dit grand-mère.\nMais Ken adore le miso. Il en a mis beaucoup.\nGrand-mère a goûté un peu de soupe.\n« Oh là, c'est trop salé ! »\nTous les deux ont ajouté beaucoup d'eau. La casserole est pleine de soupe miso.\nGrand-mère a ri.\n« Demain, au petit-déjeuner et au déjeuner aussi, ce sera soupe miso. »",
+  "translation_en": "On Sunday morning, Grandmother makes miso soup in the kitchen.\n“Ken, let's make it together.”\nThey put water in the pot and make dashi.\nKen cut the tofu into small pieces and put it in the pot. He put in the wakame too.\n“Just a little miso, okay?” said Grandmother.\nBut Ken loves miso. He put in a lot of miso.\nGrandmother tasted a little of the miso soup.\n“Oh my, it's too salty!”\nThe two of them added a lot of water. The pot is full of miso soup.\nGrandmother laughed.\n“Tomorrow's breakfast and lunch will be miso soup too.”",
   "word_slugs": [
     "nichiyoubi",
     "daidokoro",

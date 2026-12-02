@@ -15,6 +15,7 @@ def _me(user: User) -> MeOut:
         new_per_day=user.new_per_day,
         reading_per_day=user.reading_per_day,
         placement_done=user.placement_done,
+        language=user.language,
     )
 
 

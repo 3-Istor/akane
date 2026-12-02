@@ -2,6 +2,7 @@
   "slug": "feux-d-artifice-d-ete",
   "title_jp": "夏祭りの花火",
   "title_fr": "Les feux d'artifice de la fête d'été",
+  "title_en": "Fireworks at the Summer Festival",
   "theme": "culture",
   "level": 2,
   "sort_order": 8,
@@ -10,6 +11,7 @@
       "t": "七月",
       "r": "しちがつ",
       "g": "juillet",
+      "ge": "July",
       "s": "shichigatsu"
     },
     {
@@ -19,6 +21,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -28,6 +31,7 @@
       "t": "町",
       "r": "まち",
       "g": "quartier",
+      "ge": "neighborhood",
       "s": "machi"
     },
     {
@@ -37,6 +41,7 @@
       "t": "夏祭り",
       "r": "なつまつり",
       "g": "fête d'été",
+      "ge": "summer festival",
       "s": "matsuri"
     },
     {
@@ -44,7 +49,8 @@
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -54,7 +60,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "と"
@@ -62,6 +69,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -71,6 +79,7 @@
       "t": "浴衣",
       "r": "ゆかた",
       "g": "yukata",
+      "ge": "yukata (summer kimono)",
       "s": "yukata"
     },
     {
@@ -80,6 +89,7 @@
       "t": "着て",
       "r": "きて",
       "g": "porter",
+      "ge": "to put on (clothes)",
       "s": "kiru-porter"
     },
     {
@@ -89,6 +99,7 @@
       "t": "神社",
       "r": "じんじゃ",
       "g": "sanctuaire shinto",
+      "ge": "Shinto shrine",
       "s": "jinja"
     },
     {
@@ -98,6 +109,7 @@
       "t": "行きます",
       "r": "いきます",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -110,6 +122,7 @@
       "t": "神社",
       "r": "じんじゃ",
       "g": "sanctuaire shinto",
+      "ge": "Shinto shrine",
       "s": "jinja"
     },
     {
@@ -119,6 +132,7 @@
       "t": "前",
       "r": "まえ",
       "g": "devant",
+      "ge": "in front of",
       "s": "mae"
     },
     {
@@ -131,6 +145,7 @@
       "t": "店",
       "r": "みせ",
       "g": "stand",
+      "ge": "stall",
       "s": "mise"
     },
     {
@@ -139,11 +154,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -152,6 +169,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -161,6 +179,7 @@
       "t": "明るい",
       "r": "あかるい",
       "g": "lumineux",
+      "ge": "bright",
       "s": "akarui"
     },
     {
@@ -181,7 +200,8 @@
     {
       "t": "たこ焼き",
       "r": "たこやき",
-      "g": "takoyaki"
+      "g": "takoyaki",
+      "ge": "takoyaki (octopus balls)"
     },
     {
       "t": "を"
@@ -190,6 +210,7 @@
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -205,7 +226,8 @@
     {
       "t": "かき氷",
       "r": "かきごおり",
-      "g": "glace pilée"
+      "g": "glace pilée",
+      "ge": "shaved ice"
     },
     {
       "t": "を"
@@ -214,6 +236,7 @@
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -228,7 +251,8 @@
     {
       "t": "冷たくて",
       "r": "つめたくて",
-      "g": "froid"
+      "g": "froid",
+      "ge": "cold"
     },
     {
       "t": "、"
@@ -236,6 +260,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -254,6 +279,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -263,6 +289,7 @@
       "t": "多くて",
       "r": "おおくて",
       "g": "nombreux",
+      "ge": "many",
       "s": "ooi"
     },
     {
@@ -271,12 +298,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "賑やか",
       "r": "にぎやか",
       "g": "animé",
+      "ge": "lively",
       "s": "nigiyaka"
     },
     {
@@ -288,7 +317,8 @@
     {
       "t": "子供たち",
       "r": "こどもたち",
-      "g": "enfants"
+      "g": "enfants",
+      "ge": "children"
     },
     {
       "t": "は"
@@ -297,6 +327,7 @@
       "t": "盆踊り",
       "r": "ぼんおどり",
       "g": "danse de l'Obon",
+      "ge": "Bon dance",
       "s": "bonodori"
     },
     {
@@ -305,7 +336,8 @@
     {
       "t": "踊っています",
       "r": "おどっています",
-      "g": "danser"
+      "g": "danser",
+      "ge": "to dance"
     },
     {
       "t": "。"
@@ -316,7 +348,8 @@
     {
       "t": "八時",
       "r": "はちじ",
-      "g": "huit heures"
+      "g": "huit heures",
+      "ge": "eight o'clock"
     },
     {
       "t": "に"
@@ -328,6 +361,7 @@
       "t": "花火",
       "r": "はなび",
       "g": "feu d'artifice",
+      "ge": "fireworks",
       "s": "hanabi"
     },
     {
@@ -337,6 +371,7 @@
       "t": "始まりました",
       "r": "はじまりました",
       "g": "commencer",
+      "ge": "to begin",
       "s": "hajimaru"
     },
     {
@@ -347,7 +382,8 @@
     },
     {
       "t": "ドーン",
-      "g": "boum"
+      "g": "boum",
+      "ge": "boom"
     },
     {
       "t": "！"
@@ -356,12 +392,14 @@
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "花火",
       "r": "はなび",
       "g": "feu d'artifice",
+      "ge": "firework",
       "s": "hanabi"
     },
     {
@@ -371,6 +409,7 @@
       "t": "空",
       "r": "そら",
       "g": "ciel",
+      "ge": "sky",
       "s": "sora"
     },
     {
@@ -379,7 +418,8 @@
     {
       "t": "上がります",
       "r": "あがります",
-      "g": "monter"
+      "g": "monter",
+      "ge": "to go up"
     },
     {
       "t": "。"
@@ -390,6 +430,7 @@
     {
       "t": "みんな",
       "g": "tout le monde",
+      "ge": "everyone",
       "s": "minna"
     },
     {
@@ -398,6 +439,7 @@
     {
       "t": "きれい",
       "g": "beau",
+      "ge": "beautiful",
       "s": "kirei"
     },
     {
@@ -413,6 +455,7 @@
       "t": "言います",
       "r": "いいます",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -432,6 +475,7 @@
       "t": "空",
       "r": "そら",
       "g": "ciel",
+      "ge": "sky",
       "s": "sora"
     },
     {
@@ -441,6 +485,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -450,6 +495,7 @@
       "t": "静か",
       "r": "しずか",
       "g": "calme",
+      "ge": "quietly (静か: quiet)",
       "s": "shizuka"
     },
     {
@@ -459,6 +505,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -474,6 +521,7 @@
       "t": "昔",
       "r": "むかし",
       "g": "autrefois",
+      "ge": "long ago",
       "s": "mukashi"
     },
     {
@@ -482,6 +530,7 @@
     {
       "t": "おじいさん",
       "g": "grand-père",
+      "ge": "grandfather",
       "s": "ojiisan"
     },
     {
@@ -489,7 +538,8 @@
     },
     {
       "t": "ここ",
-      "g": "ici"
+      "g": "ici",
+      "ge": "here"
     },
     {
       "t": "で"
@@ -498,6 +548,7 @@
       "t": "花火",
       "r": "はなび",
       "g": "feu d'artifice",
+      "ge": "fireworks",
       "s": "hanabi"
     },
     {
@@ -507,6 +558,7 @@
       "t": "見た",
       "r": "みた",
       "g": "voir",
+      "ge": "to watch",
       "s": "miru"
     },
     {
@@ -531,12 +583,14 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "考えて",
       "r": "かんがえて",
       "g": "réfléchir",
+      "ge": "to think",
       "s": "kangaeru"
     },
     {
@@ -546,6 +600,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -561,6 +616,7 @@
       "t": "来年",
       "r": "らいねん",
       "g": "l'année prochaine",
+      "ge": "next year",
       "s": "rainen"
     },
     {
@@ -573,12 +629,14 @@
       "t": "一緒に",
       "r": "いっしょに",
       "g": "ensemble",
+      "ge": "together",
       "s": "isshoni"
     },
     {
       "t": "来よう",
       "r": "こよう",
       "g": "venons",
+      "ge": "let's come",
       "s": "kuru"
     },
     {
@@ -604,6 +662,7 @@
       "t": "笑って",
       "r": "わらって",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
@@ -618,7 +677,8 @@
     {
       "t": "手",
       "r": "て",
-      "g": "main"
+      "g": "main",
+      "ge": "hand"
     },
     {
       "t": "を"
@@ -627,6 +687,7 @@
       "t": "取りました",
       "r": "とりました",
       "g": "prendre",
+      "ge": "to take",
       "s": "toru"
     },
     {
@@ -634,6 +695,7 @@
     }
   ],
   "translation_fr": "Un samedi de juillet, il y a la fête d'été du quartier.\nKen et sa grand-mère mettent un yukata et vont au sanctuaire.\nDevant le sanctuaire, il y a beaucoup de stands. Les lanternes en papier sont lumineuses.\nKen a mangé des takoyaki. Grand-mère a acheté une glace pilée.\n« C'est frais et délicieux. »\nIl y a beaucoup de monde, c'est très animé. Les enfants dansent la danse de l'Obon.\nÀ huit heures, le feu d'artifice a commencé.\nBoum ! Un grand feu d'artifice monte dans le ciel.\nTout le monde dit : « Que c'est beau ! »\nGrand-mère a regardé le ciel et a dit doucement :\n« Autrefois, j'ai regardé les feux d'artifice ici avec ton grand-père. »\nKen a réfléchi un peu, puis a dit :\n« L'année prochaine aussi, revenons ensemble. »\nGrand-mère a souri et a pris la main de Ken.",
+  "translation_en": "On a Saturday in July, there is a summer festival in the neighborhood.\nKen and his grandmother put on yukata and go to the shrine.\nIn front of the shrine, there are a lot of stalls. The paper lanterns are bright.\nKen ate takoyaki. Grandmother bought shaved ice.\n“It's cold and delicious.”\nThere are many people, and it is very lively. The children are dancing the Bon dance.\nAt eight o'clock, the fireworks began.\nBoom! A big firework goes up into the sky.\nEveryone says, “Beautiful!”\nGrandmother looked at the sky and said quietly,\n“Long ago, I watched the fireworks here with your grandfather.”\nKen thought for a moment and said,\n“Let's come together next year too.”\nGrandmother smiled and took Ken's hand.",
   "word_slugs": [
     "shichigatsu",
     "doyoubi",

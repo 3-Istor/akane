@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { setLanguage } from '../i18n/index.js'
 import anchors from '../art/avatar-anchors.json'
 import {
   ACCESSORY_SLOT,
@@ -96,6 +97,13 @@ describe('unlockLine', () => {
     expect(unlockLine({ kind: 'character', id: 'mike', label_fr: 'Mike' })).toBe('Nouveau : Mike')
     expect(unlockLine({ kind: 'bandana', id: 'sakura', label_fr: 'Sakura' })).toBe('Nouveau : foulard Sakura')
   })
+
+  it('says it in English with the English labels the server sends', () => {
+    setLanguage('en')
+    expect(unlockLine({ kind: 'accessory', id: 'mugiwara', label_fr: 'Straw hat' })).toBe('New: straw hat')
+    expect(unlockLine({ kind: 'bandana', id: 'fuji', label_fr: 'Wisteria' })).toBe('New: Wisteria bandana')
+    expect(unlockLine({ kind: 'character', id: 'mike', label_fr: 'Mike' })).toBe('New: Mike')
+  })
 })
 
 describe('groupAchievements', () => {
@@ -108,7 +116,7 @@ describe('groupAchievements', () => {
     ]
     expect(groupAchievements(list)).toEqual([
       { group: 'premiers-pas', title: 'Premiers pas', items: [list[1]] },
-      { group: 'mots', title: 'Mots solides', items: [list[0], list[2]] },
+      { group: 'mots', title: 'Mots retenus', items: [list[0], list[2]] },
       { group: 'inconnu', title: 'inconnu', items: [list[3]] },
     ])
   })
@@ -126,7 +134,7 @@ describe('lockedChoices', () => {
   const catalog = {
     characters: [{ id: 'kon', unlocked: true }, { id: 'mike', unlocked: false, label_fr: 'Mike', unlock_title_fr: 'Première histoire' }],
     bandanas: [{ id: 'vermillon', unlocked: true }],
-    accessories: [{ id: 'megane', unlocked: false, label_fr: 'Lunettes rondes', unlock_title_fr: '10 mots solides' }],
+    accessories: [{ id: 'megane', unlocked: false, label_fr: 'Lunettes rondes', unlock_title_fr: '10 mots retenus' }],
     backgrounds: [{ id: 'sanctuaire', unlocked: true }],
   }
 

@@ -2,6 +2,7 @@
   "slug": "shinkansen-vers-le-fuji",
   "title_jp": "新幹線で富士山へ",
   "title_fr": "En shinkansen vers le mont Fuji",
+  "title_en": "To Mount Fuji by Shinkansen",
   "theme": "voyage",
   "level": 2,
   "sort_order": 7,
@@ -10,6 +11,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -17,7 +19,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -26,6 +29,7 @@
       "t": "友達",
       "r": "ともだち",
       "g": "ami",
+      "ge": "friend",
       "s": "tomodachi"
     },
     {
@@ -33,7 +37,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "と"
@@ -42,6 +47,7 @@
       "t": "新幹線",
       "r": "しんかんせん",
       "g": "shinkansen",
+      "ge": "shinkansen (bullet train)",
       "s": "shinkansen"
     },
     {
@@ -50,7 +56,8 @@
     {
       "t": "静岡",
       "r": "しずおか",
-      "g": "Shizuoka"
+      "g": "Shizuoka",
+      "ge": "Shizuoka"
     },
     {
       "t": "へ"
@@ -59,6 +66,7 @@
       "t": "行きます",
       "r": "いきます",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -67,7 +75,8 @@
     {
       "t": "富士山",
       "r": "ふじさん",
-      "g": "mont Fuji"
+      "g": "mont Fuji",
+      "ge": "Mount Fuji"
     },
     {
       "t": "を"
@@ -76,6 +85,7 @@
       "t": "見",
       "r": "み",
       "g": "voir",
+      "ge": "to see",
       "s": "miru"
     },
     {
@@ -85,6 +95,7 @@
       "t": "行きます",
       "r": "いきます",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -97,6 +108,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -105,7 +117,8 @@
     {
       "t": "東京駅",
       "r": "とうきょうえき",
-      "g": "gare de Tokyo"
+      "g": "gare de Tokyo",
+      "ge": "Tokyo Station"
     },
     {
       "t": "で"
@@ -114,6 +127,7 @@
       "t": "弁当",
       "r": "べんとう",
       "g": "bento",
+      "ge": "bento (boxed lunch)",
       "s": "bentou"
     },
     {
@@ -123,6 +137,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -132,6 +147,7 @@
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -146,7 +162,8 @@
     {
       "t": "富士山",
       "r": "ふじさん",
-      "g": "mont Fuji"
+      "g": "mont Fuji",
+      "ge": "Mount Fuji"
     },
     {
       "t": "は"
@@ -155,6 +172,7 @@
       "t": "右",
       "r": "みぎ",
       "g": "droite",
+      "ge": "right",
       "s": "migi"
     },
     {
@@ -164,6 +182,7 @@
       "t": "左",
       "r": "ひだり",
       "g": "gauche",
+      "ge": "left",
       "s": "hidari"
     },
     {
@@ -182,6 +201,7 @@
       "t": "右",
       "r": "みぎ",
       "g": "droite",
+      "ge": "right",
       "s": "migi"
     },
     {
@@ -197,6 +217,7 @@
       "t": "窓",
       "r": "まど",
       "g": "fenêtre",
+      "ge": "window",
       "s": "mado"
     },
     {
@@ -206,6 +227,7 @@
       "t": "近く",
       "r": "ちかく",
       "g": "près",
+      "ge": "near",
       "s": "chikaku"
     },
     {
@@ -215,6 +237,7 @@
       "t": "座ろう",
       "r": "すわろう",
       "g": "asseyons-nous",
+      "ge": "let's sit",
       "s": "suwaru"
     },
     {
@@ -230,6 +253,7 @@
       "t": "新幹線",
       "r": "しんかんせん",
       "g": "shinkansen",
+      "ge": "shinkansen (bullet train)",
       "s": "shinkansen"
     },
     {
@@ -238,12 +262,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "速い",
       "r": "はやい",
       "g": "rapide",
+      "ge": "fast",
       "s": "hayai"
     },
     {
@@ -255,6 +281,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -264,6 +291,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -273,6 +301,7 @@
       "t": "曇り",
       "r": "くもり",
       "g": "temps nuageux",
+      "ge": "cloudy weather",
       "s": "kumori"
     },
     {
@@ -284,7 +313,8 @@
     {
       "t": "富士山",
       "r": "ふじさん",
-      "g": "mont Fuji"
+      "g": "mont Fuji",
+      "ge": "Mount Fuji"
     },
     {
       "t": "は"
@@ -292,7 +322,8 @@
     {
       "t": "見えません",
       "r": "みえません",
-      "g": "ne pas être visible"
+      "g": "ne pas être visible",
+      "ge": "not visible"
     },
     {
       "t": "。"
@@ -306,7 +337,8 @@
     {
       "t": "残念",
       "r": "ざんねん",
-      "g": "dommage"
+      "g": "dommage",
+      "ge": "a pity; too bad"
     },
     {
       "t": "だ"
@@ -327,6 +359,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -336,6 +369,7 @@
       "t": "弁当",
       "r": "べんとう",
       "g": "bento",
+      "ge": "bento (boxed lunch)",
       "s": "bentou"
     },
     {
@@ -345,6 +379,7 @@
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -356,7 +391,8 @@
     {
       "t": "三十分後",
       "r": "さんじゅっぷんご",
-      "g": "trente minutes plus tard"
+      "g": "trente minutes plus tard",
+      "ge": "thirty minutes later"
     },
     {
       "t": "、"
@@ -371,6 +407,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -389,6 +426,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarde",
+      "ge": "look!",
       "s": "miru"
     },
     {
@@ -404,6 +442,7 @@
       "t": "雲",
       "r": "くも",
       "g": "nuages",
+      "ge": "clouds",
       "s": "kumo"
     },
     {
@@ -412,7 +451,8 @@
     {
       "t": "間",
       "r": "あいだ",
-      "g": "entre"
+      "g": "entre",
+      "ge": "gap; space between"
     },
     {
       "t": "から"
@@ -424,12 +464,14 @@
       "t": "白い",
       "r": "しろい",
       "g": "blanc",
+      "ge": "white",
       "s": "shiroi"
     },
     {
       "t": "山",
       "r": "やま",
       "g": "montagne",
+      "ge": "mountain",
       "s": "yama"
     },
     {
@@ -438,7 +480,8 @@
     {
       "t": "見えます",
       "r": "みえます",
-      "g": "être visible"
+      "g": "être visible",
+      "ge": "to be visible"
     },
     {
       "t": "。"
@@ -453,12 +496,14 @@
       "t": "本当に",
       "r": "ほんとうに",
       "g": "vraiment",
+      "ge": "really",
       "s": "hontouni"
     },
     {
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
@@ -483,6 +528,7 @@
       "t": "写真",
       "r": "しゃしん",
       "g": "photo",
+      "ge": "photo",
       "s": "shashin"
     },
     {
@@ -491,7 +537,8 @@
     {
       "t": "撮りたい",
       "r": "とりたい",
-      "g": "vouloir prendre"
+      "g": "vouloir prendre",
+      "ge": "to want to take"
     },
     {
       "t": "です"
@@ -503,6 +550,7 @@
       "t": "鞄",
       "r": "かばん",
       "g": "sac",
+      "ge": "bag",
       "s": "kaban"
     },
     {
@@ -512,6 +560,7 @@
       "t": "開けて",
       "r": "あけて",
       "g": "ouvrir",
+      "ge": "to open",
       "s": "akeru"
     },
     {
@@ -521,6 +570,7 @@
       "t": "電話",
       "r": "でんわ",
       "g": "téléphone",
+      "ge": "phone",
       "s": "denwa"
     },
     {
@@ -530,6 +580,7 @@
       "t": "出しました",
       "r": "だしました",
       "g": "sortir",
+      "ge": "to take out",
       "s": "dasu"
     },
     {
@@ -541,6 +592,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -550,6 +602,7 @@
       "t": "山",
       "r": "やま",
       "g": "montagne",
+      "ge": "mountain",
       "s": "yama"
     },
     {
@@ -558,12 +611,14 @@
     {
       "t": "もう",
       "g": "déjà",
+      "ge": "already",
       "s": "mou"
     },
     {
       "t": "雲",
       "r": "くも",
       "g": "nuages",
+      "ge": "clouds",
       "s": "kumo"
     },
     {
@@ -572,7 +627,8 @@
     {
       "t": "中",
       "r": "なか",
-      "g": "intérieur"
+      "g": "intérieur",
+      "ge": "inside"
     },
     {
       "t": "でした"
@@ -593,6 +649,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -604,7 +661,8 @@
     {
       "t": "今度",
       "r": "こんど",
-      "g": "la prochaine fois"
+      "g": "la prochaine fois",
+      "ge": "next time"
     },
     {
       "t": "は"
@@ -613,6 +671,7 @@
       "t": "晴れ",
       "r": "はれ",
       "g": "beau temps",
+      "ge": "sunny weather",
       "s": "hare"
     },
     {
@@ -621,7 +680,8 @@
     {
       "t": "日",
       "r": "ひ",
-      "g": "jour"
+      "g": "jour",
+      "ge": "day"
     },
     {
       "t": "に"
@@ -630,6 +690,7 @@
       "t": "来よう",
       "r": "こよう",
       "g": "venons",
+      "ge": "let's come",
       "s": "kuru"
     },
     {
@@ -643,6 +704,7 @@
     }
   ],
   "translation_fr": "Aujourd'hui, Ken va à Shizuoka en shinkansen avec son amie Yuki. Ils vont voir le mont Fuji.\nÀ la gare de Tokyo, ils ont acheté des bentos et du thé.\n« Le Fuji, il est à droite ? À gauche ? »\n« À droite. Asseyons-nous près de la fenêtre. »\nLe shinkansen est très rapide. Mais aujourd'hui, le temps est nuageux. On ne voit pas le Fuji.\n« Dommage. »\nIls ont mangé leurs bentos.\nTrente minutes plus tard, Yuki a dit : « Ken, regarde ! »\nEntre les nuages, on voit une montagne toute blanche.\n« Elle est vraiment grande ! »\nKen veut prendre une photo. Il ouvre son sac et sort son téléphone.\nMais la montagne était déjà dans les nuages.\nYuki a ri. « La prochaine fois, venons un jour de beau temps. »",
+  "translation_en": "Today, Ken is going to Shizuoka by shinkansen with his friend Yuki. They are going to see Mount Fuji.\nAt Tokyo Station, the two of them bought bento and tea.\n“Is Mount Fuji on the right? On the left?”\n“On the right. Let's sit near the window.”\nThe shinkansen is very fast. But today it is cloudy. They can't see Mount Fuji.\n“That's too bad.”\nThe two of them ate their bento.\nThirty minutes later, Yuki said, “Ken, look!”\nThrough a gap in the clouds, they can see a white mountain.\n“It's really big!”\nKen wants to take a picture. He opened his bag and took out his phone.\nBut the mountain was already hidden in the clouds.\nYuki laughed. “Next time, let's come on a sunny day.”",
   "word_slugs": [
     "tomodachi",
     "shinkansen",

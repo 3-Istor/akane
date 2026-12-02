@@ -4,9 +4,11 @@
     "jp": "天気",
     "reading": "てんき",
     "meaning_fr": "temps (météo)",
+    "meaning_en": "weather",
     "pos": "nom",
     "example_jp": "今日はいい天気です。",
     "example_fr": "Il fait beau aujourd'hui.",
+    "example_en": "The weather is nice today.",
     "freq_rank": 10,
     "tags": [
       "nature-weather",
@@ -18,9 +20,11 @@
     "jp": "雨",
     "reading": "あめ",
     "meaning_fr": "pluie",
+    "meaning_en": "rain",
     "pos": "nom",
     "example_jp": "雨が降っています。",
     "example_fr": "Il pleut.",
+    "example_en": "It's raining.",
     "freq_rank": 21,
     "tags": [
       "nature-weather",
@@ -32,9 +36,11 @@
     "jp": "雪",
     "reading": "ゆき",
     "meaning_fr": "neige",
+    "meaning_en": "snow",
     "pos": "nom",
     "example_jp": "北海道は雪が多いです。",
     "example_fr": "Il y a beaucoup de neige à Hokkaido.",
+    "example_en": "Hokkaido gets a lot of snow.",
     "freq_rank": 32,
     "tags": [
       "nature-weather",
@@ -46,9 +52,11 @@
     "jp": "暑い",
     "reading": "あつい",
     "meaning_fr": "chaud (temps)",
+    "meaning_en": "hot (weather)",
     "pos": "adjectif-i",
     "example_jp": "今日はとても暑いです。",
     "example_fr": "Il fait très chaud aujourd'hui.",
+    "example_en": "It's very hot today.",
     "freq_rank": 43,
     "tags": [
       "nature-weather",
@@ -60,9 +68,11 @@
     "jp": "寒い",
     "reading": "さむい",
     "meaning_fr": "froid (temps)",
+    "meaning_en": "cold (weather)",
     "pos": "adjectif-i",
     "example_jp": "冬は寒いです。",
     "example_fr": "L'hiver, il fait froid.",
+    "example_en": "It's cold in winter.",
     "freq_rank": 54,
     "tags": [
       "nature-weather",
@@ -74,9 +84,11 @@
     "jp": "山",
     "reading": "やま",
     "meaning_fr": "montagne",
+    "meaning_en": "mountain",
     "pos": "nom",
     "example_jp": "富士山は高い山です。",
     "example_fr": "Le mont Fuji est une haute montagne.",
+    "example_en": "Mount Fuji is a tall mountain.",
     "freq_rank": 65,
     "tags": [
       "nature-weather",
@@ -88,9 +100,11 @@
     "jp": "川",
     "reading": "かわ",
     "meaning_fr": "rivière ; fleuve",
+    "meaning_en": "river",
     "pos": "nom",
     "example_jp": "川で魚を見ました。",
     "example_fr": "J'ai vu des poissons dans la rivière.",
+    "example_en": "I saw fish in the river.",
     "freq_rank": 76,
     "tags": [
       "nature-weather",
@@ -102,9 +116,11 @@
     "jp": "海",
     "reading": "うみ",
     "meaning_fr": "mer",
+    "meaning_en": "sea; ocean",
     "pos": "nom",
     "example_jp": "夏は海で泳ぎます。",
     "example_fr": "En été, je nage dans la mer.",
+    "example_en": "I swim in the sea in summer.",
     "freq_rank": 87,
     "tags": [
       "nature-weather",
@@ -116,9 +132,11 @@
     "jp": "花",
     "reading": "はな",
     "meaning_fr": "fleur",
+    "meaning_en": "flower",
     "pos": "nom",
     "example_jp": "庭に花が咲いています。",
     "example_fr": "Des fleurs sont écloses dans le jardin.",
+    "example_en": "Flowers are blooming in the garden.",
     "freq_rank": 98,
     "tags": [
       "nature-weather",
@@ -130,9 +148,11 @@
     "jp": "木",
     "reading": "き",
     "meaning_fr": "arbre ; bois",
+    "meaning_en": "tree; wood",
     "pos": "nom",
     "example_jp": "大きい木があります。",
     "example_fr": "Il y a un grand arbre.",
+    "example_en": "There is a big tree.",
     "freq_rank": 109,
     "tags": [
       "nature-weather",
@@ -144,9 +164,11 @@
     "jp": "犬",
     "reading": "いぬ",
     "meaning_fr": "chien",
+    "meaning_en": "dog",
     "pos": "nom",
     "example_jp": "犬が好きです。",
     "example_fr": "J'aime les chiens.",
+    "example_en": "I like dogs.",
     "freq_rank": 120,
     "tags": [
       "nature-weather",
@@ -158,9 +180,11 @@
     "jp": "猫",
     "reading": "ねこ",
     "meaning_fr": "chat",
+    "meaning_en": "cat",
     "pos": "nom",
     "example_jp": "猫が寝ています。",
     "example_fr": "Le chat dort.",
+    "example_en": "The cat is sleeping.",
     "freq_rank": 130,
     "tags": [
       "nature-weather",
@@ -172,9 +196,11 @@
     "jp": "鳥",
     "reading": "とり",
     "meaning_fr": "oiseau",
+    "meaning_en": "bird",
     "pos": "nom",
     "example_jp": "木に鳥がいます。",
     "example_fr": "Il y a un oiseau dans l'arbre.",
+    "example_en": "There is a bird in the tree.",
     "freq_rank": 140,
     "tags": [
       "nature-weather",
@@ -186,9 +212,11 @@
     "jp": "風",
     "reading": "かぜ",
     "meaning_fr": "vent",
+    "meaning_en": "wind",
     "pos": "nom",
     "example_jp": "今日は風が強いです。",
     "example_fr": "Il y a beaucoup de vent aujourd'hui.",
+    "example_en": "The wind is strong today.",
     "freq_rank": 247,
     "tags": [
       "nature-weather",
@@ -200,9 +228,11 @@
     "jp": "雲",
     "reading": "くも",
     "meaning_fr": "nuage",
+    "meaning_en": "cloud",
     "pos": "nom",
     "example_jp": "空に白い雲があります。",
     "example_fr": "Il y a des nuages blancs dans le ciel.",
+    "example_en": "There are white clouds in the sky.",
     "freq_rank": 259,
     "tags": [
       "nature-weather",
@@ -214,9 +244,11 @@
     "jp": "空",
     "reading": "そら",
     "meaning_fr": "ciel",
+    "meaning_en": "sky",
     "pos": "nom",
     "example_jp": "夕方の空は赤いです。",
     "example_fr": "Le ciel du soir est rouge.",
+    "example_en": "The evening sky is red.",
     "freq_rank": 271,
     "tags": [
       "nature-weather",
@@ -228,9 +260,11 @@
     "jp": "晴れ",
     "reading": "はれ",
     "meaning_fr": "beau temps ; ciel dégagé",
+    "meaning_en": "sunny weather; clear skies",
     "pos": "nom",
     "example_jp": "明日は晴れです。",
     "example_fr": "Demain, il fera beau.",
+    "example_en": "It will be sunny tomorrow.",
     "freq_rank": 283,
     "tags": [
       "nature-weather",
@@ -242,9 +276,11 @@
     "jp": "曇り",
     "reading": "くもり",
     "meaning_fr": "temps nuageux",
+    "meaning_en": "cloudy weather",
     "pos": "nom",
     "example_jp": "今日は曇りです。",
     "example_fr": "Aujourd'hui, le temps est nuageux.",
+    "example_en": "It's cloudy today.",
     "freq_rank": 294,
     "tags": [
       "nature-weather",
@@ -256,9 +292,11 @@
     "jp": "涼しい",
     "reading": "すずしい",
     "meaning_fr": "frais (agréablement)",
+    "meaning_en": "cool (pleasantly)",
     "pos": "adjectif-i",
     "example_jp": "秋は涼しいです。",
     "example_fr": "En automne, il fait frais.",
+    "example_en": "It's cool in the fall.",
     "freq_rank": 305,
     "tags": [
       "nature-weather",
@@ -270,9 +308,11 @@
     "jp": "暖かい",
     "reading": "あたたかい",
     "meaning_fr": "doux (temps) ; agréablement chaud",
+    "meaning_en": "warm (weather); mild",
     "pos": "adjectif-i",
     "example_jp": "今日は暖かいです。",
     "example_fr": "Il fait doux aujourd'hui.",
+    "example_en": "It's warm today.",
     "freq_rank": 316,
     "tags": [
       "nature-weather",
@@ -284,9 +324,11 @@
     "jp": "湖",
     "reading": "みずうみ",
     "meaning_fr": "lac",
+    "meaning_en": "lake",
     "pos": "nom",
     "example_jp": "この湖は大きいです。",
     "example_fr": "Ce lac est grand.",
+    "example_en": "This lake is big.",
     "freq_rank": 327,
     "tags": [
       "nature-weather",
@@ -298,9 +340,11 @@
     "jp": "森",
     "reading": "もり",
     "meaning_fr": "forêt",
+    "meaning_en": "forest; woods",
     "pos": "nom",
     "example_jp": "森の中は静かです。",
     "example_fr": "Dans la forêt, tout est calme.",
+    "example_en": "It's quiet in the forest.",
     "freq_rank": 338,
     "tags": [
       "nature-weather",
@@ -312,9 +356,11 @@
     "jp": "地震",
     "reading": "じしん",
     "meaning_fr": "séisme",
+    "meaning_en": "earthquake",
     "pos": "nom",
     "example_jp": "昨日、地震がありました。",
     "example_fr": "Il y a eu un séisme hier.",
+    "example_en": "There was an earthquake yesterday.",
     "freq_rank": 349,
     "tags": [
       "nature-weather",
@@ -326,9 +372,11 @@
     "jp": "自然",
     "reading": "しぜん",
     "meaning_fr": "nature",
+    "meaning_en": "nature",
     "pos": "nom",
     "example_jp": "日本の自然が好きです。",
     "example_fr": "J'aime la nature du Japon.",
+    "example_en": "I love Japan's nature.",
     "freq_rank": 360,
     "tags": [
       "nature-weather",
@@ -340,9 +388,11 @@
     "jp": "桜",
     "reading": "さくら",
     "meaning_fr": "cerisier ; fleur de cerisier",
+    "meaning_en": "cherry tree; cherry blossom",
     "pos": "nom",
     "example_jp": "公園の桜がきれいです。",
     "example_fr": "Les cerisiers du parc sont beaux.",
+    "example_en": "The cherry blossoms in the park are beautiful.",
     "freq_rank": 371,
     "tags": [
       "nature-weather",
@@ -354,9 +404,11 @@
     "jp": "馬",
     "reading": "うま",
     "meaning_fr": "cheval",
+    "meaning_en": "horse",
     "pos": "nom",
     "example_jp": "馬は速いです。",
     "example_fr": "Les chevaux sont rapides.",
+    "example_en": "Horses are fast.",
     "freq_rank": 382,
     "tags": [
       "nature-weather",
@@ -368,9 +420,11 @@
     "jp": "虫",
     "reading": "むし",
     "meaning_fr": "insecte",
+    "meaning_en": "insect; bug",
     "pos": "nom",
     "example_jp": "夏は虫が多いです。",
     "example_fr": "Il y a beaucoup d'insectes en été.",
+    "example_en": "There are a lot of bugs in summer.",
     "freq_rank": 393,
     "tags": [
       "nature-weather",
@@ -382,9 +436,11 @@
     "jp": "嵐",
     "reading": "あらし",
     "meaning_fr": "tempête",
+    "meaning_en": "storm",
     "pos": "nom",
     "example_jp": "今夜、嵐が来ます。",
     "example_fr": "Une tempête arrive cette nuit.",
+    "example_en": "A storm is coming tonight.",
     "freq_rank": 487,
     "tags": [
       "nature-weather"
@@ -395,9 +451,11 @@
     "jp": "台風",
     "reading": "たいふう",
     "meaning_fr": "typhon",
+    "meaning_en": "typhoon",
     "pos": "nom",
     "example_jp": "台風が来ます。",
     "example_fr": "Un typhon arrive.",
+    "example_en": "A typhoon is coming.",
     "freq_rank": 499,
     "tags": [
       "nature-weather",
@@ -409,9 +467,11 @@
     "jp": "雷",
     "reading": "かみなり",
     "meaning_fr": "tonnerre ; foudre",
+    "meaning_en": "thunder; lightning",
     "pos": "nom",
     "example_jp": "雷が怖いです。",
     "example_fr": "J'ai peur du tonnerre.",
+    "example_en": "I'm scared of thunder.",
     "freq_rank": 511,
     "tags": [
       "nature-weather"
@@ -422,9 +482,11 @@
     "jp": "霧",
     "reading": "きり",
     "meaning_fr": "brouillard",
+    "meaning_en": "fog; mist",
     "pos": "nom",
     "example_jp": "朝は霧が多いです。",
     "example_fr": "Il y a beaucoup de brouillard le matin.",
+    "example_en": "There is a lot of fog in the morning.",
     "freq_rank": 523,
     "tags": [
       "nature-weather"
@@ -435,9 +497,11 @@
     "jp": "虹",
     "reading": "にじ",
     "meaning_fr": "arc-en-ciel",
+    "meaning_en": "rainbow",
     "pos": "nom",
     "example_jp": "空に虹が出ています。",
     "example_fr": "Il y a un arc-en-ciel dans le ciel.",
+    "example_en": "There is a rainbow in the sky.",
     "freq_rank": 535,
     "tags": [
       "nature-weather"
@@ -448,9 +512,11 @@
     "jp": "太陽",
     "reading": "たいよう",
     "meaning_fr": "soleil",
+    "meaning_en": "sun",
     "pos": "nom",
     "example_jp": "太陽は明るいです。",
     "example_fr": "Le soleil est lumineux.",
+    "example_en": "The sun is bright.",
     "freq_rank": 547,
     "tags": [
       "nature-weather",
@@ -462,9 +528,11 @@
     "jp": "星",
     "reading": "ほし",
     "meaning_fr": "étoile",
+    "meaning_en": "star",
     "pos": "nom",
     "example_jp": "山で星を見ました。",
     "example_fr": "J'ai vu les étoiles à la montagne.",
+    "example_en": "I looked at the stars in the mountains.",
     "freq_rank": 557,
     "tags": [
       "nature-weather",
@@ -476,9 +544,11 @@
     "jp": "島",
     "reading": "しま",
     "meaning_fr": "île",
+    "meaning_en": "island",
     "pos": "nom",
     "example_jp": "あの島に行きたいです。",
     "example_fr": "Je veux aller sur cette île.",
+    "example_en": "I want to go to that island.",
     "freq_rank": 566,
     "tags": [
       "nature-weather",
@@ -490,9 +560,11 @@
     "jp": "池",
     "reading": "いけ",
     "meaning_fr": "étang",
+    "meaning_en": "pond",
     "pos": "nom",
     "example_jp": "公園に小さい池があります。",
     "example_fr": "Il y a un petit étang dans le parc.",
+    "example_en": "There is a small pond in the park.",
     "freq_rank": 575,
     "tags": [
       "nature-weather"
@@ -503,9 +575,11 @@
     "jp": "波",
     "reading": "なみ",
     "meaning_fr": "vague",
+    "meaning_en": "wave",
     "pos": "nom",
     "example_jp": "今日は波が高いです。",
     "example_fr": "Les vagues sont hautes aujourd'hui.",
+    "example_en": "The waves are high today.",
     "freq_rank": 583,
     "tags": [
       "nature-weather"
@@ -516,9 +590,11 @@
     "jp": "石",
     "reading": "いし",
     "meaning_fr": "pierre ; caillou",
+    "meaning_en": "stone; pebble",
     "pos": "nom",
     "example_jp": "庭に大きい石があります。",
     "example_fr": "Il y a une grosse pierre dans le jardin.",
+    "example_en": "There is a big stone in the garden.",
     "freq_rank": 590,
     "tags": [
       "nature-weather"
@@ -529,9 +605,11 @@
     "jp": "景色",
     "reading": "けしき",
     "meaning_fr": "paysage ; vue",
+    "meaning_en": "scenery; view",
     "pos": "nom",
     "example_jp": "山の景色はきれいです。",
     "example_fr": "Le paysage de montagne est beau.",
+    "example_en": "The mountain scenery is beautiful.",
     "freq_rank": 597,
     "tags": [
       "nature-weather",
@@ -543,9 +621,11 @@
     "jp": "草",
     "reading": "くさ",
     "meaning_fr": "herbe",
+    "meaning_en": "grass",
     "pos": "nom",
     "example_jp": "庭の草は長いです。",
     "example_fr": "L'herbe du jardin est haute.",
+    "example_en": "The grass in the garden is long.",
     "freq_rank": 604,
     "tags": [
       "nature-weather"
@@ -556,9 +636,11 @@
     "jp": "梅",
     "reading": "うめ",
     "meaning_fr": "prunier ; prune japonaise",
+    "meaning_en": "plum tree; Japanese plum",
     "pos": "nom",
     "example_jp": "梅は桜より先に咲きます。",
     "example_fr": "Les pruniers fleurissent avant les cerisiers.",
+    "example_en": "Plum trees bloom before cherry trees.",
     "freq_rank": 611,
     "tags": [
       "nature-weather"
@@ -569,9 +651,11 @@
     "jp": "竹",
     "reading": "たけ",
     "meaning_fr": "bambou",
+    "meaning_en": "bamboo",
     "pos": "nom",
     "example_jp": "竹の森は静かです。",
     "example_fr": "La forêt de bambous est calme.",
+    "example_en": "The bamboo forest is quiet.",
     "freq_rank": 615,
     "tags": [
       "nature-weather"
@@ -582,9 +666,11 @@
     "jp": "紅葉",
     "reading": "もみじ",
     "meaning_fr": "feuillage d'automne rouge ; érable japonais",
+    "meaning_en": "red autumn leaves; Japanese maple",
     "pos": "nom",
     "example_jp": "京都の紅葉は有名です。",
     "example_fr": "Les feuillages d'automne de Kyoto sont célèbres.",
+    "example_en": "Kyoto's autumn leaves are famous.",
     "freq_rank": 618,
     "tags": [
       "nature-weather"
@@ -595,9 +681,11 @@
     "jp": "葉",
     "reading": "は",
     "meaning_fr": "feuille",
+    "meaning_en": "leaf",
     "pos": "nom",
     "example_jp": "葉が赤くなりました。",
     "example_fr": "Les feuilles sont devenues rouges.",
+    "example_en": "The leaves turned red.",
     "freq_rank": 620,
     "tags": [
       "nature-weather"
@@ -608,9 +696,11 @@
     "jp": "熊",
     "reading": "くま",
     "meaning_fr": "ours",
+    "meaning_en": "bear",
     "pos": "nom",
     "example_jp": "山に熊がいます。",
     "example_fr": "Il y a des ours dans la montagne.",
+    "example_en": "There are bears in the mountains.",
     "freq_rank": 622,
     "tags": [
       "nature-weather"
@@ -621,9 +711,11 @@
     "jp": "きつね",
     "reading": "きつね",
     "meaning_fr": "renard",
+    "meaning_en": "fox",
     "pos": "nom",
     "example_jp": "神社にきつねの像があります。",
     "example_fr": "Il y a une statue de renard au sanctuaire.",
+    "example_en": "There is a fox statue at the shrine.",
     "freq_rank": 623,
     "tags": [
       "nature-weather"
@@ -634,9 +726,11 @@
     "jp": "鹿",
     "reading": "しか",
     "meaning_fr": "cerf ; daim",
+    "meaning_en": "deer",
     "pos": "nom",
     "example_jp": "奈良に鹿がたくさんいます。",
     "example_fr": "Il y a beaucoup de cerfs à Nara.",
+    "example_en": "There are lots of deer in Nara.",
     "freq_rank": 624,
     "tags": [
       "nature-weather"
@@ -647,9 +741,11 @@
     "jp": "猿",
     "reading": "さる",
     "meaning_fr": "singe",
+    "meaning_en": "monkey",
     "pos": "nom",
     "example_jp": "温泉に猿がいます。",
     "example_fr": "Il y a des singes à la source chaude.",
+    "example_en": "There are monkeys at the hot spring.",
     "freq_rank": 625,
     "tags": [
       "nature-weather"
@@ -660,9 +756,11 @@
     "jp": "蝶",
     "reading": "ちょう",
     "meaning_fr": "papillon",
+    "meaning_en": "butterfly",
     "pos": "nom",
     "example_jp": "庭に蝶がいます。",
     "example_fr": "Il y a un papillon dans le jardin.",
+    "example_en": "There is a butterfly in the garden.",
     "freq_rank": 626,
     "tags": [
       "nature-weather"
@@ -673,9 +771,11 @@
     "jp": "牛",
     "reading": "うし",
     "meaning_fr": "vache ; bœuf",
+    "meaning_en": "cow; cattle",
     "pos": "nom",
     "example_jp": "牛は草を食べます。",
     "example_fr": "Les vaches mangent de l'herbe.",
+    "example_en": "Cows eat grass.",
     "freq_rank": 627,
     "tags": [
       "nature-weather"
@@ -686,9 +786,11 @@
     "jp": "氷",
     "reading": "こおり",
     "meaning_fr": "glace",
+    "meaning_en": "ice",
     "pos": "nom",
     "example_jp": "冬は池に氷があります。",
     "example_fr": "En hiver, il y a de la glace sur l'étang.",
+    "example_en": "In winter, there is ice on the pond.",
     "freq_rank": 628,
     "tags": [
       "nature-weather"
@@ -699,9 +801,11 @@
     "jp": "滝",
     "reading": "たき",
     "meaning_fr": "cascade",
+    "meaning_en": "waterfall",
     "pos": "nom",
     "example_jp": "この滝は有名です。",
     "example_fr": "Cette cascade est célèbre.",
+    "example_en": "This waterfall is famous.",
     "freq_rank": 636,
     "tags": [
       "nature-weather"
@@ -712,9 +816,11 @@
     "jp": "蛍",
     "reading": "ほたる",
     "meaning_fr": "luciole",
+    "meaning_en": "firefly",
     "pos": "nom",
     "example_jp": "夏の夜に蛍を見ました。",
     "example_fr": "J'ai vu des lucioles par une nuit d'été.",
+    "example_en": "I saw fireflies on a summer night.",
     "freq_rank": 643,
     "tags": [
       "nature-weather"
@@ -725,9 +831,11 @@
     "jp": "鯉",
     "reading": "こい",
     "meaning_fr": "carpe (koi)",
+    "meaning_en": "carp (koi)",
     "pos": "nom",
     "example_jp": "この鯉は大きくてきれいです。",
     "example_fr": "Cette carpe est grande et belle.",
+    "example_en": "This carp is big and beautiful.",
     "freq_rank": 649,
     "tags": [
       "nature-weather"

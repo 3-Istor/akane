@@ -2,6 +2,7 @@
   "slug": "les-yatai-d-edo",
   "title_jp": "江戸の屋台",
   "title_fr": "Les échoppes d'Edo",
+  "title_en": "The Street Stalls of Edo",
   "theme": "histoire",
   "level": 2,
   "sort_order": 18,
@@ -10,6 +11,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "午後",
       "r": "ごご",
       "g": "après-midi",
+      "ge": "afternoon",
       "s": "gogo"
     },
     {
@@ -26,7 +29,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -34,7 +38,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -43,6 +48,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -52,6 +58,7 @@
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -61,6 +68,7 @@
       "t": "お腹",
       "r": "おなか",
       "g": "ventre",
+      "ge": "stomach",
       "s": "onaka"
     },
     {
@@ -68,7 +76,8 @@
     },
     {
       "t": "すいていました",
-      "g": "avoir faim (ventre vide)"
+      "g": "avoir faim (ventre vide)",
+      "ge": "to get empty (お腹がすく: to get hungry)"
     },
     {
       "t": "。"
@@ -82,7 +91,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "、"
@@ -91,6 +101,7 @@
       "t": "江戸時代",
       "r": "えどじだい",
       "g": "période d'Edo",
+      "ge": "Edo period",
       "s": "edojidai"
     },
     {
@@ -100,6 +111,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -112,6 +124,7 @@
       "t": "何",
       "r": "なに",
       "g": "quoi",
+      "ge": "what",
       "s": "nani"
     },
     {
@@ -121,6 +134,7 @@
       "t": "食べていました",
       "r": "たべていました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -138,7 +152,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -147,6 +162,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -156,6 +172,7 @@
       "t": "置いて",
       "r": "おいて",
       "g": "poser",
+      "ge": "to put down",
       "s": "oku-poser"
     },
     {
@@ -165,6 +182,7 @@
       "t": "話しました",
       "r": "はなしました",
       "g": "parler",
+      "ge": "to tell; to talk",
       "s": "hanasu"
     },
     {
@@ -180,6 +198,7 @@
       "t": "江戸",
       "r": "えど",
       "g": "Edo",
+      "ge": "Edo",
       "s": "edo"
     },
     {
@@ -189,6 +208,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "city",
       "s": "machi"
     },
     {
@@ -203,7 +223,8 @@
     {
       "t": "屋台",
       "r": "やたい",
-      "g": "échoppe de rue"
+      "g": "échoppe de rue",
+      "ge": "street stall"
     },
     {
       "t": "が"
@@ -211,11 +232,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "あった",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there were"
     },
     {
       "t": "よ"
@@ -227,6 +250,7 @@
       "t": "寿司",
       "r": "すし",
       "g": "sushi",
+      "ge": "sushi",
       "s": "sushi"
     },
     {
@@ -236,6 +260,7 @@
       "t": "天ぷら",
       "r": "てんぷら",
       "g": "tempura",
+      "ge": "tempura",
       "s": "tenpura"
     },
     {
@@ -244,6 +269,7 @@
     {
       "t": "そば",
       "g": "soba (nouilles de sarrasin)",
+      "ge": "soba (buckwheat noodles)",
       "s": "soba"
     },
     {
@@ -253,6 +279,7 @@
       "t": "売っていた",
       "r": "うっていた",
       "g": "vendre",
+      "ge": "to sell",
       "s": "uru"
     },
     {
@@ -269,7 +296,8 @@
     },
     {
       "t": "えっ",
-      "g": "hein ?"
+      "g": "hein ?",
+      "ge": "huh?"
     },
     {
       "t": "、"
@@ -277,7 +305,8 @@
     {
       "t": "屋台",
       "r": "やたい",
-      "g": "échoppe de rue"
+      "g": "échoppe de rue",
+      "ge": "street stall"
     },
     {
       "t": "で"
@@ -286,6 +315,7 @@
       "t": "寿司",
       "r": "すし",
       "g": "sushi",
+      "ge": "sushi",
       "s": "sushi"
     },
     {
@@ -308,7 +338,8 @@
     },
     {
       "t": "そう",
-      "g": "oui, c'est ça"
+      "g": "oui, c'est ça",
+      "ge": "yes, that's right"
     },
     {
       "t": "。"
@@ -317,11 +348,13 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
       "t": "たち",
-      "g": "(pluriel)"
+      "g": "(pluriel)",
+      "ge": "(plural)"
     },
     {
       "t": "は"
@@ -330,6 +363,7 @@
       "t": "時間",
       "r": "じかん",
       "g": "temps",
+      "ge": "time",
       "s": "jikan"
     },
     {
@@ -337,7 +371,8 @@
     },
     {
       "t": "なかった",
-      "g": "ne pas avoir"
+      "g": "ne pas avoir",
+      "ge": "to not have"
     },
     {
       "t": "から"
@@ -349,6 +384,7 @@
       "t": "立って",
       "r": "たって",
       "g": "être debout",
+      "ge": "to stand",
       "s": "tatsu"
     },
     {
@@ -357,12 +393,14 @@
     {
       "t": "早く",
       "r": "はやく",
-      "g": "vite"
+      "g": "vite",
+      "ge": "quickly"
     },
     {
       "t": "食べた",
       "r": "たべた",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -372,6 +410,7 @@
       "t": "今",
       "r": "いま",
       "g": "maintenant",
+      "ge": "now",
       "s": "ima"
     },
     {
@@ -379,11 +418,13 @@
     },
     {
       "t": "ファストフード",
-      "g": "restauration rapide"
+      "g": "restauration rapide",
+      "ge": "fast food"
     },
     {
       "t": "みたい",
-      "g": "comme"
+      "g": "comme",
+      "ge": "like"
     },
     {
       "t": "だ"
@@ -396,7 +437,8 @@
     },
     {
       "t": "それに",
-      "g": "en plus"
+      "g": "en plus",
+      "ge": "besides"
     },
     {
       "t": "、"
@@ -405,6 +447,7 @@
       "t": "江戸",
       "r": "えど",
       "g": "Edo",
+      "ge": "Edo",
       "s": "edo"
     },
     {
@@ -414,6 +457,7 @@
       "t": "寿司",
       "r": "すし",
       "g": "sushi",
+      "ge": "sushi",
       "s": "sushi"
     },
     {
@@ -426,6 +470,7 @@
       "t": "今",
       "r": "いま",
       "g": "maintenant",
+      "ge": "now",
       "s": "ima"
     },
     {
@@ -435,6 +480,7 @@
       "t": "寿司",
       "r": "すし",
       "g": "sushi",
+      "ge": "sushi",
       "s": "sushi"
     },
     {
@@ -444,6 +490,7 @@
       "t": "大きかった",
       "r": "おおきかった",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
@@ -466,19 +513,22 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -487,6 +537,7 @@
       "t": "お腹",
       "r": "おなか",
       "g": "ventre",
+      "ge": "stomach",
       "s": "onaka"
     },
     {
@@ -497,7 +548,8 @@
     },
     {
       "t": "グー",
-      "g": "grrr (ventre)"
+      "g": "grrr (ventre)",
+      "ge": "grumble (stomach)"
     },
     {
       "t": "」"
@@ -508,7 +560,8 @@
     {
       "t": "鳴りました",
       "r": "なりました",
-      "g": "gargouiller"
+      "g": "gargouiller",
+      "ge": "to growl"
     },
     {
       "t": "。"
@@ -519,7 +572,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -528,6 +582,7 @@
       "t": "笑って",
       "r": "わらって",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -537,6 +592,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -547,7 +603,8 @@
     },
     {
       "t": "じゃあ",
-      "g": "alors"
+      "g": "alors",
+      "ge": "well then"
     },
     {
       "t": "、"
@@ -555,6 +612,7 @@
     {
       "t": "そば",
       "g": "soba (nouilles de sarrasin)",
+      "ge": "soba (buckwheat noodles)",
       "s": "soba"
     },
     {
@@ -564,6 +622,7 @@
       "t": "食べ",
       "r": "たべ",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -573,6 +632,7 @@
       "t": "行こう",
       "r": "いこう",
       "g": "aller",
+      "ge": "let's go",
       "s": "iku"
     },
     {
@@ -588,6 +648,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -597,6 +658,7 @@
       "t": "前",
       "r": "まえ",
       "g": "devant",
+      "ge": "in front of",
       "s": "mae"
     },
     {
@@ -606,12 +668,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "店",
       "r": "みせ",
       "g": "restaurant",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -624,6 +688,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -633,11 +698,13 @@
       "t": "立って",
       "r": "たって",
       "g": "être debout",
+      "ge": "to stand",
       "s": "tatsu"
     },
     {
       "t": "そば",
       "g": "soba (nouilles de sarrasin)",
+      "ge": "soba (buckwheat noodles)",
       "s": "soba"
     },
     {
@@ -647,6 +714,7 @@
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -661,7 +729,8 @@
     {
       "t": "僕たち",
       "r": "ぼくたち",
-      "g": "nous"
+      "g": "nous",
+      "ge": "we"
     },
     {
       "t": "、"
@@ -670,6 +739,7 @@
       "t": "江戸",
       "r": "えど",
       "g": "Edo",
+      "ge": "Edo",
       "s": "edo"
     },
     {
@@ -679,11 +749,13 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
       "t": "みたい",
-      "g": "comme"
+      "g": "comme",
+      "ge": "like"
     },
     {
       "t": "です"
@@ -699,6 +771,7 @@
     }
   ],
   "translation_fr": "Un samedi après-midi, Ken est venu à la boutique de M. Gen. Il avait faim.\n« M. Gen, qu'est-ce que les gens mangeaient à l'époque d'Edo ? »\nM. Gen a posé sa lanterne et a raconté.\n« Dans la ville d'Edo, il y avait beaucoup d'échoppes de rue. On y vendait des sushis, des tempura et des soba. »\n« Hein, des sushis dans une échoppe de rue ? »\n« Eh oui. Les artisans n'avaient pas le temps, alors ils mangeaient vite, debout. C'était comme la restauration rapide d'aujourd'hui. En plus, les sushis d'Edo étaient plus gros que ceux d'aujourd'hui. »\nÀ ce moment, le ventre de Ken a gargouillé : « Grrr ».\nM. Gen a ri et a dit : « Bon, allons manger des soba. »\nDans un petit restaurant devant la gare, ils ont mangé des soba debout tous les deux.\n« On dirait des gens d'Edo, nous deux ! »",
+  "translation_en": "On Saturday afternoon, Ken came to Gen-san's shop. He was hungry.\n“Gen-san, what did people eat in the Edo period?”\nGen-san put down his lantern and told him.\n“In the city of Edo, there were lots of street stalls. They sold sushi, tempura and soba.”\n“Huh? Sushi at a street stall?”\n“That's right. Artisans had no time, so they ate quickly, standing up. It was like today's fast food. And Edo sushi was bigger than today's sushi.”\nJust then, Ken's stomach went “grumble.”\nGen-san laughed and said, “Well then, let's go eat some soba.”\nAt a small shop in front of the station, the two of them ate soba standing up.\n“We're just like the people of Edo!”",
   "word_slugs": [
     "doyoubi",
     "gogo",

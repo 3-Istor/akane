@@ -2,6 +2,7 @@
   "slug": "artisan-d-edo",
   "title_jp": "江戸の提灯職人",
   "title_fr": "Un fabricant de lanternes à Edo",
+  "title_en": "The Lantern Maker of Edo",
   "theme": "histoire",
   "level": 2,
   "sort_order": 4,
@@ -10,6 +11,7 @@
       "t": "江戸時代",
       "r": "えどじだい",
       "g": "période d'Edo",
+      "ge": "Edo period",
       "s": "edojidai"
     },
     {
@@ -18,7 +20,8 @@
     {
       "t": "千六百三年",
       "r": "せんろっぴゃくさんねん",
-      "g": "1603"
+      "g": "1603",
+      "ge": "1603"
     },
     {
       "t": "に"
@@ -27,6 +30,7 @@
       "t": "始まりました",
       "r": "はじまりました",
       "g": "commencer",
+      "ge": "to begin",
       "s": "hajimaru"
     },
     {
@@ -36,6 +40,7 @@
       "t": "将軍",
       "r": "しょうぐん",
       "g": "shogun",
+      "ge": "shogun",
       "s": "shougun"
     },
     {
@@ -45,6 +50,7 @@
       "t": "江戸",
       "r": "えど",
       "g": "Edo",
+      "ge": "Edo",
       "s": "edo"
     },
     {
@@ -54,6 +60,7 @@
       "t": "城",
       "r": "しろ",
       "g": "château",
+      "ge": "castle",
       "s": "shiro"
     },
     {
@@ -63,6 +70,7 @@
       "t": "住んでいました",
       "r": "すんでいました",
       "g": "habiter",
+      "ge": "to live",
       "s": "sumu"
     },
     {
@@ -75,6 +83,7 @@
       "t": "江戸",
       "r": "えど",
       "g": "Edo",
+      "ge": "Edo",
       "s": "edo"
     },
     {
@@ -84,6 +93,7 @@
       "t": "今",
       "r": "いま",
       "g": "maintenant",
+      "ge": "now",
       "s": "ima"
     },
     {
@@ -92,7 +102,8 @@
     {
       "t": "東京",
       "r": "とうきょう",
-      "g": "Tokyo"
+      "g": "Tokyo",
+      "ge": "Tokyo"
     },
     {
       "t": "です"
@@ -103,18 +114,21 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "town",
       "s": "machi"
     },
     {
@@ -127,6 +141,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -136,6 +151,7 @@
       "t": "多くて",
       "r": "おおくて",
       "g": "nombreux",
+      "ge": "many",
       "s": "ooi"
     },
     {
@@ -145,6 +161,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -153,11 +170,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "いました",
-      "g": "il y avait"
+      "g": "il y avait",
+      "ge": "there were"
     },
     {
       "t": "。"
@@ -168,7 +187,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -177,6 +197,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -186,6 +207,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -201,17 +223,20 @@
       "t": "毎朝",
       "r": "まいあさ",
       "g": "tous les matins",
+      "ge": "every morning",
       "s": "maiasa"
     },
     {
       "t": "早く",
       "r": "はやく",
-      "g": "tôt"
+      "g": "tôt",
+      "ge": "early"
     },
     {
       "t": "起きて",
       "r": "おきて",
       "g": "se lever",
+      "ge": "to get up",
       "s": "okiru"
     },
     {
@@ -221,6 +246,7 @@
       "t": "竹",
       "r": "たけ",
       "g": "bambou",
+      "ge": "bamboo",
       "s": "take"
     },
     {
@@ -230,6 +256,7 @@
       "t": "和紙",
       "r": "わし",
       "g": "papier japonais",
+      "ge": "washi (Japanese paper)",
       "s": "washi"
     },
     {
@@ -239,6 +266,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -248,6 +276,7 @@
       "t": "作ります",
       "r": "つくります",
       "g": "fabriquer",
+      "ge": "to make",
       "s": "tsukuru"
     },
     {
@@ -260,6 +289,7 @@
       "t": "仕事",
       "r": "しごと",
       "g": "travail",
+      "ge": "work",
       "s": "shigoto"
     },
     {
@@ -269,6 +299,7 @@
       "t": "難しい",
       "r": "むずかしい",
       "g": "difficile",
+      "ge": "difficult",
       "s": "muzukashii"
     },
     {
@@ -283,7 +314,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -291,12 +323,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "上手",
       "r": "じょうず",
       "g": "habile",
+      "ge": "skilled",
       "s": "jouzu"
     },
     {
@@ -312,6 +346,7 @@
       "t": "夏",
       "r": "なつ",
       "g": "été",
+      "ge": "summer",
       "s": "natsu"
     },
     {
@@ -324,6 +359,7 @@
       "t": "町",
       "r": "まち",
       "g": "quartier",
+      "ge": "neighborhood",
       "s": "machi"
     },
     {
@@ -333,6 +369,7 @@
       "t": "祭り",
       "r": "まつり",
       "g": "fête",
+      "ge": "festival",
       "s": "matsuri"
     },
     {
@@ -340,7 +377,8 @@
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -349,6 +387,7 @@
       "t": "町",
       "r": "まち",
       "g": "quartier",
+      "ge": "neighborhood",
       "s": "machi"
     },
     {
@@ -358,6 +397,7 @@
       "t": "人",
       "r": "ひと",
       "g": "gens",
+      "ge": "people",
       "s": "hito"
     },
     {
@@ -366,7 +406,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -375,6 +416,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -384,6 +426,7 @@
       "t": "買い",
       "r": "かい",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -393,6 +436,7 @@
       "t": "来ます",
       "r": "きます",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -405,6 +449,7 @@
       "t": "夜",
       "r": "よる",
       "g": "nuit",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -414,6 +459,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -422,7 +468,8 @@
     {
       "t": "明かり",
       "r": "あかり",
-      "g": "lumière"
+      "g": "lumière",
+      "ge": "light"
     },
     {
       "t": "は"
@@ -430,11 +477,13 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "きれい",
       "g": "beau",
+      "ge": "beautiful",
       "s": "kirei"
     },
     {
@@ -452,7 +501,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -461,6 +511,7 @@
       "t": "提灯",
       "r": "ちょうちん",
       "g": "lanterne en papier",
+      "ge": "paper lantern",
       "s": "chouchin"
     },
     {
@@ -470,6 +521,7 @@
       "t": "一番",
       "r": "いちばん",
       "g": "le meilleur",
+      "ge": "the best",
       "s": "ichiban"
     },
     {
@@ -490,7 +542,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -499,6 +552,7 @@
       "t": "何",
       "r": "なに",
       "g": "rien (avec négation)",
+      "ge": "what (何も + negative: nothing)",
       "s": "nani"
     },
     {
@@ -508,6 +562,7 @@
       "t": "言いません",
       "r": "いいません",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -516,6 +571,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -525,12 +581,14 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "笑いました",
       "r": "わらいました",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
@@ -538,6 +596,7 @@
     }
   ],
   "translation_fr": "La période d'Edo a commencé en 1603. Le shogun habitait au château d'Edo.\nEdo, c'est l'actuelle Tokyo. C'était une très grande ville. Il y avait beaucoup de monde, et aussi beaucoup d'artisans.\nM. Gen est artisan fabricant de lanternes en papier.\nTous les matins, il se lève tôt et fabrique des lanternes avec du bambou et du papier japonais.\nLe travail est difficile, mais M. Gen est très habile.\nEn été, il y a une fête dans le quartier. Les gens du quartier viennent acheter les lanternes de M. Gen.\nLa nuit, la lumière des lanternes est très belle.\n« Les lanternes de M. Gen sont les meilleures ! »\nM. Gen ne dit rien. Mais il a souri un peu.",
+  "translation_en": "The Edo period began in 1603. The shogun lived in Edo Castle.\nEdo is today's Tokyo. It was a very big city. There were many people, and many artisans too.\nGen-san is a paper lantern maker.\nEvery morning he gets up early and makes lanterns out of bamboo and Japanese paper.\nThe work is difficult, but Gen-san is very skilled.\nIn summer, there is a festival in the neighborhood. The people of the neighborhood come to buy Gen-san's lanterns.\nAt night, the light of the lanterns is very beautiful.\n“Gen-san's lanterns are the best!”\nGen-san doesn't say anything. But he smiled a little.",
   "word_slugs": [
     "edojidai",
     "shougun",

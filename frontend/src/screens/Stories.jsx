@@ -4,11 +4,13 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Art from '../components/Art.jsx'
 import Icon from '../components/Icon.jsx'
-import { companionForTheme } from '../lib/universe.js'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
+import { useT } from '../i18n/index.js'
+import { companionForTheme, themeLabel } from '../lib/universe.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
 import './Stories.css'
 
 export default function Stories() {
+  const t = useT()
   const [stories, setStories] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -32,31 +34,31 @@ export default function Stories() {
   return (
     <main className="stories">
       <header className="stories__head">
-        <a href="#/" className="stories__back" aria-label="Retour à l'accueil">
+        <a href="#/" className="stories__back" aria-label={t('common.backHome')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="stories__title">
           <span lang="ja" className="stories__title-jp" aria-hidden="true">
             物語
           </span>
-          <h1 className="stories__title-fr">Histoires</h1>
+          <h1 className="stories__title-fr">{t('stories.title')}</h1>
         </div>
         {stories && stories.length > 0 && (
           <span className="stories__count">
-            {readCount} / {stories.length} lues
+            {t('stories.read', { read: readCount, total: stories.length })}
           </span>
         )}
       </header>
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : (
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-              Réessayer
+              {t('common.retry')}
             </Button>
           )
         }
@@ -64,9 +66,9 @@ export default function Stories() {
         {banner}
       </Banner>
 
-      {stories === null && !banner && <p className="muted">On cherche les histoires…</p>}
+      {stories === null && !banner && <p className="muted">{t('stories.loading')}</p>}
 
-      {stories && stories.length === 0 && <p className="muted">Pas encore d'histoire ici. Reviens bientôt.</p>}
+      {stories && stories.length === 0 && <p className="muted">{t('stories.empty')}</p>}
 
       {stories && stories.length > 0 && (
         <ul className="stories__list">
@@ -80,7 +82,7 @@ export default function Stories() {
                   <Art name={companionForTheme(story.theme).art} decorative />
                 </span>
                 <span className="stories__meta">
-                  {story.theme} · niveau {story.level}
+                  {t('stories.meta', { theme: themeLabel(story.theme), level: story.level })}
                 </span>
                 <span lang="ja" className="stories__jp">
                   {story.title_jp}
@@ -89,10 +91,10 @@ export default function Stories() {
                 <span className="stories__state">
                   {story.read ? (
                     <>
-                      <Icon name="check" size={18} /> Lue
+                      <Icon name="check" size={18} /> {t('stories.isRead')}
                     </>
                   ) : (
-                    'À lire'
+                    t('stories.toRead')
                   )}
                 </span>
               </a>

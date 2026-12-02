@@ -135,3 +135,29 @@ def test_profiles_achievements_migration_up_down(tmp_path, monkeypatch):
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_english_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0007")
+    upgrade_to(db_path, monkeypatch, "0008")
+    with sqlite3.connect(db_path) as c:
+        # The previous release's inserts, without the new columns, still work.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO items (id, slug, kind, jp, reading, meaning_fr, pos, freq_rank, tags) "
+                  "VALUES (1, 'mizu', 'word', '水', 'みず', 'eau', 'nom', 1, '[]')")
+        c.execute("INSERT INTO stories (id, slug, title_jp, title_fr, theme, level, segments, translation_fr, "
+                  "word_slugs, sort_order) VALUES (1, 's', '雨', 'Pluie', 'vie', 1, '[]', 'x', '[]', 1)")
+        assert c.execute("SELECT language FROM users").fetchone() == (None,)
+        assert c.execute("SELECT meaning_en, example_en FROM items").fetchone() == (None, None)
+        assert c.execute("SELECT title_en, translation_en FROM stories").fetchone() == (None, None)
+
+    downgrade_to(db_path, monkeypatch, "0007")
+    with sqlite3.connect(db_path) as c:
+        assert "language" not in [r[1] for r in c.execute("PRAGMA table_info(users)")]
+        assert "meaning_en" not in [r[1] for r in c.execute("PRAGMA table_info(items)")]
+        assert c.execute("SELECT count(*) FROM stories").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useT } from '../i18n/index.js'
 import { dayKey, omikujiFor } from '../lib/universe.js'
 import './Omikuji.css'
 
@@ -23,6 +24,7 @@ function saveDrawn(today) {
 }
 
 export default function Omikuji() {
+  const t = useT()
   const today = dayKey()
   const [drawn, setDrawn] = useState(() => readDrawn(today))
   const [fresh, setFresh] = useState(false)
@@ -43,11 +45,11 @@ export default function Omikuji() {
         </span>
         <div className="omikuji__invite">
           <h2 id="omikuji-title" className="omikuji__title">
-            L'omikuji du jour
+            {t('omikuji.title')}
           </h2>
-          <p className="omikuji__text">Séance faite : Kon t'offre un tirage au sanctuaire.</p>
+          <p className="omikuji__text">{t('omikuji.text')}</p>
           <button type="button" className="btn btn--primary btn--sm" onClick={draw}>
-            <span>Tirer</span>
+            <span>{t('omikuji.draw')}</span>
           </button>
         </div>
       </section>
@@ -61,7 +63,7 @@ export default function Omikuji() {
           <span lang="ja" className="omikuji__rank-jp">
             {fortune.rank}
           </span>
-          <span className="omikuji__rank-fr">{fortune.rankFr}</span>
+          <span className="omikuji__rank-fr">{t(`omikuji.rank.${fortune.rankKey}`)}</span>
         </p>
         <div className="omikuji__body">
           <p lang="ja" className="omikuji__jp">
@@ -73,10 +75,10 @@ export default function Omikuji() {
             </p>
           ) : (
             <button type="button" className="omikuji__show" onClick={() => setShowReading(true)}>
-              Voir la lecture
+              {t('omikuji.showReading')}
             </button>
           )}
-          <p className="omikuji__fr">{fortune.fr}</p>
+          <p className="omikuji__fr">{t(fortune.key)}</p>
           <p className="omikuji__item">
             <span className="omikuji__item-label">ラッキーアイテム</span>{' '}
             <span lang="ja">{item.jp}</span>
@@ -86,7 +88,7 @@ export default function Omikuji() {
                 {item.reading}
               </span>
             )}{' '}
-            · {item.fr}
+            · {t(item.key)}
           </p>
         </div>
       </div>

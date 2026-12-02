@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useT } from '../i18n/index.js'
 import { daypart, FACTS, GREETINGS, nextFact, sceneName, season } from '../lib/universe.js'
 import Art from './Art.jsx'
 import './Shrine.css'
@@ -15,6 +16,7 @@ function startFact() {
 
 // `corner`: a link shown at the top right (the avatar), outside the button so it is not nested.
 export default function Shrine({ name, corner }) {
+  const t = useT()
   const [part, setPart] = useState(daypart)
   const [time, setTime] = useState(season)
   const [fact, setFact] = useState(null)
@@ -37,15 +39,15 @@ export default function Shrine({ name, corner }) {
   }
 
   return (
-    <section className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label="Le sanctuaire de Kon">
-      <button type="button" className="shrine__stage" onClick={tap} aria-label="Toucher Kon pour une anecdote">
+    <section className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label={t('shrine.label')}>
+      <button type="button" className="shrine__stage" onClick={tap} aria-label={t('shrine.tap')}>
         <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
         <span className="shrine__greeting">
           <span lang="ja" className="shrine__greeting-jp">
             {greeting.jp}
           </span>
           <span className="shrine__greeting-fr">
-            {greeting.fr}
+            {t(`greeting.${part}`)}
             {name ? `, ${name}` : ''}
           </span>
         </span>
@@ -58,8 +60,8 @@ export default function Shrine({ name, corner }) {
       {corner && <div className="shrine__corner">{corner}</div>}
       {fact !== null && (
         <p className="shrine__fact" aria-live="polite">
-          <span className="shrine__fact-kicker">Kon raconte</span>
-          {FACTS[fact]}
+          <span className="shrine__fact-kicker">{t('shrine.factKicker')}</span>
+          {t(FACTS[fact])}
         </p>
       )}
     </section>

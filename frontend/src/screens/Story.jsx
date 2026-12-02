@@ -4,13 +4,13 @@ import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
-import { companionForTheme, storyScene } from '../lib/universe.js'
+import { t, useT } from '../i18n/index.js'
+import { companionForTheme, storyScene, themeLabel } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
 import { pause, play, resume, sentenceForSegment, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
-import { count } from '../lib/format.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { firstLookup, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
 import { go } from '../router.js'
@@ -19,7 +19,6 @@ import './Story.css'
 // v2: furigana everywhere is now off by default, so an earlier "on" is forgotten once.
 const FURIGANA_KEY = 'akane.furigana.v2'
 const GLOSS_ID = 'story-gloss'
-const OFFLINE_FINISH = 'Pas de connexion, réessaie dans un instant'
 const HOVER_LOOKUP_MS = 600 // a mouse passing over a word is not a lookup
 
 function readFurigana() {
@@ -43,11 +42,9 @@ function isFocusVisible(element) {
 }
 
 function readerHint(fine, furigana, listening) {
-  if (listening) return fine ? 'Clique sur une phrase pour l\'écouter.' : 'Touche une phrase pour l\'écouter.'
-  if (furigana) return fine ? 'Clique sur un mot souligné pour voir son sens.' : 'Touche un mot souligné pour voir son sens.'
-  return fine
-    ? 'Survole un mot pour voir sa lecture, clique pour voir son sens.'
-    : 'Touche un mot pour voir sa lecture, touche-le encore pour voir son sens.'
+  if (listening) return t(fine ? 'story.hintListenFine' : 'story.hintListenTouch')
+  if (furigana) return t(fine ? 'story.hintFuriganaFine' : 'story.hintFuriganaTouch')
+  return t(fine ? 'story.hintFine' : 'story.hintTouch')
 }
 
 function saveFurigana(on) {
@@ -91,10 +88,11 @@ function Gloss({ gloss, popRef }) {
 }
 
 function LookedUpWords({ words, unchecked, onToggle }) {
-  if (words.length === 0) return <p className="story__none">Tu n'as cherché aucun mot : rien à ajouter.</p>
+  const t = useT()
+  if (words.length === 0) return <p className="story__none">{t('story.noWords')}</p>
   return (
     <fieldset className="story__words">
-      <legend className="story__words-title">Les mots que tu as cherchés</legend>
+      <legend className="story__words-title">{t('story.lookedUp')}</legend>
       {words.map((word) => (
         <label key={word.slug} className="story__word">
           <input type="checkbox" checked={!unchecked.has(word.slug)} onChange={() => onToggle(word.slug)} />
@@ -129,32 +127,33 @@ function followSentence(text) {
   window.scrollBy({ top: top - height * 0.35, behavior: reducedMotion() ? 'auto' : 'smooth' })
 }
 
-// "Écouter l'histoire": plays the sentences in order; while listening, a bar stays at the top.
+// "Listen to the story": plays the sentences in order; while listening, a bar stays at the top.
 function ListenBar({ listening, paused, current, total, onStart, onPause, onResume, onStop }) {
+  const t = useT()
   if (!listening) {
     return (
       <button type="button" className="story__listen" onClick={onStart}>
         <Icon name="speaker" size={22} />
-        Écouter l'histoire
+        {t('story.listen')}
       </button>
     )
   }
   return (
-    <div className="story__listenbar" role="group" aria-label="Écoute de l'histoire">
+    <div className="story__listenbar" role="group" aria-label={t('story.listenGroup')}>
       <button
         type="button"
         className="story__listen story__listen--on"
         onClick={paused ? onResume : onPause}
-        aria-label={paused ? 'Reprendre l\'écoute' : 'Mettre l\'écoute en pause'}
+        aria-label={t(paused ? 'story.resumeLabel' : 'story.pauseLabel')}
       >
         <Icon name={paused ? 'play' : 'pause'} size={22} />
-        {paused ? 'Reprendre' : 'Pause'}
+        {t(paused ? 'story.resume' : 'story.pause')}
       </button>
       <span className="story__listen-count" aria-live="polite">
-        Phrase {current + 1} / {total}
+        {t('story.sentence', { n: current + 1, total })}
       </span>
       <button type="button" className="story__listen-stop" onClick={onStop}>
-        Arrêter
+        {t('story.stop')}
       </button>
     </div>
   )
@@ -171,6 +170,7 @@ function Translation({ text }) {
 }
 
 export default function Story({ slug }) {
+  const t = useT()
   usePaperGround()
   const [story, setStory] = useState(null)
   const [phase, setPhase] = useState('loading') // loading | missing | failed | reading | finished
@@ -240,7 +240,7 @@ export default function Story({ slug }) {
           failures.current += 1
           if (failures.current >= 2) {
             stopListening()
-            setBanner("L'audio ne se charge pas, réessaie dans un instant.")
+            setBanner(t('story.audioFails'))
           } else playSentence(i + 1)
         },
       })
@@ -313,7 +313,7 @@ export default function Story({ slug }) {
   const record = (kind, index, segment) => {
     if (!firstLookup(seenRef.current, kind, index)) return
     setLooked((current) => (current.has(index) ? current : new Set(current).add(index)))
-    logLookup(lookupBody(kind, slug, index, segment), () => setBanner(SESSION_EXPIRED))
+    logLookup(lookupBody(kind, slug, index, segment), () => setBanner(sessionExpired()))
   }
 
   const openGloss = (index, segment, anchor) => {
@@ -450,7 +450,7 @@ export default function Story({ slug }) {
       setPhase('finished')
     } catch (error) {
       // Shown next to the button, which stays there to try again.
-      setFinishError(errorMessage(error, OFFLINE_FINISH))
+      setFinishError(errorMessage(error, t('story.offlineFinish')))
     } finally {
       setBusy(false)
     }
@@ -459,12 +459,12 @@ export default function Story({ slug }) {
   return (
     <main className="story">
       <header className="story__head">
-        <a href="#/stories" className="story__back" aria-label="Retour aux histoires">
+        <a href="#/stories" className="story__back" aria-label={t('story.back')}>
           <Icon name="chevron-left" size={22} />
         </a>
         {story && phase !== 'missing' && (
           <span className="story__kicker">
-            {story.theme} · niveau {story.level}
+            {t('stories.meta', { theme: themeLabel(story.theme), level: story.level })}
           </span>
         )}
         {phase === 'reading' && (
@@ -486,9 +486,9 @@ export default function Story({ slug }) {
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : null
         }
@@ -496,19 +496,19 @@ export default function Story({ slug }) {
         {banner}
       </Banner>
 
-      {phase === 'loading' && <p className="story__calm">On ouvre l'histoire…</p>}
+      {phase === 'loading' && <p className="story__calm">{t('story.loading')}</p>}
 
       {phase === 'failed' && (
         <Button variant="paper" onClick={() => setAttempt((n) => n + 1)}>
-          Réessayer
+          {t('common.retry')}
         </Button>
       )}
 
       {phase === 'missing' && (
         <div className="story__stack">
-          <p className="story__calm">Cette histoire est introuvable.</p>
+          <p className="story__calm">{t('story.missing')}</p>
           <Button variant="paper" block onClick={() => go('/stories')}>
-            Voir les histoires
+            {t('story.seeStories')}
           </Button>
         </div>
       )}
@@ -564,26 +564,26 @@ export default function Story({ slug }) {
               aria-controls="story-translation"
               onClick={() => setShowTranslation((v) => !v)}
             >
-              {showTranslation ? 'Masquer la traduction' : 'Voir la traduction'}
+              {t(showTranslation ? 'story.hideTranslation' : 'story.showTranslation')}
             </Button>
             {showTranslation && <Translation text={story.translation_fr ?? ''} />}
           </div>
 
           {phase === 'reading' && (
-            <section className="story__finish" aria-label="Fin de l'histoire">
+            <section className="story__finish" aria-label={t('story.end')}>
               <LookedUpWords words={lookedWords} unchecked={unchecked} onToggle={toggleWord} />
               {finishError && (
                 <div className="story__error" role="alert">
                   <p>{finishError}</p>
-                  {finishError === SESSION_EXPIRED && (
+                  {finishError === sessionExpired() && (
                     <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-                      Recharger
+                      {t('common.reload')}
                     </Button>
                   )}
                 </div>
               )}
               <Button variant="primary" size="lg" block onClick={finish} disabled={busy}>
-                {finishError ? 'Réessayer' : chosen.length > 0 ? 'Ajouter ces mots à mes révisions' : "J'ai fini"}
+                {t(finishError ? 'common.retry' : chosen.length > 0 ? 'story.addWords' : 'story.finished')}
               </Button>
             </section>
           )}
@@ -597,16 +597,16 @@ export default function Story({ slug }) {
                 </span>
               </div>
               <h2 id="story-done-title" className="story__done-title" tabIndex={-1} ref={doneRef}>
-                {added > 0 ? `${count(added, 'mot ajouté', 'mots ajoutés')}, à partir de demain` : 'Histoire terminée'}
+                {added > 0 ? t('story.added', { n: added }) : t('story.done')}
               </h2>
               <p className="muted">
-                {added > 0 ? 'Trois par jour au plus, dans tes prochaines sessions.' : `Bien lu. ${companionForTheme(story.theme).name} t'attend pour la prochaine.`}
+                {added > 0 ? t('story.threePerDay') : t('story.wellRead', { name: companionForTheme(story.theme).name })}
               </p>
               <Button variant="primary" block onClick={() => go('/')}>
-                Retour à l'accueil
+                {t('common.backHome')}
               </Button>
               <a href="#/stories" className="link-action">
-                Autres histoires
+                {t('story.more')}
               </a>
             </section>
           )}
@@ -615,7 +615,7 @@ export default function Story({ slug }) {
 
       {story && phase !== 'missing' && (
         <p className="story__credit">
-          Voix : VOICEVOX:<span lang="ja">四国めたん</span>
+          {t('common.voice')} VOICEVOX:<span lang="ja">四国めたん</span>
         </p>
       )}
     </main>

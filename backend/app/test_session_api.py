@@ -209,7 +209,8 @@ def test_complete_uses_paris_day(client, as_user, db):
 def test_settings_bounds(client, as_user, db):
     as_user()
     assert client.get("/api/me").json() == {
-        "display_name": "Brian", "new_per_day": 8, "reading_per_day": 5, "placement_done": False
+        "display_name": "Brian", "new_per_day": 8, "reading_per_day": 5, "placement_done": False,
+        "language": None,
     }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})

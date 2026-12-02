@@ -2,6 +2,7 @@
   "slug": "onigiri-pour-le-pique-nique",
   "title_jp": "ピクニックのおにぎり",
   "title_fr": "Des onigiri pour le pique-nique",
+  "title_en": "Onigiri for the Picnic",
   "theme": "cuisine",
   "level": 1,
   "sort_order": 10,
@@ -10,6 +11,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -17,14 +19,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "と"
@@ -33,6 +37,7 @@
       "t": "公園",
       "r": "こうえん",
       "g": "parc",
+      "ge": "park",
       "s": "kouen"
     },
     {
@@ -40,14 +45,16 @@
     },
     {
       "t": "ピクニック",
-      "g": "pique-nique"
+      "g": "pique-nique",
+      "ge": "picnic"
     },
     {
       "t": "を"
     },
     {
       "t": "します",
-      "g": "faire"
+      "g": "faire",
+      "ge": "to do"
     },
     {
       "t": "。"
@@ -59,6 +66,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -66,7 +74,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -74,6 +83,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -83,6 +93,7 @@
       "t": "台所",
       "r": "だいどころ",
       "g": "cuisine (pièce)",
+      "ge": "kitchen",
       "s": "daidokoro"
     },
     {
@@ -91,6 +102,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -100,6 +112,7 @@
       "t": "作りました",
       "r": "つくりました",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -111,6 +124,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -119,6 +133,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -127,7 +142,8 @@
     {
       "t": "三角",
       "r": "さんかく",
-      "g": "triangle"
+      "g": "triangle",
+      "ge": "triangle"
     },
     {
       "t": "で"
@@ -138,11 +154,13 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "きれい",
       "g": "joli",
+      "ge": "pretty",
       "s": "kirei"
     },
     {
@@ -157,6 +175,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -164,7 +183,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -172,6 +192,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -180,7 +201,8 @@
     {
       "t": "丸くて",
       "r": "まるくて",
-      "g": "rond"
+      "g": "rond",
+      "ge": "round"
     },
     {
       "t": "、"
@@ -188,12 +210,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "大きい",
       "r": "おおきい",
       "g": "grand, gros",
+      "ge": "big",
       "s": "ookii"
     },
     {
@@ -205,6 +229,7 @@
     {
       "t": "のり",
       "g": "nori (algue)",
+      "ge": "nori (seaweed)",
       "s": "nori"
     },
     {
@@ -213,12 +238,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "使いました",
       "r": "つかいました",
       "g": "utiliser",
+      "ge": "to use",
       "s": "tsukau"
     },
     {
@@ -233,6 +260,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -240,7 +268,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -249,6 +278,7 @@
       "t": "大丈夫",
       "r": "だいじょうぶ",
       "g": "ça va, pas de souci",
+      "ge": "all right; OK",
       "s": "daijoubu"
     },
     {
@@ -267,6 +297,7 @@
       "t": "大丈夫",
       "r": "だいじょうぶ",
       "g": "ça va, pas de souci",
+      "ge": "all right; OK",
       "s": "daijoubu"
     },
     {
@@ -275,6 +306,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -283,7 +315,8 @@
     {
       "t": "味",
       "r": "あじ",
-      "g": "goût"
+      "g": "goût",
+      "ge": "taste"
     },
     {
       "t": "が"
@@ -292,6 +325,7 @@
       "t": "一番",
       "r": "いちばん",
       "g": "le plus important",
+      "ge": "the most important",
       "s": "ichiban"
     },
     {
@@ -307,6 +341,7 @@
       "t": "公園",
       "r": "こうえん",
       "g": "parc",
+      "ge": "park",
       "s": "kouen"
     },
     {
@@ -317,7 +352,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -325,6 +361,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -334,6 +371,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -343,6 +381,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -356,14 +395,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "、"
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -372,6 +413,7 @@
       "t": "何",
       "r": "なに",
       "g": "quoi",
+      "ge": "what",
       "s": "nani"
     },
     {
@@ -379,7 +421,8 @@
     },
     {
       "t": "ボール",
-      "g": "ballon"
+      "g": "ballon",
+      "ge": "ball"
     },
     {
       "t": "？"
@@ -396,6 +439,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -410,6 +454,7 @@
     {
       "t": "たぶん",
       "g": "peut-être",
+      "ge": "probably",
       "s": "tabun"
     },
     {
@@ -423,7 +468,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -432,12 +478,14 @@
       "t": "一つ",
       "r": "ひとつ",
       "g": "un",
+      "ge": "one",
       "s": "hitotsu"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -455,6 +503,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -470,6 +519,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -478,6 +528,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -487,12 +538,14 @@
       "t": "六つ",
       "r": "むっつ",
       "g": "six",
+      "ge": "six",
       "s": "muttsu"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -503,7 +556,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -512,6 +566,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -523,6 +578,7 @@
     {
       "t": "また",
       "g": "encore",
+      "ge": "again",
       "s": "mata"
     },
     {
@@ -530,21 +586,24 @@
     },
     {
       "t": "ピクニック",
-      "g": "pique-nique"
+      "g": "pique-nique",
+      "ge": "picnic"
     },
     {
       "t": "を"
     },
     {
       "t": "しよう",
-      "g": "faire"
+      "g": "faire",
+      "ge": "let's do"
     },
     {
       "t": "。"
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -553,11 +612,13 @@
       "t": "大きい",
       "r": "おおきい",
       "g": "grand, gros",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -569,7 +630,8 @@
     {
       "t": "お願い",
       "r": "おねがい",
-      "g": "demande, prière"
+      "g": "demande, prière",
+      "ge": "please (lit. a request)"
     },
     {
       "t": "ね"
@@ -582,6 +644,7 @@
     }
   ],
   "translation_fr": "Samedi, Ken fait un pique-nique au parc avec Yuki.\nLe matin, Ken a préparé des onigiri dans la cuisine avec grand-mère.\nLes onigiri de grand-mère sont en triangle, très jolis.\nMais ceux de Ken sont ronds et très gros. Il a aussi utilisé beaucoup de nori.\n« Grand-mère, ça va, ceux-là ? »\n« Ça va. Pour un onigiri, c'est le goût qui compte le plus. »\nAu parc, Yuki a regardé les onigiri et a ri.\n« Ken, qu'est-ce que c'est ? Un ballon ? »\n« Des onigiri. Enfin, je crois. »\nYuki en a mangé un. « Oh, c'est bon ! »\nÀ eux deux, ils ont mangé six onigiri.\nYuki a dit : « Refaisons un pique-nique. Et tes gros onigiri aussi, s'il te plaît. »",
+  "translation_en": "On Saturday, Ken is having a picnic in the park with Yuki.\nIn the morning, Ken made onigiri in the kitchen with his grandmother.\nGrandmother's onigiri are triangular and very pretty.\nBut Ken's onigiri are round and very big. He used a lot of nori too.\n“Grandmother, are these okay?”\n“They're fine. With onigiri, taste is what matters most.”\nAt the park, Yuki looked at the onigiri and laughed.\n“Ken, what is this? A ball?”\n“It's an onigiri. Probably.”\nYuki ate one. “Oh, it's delicious!”\nThe two of them ate six onigiri.\nYuki said, “Let's have a picnic again. And bring your big onigiri too, please.”",
   "word_slugs": [
     "doyoubi",
     "kouen",

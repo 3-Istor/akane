@@ -4,9 +4,11 @@
     "jp": "文化",
     "reading": "ぶんか",
     "meaning_fr": "culture",
+    "meaning_en": "culture",
     "pos": "nom",
     "example_jp": "日本の文化は面白いです。",
     "example_fr": "La culture japonaise est intéressante.",
+    "example_en": "Japanese culture is interesting.",
     "freq_rank": 249,
     "tags": [
       "culture-history",
@@ -18,9 +20,11 @@
     "jp": "祭り",
     "reading": "まつり",
     "meaning_fr": "fête ; festival",
+    "meaning_en": "festival",
     "pos": "nom",
     "example_jp": "夏に町で祭りがあります。",
     "example_fr": "En été, il y a une fête dans la ville.",
+    "example_en": "There is a festival in town in the summer.",
     "freq_rank": 261,
     "tags": [
       "culture-history",
@@ -32,9 +36,11 @@
     "jp": "花火",
     "reading": "はなび",
     "meaning_fr": "feu d'artifice",
+    "meaning_en": "fireworks",
     "pos": "nom",
     "example_jp": "夏の花火はきれいです。",
     "example_fr": "Les feux d'artifice d'été sont beaux.",
+    "example_en": "Summer fireworks are beautiful.",
     "freq_rank": 273,
     "tags": [
       "culture-history",
@@ -46,9 +52,11 @@
     "jp": "寺",
     "reading": "てら",
     "meaning_fr": "temple bouddhiste",
+    "meaning_en": "Buddhist temple",
     "pos": "nom",
     "example_jp": "寺の庭は静かです。",
     "example_fr": "Le jardin du temple est calme.",
+    "example_en": "The temple garden is quiet.",
     "freq_rank": 489,
     "tags": [
       "culture-history",
@@ -60,9 +68,11 @@
     "jp": "忍者",
     "reading": "にんじゃ",
     "meaning_fr": "ninja",
+    "meaning_en": "ninja",
     "pos": "nom",
     "example_jp": "忍者の映画が好きです。",
     "example_fr": "J'aime les films de ninjas.",
+    "example_en": "I like ninja movies.",
     "freq_rank": 501,
     "tags": [
       "culture-history"
@@ -73,9 +83,11 @@
     "jp": "江戸",
     "reading": "えど",
     "meaning_fr": "Edo (ancien nom de Tokyo)",
+    "meaning_en": "Edo (old name of Tokyo)",
     "pos": "nom",
     "example_jp": "東京は昔、江戸でした。",
     "example_fr": "Tokyo s'appelait autrefois Edo.",
+    "example_en": "Tokyo used to be called Edo.",
     "freq_rank": 513,
     "tags": [
       "culture-history"
@@ -86,9 +98,11 @@
     "jp": "伝統",
     "reading": "でんとう",
     "meaning_fr": "tradition",
+    "meaning_en": "tradition",
     "pos": "nom",
     "example_jp": "この町には古い伝統があります。",
     "example_fr": "Cette ville a de vieilles traditions.",
+    "example_en": "This town has old traditions.",
     "freq_rank": 525,
     "tags": [
       "culture-history"
@@ -99,9 +113,11 @@
     "jp": "相撲",
     "reading": "すもう",
     "meaning_fr": "sumo",
+    "meaning_en": "sumo",
     "pos": "nom",
     "example_jp": "テレビで相撲を見ます。",
     "example_fr": "Je regarde le sumo à la télévision.",
+    "example_en": "I watch sumo on TV.",
     "freq_rank": 537,
     "tags": [
       "culture-history"
@@ -112,9 +128,11 @@
     "jp": "柔道",
     "reading": "じゅうどう",
     "meaning_fr": "judo",
+    "meaning_en": "judo",
     "pos": "nom",
     "example_jp": "柔道は日本の武道です。",
     "example_fr": "Le judo est un art martial japonais.",
+    "example_en": "Judo is a Japanese martial art.",
     "freq_rank": 549,
     "tags": [
       "culture-history"
@@ -125,9 +143,11 @@
     "jp": "空手",
     "reading": "からて",
     "meaning_fr": "karaté",
+    "meaning_en": "karate",
     "pos": "nom",
     "example_jp": "空手は沖縄で生まれました。",
     "example_fr": "Le karaté est né à Okinawa.",
+    "example_en": "Karate was born in Okinawa.",
     "freq_rank": 558,
     "tags": [
       "culture-history"
@@ -138,9 +158,11 @@
     "jp": "折り紙",
     "reading": "おりがみ",
     "meaning_fr": "origami",
+    "meaning_en": "origami",
     "pos": "nom",
     "example_jp": "折り紙で鶴を作ります。",
     "example_fr": "Je fais une grue en origami.",
+    "example_en": "I make a crane out of origami paper.",
     "freq_rank": 567,
     "tags": [
       "culture-history"
@@ -151,9 +173,11 @@
     "jp": "鳥居",
     "reading": "とりい",
     "meaning_fr": "torii (portique de sanctuaire shinto)",
+    "meaning_en": "torii (Shinto shrine gate)",
     "pos": "nom",
     "example_jp": "神社の前に赤い鳥居があります。",
     "example_fr": "Devant le sanctuaire, il y a un torii rouge.",
+    "example_en": "There is a red torii in front of the shrine.",
     "freq_rank": 637,
     "tags": [
       "culture-history"
@@ -164,9 +188,11 @@
     "jp": "神様",
     "reading": "かみさま",
     "meaning_fr": "divinité ; dieu (kami)",
+    "meaning_en": "deity; god (kami)",
     "pos": "nom",
     "example_jp": "神社には神様がいます。",
     "example_fr": "Il y a des divinités dans un sanctuaire.",
+    "example_en": "Gods dwell in shrines.",
     "freq_rank": 644,
     "tags": [
       "culture-history"
@@ -177,9 +203,11 @@
     "jp": "仏教",
     "reading": "ぶっきょう",
     "meaning_fr": "bouddhisme",
+    "meaning_en": "Buddhism",
     "pos": "nom",
     "example_jp": "仏教は六世紀に日本に来ました。",
     "example_fr": "Le bouddhisme est arrivé au Japon au VIe siècle.",
+    "example_en": "Buddhism came to Japan in the sixth century.",
     "freq_rank": 650,
     "tags": [
       "culture-history"
@@ -190,9 +218,11 @@
     "jp": "神道",
     "reading": "しんとう",
     "meaning_fr": "shintoïsme",
+    "meaning_en": "Shinto",
     "pos": "nom",
     "example_jp": "神道は日本の古い宗教です。",
     "example_fr": "Le shintoïsme est une ancienne religion du Japon.",
+    "example_en": "Shinto is an ancient Japanese religion.",
     "freq_rank": 654,
     "tags": [
       "culture-history"
@@ -203,9 +233,11 @@
     "jp": "武士",
     "reading": "ぶし",
     "meaning_fr": "guerrier ; samouraï (classe guerrière)",
+    "meaning_en": "warrior; samurai (warrior class)",
     "pos": "nom",
     "example_jp": "武士は昔の日本の戦士です。",
     "example_fr": "Les bushi étaient les guerriers du Japon ancien.",
+    "example_en": "Bushi were the warriors of old Japan.",
     "freq_rank": 658,
     "tags": [
       "culture-history"
@@ -216,9 +248,11 @@
     "jp": "明治",
     "reading": "めいじ",
     "meaning_fr": "ère Meiji (1868-1912)",
+    "meaning_en": "Meiji era (1868-1912)",
     "pos": "nom",
     "example_jp": "明治時代に日本は新しくなりました。",
     "example_fr": "Pendant l'ère Meiji, le Japon s'est modernisé.",
+    "example_en": "Japan was modernized in the Meiji era.",
     "freq_rank": 661,
     "tags": [
       "culture-history"
@@ -229,9 +263,11 @@
     "jp": "鎌倉",
     "reading": "かまくら",
     "meaning_fr": "Kamakura (ville ; époque 1185-1333)",
+    "meaning_en": "Kamakura (city; period 1185-1333)",
     "pos": "nom",
     "example_jp": "鎌倉に大きい仏像があります。",
     "example_fr": "Il y a un grand Bouddha à Kamakura.",
+    "example_en": "There is a big Buddha statue in Kamakura.",
     "freq_rank": 664,
     "tags": [
       "culture-history"
@@ -242,9 +278,11 @@
     "jp": "茶道",
     "reading": "さどう",
     "meaning_fr": "voie du thé ; cérémonie du thé",
+    "meaning_en": "the way of tea; tea ceremony",
     "pos": "nom",
     "example_jp": "茶道を習いたいです。",
     "example_fr": "Je veux apprendre la cérémonie du thé.",
+    "example_en": "I want to learn the tea ceremony.",
     "freq_rank": 666,
     "tags": [
       "culture-history"
@@ -255,9 +293,11 @@
     "jp": "提灯",
     "reading": "ちょうちん",
     "meaning_fr": "lanterne en papier",
+    "meaning_en": "paper lantern",
     "pos": "nom",
     "example_jp": "祭りの提灯は赤いです。",
     "example_fr": "Les lanternes de la fête sont rouges.",
+    "example_en": "The festival lanterns are red.",
     "freq_rank": 668,
     "tags": [
       "culture-history"
@@ -268,9 +308,11 @@
     "jp": "職人",
     "reading": "しょくにん",
     "meaning_fr": "artisan",
+    "meaning_en": "artisan; craftsperson",
     "pos": "nom",
     "example_jp": "この店の職人は有名です。",
     "example_fr": "L'artisan de cette boutique est célèbre.",
+    "example_en": "The artisan at this shop is famous.",
     "freq_rank": 670,
     "tags": [
       "culture-history"
@@ -281,9 +323,11 @@
     "jp": "歌舞伎",
     "reading": "かぶき",
     "meaning_fr": "kabuki",
+    "meaning_en": "kabuki",
     "pos": "nom",
     "example_jp": "歌舞伎を見たいです。",
     "example_fr": "Je veux voir du kabuki.",
+    "example_en": "I want to see kabuki.",
     "freq_rank": 672,
     "tags": [
       "culture-history"
@@ -294,9 +338,11 @@
     "jp": "剣道",
     "reading": "けんどう",
     "meaning_fr": "kendo",
+    "meaning_en": "kendo",
     "pos": "nom",
     "example_jp": "剣道では竹の刀を使います。",
     "example_fr": "Au kendo, on utilise un sabre en bambou.",
+    "example_en": "In kendo, you use bamboo swords.",
     "freq_rank": 674,
     "tags": [
       "culture-history"
@@ -307,9 +353,11 @@
     "jp": "武道",
     "reading": "ぶどう",
     "meaning_fr": "arts martiaux",
+    "meaning_en": "martial arts",
     "pos": "nom",
     "example_jp": "武道は日本の伝統です。",
     "example_fr": "Les arts martiaux sont une tradition japonaise.",
+    "example_en": "Martial arts are a Japanese tradition.",
     "freq_rank": 676,
     "tags": [
       "culture-history"
@@ -320,9 +368,11 @@
     "jp": "禅",
     "reading": "ぜん",
     "meaning_fr": "zen",
+    "meaning_en": "Zen",
     "pos": "nom",
     "example_jp": "禅のお寺は静かです。",
     "example_fr": "Les temples zen sont calmes.",
+    "example_en": "Zen temples are quiet.",
     "freq_rank": 678,
     "tags": [
       "culture-history"
@@ -333,9 +383,11 @@
     "jp": "俳句",
     "reading": "はいく",
     "meaning_fr": "haïku",
+    "meaning_en": "haiku",
     "pos": "nom",
     "example_jp": "俳句は短い詩です。",
     "example_fr": "Un haïku est un poème court.",
+    "example_en": "A haiku is a short poem.",
     "freq_rank": 680,
     "tags": [
       "culture-history"
@@ -346,9 +398,11 @@
     "jp": "書道",
     "reading": "しょどう",
     "meaning_fr": "calligraphie japonaise",
+    "meaning_en": "calligraphy (Japanese)",
     "pos": "nom",
     "example_jp": "書道を習っています。",
     "example_fr": "J'apprends la calligraphie.",
+    "example_en": "I'm taking calligraphy lessons.",
     "freq_rank": 682,
     "tags": [
       "culture-history"
@@ -359,9 +413,11 @@
     "jp": "芸者",
     "reading": "げいしゃ",
     "meaning_fr": "geisha",
+    "meaning_en": "geisha",
     "pos": "nom",
     "example_jp": "京都で芸者を見ました。",
     "example_fr": "J'ai vu une geisha à Kyoto.",
+    "example_en": "I saw a geisha in Kyoto.",
     "freq_rank": 684,
     "tags": [
       "culture-history"
@@ -372,9 +428,11 @@
     "jp": "お守り",
     "reading": "おまもり",
     "meaning_fr": "amulette porte-bonheur",
+    "meaning_en": "good-luck charm; amulet",
     "pos": "nom",
     "example_jp": "神社でお守りを買いました。",
     "example_fr": "J'ai acheté une amulette au sanctuaire.",
+    "example_en": "I bought a charm at the shrine.",
     "freq_rank": 686,
     "tags": [
       "culture-history"
@@ -385,9 +443,11 @@
     "jp": "庭園",
     "reading": "ていえん",
     "meaning_fr": "jardin d'agrément",
+    "meaning_en": "garden (landscaped)",
     "pos": "nom",
     "example_jp": "日本の庭園はきれいです。",
     "example_fr": "Les jardins japonais sont beaux.",
+    "example_en": "Japanese gardens are beautiful.",
     "freq_rank": 687,
     "tags": [
       "culture-history"
@@ -398,9 +458,11 @@
     "jp": "鎧",
     "reading": "よろい",
     "meaning_fr": "armure",
+    "meaning_en": "armor",
     "pos": "nom",
     "example_jp": "博物館で侍の鎧を見ました。",
     "example_fr": "J'ai vu une armure de samouraï au musée.",
+    "example_en": "I saw samurai armor at the museum.",
     "freq_rank": 691,
     "tags": [
       "culture-history"
@@ -411,9 +473,11 @@
     "jp": "兜",
     "reading": "かぶと",
     "meaning_fr": "casque (de samouraï)",
+    "meaning_en": "helmet (samurai)",
     "pos": "nom",
     "example_jp": "この兜は重いです。",
     "example_fr": "Ce casque est lourd.",
+    "example_en": "This helmet is heavy.",
     "freq_rank": 694,
     "tags": [
       "culture-history"
@@ -424,9 +488,11 @@
     "jp": "大名",
     "reading": "だいみょう",
     "meaning_fr": "daimyo (seigneur féodal)",
+    "meaning_en": "daimyo (feudal lord)",
     "pos": "nom",
     "example_jp": "大名は大きい城に住んでいました。",
     "example_fr": "Les daimyo vivaient dans de grands châteaux.",
+    "example_en": "Daimyo lived in big castles.",
     "freq_rank": 697,
     "tags": [
       "culture-history"
@@ -437,9 +503,11 @@
     "jp": "幕府",
     "reading": "ばくふ",
     "meaning_fr": "shogunat ; gouvernement des shoguns",
+    "meaning_en": "shogunate; shogun's government",
     "pos": "nom",
     "example_jp": "徳川家康が江戸幕府を作りました。",
     "example_fr": "Tokugawa Ieyasu a fondé le shogunat d'Edo.",
+    "example_en": "Tokugawa Ieyasu founded the Edo shogunate.",
     "freq_rank": 700,
     "tags": [
       "culture-history"
@@ -450,9 +518,11 @@
     "jp": "茶室",
     "reading": "ちゃしつ",
     "meaning_fr": "salle de thé",
+    "meaning_en": "tearoom",
     "pos": "nom",
     "example_jp": "茶室は小さくて静かです。",
     "example_fr": "La salle de thé est petite et calme.",
+    "example_en": "The tearoom is small and quiet.",
     "freq_rank": 706,
     "tags": [
       "culture-history"
@@ -463,9 +533,11 @@
     "jp": "神輿",
     "reading": "みこし",
     "meaning_fr": "sanctuaire portatif (porté lors des fêtes)",
+    "meaning_en": "portable shrine (carried at festivals)",
     "pos": "nom",
     "example_jp": "祭りで神輿を見ました。",
     "example_fr": "J'ai vu un mikoshi pendant la fête.",
+    "example_en": "I saw a mikoshi at the festival.",
     "freq_rank": 707,
     "tags": [
       "culture-history"
@@ -476,9 +548,11 @@
     "jp": "盆踊り",
     "reading": "ぼんおどり",
     "meaning_fr": "danse de l'Obon",
+    "meaning_en": "Bon dance",
     "pos": "nom",
     "example_jp": "夏に盆踊りをします。",
     "example_fr": "En été, on danse le bon odori.",
+    "example_en": "We do the Bon dance in summer.",
     "freq_rank": 708,
     "tags": [
       "culture-history"
@@ -489,9 +563,11 @@
     "jp": "浮世絵",
     "reading": "うきよえ",
     "meaning_fr": "estampe ukiyo-e",
+    "meaning_en": "ukiyo-e (woodblock print)",
     "pos": "nom",
     "example_jp": "北斎の浮世絵が好きです。",
     "example_fr": "J'aime les estampes de Hokusai.",
+    "example_en": "I like Hokusai's ukiyo-e prints.",
     "freq_rank": 709,
     "tags": [
       "culture-history"
@@ -502,9 +578,11 @@
     "jp": "能",
     "reading": "のう",
     "meaning_fr": "théâtre nô",
+    "meaning_en": "Noh (theater)",
     "pos": "nom",
     "example_jp": "能は古い日本の劇です。",
     "example_fr": "Le nô est un ancien théâtre japonais.",
+    "example_en": "Noh is an old form of Japanese theater.",
     "freq_rank": 710,
     "tags": [
       "culture-history"
@@ -515,9 +593,11 @@
     "jp": "生け花",
     "reading": "いけばな",
     "meaning_fr": "ikebana (art floral)",
+    "meaning_en": "ikebana (flower arranging)",
     "pos": "nom",
     "example_jp": "生け花は花の芸術です。",
     "example_fr": "L'ikebana est l'art floral japonais.",
+    "example_en": "Ikebana is the art of arranging flowers.",
     "freq_rank": 711,
     "tags": [
       "culture-history"
@@ -528,9 +608,11 @@
     "jp": "和紙",
     "reading": "わし",
     "meaning_fr": "papier japonais traditionnel",
+    "meaning_en": "washi (traditional Japanese paper)",
     "pos": "nom",
     "example_jp": "和紙は丈夫です。",
     "example_fr": "Le papier washi est solide.",
+    "example_en": "Washi is strong.",
     "freq_rank": 712,
     "tags": [
       "culture-history"
@@ -541,9 +623,11 @@
     "jp": "絵馬",
     "reading": "えま",
     "meaning_fr": "plaquette votive en bois",
+    "meaning_en": "votive plaque (wooden)",
     "pos": "nom",
     "example_jp": "絵馬にお願いを書きます。",
     "example_fr": "On écrit un vœu sur l'ema.",
+    "example_en": "You write a wish on an ema.",
     "freq_rank": 715,
     "tags": [
       "culture-history"

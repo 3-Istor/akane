@@ -2,6 +2,7 @@
   "slug": "ramen-sous-la-pluie",
   "title_jp": "雨の日のラーメン",
   "title_fr": "Des ramen un jour de pluie",
+  "title_en": "Ramen on a Rainy Day",
   "theme": "cuisine",
   "level": 1,
   "sort_order": 1,
@@ -10,6 +11,7 @@
       "t": "金曜日",
       "r": "きんようび",
       "g": "vendredi",
+      "ge": "Friday",
       "s": "kinyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
+      "ge": "evening",
       "s": "yoru"
     },
     {
@@ -30,7 +33,8 @@
     {
       "t": "外",
       "r": "そと",
-      "g": "dehors"
+      "g": "dehors",
+      "ge": "outside"
     },
     {
       "t": "は"
@@ -39,6 +43,7 @@
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -52,7 +57,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -61,6 +67,7 @@
       "t": "大学",
       "r": "だいがく",
       "g": "université",
+      "ge": "university",
       "s": "daigaku"
     },
     {
@@ -70,6 +77,7 @@
       "t": "帰ります",
       "r": "かえります",
       "g": "rentrer",
+      "ge": "to go home",
       "s": "kaeru-rentrer"
     },
     {
@@ -78,6 +86,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -87,6 +96,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -94,7 +104,8 @@
     },
     {
       "t": "ありません",
-      "g": "ne pas avoir"
+      "g": "ne pas avoir",
+      "ge": "to not have"
     },
     {
       "t": "。"
@@ -109,6 +120,7 @@
       "t": "寒い",
       "r": "さむい",
       "g": "froid",
+      "ge": "cold",
       "s": "samui"
     },
     {
@@ -118,6 +130,7 @@
       "t": "お腹",
       "r": "おなか",
       "g": "ventre",
+      "ge": "stomach",
       "s": "onaka"
     },
     {
@@ -125,7 +138,8 @@
     },
     {
       "t": "すいた",
-      "g": "avoir faim (ventre vide)"
+      "g": "avoir faim (ventre vide)",
+      "ge": "to get empty (お腹がすく: to get hungry)"
     },
     {
       "t": "。"
@@ -140,6 +154,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -149,6 +164,7 @@
       "t": "近く",
       "r": "ちかく",
       "g": "près",
+      "ge": "near",
       "s": "chikaku"
     },
     {
@@ -161,19 +177,22 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "ラーメン屋",
       "r": "ラーメンや",
-      "g": "restaurant de ramen"
+      "g": "restaurant de ramen",
+      "ge": "ramen shop"
     },
     {
       "t": "が"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -188,6 +207,7 @@
       "t": "店",
       "r": "みせ",
       "g": "restaurant",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -197,6 +217,7 @@
       "t": "入ります",
       "r": "はいります",
       "g": "entrer",
+      "ge": "to enter",
       "s": "hairu"
     },
     {
@@ -211,6 +232,7 @@
     {
       "t": "いらっしゃいませ",
       "g": "bienvenue",
+      "ge": "welcome",
       "s": "irasshaimase"
     },
     {
@@ -232,11 +254,13 @@
       "t": "味噌",
       "r": "みそ",
       "g": "miso",
+      "ge": "miso",
       "s": "miso"
     },
     {
       "t": "ラーメン",
       "g": "ramen",
+      "ge": "ramen",
       "s": "ramen"
     },
     {
@@ -246,6 +270,7 @@
       "t": "食べます",
       "r": "たべます",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -254,6 +279,7 @@
     {
       "t": "ラーメン",
       "g": "ramen",
+      "ge": "ramen",
       "s": "ramen"
     },
     {
@@ -262,7 +288,8 @@
     {
       "t": "熱くて",
       "r": "あつくて",
-      "g": "brûlant"
+      "g": "brûlant",
+      "ge": "hot"
     },
     {
       "t": "、"
@@ -270,11 +297,13 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -290,6 +319,7 @@
       "t": "隣",
       "r": "となり",
       "g": "à côté",
+      "ge": "next to",
       "s": "tonari"
     },
     {
@@ -299,6 +329,7 @@
       "t": "男の人",
       "r": "おとこのひと",
       "g": "homme",
+      "ge": "man",
       "s": "otoko-no-hito"
     },
     {
@@ -311,6 +342,7 @@
       "t": "傘",
       "r": "かさ",
       "g": "parapluie",
+      "ge": "umbrella",
       "s": "kasa"
     },
     {
@@ -318,7 +350,8 @@
     },
     {
       "t": "ありませんでした",
-      "g": "ne pas avoir (passé)"
+      "g": "ne pas avoir (passé)",
+      "ge": "to not have (past)"
     },
     {
       "t": "。"
@@ -327,6 +360,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -336,6 +370,7 @@
       "t": "笑います",
       "r": "わらいます",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -351,6 +386,7 @@
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -359,7 +395,8 @@
     {
       "t": "日",
       "r": "ひ",
-      "g": "jour"
+      "g": "jour",
+      "ge": "day"
     },
     {
       "t": "は"
@@ -370,6 +407,7 @@
     {
       "t": "ラーメン",
       "g": "ramen",
+      "ge": "ramen",
       "s": "ramen"
     },
     {
@@ -379,6 +417,7 @@
       "t": "一番",
       "r": "いちばん",
       "g": "le meilleur",
+      "ge": "the best",
       "s": "ichiban"
     },
     {
@@ -399,6 +438,7 @@
     {
       "t": "ラーメン",
       "g": "ramen",
+      "ge": "ramen",
       "s": "ramen"
     },
     {
@@ -408,6 +448,7 @@
       "t": "食べて",
       "r": "たべて",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -420,6 +461,7 @@
       "t": "店",
       "r": "みせ",
       "g": "restaurant",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -429,6 +471,7 @@
       "t": "出ます",
       "r": "でます",
       "g": "sortir",
+      "ge": "to go out",
       "s": "deru"
     },
     {
@@ -438,6 +481,7 @@
       "t": "雨",
       "r": "あめ",
       "g": "pluie",
+      "ge": "rain",
       "s": "ame"
     },
     {
@@ -446,18 +490,21 @@
     {
       "t": "もう",
       "g": "déjà",
+      "ge": "already",
       "s": "mou"
     },
     {
       "t": "止みました",
       "r": "やみました",
-      "g": "s'arrêter (pluie)"
+      "g": "s'arrêter (pluie)",
+      "ge": "to stop (rain)"
     },
     {
       "t": "。"
     }
   ],
   "translation_fr": "C'est vendredi soir. Dehors, il pleut.\nKen rentre de l'université. Mais il n'a pas de parapluie.\n« Qu'il fait froid. J'ai faim. »\nPrès de la gare, il y a un petit restaurant de ramen. Ken entre dans la boutique.\n« Bienvenue ! »\nKen mange des ramen au miso. Les ramen sont brûlants et très bons.\nL'homme assis à côté n'avait pas de parapluie non plus. Ils rient tous les deux.\n« Les jours de pluie, rien de mieux que des ramen, hein. »\nAprès avoir mangé ses ramen, Ken sort du restaurant. La pluie s'est déjà arrêtée.",
+  "translation_en": "It is Friday evening. Outside, it is raining.\nKen is on his way home from university. But he doesn't have an umbrella.\n“It's cold. I'm hungry.”\nNear the station, there is a small ramen shop. Ken goes into the shop.\n“Welcome!”\nKen eats miso ramen. The ramen is piping hot and very delicious.\nThe man next to him didn't have an umbrella either. The two of them laugh.\n“On a rainy day, ramen is the best, isn't it?”\nAfter eating his ramen, Ken leaves the shop. The rain has already stopped.",
   "word_slugs": [
     "kinyoubi",
     "yoru",

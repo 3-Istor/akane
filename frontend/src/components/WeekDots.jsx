@@ -1,4 +1,5 @@
-import { DAY_INITIALS, DAY_NAMES, weekdayIndex } from '../lib/week.js'
+import { useT } from '../i18n/index.js'
+import { dayInitials, dayNames, weekdayIndex } from '../lib/week.js'
 
 // A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise.
 function Lantern({ lit }) {
@@ -23,12 +24,14 @@ function Lantern({ lit }) {
 
 // Seven lanterns, Monday to Sunday, lit on days with a finished session. For use on paper.
 export default function WeekDots({ days = [], done = 0, goal = 5 }) {
+  const t = useT()
+  const names = dayNames()
   const today = weekdayIndex()
   const reached = done >= goal
   return (
     <div className={`week${reached ? ' week--reached' : ''}`}>
       <ol className="week__days">
-        {DAY_INITIALS.map((initial, i) => {
+        {dayInitials().map((initial, i) => {
           const isDone = Boolean(days[i])
           const classes = ['week__day', isDone && 'week__day--done', i === today && 'week__day--today']
             .filter(Boolean)
@@ -40,7 +43,7 @@ export default function WeekDots({ days = [], done = 0, goal = 5 }) {
                 {initial}
               </span>
               <span className="visually-hidden">
-                {DAY_NAMES[i]} : {isDone ? 'séance faite' : 'pas de séance'}
+                {t('week.dayStatus', { day: names[i], status: t(isDone ? 'week.done' : 'week.notDone') })}
               </span>
             </li>
           )
@@ -50,7 +53,7 @@ export default function WeekDots({ days = [], done = 0, goal = 5 }) {
         <strong>
           {done} / {goal}
         </strong>{' '}
-        {reached ? 'cette semaine, objectif atteint' : 'séances cette semaine'}
+        {t(reached ? 'week.reached' : 'week.sessions')}
         {reached && (
           <span className="week__seal" lang="ja" aria-hidden="true">
             達成

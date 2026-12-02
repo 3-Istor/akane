@@ -59,9 +59,11 @@ class WordIn(_Strict):
     jp: str
     reading: str
     meaning_fr: str
+    meaning_en: str | None = None
     pos: str
     example_jp: str | None = None
     example_fr: str | None = None
+    example_en: str | None = None
     freq_rank: int
     tags: list[str]
 
@@ -72,13 +74,16 @@ class WordIn(_Strict):
     def _example_pair(self):
         if (self.example_jp is None) != (self.example_fr is None):
             raise ValueError("example_jp and example_fr must be given together")
+        if self.example_en is not None and self.example_jp is None:
+            raise ValueError("example_en needs example_jp")
         return self
 
 
 class Segment(_Strict):
     t: str
     r: str | None = None
-    g: str | None = None
+    g: str | None = None  # French gloss
+    ge: str | None = None  # English gloss
     s: str | None = None  # slug of the vocabulary word this segment represents
 
     @field_validator("s")
@@ -95,6 +100,8 @@ class Segment(_Strict):
     def _kanji_needs_reading(self):
         if has_kanji(self.t) and not self.r:
             raise ValueError(f"segment with kanji needs a reading: {self.t!r}")
+        if self.ge is not None and self.g is None:
+            raise ValueError(f"segment with an English gloss needs a French one: {self.t!r}")
         return self
 
 
@@ -102,11 +109,13 @@ class StoryIn(_Strict):
     slug: str
     title_jp: str
     title_fr: str
+    title_en: str | None = None
     theme: str
     level: int
     sort_order: int
     segments: list[Segment]
     translation_fr: str
+    translation_en: str | None = None
     word_slugs: list[str]
 
     _slug = field_validator("slug")(_check_slug)

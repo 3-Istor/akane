@@ -5,6 +5,10 @@ const backendHost = process.env.BACKEND_HOST || 'http://localhost:8000';
 
 export default defineConfig({
   plugins: [react()],
+  // Tests run in French unless they pick a language (src/test-setup.js).
+  test: {
+    setupFiles: ['./src/test-setup.js'],
+  },
   server: {
     port: 3001,
     host: true, 

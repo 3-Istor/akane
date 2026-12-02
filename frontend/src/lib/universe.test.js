@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import en from '../i18n/en.js'
+import fr from '../i18n/fr.js'
+import { setLanguage } from '../i18n/index.js'
 import {
   COMPANIONS,
   FACTS,
@@ -12,6 +15,8 @@ import {
   omikujiFor,
   sceneName,
   storyScene,
+  themeLabel,
+  LUCKY_ITEMS,
   season,
 } from './universe.js'
 
@@ -43,8 +48,11 @@ describe('facts', () => {
     expect(nextFact(FACTS.length - 1)).toBe(0)
   })
 
-  it('never uses an em dash', () => {
-    for (const f of FACTS) expect(f).not.toMatch(/—/)
+  it('has every anecdote in both languages', () => {
+    for (const f of FACTS) {
+      expect(fr[f]).toBeTruthy()
+      expect(en[f]).toBeTruthy()
+    }
   })
 })
 
@@ -121,5 +129,29 @@ describe('storyScene', () => {
   it('gives the kitchen to cooking stories only', () => {
     expect(storyScene('cuisine')).toBe('scene-cuisine')
     expect(storyScene('thé')).toBeNull()
+  })
+})
+
+describe('texts in the dictionaries', () => {
+  it('has every greeting, fortune, lucky item and companion line in both languages', () => {
+    const keys = [
+      ...Object.keys(GREETINGS).map((p) => `greeting.${p}`),
+      ...FORTUNES.flatMap((f) => [f.key, `omikuji.rank.${f.rankKey}`]),
+      ...LUCKY_ITEMS.map((i) => i.key),
+      ...COMPANIONS.map((c) => `companion.${c.id}.role`),
+      ...COMPANIONS.filter((c) => c.id !== 'kon').map((c) => `companion.${c.id}.hint`),
+    ]
+    for (const key of keys) {
+      expect(fr, key).toHaveProperty([key])
+      expect(en, key).toHaveProperty([key])
+    }
+  })
+
+  it('names story themes in the language shown, and keeps an unknown one as it is', () => {
+    expect(themeLabel('thé')).toBe('thé')
+    setLanguage('en')
+    expect(themeLabel('thé')).toBe('tea')
+    expect(themeLabel('quotidien')).toBe('everyday life')
+    expect(themeLabel('inconnu')).toBe('inconnu')
   })
 })

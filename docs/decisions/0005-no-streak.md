@@ -21,3 +21,7 @@ La recherche (voir `docs/research/idees-recherche.md`, idées 14 et 16) décrit 
 - La page Progression montre mots solides, mots en cours, la semaine et les révisions par jour.
 - Un message après une absence reste neutre.
 - Si des amis rejoignent Akane, ils ont la même mécanique.
+
+## Note (décembre 2026)
+
+L'interface dit « mots retenus » et « lectures retenues » (au lieu de « solides », jugé obscur), avec une aide « ? » et le nombre de mots « en route » (révisés au moins une fois, pas encore retenus : `meaning_learning` et `reading_learning` dans `GET /api/stats`). La définition ne change pas ; les clés de succès (`solides-10`…) non plus.

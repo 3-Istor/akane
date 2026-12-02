@@ -2,6 +2,7 @@
   "slug": "soir-de-curry",
   "title_jp": "カレーの夜",
   "title_fr": "Un soir de curry",
+  "title_en": "Curry Night",
   "theme": "cuisine",
   "level": 2,
   "sort_order": 12,
@@ -10,6 +11,7 @@
       "t": "金曜日",
       "r": "きんようび",
       "g": "vendredi",
+      "ge": "Friday",
       "s": "kinyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
+      "ge": "evening",
       "s": "yoru"
     },
     {
@@ -26,7 +29,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "の"
@@ -35,6 +39,7 @@
       "t": "友達",
       "r": "ともだち",
       "g": "ami",
+      "ge": "friend",
       "s": "tomodachi"
     },
     {
@@ -44,6 +49,7 @@
       "t": "三人",
       "r": "さんにん",
       "g": "trois personnes",
+      "ge": "three people",
       "s": "nin"
     },
     {
@@ -53,6 +59,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -62,6 +69,7 @@
       "t": "来ます",
       "r": "きます",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -69,14 +77,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
     },
     {
       "t": "カレー",
-      "g": "curry"
+      "g": "curry",
+      "ge": "curry"
     },
     {
       "t": "を"
@@ -85,6 +95,7 @@
       "t": "作りたい",
       "r": "つくりたい",
       "g": "vouloir faire",
+      "ge": "to want to make",
       "s": "tsukuru"
     },
     {
@@ -99,6 +110,7 @@
     {
       "t": "いつも",
       "g": "d'habitude",
+      "ge": "usually",
       "s": "itsumo"
     },
     {
@@ -107,6 +119,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -116,6 +129,7 @@
       "t": "作ります",
       "r": "つくります",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -128,6 +142,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -137,6 +152,7 @@
       "t": "温泉",
       "r": "おんせん",
       "g": "source chaude",
+      "ge": "hot spring",
       "s": "onsen"
     },
     {
@@ -146,6 +162,7 @@
       "t": "行っています",
       "r": "いっています",
       "g": "aller (y être)",
+      "ge": "to go (and be there)",
       "s": "iku"
     },
     {
@@ -156,7 +173,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -165,6 +183,7 @@
       "t": "一人",
       "r": "ひとり",
       "g": "seul",
+      "ge": "alone (一人で: by oneself)",
       "s": "hitori"
     },
     {
@@ -174,6 +193,7 @@
       "t": "野菜",
       "r": "やさい",
       "g": "légumes",
+      "ge": "vegetables",
       "s": "yasai"
     },
     {
@@ -183,6 +203,7 @@
       "t": "肉",
       "r": "にく",
       "g": "viande",
+      "ge": "meat",
       "s": "niku"
     },
     {
@@ -192,6 +213,7 @@
       "t": "切って",
       "r": "きって",
       "g": "couper",
+      "ge": "to cut",
       "s": "kiru-couper"
     },
     {
@@ -201,6 +223,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "casserole",
+      "ge": "pot",
       "s": "nabe"
     },
     {
@@ -210,6 +233,7 @@
       "t": "煮ました",
       "r": "にました",
       "g": "mijoter",
+      "ge": "to simmer",
       "s": "niru"
     },
     {
@@ -219,11 +243,13 @@
       "t": "辛い",
       "r": "からい",
       "g": "épicé",
+      "ge": "spicy",
       "s": "karai"
     },
     {
       "t": "カレー",
-      "g": "curry"
+      "g": "curry",
+      "ge": "curry"
     },
     {
       "t": "が"
@@ -232,6 +258,7 @@
       "t": "好き",
       "r": "すき",
       "g": "aimer",
+      "ge": "to like",
       "s": "suki"
     },
     {
@@ -245,7 +272,8 @@
     },
     {
       "t": "スパイス",
-      "g": "épices"
+      "g": "épices",
+      "ge": "spices"
     },
     {
       "t": "を"
@@ -253,12 +281,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "入れました",
       "r": "いれました",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -271,6 +301,7 @@
       "t": "七時",
       "r": "しちじ",
       "g": "sept heures",
+      "ge": "seven o'clock",
       "s": "shichiji"
     },
     {
@@ -280,6 +311,7 @@
       "t": "友達",
       "r": "ともだち",
       "g": "ami",
+      "ge": "friend",
       "s": "tomodachi"
     },
     {
@@ -289,6 +321,7 @@
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -300,6 +333,7 @@
     {
       "t": "いただきます",
       "g": "bon appétit",
+      "ge": "thank you for the food (said before eating)",
       "s": "itadakimasu"
     },
     {
@@ -318,6 +352,7 @@
       "t": "辛い",
       "r": "からい",
       "g": "épicé",
+      "ge": "spicy",
       "s": "karai"
     },
     {
@@ -333,6 +368,7 @@
       "t": "水",
       "r": "みず",
       "g": "eau",
+      "ge": "water",
       "s": "mizu"
     },
     {
@@ -342,6 +378,7 @@
       "t": "水",
       "r": "みず",
       "g": "eau",
+      "ge": "water",
       "s": "mizu"
     },
     {
@@ -355,12 +392,14 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
@@ -368,6 +407,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -377,6 +417,7 @@
       "t": "帰ってきました",
       "r": "かえってきました",
       "g": "rentrer",
+      "ge": "to come home",
       "s": "kaeru-rentrer"
     },
     {
@@ -384,7 +425,8 @@
     },
     {
       "t": "カレー",
-      "g": "curry"
+      "g": "curry",
+      "ge": "curry"
     },
     {
       "t": "を"
@@ -393,12 +435,14 @@
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
       "t": "食べて",
       "r": "たべて",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -408,6 +452,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -419,6 +464,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -428,6 +474,7 @@
       "t": "冷蔵庫",
       "r": "れいぞうこ",
       "g": "réfrigérateur",
+      "ge": "refrigerator",
       "s": "reizouko"
     },
     {
@@ -436,6 +483,7 @@
     {
       "t": "りんご",
       "g": "pomme",
+      "ge": "apple",
       "s": "ringo"
     },
     {
@@ -445,6 +493,7 @@
       "t": "牛乳",
       "r": "ぎゅうにゅう",
       "g": "lait",
+      "ge": "milk",
       "s": "gyuunyuu"
     },
     {
@@ -454,6 +503,7 @@
       "t": "出して",
       "r": "だして",
       "g": "sortir (qqch)",
+      "ge": "to take out",
       "s": "dasu"
     },
     {
@@ -463,6 +513,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "casserole",
+      "ge": "pot",
       "s": "nabe"
     },
     {
@@ -472,6 +523,7 @@
       "t": "入れました",
       "r": "いれました",
       "g": "mettre dedans",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -480,6 +532,7 @@
     {
       "t": "みんな",
       "g": "tout le monde",
+      "ge": "everyone",
       "s": "minna"
     },
     {
@@ -488,12 +541,14 @@
     {
       "t": "もう一度",
       "r": "もういちど",
-      "g": "encore une fois"
+      "g": "encore une fois",
+      "ge": "once more"
     },
     {
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -507,14 +562,16 @@
     },
     {
       "t": "さっき",
-      "g": "tout à l'heure"
+      "g": "tout à l'heure",
+      "ge": "a moment ago"
     },
     {
       "t": "の"
     },
     {
       "t": "カレー",
-      "g": "curry"
+      "g": "curry",
+      "ge": "curry"
     },
     {
       "t": "より"
@@ -524,12 +581,14 @@
     },
     {
       "t": "ずっと",
-      "g": "bien plus"
+      "g": "bien plus",
+      "ge": "much more"
     },
     {
       "t": "甘くて",
       "r": "あまくて",
       "g": "doux, sucré",
+      "ge": "sweet",
       "s": "amai"
     },
     {
@@ -538,6 +597,7 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
@@ -551,7 +611,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -560,6 +621,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -571,6 +633,7 @@
     {
       "t": "やっぱり",
       "g": "finalement, comme prévu",
+      "ge": "after all, as expected",
       "s": "yappari"
     },
     {
@@ -579,6 +642,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -586,7 +650,8 @@
     },
     {
       "t": "カレー",
-      "g": "curry"
+      "g": "curry",
+      "ge": "curry"
     },
     {
       "t": "が"
@@ -595,6 +660,7 @@
       "t": "一番",
       "r": "いちばん",
       "g": "le meilleur",
+      "ge": "the best",
       "s": "ichiban"
     },
     {
@@ -618,6 +684,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -627,6 +694,7 @@
       "t": "作った",
       "r": "つくった",
       "g": "faire, préparer",
+      "ge": "to make, to prepare",
       "s": "tsukuru"
     },
     {
@@ -637,7 +705,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "だ"
@@ -653,6 +722,7 @@
     }
   ],
   "translation_fr": "Vendredi soir, trois amis de Ken viennent à la maison. Ken veut faire un curry.\nD'habitude, c'est grand-mère qui le fait, mais aujourd'hui elle est partie aux sources chaudes.\nKen a coupé tout seul les légumes et la viande, et les a fait mijoter dans la casserole. Comme il aime le curry épicé, il a mis beaucoup d'épices.\nÀ sept heures, ses amis sont arrivés. « Bon appétit ! »\n« Ça pique ! » « De l'eau ! De l'eau ! »\nÀ ce moment-là, grand-mère est rentrée. Elle a goûté un peu de curry et elle a ri.\nGrand-mère a sorti une pomme et du lait du réfrigérateur, et les a mis dans la casserole. Tout le monde a mangé encore une fois.\n« Il est bien plus doux que tout à l'heure, et délicieux ! »\nKen a dit : « Finalement, c'est le curry de grand-mère le meilleur. »\n« Mais c'est toi qui l'as fait, Ken. »",
+  "translation_en": "On Friday evening, three of Ken's friends are coming to the house. Ken wants to make curry.\nUsually Grandmother makes it, but today she has gone to a hot spring.\nKen cut the vegetables and meat by himself and simmered them in a pot. He likes spicy curry, so he put in a lot of spices.\nAt seven o'clock his friends came. “Let's eat!”\n“It's spicy!” “Water! Water!”\nJust then, Grandmother came home. She tasted a little curry and laughed.\nGrandmother took an apple and some milk out of the refrigerator and put them in the pot. Everyone ate once more.\n“It's much sweeter than before, and delicious!”\nKen said, “Grandmother's curry is the best after all.”\n“But you're the one who made it, Ken.”",
   "word_slugs": [
     "kinyoubi",
     "tomodachi",

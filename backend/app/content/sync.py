@@ -50,7 +50,9 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
 
     existing = {s.slug: s for s in db.scalars(select(Story))}
     for s in stories:
-        res = _upsert(db, Story, existing, s.model_dump(exclude_none=True))
+        # Segments drop their empty keys; an English field taken out of the file is emptied.
+        data = {"title_en": None, "translation_en": None, **s.model_dump(exclude_none=True)}
+        res = _upsert(db, Story, existing, data)
         if res == "added":
             report.stories_added += 1
         elif res == "updated":

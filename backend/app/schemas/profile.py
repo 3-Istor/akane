@@ -4,6 +4,10 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 CosmeticKind = Literal["character", "bandana", "accessory", "background"]
+Language = Literal["fr", "en"]
+
+# Fields named *_fr carry the text in the language of the request (French when
+# the English is missing): the names stay so the browser reads one shape.
 
 
 class UnlockOut(BaseModel):
@@ -61,19 +65,22 @@ class ProfileOut(BaseModel):
     bandana: str
     accessory: str | None
     background: str
+    language: Language | None = None  # None: the device's language
     catalog: CatalogOut
     # GET: seals that fell during this very request (catch-up), shown once. PUT: always [].
     unlocked: list[AchievementBrief] = []
 
 
 class ProfileIn(BaseModel):
-    """nickname: absent leaves it unchanged, null goes back to the account name."""
+    """nickname: absent leaves it unchanged, null goes back to the account name.
+    language: absent leaves it unchanged, null follows the device."""
 
     nickname: str | None = Field(default=None, max_length=200)
     character: str = Field(max_length=20)
     bandana: str = Field(max_length=20)
     accessory: str | None = Field(max_length=20)
     background: str = Field(max_length=30)
+    language: Language | None = None
 
     @field_validator("nickname")
     @classmethod

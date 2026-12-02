@@ -7,13 +7,14 @@ from sqlalchemy.orm import Session
 from app.models import AnswerLog, Card, Item, User
 from app.schemas.learning import Confusion, PitfallItem, PitfallsOut, RepeatedError
 from app.services import kana, srs
+from app.services.language import FR, item_fields
 
 WINDOW_DAYS = 60
 MIN_COUNT = 2
 
 
-def _item(item: Item) -> PitfallItem:
-    return PitfallItem.model_validate(item, from_attributes=True)
+def _item(item: Item, lang: str = FR) -> PitfallItem:
+    return PitfallItem(**item_fields(item, lang))
 
 
 def _base(user: User, since: datetime | None, item_ids: set[int] | None = None) -> tuple:
@@ -75,7 +76,7 @@ def pitfall_item_ids(
     return ids
 
 
-def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
+def pitfalls(db: Session, user: User, now: datetime, lang: str = FR) -> PitfallsOut:
     base = _base(user, now - timedelta(days=WINDOW_DAYS))
     repeated_rows = _repeated_rows(db, base)
     confusion_rows = _confusion_rows(db, base)
@@ -88,11 +89,11 @@ def pitfalls(db: Session, user: User, now: datetime) -> PitfallsOut:
 
     return PitfallsOut(
         repeated=[
-            RepeatedError(item=_item(items[i]), typed=typed, count=n, last_at=srs.as_utc(at))
+            RepeatedError(item=_item(items[i], lang), typed=typed, count=n, last_at=srs.as_utc(at))
             for i, typed, n, at in order(repeated_rows)
         ],
         confusions=[
-            Confusion(item=_item(items[i]), confused_with=_item(items[o]), count=n, last_at=srs.as_utc(at))
+            Confusion(item=_item(items[i], lang), confused_with=_item(items[o], lang), count=n, last_at=srs.as_utc(at))
             for i, o, n, at in order(confusion_rows)
         ],
     )

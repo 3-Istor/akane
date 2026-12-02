@@ -2,6 +2,7 @@
   "slug": "liste-de-courses-au-marche",
   "title_jp": "市場で買い物",
   "title_fr": "Les courses au marché",
+  "title_en": "Shopping at the Market",
   "theme": "cuisine",
   "level": 1,
   "sort_order": 5,
@@ -10,6 +11,7 @@
       "t": "土曜日",
       "r": "どようび",
       "g": "samedi",
+      "ge": "Saturday",
       "s": "doyoubi"
     },
     {
@@ -19,6 +21,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -27,6 +30,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -36,6 +40,7 @@
       "t": "紙",
       "r": "かみ",
       "g": "papier",
+      "ge": "paper",
       "s": "kami-papier"
     },
     {
@@ -44,14 +49,16 @@
     {
       "t": "買い物",
       "r": "かいもの",
-      "g": "courses"
+      "g": "courses",
+      "ge": "shopping"
     },
     {
       "t": "の"
     },
     {
       "t": "リスト",
-      "g": "liste"
+      "g": "liste",
+      "ge": "list"
     },
     {
       "t": "を"
@@ -60,6 +67,7 @@
       "t": "書きました",
       "r": "かきました",
       "g": "écrire",
+      "ge": "to write",
       "s": "kaku"
     },
     {
@@ -73,7 +81,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "、"
@@ -82,6 +91,7 @@
       "t": "市場",
       "r": "いちば",
       "g": "marché",
+      "ge": "market",
       "s": "ichiba"
     },
     {
@@ -90,7 +100,8 @@
     {
       "t": "買い物",
       "r": "かいもの",
-      "g": "courses"
+      "g": "courses",
+      "ge": "shopping"
     },
     {
       "t": "を"
@@ -98,7 +109,8 @@
     {
       "t": "お願い",
       "r": "おねがい",
-      "g": "je te le demande"
+      "g": "je te le demande",
+      "ge": "please"
     },
     {
       "t": "ね"
@@ -120,7 +132,8 @@
     },
     {
       "t": "リスト",
-      "g": "liste"
+      "g": "liste",
+      "ge": "list"
     },
     {
       "t": "を"
@@ -129,6 +142,7 @@
       "t": "見ます",
       "r": "みます",
       "g": "regarder",
+      "ge": "to look",
       "s": "miru"
     },
     {
@@ -138,6 +152,7 @@
       "t": "魚",
       "r": "さかな",
       "g": "poisson",
+      "ge": "fish",
       "s": "sakana"
     },
     {
@@ -147,6 +162,7 @@
       "t": "豆腐",
       "r": "とうふ",
       "g": "tofu",
+      "ge": "tofu",
       "s": "toufu"
     },
     {
@@ -155,6 +171,7 @@
     {
       "t": "ねぎ",
       "g": "poireau japonais",
+      "ge": "green onion",
       "s": "negi"
     },
     {
@@ -164,6 +181,7 @@
       "t": "卵",
       "r": "たまご",
       "g": "œufs",
+      "ge": "eggs",
       "s": "tamago"
     },
     {
@@ -172,6 +190,7 @@
     {
       "t": "それから",
       "g": "ensuite",
+      "ge": "then",
       "s": "sorekara"
     },
     {
@@ -190,6 +209,7 @@
       "t": "好き",
       "r": "すき",
       "g": "aimé",
+      "ge": "liked",
       "s": "suki"
     },
     {
@@ -199,6 +219,7 @@
       "t": "果物",
       "r": "くだもの",
       "g": "fruits",
+      "ge": "fruit",
       "s": "kudamono"
     },
     {
@@ -214,6 +235,7 @@
       "t": "市場",
       "r": "いちば",
       "g": "marché",
+      "ge": "market",
       "s": "ichiba"
     },
     {
@@ -223,6 +245,7 @@
       "t": "朝",
       "r": "あさ",
       "g": "matin",
+      "ge": "morning",
       "s": "asa"
     },
     {
@@ -231,12 +254,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "賑やか",
       "r": "にぎやか",
       "g": "animé",
+      "ge": "lively",
       "s": "nigiyaka"
     },
     {
@@ -251,14 +276,16 @@
     {
       "t": "魚屋",
       "r": "さかなや",
-      "g": "poissonnier"
+      "g": "poissonnier",
+      "ge": "fishmonger"
     },
     {
       "t": "の"
     },
     {
       "t": "おじさん",
-      "g": "monsieur"
+      "g": "monsieur",
+      "ge": "man; mister (middle-aged man)"
     },
     {
       "t": "が"
@@ -270,6 +297,7 @@
       "t": "今日",
       "r": "きょう",
       "g": "aujourd'hui",
+      "ge": "today",
       "s": "kyou"
     },
     {
@@ -279,6 +307,7 @@
       "t": "魚",
       "r": "さかな",
       "g": "poisson",
+      "ge": "fish",
       "s": "sakana"
     },
     {
@@ -288,6 +317,7 @@
       "t": "安い",
       "r": "やすい",
       "g": "pas cher",
+      "ge": "cheap",
       "s": "yasui"
     },
     {
@@ -306,6 +336,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -324,6 +355,7 @@
       "t": "魚",
       "r": "さかな",
       "g": "poisson",
+      "ge": "fish",
       "s": "sakana"
     },
     {
@@ -333,12 +365,14 @@
       "t": "二匹",
       "r": "にひき",
       "g": "deux (animaux)",
+      "ge": "two (animals, fish)",
       "s": "hiki"
     },
     {
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -347,6 +381,7 @@
     {
       "t": "それから",
       "g": "ensuite",
+      "ge": "then",
       "s": "sorekara"
     },
     {
@@ -356,6 +391,7 @@
       "t": "豆腐",
       "r": "とうふ",
       "g": "tofu",
+      "ge": "tofu",
       "s": "toufu"
     },
     {
@@ -364,6 +400,7 @@
     {
       "t": "ねぎ",
       "g": "poireau japonais",
+      "ge": "green onion",
       "s": "negi"
     },
     {
@@ -373,6 +410,7 @@
       "t": "卵",
       "r": "たまご",
       "g": "œufs",
+      "ge": "eggs",
       "s": "tamago"
     },
     {
@@ -382,6 +420,7 @@
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -394,6 +433,7 @@
       "t": "果物",
       "r": "くだもの",
       "g": "fruits",
+      "ge": "fruit",
       "s": "kudamono"
     },
     {
@@ -403,6 +443,7 @@
       "t": "店",
       "r": "みせ",
       "g": "étal",
+      "ge": "stall",
       "s": "mise"
     },
     {
@@ -421,6 +462,7 @@
       "t": "考えます",
       "r": "かんがえます",
       "g": "réfléchir",
+      "ge": "to think",
       "s": "kangaeru"
     },
     {
@@ -429,6 +471,7 @@
     {
       "t": "りんご",
       "g": "pomme",
+      "ge": "apple",
       "s": "ringo"
     },
     {
@@ -436,7 +479,8 @@
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "？"
@@ -450,12 +494,14 @@
     {
       "t": "全部",
       "r": "ぜんぶ",
-      "g": "tout"
+      "g": "tout",
+      "ge": "all"
     },
     {
       "t": "好き",
       "r": "すき",
       "g": "aimer",
+      "ge": "to like",
       "s": "suki"
     },
     {
@@ -471,6 +517,7 @@
       "t": "難しい",
       "r": "むずかしい",
       "g": "difficile",
+      "ge": "difficult",
       "s": "muzukashii"
     },
     {
@@ -494,6 +541,7 @@
     {
       "t": "りんご",
       "g": "pomme",
+      "ge": "apple",
       "s": "ringo"
     },
     {
@@ -503,6 +551,7 @@
       "t": "三つ",
       "r": "みっつ",
       "g": "trois",
+      "ge": "three",
       "s": "mittsu"
     },
     {
@@ -513,7 +562,8 @@
     },
     {
       "t": "みかん",
-      "g": "mandarine"
+      "g": "mandarine",
+      "ge": "mandarin orange"
     },
     {
       "t": "を"
@@ -522,12 +572,14 @@
       "t": "十",
       "r": "とお",
       "g": "dix",
+      "ge": "ten",
       "s": "tou"
     },
     {
       "t": "買いました",
       "r": "かいました",
       "g": "acheter",
+      "ge": "to buy",
       "s": "kau"
     },
     {
@@ -540,6 +592,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -549,6 +602,7 @@
       "t": "帰って",
       "r": "かえって",
       "g": "rentrer",
+      "ge": "to go home",
       "s": "kaeru-rentrer"
     },
     {
@@ -564,7 +618,8 @@
     {
       "t": "見せました",
       "r": "みせました",
-      "g": "montrer"
+      "g": "montrer",
+      "ge": "to show"
     },
     {
       "t": "。"
@@ -583,6 +638,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -595,6 +651,7 @@
       "t": "今晩",
       "r": "こんばん",
       "g": "ce soir",
+      "ge": "tonight",
       "s": "konban"
     },
     {
@@ -604,6 +661,7 @@
       "t": "魚",
       "r": "さかな",
       "g": "poisson",
+      "ge": "fish",
       "s": "sakana"
     },
     {
@@ -613,6 +671,7 @@
       "t": "鍋",
       "r": "なべ",
       "g": "nabe (plat mijoté)",
+      "ge": "nabe (hot pot)",
       "s": "nabe"
     },
     {
@@ -625,6 +684,7 @@
       "t": "果物",
       "r": "くだもの",
       "g": "fruits",
+      "ge": "fruit",
       "s": "kudamono"
     },
     {
@@ -634,6 +694,7 @@
       "t": "山",
       "r": "やま",
       "g": "montagne (gros tas)",
+      "ge": "mountain (here: a big pile)",
       "s": "yama"
     },
     {
@@ -650,6 +711,7 @@
     }
   ],
   "translation_fr": "Samedi matin, grand-mère a écrit une liste de courses sur une feuille.\n« Ken, fais les courses au marché, s'il te plaît. »\nKen regarde la liste. Poisson, tofu, poireau japonais, œufs. Et puis « les fruits que Ken aime ».\nDès le matin, le marché est très animé.\nLe poissonnier a dit : « Le poisson est pas cher aujourd'hui ! »\nKen a acheté deux poissons. Ensuite, il a aussi acheté du tofu, du poireau et des œufs.\nÀ l'étal de fruits, Ken réfléchit. Des pommes ? Des mandarines ?\n« Je les aime tous, c'est difficile. »\nKen a acheté trois pommes et dix mandarines.\nIl est rentré à la maison et a montré ses achats à grand-mère.\nGrand-mère a ri. « Ce soir, c'est nabe de poisson et une montagne de fruits, hein. »",
+  "translation_en": "On Saturday morning, Grandmother wrote a shopping list on a piece of paper.\n“Ken, please do the shopping at the market for me.”\nKen looks at the list. Fish, tofu, green onions, eggs. And then, “the fruit Ken likes.”\nFrom early morning, the market is very lively.\nThe fishmonger said, “The fish is cheap today!”\nKen bought two fish. Then he also bought tofu, green onions and eggs.\nAt the fruit stall, Ken thinks. Apples? Mandarin oranges?\n“I like them all, so it's hard to choose.”\nKen bought three apples and ten mandarin oranges.\nHe went home and showed them to Grandmother.\nGrandmother laughed. “Tonight it's fish nabe and a mountain of fruit, then.”",
   "word_slugs": [
     "doyoubi",
     "kami-papier",

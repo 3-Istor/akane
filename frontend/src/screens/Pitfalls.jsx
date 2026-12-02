@@ -4,19 +4,20 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Art from '../components/Art.jsx'
 import Icon from '../components/Icon.jsx'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
+import { t, useT } from '../i18n/index.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { markShared, pitfallCount, pitfallSlugs, sharedKanji } from '../lib/pitfalls.js'
-import { frenchDate } from '../lib/stats.js'
+import { formatDay } from '../lib/stats.js'
 import { go } from '../router.js'
 import './Pitfalls.css'
 
 function times(n) {
-  return n > 1 ? `${n} fois` : '1 fois'
+  return t('common.times', { n })
 }
 
 function lastSeen(iso) {
-  const day = frenchDate(String(iso ?? '').slice(0, 10))
-  return day ? `Dernière fois le ${day}` : null
+  const day = formatDay(String(iso ?? '').slice(0, 10))
+  return day ? t('pitfalls.lastSeen', { date: day }) : null
 }
 
 // One word of a confused pair: kanji (shared ones underlined), reading, meaning, example.
@@ -51,6 +52,7 @@ function WordPanel({ item, shared }) {
 }
 
 function Confusion({ entry }) {
+  const t = useT()
   const shared = sharedKanji(entry.item.jp, entry.confused_with.jp)
   const when = lastSeen(entry.last_at)
   return (
@@ -60,11 +62,11 @@ function Confusion({ entry }) {
         <WordPanel item={entry.confused_with} shared={shared} />
       </div>
       <p className="pitfall__count">
-        Tu as confondu <strong>{times(entry.count)}</strong>
+        {t('pitfalls.confused')} <strong>{times(entry.count)}</strong>
         {shared.size > 0 && (
           <span className="pitfall__shared-note">
             {' '}
-            · même kanji : <span lang="ja">{[...shared].join(' ')}</span>
+            · {t('pitfalls.sameKanji')} <span lang="ja">{[...shared].join(' ')}</span>
           </span>
         )}
       </p>
@@ -74,6 +76,7 @@ function Confusion({ entry }) {
 }
 
 function Repeated({ entry }) {
+  const t = useT()
   const { item } = entry
   const when = lastSeen(entry.last_at)
   return (
@@ -85,17 +88,17 @@ function Repeated({ entry }) {
         <p className="pitfall__meaning">{item.meaning_fr}</p>
       </div>
       <p className="pitfall__answers">
-        <span className="visually-hidden">Tu tapes souvent </span>
+        <span className="visually-hidden">{t('pitfalls.youOftenType')} </span>
         <del className="pitfall__typed" lang="ja">
           {entry.typed}
         </del>
-        <span className="visually-hidden">, la bonne lecture est </span>
+        <span className="visually-hidden">{t('pitfalls.rightReading')} </span>
         <span className="pitfall__right" lang="ja">
           {item.reading}
         </span>
       </p>
       <p className="pitfall__count">
-        Même erreur <strong>{times(entry.count)}</strong>
+        {t('pitfalls.sameMistake')} <strong>{times(entry.count)}</strong>
       </p>
       {when && <p className="pitfall__when">{when}</p>}
     </li>
@@ -103,6 +106,7 @@ function Repeated({ entry }) {
 }
 
 export default function Pitfalls() {
+  const t = useT()
   const [data, setData] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -139,26 +143,26 @@ export default function Pitfalls() {
   return (
     <main className="pitfalls">
       <header className="pitfalls__head">
-        <a href="#/progress" className="pitfalls__back" aria-label="Retour à la progression">
+        <a href="#/progress" className="pitfalls__back" aria-label={t('pitfalls.back')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="pitfalls__title">
           <span lang="ja" className="pitfalls__title-jp" aria-hidden="true">
             罠
           </span>
-          <h1 className="pitfalls__title-fr">Tes pièges</h1>
+          <h1 className="pitfalls__title-fr">{t('pitfalls.title')}</h1>
         </div>
       </header>
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : data === null ? (
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-              Réessayer
+              {t('common.retry')}
             </Button>
           ) : null
         }
@@ -166,12 +170,12 @@ export default function Pitfalls() {
         {banner}
       </Banner>
 
-      {data === null && !banner && <p className="muted">On cherche tes pièges…</p>}
+      {data === null && !banner && <p className="muted">{t('pitfalls.loading')}</p>}
 
       {data && pitfallCount(data) === 0 && (
         <p className="pitfalls__empty">
           <Art name="kon-done" className="pitfalls__empty-kon" decorative />
-          Aucun piège pour l'instant. Ils apparaissent quand une même erreur revient au moins deux fois.
+          {t('pitfalls.empty')}
         </p>
       )}
 
@@ -179,16 +183,13 @@ export default function Pitfalls() {
         <>
           <div className="pitfalls__kon">
             <Art name="kon-again" decorative />
-            <p className="pitfalls__intro">
-              Les erreurs qui reviennent. Une faute isolée ne compte pas. Kon les a notées pour qu'on les travaille
-              ensemble.
-            </p>
+            <p className="pitfalls__intro">{t('pitfalls.intro')}</p>
           </div>
 
           {confusions.length > 0 && (
             <section className="pitfalls__section" aria-labelledby="confusions-title">
               <h2 id="confusions-title" className="pitfalls__section-title">
-                Mots que tu confonds
+                {t('pitfalls.confusions')}
               </h2>
               <ul className="pitfalls__list">
                 {confusions.map((entry) => (
@@ -201,7 +202,7 @@ export default function Pitfalls() {
           {repeated.length > 0 && (
             <section className="pitfalls__section" aria-labelledby="repeated-title">
               <h2 id="repeated-title" className="pitfalls__section-title">
-                Lectures qui résistent
+                {t('pitfalls.repeated')}
               </h2>
               <ul className="pitfalls__list">
                 {repeated.map((entry) => (
@@ -212,7 +213,7 @@ export default function Pitfalls() {
           )}
 
           <Button variant="primary" size="lg" block onClick={reviewNow} disabled={busy}>
-            Réviser ces mots maintenant
+            {t('pitfalls.reviewNow')}
           </Button>
         </>
       )}

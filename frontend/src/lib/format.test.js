@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { count, formatInterval } from './format.js'
+import { setLanguage } from '../i18n/index.js'
+import { formatInterval } from './format.js'
 
 describe('formatInterval', () => {
   it('shows minutes under an hour', () => {
@@ -44,10 +45,13 @@ describe('formatInterval', () => {
   })
 })
 
-describe('count', () => {
-  it('uses the singular for 0 and 1, the plural above', () => {
-    expect(count(0, 'révision', 'révisions')).toBe('0 révision')
-    expect(count(1, 'nouveau mot', 'nouveaux mots')).toBe('1 nouveau mot')
-    expect(count(12, 'nouveau mot', 'nouveaux mots')).toBe('12 nouveaux mots')
+describe('formatInterval in English', () => {
+  it('uses English units and plurals', () => {
+    setLanguage('en')
+    expect(formatInterval(600)).toBe('10 min')
+    expect(formatInterval(86400)).toBe('1 day')
+    expect(formatInterval(2 * 86400)).toBe('2 days')
+    expect(formatInterval(90 * 86400)).toBe('3 months')
+    expect(formatInterval(2 * 365 * 86400)).toBe('2 years')
   })
 })

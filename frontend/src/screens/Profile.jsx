@@ -7,8 +7,9 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Seal from '../components/Seal.jsx'
 import { backgroundScene, bandanaHex, groupAchievements, lockedChoices, profileBody, profileSaveError, sceneCrop, unlockedFirst } from '../lib/avatar.js'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
-import { frenchDate } from '../lib/stats.js'
+import { setLanguage, useLanguage, useT } from '../i18n/index.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
+import { formatDay } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { dayKey } from '../lib/universe.js'
 import './Profile.css'
@@ -40,6 +41,7 @@ function draftOf(profile) {
 const sameDraft = (a, b) => JSON.stringify(profileBody(a)) === JSON.stringify(profileBody(b))
 
 function Tile({ selected, entry, onPick, children, wide = false }) {
+  const t = useT()
   const locked = entry && !entry.unlocked
   return (
     <li className="tiles__item" role="none">
@@ -59,28 +61,25 @@ function Tile({ selected, entry, onPick, children, wide = false }) {
             </span>
           )}
         </span>
-        <span className="tile__label">{entry ? entry.label_fr : 'Aucun'}</span>
-        {locked && <span className="tile__unlock">Débloqué par : {entry.unlock_title_fr}</span>}
+        <span className="tile__label">{entry ? entry.label_fr : t('profile.none')}</span>
+        {locked && (
+          <span className="tile__unlock">
+            <span className="visually-hidden">{t('profile.unlockedByPrefix')} </span>
+            {entry.unlock_title_fr}
+          </span>
+        )}
       </button>
     </li>
   )
 }
 
 function Picker({ id, title, children }) {
-  const row = useRef(null)
-  // The chosen tile is in view when the page opens, without scrolling the page itself.
-  useEffect(() => {
-    const el = row.current
-    const on = el?.querySelector('.tile--on')
-    if (!el || !on) return
-    const item = on.parentElement
-    if (item.offsetLeft + item.offsetWidth > el.clientWidth) el.scrollLeft = item.offsetLeft - el.clientWidth / 2 + item.offsetWidth / 2
-  }, [])
-  // Arrow keys move the choice along the row, like any radio group.
+  const grid = useRef(null)
+  // Arrow keys move the choice through the grid in reading order, like any radio group.
   const onKeyDown = (event) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
     if (!step) return
-    const radios = [...row.current.querySelectorAll('[role="radio"]')]
+    const radios = [...grid.current.querySelectorAll('[role="radio"]')]
     const at = radios.indexOf(document.activeElement)
     if (at === -1) return
     event.preventDefault()
@@ -94,7 +93,7 @@ function Picker({ id, title, children }) {
       <h3 id={`picker-${id}`} className="picker__title">
         {title}
       </h3>
-      <ul className="tiles" ref={row} role="radiogroup" aria-labelledby={`picker-${id}`} onKeyDown={onKeyDown}>
+      <ul className="tiles" ref={grid} role="radiogroup" aria-labelledby={`picker-${id}`} onKeyDown={onKeyDown}>
         {children}
       </ul>
     </section>
@@ -102,27 +101,29 @@ function Picker({ id, title, children }) {
 }
 
 function SealDetail({ achievement }) {
-  const date = achievement.unlocked_at ? frenchDate(dayKey(new Date(achievement.unlocked_at))) : null
+  const t = useT()
+  const date = achievement.unlocked_at ? formatDay(dayKey(new Date(achievement.unlocked_at))) : null
   return (
     <div className="seal-detail" aria-live="polite">
       <p className="seal-detail__title">{achievement.title_fr}</p>
       <p>{achievement.description_fr}</p>
-      <p className="seal-detail__meta">{date ? `Obtenu le ${date}` : 'Pas encore obtenu'}</p>
+      <p className="seal-detail__meta">{date ? t('profile.earnedOn', { date }) : t('profile.notEarned')}</p>
       {achievement.unlocks?.length > 0 && (
-        <p className="seal-detail__meta">Débloque : {achievement.unlocks.map((u) => u.label_fr).join(', ')}</p>
+        <p className="seal-detail__meta">{t('profile.unlocks', { list: achievement.unlocks.map((u) => u.label_fr).join(', ') })}</p>
       )}
     </div>
   )
 }
 
 function Achievements({ list }) {
+  const t = useT()
   const [open, setOpen] = useState(null)
   const groups = useMemo(() => groupAchievements(list), [list])
   const got = list.filter((a) => a.unlocked_at).length
   return (
     <section className="card achievements" aria-labelledby="achievements-title">
       <h2 id="achievements-title" className="achievements__title">
-        <span lang="ja">判子</span> <span className="achievements__title-fr">Tes succès</span>
+        <span lang="ja">判子</span> <span className="achievements__title-fr">{t('achievements.title')}</span>
         <span className="achievements__count">
           {got} / {list.length}
         </span>
@@ -143,7 +144,7 @@ function Achievements({ list }) {
                   >
                     <Seal kanji={a.kanji} locked={!a.unlocked_at} />
                     <span className="achievement__title">{a.title_fr}</span>
-                    <span className="visually-hidden">{a.unlocked_at ? ', obtenu' : ', pas encore obtenu'}</span>
+                    <span className="visually-hidden">{t(a.unlocked_at ? 'achievements.earned' : 'achievements.notEarned')}</span>
                   </button>
                 </li>
               ))}
@@ -156,7 +157,44 @@ function Achievements({ list }) {
   )
 }
 
+const LANGUAGE_CHOICES = [
+  { value: null, label: 'profile.languageDevice' },
+  { value: 'fr', label: 'profile.languageFr', lang: 'fr' },
+  { value: 'en', label: 'profile.languageEn', lang: 'en' },
+]
+
+// "Langue / Language": applied at once, saved with the profile (null: the device's language).
+function LanguagePicker({ setting, onPick, busy }) {
+  const t = useT()
+  return (
+    <section className="card profile__language" aria-labelledby="language-title">
+      <h2 id="language-title" className="picker__title">
+        {t('profile.language')}
+      </h2>
+      <div className="language-choice" role="radiogroup" aria-labelledby="language-title">
+        {LANGUAGE_CHOICES.map((c) => (
+          <button
+            key={c.label}
+            type="button"
+            role="radio"
+            lang={c.lang}
+            aria-checked={setting === c.value}
+            className={`language-choice__btn${setting === c.value ? ' language-choice__btn--on' : ''}`}
+            onClick={() => onPick(c.value)}
+            disabled={busy}
+          >
+            {t(c.label)}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function Profile() {
+  const t = useT()
+  const { setting: languageSetting } = useLanguage()
+  const [languageBusy, setLanguageBusy] = useState(false)
   const [profile, setProfile] = useState(null)
   const [achievements, setAchievements] = useState(null)
   const [draft, setDraft] = useState(null)
@@ -201,11 +239,32 @@ export default function Profile() {
       setProfile(saved)
       setDraft(draftOf(saved))
       setBanner('')
-      setStatus("C'est enregistré.")
+      setStatus(t('profile.saved'))
     } catch (error) {
       setBanner(error?.status === 422 ? profileSaveError(error.detail) : errorMessage(error))
     } finally {
       setBusy(false)
+    }
+  }
+
+  // The language changes at once; the profile keeps the choice, and its labels come back in it.
+  const pickLanguage = async (value) => {
+    if (value === languageSetting || !profile) return
+    const previous = languageSetting
+    setLanguage(value)
+    setLanguageBusy(true)
+    try {
+      const saved = await saveProfile({ ...profileBody(draftOf(profile)), language: value })
+      setProfile(saved)
+      setBanner('')
+      loadAchievements()
+        .then(setAchievements)
+        .catch(() => {})
+    } catch (error) {
+      setLanguage(previous) // the server kept the old choice: stay consistent with it
+      setBanner(errorMessage(error))
+    } finally {
+      setLanguageBusy(false)
     }
   }
 
@@ -215,26 +274,26 @@ export default function Profile() {
   return (
     <main className="profile">
       <header className="profile__head">
-        <a href="#/" className="profile__back" aria-label="Retour à l'accueil">
+        <a href="#/" className="profile__back" aria-label={t('common.backHome')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="profile__title">
           <span lang="ja" className="profile__title-jp" aria-hidden="true">
             名札
           </span>
-          <h1 className="profile__title-fr">Ton profil</h1>
+          <h1 className="profile__title-fr">{t('profile.title')}</h1>
         </div>
       </header>
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : banner && !profile ? (
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-              Réessayer
+              {t('common.retry')}
             </Button>
           ) : null
         }
@@ -242,11 +301,11 @@ export default function Profile() {
         {banner}
       </Banner>
 
-      {!profile && !banner && <p className="muted">On ouvre ton armoire…</p>}
+      {!profile && !banner && <p className="muted">{t('profile.loading')}</p>}
 
       {profile && draft && (
         <form className="profile__form" onSubmit={save}>
-          <section className="profile__hero" aria-label="Ton avatar">
+          <section className="profile__hero" aria-label={t('profile.avatar')}>
             <Avatar
               size={160}
               character={draft.character}
@@ -255,17 +314,17 @@ export default function Profile() {
               accessory={draft.accessory}
               background={draft.background}
               now={now}
-              label={`Ton avatar : ${catalog.characters.find((c) => c.id === draft.character)?.label_fr ?? draft.character}`}
+              label={t('profile.avatarLabel', { name: catalog.characters.find((c) => c.id === draft.character)?.label_fr ?? draft.character })}
             />
             <p className="profile__name">{publicName}</p>
             {locked.length > 0 && (
               <div className="profile__preview" role="status">
                 <p className="profile__preview-title">
-                  <Icon name="lock" size={16} /> Pas encore débloqué
+                  <Icon name="lock" size={16} /> {t('profile.notUnlocked')}
                 </p>
                 {locked.map((c) => (
                   <p key={c.kind}>
-                    {c.label_fr} · Débloqué par : {c.unlock_title_fr}
+                    {t('profile.lockedLine', { label: c.label_fr, title: c.unlock_title_fr })}
                   </p>
                 ))}
               </div>
@@ -274,7 +333,7 @@ export default function Profile() {
 
           <section className="card profile__card">
             <label className="profile__field">
-              <span className="profile__label">Ton nom dans le village</span>
+              <span className="profile__label">{t('profile.nameLabel')}</span>
               <input
                 className="profile__input"
                 type="text"
@@ -287,10 +346,10 @@ export default function Profile() {
                   setDraft((d) => ({ ...d, nickname: e.target.value }))
                 }}
               />
-              <span className="profile__hint">Vide : ton nom de compte, {profile.display_name}.</span>
+              <span className="profile__hint">{t('profile.nameHint', { name: profile.display_name })}</span>
             </label>
 
-            <Picker id="character" title="Personnage">
+            <Picker id="character" title={t('profile.character')}>
               {unlockedFirst(catalog.characters).map((c) => (
                 <Tile key={c.id} entry={c} selected={draft.character === c.id} onPick={() => pick('character', c.id)}>
                   <span className="tile__character" style={{ '--bandana': hex }}>
@@ -300,7 +359,7 @@ export default function Profile() {
               ))}
             </Picker>
 
-            <Picker id="bandana" title="Foulard">
+            <Picker id="bandana" title={t('profile.bandana')}>
               {unlockedFirst(catalog.bandanas).map((b) => (
                 <Tile key={b.id} entry={b} selected={draft.bandana === b.id} onPick={() => pick('bandana', b.id)}>
                   <span className="tile__swatch" style={{ background: bandanaHex(b.id, catalog.bandanas) }} />
@@ -308,7 +367,7 @@ export default function Profile() {
               ))}
             </Picker>
 
-            <Picker id="accessory" title="Accessoire">
+            <Picker id="accessory" title={t('profile.accessory')}>
               <Tile selected={draft.accessory === null} onPick={() => pick('accessory', null)}>
                 <span className="tile__none" />
               </Tile>
@@ -319,7 +378,7 @@ export default function Profile() {
               ))}
             </Picker>
 
-            <Picker id="background" title="Décor">
+            <Picker id="background" title={t('profile.background')}>
               {unlockedFirst(catalog.backgrounds).map((b) => (
                 <Tile key={b.id} entry={b} selected={draft.background === b.id} onPick={() => pick('background', b.id)}>
                   <ArtImg name={backgroundScene(b.id, now)} viewBox={sceneCrop(backgroundScene(b.id, now))} className="tile__scene" />
@@ -327,23 +386,25 @@ export default function Profile() {
               ))}
             </Picker>
 
-            <div className="profile__save">
+            <div className={`profile__save${changed || locked.length > 0 ? ' profile__save--pending' : ''}`}>
               <Button type="submit" variant="primary" block disabled={busy || locked.length > 0 || !changed}>
-                {busy ? 'On enregistre…' : 'Enregistrer'}
+                {t(busy ? 'profile.saving' : 'profile.save')}
               </Button>
               <p className="profile__status" aria-live="polite">
-                {locked.length > 0 ? 'Choisis ce qui est débloqué pour enregistrer.' : status}
+                {locked.length > 0 ? t('profile.pickUnlocked') : status}
               </p>
             </div>
           </section>
         </form>
       )}
 
+      {profile && <LanguagePicker setting={languageSetting} onPick={pickLanguage} busy={languageBusy} />}
+
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
 
       {/* Required by the voice's terms (VOICEVOX) */}
       <p className="profile__credit">
-        Voix : VOICEVOX:<span lang="ja">四国めたん</span>
+        {t('common.voice')} VOICEVOX:<span lang="ja">四国めたん</span>
       </p>
     </main>
   )

@@ -1,12 +1,15 @@
-export const OFFLINE = 'Pas de connexion. Réessaie dans un moment.'
-export const OFFLINE_REVIEW = "Pas de connexion, ta réponse n'est pas enregistrée"
-export const SESSION_EXPIRED = 'Connexion expirée, recharge la page'
-export const GENERIC = 'Un souci du côté du serveur. Réessaie dans un moment.'
+import { t } from '../i18n/index.js'
 
-// Short French message for an ApiError (status 0 = offline).
-export function errorMessage(error, offlineText = OFFLINE) {
+// Messages in the current language, read when needed (the language can change at any time).
+export const offline = () => t('errors.offline')
+export const offlineReview = () => t('errors.offlineReview')
+export const sessionExpired = () => t('errors.sessionExpired')
+export const generic = () => t('errors.generic')
+
+// Short message for an ApiError (status 0 = offline).
+export function errorMessage(error, offlineText = offline()) {
   const status = error?.status
   if (status === 0) return offlineText
-  if (status === 401) return SESSION_EXPIRED
-  return GENERIC
+  if (status === 401) return sessionExpired()
+  return generic()
 }
