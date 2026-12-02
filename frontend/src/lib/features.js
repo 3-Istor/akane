@@ -3,6 +3,8 @@
 // feature's hanko seal. `source` backs the "why" sentence and comes only from
 // docs/research/2026-12-02-idees-hors-norme.md; null when that research holds none for it.
 // `demo`: the try-it-here panel (components/labo), none touches the real reviews.
+// `flag`: the feature has its per-learner switch even before it is tested (the ear dojo, whose
+// status depends on its audio: 'test' once /audio/dojo/index.json exists, 'soon' until then).
 
 export const STATUSES = ['live', 'test', 'soon']
 
@@ -25,7 +27,15 @@ const S = {
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
-const f = (id, status, icon, { href = null, demo = null, source = null } = {}) => ({ id, status, icon, href, demo, source })
+const f = (id, status, icon, { href = null, demo = null, source = null, flag = false } = {}) => ({
+  id,
+  status,
+  icon,
+  href,
+  demo,
+  source,
+  flag,
+})
 
 export const FEATURES = [
   // In place
@@ -45,7 +55,7 @@ export const FEATURES = [
   f('furigana_fade', 'soon', '消', { source: S.satori }),
   f('story_quiz', 'soon', '問'),
   f('mystery', 'soon', '謎', { source: S.gruber }),
-  f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
+  f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('kon_learns', 'soon', '教', { source: S.chase }),
   f('vigil', 'soon', '夜', { source: S.mazza }),
   f('jlpt', 'soon', '試'),
@@ -55,7 +65,12 @@ export const FEATURES = [
 ]
 
 // Features being tested carry a per-learner switch (users.flags), on by default.
-export const FLAG_FEATURES = FEATURES.filter((x) => x.status === 'test').map((x) => x.id)
+export const FLAG_FEATURES = FEATURES.filter((x) => x.status === 'test' || x.flag).map((x) => x.id)
+
+// The catalogue as the Labo shows it: the ear dojo moves to 'test' once its voices are there.
+export function withDojoAudio(list = FEATURES, ready = false) {
+  return list.map((x) => (x.id === 'ear_dojo' ? { ...x, status: ready ? 'test' : 'soon' } : x))
+}
 
 export const TEXT_FIELDS = ['name', 'what', 'why', 'where']
 export const textKey = (id, field) => `lab.${id}.${field}`

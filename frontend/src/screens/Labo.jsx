@@ -7,18 +7,20 @@ import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
+import DojoDemo from '../components/labo/DojoDemo.jsx'
 import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
 import { useT } from '../i18n/index.js'
-import { featuresByStatus, textKey } from '../lib/features.js'
+import { featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
+import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
 import { track } from '../lib/track.js'
 import { daypart, sceneName, season } from '../lib/universe.js'
 import '../components/labo/Demos.css'
 import './Labo.css'
 
-const DEMOS = { kana: KanaDemo, audio: AudioDemo, golden: GoldenDemo, hint: HintDemo }
+const DEMOS = { kana: KanaDemo, audio: AudioDemo, golden: GoldenDemo, hint: HintDemo, dojo: DojoDemo }
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.
 const CROP = '150 250 960 540'
@@ -190,6 +192,8 @@ export default function Labo() {
   const [flags, setFlags] = useState(() => flagsOf(null))
   const [flagState, setFlagState] = useState({}) // id -> {busy, failed}
   const [votes, setVotes] = useState(readVotes)
+  // The ear dojo is tested once its voices exist (/audio/dojo/index.json); until then it stays "soon".
+  const [dojoReady, setDojoReady] = useState(false)
   const tried = useRef(new Set())
   const opened = useRef(new Set())
 
@@ -203,6 +207,7 @@ export default function Labo() {
         setFlags(flagsOf(data))
       })
       .catch(() => {}) // Without /api/me the switches stay on and there is no admin section.
+    loadIndex().then((index) => !ignore && setDojoReady(index !== null))
     return () => {
       ignore = true
     }
@@ -243,7 +248,7 @@ export default function Labo() {
     }
   }
 
-  const groups = featuresByStatus()
+  const groups = featuresByStatus(withDojoAudio(undefined, dojoReady))
   return (
     <main className="labo">
       <Hero counts={groups.map((g) => ({ status: g.status, n: g.items.length }))} />

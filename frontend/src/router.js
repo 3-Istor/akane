@@ -10,6 +10,7 @@ const ROUTES = [
   { name: 'pitfalls', pattern: /^\/pieges$/ },
   { name: 'profile', pattern: /^\/profil$/ },
   { name: 'labo', pattern: /^\/labo$/ },
+  { name: 'dojo', pattern: /^\/dojo$/ },
 ]
 
 const notFound = () => ({ name: 'notFound', params: {} })

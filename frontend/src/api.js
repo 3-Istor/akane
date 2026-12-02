@@ -145,3 +145,17 @@ export const postEvents = (events, { keepalive = false } = {}) => request('POST'
 // {days, users: [{id, name, active_days, reviews, retention: number|null, retained_words, events: {"name[:feature]": n}}],
 //  votes: {feature: {like, bof}}}
 export const getAdminUsage = (days = 30) => request('GET', `/admin/usage?days=${encodeURIComponent(days)}`)
+
+// Ear dojo. -> {contrasts: string[], words: [{slug, jp, reading, meaning, accent: number|null, audio_slug: string|null}],
+// pairs: [{id, contrast, words: string[]}]} (meaning in the language of the request)
+export const getDojo = () => request('GET', '/dojo')
+
+// -> {week_start, contrasts: [{contrast, week: {trials, correct}, last_week, total}], weeks: [{week_start, trials, correct}]}
+export const getDojoProgress = () => request('GET', '/dojo/progress')
+
+// trials: [{pair_id, kind: 'pick'|'odd', voice: string|null, target, answer}]; the server judges them.
+// -> same shape as getDojoProgress; 403 when the ear_dojo switch is off
+export const postDojoRound = (trials) =>
+  request('POST', '/dojo/rounds', {
+    trials: trials.map(({ pair_id, kind, voice, target, answer }) => ({ pair_id, kind, voice, target, answer })),
+  })

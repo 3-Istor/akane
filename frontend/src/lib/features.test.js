@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import en from '../i18n/en.js'
 import fr from '../i18n/fr.js'
-import { FEATURES, FLAG_FEATURES, featuresByStatus, STATUSES, TEXT_FIELDS, textKey } from './features.js'
+import { FEATURES, FLAG_FEATURES, featuresByStatus, STATUSES, TEXT_FIELDS, textKey, withDojoAudio } from './features.js'
 
-const DEMOS = ['kana', 'audio', 'golden', 'hint']
+const DEMOS = ['kana', 'audio', 'golden', 'hint', 'dojo']
 
 describe('FEATURES', () => {
   it('have unique ids the event API accepts', () => {
@@ -30,7 +30,7 @@ describe('FEATURES', () => {
     expect(of('soon')).toEqual(
       expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'village', 'night_ai']),
     )
-    expect(FLAG_FEATURES).toEqual(['golden', 'hint'])
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'ear_dojo'])
   })
 
   it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
@@ -52,5 +52,13 @@ describe('FEATURES', () => {
     const groups = featuresByStatus()
     expect(groups.map((g) => g.status)).toEqual(['live', 'test', 'soon'])
     expect(groups.reduce((n, g) => n + g.items.length, 0)).toBe(FEATURES.length)
+  })
+
+  it('move the ear dojo to the tested features only once its voices are there', () => {
+    const of = (list, status) => list.filter((x) => x.status === status).map((x) => x.id)
+    expect(of(withDojoAudio(FEATURES, false), 'soon')).toContain('ear_dojo')
+    expect(of(withDojoAudio(FEATURES, true), 'test')).toEqual(['golden', 'hint', 'ear_dojo'])
+    expect(withDojoAudio(FEATURES, true).length).toBe(FEATURES.length)
+    expect(FEATURES.find((x) => x.id === 'ear_dojo')).toMatchObject({ href: '#/dojo', demo: 'dojo', flag: true })
   })
 })

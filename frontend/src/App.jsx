@@ -6,6 +6,7 @@ import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
 import { track } from './lib/track.js'
 import { useRoute } from './router.js'
+import Dojo from './screens/Dojo.jsx'
 import Home from './screens/Home.jsx'
 import Labo from './screens/Labo.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
@@ -40,6 +41,7 @@ function Screen({ name, params }) {
   if (name === 'pitfalls') return <Pitfalls />
   if (name === 'profile') return <Profile />
   if (name === 'labo') return <Labo />
+  if (name === 'dojo') return <Dojo />
   return <NotFound />
 }
 
