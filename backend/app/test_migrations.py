@@ -301,4 +301,30 @@ def test_kon_vigil_survival_migration_adds_two_tables_and_downgrades(tmp_path, m
     assert applied_revision(db_path) == "0013"
 
     upgrade_to_head(db_path, monkeypatch)
-    assert applied_revision(db_path) == head_revision() == "0014"
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_night_loop_migration_adds_ai_plan_and_night_plans_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        # A user written by the previous release, which knows nothing of ai_plan.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0016")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "night_plans" in tables
+        assert c.execute("SELECT ai_plan FROM users WHERE id = 1").fetchone()[0] == 0
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (2, 't', 'C', 8, 0, '2026-12-01')")  # the previous release still inserts users
+        assert c.execute("SELECT ai_plan FROM users WHERE id = 2").fetchone()[0] == 0
+
+    downgrade_to(db_path, monkeypatch, "0014")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        columns = {r[1] for r in c.execute("PRAGMA table_info(users)")}
+    assert "night_plans" not in tables and "ai_plan" not in columns
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

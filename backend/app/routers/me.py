@@ -18,6 +18,7 @@ def _me(user: User) -> MeOut:
         placement_done=user.placement_done,
         language=user.language,
         is_admin=events.is_admin(user),
+        ai_plan=bool(user.ai_plan),
         flags=events.flags_of(user),
     )
 

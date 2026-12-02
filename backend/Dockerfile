@@ -22,4 +22,7 @@ USER 1000:1000
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# The API on 8000 and, with MCP_ENABLED, the night loop MCP server on 8001 (app/serve.py).
+EXPOSE 8001
+
+CMD ["python", "-m", "app.serve"]

@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 
+from sqlalchemy import false as sa_false
 from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -23,6 +24,9 @@ class User(Base):
     language: Mapped[str | None] = mapped_column(String(2), default=None)
     # Per-user test switches (Labo), e.g. {"golden": false}; missing keys mean the default.
     flags: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # La boucle de nuit: an admin chose this learner for a plan prepared at night (the learner can
+    # still opt out with the Labo flag night_plan).
+    ai_plan: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -357,3 +361,27 @@ class ExpeditionLog(Base):
     words: Mapped[list] = mapped_column(JSON, default=list)
     note: Mapped[str] = mapped_column(String(200), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class NightPlan(Base):
+    """La boucle de nuit: the session the night agent prepared for one learner and one Paris day.
+    Written only through the MCP tool save_plan, validated (services/night.py); one per learner and day."""
+
+    __tablename__ = "night_plans"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_night_plans_user_id_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    focus_item_ids: Mapped[list] = mapped_column(JSON, default=list)
+    story_slug: Mapped[str | None] = mapped_column(String(255), default=None)
+    blocks: Mapped[list] = mapped_column(JSON, default=list)
+    message_fr: Mapped[str] = mapped_column(String(300))
+    message_en: Mapped[str] = mapped_column(String(300))
+    rationale: Mapped[str] = mapped_column(String(220), default="")
+    # Estimated tokens of the run for this learner (digest + plan + a fixed share), for the admin.
+    est_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    # When the learner first started a session on the plan's day (followed or not, for the next night).
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)

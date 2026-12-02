@@ -14,6 +14,15 @@ class Settings(BaseSettings):
     # Comma-separated user ids who can read the usage dashboard; empty: nobody.
     admin_user_ids: str = ""
     oidc_issuer: str = "https://auth.3istor.com/realms/akane"
+    # La boucle de nuit: the MCP server the platform's agent gateway calls (port 8001, never behind
+    # the public nginx). Its callers carry tokens of the platform realm, not of the app's realm.
+    mcp_enabled: bool = False
+    mcp_port: int = 8001
+    mcp_issuer: str = "https://auth.3istor.com/realms/3istor"
+    mcp_project: str = "akane"
+    # The `azp` (Keycloak client) of the night agent, the only caller allowed to write a plan.
+    # Empty: no plan can be written.
+    mcp_write_azp: str = ""
 
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), env_file_encoding="utf-8")
 

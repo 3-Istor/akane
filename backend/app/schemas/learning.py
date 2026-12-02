@@ -14,6 +14,8 @@ class MeOut(BaseModel):
     placement_done: bool
     language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
     is_admin: bool = False
+    # La boucle de nuit: an admin chose this learner for a plan prepared at night (flag night_plan opts out).
+    ai_plan: bool = False
     flags: dict[str, bool] = Field(default_factory=lambda: dict(FLAGS))
 
 

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, reading_aids, srs, vigil
+from app.services import achievements, answers, days, night, reading_aids, srs, vigil
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
@@ -113,10 +113,21 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     if not quota:
         return []
     has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
-    items = db.scalars(
-        # Words of a themed pack (kind "pack") come only when the learner adds them.
-        select(Item).where(Item.id.not_in(has_card), Item.kind == "word").order_by(Item.freq_rank).limit(quota)
-    ).all()
+    # La boucle de nuit: new words the night plan put in focus come first, within the same quota.
+    focus = night.focus_ids(db, user, now)
+    first = db.scalars(
+        select(Item).where(Item.id.in_(focus), Item.id.not_in(has_card), Item.kind == "word")
+    ).all() if focus else []
+    first = sorted(first, key=lambda i: focus.index(i.id))[:quota]
+    items = list(first)
+    if quota > len(first):
+        items += db.scalars(
+            # Words of a themed pack (kind "pack") come only when the learner adds them.
+            select(Item)
+            .where(Item.id.not_in(has_card), Item.id.not_in([i.id for i in first]), Item.kind == "word")
+            .order_by(Item.freq_rank)
+            .limit(quota - len(first))
+        ).all()
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
 
 
@@ -163,8 +174,8 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
 
 
 def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
-    # La veillée (Labo): last night's vigil words come first in the morning.
-    return vigil.morning_first(db, user, now, _due_cards(db, user, now, lang))
+    # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
+    return night.focus_first(db, user, now, vigil.morning_first(db, user, now, _due_cards(db, user, now, lang)))
 
 
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
@@ -177,6 +188,7 @@ def start_session_without_new(db: Session, user: User, now: datetime, lang: str 
 
 
 def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
+    night.mark_started(db, user, now)
     due = _ordered_due(db, user, now, lang)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)

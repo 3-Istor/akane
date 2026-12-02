@@ -7,7 +7,7 @@ from app.database import check_database_connection, is_database_enabled
 from app.routers import (
     admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
 )
-from app.routers import kon, survival, vigil
+from app.routers import kon, night, survival, vigil
 
 telemetry.configure_logging()
 
@@ -38,6 +38,7 @@ app.include_router(village.router)
 app.include_router(kon.router)
 app.include_router(vigil.router)
 app.include_router(survival.router)
+app.include_router(night.router)
 
 
 @app.get("/")

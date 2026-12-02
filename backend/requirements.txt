@@ -13,3 +13,4 @@ opentelemetry-instrumentation-httpx==0.66b2
 opentelemetry-instrumentation-psycopg==0.66b2
 fsrs==6.3.4
 PyJWT[crypto]==2.15.1
+mcp==2.3.0
