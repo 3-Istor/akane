@@ -1,0 +1,839 @@
+[
+  {
+    "id": "n4-kr-01",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -1.1,
+    "stem": "駅の 近くに 銀行が あります。",
+    "target": "銀行",
+    "options": [
+      {
+        "t": "ぎんこう",
+        "ok": true
+      },
+      {
+        "t": "きんこう"
+      },
+      {
+        "t": "ぎんごう"
+      },
+      {
+        "t": "ぎんいき"
+      }
+    ],
+    "explanation_fr": "銀行 se lit ぎんこう (la banque) : ぎん pour 銀, こう pour 行.",
+    "explanation_en": "銀行 is read ぎんこう (bank): ぎん for 銀, こう for 行.",
+    "word": "ginkou"
+  },
+  {
+    "id": "n4-kr-02",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.8,
+    "stem": "来月から 会社に 通います。",
+    "target": "通います",
+    "options": [
+      {
+        "t": "かよいます",
+        "ok": true
+      },
+      {
+        "t": "つかいます"
+      },
+      {
+        "t": "かよります"
+      },
+      {
+        "t": "とおいます"
+      }
+    ],
+    "explanation_fr": "通う se lit かよう : aller régulièrement quelque part. 通る (passer) se lit とおる.",
+    "explanation_en": "通う is read かよう: to go somewhere regularly. 通る (to pass) is read とおる.",
+    "word": "kayou"
+  },
+  {
+    "id": "n4-kr-03",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -1.1,
+    "stem": "新しい 料理を 作りました。",
+    "target": "料理",
+    "options": [
+      {
+        "t": "りょうり",
+        "ok": true
+      },
+      {
+        "t": "りょり"
+      },
+      {
+        "t": "りょうりい"
+      },
+      {
+        "t": "りゅうり"
+      }
+    ],
+    "explanation_fr": "料理 se lit りょうり, avec un o long après りょ.",
+    "explanation_en": "料理 is read りょうり, with a long o after りょ.",
+    "word": "ryouri"
+  },
+  {
+    "id": "n4-kr-04",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.8,
+    "stem": "教室で 先生に 質問しました。",
+    "target": "質問",
+    "options": [
+      {
+        "t": "じつもん"
+      },
+      {
+        "t": "しっもん"
+      },
+      {
+        "t": "しつぶん"
+      },
+      {
+        "t": "しつもん",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "質問 se lit しつもん (une question). Ici 問 se lit もん.",
+    "explanation_en": "質問 is read しつもん (a question). Here 問 is read もん.",
+    "word": "shitsumon"
+  },
+  {
+    "id": "n4-kr-05",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.9,
+    "stem": "この 町は 夜に なると とても 暗いです。",
+    "target": "暗い",
+    "options": [
+      {
+        "t": "くらい",
+        "ok": true
+      },
+      {
+        "t": "くろい"
+      },
+      {
+        "t": "ぐらい"
+      },
+      {
+        "t": "あかるい"
+      }
+    ],
+    "explanation_fr": "暗い se lit くらい (sombre). あかるい (明るい) est le contraire, くろい veut dire noir.",
+    "explanation_en": "暗い is read くらい (dark). あかるい (明るい) is the opposite, くろい means black.",
+    "word": "kurai"
+  },
+  {
+    "id": "n4-kr-06",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.9,
+    "stem": "荷物が 重くて 大変です。",
+    "target": "重くて",
+    "options": [
+      {
+        "t": "おもくて",
+        "ok": true
+      },
+      {
+        "t": "おおくて"
+      },
+      {
+        "t": "かるくて"
+      },
+      {
+        "t": "じゅうくて"
+      }
+    ],
+    "explanation_fr": "重い se lit おもい (lourd). じゅう est la lecture des composés comme 体重.",
+    "explanation_en": "重い is read おもい (heavy). じゅう is used in compounds such as 体重.",
+    "word": "omoi"
+  },
+  {
+    "id": "n4-kr-07",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -1.0,
+    "stem": "来週 試験が あります。",
+    "target": "試験",
+    "options": [
+      {
+        "t": "しけい"
+      },
+      {
+        "t": "しけん",
+        "ok": true
+      },
+      {
+        "t": "じけん"
+      },
+      {
+        "t": "しげん"
+      }
+    ],
+    "explanation_fr": "試験 se lit しけん (un examen). じけん (事件) est un incident.",
+    "explanation_en": "試験 is read しけん (an exam). じけん (事件) is an incident.",
+    "word": "shiken"
+  },
+  {
+    "id": "n4-kr-08",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -1.1,
+    "stem": "旅行の 写真を 見せて ください。",
+    "target": "写真",
+    "options": [
+      {
+        "t": "しゃっしん"
+      },
+      {
+        "t": "しゃじん"
+      },
+      {
+        "t": "しゃしん",
+        "ok": true
+      },
+      {
+        "t": "しゃしい"
+      }
+    ],
+    "explanation_fr": "写真 se lit しゃしん (une photo), sans son voisé.",
+    "explanation_en": "写真 is read しゃしん (photo), with no voiced sound.",
+    "word": "shashin"
+  },
+  {
+    "id": "n4-kr-09",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.6,
+    "stem": "急に 雨が 降って きました。",
+    "target": "急に",
+    "options": [
+      {
+        "t": "きょうに"
+      },
+      {
+        "t": "きゅうに",
+        "ok": true
+      },
+      {
+        "t": "きゅに"
+      },
+      {
+        "t": "いそぎに"
+      }
+    ],
+    "explanation_fr": "急に se lit きゅうに (soudain). 急ぐ (se dépêcher) se lit いそぐ, mais pas ici.",
+    "explanation_en": "急に is read きゅうに (suddenly). 急ぐ (to hurry) is read いそぐ, but not here."
+  },
+  {
+    "id": "n4-kr-10",
+    "level": "N4",
+    "type": "kanji_reading",
+    "b": -0.8,
+    "stem": "弟は 病院で 働いて います。",
+    "target": "病院",
+    "options": [
+      {
+        "t": "へいいん"
+      },
+      {
+        "t": "びょういん",
+        "ok": true
+      },
+      {
+        "t": "びょうき"
+      },
+      {
+        "t": "びよういん"
+      }
+    ],
+    "explanation_fr": "病院 se lit びょういん (l'hôpital). びよういん (美容院) est le salon de coiffure : attention au ょ.",
+    "explanation_en": "病院 is read びょういん (hospital). びよういん (美容院) is a hair salon: mind the small ょ.",
+    "word": "byouin"
+  },
+  {
+    "id": "n4-or-01",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.8,
+    "stem": "この へやは せまいので、ひろい へやに ひっこしたいです。",
+    "target": "ひろい",
+    "options": [
+      {
+        "t": "庄い"
+      },
+      {
+        "t": "広い",
+        "ok": true
+      },
+      {
+        "t": "応い"
+      },
+      {
+        "t": "床い"
+      }
+    ],
+    "explanation_fr": "ひろい (vaste) s'écrit 広い. Les autres caractères ont le même toit 广.",
+    "explanation_en": "ひろい (wide) is written 広い. The other characters share the same roof 广.",
+    "word": "hiroi"
+  },
+  {
+    "id": "n4-or-02",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.6,
+    "stem": "しゅくだいを わすれて しまいました。",
+    "target": "わすれて",
+    "options": [
+      {
+        "t": "志れて"
+      },
+      {
+        "t": "忌れて"
+      },
+      {
+        "t": "忙れて"
+      },
+      {
+        "t": "忘れて",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "わすれる s'écrit 忘れる : 亡 au-dessus du cœur 心. 忙 (occupé) a le cœur à gauche.",
+    "explanation_en": "わすれる is written 忘れる: 亡 above the heart 心. 忙 (busy) has the heart on the left.",
+    "word": "wasureru"
+  },
+  {
+    "id": "n4-or-03",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.6,
+    "stem": "この どうぐは とても べんりです。",
+    "target": "べんり",
+    "options": [
+      {
+        "t": "便科"
+      },
+      {
+        "t": "便利",
+        "ok": true
+      },
+      {
+        "t": "更利"
+      },
+      {
+        "t": "使利"
+      }
+    ],
+    "explanation_fr": "べんり (pratique) s'écrit 便利. 使 (utiliser) ressemble à 便.",
+    "explanation_en": "べんり (handy) is written 便利. 使 (to use) looks like 便.",
+    "word": "benri"
+  },
+  {
+    "id": "n4-or-04",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.9,
+    "stem": "えきで ともだちを まちました。",
+    "target": "まちました",
+    "options": [
+      {
+        "t": "待ちました",
+        "ok": true
+      },
+      {
+        "t": "侍ちました"
+      },
+      {
+        "t": "持ちました"
+      },
+      {
+        "t": "特ちました"
+      }
+    ],
+    "explanation_fr": "まつ (attendre) s'écrit 待つ, avec la clé du chemin 彳. 持つ (tenir) a la main 扌.",
+    "explanation_en": "まつ (to wait) is written 待つ, with the road radical 彳. 持つ (to hold) has the hand 扌.",
+    "word": "matsu"
+  },
+  {
+    "id": "n4-or-05",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.3,
+    "stem": "かいぎの しりょうを いんさつして ください。",
+    "target": "いんさつ",
+    "options": [
+      {
+        "t": "印刷",
+        "ok": true
+      },
+      {
+        "t": "卯刷"
+      },
+      {
+        "t": "印副"
+      },
+      {
+        "t": "印刻"
+      }
+    ],
+    "explanation_fr": "いんさつ (imprimer) s'écrit 印刷. 副 et 刻 ont aussi le couteau 刂.",
+    "explanation_en": "いんさつ (to print) is written 印刷. 副 and 刻 also carry the knife 刂.",
+    "word": "insatsu"
+  },
+  {
+    "id": "n4-or-06",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.9,
+    "stem": "ふゆは さむいので、あたたかい ふくを きます。",
+    "target": "ふく",
+    "options": [
+      {
+        "t": "服",
+        "ok": true
+      },
+      {
+        "t": "腹"
+      },
+      {
+        "t": "福"
+      },
+      {
+        "t": "復"
+      }
+    ],
+    "explanation_fr": "ふく (les vêtements) s'écrit 服. 腹 (le ventre) et 福 (la chance) se lisent aussi ふく.",
+    "explanation_en": "ふく (clothes) is written 服. 腹 (belly) and 福 (luck) are also read ふく.",
+    "word": "fuku"
+  },
+  {
+    "id": "n4-or-07",
+    "level": "N4",
+    "type": "orthography",
+    "b": -0.6,
+    "stem": "てがみを おくりました。",
+    "target": "おくりました",
+    "options": [
+      {
+        "t": "遅りました"
+      },
+      {
+        "t": "送りました",
+        "ok": true
+      },
+      {
+        "t": "逆りました"
+      },
+      {
+        "t": "迭りました"
+      }
+    ],
+    "explanation_fr": "おくる (envoyer) s'écrit 送る. 遅 (en retard) et 逆 (inverse) ont la même clé 辶.",
+    "explanation_en": "おくる (to send) is written 送る. 遅 (late) and 逆 (reverse) share the radical 辶.",
+    "word": "okuru"
+  },
+  {
+    "id": "n4-cx-01",
+    "level": "N4",
+    "type": "context",
+    "b": -0.9,
+    "stem": "かぜを ひいたので、きょうは がっこうを （　）。",
+    "options": [
+      {
+        "t": "おわりました"
+      },
+      {
+        "t": "すみました"
+      },
+      {
+        "t": "やめました"
+      },
+      {
+        "t": "やすみました",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Malade, on manque l'école un jour : やすむ. やめる veut dire arrêter pour de bon.",
+    "explanation_en": "When ill, you miss school for a day: やすむ. やめる means to quit for good.",
+    "word": "yasumu"
+  },
+  {
+    "id": "n4-cx-02",
+    "level": "N4",
+    "type": "context",
+    "b": -0.7,
+    "stem": "えきで さいふを （　） しまいました。",
+    "options": [
+      {
+        "t": "おりて"
+      },
+      {
+        "t": "こわれて"
+      },
+      {
+        "t": "おとして",
+        "ok": true
+      },
+      {
+        "t": "おちて"
+      }
+    ],
+    "explanation_fr": "Faire tomber (et perdre) quelque chose : おとす, transitif avec を. おちる n'a pas de を.",
+    "explanation_en": "To drop (and lose) something: おとす, transitive with を. おちる takes no を."
+  },
+  {
+    "id": "n4-cx-03",
+    "level": "N4",
+    "type": "context",
+    "b": -0.9,
+    "stem": "この スープは （　）ので、すこし まって から のみましょう。",
+    "options": [
+      {
+        "t": "あまい"
+      },
+      {
+        "t": "あつい",
+        "ok": true
+      },
+      {
+        "t": "ぬるい"
+      },
+      {
+        "t": "つめたい"
+      }
+    ],
+    "explanation_fr": "On attend avant de boire parce que la soupe est trop chaude : あつい.",
+    "explanation_en": "You wait before drinking because the soup is hot: あつい."
+  },
+  {
+    "id": "n4-cx-04",
+    "level": "N4",
+    "type": "context",
+    "b": -0.4,
+    "stem": "しけんに （　）ように、まいにち べんきょうして います。",
+    "options": [
+      {
+        "t": "わすれる"
+      },
+      {
+        "t": "ごうかくできる",
+        "ok": true
+      },
+      {
+        "t": "らくだいする"
+      },
+      {
+        "t": "ねむる"
+      }
+    ],
+    "explanation_fr": "ように : pour que. On étudie pour réussir l'examen, ごうかくできる.",
+    "explanation_en": "ように: so that. You study so that you can pass the exam, ごうかくできる.",
+    "word": "goukaku"
+  },
+  {
+    "id": "n4-cx-05",
+    "level": "N4",
+    "type": "context",
+    "b": -0.3,
+    "stem": "やくそくの じかんに （　）ので、タクシーで いきました。",
+    "options": [
+      {
+        "t": "おくれそうだった",
+        "ok": true
+      },
+      {
+        "t": "ひまだった"
+      },
+      {
+        "t": "まにあった"
+      },
+      {
+        "t": "はやかった"
+      }
+    ],
+    "explanation_fr": "On prend un taxi parce qu'on risquait d'être en retard : おくれそう.",
+    "explanation_en": "You take a taxi because you were about to be late: おくれそう."
+  },
+  {
+    "id": "n4-cx-06",
+    "level": "N4",
+    "type": "context",
+    "b": -0.5,
+    "stem": "にほんの れきしに （　）が あります。",
+    "options": [
+      {
+        "t": "いけん"
+      },
+      {
+        "t": "きょうみ",
+        "ok": true
+      },
+      {
+        "t": "よてい"
+      },
+      {
+        "t": "しゅみ"
+      }
+    ],
+    "explanation_fr": "〜に きょうみが ある : s'intéresser à. しゅみ (un loisir) ne se construit pas avec に.",
+    "explanation_en": "〜に きょうみが ある: to be interested in. しゅみ (a hobby) does not take に."
+  },
+  {
+    "id": "n4-cx-07",
+    "level": "N4",
+    "type": "context",
+    "b": -0.8,
+    "stem": "この かんじの よみかたを （　）ください。",
+    "options": [
+      {
+        "t": "おそわって"
+      },
+      {
+        "t": "かりて"
+      },
+      {
+        "t": "ならって"
+      },
+      {
+        "t": "おしえて",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Demander à quelqu'un de nous apprendre : おしえて ください. ならう, c'est apprendre soi-même.",
+    "explanation_en": "Asking someone to teach you: おしえて ください. ならう means to learn yourself.",
+    "word": "oshieru"
+  },
+  {
+    "id": "n4-cx-08",
+    "level": "N4",
+    "type": "context",
+    "b": -0.5,
+    "stem": "ドアが （　）います。だれか はいったのでしょうか。",
+    "options": [
+      {
+        "t": "あいて",
+        "ok": true
+      },
+      {
+        "t": "つけて"
+      },
+      {
+        "t": "あけて"
+      },
+      {
+        "t": "ひらけて"
+      }
+    ],
+    "explanation_fr": "État d'une porte : ドアが あいて いる (intransitif avec が). あける demande を.",
+    "explanation_en": "State of a door: ドアが あいて いる (intransitive with が). あける needs を."
+  },
+  {
+    "id": "n4-cx-09",
+    "level": "N4",
+    "type": "context",
+    "b": -0.6,
+    "stem": "かいぎの まえに しりょうを （　）して おいて ください。",
+    "options": [
+      {
+        "t": "そつぎょう"
+      },
+      {
+        "t": "じゅんび",
+        "ok": true
+      },
+      {
+        "t": "よやく"
+      },
+      {
+        "t": "しゅっぱつ"
+      }
+    ],
+    "explanation_fr": "Préparer les documents à l'avance : じゅんびして おく.",
+    "explanation_en": "Preparing the documents ahead: じゅんびして おく."
+  },
+  {
+    "id": "n4-cx-10",
+    "level": "N4",
+    "type": "context",
+    "b": -0.7,
+    "stem": "この みちを まっすぐ いって、つぎの かどを みぎに （　）ください。",
+    "options": [
+      {
+        "t": "まがって",
+        "ok": true
+      },
+      {
+        "t": "とおって"
+      },
+      {
+        "t": "まわって"
+      },
+      {
+        "t": "わたって"
+      }
+    ],
+    "explanation_fr": "Tourner à un coin : かどを まがる. わたる, c'est traverser.",
+    "explanation_en": "Turning at a corner: かどを まがる. わたる means to cross.",
+    "word": "magaru"
+  },
+  {
+    "id": "n4-pa-01",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.5,
+    "stem": "この みせは いつも すいて います。",
+    "target": "すいて います",
+    "options": [
+      {
+        "t": "この みせは いつも ひとが おおいです。"
+      },
+      {
+        "t": "この みせは いつも しまって います。"
+      },
+      {
+        "t": "この みせは いつも ひとが すくないです。",
+        "ok": true
+      },
+      {
+        "t": "この みせは いつも やすいです。"
+      }
+    ],
+    "explanation_fr": "すいて いる (vide, peu fréquenté) : il y a peu de monde. こんで いる est le contraire.",
+    "explanation_en": "すいて いる (not crowded): there are few people. こんで いる is the opposite."
+  },
+  {
+    "id": "n4-pa-02",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.3,
+    "stem": "けさ ちこくしました。",
+    "target": "ちこくしました",
+    "options": [
+      {
+        "t": "けさ ねぼうしませんでした。"
+      },
+      {
+        "t": "けさ じかんに おくれました。",
+        "ok": true
+      },
+      {
+        "t": "けさ やすみました。"
+      },
+      {
+        "t": "けさ はやく つきました。"
+      }
+    ],
+    "explanation_fr": "ちこくする : arriver en retard, じかんに おくれる.",
+    "explanation_en": "ちこくする: to be late, じかんに おくれる."
+  },
+  {
+    "id": "n4-pa-03",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.5,
+    "stem": "あした しゅっぱつします。",
+    "target": "しゅっぱつします",
+    "options": [
+      {
+        "t": "あした つきます。"
+      },
+      {
+        "t": "あした でかけます。",
+        "ok": true
+      },
+      {
+        "t": "あした やすみます。"
+      },
+      {
+        "t": "あした かえります。"
+      }
+    ],
+    "explanation_fr": "しゅっぱつ, c'est le départ : partir, でかける. つく veut dire arriver.",
+    "explanation_en": "しゅっぱつ is departure: to set off, でかける. つく means to arrive.",
+    "word": "shuppatsu"
+  },
+  {
+    "id": "n4-pa-04",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.7,
+    "stem": "この もんだいは かんたんです。",
+    "target": "かんたんです",
+    "options": [
+      {
+        "t": "この もんだいは やさしいです。",
+        "ok": true
+      },
+      {
+        "t": "この もんだいは むずかしいです。"
+      },
+      {
+        "t": "この もんだいは おもしろいです。"
+      },
+      {
+        "t": "この もんだいは ながいです。"
+      }
+    ],
+    "explanation_fr": "かんたん (simple) a le même sens que やさしい (facile).",
+    "explanation_en": "かんたん (simple) means the same as やさしい (easy).",
+    "word": "kantan"
+  },
+  {
+    "id": "n4-pa-05",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.4,
+    "stem": "ちちは たばこを やめました。",
+    "target": "やめました",
+    "options": [
+      {
+        "t": "ちちは たばこを かいました。"
+      },
+      {
+        "t": "ちちは まだ たばこを すって います。"
+      },
+      {
+        "t": "ちちは たばこを すいはじめました。"
+      },
+      {
+        "t": "ちちは もう たばこを すいません。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "やめる : arrêter. Il ne fume plus, もう すいません.",
+    "explanation_en": "やめる: to stop. He does not smoke any more, もう すいません."
+  },
+  {
+    "id": "n4-pa-06",
+    "level": "N4",
+    "type": "paraphrase",
+    "b": -0.6,
+    "stem": "この えいがは つまらなかったです。",
+    "target": "つまらなかった",
+    "options": [
+      {
+        "t": "この えいがは ながかったです。"
+      },
+      {
+        "t": "この えいがは おもしろかったです。"
+      },
+      {
+        "t": "この えいがは こわかったです。"
+      },
+      {
+        "t": "この えいがは おもしろくなかったです。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "つまらない (ennuyeux) = pas intéressant, おもしろくない.",
+    "explanation_en": "つまらない (boring) = not interesting, おもしろくない."
+  }
+]

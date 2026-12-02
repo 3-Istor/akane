@@ -1,12 +1,10 @@
 """ear dojo: one row per listening trial
 
 Revision ID: 0013
-Revises: 0009
+Revises: 0012
 Create Date: 2026-12-02
 
-A new table only: the previous release never reads it. Numbered 0013 and chained
-to 0009 for now; other branches add 0010 to 0012, so down_revision is re-chained
-to the last of them when this branch is merged.
+A new table only: the previous release never reads it.
 """
 from typing import Sequence, Union
 
@@ -14,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0013"
-down_revision: Union[str, Sequence[str], None] = "0009"
+down_revision: Union[str, Sequence[str], None] = "0012"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

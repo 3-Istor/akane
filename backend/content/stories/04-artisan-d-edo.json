@@ -613,5 +613,65 @@
     "jouzu",
     "matsuri",
     "ichiban"
+  ],
+  "mystery": {
+    "q_fr": "Avec quoi M. Gen fabrique-t-il ses lanternes ?",
+    "q_en": "What does Mr Gen make his lanterns with?",
+    "a_fr": "Avec du bambou et du papier japonais.",
+    "a_en": "With bamboo and Japanese paper.",
+    "seg": 49
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Quel était l'ancien nom de Tokyo ?",
+      "q_en": "What was Tokyo's old name?",
+      "choices_fr": [
+        "Kyoto",
+        "Edo",
+        "Shizuoka"
+      ],
+      "choices_en": [
+        "Kyoto",
+        "Edo",
+        "Shizuoka"
+      ],
+      "answer": 1,
+      "seg": 15
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que fait M. Gen quand on dit que ses lanternes sont les meilleures ?",
+      "q_en": "What does Mr Gen do when people say his lanterns are the best?",
+      "choices_fr": [
+        "Il remercie à voix haute",
+        "Il ne dit rien et sourit un peu",
+        "Il baisse ses prix"
+      ],
+      "choices_en": [
+        "He thanks them out loud",
+        "He says nothing and smiles a little",
+        "He lowers his prices"
+      ],
+      "answer": 1,
+      "seg": 115
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 職人 veut dire :",
+      "q_en": "In the story, 職人 means:",
+      "choices_fr": [
+        "artisan",
+        "château",
+        "fête"
+      ],
+      "choices_en": [
+        "craftsman",
+        "castle",
+        "festival"
+      ],
+      "answer": 0,
+      "seg": 31
+    }
   ]
 }

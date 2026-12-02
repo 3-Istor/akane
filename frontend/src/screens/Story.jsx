@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { finishStory, getStory, logLookup } from '../api.js'
+import { finishStory, getStory, logLookup, postStoryAnswers } from '../api.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
@@ -8,11 +8,14 @@ import { t, useT } from '../i18n/index.js'
 import { companionForTheme, storyScene, themeLabel } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
+import { FadeHint, MysteryBand, MysteryNote, MysteryRecap, PretestCard, QuizCard, QuizResult } from '../components/story/Lire.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
 import { pause, play, resume, sentenceForSegment, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
+import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
 import { firstLookup, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
+import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import './Story.css'
 
@@ -20,6 +23,8 @@ import './Story.css'
 const FURIGANA_KEY = 'akane.furigana.v2'
 const GLOSS_ID = 'story-gloss'
 const HOVER_LOOKUP_MS = 600 // a mouse passing over a word is not a lookup
+const MYSTERY_DWELL_MS = 2500 // the answer's sentence stays this long in the upper screen: found
+const FLASH_MS = 2600 // a sentence pointed to by the quiz stays lit this long
 
 function readFurigana() {
   try {
@@ -173,7 +178,7 @@ export default function Story({ slug }) {
   const t = useT()
   usePaperGround()
   const [story, setStory] = useState(null)
-  const [phase, setPhase] = useState('loading') // loading | missing | failed | reading | finished
+  const [phase, setPhase] = useState('loading') // loading | missing | failed | pretest | reading | quiz | finished
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [furigana, setFurigana] = useState(readFurigana)
@@ -191,6 +196,9 @@ export default function Story({ slug }) {
   const [listening, setListening] = useState(false)
   const [sentence, setSentence] = useState(-1) // sentence being heard
   const audio = useAudioState()
+  const [mysteryFound, setMysteryFound] = useState(false)
+  const [quizChoices, setQuizChoices] = useState(null) // the quiz's answers, once done
+  const [flash, setFlash] = useState(null) // [start, end] of a sentence pointed to by the quiz
 
   const textRef = useRef(null)
   const popRef = useRef(null)
@@ -291,7 +299,10 @@ export default function Story({ slug }) {
         if (ignore) return
         setStory(data)
         setBanner('')
-        setPhase('reading')
+        setMysteryFound(false)
+        setQuizChoices(null)
+        setFlash(null)
+        setPhase(data.pretest?.length ? 'pretest' : 'reading')
       })
       .catch((error) => {
         if (ignore) return
@@ -321,6 +332,19 @@ export default function Story({ slug }) {
     record('meaning', index, segment)
   }
 
+  // Lire mieux. Furigana of a retained word stay hidden even with "Furigana" on, until a tap shows them.
+  const fade = useMemo(() => fadeByIndex(story?.segments, story?.fade), [story])
+  const hunt = useMemo(() => huntIndexes(story?.segments, story?.pretest), [story])
+  const hiddenReading = (index) => !furigana || isGone(fade, index)
+  const peek = (index, segment) => {
+    if (furigana && isGone(fade, index)) track('furigana_peek', { feature: 'furigana_fade', props: { word: segment.s } })
+  }
+  const readingLookup = (index, segment) => {
+    if (seenRef.current.has(`reading:${index}`)) return
+    peek(index, segment)
+    record('reading', index, segment)
+  }
+
   const words = {
     onPointerDown: (segment, event) => {
       pointerRef.current = event.pointerType
@@ -338,18 +362,18 @@ export default function Story({ slug }) {
         return
       }
       // Touch: first tap the reading, second tap the meaning. With furigana everywhere the reading is already there.
-      const before = { reading: furigana ? index : tapReading, gloss: gloss?.index ?? -1 }
+      const before = { reading: hiddenReading(index) ? tapReading : index, gloss: gloss?.index ?? -1 }
       const { state, opened } = tapSegment(before, index, segment)
       setTapReading(state.reading)
       if (state.gloss === -1) setGloss(null)
       else if (opened === 'meaning') openGloss(index, segment, anchor)
-      if (opened === 'reading' && !furigana) record('reading', index, segment)
+      if (opened === 'reading' && hiddenReading(index)) readingLookup(index, segment)
     },
     onPointerEnter: (segment, event, index) => {
       if (event.pointerType !== 'mouse') return
       setHoverIndex(index)
       clearTimeout(hoverTimer.current)
-      if (segment.r && !furigana) hoverTimer.current = setTimeout(() => record('reading', index, segment), HOVER_LOOKUP_MS)
+      if (segment.r && hiddenReading(index)) hoverTimer.current = setTimeout(() => readingLookup(index, segment), HOVER_LOOKUP_MS)
     },
     onPointerLeave: (segment, event, index) => {
       if (event.pointerType !== 'mouse') return
@@ -359,7 +383,7 @@ export default function Story({ slug }) {
     onFocus: (segment, event, index) => {
       if (!isFocusVisible(event.currentTarget)) return // a tap or a click also focuses: only the keyboard counts
       setFocusIndex(index)
-      if (segment.r && !furigana) record('reading', index, segment)
+      if (segment.r && hiddenReading(index)) readingLookup(index, segment)
     },
     onBlur: (segment, event, index) => {
       setFocusIndex((current) => (current === index ? -1 : current))
@@ -436,6 +460,14 @@ export default function Story({ slug }) {
     })
   }
 
+  // From the fade hint: furigana on, and the focus goes to the Furigana button that took its place.
+  const toggleRef = useRef(null)
+  const turnFuriganaOn = () => {
+    saveFurigana(true)
+    setFurigana(true)
+    toggleRef.current?.focus({ preventScroll: true })
+  }
+
   const finish = async () => {
     setBusy(true)
     try {
@@ -447,13 +479,79 @@ export default function Story({ slug }) {
       setGloss(null)
       setTapReading(-1)
       setAdded(addWords ? (result?.added ?? 0) : 0)
-      setPhase('finished')
+      setPhase(story?.quiz?.length ? 'quiz' : 'finished')
     } catch (error) {
       // Shown next to the button, which stays there to try again.
       setFinishError(errorMessage(error, t('story.offlineFinish')))
     } finally {
       setBusy(false)
     }
+  }
+
+  // The mystery: found once its sentence has stayed in the upper screen for a moment, or is being heard.
+  const mystery = story?.mystery ?? null
+  const mysteryRange = useMemo(() => (mystery ? sentenceRange(story.segments, mystery.seg) : null), [story, mystery])
+  const markFound = useCallback(() => {
+    setMysteryFound((was) => {
+      if (!was) track('mystery_found', { feature: 'mystery' })
+      return true
+    })
+  }, [])
+  useEffect(() => {
+    if (!mystery || mysteryFound || phase !== 'reading' || !textRef.current) return
+    if (typeof IntersectionObserver === 'undefined') return
+    const target = textRef.current.querySelector(`[data-seg="${mystery.seg}"]`)
+    if (!target) return
+    let timer = null
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer)
+        if (entry.isIntersecting) timer = setTimeout(markFound, MYSTERY_DWELL_MS)
+      },
+      { rootMargin: '0px 0px -35% 0px', threshold: 1 },
+    )
+    observer.observe(target)
+    return () => {
+      clearTimeout(timer)
+      observer.disconnect()
+    }
+  }, [mystery, mysteryFound, phase, markFound])
+  useEffect(() => {
+    if (mystery && listening && speaking?.has(mystery.seg)) markFound()
+  }, [mystery, listening, speaking, markFound])
+
+  const marked = useMemo(() => {
+    const lit = mysteryFound ? rangeSet(mysteryRange) : new Set()
+    for (const i of rangeSet(flash)) lit.add(i)
+    return lit
+  }, [mysteryFound, mysteryRange, flash])
+  const after = mysteryFound && mysteryRange ? { [mysteryRange[1]]: <MysteryNote mystery={mystery} /> } : undefined
+
+  // Answered or skipped, the pre-test is stored and the server never asks it again for this story.
+  const pretestDone = (answers) => {
+    postStoryAnswers(slug, answers.length ? 'pre' : 'skip', answers).catch(() => {}) // never holds the reader up
+    setPhase('reading')
+    window.scrollTo(0, 0)
+  }
+
+  const quizDone = (choices) => {
+    if (choices) {
+      setQuizChoices(choices)
+      postStoryAnswers(slug, 'post', choices.map((choice, i) => ({ ref: String(i), choice }))).catch(() => {})
+    }
+    setPhase('finished')
+  }
+
+  const flashTimer = useRef(null)
+  useEffect(() => () => clearTimeout(flashTimer.current), [])
+  const reread = (seg) => {
+    const range = sentenceRange(story.segments, seg)
+    setFlash(range)
+    textRef.current
+      ?.querySelector(`[data-seg="${range[0]}"]`)
+      ?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' })
+    clearTimeout(flashTimer.current)
+    flashTimer.current = setTimeout(() => setFlash(null), FLASH_MS)
   }
 
   return (
@@ -472,6 +570,7 @@ export default function Story({ slug }) {
             type="button"
             className={`story__toggle${furigana ? ' story__toggle--on' : ''}`}
             aria-pressed={furigana}
+            ref={toggleRef}
             onClick={toggleFurigana}
           >
             <span className="story__switch" aria-hidden="true" />
@@ -513,7 +612,7 @@ export default function Story({ slug }) {
         </div>
       )}
 
-      {story && (phase === 'reading' || phase === 'finished') && (
+      {story && phase === 'pretest' && (
         <>
           <div className="story__titles">
             <h1 lang="ja" className="story__title-jp">
@@ -521,6 +620,21 @@ export default function Story({ slug }) {
             </h1>
             <p className="story__title-fr">{story.title_fr}</p>
           </div>
+          {/* The mystery waits for the reading: its question could give a guessed word away. */}
+          <PretestCard questions={story.pretest} onDone={pretestDone} />
+        </>
+      )}
+
+      {story && (phase === 'reading' || phase === 'quiz' || phase === 'finished') && (
+        <>
+          <div className="story__titles">
+            <h1 lang="ja" className="story__title-jp">
+              {story.title_jp}
+            </h1>
+            <p className="story__title-fr">{story.title_fr}</p>
+          </div>
+
+          {mystery && phase === 'reading' && <MysteryBand mystery={mystery} found={mysteryFound} />}
 
           {phase === 'reading' && sentences && (
             <ListenBar
@@ -545,6 +659,11 @@ export default function Story({ slug }) {
               showFurigana={furigana}
               revealed={revealed}
               speaking={speaking}
+              tagAll={Boolean(story.quiz?.length || mystery)}
+              fade={fade}
+              marked={marked}
+              hunt={phase === 'reading' ? hunt : undefined}
+              after={after}
               on={phase === 'reading' ? (listening ? listenWords : words) : undefined}
               activeIndex={gloss?.index ?? -1}
               popupId={GLOSS_ID}
@@ -553,7 +672,10 @@ export default function Story({ slug }) {
             {gloss && <Gloss gloss={gloss} popRef={popRef} />}
           </div>
           {phase === 'reading' && (
-            <p className="story__hint">{readerHint(fine, furigana, listening)}</p>
+            <>
+              <p className="story__hint">{readerHint(fine, furigana, listening)}</p>
+              <FadeHint fade={story.fade} furigana={furigana} onTurnOn={turnFuriganaOn} />
+            </>
           )}
 
           <div className="story__stack">
@@ -588,6 +710,8 @@ export default function Story({ slug }) {
             </section>
           )}
 
+          {phase === 'quiz' && <QuizCard quiz={story.quiz} onDone={quizDone} />}
+
           {phase === 'finished' && (
             <section className="card story__done" aria-labelledby="story-done-title">
               <div className="story__done-head">
@@ -602,6 +726,8 @@ export default function Story({ slug }) {
               <p className="muted">
                 {added > 0 ? t('story.threePerDay') : t('story.wellRead', { name: companionForTheme(story.theme).name })}
               </p>
+              <QuizResult quiz={story.quiz} choices={quizChoices} onReread={reread} />
+              {mystery && <MysteryRecap mystery={mystery} />}
               <Button variant="primary" block onClick={() => go('/')}>
                 {t('common.backHome')}
               </Button>

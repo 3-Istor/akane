@@ -1,0 +1,306 @@
+[
+  {
+    "id": "n3-gf-01",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 1.1,
+    "stem": "雨が降っている（　）、試合は行われた。",
+    "options": [
+      {
+        "t": "ために"
+      },
+      {
+        "t": "にもかかわらず",
+        "ok": true
+      },
+      {
+        "t": "ばかりに"
+      },
+      {
+        "t": "おかげで"
+      }
+    ],
+    "explanation_fr": "にもかかわらず : malgré. Il pleuvait, et pourtant le match a eu lieu.",
+    "explanation_en": "にもかかわらず: despite. It was raining, yet the match took place."
+  },
+  {
+    "id": "n3-gf-02",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.5,
+    "stem": "日本に来た（　）、まだ富士山を見ていない。",
+    "options": [
+      {
+        "t": "のに",
+        "ok": true
+      },
+      {
+        "t": "ために"
+      },
+      {
+        "t": "ので"
+      },
+      {
+        "t": "から"
+      }
+    ],
+    "explanation_fr": "のに : alors que. Venu au Japon, et pourtant pas encore vu le Fuji.",
+    "explanation_en": "のに: even though. In Japan, yet still has not seen Mount Fuji."
+  },
+  {
+    "id": "n3-gf-03",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.5,
+    "stem": "子どもの（　）、この川でよく泳いだものだ。",
+    "options": [
+      {
+        "t": "ころ",
+        "ok": true
+      },
+      {
+        "t": "あいだ"
+      },
+      {
+        "t": "うち"
+      },
+      {
+        "t": "まま"
+      }
+    ],
+    "explanation_fr": "子どもの ころ : quand j'étais enfant. たものだ évoque un souvenir.",
+    "explanation_en": "子どもの ころ: when I was a child. たものだ recalls a memory."
+  },
+  {
+    "id": "n3-gf-04",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.6,
+    "stem": "試験に合格できたのは、先生の（　）です。",
+    "options": [
+      {
+        "t": "ばかり"
+      },
+      {
+        "t": "ほう"
+      },
+      {
+        "t": "おかげ",
+        "ok": true
+      },
+      {
+        "t": "せい"
+      }
+    ],
+    "explanation_fr": "おかげ : grâce à, pour un bon résultat. せい sert pour un mauvais résultat.",
+    "explanation_en": "おかげ: thanks to, for a good result. せい is for a bad one."
+  },
+  {
+    "id": "n3-gf-05",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 1.0,
+    "stem": "この料理は見た目の（　）おいしい。",
+    "options": [
+      {
+        "t": "わりに",
+        "ok": true
+      },
+      {
+        "t": "ために"
+      },
+      {
+        "t": "かわりに"
+      },
+      {
+        "t": "ばかりに"
+      }
+    ],
+    "explanation_fr": "わりに : plus que ce qu'on attendrait. Pas belle à voir, mais bonne.",
+    "explanation_en": "わりに: more than you would expect. Not pretty, but tasty."
+  },
+  {
+    "id": "n3-gf-06",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.7,
+    "stem": "窓を開けた（　）、虫が入ってきた。",
+    "options": [
+      {
+        "t": "とたん",
+        "ok": true
+      },
+      {
+        "t": "うちに"
+      },
+      {
+        "t": "ながら"
+      },
+      {
+        "t": "あいだに"
+      }
+    ],
+    "explanation_fr": "Passé + とたん : à l'instant même où. Fenêtre ouverte, et aussitôt un insecte.",
+    "explanation_en": "Past + とたん: the moment that. Window opened, and at once an insect."
+  },
+  {
+    "id": "n3-gf-07",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.9,
+    "stem": "この漢字は習った（　）なのに、思い出せない。",
+    "options": [
+      {
+        "t": "わけ"
+      },
+      {
+        "t": "もの"
+      },
+      {
+        "t": "はず",
+        "ok": true
+      },
+      {
+        "t": "こと"
+      }
+    ],
+    "explanation_fr": "はず : normalement. Je suis censé l'avoir appris, et pourtant je ne m'en souviens pas.",
+    "explanation_en": "はず: should have. I am supposed to have learned it, yet I cannot recall it."
+  },
+  {
+    "id": "n3-gf-08",
+    "level": "N3",
+    "type": "grammar_form",
+    "b": 0.6,
+    "stem": "先生の説明を聞いている（　）、だんだんわかってきた。",
+    "options": [
+      {
+        "t": "うちに",
+        "ok": true
+      },
+      {
+        "t": "ために"
+      },
+      {
+        "t": "までに"
+      },
+      {
+        "t": "ところに"
+      }
+    ],
+    "explanation_fr": "ている うちに : pendant que, et peu à peu. Un changement se fait en cours de route.",
+    "explanation_en": "ている うちに: while, and little by little. A change happens along the way."
+  },
+  {
+    "id": "n3-so-01",
+    "level": "N3",
+    "type": "sentence_order",
+    "b": 1.0,
+    "stem": "彼は約束の ＿＿ ＿＿ ＿★＿ ＿＿ いない。",
+    "sentence": "彼は約束の時間になってもまだ来ていない。",
+    "options": [
+      {
+        "t": "来て",
+        "ok": false
+      },
+      {
+        "t": "時間に",
+        "ok": false
+      },
+      {
+        "t": "なっても",
+        "ok": false
+      },
+      {
+        "t": "まだ",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : 約束の時間に なっても まだ 来て いない. ても : même si.",
+    "explanation_en": "Sentence: 約束の時間に なっても まだ 来て いない. ても: even when."
+  },
+  {
+    "id": "n3-so-02",
+    "level": "N3",
+    "type": "sentence_order",
+    "b": 0.8,
+    "stem": "健康の ＿＿ ＿＿ ＿＿ ＿★＿ ことにした。",
+    "sentence": "健康のために毎朝30分歩くことにした。",
+    "options": [
+      {
+        "t": "歩く",
+        "ok": true
+      },
+      {
+        "t": "ために",
+        "ok": false
+      },
+      {
+        "t": "30分",
+        "ok": false
+      },
+      {
+        "t": "毎朝",
+        "ok": false
+      }
+    ],
+    "explanation_fr": "Phrase : 健康の ために 毎朝 30分 歩く ことに した. ことに する : décider de.",
+    "explanation_en": "Sentence: 健康の ために 毎朝 30分 歩く ことに した. ことに する: to decide to."
+  },
+  {
+    "id": "n3-so-03",
+    "level": "N3",
+    "type": "sentence_order",
+    "b": 1.2,
+    "stem": "この本は ＿＿ ＿＿ ＿★＿ ＿＿ わかりやすい。",
+    "sentence": "この本は子どもでも読めるほどわかりやすい。",
+    "options": [
+      {
+        "t": "ほど",
+        "ok": false
+      },
+      {
+        "t": "でも",
+        "ok": false
+      },
+      {
+        "t": "子ども",
+        "ok": false
+      },
+      {
+        "t": "読める",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : 子どもでも 読める ほど わかりやすい. ほど : au point que.",
+    "explanation_en": "Sentence: 子どもでも 読める ほど わかりやすい. ほど: so much that."
+  },
+  {
+    "id": "n3-so-04",
+    "level": "N3",
+    "type": "sentence_order",
+    "b": 1.1,
+    "stem": "家を ＿＿ ＿＿ ＿★＿ ＿＿、雨が降り出した。",
+    "sentence": "家を出ようとしたとき、雨が降り出した。",
+    "options": [
+      {
+        "t": "とき",
+        "ok": false
+      },
+      {
+        "t": "出よう",
+        "ok": false
+      },
+      {
+        "t": "と",
+        "ok": false
+      },
+      {
+        "t": "した",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "Phrase : 出ようと した とき. Volitif + と する : être sur le point de.",
+    "explanation_en": "Sentence: 出ようと した とき. Volitional + と する: to be about to."
+  }
+]

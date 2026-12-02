@@ -17,6 +17,16 @@ Inari shrine lit for the time of day, paper lanterns for the week, a daily omiku
 is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
+The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
+the Profil tab (the profile, `#/profil`, is your card in the village and lights that tab). It has three parts: the
+neighbours (avatars standing on an illustrated square, each learner's card, activity computed from achievements, stories
+read and sessions, never stored twice, with six fixed reactions), la place (`#/village/place`, one shared chat: plain
+text of 500 characters and/or one of 21 home-made stickers, polled every 4 s with `GET /api/place?after=&since=`,
+6 messages a minute and 200 a day per learner, deletion of one's own message or of any by an admin) and the idea box
+(`#/village/idees`: anyone posts, others give one +1, an admin sets the status). Others see a learner's public name
+(nickname, else the account's first name, never anything with an `@`), avatar, counts of sessions, stories read and
+words retained, seals and companions, never mistakes or detailed stats. API in `backend/app/routers/village.py`,
+stickers listed in `backend/app/services/stickers.py` and `frontend/src/lib/village.js`, drawn by `tools/art/stickers.py`.
 Live at https://akane-akane.3istor.com, behind the company login.
 
 The fifth tab, Labo (`#/labo`, `frontend/src/screens/Labo.jsx`, catalogue in `frontend/src/lib/features.js`),
@@ -26,10 +36,24 @@ have a per-learner switch stored in `users.flags` (`GET /api/me` `flags`, `PATCH
 default): `golden` (the golden error: "Sûr·e" or "Je tente" before a typed reading, a wrong reading given while
 sure turns the back gold) and `hint` (the hint before the answer: `POST /api/reviews/check` judges a first try
 without saving it and names the slip, never the reading, for a second try). Both off, a reading card works
-exactly as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
+exactly as before. Three more test switches read stories better (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`):
+`furigana_fade` (with the Furigana button on, a word's furigana pale once its reading card is in review at 7 days or more
+and disappear once it is solid; meaning cards never count), `story_quiz` (two "Devine !" guesses on unmet words before a
+story, asked once per story whether answered or skipped, three questions after it, written in each story's JSON `quiz` and answered through
+`POST /api/stories/{slug}/answers`, table `story_answers`) and `mystery` (a curiosity question per story, JSON `mystery`,
+on Home until the day's session is done, revealed in the story when its sentence is read). Off, the story is as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
-empty by default: nobody) may call; the Labo shows them a dashboard.
+empty by default: nobody) may call; the Labo shows them a dashboard (each learner under their nickname, else their
+account name cut at the "@": never an e-mail address).
+
+Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
+short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`) over an original item bank in
+`backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
+sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
+and `jlpt_responses` and a retest is suggested after two weeks. Drills by section explain each answer; a missed word of
+Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
+`akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
 
 The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
 trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
@@ -38,7 +62,7 @@ stores a round of trials judged by the server (table `ear_trials`, 403 when the 
 per-contrast accuracy this week, last week and overall. Its audio is several VOICEVOX voices made offline by
 `tools/voice/dojo_voices.py` into `frontend/public/audio/dojo/` (`index.json` lists voices and credits; every credit shown must
 stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
-and its Labo fiche stays "soon". Migration `0013` is chained to `0009` for now: re-chain it after the other branches' 0010 to 0012.
+and its Labo fiche stays "soon". Migration `0013` (after `0012`).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
@@ -61,7 +85,8 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   (fixed user, SQLite in `/tmp/akane-dev.db`), then `cd frontend && npx vite`. Never deployed.
   `--port` picks the backend port (point vite at it with `BACKEND_HOST=http://127.0.0.1:<port>`), and
   `ADMIN_USER_IDS=1` (the fixed user on a fresh database) shows it the Labo's dashboard.
-- Illustrations: generated by `tools/art/` into `frontend/src/art/`; regenerate, never edit by hand.
+- Illustrations: generated by `tools/art/` into `frontend/src/art/`; regenerate, never edit by hand
+  (`stickers.py` for the stickers, `village.py` for the village square).
 
 ## How the platform runs this app
 

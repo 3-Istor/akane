@@ -13,6 +13,11 @@ describe('parsePath', () => {
     expect(parsePath('#/stories')).toEqual({ name: 'stories', params: {} })
     expect(parsePath('#/pieges')).toEqual({ name: 'pitfalls', params: {} })
     expect(parsePath('#/profil')).toEqual({ name: 'profile', params: {} })
+    expect(parsePath('#/village')).toEqual({ name: 'village', params: {} })
+    expect(parsePath('#/village/place')).toEqual({ name: 'place', params: {} })
+    expect(parsePath('#/village/idees?from=labo')).toEqual({ name: 'ideas', params: {} })
+    expect(parsePath('#/village/12')).toEqual({ name: 'villager', params: { id: '12' } })
+    expect(parsePath('#/village/abc').name).toBe('notFound')
     expect(parsePath('#/labo')).toEqual({ name: 'labo', params: {} })
     expect(parsePath('#/dojo')).toEqual({ name: 'dojo', params: {} })
     expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
@@ -38,5 +43,14 @@ describe('parsePath', () => {
   it('returns notFound for unknown paths', () => {
     expect(parsePath('#/nope')).toEqual({ name: 'notFound', params: {} })
     expect(parsePath('#/story/')).toEqual({ name: 'notFound', params: {} })
+  })
+})
+
+describe('JLPT routes', () => {
+  it('match the overview, the test and a drill of a known section', () => {
+    expect(parsePath('#/jlpt')).toEqual({ name: 'jlpt', params: {} })
+    expect(parsePath('#/jlpt/test')).toEqual({ name: 'jlptTest', params: {} })
+    expect(parsePath('#/jlpt/drill/grammar')).toEqual({ name: 'jlptDrill', params: { section: 'grammar' } })
+    expect(parsePath('#/jlpt/drill/music')).toEqual({ name: 'notFound', params: {} })
   })
 })

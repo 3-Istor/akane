@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, srs
+from app.services import achievements, answers, days, reading_aids, srs
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
@@ -46,6 +46,7 @@ def _next_story(db: Session, user: User, lang: str = FR) -> StoryBrief | None:
         title_jp=story.title_jp,
         title_fr=pick(story.title_fr, story.title_en, lang),
         theme=story.theme,
+        mystery=reading_aids.mystery_question(user, story, lang),
     )
 
 

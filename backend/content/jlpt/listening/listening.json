@@ -1,0 +1,304 @@
+[
+  {
+    "id": "n5-li-01",
+    "level": "N5",
+    "type": "immediate_response",
+    "script": [
+      "すみません、いま なんじですか。"
+    ],
+    "options": [
+      {
+        "t": "はい、そうです。"
+      },
+      {
+        "t": "3じはんです。",
+        "ok": true
+      },
+      {
+        "t": "3じかんです。"
+      }
+    ],
+    "explanation_fr": "On demande l'heure : 3 h et demie. 3じかん est une durée.",
+    "explanation_en": "Someone asks the time: half past three. 3じかん is a length of time."
+  },
+  {
+    "id": "n5-li-02",
+    "level": "N5",
+    "type": "immediate_response",
+    "script": [
+      "いっしょに ひるごはんを たべませんか。"
+    ],
+    "options": [
+      {
+        "t": "いいえ、ごちそうさまでした。"
+      },
+      {
+        "t": "ええ、たべましょう。",
+        "ok": true
+      },
+      {
+        "t": "はい、たべました。"
+      }
+    ],
+    "explanation_fr": "ませんか est une invitation : on accepte avec ましょう.",
+    "explanation_en": "ませんか is an invitation: you accept with ましょう."
+  },
+  {
+    "id": "n5-li-03",
+    "level": "N5",
+    "type": "immediate_response",
+    "script": [
+      "おさきに しつれいします。"
+    ],
+    "options": [
+      {
+        "t": "おつかれさまでした。",
+        "ok": true
+      },
+      {
+        "t": "おかえりなさい。"
+      },
+      {
+        "t": "いただきます。"
+      }
+    ],
+    "explanation_fr": "Quand un collègue part avant soi, on répond おつかれさまでした.",
+    "explanation_en": "When a colleague leaves first, you answer おつかれさまでした."
+  },
+  {
+    "id": "n5-li-04",
+    "level": "N5",
+    "type": "key_points",
+    "script": [
+      "あしたの えんそくの はなしです。",
+      "あさ 8じに がっこうの まえに あつまって ください。",
+      "おべんとうと のみものを もって きて ください。",
+      "かさは いりません。"
+    ],
+    "question": "なにを もって いきますか。",
+    "options": [
+      {
+        "t": "かさと おべんとう"
+      },
+      {
+        "t": "のみものと かさ"
+      },
+      {
+        "t": "おべんとうと のみもの",
+        "ok": true
+      },
+      {
+        "t": "なにも いりません"
+      }
+    ],
+    "explanation_fr": "On apporte le repas et la boisson ; pas de parapluie.",
+    "explanation_en": "Bring lunch and a drink; no umbrella."
+  },
+  {
+    "id": "n5-li-05",
+    "level": "N5",
+    "type": "key_points",
+    "script": [
+      "もしもし、たなかです。",
+      "きょうは でんしゃが おくれて いますから、10ぷんぐらい おそく なります。",
+      "さきに みせに はいって いて ください。"
+    ],
+    "question": "たなかさんは どうして おそく なりますか。",
+    "options": [
+      {
+        "t": "みせが わからないから"
+      },
+      {
+        "t": "しごとが あるから"
+      },
+      {
+        "t": "ねぼうしたから"
+      },
+      {
+        "t": "でんしゃが おくれて いるから",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "でんしゃが おくれて いますから : le train a du retard.",
+    "explanation_en": "でんしゃが おくれて いますから: the train is late."
+  },
+  {
+    "id": "n5-li-06",
+    "level": "N5",
+    "type": "key_points",
+    "script": [
+      "きょうは かようびです。",
+      "スーパーの にくと さかなは、きょう だけ やすいです。",
+      "やさいは あしたから やすく なります。"
+    ],
+    "question": "きょう やすい ものは なんですか。",
+    "options": [
+      {
+        "t": "にくと さかな",
+        "ok": true
+      },
+      {
+        "t": "やさいと にく"
+      },
+      {
+        "t": "やさい"
+      },
+      {
+        "t": "ぜんぶ"
+      }
+    ],
+    "explanation_fr": "Aujourd'hui seulement, viande et poisson sont moins chers. Les légumes, c'est demain.",
+    "explanation_en": "Today only, meat and fish are cheaper. Vegetables are tomorrow."
+  },
+  {
+    "id": "n4-li-01",
+    "level": "N4",
+    "type": "immediate_response",
+    "script": [
+      "この 荷物、重そうですね。持ちましょうか。"
+    ],
+    "options": [
+      {
+        "t": "いいえ、持ちませんでした。"
+      },
+      {
+        "t": "ええ、重く なりました。"
+      },
+      {
+        "t": "あ、すみません。お願いします。",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "ましょうか propose de l'aide : on accepte avec お願いします.",
+    "explanation_en": "ましょうか offers help: you accept with お願いします."
+  },
+  {
+    "id": "n4-li-02",
+    "level": "N4",
+    "type": "immediate_response",
+    "script": [
+      "明日の 会議、何時からでしたっけ。"
+    ],
+    "options": [
+      {
+        "t": "会議室ですよ。"
+      },
+      {
+        "t": "10時からですよ。",
+        "ok": true
+      },
+      {
+        "t": "はい、ありました。"
+      }
+    ],
+    "explanation_fr": "っけ : on vérifie une information oubliée, ici l'heure.",
+    "explanation_en": "っけ: checking something you forgot, here the time."
+  },
+  {
+    "id": "n4-li-03",
+    "level": "N4",
+    "type": "immediate_response",
+    "script": [
+      "窓を 開けても いいですか。"
+    ],
+    "options": [
+      {
+        "t": "はい、開けました。"
+      },
+      {
+        "t": "ええ、どうぞ。",
+        "ok": true
+      },
+      {
+        "t": "いいえ、開いて いません。"
+      }
+    ],
+    "explanation_fr": "ても いいですか demande une permission : ええ、どうぞ.",
+    "explanation_en": "ても いいですか asks for permission: ええ、どうぞ."
+  },
+  {
+    "id": "n4-li-04",
+    "level": "N4",
+    "type": "key_points",
+    "script": [
+      "皆さん、図書館の 使い方に ついて 説明します。",
+      "本は 一人 5冊まで、2週間 借りる ことが できます。",
+      "辞書と 雑誌は 借りられません。",
+      "図書館の 中で 読んで ください。"
+    ],
+    "question": "借りられない ものは 何ですか。",
+    "options": [
+      {
+        "t": "辞書と 雑誌",
+        "ok": true
+      },
+      {
+        "t": "何でも 借りられる"
+      },
+      {
+        "t": "小説"
+      },
+      {
+        "t": "新しい 本"
+      }
+    ],
+    "explanation_fr": "辞書と 雑誌は 借りられません : dictionnaires et revues restent sur place.",
+    "explanation_en": "辞書と 雑誌は 借りられません: dictionaries and magazines stay in the library."
+  },
+  {
+    "id": "n4-li-05",
+    "level": "N4",
+    "type": "key_points",
+    "script": [
+      "山田です。",
+      "明日の 映画ですが、私の 仕事が 終わらないので、6時からでは なく 8時からのに しませんか。",
+      "チケットは 私が 買って おきます。"
+    ],
+    "question": "山田さんは 何を したいですか。",
+    "options": [
+      {
+        "t": "映画を やめたい"
+      },
+      {
+        "t": "6時に 会いたい"
+      },
+      {
+        "t": "チケットを 買って ほしい"
+      },
+      {
+        "t": "映画の 時間を 遅く したい",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "6時からでは なく 8時から : il propose la séance plus tardive.",
+    "explanation_en": "6時からでは なく 8時から: he suggests the later showing."
+  },
+  {
+    "id": "n4-li-06",
+    "level": "N4",
+    "type": "key_points",
+    "script": [
+      "天気予報です。",
+      "明日の 午前中は 晴れますが、午後から 雨が 降るでしょう。",
+      "夜には 強い 風が 吹く ところも あります。"
+    ],
+    "question": "明日の 午後の 天気は どうですか。",
+    "options": [
+      {
+        "t": "晴れ"
+      },
+      {
+        "t": "雪"
+      },
+      {
+        "t": "雨",
+        "ok": true
+      },
+      {
+        "t": "くもり"
+      }
+    ],
+    "explanation_fr": "午後から 雨 : la pluie arrive l'après-midi.",
+    "explanation_en": "午後から 雨: rain from the afternoon."
+  }
+]

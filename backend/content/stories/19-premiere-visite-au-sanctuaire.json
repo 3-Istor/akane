@@ -620,5 +620,65 @@
     "suwaru",
     "akai",
     "futari"
+  ],
+  "mystery": {
+    "q_fr": "Sur les marches du sanctuaire, quelqu'un regarde Ken. Qui ?",
+    "q_en": "On the shrine steps, someone is watching Ken. Who?",
+    "a_fr": "Un renard roux, le messager du dieu, qui fait « Kon ! ».",
+    "a_en": "A red fox, the god's messenger, who says \"Kon!\".",
+    "seg": 99
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Quel omikuji Ken tire-t-il ?",
+      "q_en": "Which omikuji does Ken draw?",
+      "choices_fr": [
+        "Grande chance",
+        "Petite chance",
+        "Malchance"
+      ],
+      "choices_en": [
+        "Great luck",
+        "Small luck",
+        "Bad luck"
+      ],
+      "answer": 0,
+      "seg": 73
+    },
+    {
+      "kind": "story",
+      "q_fr": "Comment est-ce, au sanctuaire ?",
+      "q_en": "What is it like at the shrine?",
+      "choices_fr": [
+        "Il fait chaud et c'est vide",
+        "Il fait froid mais il y a du monde",
+        "Il pleut"
+      ],
+      "choices_en": [
+        "Warm and empty",
+        "Cold but crowded",
+        "Rainy"
+      ],
+      "answer": 1,
+      "seg": 45
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 鳥居 veut dire :",
+      "q_en": "In the story, 鳥居 means:",
+      "choices_fr": [
+        "renard",
+        "sanctuaire",
+        "portique"
+      ],
+      "choices_en": [
+        "fox",
+        "shrine",
+        "shrine gate"
+      ],
+      "answer": 2,
+      "seg": 40
+    }
   ]
 }

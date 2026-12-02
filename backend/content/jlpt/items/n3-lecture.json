@@ -1,0 +1,102 @@
+[
+  {
+    "id": "n3-rd-01",
+    "level": "N3",
+    "type": "reading_short",
+    "b": 0.8,
+    "passage": "最近、紙の本ではなく、スマートフォンで本を読む人が増えている。どこでも読めて便利だが、私は紙の本のほうが好きだ。ページをめくる音や紙のにおいが、読書の楽しさの一部だと思うからだ。",
+    "question": "筆者が紙の本を好きな理由は何か。",
+    "options": [
+      {
+        "t": "スマートフォンが高いから"
+      },
+      {
+        "t": "めくる音や紙のにおいも楽しめるから",
+        "ok": true
+      },
+      {
+        "t": "紙の本のほうが安いから"
+      },
+      {
+        "t": "どこでも読めて便利だから"
+      }
+    ],
+    "explanation_fr": "からだ donne la raison : le bruit des pages et l'odeur du papier font partie du plaisir.",
+    "explanation_en": "からだ gives the reason: the sound of pages and the smell of paper are part of the pleasure."
+  },
+  {
+    "id": "n3-rd-02",
+    "level": "N3",
+    "type": "reading_short",
+    "b": 1.0,
+    "passage": "社員のみなさんへ\n来月から、毎週水曜日は「ノー残業デー」とします。この日は午後6時までに仕事を終えて帰宅してください。どうしても残業が必要な場合は、前の日までに課長に相談してください。",
+    "question": "水曜日に残業したい人はどうしなければならないか。",
+    "options": [
+      {
+        "t": "火曜日までに課長に話す",
+        "ok": true
+      },
+      {
+        "t": "木曜日に報告書を出す"
+      },
+      {
+        "t": "残業は一切できない"
+      },
+      {
+        "t": "水曜日の6時に課長に話す"
+      }
+    ],
+    "explanation_fr": "前の日までに : au plus tard la veille, donc le mardi.",
+    "explanation_en": "前の日までに: by the day before at the latest, so Tuesday."
+  },
+  {
+    "id": "n3-rd-03",
+    "level": "N3",
+    "type": "reading_short",
+    "b": 0.7,
+    "passage": "子どものころ、私は野菜が嫌いだった。特ににんじんは見るのもいやだった。ところが、祖母の畑で自分でにんじんを育ててみたら、不思議と食べられるようになった。自分で作ったものは特別においしく感じるらしい。",
+    "question": "筆者がにんじんを食べられるようになったのはなぜか。",
+    "options": [
+      {
+        "t": "祖母が料理してくれたから"
+      },
+      {
+        "t": "大人になって味が変わったから"
+      },
+      {
+        "t": "自分で育てたにんじんだったから",
+        "ok": true
+      },
+      {
+        "t": "畑のにんじんは甘いから"
+      }
+    ],
+    "explanation_fr": "自分で育てて みたら : après les avoir fait pousser lui-même.",
+    "explanation_en": "自分で育てて みたら: after growing them himself."
+  },
+  {
+    "id": "n3-rd-04",
+    "level": "N3",
+    "type": "reading_short",
+    "b": 1.2,
+    "passage": "駅前の図書館が今年新しくなった。本の数が増えただけでなく、カフェもでき、飲み物を飲みながら館内の本を読めるようになった。ただし、借りた本をカフェに持ち込むことはできない。",
+    "question": "新しい図書館でできないことは何か。",
+    "options": [
+      {
+        "t": "本を借りること"
+      },
+      {
+        "t": "館内の本をカフェで読むこと"
+      },
+      {
+        "t": "借りた本をカフェで読むこと",
+        "ok": true
+      },
+      {
+        "t": "カフェで飲み物を飲むこと"
+      }
+    ],
+    "explanation_fr": "ただし introduit la limite : les livres empruntés n'entrent pas au café.",
+    "explanation_en": "ただし brings the limit: borrowed books may not go into the café."
+  }
+]

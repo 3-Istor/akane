@@ -34,9 +34,10 @@ describe('votes', () => {
 
 describe('flagsOf', () => {
   it('turns the test switches on by default', () => {
-    expect(flagsOf(null)).toEqual({ golden: true, hint: true, ear_dojo: true })
-    expect(flagsOf({ display_name: 'A' })).toEqual({ golden: true, hint: true, ear_dojo: true })
-    expect(flagsOf({ flags: { golden: false } })).toEqual({ golden: false, hint: true, ear_dojo: true })
+    const on = { golden: true, hint: true, jlpt: true, furigana_fade: true, story_quiz: true, mystery: true, ear_dojo: true }
+    expect(flagsOf(null)).toEqual(on)
+    expect(flagsOf({ display_name: 'A' })).toEqual(on)
+    expect(flagsOf({ flags: { golden: false, mystery: false } })).toEqual({ ...on, golden: false, mystery: false })
   })
 })
 

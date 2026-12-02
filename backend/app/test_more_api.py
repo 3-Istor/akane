@@ -115,6 +115,7 @@ def test_stories_list_and_detail(client, as_user, db):
     assert client.get("/api/stories/s1").json() == {
         "slug": "s1", "title_jp": "話", "title_fr": "Histoire", "theme": "t", "level": 2,
         "segments": [{"jp": "a"}], "translation_fr": "tr", "word_slugs": ["w1", "w2"], "read": True, "words": {},
+        "fade": {}, "pretest": [], "quiz": None, "mystery": None,
     }
 
 

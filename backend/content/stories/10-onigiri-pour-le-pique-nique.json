@@ -661,5 +661,65 @@
     "hitotsu",
     "muttsu",
     "tabun"
+  ],
+  "mystery": {
+    "q_fr": "En voyant les onigiri de Ken, Yuki pense à tout autre chose. À quoi ?",
+    "q_en": "When she sees Ken's onigiri, Yuki thinks of something else entirely. What?",
+    "a_fr": "À un ballon : ils sont ronds et très gros.",
+    "a_en": "A ball: they are round and very big.",
+    "seg": 95
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Quelle forme ont les onigiri de grand-mère ?",
+      "q_en": "What shape are Grandma's onigiri?",
+      "choices_fr": [
+        "Ronds",
+        "En triangle",
+        "Carrés"
+      ],
+      "choices_en": [
+        "Round",
+        "Triangles",
+        "Square"
+      ],
+      "answer": 1,
+      "seg": 26
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien d'onigiri mangent-ils à eux deux ?",
+      "q_en": "How many onigiri do the two of them eat?",
+      "choices_fr": [
+        "Six",
+        "Quatre",
+        "Huit"
+      ],
+      "choices_en": [
+        "Six",
+        "Four",
+        "Eight"
+      ],
+      "answer": 0,
+      "seg": 120
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 公園 veut dire :",
+      "q_en": "In the story, 公園 means:",
+      "choices_fr": [
+        "cuisine",
+        "goût",
+        "parc"
+      ],
+      "choices_en": [
+        "kitchen",
+        "taste",
+        "park"
+      ],
+      "answer": 2,
+      "seg": 6
+    }
   ]
 }

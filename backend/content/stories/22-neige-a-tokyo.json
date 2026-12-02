@@ -759,5 +759,65 @@
     "samui",
     "boushi",
     "kaesu"
+  ],
+  "mystery": {
+    "q_fr": "Le bonhomme de neige n'a pas de bonnet. Que fait Ken ?",
+    "q_en": "The snowman has no hat. What does Ken do?",
+    "a_fr": "Il lui donne le sien, et éternue aussitôt : Yuki lui rend son bonnet.",
+    "a_en": "He gives it his own, and sneezes at once: Yuki gives the hat back.",
+    "seg": 125
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Pourquoi les trains sont-ils en retard ?",
+      "q_en": "Why are the trains late?",
+      "choices_fr": [
+        "À cause de la neige",
+        "À cause d'une grève",
+        "À cause d'un accident"
+      ],
+      "choices_en": [
+        "Because of the snow",
+        "Because of a strike",
+        "Because of an accident"
+      ],
+      "answer": 0,
+      "seg": 46
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien de temps travaillent-ils sur le bonhomme de neige ?",
+      "q_en": "How long do they work on the snowman?",
+      "choices_fr": [
+        "Dix minutes",
+        "Une heure",
+        "Toute la journée"
+      ],
+      "choices_en": [
+        "Ten minutes",
+        "An hour",
+        "All day"
+      ],
+      "answer": 1,
+      "seg": 97
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 帽子 veut dire :",
+      "q_en": "In the story, 帽子 means:",
+      "choices_fr": [
+        "manteau",
+        "parc",
+        "bonnet"
+      ],
+      "choices_en": [
+        "coat",
+        "park",
+        "hat"
+      ],
+      "answer": 2,
+      "seg": 120
+    }
   ]
 }

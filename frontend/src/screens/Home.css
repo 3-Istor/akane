@@ -143,3 +143,66 @@
   position: absolute;
   inset: -4px;
 }
+
+/* The mystery of the day: a paper slip tied to the shrine, its question waiting for today's story */
+.home__mystery {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-right: 6px;
+  padding: var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px 18px 6px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+
+.home__mystery-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--indigo);
+  color: var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.home__mystery-text {
+  min-width: 0;
+}
+
+.home__mystery-text p {
+  margin: 0;
+}
+
+.home__mystery-kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.home__mystery-q {
+  margin-top: 4px !important;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home__mystery-hint {
+  margin-top: 6px !important;
+  font-size: 14px;
+  color: var(--ink-muted);
+}

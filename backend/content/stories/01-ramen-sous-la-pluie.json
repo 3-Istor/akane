@@ -521,5 +521,65 @@
     "ramen",
     "tonari",
     "ichiban"
+  ],
+  "mystery": {
+    "q_fr": "Il pleut et Ken n'a pas de parapluie. Dans le restaurant, qui est dans le même cas que lui ?",
+    "q_en": "It's raining and Ken has no umbrella. In the restaurant, who is in the same boat?",
+    "a_fr": "L'homme assis à côté de lui : lui non plus n'avait pas de parapluie.",
+    "a_en": "The man sitting next to him: he had no umbrella either.",
+    "seg": 71
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Pourquoi Ken entre-t-il dans le restaurant ?",
+      "q_en": "Why does Ken go into the restaurant?",
+      "choices_fr": [
+        "Il a froid et faim",
+        "Il cherche un parapluie",
+        "Il retrouve un ami"
+      ],
+      "choices_en": [
+        "He is cold and hungry",
+        "He is looking for an umbrella",
+        "He is meeting a friend"
+      ],
+      "answer": 0,
+      "seg": 25
+    },
+    {
+      "kind": "story",
+      "q_fr": "Quel temps fait-il quand Ken sort du restaurant ?",
+      "q_en": "What is the weather like when Ken leaves?",
+      "choices_fr": [
+        "Il pleut encore",
+        "Il neige",
+        "La pluie s'est arrêtée"
+      ],
+      "choices_en": [
+        "It is still raining",
+        "It is snowing",
+        "The rain has stopped"
+      ],
+      "answer": 2,
+      "seg": 108
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 傘 veut dire :",
+      "q_en": "In the story, 傘 means:",
+      "choices_fr": [
+        "gare",
+        "parapluie",
+        "pluie"
+      ],
+      "choices_en": [
+        "station",
+        "umbrella",
+        "rain"
+      ],
+      "answer": 1,
+      "seg": 19
+    }
   ]
 }

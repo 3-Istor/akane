@@ -4,7 +4,13 @@ Words: `words/*.json`, each a JSON array of
 `{slug, jp, reading, meaning_fr, meaning_en?, pos, example_jp?, example_fr?, example_en?, freq_rank, tags}`.
 Stories: `stories/*.json`, one object each:
 `{slug, title_jp, title_fr, title_en?, theme, level, sort_order, segments:[{t, r?, g?, ge?, s?}], translation_fr,
-translation_en?, word_slugs}`. `g` is the French gloss, `ge` the English one.
+translation_en?, word_slugs, quiz?, mystery?}`. `g` is the French gloss, `ge` the English one.
+
+`quiz` (Lire mieux, `docs/superpowers/specs/2026-12-02-lire-mieux-design.md`): exactly three questions
+`{kind: "story"|"word", q_fr, q_en, choices_fr: [3], choices_en: [3], answer: 0..2, seg}`, one of them `word`
+(it names the word's segment text); `seg` is the segment where the answer is read. `mystery`:
+`{q_fr, q_en, a_fr, a_en, seg}`, a curiosity question whose answer is in segment `seg`, past the first sentence.
+`test_every_repository_story_has_a_quiz_and_a_mystery` requires both in every story.
 
 Rules: slug matches `^[a-z0-9-]+$` and is unique; `freq_rank` is unique; `reading` is
 hiragana, katakana or ー only; `example_jp` and `example_fr` come together; every story
@@ -22,3 +28,18 @@ pairs: [{id, contrast, words: [2 or 3 slugs]}]}`, read at runtime by `app/conten
 Words of a pair are read differently, except pitch pairs (one reading, an `accent` each, 0 flat or n: falls after mora n, which
 must sound different on a word said alone). `audio_slug` names a word of `words/` read the same way whose single-voice audio the
 demo may play (never on a pitch pair). Every word belongs to a pair; no em dash.
+
+## JLPT bank
+
+`jlpt/items/*.json`: JSON arrays of original items for the adaptive JLPT test and the drills
+(never copied or closely paraphrased from official or commercial questions):
+`{id, level: N5|N4|N3, type, b, stem?, target?, sentence?, passage?, question?, options: [{t, ok?}] x4,
+explanation_fr, explanation_en, word?}`. Types: `kanji_reading`, `orthography`, `context`, `paraphrase`
+(vocabulary), `grammar_form`, `sentence_order` (grammar), `reading_short` (reading). `b` is the Rasch
+difficulty, within 0.5 of the seed of its level and type (`app/content/jlpt.py`, `seed_b`). Rules checked by
+`app/content/jlpt.py`: unique ids, four distinct options and exactly one `ok`, `target` once in `stem`, kanji
+reading targets with kanji and kana options, orthography targets in kana and options in kanji or katakana,
+one `（　）` in gap sentences, sentence order stems with three `＿＿` and one `＿★＿` whose pieces rebuild
+`sentence` with the `ok` piece in the star slot, `word` an existing word slug, no em dash.
+`jlpt/listening/*.json`: listening scripts waiting for audio (`tools/voice/prompt-jlpt.md`).
+The sync validates both; the app reads the bank from the files.

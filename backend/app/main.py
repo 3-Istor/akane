@@ -4,7 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import telemetry
 from app.config import get_settings
 from app.database import check_database_connection, is_database_enabled
-from app.routers import admin, dojo, events, lookups, me, pitfalls, placement, profile, session, stats, stories
+from app.routers import (
+    admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
+)
 
 telemetry.configure_logging()
 
@@ -30,6 +32,8 @@ app.include_router(profile.router)
 app.include_router(events.router)
 app.include_router(admin.router)
 app.include_router(dojo.router)
+app.include_router(jlpt.router)
+app.include_router(village.router)
 
 
 @app.get("/")

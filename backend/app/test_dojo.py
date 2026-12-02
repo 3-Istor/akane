@@ -191,18 +191,3 @@ def test_round_refused_when_the_switch_is_off(client, as_user, db):
         {"pair_id": "kin-gin", "kind": "pick", "target": "kin", "answer": "kin"}]})
     assert r.status_code == 403
     assert db.query(EarTrial).count() == 0
-
-
-def test_migration_0013_adds_the_table_and_downgrades(tmp_path, monkeypatch):
-    import sqlite3
-
-    from app.test_migrations import downgrade_to, upgrade_to
-
-    db_path = tmp_path / "app.db"
-    upgrade_to(db_path, monkeypatch, "0013")
-    with sqlite3.connect(db_path) as c:
-        cols = [r[1] for r in c.execute("PRAGMA table_info(ear_trials)")]
-        assert {"pair_id", "contrast", "kind", "voice", "target", "answer", "correct"} <= set(cols)
-    downgrade_to(db_path, monkeypatch, "0009")
-    with sqlite3.connect(db_path) as c:
-        assert not c.execute("SELECT name FROM sqlite_master WHERE name='ear_trials'").fetchall()

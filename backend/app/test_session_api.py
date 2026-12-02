@@ -99,7 +99,7 @@ def test_start_returns_story_brief_and_skips_finished(client, as_user, db):
 
     body = client.post("/api/session/start").json()
 
-    assert body["story"] == {"slug": "s2", "title_jp": "b", "title_fr": "B", "theme": "t2"}
+    assert body["story"] == {"slug": "s2", "title_jp": "b", "title_fr": "B", "theme": "t2", "mystery": None}
 
 
 def test_review_moves_due_and_logs(client, as_user, db):
@@ -210,7 +210,8 @@ def test_settings_bounds(client, as_user, db):
     as_user()
     assert client.get("/api/me").json() == {
         "display_name": "Brian", "new_per_day": 8, "reading_per_day": 5, "placement_done": False,
-        "language": None, "is_admin": False, "flags": {"golden": True, "hint": True, "ear_dojo": True},
+        "language": None, "is_admin": False, "flags": {"golden": True, "hint": True, "jlpt": True, "furigana_fade": True,
+                                                         "story_quiz": True, "mystery": True, "ear_dojo": True},
     }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})

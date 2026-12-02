@@ -1,0 +1,152 @@
+[
+  {
+    "id": "n5-rd-01",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -1.6,
+    "passage": "わたしは まいあさ 7じに おきます。あさごはんを たべてから、8じに いえを でます。がっこうまで バスで 20ぷんです。",
+    "question": "わたしは なんじごろ がっこうに つきますか。",
+    "options": [
+      {
+        "t": "8じ20ぷんごろ",
+        "ok": true
+      },
+      {
+        "t": "7じごろ"
+      },
+      {
+        "t": "8じごろ"
+      },
+      {
+        "t": "7じ20ぷんごろ"
+      }
+    ],
+    "explanation_fr": "Départ à 8 h, puis 20 minutes de bus : arrivée vers 8 h 20.",
+    "explanation_en": "Leaving at 8, then 20 minutes by bus: arriving around 8:20."
+  },
+  {
+    "id": "n5-rd-02",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -2.1,
+    "passage": "きょうは ともだちの たんじょうびです。わたしは はなを かいました。ケーキは ともだちの おかあさんが つくります。",
+    "question": "わたしは なにを かいましたか。",
+    "options": [
+      {
+        "t": "はな",
+        "ok": true
+      },
+      {
+        "t": "ケーキ"
+      },
+      {
+        "t": "なにも かいませんでした"
+      },
+      {
+        "t": "ほん"
+      }
+    ],
+    "explanation_fr": "わたしは はなを かいました : j'ai acheté des fleurs. Le gâteau, c'est la mère de l'ami qui le fait.",
+    "explanation_en": "わたしは はなを かいました: I bought flowers. The friend's mother makes the cake."
+  },
+  {
+    "id": "n5-rd-03",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -1.9,
+    "passage": "やまださんへ\nあしたの かいぎは 10じからでは なく、11じからです。へやは 3がいの 302です。\nたなか",
+    "question": "あしたの かいぎは なんじからですか。",
+    "options": [
+      {
+        "t": "3じ"
+      },
+      {
+        "t": "11じ",
+        "ok": true
+      },
+      {
+        "t": "2じ"
+      },
+      {
+        "t": "10じ"
+      }
+    ],
+    "explanation_fr": "10じからでは なく、11じから : pas à 10 h, mais à 11 h.",
+    "explanation_en": "10じからでは なく、11じから: not from 10, but from 11."
+  },
+  {
+    "id": "n5-rd-04",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -1.7,
+    "passage": "わたしの へやには つくえと いすが あります。ベッドは ありません。よるは ふとんで ねます。まどの ちかくに ちいさい テレビが あります。",
+    "question": "へやに ない ものは どれですか。",
+    "options": [
+      {
+        "t": "テレビ"
+      },
+      {
+        "t": "つくえ"
+      },
+      {
+        "t": "いす"
+      },
+      {
+        "t": "ベッド",
+        "ok": true
+      }
+    ],
+    "explanation_fr": "ベッドは ありません : pas de lit, on dort sur un futon.",
+    "explanation_en": "ベッドは ありません: no bed, the writer sleeps on a futon."
+  },
+  {
+    "id": "n5-rd-05",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -1.9,
+    "passage": "せんしゅうの どようびは あめでしたから、うちで ほんを よみました。にちようびは はれましたから、こうえんへ いって、ともだちと テニスを しました。",
+    "question": "にちようびに なにを しましたか。",
+    "options": [
+      {
+        "t": "かいものを しました。"
+      },
+      {
+        "t": "ほんを よみました。"
+      },
+      {
+        "t": "テニスを しました。",
+        "ok": true
+      },
+      {
+        "t": "うちに いました。"
+      }
+    ],
+    "explanation_fr": "Le dimanche il faisait beau : tennis au parc. Le livre, c'était le samedi pluvieux.",
+    "explanation_en": "Sunday was sunny: tennis in the park. The book was on rainy Saturday."
+  },
+  {
+    "id": "n5-rd-06",
+    "level": "N5",
+    "type": "reading_short",
+    "b": -1.4,
+    "passage": "としょかんの おしらせ\nげつようびは やすみです。かようびから きんようびまでは 9じから 7じまで、どようびと にちようびは 9じから 5じまでです。",
+    "question": "どようびの ゆうがた 6じに としょかんへ いきました。どうでしたか。",
+    "options": [
+      {
+        "t": "9じまで あいて いました。"
+      },
+      {
+        "t": "もう しまって いました。",
+        "ok": true
+      },
+      {
+        "t": "まだ あいて いました。"
+      },
+      {
+        "t": "やすみの ひでした。"
+      }
+    ],
+    "explanation_fr": "Le samedi, la bibliothèque ferme à 5 h : à 6 h, elle était déjà fermée.",
+    "explanation_en": "On Saturday the library closes at 5: at 6 it was already closed."
+  }
+]

@@ -257,6 +257,12 @@ def collect_jobs(content: Path, only: str | None) -> list[dict]:
                      "extra": {"story": st["slug"], "index": n,
                                "seg_start": sent["seg_start"],
                                "seg_end": sent["seg_end"]}})
+    if only in (None, "jlpt"):
+        # JLPT listening scripts (backend/content/jlpt/listening): one file per item, lines read in a row.
+        for it in load_json_dir(content / "jlpt" / "listening"):
+            rel = f"jlpt/{it['id']}"
+            add({"key": rel, "rel": rel, "text": "".join(it["script"]),
+                 "extra": {"level": it.get("level"), "type": it.get("type")}})
     return jobs
 
 
@@ -404,7 +410,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("--style", type=int, required=True)
     sp.add_argument("--out", required=True)
-    sp.add_argument("--only", choices=["words", "examples", "stories"])
+    sp.add_argument("--only", choices=["words", "examples", "stories", "jlpt"])
     sp.add_argument("--limit", type=int, default=0)
     sp.add_argument("--workers", type=int, default=2)
     sp.add_argument("--speed", type=float, default=DEFAULT_SPEED)

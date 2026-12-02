@@ -8,9 +8,12 @@ import { Lantern } from '../components/WeekDots.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
 import DojoDemo from '../components/labo/DojoDemo.jsx'
+import FadeDemo from '../components/labo/FadeDemo.jsx'
 import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
+import MysteryDemo from '../components/labo/MysteryDemo.jsx'
+import QuizDemo from '../components/labo/QuizDemo.jsx'
 import { useT } from '../i18n/index.js'
 import { featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
 import { loadIndex } from '../lib/dojo.js'
@@ -20,7 +23,16 @@ import { daypart, sceneName, season } from '../lib/universe.js'
 import '../components/labo/Demos.css'
 import './Labo.css'
 
-const DEMOS = { kana: KanaDemo, audio: AudioDemo, golden: GoldenDemo, hint: HintDemo, dojo: DojoDemo }
+const DEMOS = {
+  kana: KanaDemo,
+  audio: AudioDemo,
+  golden: GoldenDemo,
+  hint: HintDemo,
+  fade: FadeDemo,
+  quiz: QuizDemo,
+  mystery: MysteryDemo,
+  dojo: DojoDemo,
+}
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.
 const CROP = '150 250 960 540'
@@ -283,6 +295,10 @@ export default function Labo() {
           </ul>
         </section>
       ))}
+
+      <a href="#/village/idees?from=labo" className="link-action labo__ideas">
+        {t('ideas.link')}
+      </a>
 
       {me?.is_admin === true && <AdminUsage />}
     </main>

@@ -122,3 +122,21 @@ def test_failure_exit_code(tmp_path, monkeypatch):
     assert run_build(tmp_path, "--only", "words") == 1
     m = av.load_manifest(tmp_path / "out" / "manifest.json")
     assert list(m["files"]) == ["words/taberu"]
+
+
+def test_jlpt_listening_scripts_become_one_file_each(tmp_path):
+    c = make_content(tmp_path)
+    (c / "jlpt" / "listening").mkdir(parents=True)
+    (c / "jlpt" / "listening" / "l.json").write_text(json.dumps([
+        {"id": "n5-li-01", "level": "N5", "type": "key_points", "script": ["もしもし。", "たなかです。"]},
+    ], ensure_ascii=False), encoding="utf-8")
+    jobs = av.collect_jobs(c, "jlpt")
+    assert [(j["key"], j["text"]) for j in jobs] == [("jlpt/n5-li-01", "もしもし。たなかです。")]
+    assert jobs[0]["extra"] == {"level": "N5", "type": "key_points"}
+    assert "jlpt/n5-li-01" in {j["key"] for j in av.collect_jobs(c, None)}
+
+
+def test_repository_jlpt_scripts_are_collected():
+    jobs = av.collect_jobs(av.DEFAULT_CONTENT, "jlpt")
+    assert len(jobs) >= 10
+    assert all(j["rel"].startswith("jlpt/") and j["text"] for j in jobs)
