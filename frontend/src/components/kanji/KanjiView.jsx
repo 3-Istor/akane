@@ -317,9 +317,9 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
         <h2 id={`order-${data.char}`} className="kanji-section__title">
           {t('kanji.order')}
         </h2>
-        <StrokePlayer key={data.char} char={data.char} strokes={data.strokes} />
+        <StrokePlayer key={`player-${data.char}`} char={data.char} strokes={data.strokes} />
         {tracing ? (
-          <TracePad key={data.char} char={data.char} strokes={data.strokes} onDone={onTraced} />
+          <TracePad key={`trace-${data.char}`} char={data.char} strokes={data.strokes} onDone={onTraced} />
         ) : (
           <div className="kanji-trace-offer">
             <button type="button" className="btn btn--paper btn--md btn--block" onClick={() => setTracing(true)}>
