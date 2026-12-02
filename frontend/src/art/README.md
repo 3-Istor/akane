@@ -32,6 +32,11 @@ SVG autonomes, prêts à intégrer en ligne (`<svg>` inline) ou en `<img>`. Ils 
 - `avatar-anchors.json` : `{ "<id>": { "top": [x, y, largeur], "eyes": [...], "hand": [...] } }` dans l'espace 200x240. `top` : centre du sommet de la tête, largeur de la tête. `eyes` : milieu des yeux, deux fois l'écart entre eux (les verres tombent au quart et aux trois quarts). `hand` : entre les deux pattes levées, largeur 200 pour tous (un objet tenu garde la même taille).
 - Composition : l'accessoire a la largeur de l'emplacement (en % de 200), son centre sur le point (`left: x/200`, `top: y/240`, `transform: translate(-50%, -50%)`), au-dessus du personnage.
 
+## Stickers et village
+
+- `sticker-<id>.svg` (21, `viewBox` `0 0 240 240`) : les stickers maison de la place et des réactions, écrits par `tools/art/stickers.py`. Animés en boucle (salut, applaudissements, révérence, notes, vapeur, plaque qui se balance), coupés sous `prefers-reduced-motion`.
+- `scene-village.svg` (`viewBox` `0 0 780 460`) : la place du village au crépuscule, écrite par `tools/art/village.py`. Les avatars se posent sur le sol, dans le tiers du bas.
+
 ## Animations
 
 | Suffixe de classe | Effet | Durée |
