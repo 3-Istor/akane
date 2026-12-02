@@ -609,5 +609,65 @@
     "kouen",
     "tori",
     "boku"
+  ],
+  "mystery": {
+    "q_fr": "Au parc, quelqu'un s'intéresse de très près au petit-déjeuner de Ken. Qui ?",
+    "q_en": "In the park, someone takes a close interest in Ken's breakfast. Who?",
+    "a_fr": "Un oiseau, qui fixe son onigiri.",
+    "a_en": "A bird, staring at his onigiri.",
+    "seg": 93
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Pourquoi Ken ne prend-il pas de petit-déjeuner à la maison ?",
+      "q_en": "Why doesn't Ken have breakfast at home?",
+      "choices_fr": [
+        "Il n'a pas le temps",
+        "Il n'a pas faim",
+        "La cuisine est fermée"
+      ],
+      "choices_en": [
+        "He has no time",
+        "He isn't hungry",
+        "The kitchen is closed"
+      ],
+      "answer": 0,
+      "seg": 17
+    },
+    {
+      "kind": "story",
+      "q_fr": "Combien d'onigiri Ken achète-t-il ?",
+      "q_en": "How many onigiri does Ken buy?",
+      "choices_fr": [
+        "Un",
+        "Deux",
+        "Trois"
+      ],
+      "choices_en": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "seg": 25
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 窓 veut dire :",
+      "q_en": "In the story, 窓 means:",
+      "choices_fr": [
+        "train",
+        "parc",
+        "fenêtre"
+      ],
+      "choices_en": [
+        "train",
+        "park",
+        "window"
+      ],
+      "answer": 2,
+      "seg": 56
+    }
   ]
 }

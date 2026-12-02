@@ -748,5 +748,65 @@
     "natsukashii",
     "onaka",
     "rainen"
+  ],
+  "mystery": {
+    "q_fr": "Le soir, grand-mère surprend Ken dans la cuisine. Que fait-il ?",
+    "q_en": "In the evening, Grandma catches Ken in the kitchen. What is he doing?",
+    "a_fr": "Il mange un mochi grillé, alors que les mochi sont pour le Nouvel An.",
+    "a_en": "He is eating a grilled mochi, though mochi are for New Year.",
+    "seg": 113
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Où sont les mochi ?",
+      "q_en": "Where are the mochi?",
+      "choices_fr": [
+        "Dans le jardin",
+        "Dans une boîte, achetés au supermarché",
+        "Chez Yuki"
+      ],
+      "choices_en": [
+        "In the garden",
+        "In a box, bought at the supermarket",
+        "At Yuki's"
+      ],
+      "answer": 1,
+      "seg": 45
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que faisait la famille de grand-mère chaque année ?",
+      "q_en": "What did Grandma's family do every year?",
+      "choices_fr": [
+        "Elle pilait les mochi dans le jardin",
+        "Elle allait à la mer",
+        "Elle achetait des gâteaux"
+      ],
+      "choices_en": [
+        "They pounded mochi in the garden",
+        "They went to the seaside",
+        "They bought cakes"
+      ],
+      "answer": 0,
+      "seg": 72
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, お正月 veut dire :",
+      "q_en": "In the story, お正月 means:",
+      "choices_fr": [
+        "l'été",
+        "l'anniversaire",
+        "le Nouvel An"
+      ],
+      "choices_en": [
+        "summer",
+        "birthday",
+        "New Year"
+      ],
+      "answer": 2,
+      "seg": 6
+    }
   ]
 }

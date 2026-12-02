@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.services.text import one_line
+
 CosmeticKind = Literal["character", "bandana", "accessory", "background"]
 Language = Literal["fr", "en"]
 
@@ -87,7 +89,9 @@ class ProfileIn(BaseModel):
     def _nickname(cls, v: str | None) -> str | None:
         if v is None:
             return None
-        v = v.strip()
+        v = one_line(v)
         if not 1 <= len(v) <= 40:
             raise ValueError("nickname must be 1 to 40 characters")
+        if "@" in v:
+            raise ValueError("nickname cannot hold an @: others would read it as an e-mail address")
         return v

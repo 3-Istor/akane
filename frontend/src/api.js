@@ -58,7 +58,7 @@ export const getMe = () => request('GET', '/me').then(adoptServerLanguage)
 export const updateSettings = (settings) =>
   request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings)
 
-// -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme} | null, completed_today}
+// -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme, mystery: string | null} | null, completed_today}
 // Card: {card_id, kind: 'meaning'|'reading', is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}
 export const startSession = () => request('POST', '/session/start')
 
@@ -92,7 +92,9 @@ export const postPlacement = (known, unknown, recognized = []) =>
 // -> [{slug, title_jp, title_fr, theme, level, read}]
 export const listStories = () => request('GET', '/stories')
 
-// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?, s?}], translation_fr, word_slugs, ...}
+// -> {slug, title_jp, title_fr, theme, level, segments: [{t, r?, g?, s?}], translation_fr, word_slugs, words,
+//     fade: {slug: 'pale'|'gone'}, pretest: [{word, jp, reading, choices, answer}],
+//     quiz: [{kind, q, choices, answer, seg}] | null, mystery: {q, a, seg} | null}
 export const getStory = (slug) => request('GET', `/stories/${encodeURIComponent(slug)}`)
 
 // wordSlugs: only these words are added (those without a card yet); omitted -> every word of the story. -> {added}
@@ -101,6 +103,10 @@ export const finishStory = (slug, addWords, wordSlugs) =>
     add_words: addWords,
     ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
   })
+
+// phase 'pre' (answers [{ref: word slug, choice}]) or 'post' (ref: question number) -> {results, right, total}
+export const postStoryAnswers = (slug, phase, answers) =>
+  request('POST', `/stories/${encodeURIComponent(slug)}/answers`, { phase, answers })
 
 // -> {solid, solid_meaning, solid_reading, learning, meaning_learning, reading_learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
 //     lookups_30d: {reading, meaning}, top_lookups: [{slug, jp, reading, meaning_fr, count}]}
@@ -166,3 +172,47 @@ export const getJlptDrill = (section) => request('GET', `/jlpt/drill${section ? 
 export const answerJlptDrill = (itemId, choice) => request('POST', '/jlpt/drill/answer', { item_id: itemId, choice })
 // The word the item tests joins the reviews (from tomorrow) -> {added}
 export const addJlptWord = (itemId) => request('POST', '/jlpt/drill/add-word', { item_id: itemId })
+
+// ---- The village, la place and the idea box ----
+// Person: {id, name: string|null (null: show a neutral name), avatar: {character, bandana, accessory, background}}
+// Activity: {id: 'achievement:1'|'story:1'|'session:1', kind, user_id, at, achievement?: {key, kanji, title_fr},
+//            story?: {slug, title_jp, title_fr}, reactions: [{reaction, count, mine}]}
+
+// -> {me, learners: [Person & {me, since, seals, recent_seals: [{key, kanji, title_fr}], last_active}], activity: Activity[]}
+export const getVillage = () => request('GET', '/village')
+
+// -> Person & {me, since, sessions, stories_read, words_retained, achievements: [{key, kanji, title_fr, unlocked_at}],
+//    companions: ['kon', ...], activity: Activity[]}; 404 for an unknown learner
+export const getVillager = (id) => request('GET', `/village/${encodeURIComponent(id)}`)
+
+// Adds the reaction, or takes it back -> {target, reactions}; 422 on one's own activity
+export const react = (target, reaction) => request('POST', '/village/reactions', { target, reaction })
+
+// after: the last message id held (0: the latest 50); since: the previous answer's cursor.
+// -> {messages: [{id, author: Person, body, sticker, created_at, mine, can_delete}], deleted: [id], cursor}
+export const getPlace = (after = 0, since) => {
+  const q = new URLSearchParams({ after: String(after) })
+  if (since) q.set('since', since)
+  return request('GET', `/place?${q}`)
+}
+
+// {body?: string (500 at most), sticker?: id} -> the message (201); 429 when sending too fast
+export const postMessage = (message) => request('POST', '/place', message)
+
+// Own message, or any for an admin -> 204; 403 otherwise
+export const deleteMessage = (id) => request('DELETE', `/place/${encodeURIComponent(id)}`)
+
+// -> {is_admin, ideas: [{id, author: Person, body, category, mood, screen, status, votes, voted, mine, can_delete, created_at}]}
+export const getIdeas = () => request('GET', '/ideas')
+
+// {body, category?: 'idee'|'souci'|'contenu'|'autre', mood?: 'joie'|'bof'|'gene'|'coeur', screen?} -> the idea (201)
+export const postIdea = (idea) => request('POST', '/ideas', idea)
+
+// +1 or take it back -> the idea; 422 on one's own idea
+export const voteIdea = (id, on) => request(on ? 'PUT' : 'DELETE', `/ideas/${encodeURIComponent(id)}/vote`)
+
+// Admins only: status 'nouvelle'|'prevue'|'faite'|'pas_pour_nous' -> the idea; 403 otherwise
+export const setIdeaStatus = (id, status) => request('PATCH', `/ideas/${encodeURIComponent(id)}`, { status })
+
+// Own idea, or any for an admin -> 204
+export const deleteIdea = (id) => request('DELETE', `/ideas/${encodeURIComponent(id)}`)

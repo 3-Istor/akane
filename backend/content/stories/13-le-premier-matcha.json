@@ -661,5 +661,65 @@
     "sakura",
     "warau",
     "tomodachi"
+  ],
+  "mystery": {
+    "q_fr": "Le matcha de Ken est amer. Quelle astuce Yuki lui donne-t-elle ?",
+    "q_en": "Ken's matcha is bitter. What tip does Yuki give him?",
+    "a_fr": "Manger d'abord une petite pâtisserie japonaise, puis boire.",
+    "a_en": "Eat a small Japanese sweet first, then drink.",
+    "seg": 101
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "En quoi est fait le chasen ?",
+      "q_en": "What is the chasen made of?",
+      "choices_fr": [
+        "En bambou",
+        "En papier",
+        "En pierre"
+      ],
+      "choices_en": [
+        "Bamboo",
+        "Paper",
+        "Stone"
+      ],
+      "answer": 0,
+      "seg": 34
+    },
+    {
+      "kind": "story",
+      "q_fr": "Quelle forme a la pâtisserie ?",
+      "q_en": "What shape is the sweet?",
+      "choices_fr": [
+        "Un renard",
+        "Une fleur de cerisier",
+        "Une lanterne"
+      ],
+      "choices_en": [
+        "A fox",
+        "A cherry blossom",
+        "A lantern"
+      ],
+      "answer": 1,
+      "seg": 89
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 苦い veut dire :",
+      "q_en": "In the story, 苦い means:",
+      "choices_fr": [
+        "sucré",
+        "chaud",
+        "amer"
+      ],
+      "choices_en": [
+        "sweet",
+        "hot",
+        "bitter"
+      ],
+      "answer": 2,
+      "seg": 85
+    }
   ]
 }

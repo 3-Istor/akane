@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -10,6 +10,8 @@ import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { t, useT } from '../i18n/index.js'
 import { sessionCounts } from '../lib/review.js'
+import { nbsp } from '../lib/lire.js'
+import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import { loadProfile } from './Profile.jsx'
 import './Home.css'
@@ -43,6 +45,32 @@ function sessionSummary(session) {
   if (parts.length === 0) return t(session.completed_today ? 'home.reviewIfYouLike' : 'home.nothingDue')
   // The label already says the day is done: the summary offers more.
   return session.completed_today ? t('home.moreIfYouLike', { list: parts.join(' · ') }) : parts.join(' · ')
+}
+
+// The mystery of the day: a curiosity question whose answer hides in today's story (Lire mieux).
+// Shown until the day's session is done, which leads to the story.
+function MysteryCard({ question }) {
+  const t = useT()
+  const seen = useRef(false)
+  useEffect(() => {
+    if (seen.current) return
+    seen.current = true
+    track('mystery_seen', { feature: 'mystery' })
+  }, [])
+  return (
+    <section className="home__mystery" aria-labelledby="mystery-title">
+      <span className="home__mystery-seal" lang="ja" aria-hidden="true">
+        謎
+      </span>
+      <div className="home__mystery-text">
+        <h2 id="mystery-title" className="home__mystery-kicker">
+          {t('mystery.kicker')}
+        </h2>
+        <p className="home__mystery-q">{nbsp(question)}</p>
+        <p className="home__mystery-hint">{t('mystery.homeHint')}</p>
+      </div>
+    </section>
+  )
 }
 
 export default function Home() {
@@ -176,6 +204,8 @@ export default function Home() {
           {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
         </Button>
       )}
+
+      {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 
       {session?.completed_today && <Omikuji />}
 

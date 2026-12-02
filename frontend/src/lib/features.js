@@ -1,8 +1,8 @@
 // The Labo's catalogue: every feature of Akane, in place, being tested, or coming.
 // Texts live in i18n under lab.<id>.name | what | why | where. `icon` is the kanji of the
 // feature's hanko seal. `source` backs the "why" sentence and comes only from
-// docs/research/2026-12-02-idees-hors-norme.md (the JLPT path: docs/research/2026-12-02-jlpt.md);
-// null when that research holds none for it.
+// docs/research/2026-12-02-idees-hors-norme.md or docs/research/idees-recherche.md, with the reference
+// given there (the JLPT path: docs/research/2026-12-02-jlpt.md); null when that research holds none for it.
 // `demo`: the try-it-here panel (components/labo), none touches the real reviews.
 
 export const STATUSES = ['live', 'test', 'soon']
@@ -24,6 +24,10 @@ const S = {
   mazza: { label: 'Mazza et al., 2016', url: 'https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html' },
   dehaan: { label: 'deHaan, Reed & Kuwada, 2010', url: 'https://www.lltjournal.org/item-detail/543/' },
   cat: { label: 'Cambridge Psychometrics Centre', url: 'https://www.psychometrics.cam.ac.uk/system/files/documents/catr-workshop-session-1.pdf' },
+  prequestion: {
+    label: 'Educational Psychology Review, 2023',
+    url: 'https://link.springer.com/10.1007/s10648-023-09814-5',
+  },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -44,15 +48,15 @@ export const FEATURES = [
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),
   f('jlpt', 'test', '試', { href: '#/jlpt', source: S.cat }),
+  f('furigana_fade', 'test', '消', { href: '#/stories', demo: 'fade', source: S.satori }),
+  f('story_quiz', 'test', '問', { href: '#/stories', demo: 'quiz', source: S.prequestion }),
+  f('mystery', 'test', '謎', { href: '#/', demo: 'mystery', source: S.gruber }),
   // Coming
-  f('furigana_fade', 'soon', '消', { source: S.satori }),
-  f('story_quiz', 'soon', '問'),
-  f('mystery', 'soon', '謎', { source: S.gruber }),
   f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
   f('kon_learns', 'soon', '教', { source: S.chase }),
   f('vigil', 'soon', '夜', { source: S.mazza }),
   f('survival', 'soon', '旅', { source: S.dehaan }),
-  f('village', 'soon', '村'),
+  f('village', 'live', '村', { href: '#/village' }),
   f('night_ai', 'soon', '夢', { source: S.bastani }),
 ]
 

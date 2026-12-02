@@ -1,12 +1,12 @@
 """jlpt: adaptive test attempts and answers to the JLPT bank
 
 Revision ID: 0012
-Revises: 0009
+Revises: 0011
 Create Date: 2026-12-02
 
 New tables only: the previous release never reads them. Numbered 0012 so that the
-two batches built at the same time (0010, 0011) keep their numbers; when they are
-merged first, down_revision moves to the last of them.
+two batches built at the same time (0010, 0011) keep their numbers; it was rebased on
+the last of them (0011) when they were merged.
 """
 from typing import Sequence, Union
 
@@ -14,7 +14,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0012"
-down_revision: Union[str, Sequence[str], None] = "0009"
+down_revision: Union[str, Sequence[str], None] = "0011"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

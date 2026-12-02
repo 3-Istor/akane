@@ -788,5 +788,65 @@
     "ookii",
     "onaka",
     "eki"
+  ],
+  "mystery": {
+    "q_fr": "Les sushis d'Edo n'étaient pas tout à fait comme ceux d'aujourd'hui. Quelle différence ?",
+    "q_en": "Edo's sushi was not quite like today's. What was the difference?",
+    "a_fr": "Ils étaient plus gros.",
+    "a_en": "They were bigger.",
+    "seg": 98
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Pourquoi les artisans d'Edo mangeaient-ils debout ?",
+      "q_en": "Why did Edo's craftsmen eat standing up?",
+      "choices_fr": [
+        "Ils n'avaient pas le temps",
+        "Il n'y avait pas de chaises",
+        "C'était la mode"
+      ],
+      "choices_en": [
+        "They had no time",
+        "There were no chairs",
+        "It was fashionable"
+      ],
+      "answer": 0,
+      "seg": 78
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que mangent Ken et M. Gen à la fin ?",
+      "q_en": "What do Ken and Mr Gen eat at the end?",
+      "choices_fr": [
+        "Des sushis",
+        "Des soba",
+        "Des tempura"
+      ],
+      "choices_en": [
+        "Sushi",
+        "Soba",
+        "Tempura"
+      ],
+      "answer": 1,
+      "seg": 147
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 屋台 veut dire :",
+      "q_en": "In the story, 屋台 means:",
+      "choices_fr": [
+        "sushi",
+        "gare",
+        "échoppe de rue"
+      ],
+      "choices_en": [
+        "sushi",
+        "station",
+        "street stall"
+      ],
+      "answer": 2,
+      "seg": 48
+    }
   ]
 }

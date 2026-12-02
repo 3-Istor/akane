@@ -709,5 +709,65 @@
     "au",
     "sushi",
     "kotoshi"
+  ],
+  "mystery": {
+    "q_fr": "Ken écrit deux vœux. Quel est le second ?",
+    "q_en": "Ken writes two wishes. What is the second one?",
+    "a_fr": "Qu'Orihime et Hikoboshi puissent se voir cette année aussi.",
+    "a_en": "That Orihime and Hikoboshi can meet this year too.",
+    "seg": 142
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Que sont les tanzaku ?",
+      "q_en": "What are tanzaku?",
+      "choices_fr": [
+        "Des papiers où l'on écrit un vœu",
+        "Des lanternes",
+        "Des gâteaux"
+      ],
+      "choices_en": [
+        "Papers you write a wish on",
+        "Lanterns",
+        "Cakes"
+      ],
+      "answer": 0,
+      "seg": 45
+    },
+    {
+      "kind": "story",
+      "q_fr": "Quand Orihime et Hikoboshi peuvent-ils se voir ?",
+      "q_en": "When can Orihime and Hikoboshi meet?",
+      "choices_fr": [
+        "Tous les jours",
+        "Une fois par an, le 7 juillet",
+        "Jamais"
+      ],
+      "choices_en": [
+        "Every day",
+        "Once a year, on 7 July",
+        "Never"
+      ],
+      "answer": 1,
+      "seg": 98
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 竹 veut dire :",
+      "q_en": "In the story, 竹 means:",
+      "choices_fr": [
+        "ciel",
+        "papier",
+        "bambou"
+      ],
+      "choices_en": [
+        "sky",
+        "paper",
+        "bamboo"
+      ],
+      "answer": 2,
+      "seg": 20
+    }
   ]
 }

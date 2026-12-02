@@ -677,5 +677,65 @@
     "mado",
     "tokubetsu",
     "shizuka"
+  ],
+  "mystery": {
+    "q_fr": "D'après Ken, les mandarines mangées sous le kotatsu ont quelque chose de particulier. Quoi ?",
+    "q_en": "According to Ken, mandarins eaten under the kotatsu have something special. What?",
+    "a_fr": "Elles sont « spéciales » : c'est pour ça qu'il en est déjà à la quatrième.",
+    "a_en": "They are \"special\": that's why he is already on his fourth.",
+    "seg": 123
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Quel temps fait-il dehors ?",
+      "q_en": "What is the weather like outside?",
+      "choices_fr": [
+        "Il pleut",
+        "Il neige",
+        "Il fait beau"
+      ],
+      "choices_en": [
+        "It is raining",
+        "It is snowing",
+        "It is sunny"
+      ],
+      "answer": 1,
+      "seg": 5
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que sort Yuki de son sac ?",
+      "q_en": "What does Yuki take out of her bag?",
+      "choices_fr": [
+        "Une boîte de hojicha",
+        "Des mandarines",
+        "Un livre"
+      ],
+      "choices_en": [
+        "A box of hojicha",
+        "Mandarins",
+        "A book"
+      ],
+      "answer": 0,
+      "seg": 48
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 雪 veut dire :",
+      "q_en": "In the story, 雪 means:",
+      "choices_fr": [
+        "pluie",
+        "hiver",
+        "neige"
+      ],
+      "choices_en": [
+        "rain",
+        "winter",
+        "snow"
+      ],
+      "answer": 2,
+      "seg": 7
+    }
   ]
 }

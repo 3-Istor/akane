@@ -50,6 +50,24 @@ const PATHS = {
       <circle cx="11" cy="17.3" r="0.9" />
     </>
   ),
+  // Two houses side by side, the taller one with its door: the village.
+  village: (
+    <>
+      <path d="M2.5 13L7 9l3 2.6" />
+      <path d="M4 12v8h6" />
+      <path d="M9.5 9.5L15.5 4l6 5.5" />
+      <path d="M11.5 8v12h8V8" />
+      <path d="M14.2 20v-4.2h2.6V20" />
+    </>
+  ),
+  trash: (
+    <>
+      <path d="M4.5 7h15" />
+      <path d="M9.5 7V4.5h5V7" />
+      <path d="M6.5 7l1 13h9l1-13" />
+    </>
+  ),
+  close: <path d="M6 6l12 12M18 6L6 18" />,
   home: (
     <>
       <path d="M4 11l8-7 8 7" />

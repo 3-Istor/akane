@@ -709,5 +709,65 @@
     "kado",
     "magaru",
     "wasureru"
+  ],
+  "mystery": {
+    "q_fr": "Le client étranger cherchait la gare. A-t-il fini par y aller ?",
+    "q_en": "The foreign customer was looking for the station. Did he get there in the end?",
+    "a_fr": "Pas encore : une heure plus tard, il avait bu trois matchas et oublié la gare.",
+    "a_en": "Not yet: an hour later, he had drunk three matchas and forgotten the station.",
+    "seg": 139
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Pourquoi le client a-t-il l'air embarrassé ?",
+      "q_en": "Why does the customer look troubled?",
+      "choices_fr": [
+        "Son plan est vieux, la gare n'y figure pas",
+        "Il a perdu son sac",
+        "Le café est fermé"
+      ],
+      "choices_en": [
+        "His map is old and the station isn't on it",
+        "He lost his bag",
+        "The café is closed"
+      ],
+      "answer": 0,
+      "seg": 47
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que dessine Yuki ?",
+      "q_en": "What does Yuki draw?",
+      "choices_fr": [
+        "Un renard",
+        "Un nouveau plan",
+        "Un matcha"
+      ],
+      "choices_en": [
+        "A fox",
+        "A new map",
+        "A matcha"
+      ],
+      "answer": 1,
+      "seg": 58
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 地図 veut dire :",
+      "q_en": "In the story, 地図 means:",
+      "choices_fr": [
+        "gare",
+        "client",
+        "plan"
+      ],
+      "choices_en": [
+        "station",
+        "customer",
+        "map"
+      ],
+      "answer": 2,
+      "seg": 28
+    }
   ]
 }

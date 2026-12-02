@@ -728,5 +728,65 @@
     "ringo",
     "konban",
     "nabe"
+  ],
+  "mystery": {
+    "q_fr": "Sur la liste de grand-mère, une ligne n'est pas un aliment précis. Laquelle ?",
+    "q_en": "On Grandma's list, one line is not a precise food. Which one?",
+    "a_fr": "« Les fruits que Ken aime » : à lui de choisir.",
+    "a_en": "\"The fruit Ken likes\": it's up to him.",
+    "seg": 48
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Combien de poissons Ken achète-t-il ?",
+      "q_en": "How many fish does Ken buy?",
+      "choices_fr": [
+        "Un",
+        "Deux",
+        "Trois"
+      ],
+      "choices_en": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "seg": 78
+    },
+    {
+      "kind": "story",
+      "q_fr": "Que prépare grand-mère pour ce soir ?",
+      "q_en": "What is Grandma making tonight?",
+      "choices_fr": [
+        "Un nabe de poisson",
+        "Un curry",
+        "Des ramen"
+      ],
+      "choices_en": [
+        "A fish hotpot",
+        "A curry",
+        "Ramen"
+      ],
+      "answer": 0,
+      "seg": 147
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 市場 veut dire :",
+      "q_en": "In the story, 市場 means:",
+      "choices_fr": [
+        "poisson",
+        "œuf",
+        "marché"
+      ],
+      "choices_en": [
+        "fish",
+        "egg",
+        "market"
+      ],
+      "answer": 2,
+      "seg": 18
+    }
   ]
 }

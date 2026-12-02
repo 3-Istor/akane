@@ -1,0 +1,400 @@
+/* Lire mieux: pre-test, quiz, mystery and furigana hint, on the story's paper ground */
+
+.lire-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  background: var(--warm-white);
+}
+
+.lire-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lire-card__kon {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.lire-card__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.lire-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border: 1.5px solid #8e2a17;
+  border-radius: 3px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+
+.lire-card__title {
+  margin: 2px 0 0;
+  font-size: 22px;
+  outline: none;
+}
+
+.lire-card__intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lire-card__skip {
+  align-self: center;
+}
+
+/* The word to guess, big, its reading above */
+.lire-word {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-jp);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lire-word rt {
+  font-size: 0.36em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* A multiple-choice question */
+.choice-q {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.choice-q__prompt p {
+  margin: 0;
+}
+
+.choice-q__question {
+  text-align: center;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.choice-q__question--big {
+  text-align: left;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.choice-q__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.choice-q__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.choice-q__choice:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.choice-q__choice[aria-disabled='true'] {
+  opacity: 0.55;
+}
+
+/* The right choice turns gold, the chosen wrong one only fades: no red, no cross */
+.choice-q__choice--right {
+  background: var(--gold-light);
+  border-color: var(--gold-deep);
+  color: var(--gold-ink);
+  font-weight: 700;
+  opacity: 1 !important;
+}
+
+.choice-q__choice--missed {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-muted);
+}
+
+.choice-q__feedback {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* The quiz's result, in the end card */
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border: 2px dashed #b9ae98;
+  border-radius: 12px;
+}
+
+.quiz-result__verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.quiz-result__misses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-result__misses li {
+  padding-top: var(--space-3);
+  border-top: 1px solid #d8ccb2;
+}
+
+.quiz-result__q {
+  margin: 0;
+  font-weight: 700;
+}
+
+.quiz-result__a {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+}
+
+.card .quiz-result__reread {
+  justify-content: flex-start;
+  padding-left: 0;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.quiz-result__up {
+  transform: rotate(90deg);
+}
+
+/* The mystery's strip of paper above the text */
+.mystery-band {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 6px 14px 6px 14px;
+  box-shadow: var(--shadow-small);
+  transition: background 400ms ease-out;
+}
+
+.mystery-band--found {
+  background: var(--gold-light);
+}
+
+.mystery-band__seal,
+.mystery-note__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--indigo);
+  color: var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.mystery-band p {
+  margin: 0;
+}
+
+.mystery-band__kicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.mystery-band__q {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mystery-band__hint {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* The note that opens right after the answer's sentence */
+.mystery-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--indigo);
+  color: var(--warm-white);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  animation: mystery-open 600ms ease-out both;
+}
+
+.mystery-note__seal {
+  width: 30px;
+  height: 30px;
+  background: var(--gold);
+  color: var(--indigo);
+  font-size: 17px;
+}
+
+.mystery-note strong {
+  color: var(--gold);
+}
+
+@keyframes mystery-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Recalled in the end card */
+.mystery-recap {
+  padding: var(--space-3) var(--space-4);
+  background: var(--indigo);
+  color: var(--warm-white);
+  border-radius: 12px;
+}
+
+.mystery-recap p {
+  margin: 0;
+}
+
+.mystery-recap__kicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.mystery-recap__q {
+  margin-top: 4px !important;
+  color: var(--on-indigo-muted);
+  font-size: 15px;
+}
+
+.mystery-recap__a {
+  margin-top: 4px !important;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Furigana that fade: the discreet line under the text */
+.fade-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.fade-hint__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 1.5px dashed var(--ink-muted);
+  border-radius: 3px;
+  font-family: var(--font-jp);
+  font-size: 14px;
+  color: var(--ink-muted);
+  transform: rotate(-6deg);
+}
+
+/* One tap to switch furigana on, inside the hint: a quiet underlined word, but a full touch target */
+.fade-hint__on {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  margin: calc((var(--touch-min) - 1.4em) / -2) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery-note {
+    animation: none;
+  }
+  .kana__marked,
+  .mystery-band {
+    transition: none;
+  }
+}

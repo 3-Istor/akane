@@ -712,5 +712,65 @@
     "mukashi",
     "ojiisan",
     "rainen"
+  ],
+  "mystery": {
+    "q_fr": "En regardant le ciel, grand-mère se souvient de quelqu'un. De qui ?",
+    "q_en": "Looking at the sky, Grandma remembers someone. Who?",
+    "a_fr": "Du grand-père de Ken : autrefois, ils regardaient les feux d'artifice ici ensemble.",
+    "a_en": "Ken's grandfather: long ago, they watched the fireworks here together.",
+    "seg": 117
+  },
+  "quiz": [
+    {
+      "kind": "story",
+      "q_fr": "Qu'est-ce que grand-mère achète ?",
+      "q_en": "What does Grandma buy?",
+      "choices_fr": [
+        "Des takoyaki",
+        "Une glace pilée",
+        "Une lanterne"
+      ],
+      "choices_en": [
+        "Takoyaki",
+        "Shaved ice",
+        "A lantern"
+      ],
+      "answer": 1,
+      "seg": 46
+    },
+    {
+      "kind": "story",
+      "q_fr": "À quelle heure commence le feu d'artifice ?",
+      "q_en": "What time do the fireworks start?",
+      "choices_fr": [
+        "Huit heures",
+        "Sept heures",
+        "Dix heures"
+      ],
+      "choices_en": [
+        "Eight o'clock",
+        "Seven o'clock",
+        "Ten o'clock"
+      ],
+      "answer": 0,
+      "seg": 76
+    },
+    {
+      "kind": "word",
+      "q_fr": "Dans l'histoire, 花火 veut dire :",
+      "q_en": "In the story, 花火 means:",
+      "choices_fr": [
+        "ciel",
+        "feu d'artifice",
+        "sanctuaire"
+      ],
+      "choices_en": [
+        "sky",
+        "fireworks",
+        "shrine"
+      ],
+      "answer": 1,
+      "seg": 79
+    }
   ]
 }

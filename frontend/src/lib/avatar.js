@@ -144,5 +144,6 @@ export function unlockedFirst(entries = []) {
 // "Unknown accessory: x" for a cosmetic; anything else (validation list) is about the nickname.
 export function profileSaveError(detail) {
   if (typeof detail === 'string' && /^(Locked|Unknown) /.test(detail)) return t('profile.lockedSave')
+  if (JSON.stringify(detail ?? '').includes('cannot hold an @')) return t('profile.nicknameAt')
   return t('profile.badNickname')
 }
