@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 EventName = Literal[
     "screen_view", "lab_open", "lab_try", "lab_vote", "lab_toggle", "audio_play", "hint_shown", "golden_error"
 ]
-FLAGS = {"golden": True, "hint": True}  # the test switches and their defaults
+FLAGS = {"golden": True, "hint": True, "ear_dojo": True}  # the test switches and their defaults
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024
 MAX_BATCH = 20

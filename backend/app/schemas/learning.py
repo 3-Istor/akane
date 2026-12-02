@@ -14,7 +14,7 @@ class MeOut(BaseModel):
     placement_done: bool
     language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
     is_admin: bool = False
-    flags: dict[str, bool] = {"golden": True, "hint": True}
+    flags: dict[str, bool] = Field(default_factory=lambda: dict(FLAGS))
 
 
 class SettingsIn(BaseModel):

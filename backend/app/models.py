@@ -191,3 +191,21 @@ class Event(Base):
     feature: Mapped[str | None] = mapped_column(String(40), default=None)
     props: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class EarTrial(Base):
+    """One trial of the ear dojo: which word was said, by which voice, and whether the learner heard it."""
+
+    __tablename__ = "ear_trials"
+    __table_args__ = (Index("ix_ear_trials_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    pair_id: Mapped[str] = mapped_column(String(80))
+    contrast: Mapped[str] = mapped_column(String(20))
+    kind: Mapped[str] = mapped_column(String(8))  # "pick" (which word?) or "odd" (which one differs?)
+    voice: Mapped[str | None] = mapped_column(String(24), default=None)
+    target: Mapped[str] = mapped_column(String(40))
+    answer: Mapped[str] = mapped_column(String(40))
+    correct: Mapped[bool] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

@@ -210,7 +210,7 @@ def test_settings_bounds(client, as_user, db):
     as_user()
     assert client.get("/api/me").json() == {
         "display_name": "Brian", "new_per_day": 8, "reading_per_day": 5, "placement_done": False,
-        "language": None, "is_admin": False, "flags": {"golden": True, "hint": True},
+        "language": None, "is_admin": False, "flags": {"golden": True, "hint": True, "ear_dojo": True},
     }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})
