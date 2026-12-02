@@ -372,6 +372,23 @@
   transform: rotate(-6deg);
 }
 
+/* One tap to switch furigana on, inside the hint: a quiet underlined word, but a full touch target */
+.fade-hint__on {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  margin: calc((var(--touch-min) - 1.4em) / -2) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mystery-note {
     animation: none;

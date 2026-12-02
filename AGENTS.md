@@ -29,7 +29,7 @@ without saving it and names the slip, never the reading, for a second try). Both
 exactly as before. Three more test switches read stories better (`docs/superpowers/specs/2026-12-02-lire-mieux-design.md`):
 `furigana_fade` (with the Furigana button on, a word's furigana pale once its reading card is in review at 7 days or more
 and disappear once it is solid; meaning cards never count), `story_quiz` (two "Devine !" guesses on unmet words before a
-story, three questions after it, written in each story's JSON `quiz` and answered through
+story, asked once per story whether answered or skipped, three questions after it, written in each story's JSON `quiz` and answered through
 `POST /api/stories/{slug}/answers`, table `story_answers`) and `mystery` (a curiosity question per story, JSON `mystery`,
 on Home until the day's session is done, revealed in the story when its sentence is read). Off, the story is as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are

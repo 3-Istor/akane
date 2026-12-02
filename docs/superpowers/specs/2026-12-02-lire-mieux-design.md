@@ -29,8 +29,9 @@ montre les furigana des mots pas encore connus, pâlit ceux des mots en bonne vo
 Un toucher (ou le survol, ou le focus clavier) sur un mot effacé montre sa lecture, puis un second toucher son sens,
 comme pour un mot sans furigana aujourd'hui. Ce coup d'œil est consigné comme les autres (`lookup_logs`) et compté
 (`furigana_peek`). Sous le texte, une ligne discrète avec le sceau 消 : « Tu lis 3 mots de cette histoire sans
-furigana : ils s'effacent à mesure que tu retiens les lectures. Un toucher les fait revenir. » Bouton coupé, la
-ligne invite à l'allumer : « ceux des mots dont tu connais la lecture resteront effacés ».
+furigana : ils s'effacent à mesure que tu retiens les lectures. Un toucher les fait revenir. » Bouton coupé (le défaut),
+rien ne s'efface : la ligne explique que l'effacement marche avec les furigana allumés et offre un lien
+« Allumer les furigana » qui les allume d'un toucher (le focus passe au bouton Furigana).
 
 ## 2. Le pré-test et le quiz (`story_quiz`)
 
@@ -38,7 +39,9 @@ ligne invite à l'allumer : « ceux des mots dont tu connais la lecture resteron
 encore rencontrés (aucune carte, ni sens ni lecture). Les mots viennent de `word_slugs`, dans l'ordre du texte ;
 les choix (le bon sens et deux autres) sont tirés sans IA : deux mots de la même nature (`pos`) hors de l'histoire,
 choisis par un hachage stable de l'histoire et du mot, et la place de la bonne réponse vient du même hachage. Le
-même mot donne donc toujours les mêmes choix, ce qui permet au serveur de juger la réponse. Pas de pénalité : la
+même mot donne donc toujours les mêmes choix, ce qui permet au serveur de juger la réponse. Le pré-test n'est posé
+qu'une fois par histoire : répondu (même en partie) ou passé (`phase: "skip"`, une ligne `ref "-"`,
+`choice -1`), il ne revient plus (`pretest` vide) et un second envoi reçoit 409. Pas de pénalité : la
 réponse s'affiche, juste ou non, avec « Tu le croiseras dans l'histoire. » ; les mots devinés sont marqués d'un petit
 point dans le texte. Moins de deux mots inconnus : une seule question, ou pas de pré-test. « Passer » est toujours là.
 
@@ -62,7 +65,7 @@ dans le texte.
 
 **Réponses.** Nouvelle table `story_answers` (`user_id`, `story_id`, `phase` `pre`|`post`, `ref` : slug du mot ou
 numéro de question, `choice`, `correct`, `created_at`), remplie par `POST /api/stories/{slug}/answers`
-`{phase, answers: [{ref, choice}]}`, qui juge côté serveur et renvoie `{results: [bool], right, total}`. Une table
+`{phase: "pre" | "post" | "skip", answers: [{ref, choice}]}`, qui juge côté serveur et renvoie `{results: [bool], right, total}`. Une table
 plutôt que des événements : les réponses sont des données d'apprentissage gardées comme `answer_logs`, sans la purge
 de 180 jours. Le serveur ajoute aussi un événement `pretest_done` ou `quiz_done` (`props: {right, total}`) pour le
 tableau de bord du Labo. Migration additive (une table, deux colonnes JSON nullables sur `stories`) : la version
@@ -88,9 +91,8 @@ est dans une phrase qui n'est pas la première du texte (vérifié par le schém
 
 - Furigana : Satori Reader n'en met que sur les kanji inconnus ; pas d'étude contrôlée sur les furigana.
 - Pré-test et quiz : `idees-recherche.md` cite une revue de 2023 sur le pré-questionnement (Educational
-  Psychology Review) et Hulme et Rodd (2021) pour le test juste après la lecture. Les fiches du Labo ne citent que
-  les sources de `2026-12-02-idees-hors-norme.md`, qui n'en donne pas pour ces deux idées : la fiche dit donc
-  « Pas d'étude citée ici ». À relier si l'on élargit la règle.
+  Psychology Review, https://link.springer.com/10.1007/s10648-023-09814-5), que la fiche du Labo cite, et Hulme et
+  Rodd (2021) pour le test juste après la lecture.
 - Mystère : Gruber, Gelman et Ranganath (2014), la curiosité éveillée par une question aide à retenir la réponse.
 
 ## Hors de cette tranche

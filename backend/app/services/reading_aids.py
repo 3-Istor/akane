@@ -13,6 +13,7 @@ from app.services.language import EN, pick
 
 PALE_DAYS = 7  # a reading card in review this stable: its furigana pale
 PRETEST_SIZE = 2
+PRETEST_PHASES = ("pre", "skip")  # a pre-test answered or skipped is never asked again for that story
 REVIEW_STATE = 2  # fsrs.State.Review
 
 
@@ -100,9 +101,20 @@ def _story_items(db: Session, story: Story) -> dict[str, Item]:
     return {i.slug: i for i in db.scalars(select(Item).where(Item.slug.in_(slugs)))} if slugs else {}
 
 
+def pretest_done(db: Session, user: User, story: Story) -> bool:
+    """True once this learner answered or skipped the pre-test of this story."""
+    return db.scalar(
+        select(StoryAnswer.id)
+        .where(StoryAnswer.user_id == user.id, StoryAnswer.story_id == story.id,
+               StoryAnswer.phase.in_(PRETEST_PHASES))
+        .limit(1)
+    ) is not None
+
+
 def pretest(db: Session, user: User, story: Story, lang: str) -> list[PretestQuestion]:
-    """Up to two of the story's words the learner has never met (no card at all), in text order."""
-    if not _on(user, "story_quiz"):
+    """Up to two of the story's words the learner has never met (no card at all), in text order,
+    once per story: answered or skipped, it is not asked again."""
+    if not _on(user, "story_quiz") or pretest_done(db, user, story):
         return []
     items = _story_items(db, story)
     if not items:
@@ -159,9 +171,25 @@ class BadAnswer(ValueError):
     """An answer that does not match a question of the story."""
 
 
+class AlreadyDone(ValueError):
+    """The pre-test of this story was already answered or skipped."""
+
+
 def record_answers(db: Session, user: User, story: Story, phase: str, answers: list, now: datetime) -> StoryAnswersOut:
-    """Judges every answer before writing any: one bad answer and nothing is saved."""
+    """Judges every answer before writing any: one bad answer and nothing is saved.
+    `skip` records a pre-test passed without answers (one row, ref "-", choice -1)."""
     results: list[bool] = []
+    if phase in PRETEST_PHASES and pretest_done(db, user, story):
+        raise AlreadyDone("the pre-test of this story is already done")
+    if phase == "skip":
+        if answers:
+            raise BadAnswer("a skipped pre-test has no answers")
+        db.add(StoryAnswer(user_id=user.id, story_id=story.id, phase="skip", ref="-", choice=-1, correct=False,
+                           created_at=now))
+        db.commit()
+        return StoryAnswersOut(results=[], right=0, total=0)
+    if not answers:
+        raise BadAnswer("no answer")
     if phase == "post":
         questions = story.quiz or []
         if not questions:

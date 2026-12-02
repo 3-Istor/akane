@@ -340,3 +340,77 @@ def test_answers_to_an_unknown_story_or_a_story_without_quiz(client, as_user, db
                        json={"phase": "post", "answers": [{"ref": "0", "choice": 0}]}).status_code == 404
     assert client.post("/api/stories/s1/answers",
                        json={"phase": "post", "answers": [{"ref": "0", "choice": 0}]}).status_code == 422
+
+
+# ------------------------------------------------------------------ the pre-test is asked once per story
+
+
+def test_pretest_answered_is_never_asked_again_for_that_story(client, as_user, db):
+    as_user()
+    client.get("/api/me")  # creates the user
+    make_items(db, 12)
+    make_story(db)
+    pre = client.get("/api/stories/s1").json()["pretest"]
+    r = client.post("/api/stories/s1/answers", json={"phase": "pre", "answers": [
+        {"ref": pre[0]["word"], "choice": 0}]})  # answered one word, then left
+    assert r.status_code == 200
+    assert client.get("/api/stories/s1").json()["pretest"] == []
+    # A second pre-test or skip is refused and writes nothing.
+    again = {"phase": "pre", "answers": [{"ref": pre[1]["word"], "choice": 0}]}
+    assert client.post("/api/stories/s1/answers", json=again).status_code == 409
+    assert client.post("/api/stories/s1/answers", json={"phase": "skip"}).status_code == 409
+    assert len(db.scalars(select(StoryAnswer)).all()) == 1
+    assert len(db.scalars(select(Event).where(Event.name == "pretest_done")).all()) == 1
+
+
+def test_pretest_skipped_is_stored_and_never_asked_again(client, as_user, db):
+    as_user()
+    client.get("/api/me")  # creates the user
+    make_items(db, 12)
+    make_story(db)
+    assert client.get("/api/stories/s1").json()["pretest"]
+    r = client.post("/api/stories/s1/answers", json={"phase": "skip", "answers": []})
+    assert r.status_code == 200 and r.json() == {"results": [], "right": 0, "total": 0}
+    rows = db.scalars(select(StoryAnswer)).all()
+    assert [(a.phase, a.ref, a.choice, a.correct) for a in rows] == [("skip", "-", -1, False)]
+    assert client.get("/api/stories/s1").json()["pretest"] == []
+    # The quiz after the story is not affected.
+    assert client.get("/api/stories/s1").json()["quiz"] is not None
+
+
+def test_skip_with_answers_is_refused(client, as_user, db):
+    as_user()
+    client.get("/api/me")  # creates the user
+    make_items(db, 12)
+    make_story(db)
+    r = client.post("/api/stories/s1/answers", json={"phase": "skip", "answers": [{"ref": "w1", "choice": 0}]})
+    assert r.status_code == 422
+    assert db.scalars(select(StoryAnswer)).all() == []
+
+
+def test_one_learners_pretest_does_not_hide_anothers(client, as_user, db):
+    as_user("u1")
+    client.get("/api/me")  # creates u1
+    make_items(db, 12)
+    make_story(db)
+    assert client.post("/api/stories/s1/answers", json={"phase": "skip"}).status_code == 200
+    assert client.get("/api/stories/s1").json()["pretest"] == []
+    as_user("u2", "Aya")
+    client.get("/api/me")  # creates u2
+    assert len(client.get("/api/stories/s1").json()["pretest"]) == 2
+    # u2's own answers are judged and stored for u2 only.
+    r = client.post("/api/stories/s1/answers", json={"phase": "skip"})
+    assert r.status_code == 200
+    owners = sorted(a.user_id for a in db.scalars(select(StoryAnswer)))
+    assert len(set(owners)) == 2
+
+
+def test_quiz_can_be_answered_again_after_a_reread(client, as_user, db):
+    as_user()
+    client.get("/api/me")  # creates the user
+    make_items(db, 12)
+    make_story(db)
+    body = {"phase": "post", "answers": [{"ref": "0", "choice": 0}]}
+    assert client.post("/api/stories/s1/answers", json=body).status_code == 200
+    assert client.post("/api/stories/s1/answers", json=body).status_code == 200
+    assert client.get("/api/stories/s1").json()["quiz"] is not None

@@ -460,6 +460,14 @@ export default function Story({ slug }) {
     })
   }
 
+  // From the fade hint: furigana on, and the focus goes to the Furigana button that took its place.
+  const toggleRef = useRef(null)
+  const turnFuriganaOn = () => {
+    saveFurigana(true)
+    setFurigana(true)
+    toggleRef.current?.focus({ preventScroll: true })
+  }
+
   const finish = async () => {
     setBusy(true)
     try {
@@ -519,8 +527,9 @@ export default function Story({ slug }) {
   }, [mysteryFound, mysteryRange, flash])
   const after = mysteryFound && mysteryRange ? { [mysteryRange[1]]: <MysteryNote mystery={mystery} /> } : undefined
 
+  // Answered or skipped, the pre-test is stored and the server never asks it again for this story.
   const pretestDone = (answers) => {
-    if (answers.length) postStoryAnswers(slug, 'pre', answers).catch(() => {}) // a guess never holds the reader up
+    postStoryAnswers(slug, answers.length ? 'pre' : 'skip', answers).catch(() => {}) // never holds the reader up
     setPhase('reading')
     window.scrollTo(0, 0)
   }
@@ -561,6 +570,7 @@ export default function Story({ slug }) {
             type="button"
             className={`story__toggle${furigana ? ' story__toggle--on' : ''}`}
             aria-pressed={furigana}
+            ref={toggleRef}
             onClick={toggleFurigana}
           >
             <span className="story__switch" aria-hidden="true" />
@@ -649,7 +659,7 @@ export default function Story({ slug }) {
               showFurigana={furigana}
               revealed={revealed}
               speaking={speaking}
-              tagAll
+              tagAll={Boolean(story.quiz?.length || mystery)}
               fade={fade}
               marked={marked}
               hunt={phase === 'reading' ? hunt : undefined}
@@ -664,7 +674,7 @@ export default function Story({ slug }) {
           {phase === 'reading' && (
             <>
               <p className="story__hint">{readerHint(fine, furigana, listening)}</p>
-              <FadeHint fade={story.fade} furigana={furigana} />
+              <FadeHint fade={story.fade} furigana={furigana} onTurnOn={turnFuriganaOn} />
             </>
           )}
 

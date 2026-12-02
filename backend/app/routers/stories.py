@@ -54,7 +54,8 @@ def answers(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    """Guesses before the story (`pre`, by word slug) or quiz answers after it (`post`, by question number)."""
+    """Guesses before the story (`pre`, by word slug), a skipped pre-test (`skip`, no answers), or quiz
+    answers after it (`post`, by question number). The pre-test is answered or skipped once: then 409."""
     story = db.scalar(select(Story).where(Story.slug == slug))
     if story is None:
         raise HTTPException(status_code=404, detail="Story not found")
@@ -62,3 +63,5 @@ def answers(
         return reading_aids.record_answers(db, user, story, body.phase, body.answers, now)
     except reading_aids.BadAnswer as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
+    except reading_aids.AlreadyDone as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e

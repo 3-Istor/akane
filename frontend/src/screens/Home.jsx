@@ -48,7 +48,7 @@ function sessionSummary(session) {
 }
 
 // The mystery of the day: a curiosity question whose answer hides in today's story (Lire mieux).
-// Shown until the day's session is done; tapping it opens the session that leads to the story.
+// Shown until the day's session is done, which leads to the story.
 function MysteryCard({ question }) {
   const t = useT()
   const seen = useRef(false)

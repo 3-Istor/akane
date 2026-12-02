@@ -193,8 +193,9 @@ class StoryAnswerIn(BaseModel):
 
 
 class StoryAnswersIn(BaseModel):
-    phase: Literal["pre", "post"]
-    answers: list[StoryAnswerIn] = Field(min_length=1, max_length=5)
+    # "skip": the pre-test was passed without an answer (no answers); like "pre", it is asked only once.
+    phase: Literal["pre", "post", "skip"]
+    answers: list[StoryAnswerIn] = Field(default=[], max_length=5)
 
 
 class StoryAnswersOut(BaseModel):

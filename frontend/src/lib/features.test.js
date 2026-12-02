@@ -48,6 +48,8 @@ describe('FEATURES', () => {
     expect(FEATURES.find((x) => x.id === 'hint').demo).toBe('hint')
     expect(FEATURES.find((x) => x.id === 'furigana_fade').demo).toBe('fade')
     expect(FEATURES.find((x) => x.id === 'story_quiz').demo).toBe('quiz')
+    // The pretesting review listed in docs/research/idees-recherche.md (idea 2).
+    expect(FEATURES.find((x) => x.id === 'story_quiz').source.url).toBe('https://link.springer.com/10.1007/s10648-023-09814-5')
     expect(FEATURES.find((x) => x.id === 'mystery').demo).toBe('mystery')
   })
 

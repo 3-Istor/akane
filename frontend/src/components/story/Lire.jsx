@@ -95,7 +95,7 @@ export function PretestCard({ questions, onDone }) {
           </h2>
         </div>
       </div>
-      {index === 0 && <p className="lire-card__intro">{nbsp(t('pretest.intro'))}</p>}
+      {index === 0 && <p className="lire-card__intro">{nbsp(t('pretest.intro', { n: questions.length }))}</p>}
       <ChoiceQuestion
         id={`pretest-${index}`}
         prompt={
@@ -250,8 +250,9 @@ export function MysteryRecap({ mystery }) {
   )
 }
 
-// The discreet line under the text: how many words are read without furigana now.
-export function FadeHint({ fade, furigana }) {
+// The discreet line under the text: how many words are read without furigana now. With furigana off
+// (the default) nothing fades, so it says the fade needs them on and offers to switch them on in one tap.
+export function FadeHint({ fade, furigana, onTurnOn }) {
   const t = useT()
   const { gone, pale } = fadeSummary(fade)
   if (gone + pale === 0) return null
@@ -259,13 +260,22 @@ export function FadeHint({ fade, furigana }) {
   if (!furigana) text = t('fade.off')
   else if (gone > 0) text = t('fade.gone', { n: gone })
   else text = t('fade.pale', { n: pale })
-  text = nbsp(text)
   return (
     <p className="fade-hint">
       <span className="fade-hint__seal" lang="ja" aria-hidden="true">
         消
       </span>
-      <span>{text}</span>
+      <span>
+        {nbsp(text)}
+        {!furigana && onTurnOn && (
+          <>
+            {' '}
+            <button type="button" className="fade-hint__on" onClick={onTurnOn}>
+              {t('fade.turnOn')}
+            </button>
+          </>
+        )}
+      </span>
     </p>
   )
 }
