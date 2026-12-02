@@ -481,7 +481,7 @@ export default {
   'lab.pitfalls.where': 'Progress tab, then "Your pitfalls".',
   'lab.omikuji.name': "Today's omikuji",
   'lab.omikuji.what': 'Once the session is done, you draw a fortune slip with a lucky word. The same one all day.',
-  'lab.omikuji.why': 'Pairing a small pleasure with the effort helps you come back: audiobooks kept for the gym got people there more often.',
+  'lab.omikuji.why': 'No study behind this one: a small pleasure to close the session, nothing more.',
   'lab.omikuji.where': 'On the home screen, once the session is done.',
   'lab.shrine.name': "Kon's shrine",
   'lab.shrine.what': 'The Inari shrine changes its light with the hour and its scenery with the season. Tap it: Kon tells you a story.',

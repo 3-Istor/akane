@@ -482,7 +482,7 @@ export default {
   'lab.pitfalls.where': 'Onglet Progrès, puis « Tes pièges ».',
   'lab.omikuji.name': "L'omikuji du jour",
   'lab.omikuji.what': 'Une fois la séance finie, tu tires un papier de fortune avec un mot porte-bonheur. Le même toute la journée.',
-  'lab.omikuji.why': "Associer un petit plaisir à l'effort aide à revenir : des livres audio réservés à la salle de sport y ont fait aller plus souvent.",
+  'lab.omikuji.why': "Pas d'étude derrière celui-ci : un petit plaisir pour clore la séance, rien de plus.",
   'lab.omikuji.where': "Sur l'accueil, une fois la séance finie.",
   'lab.shrine.name': 'Le sanctuaire de Kon',
   'lab.shrine.what': "Le sanctuaire d'Inari change de lumière avec l'heure et de décor avec la saison. Touche-le : Kon raconte une anecdote.",
