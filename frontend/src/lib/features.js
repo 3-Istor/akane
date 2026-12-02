@@ -41,10 +41,10 @@ export const FEATURES = [
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),
+  f('furigana_fade', 'test', '消', { href: '#/stories', demo: 'fade', source: S.satori }),
+  f('story_quiz', 'test', '問', { href: '#/stories', demo: 'quiz' }),
+  f('mystery', 'test', '謎', { href: '#/', demo: 'mystery', source: S.gruber }),
   // Coming
-  f('furigana_fade', 'soon', '消', { source: S.satori }),
-  f('story_quiz', 'soon', '問'),
-  f('mystery', 'soon', '謎', { source: S.gruber }),
   f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
   f('kon_learns', 'soon', '教', { source: S.chase }),
   f('vigil', 'soon', '夜', { source: S.mazza }),
