@@ -34,7 +34,9 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Les furigana qui s'effacent à mesure que le mot devient solide
 - [ ] Quiz éclair après l'histoire et pré-test avant (rejoint la tranche 3)
 - [ ] Le mystère du jour : avant l'histoire, une question dont la réponse se cache dans le texte japonais
-- [ ] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix
+- [x] Le dojo de l'oreille : distinguer à l'écoute des paires proches (おばさん ou おばあさん, きて ou きって), dites par plusieurs voix : écran `#/dojo` (manches de 12 écoutes, un intrus toutes les quatre, réponse et réécoute dans la même voix, progrès par type de son), 74 paires et ensembles sur 8 contrastes (`backend/content/dojo/pairs.json`), table `ear_trials` (migration 0013, à rechaîner), interrupteur `ear_dojo`
+- [ ] Audio du dojo en six voix VOICEVOX : à générer sur la workstation avec `tools/voice/prompt-dojo.md` ; d'ici là l'écran dit que les voix arrivent et la fiche reste « Bientôt » avec une démo à une voix
+- [ ] Mesure du dojo : test AXB avec des mots et des voix jamais entendus, avant puis toutes les deux semaines (d')
 - [ ] Kon apprend aussi : Kon fait les erreurs de Brian dans son cahier, Brian les corrige (effet protégé)
 - [ ] La veillée de Kon : trois minutes facultatives le soir sur les mots du jour, revus le lendemain matin
 - [ ] Test adaptatif de niveau JLPT (`docs/research/2026-12-02-jlpt.md`)

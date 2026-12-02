@@ -31,6 +31,15 @@ whitelisted events in batches to `POST /api/events` (table `events`; rows older 
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
 empty by default: nobody) may call; the Labo shows them a dashboard.
 
+The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
+trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
+validated by `app/content/dojo.py`; pitch pairs carry a dictionary `accent`). `GET /api/dojo` serves them, `POST /api/dojo/rounds`
+stores a round of trials judged by the server (table `ear_trials`, 403 when the switch is off), `GET /api/dojo/progress` gives
+per-contrast accuracy this week, last week and overall. Its audio is several VOICEVOX voices made offline by
+`tools/voice/dojo_voices.py` into `frontend/public/audio/dojo/` (`index.json` lists voices and credits; every credit shown must
+stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
+and its Labo fiche stays "soon". Migration `0013` is chained to `0009` for now: re-chain it after the other branches' 0010 to 0012.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
