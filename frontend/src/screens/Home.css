@@ -297,3 +297,109 @@
   font-size: 16px;
   color: var(--paper);
 }
+
+/* La boucle de nuit (Labo): the session Kon prepared overnight, a paper note under the session button */
+.home__night {
+  padding: var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-left: 6px solid var(--indigo);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.home__night-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home__night-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--indigo);
+  color: var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.home__night-kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+.home__night-message {
+  margin: var(--space-3) 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.home__night-focus {
+  margin: var(--space-2) 0 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.home__night-words {
+  font-family: var(--font-jp);
+  font-weight: 700;
+}
+
+.home__night-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: night-step;
+}
+
+.home__night-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  counter-increment: night-step;
+}
+
+.home__night-step > span::before {
+  content: counter(night-step) '. ';
+  color: var(--vermilion);
+}
+
+.home__night-step:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.home__night-note {
+  margin: var(--space-3) 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.home__night-labo {
+  color: inherit;
+  font-weight: 700;
+}

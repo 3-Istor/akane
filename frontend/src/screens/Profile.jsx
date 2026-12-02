@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getAchievements, getProfile, saveProfile } from '../api.js'
+import { getAchievements, getMe, getProfile, saveProfile } from '../api.js'
 import Art, { ArtImg } from '../components/Art.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -203,6 +203,18 @@ export default function Profile() {
   const [busy, setBusy] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const now = useMemo(() => new Date(), [])
+  // La boucle de nuit: a learner an admin chose is told, quietly, that Kon prepares a session at night.
+  const [nightPlan, setNightPlan] = useState(null)
+
+  useEffect(() => {
+    let ignore = false
+    getMe()
+      .then((me) => !ignore && setNightPlan(me?.ai_plan === true ? { on: me.flags?.night_plan !== false } : null))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
 
   useEffect(() => {
     let ignore = false
@@ -401,6 +413,18 @@ export default function Profile() {
       {profile && <LanguagePicker setting={languageSetting} onPick={pickLanguage} busy={languageBusy} />}
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
+
+      {nightPlan && (
+        <p className="profile__night">
+          <span lang="ja" className="profile__night-jp" aria-hidden="true">
+            夜
+          </span>
+          <span>
+            {t(nightPlan.on ? 'night.profileOn' : 'night.profileOff')}{' '}
+            <a href="#/labo">{t('night.profileLink')}</a>
+          </span>
+        </p>
+      )}
 
       {/* Required by the voice's terms (VOICEVOX) */}
       <p className="profile__credit">

@@ -64,6 +64,8 @@ export const FEATURES = [
   f('kon_learns', 'test', '教', { href: '#/session', demo: 'kon', source: S.chase }),
   f('vigil', 'test', '夜', { href: '#/veillee', demo: 'vigil', source: S.mazza }),
   f('survival', 'test', '旅', { href: '#/survie', demo: 'survival', source: S.dehaan }),
+  // La boucle de nuit: its fiche also says what is sent to the AI and what it costs (lab.night_plan.sent, .cost).
+  f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),
@@ -79,6 +81,8 @@ export function withDojoAudio(list = FEATURES, ready = false) {
 }
 
 export const TEXT_FIELDS = ['name', 'what', 'why', 'where']
+// Extra blocks some fiches have: what is sent to an AI, and its cost (the night loop).
+export const EXTRA_FIELDS = ['sent', 'cost']
 export const textKey = (id, field) => `lab.${id}.${field}`
 
 export function featuresByStatus(list = FEATURES) {

@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx'
 import MidDot from '../components/MidDot.jsx'
 import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
+import AdminNight from '../components/labo/AdminNight.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
 import DojoDemo from '../components/labo/DojoDemo.jsx'
@@ -17,8 +18,8 @@ import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
 import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
 import VigilDemo from '../components/labo/VigilDemo.jsx'
-import { useT } from '../i18n/index.js'
-import { featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
+import { has, useT } from '../i18n/index.js'
+import { EXTRA_FIELDS, featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
 import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
 import { track } from '../lib/track.js'
@@ -189,6 +190,12 @@ function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
               </a>
             )}
           </section>
+          {EXTRA_FIELDS.filter((field) => has(textKey(id, field))).map((field) => (
+            <section key={field} className={`lab-block lab-block--${field}`}>
+              <h3 className="lab-block__kicker">{t(`lab.${field}`)}</h3>
+              <p>{t(textKey(id, field))}</p>
+            </section>
+          ))}
           {Demo && (
             <section className="lab-block lab-block--try">
               <h3 className="lab-block__kicker">{t('lab.try')}</h3>
@@ -307,6 +314,7 @@ export default function Labo() {
       </a>
 
       {me?.is_admin === true && <AdminUsage />}
+      {me?.is_admin === true && <AdminNight />}
     </main>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
-import { getVigil } from '../api.js'
+import { getNightPlan, getVigil } from '../api.js'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -18,6 +18,7 @@ import { offerVigil, parisDay, readNotTonight, saveNotTonight } from '../lib/vig
 import { Lantern } from '../components/WeekDots.jsx'
 import Icon from '../components/Icon.jsx'
 import { loadProfile } from './Profile.jsx'
+import { NIGHT_FEATURE, blockLabel, planBlocks, showPlan } from '../lib/nightplan.js'
 import './Home.css'
 import './Vigil.css'
 
@@ -105,6 +106,67 @@ function VigilCard({ count, onLater }) {
   )
 }
 
+// La boucle de nuit (Labo): the session Kon prepared overnight from the learner's own stats, with its message and
+// up to four steps, each a link to a screen the app already has. Shown until the day's session is done.
+function NightPlanCard({ plan }) {
+  const t = useT()
+  const seen = useRef(false)
+  useEffect(() => {
+    if (seen.current) return
+    seen.current = true
+    track('night_plan_seen', { feature: NIGHT_FEATURE })
+  }, [])
+  const blocks = planBlocks(plan)
+  const focus = (plan.focus ?? []).slice(0, 8)
+  return (
+    <section className="home__night" aria-labelledby="night-title">
+      <div className="home__night-head">
+        <span className="home__night-seal" lang="ja" aria-hidden="true">
+          備
+        </span>
+        <h2 id="night-title" className="home__night-kicker">
+          {t('night.kicker')}
+        </h2>
+      </div>
+      <p className="home__night-message">{plan.message}</p>
+      {focus.length > 0 && (
+        <p className="home__night-focus">
+          <span>{t('night.focus', { n: focus.length })}</span>{' '}
+          <span lang="ja" className="home__night-words">
+            {focus.map((f) => f.jp).join('・')}
+          </span>
+        </p>
+      )}
+      {blocks.length > 0 && (
+        <ol className="home__night-steps">
+          {blocks.map((block) => {
+            const { key, vars } = blockLabel(block)
+            const filled = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, k === 'what' ? t(v) : v]))
+            return (
+              <li key={block.id}>
+                <a
+                  href={block.href}
+                  className="home__night-step"
+                  onClick={() => track('night_plan_block', { feature: NIGHT_FEATURE, props: { block: block.id } })}
+                >
+                  <span>{t(key, filled)}</span>
+                  <Icon name="chevron-right" size={20} />
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+      <p className="home__night-note">
+        {t('night.note')}{' '}
+        <a href="#/labo" className="home__night-labo">
+          {t('night.noteLink')}
+        </a>
+      </p>
+    </section>
+  )
+}
+
 export default function Home() {
   const t = useT()
   const [me, setMe] = useState(null)
@@ -119,6 +181,7 @@ export default function Home() {
   const [help, setHelp] = useState(false)
   const [vigil, setVigil] = useState(null)
   const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
+  const [night, setNight] = useState(null)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -174,6 +237,18 @@ export default function Home() {
       ignore = true
     }
   }, [me, showInvite, attempt])
+
+  // La boucle de nuit: only learners an admin chose have a plan; for the others the answer is empty.
+  useEffect(() => {
+    if (!me?.ai_plan) return
+    let ignore = false
+    getNightPlan()
+      .then((data) => !ignore && setNight(data))
+      .catch(() => {}) // Without the plan, Home is as usual.
+    return () => {
+      ignore = true
+    }
+  }, [me?.ai_plan])
 
   // The vigil is asked for only once the day's session is done; the server says whether it is evening.
   useEffect(() => {
@@ -255,6 +330,8 @@ export default function Home() {
           {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
         </Button>
       )}
+
+      {!showInvite && showPlan(night, session) && <NightPlanCard plan={night.plan} />}
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 

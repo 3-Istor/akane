@@ -747,3 +747,34 @@ details[open] > .lab-card__summary {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------- admin: la boucle de nuit */
+
+.admin-night__total {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--indigo);
+  background: var(--warm-white);
+  border-radius: 4px 8px 8px 4px;
+  font-weight: 700;
+}
+
+.admin-night__runs {
+  font-size: 15px;
+}
+
+.admin-night__why {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* What the fiche sends to an AI: a cool note, apart from the warm "why" */
+.lab-block--sent,
+.lab-block--cost {
+  padding: var(--space-3) var(--space-4);
+  background: var(--warm-white);
+  border-left: 5px solid var(--indigo);
+  border-radius: 4px 10px 10px 4px;
+}

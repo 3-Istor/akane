@@ -256,3 +256,15 @@ export const addSurvivalWords = (slugs) => request('POST', '/survival/words', { 
 export const getExpeditionLog = () => request('GET', '/survival/log')
 export const postExpeditionLog = (words, note) => request('POST', '/survival/log', { words, note })
 export const deleteExpeditionLog = (id) => request('DELETE', `/survival/log/${encodeURIComponent(id)}`)
+
+// La boucle de nuit.
+// -> {selected: bool, opted_out: bool, plan: {day, message, blocks: [{id, kind, arg, href, title_jp?}],
+//     focus: [{id, jp, reading}]} | null}
+export const getNightPlan = () => request('GET', '/night-plan')
+
+// Admins only (403 otherwise). -> {users: [{id, name, ai_plan, opted_out, plans, followed, avg_tokens,
+//     last_day, last_rationale}], total_tokens_per_night}
+export const getAdminNight = () => request('GET', '/admin/night')
+
+// -> the user's row, as in getAdminNight
+export const setAdminNight = (userId, aiPlan) => request('PUT', `/admin/night/${Number(userId)}`, { ai_plan: Boolean(aiPlan) })

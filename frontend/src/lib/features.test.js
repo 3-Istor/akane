@@ -26,11 +26,11 @@ describe('FEATURES', () => {
     expect(of('live')).toEqual(
       expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement', 'village']),
     )
-    expect(of('test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival'])
+    expect(of('test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'night_plan'])
     expect(of('soon')).toEqual(
       expect.arrayContaining(['ear_dojo', 'night_ai']),
     )
-    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'ear_dojo'])
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'night_plan', 'ear_dojo'])
   })
 
   it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
@@ -65,8 +65,21 @@ describe('FEATURES', () => {
   it('move the ear dojo to the tested features only once its voices are there', () => {
     const of = (list, status) => list.filter((x) => x.status === status).map((x) => x.id)
     expect(of(withDojoAudio(FEATURES, false), 'soon')).toContain('ear_dojo')
-    expect(of(withDojoAudio(FEATURES, true), 'test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'ear_dojo'])
+    expect(of(withDojoAudio(FEATURES, true), 'test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'night_plan', 'ear_dojo'])
     expect(withDojoAudio(FEATURES, true).length).toBe(FEATURES.length)
     expect(FEATURES.find((x) => x.id === 'ear_dojo')).toMatchObject({ href: '#/dojo', demo: 'dojo', flag: true })
+  })
+})
+
+describe('the night loop fiche', () => {
+  it('is tested, with its switch, and says what is sent to the AI and what it costs', async () => {
+    const { EXTRA_FIELDS } = await import('./features.js')
+    const fr = (await import('../i18n/fr.js')).default
+    const en = (await import('../i18n/en.js')).default
+    expect(FEATURES.find((x) => x.id === 'night_plan').status).toBe('test')
+    expect(FLAG_FEATURES).toContain('night_plan')
+    for (const dict of [fr, en]) {
+      for (const field of [...TEXT_FIELDS, ...EXTRA_FIELDS]) expect(dict[`lab.night_plan.${field}`]).toBeTruthy()
+    }
   })
 })
