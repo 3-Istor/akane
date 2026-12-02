@@ -4,9 +4,11 @@
     "jp": "学校",
     "reading": "がっこう",
     "meaning_fr": "école",
+    "meaning_en": "school",
     "pos": "nom",
     "example_jp": "学校まで歩きます。",
     "example_fr": "Je vais à l'école à pied.",
+    "example_en": "I walk to school.",
     "freq_rank": 8,
     "tags": [
       "school-work",
@@ -18,9 +20,11 @@
     "jp": "大学",
     "reading": "だいがく",
     "meaning_fr": "université",
+    "meaning_en": "university; college",
     "pos": "nom",
     "example_jp": "大学で歴史を勉強しています。",
     "example_fr": "J'étudie l'histoire à l'université.",
+    "example_en": "I'm studying history at university.",
     "freq_rank": 19,
     "tags": [
       "school-work",
@@ -32,9 +36,11 @@
     "jp": "宿題",
     "reading": "しゅくだい",
     "meaning_fr": "devoirs",
+    "meaning_en": "homework",
     "pos": "nom",
     "example_jp": "宿題がたくさんあります。",
     "example_fr": "J'ai beaucoup de devoirs.",
+    "example_en": "I have a lot of homework.",
     "freq_rank": 30,
     "tags": [
       "school-work",
@@ -46,9 +52,11 @@
     "jp": "勉強",
     "reading": "べんきょう",
     "meaning_fr": "étude ; travail scolaire",
+    "meaning_en": "study; studying",
     "pos": "nom",
     "example_jp": "毎日、日本語を勉強します。",
     "example_fr": "J'étudie le japonais tous les jours.",
+    "example_en": "I study Japanese every day.",
     "freq_rank": 41,
     "tags": [
       "school-work",
@@ -60,9 +68,11 @@
     "jp": "ノート",
     "reading": "ノート",
     "meaning_fr": "cahier ; carnet",
+    "meaning_en": "notebook",
     "pos": "nom",
     "example_jp": "ノートに単語を書きます。",
     "example_fr": "J'écris les mots de vocabulaire dans mon cahier.",
+    "example_en": "I write vocabulary words in my notebook.",
     "freq_rank": 52,
     "tags": [
       "school-work",
@@ -74,9 +84,11 @@
     "jp": "ペン",
     "reading": "ペン",
     "meaning_fr": "stylo",
+    "meaning_en": "pen",
     "pos": "nom",
     "example_jp": "ペンを貸してください。",
     "example_fr": "Prêtez-moi un stylo, s'il vous plaît.",
+    "example_en": "Please lend me a pen.",
     "freq_rank": 63,
     "tags": [
       "school-work",
@@ -88,9 +100,11 @@
     "jp": "漢字",
     "reading": "かんじ",
     "meaning_fr": "kanji",
+    "meaning_en": "kanji",
     "pos": "nom",
     "example_jp": "漢字を覚えるのは難しいです。",
     "example_fr": "Retenir les kanji est difficile.",
+    "example_en": "Memorizing kanji is hard.",
     "freq_rank": 74,
     "tags": [
       "school-work",
@@ -102,9 +116,11 @@
     "jp": "日本語",
     "reading": "にほんご",
     "meaning_fr": "japonais (langue)",
+    "meaning_en": "Japanese (language)",
     "pos": "nom",
     "example_jp": "日本語の勉強は楽しいです。",
     "example_fr": "Étudier le japonais est amusant.",
+    "example_en": "Studying Japanese is fun.",
     "freq_rank": 85,
     "tags": [
       "school-work",
@@ -116,9 +132,11 @@
     "jp": "会社",
     "reading": "かいしゃ",
     "meaning_fr": "entreprise ; société",
+    "meaning_en": "company; firm",
     "pos": "nom",
     "example_jp": "会社は駅の前にあります。",
     "example_fr": "L'entreprise est devant la gare.",
+    "example_en": "The company is in front of the station.",
     "freq_rank": 96,
     "tags": [
       "school-work",
@@ -130,9 +148,11 @@
     "jp": "仕事",
     "reading": "しごと",
     "meaning_fr": "travail ; métier",
+    "meaning_en": "work; job",
     "pos": "nom",
     "example_jp": "今日は仕事が忙しいです。",
     "example_fr": "Aujourd'hui, j'ai beaucoup de travail.",
+    "example_en": "I'm busy at work today.",
     "freq_rank": 107,
     "tags": [
       "school-work",
@@ -144,9 +164,11 @@
     "jp": "電話",
     "reading": "でんわ",
     "meaning_fr": "téléphone ; appel",
+    "meaning_en": "telephone; phone call",
     "pos": "nom",
     "example_jp": "会社に電話をかけます。",
     "example_fr": "J'appelle l'entreprise.",
+    "example_en": "I call the company.",
     "freq_rank": 118,
     "tags": [
       "school-work",
@@ -158,9 +180,11 @@
     "jp": "パソコン",
     "reading": "パソコン",
     "meaning_fr": "ordinateur (personnel)",
+    "meaning_en": "computer (personal)",
     "pos": "nom",
     "example_jp": "パソコンで資料を作ります。",
     "example_fr": "Je prépare des documents sur l'ordinateur.",
+    "example_en": "I make documents on the computer.",
     "freq_rank": 128,
     "tags": [
       "school-work"
@@ -171,9 +195,11 @@
     "jp": "メール",
     "reading": "メール",
     "meaning_fr": "e-mail ; courriel",
+    "meaning_en": "email",
     "pos": "nom",
     "example_jp": "友達にメールを送ります。",
     "example_fr": "J'envoie un e-mail à un ami.",
+    "example_en": "I send an email to a friend.",
     "freq_rank": 138,
     "tags": [
       "school-work"
@@ -184,9 +210,11 @@
     "jp": "働く",
     "reading": "はたらく",
     "meaning_fr": "travailler",
+    "meaning_en": "to work",
     "pos": "verbe",
     "example_jp": "銀行で働いています。",
     "example_fr": "Je travaille dans une banque.",
+    "example_en": "I work at a bank.",
     "freq_rank": 148,
     "tags": [
       "school-work",
@@ -198,9 +226,11 @@
     "jp": "授業",
     "reading": "じゅぎょう",
     "meaning_fr": "cours (leçon)",
+    "meaning_en": "class (lesson)",
     "pos": "nom",
     "example_jp": "今日の授業はおもしろかったです。",
     "example_fr": "Le cours d'aujourd'hui était intéressant.",
+    "example_en": "Today's class was interesting.",
     "freq_rank": 245,
     "tags": [
       "school-work"
@@ -211,9 +241,11 @@
     "jp": "試験",
     "reading": "しけん",
     "meaning_fr": "examen",
+    "meaning_en": "exam",
     "pos": "nom",
     "example_jp": "来週、試験があります。",
     "example_fr": "La semaine prochaine, il y a un examen.",
+    "example_en": "There is an exam next week.",
     "freq_rank": 257,
     "tags": [
       "school-work",
@@ -225,9 +257,11 @@
     "jp": "テスト",
     "reading": "テスト",
     "meaning_fr": "test ; contrôle",
+    "meaning_en": "test; quiz",
     "pos": "nom",
     "example_jp": "今日、日本語のテストがあります。",
     "example_fr": "Aujourd'hui, il y a un contrôle de japonais.",
+    "example_en": "There is a Japanese test today.",
     "freq_rank": 269,
     "tags": [
       "school-work",
@@ -239,9 +273,11 @@
     "jp": "質問",
     "reading": "しつもん",
     "meaning_fr": "question",
+    "meaning_en": "question",
     "pos": "nom",
     "example_jp": "質問があります。",
     "example_fr": "J'ai une question.",
+    "example_en": "I have a question.",
     "freq_rank": 281,
     "tags": [
       "school-work",
@@ -253,9 +289,11 @@
     "jp": "問題",
     "reading": "もんだい",
     "meaning_fr": "problème ; exercice",
+    "meaning_en": "problem; question (exercise)",
     "pos": "nom",
     "example_jp": "この問題は難しいです。",
     "example_fr": "Cet exercice est difficile.",
+    "example_en": "This problem is difficult.",
     "freq_rank": 292,
     "tags": [
       "school-work",
@@ -267,9 +305,11 @@
     "jp": "教室",
     "reading": "きょうしつ",
     "meaning_fr": "salle de classe",
+    "meaning_en": "classroom",
     "pos": "nom",
     "example_jp": "教室に学生が十人います。",
     "example_fr": "Il y a dix étudiants dans la salle de classe.",
+    "example_en": "There are ten students in the classroom.",
     "freq_rank": 303,
     "tags": [
       "school-work",
@@ -281,9 +321,11 @@
     "jp": "辞書",
     "reading": "じしょ",
     "meaning_fr": "dictionnaire",
+    "meaning_en": "dictionary",
     "pos": "nom",
     "example_jp": "辞書で言葉を調べます。",
     "example_fr": "Je cherche un mot dans le dictionnaire.",
+    "example_en": "I look up words in the dictionary.",
     "freq_rank": 314,
     "tags": [
       "school-work",
@@ -295,9 +337,11 @@
     "jp": "鉛筆",
     "reading": "えんぴつ",
     "meaning_fr": "crayon",
+    "meaning_en": "pencil",
     "pos": "nom",
     "example_jp": "鉛筆で書きます。",
     "example_fr": "J'écris au crayon.",
+    "example_en": "I write with a pencil.",
     "freq_rank": 325,
     "tags": [
       "school-work",
@@ -309,9 +353,11 @@
     "jp": "ボールペン",
     "reading": "ボールペン",
     "meaning_fr": "stylo à bille",
+    "meaning_en": "ballpoint pen",
     "pos": "nom",
     "example_jp": "黒いボールペンを買いました。",
     "example_fr": "J'ai acheté un stylo à bille noir.",
+    "example_en": "I bought a black ballpoint pen.",
     "freq_rank": 336,
     "tags": [
       "school-work",
@@ -323,9 +369,11 @@
     "jp": "紙",
     "reading": "かみ",
     "meaning_fr": "papier",
+    "meaning_en": "paper",
     "pos": "nom",
     "example_jp": "紙に名前を書きます。",
     "example_fr": "J'écris mon nom sur une feuille.",
+    "example_en": "I write my name on the paper.",
     "freq_rank": 347,
     "tags": [
       "school-work",
@@ -337,9 +385,11 @@
     "jp": "単語",
     "reading": "たんご",
     "meaning_fr": "mot ; vocabulaire",
+    "meaning_en": "word; vocabulary",
     "pos": "nom",
     "example_jp": "毎日、新しい単語を覚えます。",
     "example_fr": "J'apprends de nouveaux mots chaque jour.",
+    "example_en": "I learn new words every day.",
     "freq_rank": 358,
     "tags": [
       "school-work"
@@ -350,9 +400,11 @@
     "jp": "歴史",
     "reading": "れきし",
     "meaning_fr": "histoire",
+    "meaning_en": "history",
     "pos": "nom",
     "example_jp": "日本の歴史が好きです。",
     "example_fr": "J'aime l'histoire du Japon.",
+    "example_en": "I like Japanese history.",
     "freq_rank": 369,
     "tags": [
       "school-work",
@@ -365,9 +417,11 @@
     "jp": "英語",
     "reading": "えいご",
     "meaning_fr": "anglais",
+    "meaning_en": "English (language)",
     "pos": "nom",
     "example_jp": "英語は少し分かります。",
     "example_fr": "Je comprends un peu l'anglais.",
+    "example_en": "I understand a little English.",
     "freq_rank": 380,
     "tags": [
       "school-work",
@@ -379,9 +433,11 @@
     "jp": "インターネット",
     "reading": "インターネット",
     "meaning_fr": "internet",
+    "meaning_en": "internet",
     "pos": "nom",
     "example_jp": "インターネットで調べます。",
     "example_fr": "Je cherche sur internet.",
+    "example_en": "I look it up on the internet.",
     "freq_rank": 391,
     "tags": [
       "school-work"
@@ -392,9 +448,11 @@
     "jp": "練習",
     "reading": "れんしゅう",
     "meaning_fr": "entraînement ; exercice",
+    "meaning_en": "practice; exercise",
     "pos": "nom",
     "example_jp": "毎日、漢字を練習します。",
     "example_fr": "Je m'entraîne aux kanji tous les jours.",
+    "example_en": "I practice kanji every day.",
     "freq_rank": 402,
     "tags": [
       "school-work",
@@ -406,9 +464,11 @@
     "jp": "答え",
     "reading": "こたえ",
     "meaning_fr": "réponse",
+    "meaning_en": "answer",
     "pos": "nom",
     "example_jp": "答えは三番です。",
     "example_fr": "La réponse est la numéro trois.",
+    "example_en": "The answer is number three.",
     "freq_rank": 485,
     "tags": [
       "school-work",
@@ -420,9 +480,11 @@
     "jp": "黒板",
     "reading": "こくばん",
     "meaning_fr": "tableau noir",
+    "meaning_en": "blackboard",
     "pos": "nom",
     "example_jp": "黒板に漢字を書きます。",
     "example_fr": "J'écris des kanji au tableau.",
+    "example_en": "I write kanji on the blackboard.",
     "freq_rank": 497,
     "tags": [
       "school-work"
@@ -433,9 +495,11 @@
     "jp": "教科書",
     "reading": "きょうかしょ",
     "meaning_fr": "manuel scolaire",
+    "meaning_en": "textbook",
     "pos": "nom",
     "example_jp": "教科書を開けてください。",
     "example_fr": "Ouvrez votre manuel, s'il vous plaît.",
+    "example_en": "Please open your textbooks.",
     "freq_rank": 509,
     "tags": [
       "school-work"
@@ -446,9 +510,11 @@
     "jp": "消しゴム",
     "reading": "けしゴム",
     "meaning_fr": "gomme",
+    "meaning_en": "eraser",
     "pos": "nom",
     "example_jp": "消しゴムで字を消します。",
     "example_fr": "J'efface l'écriture avec la gomme.",
+    "example_en": "I erase the writing with an eraser.",
     "freq_rank": 521,
     "tags": [
       "school-work"
@@ -459,9 +525,11 @@
     "jp": "はさみ",
     "reading": "はさみ",
     "meaning_fr": "ciseaux",
+    "meaning_en": "scissors",
     "pos": "nom",
     "example_jp": "はさみで紙を切ります。",
     "example_fr": "Je coupe du papier avec des ciseaux.",
+    "example_en": "I cut paper with scissors.",
     "freq_rank": 533,
     "tags": [
       "school-work"
@@ -472,9 +540,11 @@
     "jp": "文法",
     "reading": "ぶんぽう",
     "meaning_fr": "grammaire",
+    "meaning_en": "grammar",
     "pos": "nom",
     "example_jp": "日本語の文法はおもしろいです。",
     "example_fr": "La grammaire japonaise est intéressante.",
+    "example_en": "Japanese grammar is interesting.",
     "freq_rank": 545,
     "tags": [
       "school-work"
@@ -485,9 +555,11 @@
     "jp": "会話",
     "reading": "かいわ",
     "meaning_fr": "conversation",
+    "meaning_en": "conversation",
     "pos": "nom",
     "example_jp": "会話の練習をします。",
     "example_fr": "Je m'entraîne à la conversation.",
+    "example_en": "I practice conversation.",
     "freq_rank": 555,
     "tags": [
       "school-work",
@@ -499,9 +571,11 @@
     "jp": "会議",
     "reading": "かいぎ",
     "meaning_fr": "réunion",
+    "meaning_en": "meeting",
     "pos": "nom",
     "example_jp": "三時から会議があります。",
     "example_fr": "Il y a une réunion à partir de trois heures.",
+    "example_en": "There is a meeting from three o'clock.",
     "freq_rank": 564,
     "tags": [
       "school-work",
@@ -513,9 +587,11 @@
     "jp": "コンピューター",
     "reading": "コンピューター",
     "meaning_fr": "ordinateur",
+    "meaning_en": "computer",
     "pos": "nom",
     "example_jp": "このコンピューターは古いです。",
     "example_fr": "Cet ordinateur est vieux.",
+    "example_en": "This computer is old.",
     "freq_rank": 573,
     "tags": [
       "school-work"
@@ -526,9 +602,11 @@
     "jp": "資料",
     "reading": "しりょう",
     "meaning_fr": "documents ; dossier",
+    "meaning_en": "documents; materials",
     "pos": "nom",
     "example_jp": "会議の資料を作ります。",
     "example_fr": "Je prépare les documents de la réunion.",
+    "example_en": "I prepare the materials for the meeting.",
     "freq_rank": 581,
     "tags": [
       "school-work"
@@ -539,9 +617,11 @@
     "jp": "研究",
     "reading": "けんきゅう",
     "meaning_fr": "recherche ; étude",
+    "meaning_en": "research; study",
     "pos": "nom",
     "example_jp": "大学で日本の歴史を研究しています。",
     "example_fr": "Je fais des recherches sur l'histoire du Japon à l'université.",
+    "example_en": "I'm researching Japanese history at university.",
     "freq_rank": 589,
     "tags": [
       "school-work",
@@ -553,9 +633,11 @@
     "jp": "卒業",
     "reading": "そつぎょう",
     "meaning_fr": "fin d'études ; diplôme",
+    "meaning_en": "graduation",
     "pos": "nom",
     "example_jp": "来年、大学を卒業します。",
     "example_fr": "L'année prochaine, je termine l'université.",
+    "example_en": "I'll graduate from university next year.",
     "freq_rank": 596,
     "tags": [
       "school-work",
@@ -567,9 +649,11 @@
     "jp": "合格",
     "reading": "ごうかく",
     "meaning_fr": "réussite (à un examen)",
+    "meaning_en": "passing (an exam)",
     "pos": "nom",
     "example_jp": "試験に合格しました。",
     "example_fr": "J'ai réussi l'examen.",
+    "example_en": "I passed the exam.",
     "freq_rank": 603,
     "tags": [
       "school-work"
@@ -580,9 +664,11 @@
     "jp": "留学",
     "reading": "りゅうがく",
     "meaning_fr": "études à l'étranger",
+    "meaning_en": "studying abroad",
     "pos": "nom",
     "example_jp": "日本に留学したいです。",
     "example_fr": "Je voudrais faire mes études au Japon.",
+    "example_en": "I want to study abroad in Japan.",
     "freq_rank": 610,
     "tags": [
       "school-work",
@@ -594,9 +680,11 @@
     "jp": "通う",
     "reading": "かよう",
     "meaning_fr": "aller régulièrement (à l'école, au travail)",
+    "meaning_en": "to commute; to attend regularly (school, work)",
     "pos": "verbe",
     "example_jp": "毎日、学校に通っています。",
     "example_fr": "Je vais à l'école tous les jours.",
+    "example_en": "I go to school every day.",
     "freq_rank": 614,
     "tags": [
       "school-work",
@@ -608,9 +696,11 @@
     "jp": "コピー",
     "reading": "コピー",
     "meaning_fr": "photocopie",
+    "meaning_en": "copy; photocopy",
     "pos": "nom",
     "example_jp": "資料をコピーします。",
     "example_fr": "Je photocopie les documents.",
+    "example_en": "I copy the documents.",
     "freq_rank": 617,
     "tags": [
       "school-work"
@@ -621,9 +711,11 @@
     "jp": "定規",
     "reading": "じょうぎ",
     "meaning_fr": "règle (outil)",
+    "meaning_en": "ruler (tool)",
     "pos": "nom",
     "example_jp": "定規で線を引きます。",
     "example_fr": "Je trace une ligne avec la règle.",
+    "example_en": "I draw a line with a ruler.",
     "freq_rank": 635,
     "tags": [
       "school-work"
@@ -634,9 +726,11 @@
     "jp": "文房具",
     "reading": "ぶんぼうぐ",
     "meaning_fr": "papeterie ; fournitures",
+    "meaning_en": "stationery; school supplies",
     "pos": "nom",
     "example_jp": "文房具は駅の近くの店で買います。",
     "example_fr": "J'achète mes fournitures dans un magasin près de la gare.",
+    "example_en": "I buy stationery at a store near the station.",
     "freq_rank": 642,
     "tags": [
       "school-work"
@@ -647,9 +741,11 @@
     "jp": "発音",
     "reading": "はつおん",
     "meaning_fr": "prononciation",
+    "meaning_en": "pronunciation",
     "pos": "nom",
     "example_jp": "発音は難しいです。",
     "example_fr": "La prononciation est difficile.",
+    "example_en": "Pronunciation is difficult.",
     "freq_rank": 648,
     "tags": [
       "school-work"
@@ -660,9 +756,11 @@
     "jp": "作文",
     "reading": "さくぶん",
     "meaning_fr": "rédaction",
+    "meaning_en": "essay; composition",
     "pos": "nom",
     "example_jp": "日本語で作文を書きました。",
     "example_fr": "J'ai écrit une rédaction en japonais.",
+    "example_en": "I wrote an essay in Japanese.",
     "freq_rank": 653,
     "tags": [
       "school-work"
@@ -673,9 +771,11 @@
     "jp": "数学",
     "reading": "すうがく",
     "meaning_fr": "mathématiques",
+    "meaning_en": "mathematics; math",
     "pos": "nom",
     "example_jp": "数学は難しいです。",
     "example_fr": "Les mathématiques sont difficiles.",
+    "example_en": "Math is difficult.",
     "freq_rank": 657,
     "tags": [
       "school-work"
@@ -686,9 +786,11 @@
     "jp": "科学",
     "reading": "かがく",
     "meaning_fr": "science",
+    "meaning_en": "science",
     "pos": "nom",
     "example_jp": "科学はおもしろいです。",
     "example_fr": "La science est passionnante.",
+    "example_en": "Science is interesting.",
     "freq_rank": 660,
     "tags": [
       "school-work"
@@ -699,9 +801,11 @@
     "jp": "給料",
     "reading": "きゅうりょう",
     "meaning_fr": "salaire",
+    "meaning_en": "salary; pay",
     "pos": "nom",
     "example_jp": "毎月、二十五日に給料をもらいます。",
     "example_fr": "Je reçois mon salaire le 25 de chaque mois.",
+    "example_en": "I get paid on the 25th of every month.",
     "freq_rank": 663,
     "tags": [
       "school-work"
@@ -712,9 +816,11 @@
     "jp": "残業",
     "reading": "ざんぎょう",
     "meaning_fr": "heures supplémentaires",
+    "meaning_en": "overtime (work)",
     "pos": "nom",
     "example_jp": "今日は残業します。",
     "example_fr": "Aujourd'hui, je fais des heures supplémentaires.",
+    "example_en": "I'm working overtime today.",
     "freq_rank": 665,
     "tags": [
       "school-work"
@@ -725,9 +831,11 @@
     "jp": "出張",
     "reading": "しゅっちょう",
     "meaning_fr": "déplacement professionnel",
+    "meaning_en": "business trip",
     "pos": "nom",
     "example_jp": "来週、大阪に出張します。",
     "example_fr": "La semaine prochaine, je vais à Osaka en déplacement professionnel.",
+    "example_en": "I'm going to Osaka on a business trip next week.",
     "freq_rank": 667,
     "tags": [
       "school-work"
@@ -738,9 +846,11 @@
     "jp": "キーボード",
     "reading": "キーボード",
     "meaning_fr": "clavier",
+    "meaning_en": "keyboard",
     "pos": "nom",
     "example_jp": "キーボードが壊れました。",
     "example_fr": "Le clavier est cassé.",
+    "example_en": "The keyboard broke.",
     "freq_rank": 669,
     "tags": [
       "school-work"
@@ -751,9 +861,11 @@
     "jp": "名刺",
     "reading": "めいし",
     "meaning_fr": "carte de visite",
+    "meaning_en": "business card",
     "pos": "nom",
     "example_jp": "名刺を忘れました。",
     "example_fr": "J'ai oublié mes cartes de visite.",
+    "example_en": "I forgot my business cards.",
     "freq_rank": 671,
     "tags": [
       "school-work"
@@ -764,9 +876,11 @@
     "jp": "事務所",
     "reading": "じむしょ",
     "meaning_fr": "bureau (local) ; agence",
+    "meaning_en": "office; agency",
     "pos": "nom",
     "example_jp": "事務所は駅の近くです。",
     "example_fr": "Le bureau est près de la gare.",
+    "example_en": "The office is near the station.",
     "freq_rank": 673,
     "tags": [
       "school-work"
@@ -777,9 +891,11 @@
     "jp": "工場",
     "reading": "こうじょう",
     "meaning_fr": "usine",
+    "meaning_en": "factory",
     "pos": "nom",
     "example_jp": "この工場で車を作ります。",
     "example_fr": "On fabrique des voitures dans cette usine.",
+    "example_en": "They make cars at this factory.",
     "freq_rank": 675,
     "tags": [
       "school-work"
@@ -790,9 +906,11 @@
     "jp": "入学",
     "reading": "にゅうがく",
     "meaning_fr": "entrée à l'école ; inscription",
+    "meaning_en": "starting school; enrollment",
     "pos": "nom",
     "example_jp": "四月に大学に入学します。",
     "example_fr": "J'entre à l'université en avril.",
+    "example_en": "I'm starting university in April.",
     "freq_rank": 677,
     "tags": [
       "school-work"
@@ -803,9 +921,11 @@
     "jp": "成績",
     "reading": "せいせき",
     "meaning_fr": "résultats ; notes",
+    "meaning_en": "results; grades",
     "pos": "nom",
     "example_jp": "今年の成績はよかったです。",
     "example_fr": "Mes notes de cette année étaient bonnes.",
+    "example_en": "My grades this year were good.",
     "freq_rank": 679,
     "tags": [
       "school-work"
@@ -816,9 +936,11 @@
     "jp": "勤める",
     "reading": "つとめる",
     "meaning_fr": "travailler (pour une entreprise)",
+    "meaning_en": "to work (for a company); to be employed",
     "pos": "verbe",
     "example_jp": "会社に勤めています。",
     "example_fr": "Je travaille dans une entreprise.",
+    "example_en": "I work for a company.",
     "freq_rank": 681,
     "tags": [
       "school-work"
@@ -829,9 +951,11 @@
     "jp": "印刷",
     "reading": "いんさつ",
     "meaning_fr": "impression",
+    "meaning_en": "printing",
     "pos": "nom",
     "example_jp": "資料を印刷します。",
     "example_fr": "J'imprime les documents.",
+    "example_en": "I print the documents.",
     "freq_rank": 683,
     "tags": [
       "school-work"
@@ -842,9 +966,11 @@
     "jp": "書類",
     "reading": "しょるい",
     "meaning_fr": "documents ; dossier administratif",
+    "meaning_en": "documents; paperwork",
     "pos": "nom",
     "example_jp": "書類に名前を書いてください。",
     "example_fr": "Écrivez votre nom sur le document, s'il vous plaît.",
+    "example_en": "Please write your name on the document.",
     "freq_rank": 685,
     "tags": [
       "school-work"
