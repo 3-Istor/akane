@@ -46,7 +46,7 @@
   font-size: 20px;
 }
 
-/* Mots solides */
+/* Mots retenus */
 .progress__hero {
   display: flex;
   flex-direction: column;
@@ -82,6 +82,19 @@
   font-size: 17px;
   font-weight: 700;
   color: var(--ink-soft);
+}
+
+.progress__solid-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.progress__solid-way {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .progress__solid-count {

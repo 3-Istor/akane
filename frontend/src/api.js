@@ -88,7 +88,7 @@ export const finishStory = (slug, addWords, wordSlugs) =>
     ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
   })
 
-// -> {solid, solid_meaning, solid_reading, learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
+// -> {solid, solid_meaning, solid_reading, learning, meaning_learning, reading_learning, total_reviews, retention_30d, week: {days, done, goal}, per_day: [{day, reviews}],
 //     lookups_30d: {reading, meaning}, top_lookups: [{slug, jp, reading, meaning_fr, count}]}
 export const getStats = () => request('GET', '/stats')
 

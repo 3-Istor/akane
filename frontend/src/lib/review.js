@@ -60,7 +60,7 @@ export function sessionCounts(session) {
 // What the live region says when a card becomes solid.
 export function solidAnnouncement(card) {
   const jp = card?.item?.jp ?? ''
-  return isReadingCard(card) ? `La lecture de ${jp} est maintenant solide.` : `${jp} est maintenant un mot solide.`
+  return isReadingCard(card) ? `La lecture de ${jp} est maintenant retenue.` : `${jp} est maintenant un mot retenu.`
 }
 
 // Clamp a setting stepper value.

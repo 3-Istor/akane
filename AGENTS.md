@@ -2,8 +2,8 @@
 
 Akane is a Japanese-learning web app for one French learner (Brian), phone first. A daily session of
 about 15 minutes: spaced-repetition reviews (FSRS), then a short original story with furigana.
-Progress is counted in "mots solides" (verified words with stability of 21 days or more) and a
-forgiving weekly goal of 5 days out of 7. The UI is in French.
+Progress is counted in "mots solides" (verified words with stability of 21 days or more; the UI calls them
+"mots retenus") and a forgiving weekly goal of 5 days out of 7. The UI is in French.
 
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
 `backend/content/`), and has no streak, no points and no leaderboard. Japanese audio (one VOICEVOX voice,

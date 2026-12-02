@@ -81,8 +81,8 @@ describe('sessionCounts', () => {
 
 describe('solidAnnouncement', () => {
   it('speaks of the word or of its reading', () => {
-    expect(solidAnnouncement({ kind: 'meaning', item: { jp: '山' } })).toBe('山 est maintenant un mot solide.')
-    expect(solidAnnouncement({ kind: 'reading', item: { jp: '山' } })).toBe('La lecture de 山 est maintenant solide.')
+    expect(solidAnnouncement({ kind: 'meaning', item: { jp: '山' } })).toBe('山 est maintenant un mot retenu.')
+    expect(solidAnnouncement({ kind: 'reading', item: { jp: '山' } })).toBe('La lecture de 山 est maintenant retenue.')
   })
 })
 

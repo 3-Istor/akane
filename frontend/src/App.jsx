@@ -1,4 +1,5 @@
 import Art from './components/Art.jsx'
+import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
@@ -37,10 +38,12 @@ function Screen({ name, params }) {
 
 export default function App() {
   const { name, params } = useRoute()
+  const tab = tabFor(name)
   // The seals toast lives above the screens, so it survives a navigation (placement -> home).
   return (
     <>
       <Screen name={name} params={params} />
+      {tab && <TabBar active={tab} />}
       <Unlocked />
     </>
   )

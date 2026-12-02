@@ -44,6 +44,16 @@ def _per_day(db: Session, user: User, now: datetime) -> list[DayCount]:
 TOP_LOOKUPS = 5
 
 
+def learning_count(db: Session, user: User, kind: str) -> int:
+    """Cards of one kind on their way: reviewed at least once for real (a ReviewLog, so placement
+    guesses do not count) and not yet solid (verified with a stability of SOLID_DAYS or more)."""
+    reviewed = select(ReviewLog.id).where(ReviewLog.card_id == Card.id).exists()
+    solid = Card.verified.is_(True) & (func.coalesce(Card.stability, 0) >= srs.SOLID_DAYS)
+    return db.scalar(
+        select(func.count(Card.id)).where(Card.user_id == user.id, Card.kind == kind, reviewed, ~solid)
+    ) or 0
+
+
 def _lookups(db: Session, user: User, now: datetime) -> tuple[LookupCounts, list[TopLookup]]:
     since = now - timedelta(days=RETENTION_DAYS)
     base = (LookupLog.user_id == user.id, LookupLog.created_at >= since)
@@ -75,6 +85,8 @@ def stats(db: Session, user: User, now: datetime) -> StatsOut:
         solid_meaning=solid_meaning,
         solid_reading=solid_reading,
         learning=total_cards - solid,
+        meaning_learning=learning_count(db, user, srs.MEANING),
+        reading_learning=learning_count(db, user, srs.READING),
         total_reviews=total_reviews,
         retention_30d=_retention(db, user, now),
         week=week_out(db, user, now),

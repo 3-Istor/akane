@@ -50,13 +50,13 @@ CATALOG: list[dict] = [
     _a("premiere-histoire", "読", "Première histoire", "Lire une histoire jusqu'au bout.", "premiers-pas"),
     _a("placement", "測", "Point de départ", "Faire le test de placement.", "premiers-pas"),
     *[
-        _a(f"solides-{n}", k, f"{_number(n)} mots solides",
-           f"Avoir {_number(n)} mots solides : vérifiés, et retenus pour 21 jours ou plus.", "mots")
+        _a(f"solides-{n}", k, f"{_number(n)} mots retenus",
+           f"Avoir {_number(n)} mots retenus : vérifiés, et dont tu te souviens encore après trois semaines.", "mots")
         for n, k in SOLID_STEPS
     ],
     *[
-        _a(f"lectures-{n}", k, f"{n} lectures solides",
-           f"Savoir lire {n} mots en kanji, de façon solide.", "lectures")
+        _a(f"lectures-{n}", k, f"{n} lectures retenues",
+           f"Savoir lire {n} mots en kanji, et t'en souvenir encore après trois semaines.", "lectures")
         for n, k in READING_STEPS
     ],
     *[
