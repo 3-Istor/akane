@@ -182,3 +182,16 @@ def test_no_hint_event_when_the_first_try_was_correct(client, as_user, db):
 
     assert db.query(Event).count() == 0
     assert db.query(AnswerLog).one().first_typed == "がっこう"
+
+
+def test_hint_counted_when_the_learner_gives_up_after_it(client, as_user, db):
+    # The card turned by a tap after a hint: the first try is both the answer and first_typed.
+    u, w, card = setup_card(client, db)
+
+    body = client.post(
+        "/api/reviews", json={"card_id": card.id, "rating": 1, "typed": "がこう", "first_typed": "がこう"}
+    ).json()
+
+    assert body["verdict"] != "correct"
+    event = db.query(Event).one()
+    assert (event.name, event.feature, event.props) == ("hint_shown", "hint", {"code": "small_tsu"})

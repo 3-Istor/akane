@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { getMe, updateSettings } from '../api.js'
 import { ArtImg } from '../components/Art.jsx'
 import Icon from '../components/Icon.jsx'
+import MidDot from '../components/MidDot.jsx'
 import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
@@ -144,7 +145,7 @@ function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
         <div className="lab-card__body">
           <section className="lab-block">
             <h3 className="lab-block__kicker">{t('lab.what')}</h3>
-            <p>{t(textKey(id, 'what'))}</p>
+            <p><MidDot text={t(textKey(id, 'what'))} /></p>
           </section>
           <section className="lab-block lab-block--why">
             <h3 className="lab-block__kicker">{t(soon ? 'lab.whySoon' : 'lab.why')}</h3>

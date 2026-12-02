@@ -1,6 +1,6 @@
 // Helpers of the review flow (session screen), kept pure for the tests.
 import { t } from '../i18n/index.js'
-import { normalizeKana } from './reading.js'
+import { normalizeKana, verdictFor } from './reading.js'
 
 // Labels come from the dictionaries: ratingLabel(value).
 export const RATINGS = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }]
@@ -30,6 +30,31 @@ export function preselectAfterHint(verdict, usedHint) {
 export function hintFrom(flags, result, alreadyHinted) {
   if (!flags?.hint || alreadyHinted || !result || result.verdict === 'correct') return null
   return HINT_CODES.includes(result.hint) ? result.hint : null
+}
+
+// Test flags of the session from GET /api/me: both off unless the server sends them (an older
+// backend, or no answer yet), so the card then works exactly as before.
+export function sessionFlags(me) {
+  const flags = me?.flags && typeof me.flags === 'object' ? me.flags : null
+  return { golden: flags?.golden === true, hint: flags?.hint === true }
+}
+
+// Whether a typed reading goes to POST /reviews/check before the card turns: hint on, first try,
+// and a reading that is not right (a right one turns at once, judged by the same rules as the server).
+export function needsCheck(flags, alreadyHinted, verdict) {
+  return Boolean(flags?.hint) && !alreadyHinted && verdict !== 'correct'
+}
+
+// The answer kept when the card is turned by a tap instead of a typed answer, or null (no answer):
+// the reading being checked if a check is in flight, else the first try if a hint was shown. After a
+// hint, first_typed is always set, so the server counts the hint that was shown.
+export function answerOnReveal(reading, pending, hint) {
+  const firstTyped = hint?.firstTyped
+  if (pending?.typed) {
+    return { typed: pending.typed, verdict: verdictFor(pending.typed, reading), confident: pending.confident, firstTyped }
+  }
+  if (firstTyped) return { typed: firstTyped, verdict: verdictFor(firstTyped, reading), firstTyped }
+  return null
 }
 
 // A wrong reading typed while sure: the golden error, whose back is drawn in gold.

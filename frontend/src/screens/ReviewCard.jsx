@@ -1,6 +1,7 @@
 import { forwardRef, useEffect } from 'react'
 import { bind, unbind } from 'wanakana'
 import Button from '../components/Button.jsx'
+import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
 import { exampleUrl, wordUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
@@ -119,7 +120,7 @@ function Verdict({ answer }) {
           </>
         )}
       </p>
-      {firstTyped && (
+      {firstTyped && firstTyped !== typed && (
         <p className="review-card__first-try">
           {t('card.firstTry')}{' '}
           <del lang="ja">{firstTyped}</del>
@@ -139,11 +140,15 @@ function GoldenNote() {
       </span>
       <span className="review-card__golden-text">
         <strong>{t('card.goldenTitle')}</strong>
-        <span>{t('card.golden')}</span>
+        <span><MidDot text={t('card.golden')} /></span>
       </span>
     </p>
   )
 }
+
+// A press on Sure or Guessing must not take the focus from the field: on a phone the keyboard would
+// close, and could not be reopened by script once the hint check comes back.
+const keepFieldFocus = (event) => event.preventDefault()
 
 // Sure or Guessing, under the field when the golden error is on: both judge the typed reading.
 function SureChoice({ onChoose, busy, helpId, showHelp }) {
@@ -156,15 +161,17 @@ function SureChoice({ onChoose, busy, helpId, showHelp }) {
           className="review-card__sure-btn"
           aria-keyshortcuts="Shift+Enter"
           aria-disabled={busy || undefined}
+          onMouseDown={keepFieldFocus}
           onClick={() => onChoose(true)}
         >
-          {t('card.sure')}
+          <MidDot text={t('card.sure')} />
         </Button>
         <Button
           variant="paper"
           className="review-card__sure-btn"
           aria-keyshortcuts="Enter"
           aria-disabled={busy || undefined}
+          onMouseDown={keepFieldFocus}
           onClick={() => onChoose(false)}
         >
           {t('card.guess')}
@@ -224,10 +231,9 @@ const ReviewCard = forwardRef(function ReviewCard(
   // Sure or Guessing: the field is read here, as WanaKana owns its value.
   const choose = (confident) => {
     const value = inputRef?.current?.value.trim() ?? ''
-    if (!value) {
-      inputRef?.current?.focus({ preventScroll: true })
-      return
-    }
+    // Still inside the tap: the field keeps (or gets back) the focus, so a second try can be typed at once.
+    inputRef?.current?.focus({ preventScroll: true })
+    if (!value) return
     onTyped(value, { sure: confident })
   }
   return (

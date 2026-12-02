@@ -13,8 +13,8 @@ import { formatInterval } from '../lib/format.js'
 import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { play, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
-import { flagsOf } from '../lib/labo.js'
 import {
+  answerOnReveal,
   hintFrom,
   isReadingCard,
   isTextEntry,
@@ -22,7 +22,9 @@ import {
   preselectAfterHint,
   RATINGS,
   ratingLabel,
+  needsCheck,
   reviewExtras,
+  sessionFlags,
   solidAnnouncement,
 } from '../lib/review.js'
 import { announceUnlocked } from '../lib/unlocked.js'
@@ -98,7 +100,8 @@ export default function Session() {
   const shownAt = useRef(0)
   const firstDuration = useRef(null) // time to the first answer, kept across a failed attempt
   const timer = useRef(null)
-  const pendingCheck = useRef(null) // card_id of the check in flight; cleared when the card turns or changes
+  // {cardId, typed, confident} of the check in flight; cleared when the card turns or changes
+  const pendingCheck = useRef(null)
 
   useEffect(() => {
     let ignore = false
@@ -135,7 +138,7 @@ export default function Session() {
     let ignore = false
     getMe()
       .then((me) => {
-        if (!ignore) setFlags(flagsOf(me))
+        if (!ignore) setFlags(sessionFlags(me))
       })
       .catch(() => {})
     return () => {
@@ -182,23 +185,33 @@ export default function Session() {
     cardRef.current?.focus({ preventScroll: true }) // Space or Enter still turns the card
   }
 
-  // The card turned by a tap after a hint: the first try is the answer that was given.
+  // The card turned by a tap (or Space) instead of a typed answer. While a check is in flight, the
+  // reading being checked is the answer. After a hint, the first try is the answer that was given, and
+  // it is also sent as first_typed so the server counts the hint that was shown.
   const revealCard = useCallback(() => {
     const current = cards[index]
-    if (hint && !answer && current) setAnswer({ typed: hint.firstTyped, verdict: verdictFor(hint.firstTyped, current.item.reading) })
+    const pending = pendingCheck.current?.cardId === current?.card_id ? pendingCheck.current : null
+    if (current && !answer) {
+      const given = answerOnReveal(current.item.reading, pending, hint)
+      if (given) setAnswer(given)
+    }
     reveal()
   }, [cards, index, hint, answer, reveal])
 
   // Enter in the field (or Sure / Guessing): judge the typed reading, turn the card, preselect a rating.
   // With the hint on, a first try that is not right is checked by the server first: if it names the
   // slip, the card stays on its front for a second try. If the check fails, the card turns as usual.
+  // A right reading (same rules as the server) turns at once: no wait, and the word still plays from the tap.
+  // The field stays mounted, editable and focused during the check (the phone keyboard stays open);
+  // extra submits are ignored until the server answers.
   const submitTyped = useCallback(
     async (typed, { sure = false } = {}) => {
       const current = cards[index]
       if (!current || revealed || pendingCheck.current !== null) return
       const confident = flags.golden ? sure : undefined
-      if (flags.hint && !hint) {
-        pendingCheck.current = current.card_id
+      const verdict = verdictFor(typed, current.item.reading)
+      if (needsCheck(flags, Boolean(hint), verdict)) {
+        pendingCheck.current = { cardId: current.card_id, typed, confident }
         setChecking(true)
         let result = null
         try {
@@ -207,7 +220,7 @@ export default function Session() {
           result = null // network or server trouble: no hint, the usual flow
         }
         // The card was turned (or left) while the server answered: nothing more to do here.
-        if (pendingCheck.current !== current.card_id) return
+        if (pendingCheck.current?.cardId !== current.card_id) return
         pendingCheck.current = null
         setChecking(false)
         const code = hintFrom(flags, result, false)
@@ -221,7 +234,7 @@ export default function Session() {
           return
         }
       }
-      setAnswer({ typed, verdict: verdictFor(typed, current.item.reading), confident, firstTyped: hint?.firstTyped })
+      setAnswer({ typed, verdict, confident, firstTyped: hint?.firstTyped })
       reveal()
     },
     [cards, index, revealed, reveal, flags, hint],

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
 import { demoVerdict } from '../../lib/labo.js'
+import MidDot from '../MidDot.jsx'
 import Button from '../Button.jsx'
 import DemoCard from './DemoCard.jsx'
 import DemoInput from './DemoInput.jsx'
@@ -46,7 +47,7 @@ export default function GoldenDemo({ onTry }) {
                   </span>{' '}
                   {t('demo.golden.title')}
                 </strong>
-                <span>{t('demo.golden.text')}</span>
+                <span><MidDot text={t('demo.golden.text')} /></span>
               </>
             ) : (
               <strong>{t(result.verdict === 'correct' ? 'demo.golden.right' : `verdict.${result.verdict}`)}</strong>
@@ -70,12 +71,12 @@ export default function GoldenDemo({ onTry }) {
   return (
     <div className="demo demo--golden">
       <DemoCard word={WORD.jp} />
-      <p className="demo__tip">{t('demo.golden.tip')}</p>
+      <p className="demo__tip"><MidDot text={t('demo.golden.tip')} /></p>
       {/* Enter is "guessing", as on the real cards: being sure is a choice, never a default. */}
       <DemoInput ref={field} id="demo-golden" label={t('card.typeLabel')} onValue={setTyped} onEnter={() => answer(false)} />
       <div className="demo__choice" role="group" aria-label={t('demo.golden.choose')}>
         <Button variant="primary" size="sm" className="demo__lantern" onClick={() => answer(true)}>
-          {t('demo.golden.sure')}
+          <MidDot text={t('demo.golden.sure')} />
         </Button>
         <Button variant="paper" size="sm" className="demo__lantern" onClick={() => answer(false)}>
           {t('demo.golden.guess')}

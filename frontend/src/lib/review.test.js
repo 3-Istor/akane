@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { setLanguage, t } from '../i18n/index.js'
 import {
+  answerOnReveal,
   clampSetting,
   FINE_POINTER,
   HINT_CODES,
   hintFrom,
   isGolden,
   isTextEntry,
+  needsCheck,
   prefersTyping,
   preselectAfterHint,
   preselectFor,
   ratingLabel,
   reviewExtras,
   sessionCounts,
+  sessionFlags,
   solidAnnouncement,
   verdictLabel,
 } from './review.js'
@@ -174,5 +177,49 @@ describe('hints and golden errors', () => {
       }
     }
     setLanguage('fr')
+  })
+})
+
+describe('sessionFlags', () => {
+  it('keeps both tests off without flags from the server (older backend, no answer)', () => {
+    expect(sessionFlags(undefined)).toEqual({ golden: false, hint: false })
+    expect(sessionFlags({ display_name: 'Brian' })).toEqual({ golden: false, hint: false })
+    expect(sessionFlags({ flags: null })).toEqual({ golden: false, hint: false })
+  })
+  it('follows the flags the server sends', () => {
+    expect(sessionFlags({ flags: { golden: true, hint: false } })).toEqual({ golden: true, hint: false })
+    expect(sessionFlags({ flags: { golden: false, hint: true } })).toEqual({ golden: false, hint: true })
+  })
+})
+
+describe('needsCheck', () => {
+  it('checks a first try that is not right, with the hint on', () => {
+    expect(needsCheck({ hint: true }, false, 'wrong')).toBe(true)
+    expect(needsCheck({ hint: true }, false, 'close')).toBe(true)
+  })
+  it('never waits for the server on a right reading, a second try or with the hint off', () => {
+    expect(needsCheck({ hint: true }, false, 'correct')).toBe(false)
+    expect(needsCheck({ hint: true }, true, 'wrong')).toBe(false)
+    expect(needsCheck({ hint: false }, false, 'wrong')).toBe(false)
+    expect(needsCheck(undefined, false, 'wrong')).toBe(false)
+  })
+})
+
+describe('answerOnReveal', () => {
+  it('keeps nothing when the card is turned without a typed answer', () => {
+    expect(answerOnReveal('いく', null, null)).toBeNull()
+  })
+  it('keeps the reading being checked when the card is turned during the check', () => {
+    expect(answerOnReveal('いく', { typed: 'いっく', confident: true }, null)).toEqual({
+      typed: 'いっく',
+      verdict: 'close',
+      confident: true,
+      firstTyped: undefined,
+    })
+  })
+  it('keeps the first try as the answer and as first_typed after a hint, so the hint is counted', () => {
+    const answer = answerOnReveal('いく', null, { code: 'small_tsu', firstTyped: 'くる' })
+    expect(answer).toEqual({ typed: 'くる', verdict: 'wrong', firstTyped: 'くる' })
+    expect(reviewExtras(answer)).toEqual({ first_typed: 'くる' })
   })
 })
