@@ -85,12 +85,11 @@ offhours:
   sleepAt: "0 1 * * *"
   wakeAt: "0 6 * * *"
   timezone: "Europe/Paris"
-# La boucle de nuit (docs/runbooks/boucle-de-nuit.md): MCP tools for the night agent, served by the
-# backend on its own port (app/serve.py), reached only through the platform's AI gateway on
-# /mcp/akane as akane__<tool>. The public nginx forwards /api/* to port 8000 only.
+# La boucle de nuit (docs/runbooks/boucle-de-nuit.md): MCP tools for the night agent, mounted by the
+# FastAPI app at /mcp on the service's first port (8000, so no `port:` here), reached only through the
+# platform's AI gateway as akane__<tool>. The public nginx forwards only /api/* to the backend.
 mcp:
   enabled: true
-  port: 8001
   tools:
   - list_learners
   - get_learner_digest
@@ -99,12 +98,10 @@ mcp:
 env:
 - name: ADMIN_USER_IDS
   value: "1"
-# Starts the MCP server on MCP_PORT next to the API.
+# Turns on the /mcp endpoint of the API (off: /mcp answers 404).
 - name: MCP_ENABLED
   value: "true"
-- name: MCP_PORT
-  value: "8001"
 # The Keycloak client (azp) of the agent akane-nuit, the only caller allowed to write a plan.
-# Copy it from the agent's page in the CMP; while it does not match, save_plan refuses.
+# To check in the CMP (agent's page); while it does not match, save_plan refuses and nothing is written.
 - name: MCP_WRITE_AZP
   value: "agent-akane-nuit"

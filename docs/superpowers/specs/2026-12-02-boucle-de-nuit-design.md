@@ -4,8 +4,8 @@
 
 ## 1. Qui fait quoi
 
-- **Un agent hébergé du CNP** (`deploy/values-akane-nuit.yaml`, `type: agent`), Claude Haiku 5.5, effort bas, déclenché à 00:20 Europe/Paris (les pods dorment de 01:00 à 06:00). Il ne voit que trois outils de l'appli, rien d'autre : ni recherche web, ni outil qui rend un texte écrit par un utilisateur.
-- **L'appli sert ces outils en MCP** (SDK officiel `mcp==2.3.0`, HTTP « streamable ») sur un port à part, 8001, chemin `/mcp`. Le nginx public ne transmet que `/api/*` au port 8000 : le serveur MCP n'est pas joignable depuis un navigateur. `/health` ne change pas. `python -m app.serve` lance les deux serveurs dans un même processus ; avec `MCP_ENABLED=false` (défaut local), seul le port 8000 écoute.
+- **Un agent hébergé du CNP** (`deploy/values-akane-nuit.yaml`, modèle d'agent `data-analyst`, isolation par défaut), Claude Haiku 5.5, effort bas, déclenché à 00:20 Europe/Paris (les pods dorment de 01:00 à 06:00). Il ne voit que trois outils de l'appli, rien d'autre : ni recherche web, ni outil qui rend un texte écrit par un utilisateur.
+- **L'appli sert ces outils en MCP** (SDK officiel `mcp==2.3.0`, HTTP « streamable », sans état, réponses JSON), montés dans l'appli FastAPI au chemin `/mcp`, sur le port de l'API (8000) et dans le même processus : le conteneur démarre comme avant (`uvicorn app.main:app`). Le bloc `mcp:` ne donne pas de `port:` (par défaut, le premier port du service, 8000). Le nginx public ne transmet que `/api/*` : `/mcp` n'est pas joignable depuis un navigateur. Le gestionnaire de sessions MCP vit dans le `lifespan` de l'API (un neuf à chaque démarrage). `/health`, `/metrics` et les autres routes ne changent pas. Avec `MCP_ENABLED=false` (défaut local), `/mcp` répond 404.
 - **L'appli applique le plan** : carte « Kon a préparé ta séance » sur l'accueil, cartes de focus en tête de séance, liens vers les écrans existants. Sans plan ou interrupteur éteint, rien ne change.
 
 ## 2. Choix et retrait
@@ -22,11 +22,11 @@
 | `get_learner_digest(user_id)` | lecture | résumé chiffré, JSON compact, moins de 1 500 tokens |
 | `save_plan(user_id, plan)` | écriture | le plan enregistré, ou une erreur de validation |
 
-**Contrôle de l'appelant.** Seule la passerelle appelle, mais chaque requête porte un jeton Keycloak vérifié quand même : signature (JWKS du realm), émetteur `https://auth.3istor.com/realms/3istor`, expiration, claim `project` = `akane` (`MCP_PROJECT`). Pour `save_plan`, `azp` doit valoir le client de l'agent (`MCP_WRITE_AZP`) ; vide, aucune écriture n'est acceptée. Sans jeton valide, la couche HTTP répond 401 avant le MCP.
+**Contrôle de l'appelant.** Seule la passerelle appelle, mais chaque requête porte un jeton Keycloak vérifié quand même : signature (JWKS du realm), émetteur `https://auth.3istor.com/realms/3istor`, expiration, claim `project` = `akane` (`MCP_PROJECT`). Pour `save_plan`, `azp` doit valoir le client de l'agent (`MCP_WRITE_AZP`) ; vide, aucune écriture n'est acceptée. Sans jeton valide, la couche HTTP répond 401 (403 pour un autre projet) avant le MCP ; la lecture des clés du realm se fait hors de la boucle d'événements de l'API.
 
 **Le résumé** (fenêtre de 14 jours, ids d'items du contenu seulement) : rétention par type de carte, charge due demain avec les 12 cartes les plus fragiles, confusions fréquentes (id, jp, lecture, ce qui a été tapé, seulement si ce sont des kana de 12 caractères au plus), contrastes faibles du dojo, section JLPT la plus faible, histoires lues et 3 suivantes, mots proches de « retenus », 5 mots nouveaux candidats, usage par nom d'événement (liste blanche), interrupteurs utiles, dernier plan et s'il a été suivi. Jamais : nom, pseudo, message de la place, idée, carnet de bord, nom de fonction envoyé par le client, texte libre tapé.
 
-**Le plan** (Pydantic strict, champs inconnus refusés) :
+**Le plan** (Pydantic en mode strict, sans conversion de types, champs inconnus refusés) :
 - `focus_item_ids` : 8 au plus, sans doublon, chacun une carte de l'apprenant ou un mot du contenu (`kind = word`) qu'il n'a pas encore.
 - `story_slug` : une histoire existante, facultatif.
 - `blocks` : 1 à 4, ordonnés, dans la liste blanche `focus_reviews`, `kon_learns`, `dojo_contrast:<contraste>`, `jlpt_drill:<vocab|grammar|reading>`, `story:<slug>`.
@@ -52,4 +52,4 @@ Estimation par plan enregistrée (`night_plans.est_tokens`) : trois fois (résum
 
 ## 8. Non vérifiable ici
 
-Le schéma du chart (dépôt `infra-templates`) n'est pas dans ce dépôt : les clés `mcp:` et `agent:` sont écrites d'après les extraits de la documentation du CNP. Le nom du client de l'agent (`azp`) et le chemin interne qu'appelle la passerelle (supposé `/mcp` sur le port déclaré) sont à confirmer dans le CMP.
+Le schéma du chart (dépôt `infra-templates`) n'est pas dans ce dépôt : les clés `mcp:` et `agent:` sont écrites d'après les extraits de la documentation du CNP. Seules les clés citées par la documentation sont utilisées (`mcp:` enabled et tools ; `agent:` template, description, model, effort, maxSteps, trigger, tools, instructions, output). À confirmer dans le CMP : le client de l'agent (`azp`), que la passerelle envoie bien le claim `project`, qu'elle appelle `/mcp` sur le port 8000, et que le modèle `data-analyst` accepte l'outil d'écriture `save_plan` (sinon `assistant`).

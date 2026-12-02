@@ -1,20 +1,22 @@
 """La boucle de nuit: the MCP tools the night agent calls through the platform's AI gateway.
 
-Served on its own port (MCP_PORT, 8001) by app/serve.py, never behind the public nginx, which forwards only
-/api/* to port 8000. Only the gateway can reach it; every request is checked anyway: a Keycloak token of the
+Mounted by app.main at /mcp on the API's port 8000, in the same process. The public nginx forwards only /api/* to
+the backend, so a browser never reaches it; only the gateway can, and every request is checked anyway: a Keycloak token of the
 platform realm (MCP_ISSUER), with the claim `project` equal to MCP_PROJECT, and for the write tool `azp` equal to
 MCP_WRITE_AZP. Tool results are compact JSON strings, to spend few tokens.
 Design: docs/superpowers/specs/2026-12-02-boucle-de-nuit-design.md."""
 import json
 import logging
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from functools import lru_cache
 
 import jwt
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.streamable_http_manager import StreamableHTTPASGIApp
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
+from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app.config import get_settings
@@ -149,37 +151,61 @@ def save_plan(user_id: int, plan: PlanIn, ctx: Context) -> str:
     return night.compact(result)
 
 
-# ------------------------------------------------------------------ the HTTP app
+# ------------------------------------------------------------------ the HTTP endpoint
 
-class CallerCheck:
-    """Refuses any HTTP request without a platform token of this project before it reaches the MCP layer."""
+def _reply(status: int, detail: str) -> list[dict]:
+    body = json.dumps({"detail": detail}).encode()
+    return [{"type": "http.response.start", "status": status,
+             "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]},
+            {"type": "http.response.body", "body": body}]
 
-    def __init__(self, app: ASGIApp):
-        self.app = app
+
+class Endpoint:
+    """The streamable HTTP endpoint, mounted by app.main at MCP_PATH on the API's own port and process.
+
+    Stateless and plain JSON, since pods restart and scale to zero. `running()` is entered by the API's lifespan:
+    each start builds a fresh session manager (the SDK runs one only once). Outside it, or with MCP_ENABLED off,
+    the path answers 404. Any request without a platform token of this project is refused before the MCP layer;
+    the Host check is off because callers come through the gateway under the service's name."""
+
+    def __init__(self) -> None:
+        self._handler: ASGIApp | None = None
+
+    @asynccontextmanager
+    async def running(self):
+        if not get_settings().mcp_enabled:
+            yield
+            return
+        server.streamable_http_app(
+            streamable_http_path=MCP_PATH,
+            stateless_http=True,
+            json_response=True,
+            host="0.0.0.0",
+            transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+        )
+        manager = server.session_manager
+        async with manager.run():
+            self._handler = StreamableHTTPASGIApp(manager)
+            try:
+                yield
+            finally:
+                self._handler = None
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] == "http":
-            headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
-            try:
-                caller(headers)
-            except Refused as refused:
-                body = json.dumps({"detail": refused.detail}).encode()
-                await send({"type": "http.response.start", "status": refused.status,
-                            "headers": [(b"content-type", b"application/json"),
-                                        (b"content-length", str(len(body)).encode())]})
-                await send({"type": "http.response.body", "body": body})
-                return
-        await self.app(scope, receive, send)
+        handler = self._handler
+        if handler is None:
+            for message in _reply(404, "Not Found"):
+                await send(message)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        try:
+            # The JWKS fetch is blocking network I/O: keep it off the API's event loop.
+            await run_in_threadpool(caller, headers)
+        except Refused as refused:
+            for message in _reply(refused.status, refused.detail):
+                await send(message)
+            return
+        await handler(scope, receive, send)
 
 
-def http_app():
-    """The streamable HTTP app on MCP_PATH: stateless and plain JSON, since pods restart and scale to zero.
-    The Host check is off: callers come through the gateway under the service's name, and the token is checked."""
-    inner = server.streamable_http_app(
-        streamable_http_path=MCP_PATH,
-        stateless_http=True,
-        json_response=True,
-        host="0.0.0.0",
-        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
-    )
-    return CallerCheck(inner)  # lifespan and other scopes pass through to the session manager
+endpoint = Endpoint()

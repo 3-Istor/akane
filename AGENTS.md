@@ -14,8 +14,8 @@ It does not call any AI model at runtime (content is prepared offline and stored
 de nuit (decision `docs/decisions/0006-boucle-de-nuit.md`): a CNP-hosted agent (`deploy/values-akane-nuit.yaml`,
 Claude Haiku, 00:20 Europe/Paris) prepares the next session of the learners an admin ticked, never inside a user
 request. The backend only serves it three MCP tools (`backend/app/mcp_server.py`, official `mcp` SDK, streamable
-HTTP on port 8001 path `/mcp`, started next to the API by `python -m app.serve` when `MCP_ENABLED`; never behind the
-public nginx): `list_learners`, `get_learner_digest` (aggregated numbers and content ids only, never names or text a
+HTTP mounted in the FastAPI app at `/mcp` on port 8000 when `MCP_ENABLED`; the public nginx forwards only `/api/*`,
+so browsers never reach it): `list_learners`, `get_learner_digest` (aggregated numbers and content ids only, never names or text a
 user wrote) and `save_plan` (strict Pydantic `PlanIn`, checked against the content and the learner's cards, one per
 learner and Paris day, table `night_plans`). Callers carry a Keycloak token of realm `3istor` (`MCP_ISSUER`) with
 `project` = `MCP_PROJECT`; writing also needs `azp` = `MCP_WRITE_AZP` (empty: nobody writes). Admins tick learners

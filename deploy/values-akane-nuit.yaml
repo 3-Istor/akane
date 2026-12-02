@@ -5,8 +5,10 @@
 # and nothing untrusted (no web search, no tool returning text written by a user) and no other way out.
 # The keys follow the CNP documentation excerpts; the chart schema (infra-templates) is not in this repository.
 agent:
-  # Template and isolation values are assumptions: check them with the list of templates in the CMP.
-  template: scheduled
+  # data-analyst: reads private data, no web search, no write by default (the only write is the app's own
+  # save_plan, granted in the CMP). There is no "scheduled" template; the trigger below does the scheduling.
+  # No `isolation:` key: the default (gVisor) is enough for three narrow tools.
+  template: data-analyst
   description: "La boucle de nuit : prépare la séance du lendemain des apprenants choisis par un admin, à partir de leurs statistiques."
   model: claude-haiku-5-5
   effort: low
@@ -23,7 +25,6 @@ agent:
   - akane__list_learners
   - akane__get_learner_digest
   - akane__save_plan
-  isolation: strict
   instructions: |
     Tu es Kon, le renard d'Akane, une appli d'apprentissage du japonais. Chaque nuit, tu prépares la séance
     du jour qui commence pour quelques apprenants choisis par un admin. Tu n'as que trois outils.

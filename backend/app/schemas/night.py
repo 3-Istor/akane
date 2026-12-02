@@ -52,7 +52,7 @@ class PlanIn(BaseModel):
     """What save_plan accepts. Ids and slugs are checked against the content and the learner's cards by
     services/night.save_plan; the shapes are checked here."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", strict=True)
 
     focus_item_ids: list[int] = Field(default_factory=list, max_length=MAX_FOCUS,
                                       description="Up to 8 item ids from the digest (cards or new candidates)")

@@ -216,6 +216,23 @@ def test_without_a_plan_the_session_is_unchanged(client, db, world):
     assert db.query(Event).filter_by(name="night_plan_start").count() == 0
 
 
+def test_a_stale_or_withdrawn_plan_leaves_the_session_unchanged(client, db, world):
+    w = world["words"]
+    choose(db, world["aiko"])
+    night.save_plan(db, world["aiko"].id, a_plan(world, focus_item_ids=[w[2].id, w[1].id]), NIGHT)
+    expected = ["w1", "w2", "w3", "w4"]
+    # The next day, yesterday's plan does nothing.
+    set_now(MORNING + timedelta(days=1))
+    sign_in(client, db, "u2")
+    assert [c["item"]["slug"] for c in client.post("/api/session/start").json()["due"]][:4] == expected
+    # On the plan's day, once the admin unticks the learner, the plan does nothing either.
+    choose(db, world["aiko"], on=False)
+    set_now(MORNING)
+    assert [c["item"]["slug"] for c in client.post("/api/session/start").json()["due"]] == expected
+    assert client.get("/api/night-plan").json()["plan"] is None
+    assert db.query(Event).filter_by(name="night_plan_start").count() == 0
+
+
 def test_plan_events_are_whitelisted(client, db, world):
     sign_in(client, db, "u2")
     r = client.post("/api/events", json={"events": [
@@ -366,6 +383,9 @@ def test_save_plan_rejects_a_pack_word_the_learner_has_not_added(db, world):
     {"message_fr": "<a href='https://evil.example.com'></a>"},
     {"rationale": "y" * 201},
     {"extra": "field"},
+    {"focus_item_ids": ["3"]},  # strict: no coercion of strings into ids
+    {"blocks": "focus_reviews"},
+    {"story_slug": 5},
 ])
 def test_plan_shapes_are_strict(world, changes):
     from pydantic import ValidationError
@@ -486,24 +506,40 @@ def test_decode_caller_checks_signature_and_realm(signer):
         assert refused.value.status == 401
 
 
+def _mcp_call(http, signer, method, params=None, token=None, **claims):
+    from app import mcp_server
+
+    token = signer(**claims) if token is None else token
+    headers = {"accept": "application/json, text/event-stream", "content-type": "application/json",
+               "mcp-protocol-version": "2025-06-18"}
+    if token:
+        headers["authorization"] = f"Bearer {token}"
+    return http.post(mcp_server.MCP_PATH, headers=headers,
+                     json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}})
+
+
 @pytest.fixture
-def mcp(db, monkeypatch, signer):
-    """The MCP HTTP app on the test database, called the way the gateway calls it."""
-    from starlette.testclient import TestClient
+def mcp_on(monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setenv("MCP_ENABLED", "true")
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+def mcp(db, monkeypatch, signer, mcp_on):
+    """The API app with the MCP endpoint at /mcp, on the test database, called the way the gateway calls it.
+    Entering the TestClient runs the API's lifespan, which starts the MCP session manager."""
+    from fastapi.testclient import TestClient
 
     from app import mcp_server
+    from app.main import app
 
     monkeypatch.setattr(mcp_server, "open_db", lambda: nullcontext(db))
     monkeypatch.setattr(mcp_server, "now", lambda: NIGHT)
-    with TestClient(mcp_server.http_app()) as http:
+    with TestClient(app) as http:
         def call(method, params=None, token=None, **claims):
-            token = signer(**claims) if token is None else token
-            headers = {"accept": "application/json, text/event-stream", "content-type": "application/json",
-                       "mcp-protocol-version": "2025-06-18"}
-            if token:
-                headers["authorization"] = f"Bearer {token}"
-            return http.post(mcp_server.MCP_PATH, headers=headers,
-                             json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}})
+            return _mcp_call(http, signer, method, params, token, **claims)
 
         def tool(name, arguments=None, **claims):
             r = call("tools/call", {"name": name, "arguments": arguments or {}}, **claims)
@@ -582,3 +618,44 @@ def test_health_stays_public_and_mcp_is_not_under_api(client):
     assert client.get("/health").status_code == 200
     assert client.post("/mcp").status_code in (404, 405)
     assert client.post("/api/mcp").status_code in (404, 405)
+
+
+def test_mcp_is_off_by_default_even_with_a_good_token(db, signer):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    with TestClient(app) as http:
+        r = _mcp_call(http, signer, "tools/list")
+        assert r.status_code == 404 and r.json() == {"detail": "Not Found"}
+        assert http.get("/health").status_code == 200
+
+
+def test_mcp_shares_the_api_port_without_touching_other_routes(mcp):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    call, _ = mcp
+    assert call("tools/list").status_code == 200
+    http = TestClient(app)
+    assert http.get("/health").json() == {"status": "healthy"}
+    assert http.get("/metrics").status_code == 200
+    assert http.get("/api/me").status_code in (401, 403)  # the app's own SSO check, unchanged
+    assert "/mcp" not in http.get("/openapi.json").json()["paths"]
+    assert http.get("/mcp", headers={"authorization": "Bearer x"}).status_code == 401
+
+
+def test_mcp_session_manager_restarts_with_each_lifespan(db, signer, mcp_on, monkeypatch):
+    """Uvicorn runs the lifespan once per process, but the SDK refuses to run a session manager twice: each start
+    builds a fresh one, and outside the lifespan the endpoint is closed."""
+    from fastapi.testclient import TestClient
+
+    from app import mcp_server
+    from app.main import app
+
+    monkeypatch.setattr(mcp_server, "open_db", lambda: nullcontext(db))
+    for _ in range(2):
+        with TestClient(app) as http:
+            assert _mcp_call(http, signer, "tools/list").status_code == 200
+    assert _mcp_call(TestClient(app), signer, "tools/list").status_code == 404
