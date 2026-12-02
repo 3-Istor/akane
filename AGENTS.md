@@ -92,6 +92,16 @@ expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /
 anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
 the evening vigil or the morning wake-up).
 
+Les kanji (`#/kanji` from Progress, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
+switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
+Akane's words: components with hand-written keywords (`backend/content/kanji/meanings.json`), short keywords in place
+of the KANJIDIC2 meanings that read oddly (`keywords.json`, applied at load), the words using it, the families that
+sound alike with honest counts (each kanji by its main on reading), the stroke order and an optional tracing pad (finger, stylus or mouse,
+`frontend/src/lib/kanji.js`, no score), and Kon asks the reading of a new kanji of a known family first.
+`backend/content/kanji/kanji.json` is built offline by `tools/kanji/build_kanji.py` from KanjiVG (CC BY-SA 3.0) and
+KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
+`GET /api/kanji`, `GET /api/kanji/{char}`; no table.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
@@ -102,7 +112,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 ## Commands
 
 - First time: `make install` (backend venv in `backend/.venv`, frontend `node_modules`)
-- Check everything: `make check` (backend tests, then frontend build). Run it
+- Check everything: `make check` (backend tests, the tests of `tools/kanji` and `tools/voice`, then frontend build). Run it
   before calling a task done, and show its output.
 - One test: `cd backend && .venv/bin/python -m pytest app/test_main.py::test_health_check -q`
 - Run locally: `docker compose up --build`. Frontend at http://localhost:3001,

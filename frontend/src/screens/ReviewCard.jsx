@@ -3,9 +3,11 @@ import { bind, unbind } from 'wanakana'
 import Button from '../components/Button.jsx'
 import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
+import { KanjiButtons } from '../components/kanji/KanjiSheet.jsx'
 import { exampleUrl, wordUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
 import { useT } from '../i18n/index.js'
+import { kanjiIn } from '../lib/kanji.js'
 import { isGolden, verdictLabel } from '../lib/review.js'
 import './ReviewCard.css'
 
@@ -193,7 +195,8 @@ function SureChoice({ onChoose, busy, helpId, showHelp }) {
 // The card is the reveal control until it is turned; keys are handled by the session screen. Buttons
 // and the field sit next to the card, not inside it, so interactive elements never nest.
 // Being tested (Labo): `askSure` puts Sure / Guessing under the field (golden error, onTyped gets
-// `confident`), and `hintCode` shows a hint on the front before a second try.
+// `confident`), and `hintCode` shows a hint on the front before a second try. `onKanji(char)` (switch `kanji`)
+// offers "Voir le kanji" under a turned card.
 const ReviewCard = forwardRef(function ReviewCard(
   {
     card,
@@ -211,6 +214,7 @@ const ReviewCard = forwardRef(function ReviewCard(
     hintCode = null,
     checking = false,
     keyboard = false,
+    onKanji = null,
   },
   ref,
 ) {
@@ -304,6 +308,7 @@ const ReviewCard = forwardRef(function ReviewCard(
           </div>
         )}
       </div>
+      {revealed && onKanji && <KanjiButtons chars={kanjiIn(item.jp)} onOpen={onKanji} className="review-card__kanji" />}
       {peekable && (
         <button
           type="button"

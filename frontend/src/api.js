@@ -268,3 +268,29 @@ export const getAdminNight = () => request('GET', '/admin/night')
 
 // -> the user's row, as in getAdminNight
 export const setAdminNight = (userId, aiPlan) => request('PUT', `/admin/night/${Number(userId)}`, { ai_plan: Boolean(aiPlan) })
+// ---- Les kanji (switch `kanji`) ----
+// -> {kanji: [{char, meaning, strokes: n, met, solid}]}, in order of the most frequent word that uses each
+export const getKanjiList = () => request('GET', '/kanji')
+
+// -> {char, meaning, on: string[], kun: string[], strokes: string[] (SVG paths, 109 x 109 box, KanjiVG), met,
+//     components: [{char, meaning, original, phonetic, page: string|null}],
+//     words: [{slug, jp, reading, meaning, status: 'solid'|'learning'|null}],
+//     families: [{phonetic, phonetic_meaning, role: 'member'|'head', reading, same, near, near_readings, total,
+//                 members: [{char, on, meaning, match: 'same'|'near'|'other', in_akane, met}]}],
+//     guess: {family, known: string[], choices: string[]} | null}; 404 for a kanji outside Akane's words
+// Kept a few minutes per kanji and language: going back and forth between a kanji and its components or its
+// family (the sheet's "back" trail) asks the server once. A failure is not kept.
+export const KANJI_CACHE_MS = 5 * 60 * 1000
+const kanjiCache = new Map()
+export function getKanji(char, now = Date.now()) {
+  const key = `${getLanguage()}:${char}`
+  const hit = kanjiCache.get(key)
+  if (hit && now - hit.at < KANJI_CACHE_MS) return hit.promise
+  const promise = request('GET', `/kanji/${encodeURIComponent(char)}`)
+  kanjiCache.set(key, { at: now, promise })
+  promise.catch(() => {
+    if (kanjiCache.get(key)?.promise === promise) kanjiCache.delete(key)
+  })
+  return promise
+}
+export const clearKanjiCache = () => kanjiCache.clear()

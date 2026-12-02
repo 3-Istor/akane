@@ -33,6 +33,8 @@ import {
 } from '../lib/review.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { go } from '../router.js'
+import KanjiSheet from '../components/kanji/KanjiSheet.jsx'
+import { flagsOf } from '../lib/labo.js'
 import ReviewCard, { canPeek } from './ReviewCard.jsx'
 import './Session.css'
 
@@ -112,6 +114,8 @@ export default function Session() {
   const [answer, setAnswer] = useState(null) // {typed, verdict, confident?, firstTyped?} of the current reading card
   // Features being tested (Labo), off until /api/me says otherwise: the card then works as it always did.
   const [flags, setFlags] = useState({ golden: false, hint: false })
+  const [kanjiOn, setKanjiOn] = useState(false) // switch `kanji`: "Voir le kanji" under a turned card
+  const [kanji, setKanji] = useState(null) // the kanji shown in the sheet over the session
   const [hint, setHint] = useState(null) // {code, firstTyped}: the hint shown before a second try
   const [checking, setChecking] = useState(false) // POST /reviews/check in flight
   const [mood, setMood] = useState(null) // Kon on the path: 'good' | 'again', replayed by `beat`
@@ -166,7 +170,9 @@ export default function Session() {
     let ignore = false
     getMe()
       .then((me) => {
-        if (!ignore) setFlags(sessionFlags(me))
+        if (ignore) return
+        setFlags(sessionFlags(me))
+        setKanjiOn(flagsOf(me).kanji)
       })
       .catch(() => {})
     return () => {
@@ -486,7 +492,9 @@ export default function Session() {
             hintCode={hint?.code ?? null}
             checking={checking}
             keyboard={typingDefault}
+            onKanji={kanjiOn ? setKanji : null}
           />
+          {kanji && <KanjiSheet char={kanji} from="review" onClose={() => setKanji(null)} />}
           {revealed && (
             <div className="session__ratings" role="group" aria-label={t('session.howDidItGo')}>
               {RATINGS.map((r) => (

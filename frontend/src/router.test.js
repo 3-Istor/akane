@@ -59,3 +59,11 @@ describe('JLPT routes', () => {
     expect(parsePath('#/survie')).toEqual({ name: 'survival', params: {} })
   })
 })
+
+describe('kanji routes', () => {
+  it('opens the list and one kanji, escaped or not', () => {
+    expect(parsePath('#/kanji')).toEqual({ name: 'kanjiList', params: {} })
+    expect(parsePath('#/kanji/晴')).toEqual({ name: 'kanji', params: { char: '晴' } })
+    expect(parsePath(`#/kanji/${encodeURIComponent('晴')}?from=progress`)).toEqual({ name: 'kanji', params: { char: '晴' } })
+  })
+})

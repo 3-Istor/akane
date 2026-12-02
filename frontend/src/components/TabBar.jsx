@@ -24,6 +24,8 @@ const TAB_OF = {
   ideas: 'village',
   villager: 'village',
   jlpt: 'progress',
+  kanjiList: 'progress',
+  kanji: 'progress',
   survival: 'home',
 }
 

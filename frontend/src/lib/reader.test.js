@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { firstLookup, IDLE, lookedUpWords, lookupBody, tapOutside, tapSegment } from './reader.js'
+import { firstLookup, glossTab, IDLE, lookedUpWords, lookupBody, tapOutside, tapSegment } from './reader.js'
 
 const word = { t: '雨', r: 'あめ', g: 'pluie', s: 'ame' }
 const other = { t: '店', r: 'みせ', g: 'boutique', s: 'mise' }
@@ -100,5 +100,20 @@ describe('lookedUpWords with the story dictionary', () => {
     expect(lookedUpWords(segments, [0], dictionary)).toEqual([
       { slug: 'taberu', jp: '食べる', reading: 'たべる', gloss: 'manger' },
     ])
+  })
+})
+
+describe('glossTab', () => {
+  it('goes from the word into the gloss buttons and out to the next word', () => {
+    expect(glossTab('anchor', 2, false)).toBe('first')
+    expect(glossTab('anchor', 2, true)).toBe(null)
+    expect(glossTab(0, 2, true)).toBe('anchor')
+    expect(glossTab(0, 2, false)).toBe(null)
+    expect(glossTab(1, 2, false)).toBe('after')
+    expect(glossTab(0, 1, false)).toBe('after')
+  })
+  it('leaves Tab alone without buttons or outside the gloss', () => {
+    expect(glossTab('anchor', 0, false)).toBe(null)
+    expect(glossTab(null, 2, false)).toBe(null)
   })
 })

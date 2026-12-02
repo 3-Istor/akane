@@ -74,8 +74,10 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 5 : kanji
 
 - [ ] Mini-jeux kanji, dont les « kanji jumeaux » (idée 6)
-- [ ] Kanji par composants avec mnémonique écrite par Brian (recherche 6, idée 4)
-- [ ] Tracé au stylet avec contrôle de l'ordre des traits, KanjiVG (idée 5)
+- [x] Kanji par composants, en test au Labo (`#/kanji`, interrupteur `kanji`) : 546 kanji, mots-clés des composants écrits à la main, familles qui chantent pareil avec leur consistance réelle, Kon demande la lecture d'un nouveau kanji d'une famille connue (`docs/superpowers/specs/2026-12-02-kanji-design.md`)
+- [ ] Mnémonique écrite par Brian pour chaque kanji (recherche 6, idée 4)
+- [x] Tracé au doigt ou au stylet avec contrôle du sens et de la forme de chaque trait, ordre des traits animé, KanjiVG (idée 5)
+- [ ] Mesurer les devinettes de lecture (`kanji_guess`) après quelques semaines
 
 ## Tranche 6 : univers
 

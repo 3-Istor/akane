@@ -10,11 +10,13 @@ EventName = Literal[
     "place_post", "village_react", "idea_post",
     "kon_lesson", "vigil_done", "vigil_wake", "survival_add", "expedition_log",
     "night_plan_seen", "night_plan_block", "night_plan_start",
+    "kanji_open", "kanji_trace", "kanji_guess",
 ]
 # The test switches and their defaults.
 FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
+    "kanji": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

@@ -30,6 +30,10 @@ const S = {
     label: 'Educational Psychology Review, 2023',
     url: 'https://link.springer.com/10.1007/s10648-023-09814-5',
   },
+  phonetic: {
+    label: 'Cambridge Core',
+    url: 'https://www.cambridge.org/core/product/3D8611EC3445D7034F54C77A2392AECE/core-reader',
+  },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -66,6 +70,7 @@ export const FEATURES = [
   f('survival', 'test', '旅', { href: '#/survie', demo: 'survival', source: S.dehaan }),
   // La boucle de nuit: its fiche also says what is sent to the AI and what it costs (lab.night_plan.sent, .cost).
   f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
+  f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),

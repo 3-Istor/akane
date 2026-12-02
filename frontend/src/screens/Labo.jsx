@@ -12,6 +12,7 @@ import DojoDemo from '../components/labo/DojoDemo.jsx'
 import FadeDemo from '../components/labo/FadeDemo.jsx'
 import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
+import KanjiDemo from '../components/labo/KanjiDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
 import KonDemo from '../components/labo/KonDemo.jsx'
 import MysteryDemo from '../components/labo/MysteryDemo.jsx'
@@ -39,6 +40,7 @@ const DEMOS = {
   vigil: VigilDemo,
   survival: SurvivalDemo,
   dojo: DojoDemo,
+  kanji: KanjiDemo,
 }
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.
