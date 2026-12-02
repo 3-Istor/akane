@@ -55,6 +55,20 @@ and `jlpt_responses` and a retest is suggested after two weeks. Drills by sectio
 Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
 `akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
 
+Three more Labo tests (flags on by default, design in `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`):
+`kon_learns` (once a Paris day, after the last card of the session, Kon's notebook shows one of the learner's own
+typed-reading mistakes from 1 to 30 days ago, golden first, then confusions, then slips; the learner taps or types the
+right reading; `GET /api/kon/mistake`, `POST /api/kon/lessons`; no FSRS rating, only a `kon_lesson` event), `vigil`
+(la veillée: after 18:00 Paris, once the day's session is done, an optional flip-through of the day's new and missed
+words with no rating, `#/veillee`, offered quietly on Home with "Pas ce soir", never a notification; table `vigils`;
+the next morning a one-minute wake-up before the cards and those words first in `POST /api/session/start`;
+`GET/POST /api/vigil`, `POST /api/vigil/morning`) and `survival` (l'expédition survie, `#/survie`: the survival kit
+`backend/content/packs/survie.json`, 85 entries, loaded by the sync as items of kind `pack` that never come as daily new
+words or in the placement, added by the learner three a day from tomorrow with `POST /api/survival/words`; a private
+expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /api/survival/log/{id}`, never shown to
+anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
+the evening vigil or the morning wake-up).
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 

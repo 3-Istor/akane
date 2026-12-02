@@ -184,3 +184,18 @@ def test_privacy_one_learners_vigil_is_not_anothers(client, db):
 
 def test_vigil_needs_login(client):
     assert client.get("/api/vigil").status_code == 401
+
+
+def test_a_word_known_from_the_placement_is_not_new(client, db):
+    u = me(client, db)
+    ws = items(db)
+    card = srs.new_card(u.id, ws[0].id, EVENING - timedelta(days=3))
+    srs.apply_review(card, 4, EVENING - timedelta(days=3))  # placement: no log kept
+    db.add(card)
+    db.flush()
+    log = srs.apply_review(card, 3, EVENING - timedelta(hours=3))
+    log.state_before = 2
+    db.add(log)
+    db.commit()
+    done_today(db, u)
+    assert client.get("/api/vigil").json()["reason"] == "nothing"

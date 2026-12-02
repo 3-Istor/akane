@@ -20,6 +20,8 @@ import Progress from './screens/Progress.jsx'
 import Session from './screens/Session.jsx'
 import Stories from './screens/Stories.jsx'
 import Story from './screens/Story.jsx'
+import Survival from './screens/Survival.jsx'
+import Vigil from './screens/Vigil.jsx'
 import Village from './screens/Village.jsx'
 import Villager from './screens/Villager.jsx'
 
@@ -54,6 +56,8 @@ function Screen({ name, params }) {
   if (name === 'place') return <Place />
   if (name === 'ideas') return <Ideas />
   if (name === 'villager') return <Villager key={params.id} id={params.id} />
+  if (name === 'vigil') return <Vigil />
+  if (name === 'survival') return <Survival />
   return <NotFound />
 }
 

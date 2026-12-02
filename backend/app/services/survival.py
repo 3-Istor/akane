@@ -89,7 +89,10 @@ def add_words(db: Session, user: User, slugs: list[str], now: datetime) -> int:
 def _match(db: Session, text: str, lang: str) -> dict | None:
     """The word a log entry names, by its writing or its reading; a pack word first."""
     reading = kana.normalize(text)
-    candidates = db.scalars(select(Item).where(or_(Item.jp == text, Item.reading == text, Item.reading == reading)))
+    katakana = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in reading)
+    candidates = db.scalars(
+        select(Item).where(or_(Item.jp == text, Item.reading.in_({text, reading, katakana})))
+    )
     found = sorted(candidates, key=lambda i: (i.kind != "pack", i.freq_rank, i.id))
     if not found:
         return None

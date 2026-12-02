@@ -11,8 +11,11 @@ import FadeDemo from '../components/labo/FadeDemo.jsx'
 import GoldenDemo from '../components/labo/GoldenDemo.jsx'
 import HintDemo from '../components/labo/HintDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
+import KonDemo from '../components/labo/KonDemo.jsx'
 import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
+import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
+import VigilDemo from '../components/labo/VigilDemo.jsx'
 import { useT } from '../i18n/index.js'
 import { featuresByStatus, textKey } from '../lib/features.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
@@ -29,6 +32,9 @@ const DEMOS = {
   fade: FadeDemo,
   quiz: QuizDemo,
   mystery: MysteryDemo,
+  kon: KonDemo,
+  vigil: VigilDemo,
+  survival: SurvivalDemo,
 }
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.

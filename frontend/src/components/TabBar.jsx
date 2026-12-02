@@ -24,6 +24,7 @@ const TAB_OF = {
   ideas: 'village',
   villager: 'village',
   jlpt: 'progress',
+  survival: 'home',
 }
 
 export function tabFor(routeName) {

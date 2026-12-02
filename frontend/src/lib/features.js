@@ -51,11 +51,11 @@ export const FEATURES = [
   f('furigana_fade', 'test', '消', { href: '#/stories', demo: 'fade', source: S.satori }),
   f('story_quiz', 'test', '問', { href: '#/stories', demo: 'quiz', source: S.prequestion }),
   f('mystery', 'test', '謎', { href: '#/', demo: 'mystery', source: S.gruber }),
+  f('kon_learns', 'test', '教', { href: '#/session', demo: 'kon', source: S.chase }),
+  f('vigil', 'test', '夜', { href: '#/veillee', demo: 'vigil', source: S.mazza }),
+  f('survival', 'test', '旅', { href: '#/survie', demo: 'survival', source: S.dehaan }),
   // Coming
   f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
-  f('kon_learns', 'soon', '教', { source: S.chase }),
-  f('vigil', 'soon', '夜', { source: S.mazza }),
-  f('survival', 'soon', '旅', { source: S.dehaan }),
   f('village', 'live', '村', { href: '#/village' }),
   f('night_ai', 'soon', '夢', { source: S.bastani }),
 ]

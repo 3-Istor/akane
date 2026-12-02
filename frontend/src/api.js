@@ -216,3 +216,29 @@ export const setIdeaStatus = (id, status) => request('PATCH', `/ideas/${encodeUR
 
 // Own idea, or any for an admin -> 204
 export const deleteIdea = (id) => request('DELETE', `/ideas/${encodeURIComponent(id)}`)
+
+// ---------------------------------------------------------------- Kon apprend, la veillée, l'expédition (Labo)
+
+// -> {mistake: null | {answer_id, kind: 'golden'|'confusion'|'typo', word: {slug, jp, meaning_fr}, kon_reading,
+//     choices: string[], confused_with: {jp, meaning_fr} | null}}: one of the learner's own recent mistakes, once a day
+export const getKonMistake = () => request('GET', '/kon/mistake')
+
+// via: 'choice' | 'typed' -> {verdict: 'correct'|'close'|'wrong', reading, kon_reading}; no card changes
+export const postKonLesson = (answerId, typed, via) =>
+  request('POST', '/kon/lessons', { answer_id: answerId, typed: String(typed ?? '').slice(0, 40), via })
+
+// -> {available, reason: null|'off'|'too_early'|'not_done'|'nothing'|'done', words: VigilWord[], morning: VigilWord[]}
+// VigilWord: {slug, jp, reading, meaning_fr, example_jp, example_fr, why: 'new'|'missed'}
+export const getVigil = () => request('GET', '/vigil')
+export const postVigil = () => request('POST', '/vigil')
+export const postVigilMorning = () => request('POST', '/vigil/morning')
+
+// -> {slug, title, groups: [{id, name, jp, words: [{slug, jp, reading, meaning_fr, example_jp, example_fr,
+//     in_game, first_night, in_reviews}]}], total, added}
+export const getSurvival = () => request('GET', '/survival')
+// -> {added}: three a day from tomorrow
+export const addSurvivalWords = (slugs) => request('POST', '/survival/words', { slugs })
+// -> {entries: [{id, words: [{text, match: {slug, jp, reading, meaning_fr} | null}], note, created_at}]}
+export const getExpeditionLog = () => request('GET', '/survival/log')
+export const postExpeditionLog = (words, note) => request('POST', '/survival/log', { words, note })
+export const deleteExpeditionLog = (id) => request('DELETE', `/survival/log/${encodeURIComponent(id)}`)

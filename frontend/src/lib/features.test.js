@@ -3,7 +3,7 @@ import en from '../i18n/en.js'
 import fr from '../i18n/fr.js'
 import { FEATURES, FLAG_FEATURES, featuresByStatus, STATUSES, TEXT_FIELDS, textKey } from './features.js'
 
-const DEMOS = ['kana', 'audio', 'golden', 'hint', 'fade', 'quiz', 'mystery']
+const DEMOS = ['kana', 'audio', 'golden', 'hint', 'fade', 'quiz', 'mystery', 'kon', 'vigil', 'survival']
 
 describe('FEATURES', () => {
   it('have unique ids the event API accepts', () => {
@@ -26,11 +26,11 @@ describe('FEATURES', () => {
     expect(of('live')).toEqual(
       expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement', 'village']),
     )
-    expect(of('test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery'])
+    expect(of('test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival'])
     expect(of('soon')).toEqual(
-      expect.arrayContaining(['ear_dojo', 'kon_learns', 'vigil', 'survival', 'night_ai']),
+      expect.arrayContaining(['ear_dojo', 'night_ai']),
     )
-    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery'])
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival'])
   })
 
   it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
@@ -51,6 +51,9 @@ describe('FEATURES', () => {
     // The pretesting review listed in docs/research/idees-recherche.md (idea 2).
     expect(FEATURES.find((x) => x.id === 'story_quiz').source.url).toBe('https://link.springer.com/10.1007/s10648-023-09814-5')
     expect(FEATURES.find((x) => x.id === 'mystery').demo).toBe('mystery')
+    expect(FEATURES.find((x) => x.id === 'kon_learns').demo).toBe('kon')
+    expect(FEATURES.find((x) => x.id === 'vigil').demo).toBe('vigil')
+    expect(FEATURES.find((x) => x.id === 'survival').demo).toBe('survival')
   })
 
   it('group by status in the order live, test, soon', () => {

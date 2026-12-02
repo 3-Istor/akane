@@ -177,8 +177,10 @@ def test_log_entry_with_matched_words(client, synced):
     assert body["words"][0]["match"]["slug"] == "survie-taimatsu"
     assert body["words"][1]["match"]["meaning_fr"] == "torche"
     assert body["words"][2]["match"] is None
-    assert synced.query(Event).filter_by(user_id=u.id, name="expedition_log").one().props == {"words": 3, "note": True}
-    assert client.get("/api/survival/log").json()["entries"][0]["id"] == body["id"]
+    zombie = client.post("/api/survival/log", json={"words": ["ぞんび"]}).json()
+    assert zombie["words"][0]["match"]["slug"] == "survie-zonbi"  # katakana word typed in hiragana
+    assert synced.query(Event).filter_by(user_id=u.id, name="expedition_log").first().props == {"words": 3, "note": True}
+    assert client.get("/api/survival/log").json()["entries"][-1]["id"] == body["id"]
 
 
 def test_log_bounds(client, synced):

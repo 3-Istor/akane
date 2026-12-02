@@ -1,0 +1,490 @@
+/* L'expédition survie: a lantern-lit camp drawn in blocks, then paper cards */
+.survival {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.survival-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.survival-hero__back {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  color: var(--paper);
+  background: rgba(15, 24, 48, 0.55);
+  border-radius: var(--radius-button);
+}
+
+.survival-hero__camp {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: var(--border);
+}
+
+.survival-hero__text {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.survival-hero__text p,
+.survival-hero__title {
+  margin: 0;
+}
+
+.survival-hero__jp {
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+}
+
+.survival-hero__title {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.survival-hero__intro {
+  margin-top: var(--space-2) !important;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Three parts as a segmented control of paper tabs */
+.survival-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.survival-tabs__tab {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--indigo-raised);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.survival-tabs__tab--on {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-small);
+}
+
+.survival-tabs__tab:focus-visible,
+.survival-word__add:focus-visible,
+.survival-entry__delete:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.survival__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.survival__status:empty {
+  display: none;
+}
+
+.survival__status,
+.survival__counts,
+.survival__note,
+.survival__muted {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--on-indigo-muted);
+}
+
+.survival__subtitle {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+/* The first night */
+.survival-first {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.survival-first p {
+  margin: 0;
+}
+
+.survival-first__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 19px;
+}
+
+.survival-first__jp {
+  font-family: var(--font-jp);
+  color: var(--vermilion);
+}
+
+.survival-first__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.survival-first__words li {
+  padding: 2px 8px;
+  font-family: var(--font-jp);
+  font-size: 16px;
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+}
+
+.survival-first__words .survival-first__word--in {
+  background: var(--gold-light);
+}
+
+.survival-first__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* A group of the kit */
+.survival-group {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-small);
+}
+
+.survival-group[open] {
+  padding-bottom: var(--space-3);
+}
+
+.survival-group > .btn {
+  width: calc(100% - 2 * var(--space-3));
+  margin: 0 var(--space-3);
+}
+
+.survival-group__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: 0 var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.survival-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.survival-group__jp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 4px;
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--indigo);
+  border-radius: 4px;
+}
+
+.survival-group__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.survival-group__count {
+  font-size: 13px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.survival-group__chevron {
+  transition: transform var(--transition-fast);
+}
+
+.survival-group[open] .survival-group__chevron {
+  transform: rotate(90deg);
+}
+
+.survival-group__list {
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--space-3);
+  list-style: none;
+}
+
+.survival-word {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px dashed rgba(15, 24, 48, 0.25);
+}
+
+.survival-word__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.survival-word__text p {
+  margin: 0;
+}
+
+.survival-word__jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.survival-word__reading {
+  margin-left: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.survival-word__meaning {
+  font-size: 15px;
+}
+
+.survival-word__add,
+.survival-word__in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 10px;
+}
+
+.survival-word__add {
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: var(--border);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.survival-word__in {
+  color: var(--ink-soft);
+}
+
+/* "In the game": a little pixel block and a label */
+.survival-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.survival-tag__block {
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(90deg, #3f6b3a 50%, #5b4834 50%) top / 100% 50% no-repeat,
+    #4a3a2a;
+  outline: 1.5px solid var(--outline);
+}
+
+/* The logbook */
+.survival-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.survival-log__title,
+.survival-howto__title {
+  margin: 0;
+  font-size: 19px;
+}
+
+.survival-log__text,
+.survival-log__status {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.survival-log__status:empty {
+  display: none;
+}
+
+.survival-log__words {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.survival-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.survival-field__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.survival-field__input {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 10px;
+}
+
+.survival-field__input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.survival-entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.survival-entry {
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px 18px 6px 18px;
+  box-shadow: var(--shadow-small);
+}
+
+.survival-entry__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.survival-entry__day {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.survival-entry__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-right: calc(-1 * var(--space-2));
+  color: var(--ink-muted);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.survival-entry__words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.survival-entry__words li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.survival-entry__word {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.survival-entry__meaning {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.survival-entry__note {
+  margin: var(--space-2) 0 0;
+  font-style: italic;
+}
+
+/* How to */
+.survival-howto__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding-left: 1.3em;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .survival-group__chevron {
+    transition: none;
+  }
+}

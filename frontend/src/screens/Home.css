@@ -206,3 +206,94 @@
   font-size: 14px;
   color: var(--ink-muted);
 }
+
+/* La veillée de Kon (Labo): a quiet evening card, a lantern lit on indigo */
+.home__vigil {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--indigo-raised);
+  color: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.home__vigil-lantern {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.home__vigil-text {
+  min-width: 0;
+}
+
+.home__vigil-kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.home__vigil-offer {
+  margin: 4px 0 var(--space-3);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.home__vigil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.home__vigil-actions .link-action {
+  color: var(--on-indigo-muted);
+}
+
+/* L'expédition survie (Labo): a link to the camp, with a small block of earth and grass */
+.home__survival {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--paper);
+  text-decoration: none;
+  border: 2px dashed var(--indigo-track);
+  border-radius: var(--radius-card);
+}
+
+.home__survival:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.home__survival-block {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(#3f6b3a 0 9px, transparent 9px),
+    linear-gradient(90deg, #5b4834 50%, #4a3a2a 50%) 0 0 / 14px 14px;
+  outline: 2px solid var(--outline);
+}
+
+.home__survival-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+.home__survival-text strong {
+  font-size: 16px;
+  color: var(--paper);
+}

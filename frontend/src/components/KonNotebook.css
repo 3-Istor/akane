@@ -1,0 +1,143 @@
+/* Kon's notebook: a ruled paper page, Kon beside it with a speech bubble */
+.kon-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.kon-notebook__head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.kon-notebook__kon {
+  flex-shrink: 0;
+  width: 96px;
+}
+
+.kon-notebook__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: var(--shadow-small);
+}
+
+.kon-notebook__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.kon-notebook__line {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.kon-notebook__page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px 18px 6px 18px;
+  box-shadow: var(--shadow-card);
+  /* a notebook page: the red margin rule, and two binding holes at the top */
+  background:
+    radial-gradient(circle at 50% 50%, var(--indigo) 0 5px, transparent 6px) 30% 10px / 24px 24px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--indigo) 0 5px, transparent 6px) 70% 10px / 24px 24px no-repeat,
+    linear-gradient(90deg, transparent 30px, rgba(198, 58, 34, 0.4) 30px, rgba(198, 58, 34, 0.4) 32px, transparent 32px),
+    var(--paper);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.kon-notebook__page p {
+  margin: 0;
+}
+
+.kon-notebook__jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.kon-notebook__meaning {
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.kon-notebook__wrote {
+  font-size: 16px;
+}
+
+.kon-notebook__kon-reading {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--indigo);
+}
+
+.kon-notebook__kon-reading--struck {
+  text-decoration: line-through 2px var(--vermilion);
+  color: var(--ink-muted);
+}
+
+.kon-notebook__right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 16px;
+}
+
+.kon-notebook__right-reading {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--vermilion);
+}
+
+.kon-notebook__ask {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.kon-notebook__choices,
+.kon-notebook__type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kon-notebook__choice {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+
+.kon-notebook__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.kon-notebook__failed {
+  margin: 0;
+  color: var(--vermilion-light);
+  text-align: center;
+}

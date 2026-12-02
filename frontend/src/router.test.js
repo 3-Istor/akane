@@ -52,4 +52,9 @@ describe('JLPT routes', () => {
     expect(parsePath('#/jlpt/drill/grammar')).toEqual({ name: 'jlptDrill', params: { section: 'grammar' } })
     expect(parsePath('#/jlpt/drill/music')).toEqual({ name: 'notFound', params: {} })
   })
+
+  it('matches the vigil and the survival expedition', () => {
+    expect(parsePath('#/veillee')).toEqual({ name: 'vigil', params: {} })
+    expect(parsePath('#/survie')).toEqual({ name: 'survival', params: {} })
+  })
 })

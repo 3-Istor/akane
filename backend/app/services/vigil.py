@@ -14,6 +14,7 @@ from app.services.language import FR, item_fields
 FEATURE = "vigil"
 EVENING_HOUR = 18
 MAX_WORDS = 20
+LEARNING = 1  # fsrs.State.Learning: a card never reviewed yet
 
 
 class NoVigil(Exception):
@@ -37,11 +38,12 @@ def _vigil(db: Session, user: User, day: date) -> Vigil | None:
 
 
 def day_words(db: Session, user: User, now: datetime) -> list[tuple[int, str]]:
-    """(item_id, why) of the cards missed today (rated Again) or reviewed for the first time today,
+    """(item_id, why) of the cards missed today (rated Again) or met for the first time today (first review,
+    from the learning state: a word marked as known in the placement test is not new),
     missed first, each in review order; one entry per word, MAX_WORDS at most."""
     start = _start(days.today(now))
     rows = db.execute(
-        select(ReviewLog.card_id, ReviewLog.rating, ReviewLog.reviewed_at, Card.item_id)
+        select(ReviewLog.card_id, ReviewLog.rating, ReviewLog.reviewed_at, ReviewLog.state_before, Card.item_id)
         .join(Card, Card.id == ReviewLog.card_id)
         .where(ReviewLog.user_id == user.id, ReviewLog.reviewed_at >= start, ReviewLog.reviewed_at <= now)
         .order_by(ReviewLog.reviewed_at, ReviewLog.id)
@@ -56,8 +58,13 @@ def day_words(db: Session, user: User, now: datetime) -> list[tuple[int, str]]:
     for r in rows:
         if r.rating == 1 and r.item_id not in missed:
             missed.append(r.item_id)
+    first = {}
     for r in rows:
-        if r.card_id not in seen_before and r.item_id not in missed and r.item_id not in new:
+        first.setdefault(r.card_id, r)
+    for r in first.values():
+        if r.state_before != LEARNING or r.card_id in seen_before:
+            continue
+        if r.item_id not in missed and r.item_id not in new:
             new.append(r.item_id)
     return ([(i, "missed") for i in missed] + [(i, "new") for i in new])[:MAX_WORDS]
 

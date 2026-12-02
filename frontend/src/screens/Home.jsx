@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
+import { getVigil } from '../api.js'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -13,8 +14,12 @@ import { sessionCounts } from '../lib/review.js'
 import { nbsp } from '../lib/lire.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
+import { offerVigil, parisDay, readNotTonight, saveNotTonight } from '../lib/vigil.js'
+import { Lantern } from '../components/WeekDots.jsx'
+import Icon from '../components/Icon.jsx'
 import { loadProfile } from './Profile.jsx'
 import './Home.css'
+import './Vigil.css'
 
 const LATER_KEY = 'akane.placementLater'
 
@@ -73,6 +78,33 @@ function MysteryCard({ question }) {
   )
 }
 
+// La veillée de Kon (Labo): in the evening, once the day's session is done, a quiet offer. "Pas ce soir"
+// puts it away until tomorrow on this device. Never a notification.
+function VigilCard({ count, onLater }) {
+  const t = useT()
+  return (
+    <section className="home__vigil" aria-labelledby="vigil-title">
+      <span className="home__vigil-lantern" aria-hidden="true">
+        <Lantern lit />
+      </span>
+      <div className="home__vigil-text">
+        <h2 id="vigil-title" className="home__vigil-kicker">
+          {t('vigil.kicker')}
+        </h2>
+        <p className="home__vigil-offer">{t('vigil.offer', { n: count })}</p>
+        <div className="home__vigil-actions">
+          <Button variant="primary" size="sm" onClick={() => go('/veillee')}>
+            {t('vigil.start')}
+          </Button>
+          <button type="button" className="link-action" onClick={onLater}>
+            {t('vigil.notTonight')}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const t = useT()
   const [me, setMe] = useState(null)
@@ -85,6 +117,8 @@ export default function Home() {
   const [profile, setProfile] = useState(null)
   const [profileFailed, setProfileFailed] = useState(false)
   const [help, setHelp] = useState(false)
+  const [vigil, setVigil] = useState(null)
+  const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -140,6 +174,23 @@ export default function Home() {
       ignore = true
     }
   }, [me, showInvite, attempt])
+
+  // The vigil is asked for only once the day's session is done; the server says whether it is evening.
+  useEffect(() => {
+    if (!session?.completed_today) return
+    let ignore = false
+    getVigil()
+      .then((data) => !ignore && setVigil(data))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [session?.completed_today])
+
+  const putOffVigil = () => {
+    saveNotTonight(parisDay())
+    setNotTonight(true)
+  }
 
   const retained = stats ? (stats.solid_meaning ?? stats.solid ?? 0) : 0
 
@@ -207,6 +258,8 @@ export default function Home() {
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 
+      {offerVigil(vigil, notTonight) && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+
       {session?.completed_today && <Omikuji />}
 
       {stats && (
@@ -231,6 +284,17 @@ export default function Home() {
           <HelpText id="home-retained-help" open={help} />
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
         </section>
+      )}
+
+      {me?.flags?.survival === true && (
+        <a href="#/survie" className="home__survival">
+          <span className="home__survival-block" aria-hidden="true" />
+          <span className="home__survival-text">
+            <strong>{t('survival.homeLink')}</strong>
+            <span>{t('survival.homeLinkSub')}</span>
+          </span>
+          <Icon name="chevron-right" size={20} />
+        </a>
       )}
 
       {placementPending && later && (
