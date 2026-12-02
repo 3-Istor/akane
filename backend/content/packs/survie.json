@@ -156,9 +156,9 @@
       "meaning_fr": "charbon",
       "meaning_en": "coal",
       "pos": "nom",
-      "example_jp": "石炭があれば、夜も明るいです。",
-      "example_fr": "Avec du charbon, même la nuit est claire.",
-      "example_en": "With coal, even the night is bright.",
+      "example_jp": "石炭と棒で松明を作ります。",
+      "example_fr": "On fait des torches avec du charbon et des bâtons.",
+      "example_en": "You make torches with coal and sticks.",
       "freq_rank": 10007,
       "tags": [],
       "group": "blocs",
@@ -999,7 +999,8 @@
       "example_en": "I save before quitting.",
       "freq_rank": 10059,
       "tags": [],
-      "group": "menus"
+      "group": "menus",
+      "in_game": true
     },
     {
       "slug": "survie-mochimono",

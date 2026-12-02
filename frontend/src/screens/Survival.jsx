@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  addSurvivalWords,
-  deleteExpeditionLog,
-  getExpeditionLog,
-  getSurvival,
-  postExpeditionLog,
-} from '../api.js'
+import { addSurvivalWords, deleteExpeditionLog, getExpeditionLog, getSurvival, postExpeditionLog } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Camp from '../components/Camp.jsx'
@@ -235,7 +229,12 @@ function Log() {
             <li key={e.id} className="survival-entry">
               <div className="survival-entry__head">
                 <span className="survival-entry__day">{formatDay(e.created_at)}</span>
-                <button type="button" className="survival-entry__delete" aria-label={t('survival.delete')} onClick={() => remove(e.id)}>
+                <button
+                  type="button"
+                  className="survival-entry__delete"
+                  aria-label={t('survival.delete')}
+                  onClick={() => remove(e.id)}
+                >
                   <Icon name="trash" size={18} />
                 </button>
               </div>
@@ -337,25 +336,38 @@ export default function Survival() {
         </div>
       </header>
 
-      <div className="survival-tabs" role="group" aria-label={t('survival.tabs')}>
-        {TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className={`survival-tabs__tab${tab === id ? ' survival-tabs__tab--on' : ''}`}
-            aria-pressed={tab === id}
-            onClick={() => setTab(id)}
-          >
-            {t(`survival.tab.${id}`)}
-          </button>
-        ))}
-      </div>
+      {pack?.on === false && (
+        <div className="survival__panel">
+          <section className="card survival-off" role="status">
+            <p>{t('survival.off')}</p>
+            <a href="#/labo" className="link-action">
+              {t('common.toLabo')}
+            </a>
+          </section>
+        </div>
+      )}
+
+      {pack?.on !== false && (
+        <div className="survival-tabs" role="group" aria-label={t('survival.tabs')}>
+          {TABS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={`survival-tabs__tab${tab === id ? ' survival-tabs__tab--on' : ''}`}
+              aria-pressed={tab === id}
+              onClick={() => setTab(id)}
+            >
+              {t(`survival.tab.${id}`)}
+            </button>
+          ))}
+        </div>
+      )}
 
       <Banner>{banner}</Banner>
 
-      {tab === 'kit' && pack && <Kit pack={pack} onAdd={add} busy={busy} note={note} />}
-      {tab === 'log' && <Log />}
-      {tab === 'howto' && <HowTo />}
+      {pack?.on !== false && tab === 'kit' && pack && <Kit pack={pack} onAdd={add} busy={busy} note={note} />}
+      {pack?.on !== false && tab === 'log' && <Log />}
+      {pack?.on !== false && tab === 'howto' && <HowTo />}
     </main>
   )
 }

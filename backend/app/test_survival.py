@@ -221,6 +221,21 @@ def test_privacy_the_log_is_private(client, synced):
     assert "secret" not in client.get(f"/api/village/{other.id}").text
 
 
+def test_switched_off_the_kit_says_so_and_nothing_is_added(client, synced):
+    me(client, synced)
+    entry = client.post("/api/survival/log", json={"words": ["木"], "note": ""}).json()["id"]
+    assert client.get("/api/survival").json()["on"] is True
+    client.patch("/api/me/settings", json={"flags": {"survival": False}})
+
+    assert client.get("/api/survival").json()["on"] is False
+    assert client.post("/api/survival/words", json={"slugs": ["survie-genboku"]}).status_code == 409
+    assert client.post("/api/survival/log", json={"words": ["石"], "note": ""}).status_code == 409
+    assert synced.query(Card).count() == 0
+    # The learner's own entries stay theirs to read and delete.
+    assert [e["id"] for e in client.get("/api/survival/log").json()["entries"]] == [entry]
+    assert client.delete(f"/api/survival/log/{entry}").status_code == 204
+
+
 def test_survival_needs_login(client):
     assert client.get("/api/survival").status_code == 401
     assert client.get("/api/survival/log").status_code == 401

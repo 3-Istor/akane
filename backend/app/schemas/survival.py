@@ -25,6 +25,7 @@ class SurvivalGroup(BaseModel):
 
 
 class SurvivalOut(BaseModel):
+    on: bool  # the Labo flag `survival`: when off, the screen says so and nothing can be added
     slug: str
     title: str
     groups: list[SurvivalGroup]

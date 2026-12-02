@@ -73,6 +73,11 @@ export default function Vigil() {
       {step === 'closed' && (
         <div className="vigil__stack">
           <p className="vigil__calm">{t(`vigil.reason.${vigil?.reason ?? 'nothing'}`)}</p>
+          {vigil?.reason === 'off' && (
+            <a href="#/labo" className="link-action">
+              {t('common.toLabo')}
+            </a>
+          )}
           <a href="#/" className="link-action">
             {t('common.backHome')}
           </a>

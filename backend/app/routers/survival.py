@@ -27,7 +27,10 @@ def post_words(
     now: datetime = Depends(get_now),
 ):
     """Add pack words to the reviews, three a day from tomorrow; words of no pack are ignored."""
-    return AddWordsOut(added=service.add_words(db, user, body.slugs, now))
+    try:
+        return AddWordsOut(added=service.add_words(db, user, body.slugs, now))
+    except service.SwitchedOff:
+        raise HTTPException(status_code=409, detail="Survival is switched off in the Labo")
 
 
 @router.get("/log", response_model=LogOut)
@@ -44,7 +47,10 @@ def post_log(
     now: datetime = Depends(get_now),
     lang: str = Depends(get_lang),
 ):
-    return service.add_entry(db, user, body.words, body.note, now, lang)
+    try:
+        return service.add_entry(db, user, body.words, body.note, now, lang)
+    except service.SwitchedOff:
+        raise HTTPException(status_code=409, detail="Survival is switched off in the Labo")
 
 
 @router.delete("/log/{entry_id}", status_code=204)

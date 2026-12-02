@@ -16,6 +16,14 @@ FEATURE = "survival"
 LOG_LIMIT = 100
 
 
+class SwitchedOff(Exception):
+    """The learner switched the survival test off in the Labo: nothing is added until it is back on."""
+
+
+def is_on(user: User) -> bool:
+    return events.flags_of(user)[FEATURE]
+
+
 def _pack():
     pack = pack_by_slug(PACK)
     if pack is None:
@@ -60,6 +68,7 @@ def overview(db: Session, user: User, lang: str = FR) -> dict:
         })
     words = [w for g in groups.values() for w in g["words"]]
     return {
+        "on": is_on(user),
         "slug": pack.slug,
         "title": pack.title_en if lang == EN else pack.title_fr,
         "groups": [g for g in groups.values() if g["words"]],
@@ -70,7 +79,10 @@ def overview(db: Session, user: User, lang: str = FR) -> dict:
 
 def add_words(db: Session, user: User, slugs: list[str], now: datetime) -> int:
     """Meaning cards for the pack's words among `slugs` (others are ignored), spread like a story's words:
-    three a day from tomorrow, after the words already waiting, in the pack's order."""
+    three a day from tomorrow, after the words already waiting, in the pack's order.
+    Raises SwitchedOff when the learner turned the test off."""
+    if not is_on(user):
+        raise SwitchedOff()
     order = {s: n for n, s in enumerate(_pack().slugs())}
     wanted = [s for s in dict.fromkeys(slugs) if s in order]
     items = sorted(_missing_items(db, user, wanted), key=lambda i: order[i.slug])
@@ -122,6 +134,9 @@ def log(db: Session, user: User, lang: str = FR) -> list[dict]:
 
 
 def add_entry(db: Session, user: User, words: list[str], note: str, now: datetime, lang: str = FR) -> dict:
+    """Raises SwitchedOff when the learner turned the test off (reading and deleting stay possible)."""
+    if not is_on(user):
+        raise SwitchedOff()
     row = ExpeditionLog(user_id=user.id, words=words, note=note, created_at=now)
     db.add(row)
     # The event carries counts only, never the text.

@@ -488,3 +488,9 @@
     transition: none;
   }
 }
+
+.survival-off {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

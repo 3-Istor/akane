@@ -156,6 +156,32 @@ def test_next_morning_wake_up_then_the_words_first(client, db):
     assert client.post("/api/vigil/morning").status_code == 404
 
 
+def test_vigil_words_first_even_when_a_concurrent_start_won_the_new_cards(client, db, monkeypatch):
+    """Two session starts at once (React StrictMode in development, a second tab): the one that loses the
+    race on the new cards falls back to the due cards only, and must keep last night's words first."""
+    from app.services import session as session_service
+
+    u, ws = setup_day(client, db)
+    client.post("/api/vigil")
+    tomorrow = datetime(2026, 12, 3, 7, 30, tzinfo=timezone.utc)
+    set_now(tomorrow)
+    for card in db.query(Card).filter_by(user_id=u.id):
+        card.due = tomorrow - timedelta(hours=2 if card.item_id in (ws[2].id, ws[3].id) else 1)
+    # The other request already introduced w5: inserting it again raises IntegrityError.
+    db.add(srs.new_card(u.id, ws[4].id, tomorrow, kind=srs.MEANING))
+    db.commit()
+    monkeypatch.setattr(
+        session_service,
+        "_new_meaning_cards",
+        lambda db_, user, now: [(srs.new_card(user.id, ws[4].id, now, kind=srs.MEANING), ws[4])],
+    )
+
+    body = client.post("/api/session/start").json()
+
+    assert body["new"] == []
+    assert [c["item"]["slug"] for c in body["due"]][:2] == ["w2", "w1"]
+
+
 def test_no_morning_once_the_days_session_is_done(client, db):
     u, _ = setup_day(client, db)
     client.post("/api/vigil")

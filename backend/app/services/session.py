@@ -162,9 +162,14 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
+def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
+    # La veillée (Labo): last night's vigil words come first in the morning.
+    return vigil.morning_first(db, user, now, _due_cards(db, user, now, lang))
+
+
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
     return SessionOut(
-        due=_due_cards(db, user, now, lang),
+        due=_ordered_due(db, user, now, lang),
         new=[],
         story=_next_story(db, user, lang),
         completed_today=completed_on(db, user, days.today(now)),
@@ -172,8 +177,7 @@ def start_session_without_new(db: Session, user: User, now: datetime, lang: str 
 
 
 def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
-    # La veillée (Labo): last night's vigil words come first in the morning.
-    due = vigil.morning_first(db, user, now, _due_cards(db, user, now, lang))
+    due = _ordered_due(db, user, now, lang)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []
