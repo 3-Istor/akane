@@ -46,5 +46,5 @@ def current_claims(authorization: str = Header("")) -> dict:
 
 
 def current_user(claims: dict = Depends(current_claims), db: Session = Depends(get_db)) -> User:
-    name = claims.get("given_name") or claims.get("preferred_username") or "toi"
+    name = claims.get("given_name") or claims.get("preferred_username") or "Kon"
     return get_or_create_user(db, claims["sub"], name)

@@ -250,6 +250,7 @@ export default function Profile() {
   // The language changes at once; the profile keeps the choice, and its labels come back in it.
   const pickLanguage = async (value) => {
     if (value === languageSetting || !profile) return
+    const previous = languageSetting
     setLanguage(value)
     setLanguageBusy(true)
     try {
@@ -260,6 +261,7 @@ export default function Profile() {
         .then(setAchievements)
         .catch(() => {})
     } catch (error) {
+      setLanguage(previous) // the server kept the old choice: stay consistent with it
       setBanner(errorMessage(error))
     } finally {
       setLanguageBusy(false)

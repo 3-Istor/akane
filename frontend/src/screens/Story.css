@@ -403,7 +403,7 @@ body.paper-ground {
 /* Stays at the top of the screen while the story is read aloud */
 .story__listenbar {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 6;
   display: flex;
   align-items: center;
