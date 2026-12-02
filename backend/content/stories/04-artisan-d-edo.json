@@ -161,7 +161,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
-      "ge": "craftsman",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -188,7 +188,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -207,7 +207,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
-      "ge": "craftsman",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -256,7 +256,7 @@
       "t": "和紙",
       "r": "わし",
       "g": "papier japonais",
-      "ge": "Japanese paper",
+      "ge": "washi (Japanese paper)",
       "s": "washi"
     },
     {
@@ -315,7 +315,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -407,7 +407,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -502,7 +502,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -543,7 +543,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -552,7 +552,7 @@
       "t": "何",
       "r": "なに",
       "g": "rien (avec négation)",
-      "ge": "nothing (with negative)",
+      "ge": "what (何も + negative: nothing)",
       "s": "nani"
     },
     {
@@ -596,7 +596,7 @@
     }
   ],
   "translation_fr": "La période d'Edo a commencé en 1603. Le shogun habitait au château d'Edo.\nEdo, c'est l'actuelle Tokyo. C'était une très grande ville. Il y avait beaucoup de monde, et aussi beaucoup d'artisans.\nM. Gen est artisan fabricant de lanternes en papier.\nTous les matins, il se lève tôt et fabrique des lanternes avec du bambou et du papier japonais.\nLe travail est difficile, mais M. Gen est très habile.\nEn été, il y a une fête dans le quartier. Les gens du quartier viennent acheter les lanternes de M. Gen.\nLa nuit, la lumière des lanternes est très belle.\n« Les lanternes de M. Gen sont les meilleures ! »\nM. Gen ne dit rien. Mais il a souri un peu.",
-  "translation_en": "The Edo period began in 1603. The shogun lived in Edo Castle.\nEdo is today's Tokyo. It was a very big city. There were many people, and many craftsmen too.\nMr. Gen is a paper lantern maker.\nEvery morning he gets up early and makes lanterns out of bamboo and Japanese paper.\nThe work is difficult, but Mr. Gen is very skilled.\nIn summer, there is a festival in the neighborhood. The people of the neighborhood come to buy Mr. Gen's lanterns.\nAt night, the light of the lanterns is very beautiful.\n“Mr. Gen's lanterns are the best!”\nMr. Gen doesn't say anything. But he smiled a little.",
+  "translation_en": "The Edo period began in 1603. The shogun lived in Edo Castle.\nEdo is today's Tokyo. It was a very big city. There were many people, and many artisans too.\nGen-san is a paper lantern maker.\nEvery morning he gets up early and makes lanterns out of bamboo and Japanese paper.\nThe work is difficult, but Gen-san is very skilled.\nIn summer, there is a festival in the neighborhood. The people of the neighborhood come to buy Gen-san's lanterns.\nAt night, the light of the lanterns is very beautiful.\n“Gen-san's lanterns are the best!”\nGen-san doesn't say anything. But he smiled a little.",
   "word_slugs": [
     "edojidai",
     "shougun",

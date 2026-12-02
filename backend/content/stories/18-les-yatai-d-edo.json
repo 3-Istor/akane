@@ -39,7 +39,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -77,7 +77,7 @@
     {
       "t": "すいていました",
       "g": "avoir faim (ventre vide)",
-      "ge": "to be hungry (empty stomach)"
+      "ge": "to get empty (お腹がすく: to get hungry)"
     },
     {
       "t": "。"
@@ -92,7 +92,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "、"
@@ -153,7 +153,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -182,7 +182,7 @@
       "t": "話しました",
       "r": "はなしました",
       "g": "parler",
-      "ge": "to talk",
+      "ge": "to tell; to talk",
       "s": "hanasu"
     },
     {
@@ -208,7 +208,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
-      "ge": "town",
+      "ge": "city",
       "s": "machi"
     },
     {
@@ -238,7 +238,7 @@
     {
       "t": "あった",
       "g": "il y a",
-      "ge": "there is"
+      "ge": "there were"
     },
     {
       "t": "よ"
@@ -348,7 +348,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
-      "ge": "craftsman",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -573,7 +573,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -632,7 +632,7 @@
       "t": "行こう",
       "r": "いこう",
       "g": "aller",
-      "ge": "to go",
+      "ge": "let's go",
       "s": "iku"
     },
     {
@@ -675,7 +675,7 @@
       "t": "店",
       "r": "みせ",
       "g": "restaurant",
-      "ge": "restaurant",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -771,7 +771,7 @@
     }
   ],
   "translation_fr": "Un samedi après-midi, Ken est venu à la boutique de M. Gen. Il avait faim.\n« M. Gen, qu'est-ce que les gens mangeaient à l'époque d'Edo ? »\nM. Gen a posé sa lanterne et a raconté.\n« Dans la ville d'Edo, il y avait beaucoup d'échoppes de rue. On y vendait des sushis, des tempura et des soba. »\n« Hein, des sushis dans une échoppe de rue ? »\n« Eh oui. Les artisans n'avaient pas le temps, alors ils mangeaient vite, debout. C'était comme la restauration rapide d'aujourd'hui. En plus, les sushis d'Edo étaient plus gros que ceux d'aujourd'hui. »\nÀ ce moment, le ventre de Ken a gargouillé : « Grrr ».\nM. Gen a ri et a dit : « Bon, allons manger des soba. »\nDans un petit restaurant devant la gare, ils ont mangé des soba debout tous les deux.\n« On dirait des gens d'Edo, nous deux ! »",
-  "translation_en": "On Saturday afternoon, Ken came to Mr. Gen's shop. He was hungry.\n“Mr. Gen, what did people eat in the Edo period?”\nMr. Gen put down his lantern and told him.\n“In the city of Edo, there were lots of street stalls. They sold sushi, tempura and soba.”\n“Huh? Sushi at a street stall?”\n“That's right. Craftsmen had no time, so they ate quickly, standing up. It was like today's fast food. And Edo sushi was bigger than today's sushi.”\nJust then, Ken's stomach went “grumble.”\nMr. Gen laughed and said, “Well then, let's go eat some soba.”\nAt a small shop in front of the station, the two of them ate soba standing up.\n“We're just like the people of Edo!”",
+  "translation_en": "On Saturday afternoon, Ken came to Gen-san's shop. He was hungry.\n“Gen-san, what did people eat in the Edo period?”\nGen-san put down his lantern and told him.\n“In the city of Edo, there were lots of street stalls. They sold sushi, tempura and soba.”\n“Huh? Sushi at a street stall?”\n“That's right. Artisans had no time, so they ate quickly, standing up. It was like today's fast food. And Edo sushi was bigger than today's sushi.”\nJust then, Ken's stomach went “grumble.”\nGen-san laughed and said, “Well then, let's go eat some soba.”\nAt a small shop in front of the station, the two of them ate soba standing up.\n“We're just like the people of Edo!”",
   "word_slugs": [
     "doyoubi",
     "gogo",

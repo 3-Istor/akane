@@ -858,7 +858,7 @@
     "pos": "nom",
     "example_jp": "ふすまを開けると、隣の部屋です。",
     "example_fr": "Si on ouvre le fusuma, c'est la pièce voisine.",
-    "example_en": "If you open the fusuma, there's the next room.",
+    "example_en": "Open the fusuma and you are in the next room.",
     "freq_rank": 690,
     "tags": [
       "house-objects"

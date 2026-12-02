@@ -21,7 +21,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
-      "ge": "evening",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -75,7 +75,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
-      "ge": "home",
+      "ge": "house",
       "s": "ie"
     },
     {
@@ -113,7 +113,7 @@
     {
       "t": "どうぞ",
       "g": "je t'en prie",
-      "ge": "here you go",
+      "ge": "please (come in)",
       "s": "douzo"
     },
     {
@@ -184,7 +184,7 @@
       "t": "入りました",
       "r": "はいりました",
       "g": "entrer",
-      "ge": "to enter",
+      "ge": "to get in",
       "s": "hairu"
     },
     {
@@ -402,7 +402,7 @@
       "t": "持って",
       "r": "もって",
       "g": "tenir, apporter",
-      "ge": "to hold, to bring",
+      "ge": "to hold (持って来る: to bring)",
       "s": "motsu"
     },
     {
@@ -642,7 +642,7 @@
       "t": "静か",
       "r": "しずか",
       "g": "calme",
-      "ge": "quiet",
+      "ge": "quietly (静か: quiet)",
       "s": "shizuka"
     },
     {
@@ -660,7 +660,7 @@
     }
   ],
   "translation_fr": "C'est un soir d'hiver. Dehors, il neige.\nYuki est venue chez Ken.\n« Il fait froid, hein. Entre. »\nDans la chambre de Ken, il y a un kotatsu. Ils se sont glissés tous les deux sous le kotatsu. Il fait très bon.\nYuki a sorti une petite boîte de son sac. C'est du hojicha.\n« En hiver, le hojicha, c'est bien. »\nYuki a préparé le thé dans la théière. Le thé bien chaud est délicieux.\nGrand-mère est arrivée avec des mandarines.\n« Prenez aussi des mandarines. »\nKen a mangé une, deux, trois mandarines.\n« Ken, tu en es déjà à la quatrième ! »\n« Mais c'est que les mandarines du kotatsu, c'est spécial. »\nDehors, derrière la fenêtre, il neige encore. Tous les trois ont ri doucement.",
-  "translation_en": "It is a winter night. Outside, it is snowing.\nYuki came to Ken's house.\n“It's cold, isn't it. Come in.”\nIn Ken's room, there is a kotatsu. The two of them got under the kotatsu. It is very warm.\nYuki took a small box out of her bag. It is hojicha.\n“In winter, hojicha is nice.”\nYuki made the tea in a Japanese teapot. The hot tea is delicious.\nGrandmother brought some mandarin oranges.\n“Have some mandarin oranges too.”\nKen ate one, two, three mandarin oranges.\n“Ken, that's already your fourth.”\n“But mandarin oranges at the kotatsu are special.”\nOutside the window, it is still snowing. The three of them laughed quietly.",
+  "translation_en": "It is a winter night. Outside, it is snowing.\nYuki came to Ken's house.\n“It's cold, isn't it? Come in.”\nIn Ken's room, there is a kotatsu. The two of them got under the kotatsu. It is very warm.\nYuki took a small box out of her bag. It is hojicha.\n“In winter, hojicha is nice.”\nYuki made the tea in a Japanese teapot. The hot tea is delicious.\nGrandmother brought some mandarin oranges.\n“Have some mandarin oranges too.”\nKen ate one, two, three mandarin oranges.\n“Ken, that's already your fourth.”\n“But mandarin oranges at the kotatsu are special.”\nOutside the window, it is still snowing. The three of them laughed quietly.",
   "word_slugs": [
     "fuyu",
     "yoru",

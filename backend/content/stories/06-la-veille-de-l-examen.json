@@ -242,7 +242,7 @@
       "t": "眠い",
       "r": "ねむい",
       "g": "avoir sommeil",
-      "ge": "to be sleepy",
+      "ge": "sleepy",
       "s": "nemui"
     },
     {
@@ -326,7 +326,7 @@
       "t": "持っています",
       "r": "もっています",
       "g": "tenir, apporter",
-      "ge": "to hold, to bring",
+      "ge": "to hold; to carry",
       "s": "motsu"
     },
     {
@@ -342,7 +342,7 @@
       "t": "頑張って",
       "r": "がんばって",
       "g": "courage",
-      "ge": "good luck",
+      "ge": "do your best (頑張る)",
       "s": "ganbaru"
     },
     {
@@ -370,7 +370,7 @@
     {
       "t": "こと",
       "g": "chose",
-      "ge": "thing"
+      "ge": "(makes the verb a noun: sleeping)"
     },
     {
       "t": "も"
@@ -511,7 +511,7 @@
       "t": "難しくなかった",
       "r": "むずかしくなかった",
       "g": "difficile (négatif passé)",
-      "ge": "difficult (past negative)",
+      "ge": "not difficult (past)",
       "s": "muzukashii"
     },
     {
@@ -556,7 +556,7 @@
       "t": "合格",
       "r": "ごうかく",
       "g": "réussite",
-      "ge": "pass",
+      "ge": "passing (an exam)",
       "s": "goukaku"
     },
     {
@@ -686,7 +686,7 @@
     }
   ],
   "translation_fr": "Demain, c'est l'examen d'histoire à l'université.\nDepuis la semaine dernière, Ken étudie tous les soirs à la bibliothèque. Ce soir, il étudie à la maison.\n« La période d'Edo, l'ère Meiji, les daimyos, les shoguns. Il y a tant de choses à retenir. »\nIl est onze heures. Ken a très sommeil.\nÀ ce moment-là, grand-mère est entrée dans sa chambre. Elle apporte du hojicha chaud et des onigiri.\n« Courage. Mais dormir, c'est important aussi. »\nKen a bu le thé et mangé les onigiri. Puis il s'est couché tout de suite.\nL'examen du lendemain n'était pas très difficile.\nUne semaine plus tard, les résultats sont tombés. Reçu !\n« Merci, grand-mère ! »\nGrand-mère a dit en souriant : « Alors, avant le prochain examen aussi, je te ferai des onigiri. »",
-  "translation_en": "Tomorrow is the university history exam.\nSince last week, Ken has been studying at the library every evening. Tonight he is studying at home.\n“The Edo period, Meiji, daimyo, shoguns. There's so much to memorize.”\nIt is eleven o'clock. Ken is very sleepy.\nJust then, Grandmother came into his room. She has hot hojicha and onigiri.\n“Do your best. But sleeping is important too.”\nKen drank the tea and ate the onigiri. Then he went to bed right away.\nThe exam the next day was not very difficult.\nA week later, the results came out. He passed!\n“Thank you, Grandmother!”\nGrandmother smiled and said, “Well then, I'll make onigiri before the next exam too.”",
+  "translation_en": "Tomorrow is the university history exam.\nSince last week, Ken has been studying at the library every evening. Tonight he is studying at home.\n“The Edo period, Meiji, daimyo, shoguns. There's so much to memorize.”\nIt is eleven o'clock. Ken is very sleepy.\nJust then, Grandmother came into his room. She is carrying hot hojicha and onigiri.\n“Do your best. But sleeping is important too.”\nKen drank the tea and ate the onigiri. Then he went to bed right away.\nThe exam the next day was not very difficult.\nA week later, the results came out. He passed!\n“Thank you, Grandmother!”\nGrandmother smiled and said, “Well then, I'll make onigiri before the next exam too.”",
   "word_slugs": [
     "ashita",
     "rekishi",

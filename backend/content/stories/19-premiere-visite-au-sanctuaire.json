@@ -192,7 +192,7 @@
       "t": "鳥居",
       "r": "とりい",
       "g": "portique de sanctuaire",
-      "ge": "shrine gate",
+      "ge": "torii (shrine gate)",
       "s": "torii"
     },
     {
@@ -286,7 +286,7 @@
     {
       "t": "しました",
       "g": "faire",
-      "ge": "to do"
+      "ge": "to do (here: to make)"
     },
     {
       "t": "。"
@@ -303,7 +303,7 @@
     {
       "t": "おみくじ",
       "g": "papier de bonne fortune",
-      "ge": "fortune slip"
+      "ge": "fortune slip (omikuji)"
     },
     {
       "t": "を"
@@ -484,7 +484,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -587,12 +587,12 @@
     {
       "t": "あけまして",
       "g": "(nouvelle année) qui commence",
-      "ge": "(the new year) beginning"
+      "ge": "(the new year) having begun"
     },
     {
       "t": "おめでとうございます",
       "g": "félicitations",
-      "ge": "congratulations",
+      "ge": "congratulations (あけましておめでとう: Happy New Year)",
       "s": "omedetougozaimasu"
     },
     {
@@ -603,7 +603,7 @@
     }
   ],
   "translation_fr": "C'est le matin du 1er janvier.\nAu début de la nouvelle année, on va au sanctuaire pour la première fois. C'est le « hatsumōde ».\nKen et sa grand-mère sont allés au petit sanctuaire d'Inari près de chez eux.\nIl y a beaucoup de portiques rouges. Il fait froid, mais il y a beaucoup de monde.\nTous les deux ont fait une prière aux dieux. Ensuite, ils ont tiré un omikuji.\n« Youpi ! Grande chance ! »\nGrand-mère a souri. « Cette année sera une bonne année. »\nSur les marches du sanctuaire, un renard roux était assis.\nLe renard a regardé Ken et a fait : « Kon ! »\n« C'est le messager du dieu, tu sais. »\nKen a dit au renard : « Bonne année ! »",
-  "translation_en": "It is the morning of January 1.\nIn the new year, people go to a shrine for the first time. This is called “hatsumode.”\nKen and his grandmother went to the small Inari shrine near their house.\nThere are a lot of red torii. It is cold, but there are many people.\nThe two of them made a wish to the gods. Then they drew omikuji.\n“Yay! Great luck!”\nGrandmother smiled. “This year will be a good year.”\nOn the shrine steps, a red fox was sitting.\nThe fox looked at Ken and said, “Kon!”\n“It's the gods' messenger, you know.”\nKen said to the fox, “Happy New Year!”",
+  "translation_en": "It is the morning of January 1.\nIn the new year, people go to a shrine for the first time. This is called “hatsumode.”\nKen and his grandmother went to the small Inari shrine near their house.\nThere are a lot of red torii. It is cold, but there are many people.\nThe two of them made a wish to the gods. Then they drew omikuji.\n“Yay! Great luck!”\nGrandmother smiled. “This year will be a good year.”\nOn the shrine steps, a red fox was sitting.\nThe fox looked at Ken and said, “Kon!”\n“It's a messenger of the gods, you know.”\nKen said to the fox, “Happy New Year!”",
   "word_slugs": [
     "tsuitachi",
     "asa",

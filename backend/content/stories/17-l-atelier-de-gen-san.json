@@ -2,7 +2,7 @@
   "slug": "l-atelier-de-gen-san",
   "title_jp": "源さんの工房",
   "title_fr": "L'atelier de M. Gen",
-  "title_en": "Mr. Gen's Workshop",
+  "title_en": "Gen-san's Workshop",
   "theme": "histoire",
   "level": 1,
   "sort_order": 17,
@@ -197,7 +197,7 @@
       "t": "職人",
       "r": "しょくにん",
       "g": "artisan",
-      "ge": "craftsman",
+      "ge": "artisan",
       "s": "shokunin"
     },
     {
@@ -207,7 +207,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "です"
@@ -255,7 +255,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -353,7 +353,7 @@
     {
       "t": "はります",
       "g": "coller",
-      "ge": "to stick"
+      "ge": "to paste (on)"
     },
     {
       "t": "。"
@@ -404,7 +404,7 @@
       "t": "作りませんか",
       "r": "つくりませんか",
       "g": "fabriquer",
-      "ge": "to make",
+      "ge": "would you like to make (〜ませんか)",
       "s": "tsukuru"
     },
     {
@@ -496,7 +496,7 @@
     {
       "t": "きれい",
       "g": "beau",
-      "ge": "beautiful",
+      "ge": "pretty",
       "s": "kirei"
     },
     {
@@ -512,7 +512,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -559,7 +559,7 @@
       "t": "下手",
       "r": "へた",
       "g": "maladroit",
-      "ge": "clumsy",
+      "ge": "bad at; unskilled",
       "s": "heta"
     },
     {
@@ -581,7 +581,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
-      "ge": "evening",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -671,7 +671,7 @@
     }
   ],
   "translation_fr": "Dimanche, Ken s'est promené dans un vieux quartier.\nDevant une petite boutique, il y avait beaucoup de lanternes en papier rouges.\n« Oh, que c'est beau ! »\nDans la boutique, il y avait un vieux monsieur. C'est M. Gen, artisan fabricant de lanternes en papier.\n« Je vous en prie, entrez. »\nM. Gen fabrique les lanternes avec du bambou et du papier japonais.\nD'abord, il coupe le bambou. Ensuite, il colle le papier japonais. Et puis il écrit des kanji.\n« Vous en faites une avec moi ? »\nKen en a fabriqué une lui aussi. Mais c'était très difficile. La lanterne de Ken est petite et pas très belle.\nM. Gen a ri.\n« Moi aussi, au début, j'étais maladroit. »\nLe soir, dans sa chambre, Ken a allumé la lumière de sa lanterne. La petite lanterne était très lumineuse.",
-  "translation_en": "On Sunday, Ken walked around an old neighborhood.\nIn front of a small shop, there were a lot of red paper lanterns.\n“Wow, beautiful!”\nInside the shop, there was an old man. It was Mr. Gen, the paper lantern maker.\n“Please, come in.”\nMr. Gen makes lanterns out of bamboo and Japanese paper.\nFirst, he cuts the bamboo. Then he pastes on the Japanese paper. And then he writes kanji.\n“Would you like to make one with me?”\nKen made one too. But it was very difficult. Ken's lantern is small and not very pretty.\nMr. Gen laughed.\n“I was clumsy at first too, you know.”\nThat night, in his room, Ken turned on the light in his lantern. The little lantern was very bright.",
+  "translation_en": "On Sunday, Ken walked around an old neighborhood.\nIn front of a small shop, there were a lot of red paper lanterns.\n“Wow, beautiful!”\nInside the shop, there was an old man. It was Gen-san, the paper lantern maker.\n“Please, come in.”\nGen-san makes lanterns out of bamboo and Japanese paper.\nFirst, he cuts the bamboo. Then he pastes on the Japanese paper. And then he writes kanji.\n“Would you like to make one with me?”\nKen made one too. But it was very difficult. Ken's lantern is small and not very pretty.\nGen-san laughed.\n“I wasn't any good at first either, you know.”\nThat night, in his room, Ken turned on the light in his lantern. The little lantern was very bright.",
   "word_slugs": [
     "furui",
     "machi",

@@ -313,7 +313,7 @@
     {
       "t": "しました",
       "g": "faire",
-      "ge": "to do"
+      "ge": "to do (here: to tell)"
     },
     {
       "t": "。"
@@ -404,7 +404,7 @@
     {
       "t": "ついた",
       "g": "piler (le riz)",
-      "ge": "to pound (rice)"
+      "ge": "to pound (mochi)"
     },
     {
       "t": "の"
@@ -472,7 +472,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
-      "ge": "evening",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -653,7 +653,7 @@
     {
       "t": "すいた",
       "g": "avoir faim (ventre vide)",
-      "ge": "to be hungry (empty stomach)"
+      "ge": "to get empty (お腹がすく: to get hungry)"
     },
     {
       "t": "。"
@@ -718,7 +718,7 @@
     {
       "t": "つこう",
       "g": "piler (le riz)",
-      "ge": "to pound (rice)"
+      "ge": "to pound (mochi)"
     },
     {
       "t": "ね"

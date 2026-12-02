@@ -386,7 +386,7 @@
     {
       "t": "さん",
       "g": "M., Mme",
-      "ge": "Mr., Ms."
+      "ge": "-san (polite suffix)"
     },
     {
       "t": "は"
@@ -408,7 +408,7 @@
       "t": "忘れ物",
       "r": "わすれもの",
       "g": "objet oublié",
-      "ge": "lost item"
+      "ge": "something left behind"
     },
     {
       "t": "です"
@@ -422,7 +422,7 @@
     {
       "t": "ちょっと",
       "g": "un peu",
-      "ge": "a little",
+      "ge": "a moment",
       "s": "chotto"
     },
     {
@@ -576,14 +576,14 @@
     {
       "t": "よく",
       "g": "bien",
-      "ge": "well",
+      "ge": "well; carefully",
       "s": "yoku"
     },
     {
       "t": "見ました",
       "r": "みました",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -668,7 +668,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
-      "ge": "me",
+      "ge": "I; me (masculine)",
       "s": "boku"
     },
     {
@@ -771,7 +771,7 @@
     }
   ],
   "translation_fr": "Samedi matin, Ken est allé en ville en train. Dehors, il pleuvait. Ken avait son parapluie bleu.\nIl est descendu du train à la gare de la ville. La pluie s'était déjà arrêtée.\nL'après-midi, il s'est remis à pleuvoir.\n« Tiens ? Mon parapluie n'est pas là ! »\nLe parapluie est dans le train. Ken a couru jusqu'à la gare.\n« Excusez-moi. J'ai oublié mon parapluie dans le train. »\nL'employé de la gare a dit : « Un objet oublié, alors. Attendez un instant, s'il vous plaît. »\nL'employé a apporté une grande boîte. Dedans, il y a cinq parapluies bleus !\n« Lequel est-ce ? »\nKen a bien regardé les parapluies. À l'un d'eux est accrochée une petite amulette en forme de renard.\n« C'est celui-là ! C'est mon parapluie. »\nKen a pris son parapluie et il est sorti de la gare. Dehors, il faisait déjà beau.",
-  "translation_en": "On Saturday morning, Ken went into town by train. Outside, it was raining. Ken had his blue umbrella with him.\nHe got off the train at the town station. The rain had already stopped.\nIn the afternoon, it rained again.\n“Huh? My umbrella's gone!”\nThe umbrella is on the train. Ken ran to the station.\n“Excuse me. I left my umbrella on the train.”\nThe station employee said, “A lost item, then. Please wait a moment.”\nThe station employee brought a big box. Inside, there are five blue umbrellas!\n“Which one is it?”\nKen looked carefully at the umbrellas. One umbrella has a small fox amulet attached to it.\n“This one! It's my umbrella.”\nKen took his umbrella and left the station. Outside, it was already sunny.",
+  "translation_en": "On Saturday morning, Ken went into town by train. Outside, it was raining. Ken had his blue umbrella with him.\nHe got off the train at the town station. The rain had already stopped.\nIn the afternoon, it rained again.\n“Huh? My umbrella's gone!”\nThe umbrella is still on the train. Ken ran to the station.\n“Excuse me. I left my umbrella on the train.”\nThe station employee said, “You left something behind, then. Please wait a moment.”\nThe station employee brought a big box. Inside, there are five blue umbrellas!\n“Which one is it?”\nKen looked carefully at the umbrellas. One umbrella has a small fox amulet attached to it.\n“This one! It's my umbrella.”\nKen took his umbrella and left the station. Outside, it was already sunny.",
   "word_slugs": [
     "doyoubi",
     "densha",

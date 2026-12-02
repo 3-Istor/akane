@@ -156,7 +156,7 @@
       "t": "持っています",
       "r": "もっています",
       "g": "avoir en main",
-      "ge": "to hold",
+      "ge": "to have (with you)",
       "s": "motsu"
     },
     {
@@ -263,7 +263,7 @@
       "t": "書いてありません",
       "r": "かいてありません",
       "g": "ne pas être indiqué (écrit)",
-      "ge": "to not be written"
+      "ge": "not written (on it)"
     },
     {
       "t": "。"
@@ -330,7 +330,7 @@
       "t": "教えました",
       "r": "おしえました",
       "g": "indiquer",
-      "ge": "to show",
+      "ge": "to show (the way)",
       "s": "oshieru"
     },
     {
@@ -436,7 +436,7 @@
     {
       "t": "うれしそう",
       "g": "avoir l'air content",
-      "ge": "to look happy",
+      "ge": "happily (うれしそう: looking happy)",
       "s": "ureshii"
     },
     {
@@ -692,7 +692,7 @@
     }
   ],
   "translation_fr": "Le week-end, Yuki travaille dans un café près de la gare. C'est une boutique de thé japonais.\nUn jour, un client étranger est entré. Il tient un plan, mais il a l'air embarrassé.\n« Excusez-moi... La gare, où ? »\nLe plan du client est vieux, et la gare n'y figure pas.\nYuki a dessiné un nouveau plan sur un papier et lui a indiqué le chemin.\n« Suivez cette rue tout droit, et tournez à droite au deuxième coin de rue. »\nLe client a dit, l'air content :\n« Merci ! Un matcha, s'il vous plaît. »\nYuki a préparé le matcha. Le client en a bu une gorgée et a souri.\n« Délicieux ! Encore un ! »\nUne heure plus tard, le client était encore dans la boutique. Il avait bu trois matchas et oublié la gare.",
-  "translation_en": "On weekends, Yuki works at a café near the station. It is a Japanese tea shop.\nOne day, a foreign customer came in. He has a map, but he looks troubled.\n“Excuse me... Station, where?”\nThe customer's map is old, and the station isn't on it.\nYuki drew a new map on a piece of paper and showed him the way.\n“Go straight along this street, and turn right at the second corner.”\nThe customer said happily,\n“Thank you! One matcha, please.”\nYuki prepared the matcha. The customer took a sip and smiled.\n“Delicious! One more!”\nAn hour later, the customer was still in the shop. He had drunk three cups of matcha and forgotten all about the station.",
+  "translation_en": "On weekends, Yuki works at a café near the station. It is a Japanese tea shop.\nOne day, a foreign customer came in. The customer has a map but looks troubled.\n“Excuse me… Station, where?”\nThe customer's map is old, and the station isn't on it.\nYuki drew a new map on a piece of paper and explained the way.\n“Go straight along this street, and turn right at the second corner.”\nThe customer said happily,\n“Thank you! One matcha, please.”\nYuki prepared the matcha. The customer took a sip and smiled.\n“Delicious! One more!”\nAn hour later, the customer was still in the shop. Three cups of matcha later, the station was completely forgotten.",
   "word_slugs": [
     "shuumatsu",
     "eki",

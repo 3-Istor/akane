@@ -47,7 +47,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
-      "ge": "home",
+      "ge": "house",
       "s": "ie"
     },
     {
@@ -198,7 +198,7 @@
       "t": "茶碗",
       "r": "ちゃわん",
       "g": "bol",
-      "ge": "bowl",
+      "ge": "bowl (for tea)",
       "s": "chawan"
     },
     {
@@ -227,7 +227,7 @@
       "t": "入れました",
       "r": "いれました",
       "g": "mettre",
-      "ge": "to put",
+      "ge": "to put in",
       "s": "ireru"
     },
     {
@@ -284,7 +284,7 @@
     {
       "t": "どうぞ",
       "g": "je t'en prie",
-      "ge": "here you go",
+      "ge": "please; go ahead",
       "s": "douzo"
     },
     {
@@ -308,7 +308,7 @@
       "t": "頑張りました",
       "r": "がんばりました",
       "g": "faire de son mieux",
-      "ge": "to do your best",
+      "ge": "to do one's best",
       "s": "ganbaru"
     },
     {
@@ -342,7 +342,7 @@
     {
       "t": "きれいじゃありません",
       "g": "ne pas être joli",
-      "ge": "to not be pretty",
+      "ge": "not pretty",
       "s": "kirei"
     },
     {
@@ -427,7 +427,7 @@
       "t": "桜",
       "r": "さくら",
       "g": "cerisier en fleurs",
-      "ge": "cherry blossoms",
+      "ge": "cherry blossom",
       "s": "sakura"
     },
     {

@@ -290,7 +290,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
-      "ge": "town",
+      "ge": "city",
       "s": "machi"
     },
     {
@@ -300,7 +300,7 @@
       "t": "見ます",
       "r": "みます",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -320,7 +320,7 @@
       "t": "鳴ります",
       "r": "なります",
       "g": "gargouiller",
-      "ge": "to growl"
+      "ge": "to growl (stomach)"
     },
     {
       "t": "。"
@@ -497,7 +497,7 @@
       "t": "見ています",
       "r": "みています",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -521,7 +521,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
-      "ge": "me",
+      "ge": "I; me (masculine)",
       "s": "boku"
     },
     {

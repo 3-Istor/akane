@@ -8,7 +8,7 @@
     "pos": "expression",
     "example_jp": "おはようございます、田中さん。",
     "example_fr": "Bonjour, Mme Tanaka.",
-    "example_en": "Good morning, Ms. Tanaka.",
+    "example_en": "Good morning, Tanaka-san.",
     "freq_rank": 11,
     "tags": [
       "expressions",
@@ -24,7 +24,7 @@
     "pos": "expression",
     "example_jp": "山田さん、こんにちは。",
     "example_fr": "Bonjour, M. Yamada.",
-    "example_en": "Hello, Mr. Yamada.",
+    "example_en": "Hello, Yamada-san.",
     "freq_rank": 22,
     "tags": [
       "expressions",
@@ -233,11 +233,11 @@
     "jp": "よろしくお願いします",
     "reading": "よろしくおねがいします",
     "meaning_fr": "enchanté ; je compte sur vous",
-    "meaning_en": "nice to meet you; I'm counting on you",
+    "meaning_en": "nice to meet you; I look forward to working with you; thanks in advance",
     "pos": "expression",
     "example_jp": "どうぞよろしくお願いします。",
     "example_fr": "Ravi de faire votre connaissance.",
-    "example_en": "Nice to meet you.",
+    "example_en": "Nice to meet you. (I look forward to getting along.)",
     "freq_rank": 174,
     "tags": [
       "expressions",
@@ -675,7 +675,7 @@
     "jp": "お疲れ様です",
     "reading": "おつかれさまです",
     "meaning_fr": "merci pour votre travail ; bon courage",
-    "meaning_en": "thanks for your hard work; good work",
+    "meaning_en": "thanks for your hard work (greeting between colleagues)",
     "pos": "expression",
     "freq_rank": 488,
     "tags": [
@@ -734,7 +734,7 @@
     "pos": "adverbe",
     "example_jp": "やっぱり日本が好きです。",
     "example_fr": "Décidément, j'aime le Japon.",
-    "example_en": "I really do love Japan after all.",
+    "example_en": "I really do love Japan, after all.",
     "freq_rank": 536,
     "tags": [
       "expressions",

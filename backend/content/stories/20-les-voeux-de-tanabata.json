@@ -50,7 +50,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "の"
@@ -260,7 +260,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -286,7 +286,7 @@
     {
       "t": "してくれました",
       "g": "faire (pour moi)",
-      "ge": "to do (for me)"
+      "ge": "to do (for someone)"
     },
     {
       "t": "。"
@@ -338,7 +338,7 @@
     {
       "t": "いた",
       "g": "il y a (personne)",
-      "ge": "there is (person)"
+      "ge": "there were (people)"
     },
     {
       "t": "。"
@@ -370,7 +370,7 @@
       "t": "遊んで",
       "r": "あそんで",
       "g": "s'amuser",
-      "ge": "to have fun",
+      "ge": "to play",
       "s": "asobu"
     },
     {
@@ -380,7 +380,7 @@
       "t": "働かなかった",
       "r": "はたらかなかった",
       "g": "travailler",
-      "ge": "to work",
+      "ge": "didn't work",
       "s": "hataraku"
     },
     {
@@ -583,7 +583,7 @@
       "t": "食べたい",
       "r": "たべたい",
       "g": "manger",
-      "ge": "to eat",
+      "ge": "to want to eat",
       "s": "taberu"
     },
     {
@@ -596,7 +596,7 @@
       "t": "源さん",
       "r": "げんさん",
       "g": "M. Gen",
-      "ge": "Mr. Gen"
+      "ge": "Gen(-san)"
     },
     {
       "t": "は"
@@ -692,7 +692,7 @@
     }
   ],
   "translation_fr": "Le 7 juillet, c'est Tanabata.\nKen est allé à la boutique de M. Gen. Devant la boutique, il y a un grand bambou, et beaucoup de petits papiers y sont attachés.\n« Qu'est-ce que c'est ? »\n« Ce sont des tanzaku. On écrit un vœu dessus et on les attache au bambou. »\nM. Gen lui a raconté l'histoire de Tanabata.\n« Autrefois, dans le ciel, vivaient Orihime et Hikoboshi. Tous les deux s'amusaient toujours ensemble et ne travaillaient plus. Alors le père d'Orihime les a séparés par la Voie lactée. Maintenant, ils ne peuvent se voir qu'une fois par an, la nuit du 7 juillet. »\nKen a écrit sur un tanzaku : « Je veux manger beaucoup de bons sushis. »\nM. Gen a ri.\nKen en a écrit un deuxième : « Pourvu qu'Orihime et Hikoboshi puissent se voir cette année aussi. »",
-  "translation_en": "July 7 is Tanabata.\nKen went to Mr. Gen's shop. In front of the shop there is a big bamboo, with lots of little papers attached to it.\n“What is this?”\n“They're tanzaku. You write a wish and tie it to the bamboo.”\nMr. Gen told him the story of Tanabata.\n“Long ago, Orihime and Hikoboshi lived in the sky. The two of them always played together and didn't work. So Orihime's father separated them with the Milky Way. Now they can meet only once a year, on the night of July 7.”\nKen wrote on a tanzaku: “I want to eat lots of delicious sushi.”\nMr. Gen laughed.\nKen wrote one more: “May Orihime and Hikoboshi be able to meet this year too.”",
+  "translation_en": "July 7 is Tanabata.\nKen went to Gen-san's shop. In front of the shop there is a big bamboo, with lots of small slips of paper attached to it.\n“What is this?”\n“They're tanzaku. You write a wish and tie it to the bamboo.”\nGen-san told him the story of Tanabata.\n“Long ago, Orihime and Hikoboshi lived in the sky. The two of them always played together and didn't work. So Orihime's father separated them with the Milky Way. Now they can meet only once a year, on the night of July 7.”\nKen wrote on a tanzaku: “I want to eat lots of delicious sushi.”\nGen-san laughed.\nKen wrote one more: “May Orihime and Hikoboshi be able to meet this year too.”",
   "word_slugs": [
     "shichigatsu",
     "take",

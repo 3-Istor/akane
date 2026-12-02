@@ -101,7 +101,7 @@
       "t": "広くて",
       "r": "ひろくて",
       "g": "vaste",
-      "ge": "wide",
+      "ge": "vast; wide",
       "s": "hiroi"
     },
     {
@@ -110,7 +110,7 @@
     {
       "t": "どこ",
       "g": "où",
-      "ge": "where",
+      "ge": "where (どこも: everywhere)",
       "s": "doko"
     },
     {
@@ -252,7 +252,7 @@
       "t": "作っています",
       "r": "つくっています",
       "g": "produire",
-      "ge": "to produce",
+      "ge": "to make",
       "s": "tsukuru"
     },
     {
@@ -285,7 +285,7 @@
       "t": "三枚",
       "r": "さんまい",
       "g": "trois (feuilles)",
-      "ge": "three (sheets)",
+      "ge": "three (flat things)",
       "s": "mai"
     },
     {
@@ -423,7 +423,7 @@
     {
       "t": "くれました",
       "g": "faire pour moi",
-      "ge": "to do for me"
+      "ge": "to do (for someone)"
     },
     {
       "t": "。"
@@ -657,7 +657,7 @@
       "t": "お菓子",
       "r": "おかし",
       "g": "douceur",
-      "ge": "sweet"
+      "ge": "sweets"
     },
     {
       "t": "が"
@@ -677,7 +677,7 @@
     }
   ],
   "translation_fr": "Un week-end d'avril, Yuki est allée à Shizuoka. C'est qu'elle voulait voir des champs de thé.\nLes champs sont très vastes, et partout c'est un beau vert. Depuis les champs, on voit le mont Fuji tout blanc.\n« Oh, magnifique ! »\nLe vieux monsieur des champs fait du thé ici depuis cinquante ans.\n« Ne cueillez que trois feuilles nouvelles, s'il vous plaît. »\nYuki a cueilli les feuilles lentement. Le vent de printemps est frais.\nÀ midi, le vieux monsieur lui a préparé du thé. C'est le thé nouveau de cette année.\n« Alors, comment le trouvez-vous ? »\n« Il est doux et très bon ! »\nAvant de rentrer, Yuki a acheté deux paquets de thé nouveau. Un pour elle, un pour Ken.\nMais Ken, c'est sûr, préfère les douceurs au thé.",
-  "translation_en": "One weekend in April, Yuki went to Shizuoka. She wanted to see the tea fields.\nThe tea fields are very wide, and everywhere is a beautiful green. From the tea fields, you can see the white Mount Fuji.\n“Wow, wonderful!”\nThe old man of the tea fields has been making tea here for fifty years.\n“Please pick only three new leaves.”\nYuki picked the leaves slowly. The spring wind is cool.\nAt noon, the old man made tea for her. It is this year's new tea.\n“How is it?”\n“It's sweet and very delicious!”\nBefore going home, Yuki bought two packs of new tea. One for herself, one for Ken.\nBut Ken surely likes sweets more than tea.",
+  "translation_en": "One weekend in April, Yuki went to Shizuoka. She wanted to see the tea fields.\nThe tea fields are very wide, and everything is a beautiful green. From the tea fields, you can see the white Mount Fuji.\n“Wow, wonderful!”\nThe old man who works the tea fields has been making tea here for fifty years.\n“Please pick only three new leaves.”\nYuki picked the leaves slowly. The spring wind is cool.\nAt noon, the old man made tea for her. It is this year's new tea.\n“How is it?”\n“It's sweet and very delicious!”\nBefore going home, Yuki bought two packs of new tea. One for herself, one for Ken.\nBut Ken surely likes sweets more than tea.",
   "word_slugs": [
     "shigatsu",
     "shuumatsu",

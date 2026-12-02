@@ -87,7 +87,7 @@
     "pos": "nom",
     "example_jp": "東京は昔、江戸でした。",
     "example_fr": "Tokyo s'appelait autrefois Edo.",
-    "example_en": "Tokyo used to be Edo.",
+    "example_en": "Tokyo used to be called Edo.",
     "freq_rank": 513,
     "tags": [
       "culture-history"
@@ -308,11 +308,11 @@
     "jp": "職人",
     "reading": "しょくにん",
     "meaning_fr": "artisan",
-    "meaning_en": "artisan; craftsman",
+    "meaning_en": "artisan; craftsperson",
     "pos": "nom",
     "example_jp": "この店の職人は有名です。",
     "example_fr": "L'artisan de cette boutique est célèbre.",
-    "example_en": "The craftsman at this shop is famous.",
+    "example_en": "The artisan at this shop is famous.",
     "freq_rank": 670,
     "tags": [
       "culture-history"
@@ -597,7 +597,7 @@
     "pos": "nom",
     "example_jp": "生け花は花の芸術です。",
     "example_fr": "L'ikebana est l'art floral japonais.",
-    "example_en": "Ikebana is the art of flowers.",
+    "example_en": "Ikebana is the art of arranging flowers.",
     "freq_rank": 711,
     "tags": [
       "culture-history"

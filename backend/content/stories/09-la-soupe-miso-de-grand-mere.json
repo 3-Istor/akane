@@ -177,7 +177,7 @@
       "t": "小さく",
       "r": "ちいさく",
       "g": "petit",
-      "ge": "small",
+      "ge": "small (here: into small pieces)",
       "s": "chiisai"
     },
     {
@@ -411,7 +411,7 @@
     {
       "t": "しょっぱい",
       "g": "trop salé",
-      "ge": "too salty"
+      "ge": "salty"
     },
     {
       "t": "！"

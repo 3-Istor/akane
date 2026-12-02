@@ -323,7 +323,7 @@
       "t": "見えません",
       "r": "みえません",
       "g": "ne pas être visible",
-      "ge": "to not be visible"
+      "ge": "not visible"
     },
     {
       "t": "。"
@@ -338,7 +338,7 @@
       "t": "残念",
       "r": "ざんねん",
       "g": "dommage",
-      "ge": "too bad"
+      "ge": "a pity; too bad"
     },
     {
       "t": "だ"
@@ -426,7 +426,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarde",
-      "ge": "look",
+      "ge": "look!",
       "s": "miru"
     },
     {
@@ -452,7 +452,7 @@
       "t": "間",
       "r": "あいだ",
       "g": "entre",
-      "ge": "between"
+      "ge": "gap; space between"
     },
     {
       "t": "から"
@@ -704,7 +704,7 @@
     }
   ],
   "translation_fr": "Aujourd'hui, Ken va à Shizuoka en shinkansen avec son amie Yuki. Ils vont voir le mont Fuji.\nÀ la gare de Tokyo, ils ont acheté des bentos et du thé.\n« Le Fuji, il est à droite ? À gauche ? »\n« À droite. Asseyons-nous près de la fenêtre. »\nLe shinkansen est très rapide. Mais aujourd'hui, le temps est nuageux. On ne voit pas le Fuji.\n« Dommage. »\nIls ont mangé leurs bentos.\nTrente minutes plus tard, Yuki a dit : « Ken, regarde ! »\nEntre les nuages, on voit une montagne toute blanche.\n« Elle est vraiment grande ! »\nKen veut prendre une photo. Il ouvre son sac et sort son téléphone.\nMais la montagne était déjà dans les nuages.\nYuki a ri. « La prochaine fois, venons un jour de beau temps. »",
-  "translation_en": "Today, Ken is going to Shizuoka by shinkansen with his friend Yuki. They are going to see Mount Fuji.\nAt Tokyo Station, the two of them bought bento and tea.\n“Is Mount Fuji on the right? On the left?”\n“On the right. Let's sit near the window.”\nThe shinkansen is very fast. But today it is cloudy. Mount Fuji can't be seen.\n“That's too bad.”\nThe two of them ate their bento.\nThirty minutes later, Yuki said, “Ken, look!”\nBetween the clouds, a white mountain can be seen.\n“It's really big!”\nKen wants to take a picture. He opened his bag and took out his phone.\nBut the mountain was already in the clouds.\nYuki laughed. “Next time, let's come on a sunny day.”",
+  "translation_en": "Today, Ken is going to Shizuoka by shinkansen with his friend Yuki. They are going to see Mount Fuji.\nAt Tokyo Station, the two of them bought bento and tea.\n“Is Mount Fuji on the right? On the left?”\n“On the right. Let's sit near the window.”\nThe shinkansen is very fast. But today it is cloudy. They can't see Mount Fuji.\n“That's too bad.”\nThe two of them ate their bento.\nThirty minutes later, Yuki said, “Ken, look!”\nThrough a gap in the clouds, they can see a white mountain.\n“It's really big!”\nKen wants to take a picture. He opened his bag and took out his phone.\nBut the mountain was already hidden in the clouds.\nYuki laughed. “Next time, let's come on a sunny day.”",
   "word_slugs": [
     "tomodachi",
     "shinkansen",

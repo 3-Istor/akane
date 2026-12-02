@@ -89,7 +89,7 @@
       "t": "着て",
       "r": "きて",
       "g": "porter",
-      "ge": "to wear",
+      "ge": "to put on (clothes)",
       "s": "kiru-porter"
     },
     {
@@ -145,7 +145,7 @@
       "t": "店",
       "r": "みせ",
       "g": "stand",
-      "ge": "stand",
+      "ge": "stall",
       "s": "mise"
     },
     {
@@ -399,7 +399,7 @@
       "t": "花火",
       "r": "はなび",
       "g": "feu d'artifice",
-      "ge": "fireworks",
+      "ge": "firework",
       "s": "hanabi"
     },
     {
@@ -485,7 +485,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -495,7 +495,7 @@
       "t": "静か",
       "r": "しずか",
       "g": "calme",
-      "ge": "quiet",
+      "ge": "quietly (静か: quiet)",
       "s": "shizuka"
     },
     {
@@ -558,7 +558,7 @@
       "t": "見た",
       "r": "みた",
       "g": "voir",
-      "ge": "to see",
+      "ge": "to watch",
       "s": "miru"
     },
     {
@@ -695,7 +695,7 @@
     }
   ],
   "translation_fr": "Un samedi de juillet, il y a la fête d'été du quartier.\nKen et sa grand-mère mettent un yukata et vont au sanctuaire.\nDevant le sanctuaire, il y a beaucoup de stands. Les lanternes en papier sont lumineuses.\nKen a mangé des takoyaki. Grand-mère a acheté une glace pilée.\n« C'est frais et délicieux. »\nIl y a beaucoup de monde, c'est très animé. Les enfants dansent la danse de l'Obon.\nÀ huit heures, le feu d'artifice a commencé.\nBoum ! Un grand feu d'artifice monte dans le ciel.\nTout le monde dit : « Que c'est beau ! »\nGrand-mère a regardé le ciel et a dit doucement :\n« Autrefois, j'ai regardé les feux d'artifice ici avec ton grand-père. »\nKen a réfléchi un peu, puis a dit :\n« L'année prochaine aussi, revenons ensemble. »\nGrand-mère a souri et a pris la main de Ken.",
-  "translation_en": "On a Saturday in July, there is a summer festival in the neighborhood.\nKen and his grandmother put on yukata and go to the shrine.\nIn front of the shrine, there are a lot of stands. The paper lanterns are bright.\nKen ate takoyaki. Grandmother bought shaved ice.\n“It's cold and delicious.”\nThere are many people, and it is very lively. The children are dancing the Bon dance.\nAt eight o'clock, the fireworks began.\nBoom! A big firework goes up into the sky.\nEveryone says, “Beautiful!”\nGrandmother looked at the sky and said quietly,\n“Long ago, I watched the fireworks here with your grandfather.”\nKen thought for a moment and said,\n“Let's come together next year too.”\nGrandmother smiled and took Ken's hand.",
+  "translation_en": "On a Saturday in July, there is a summer festival in the neighborhood.\nKen and his grandmother put on yukata and go to the shrine.\nIn front of the shrine, there are a lot of stalls. The paper lanterns are bright.\nKen ate takoyaki. Grandmother bought shaved ice.\n“It's cold and delicious.”\nThere are many people, and it is very lively. The children are dancing the Bon dance.\nAt eight o'clock, the fireworks began.\nBoom! A big firework goes up into the sky.\nEveryone says, “Beautiful!”\nGrandmother looked at the sky and said quietly,\n“Long ago, I watched the fireworks here with your grandfather.”\nKen thought for a moment and said,\n“Let's come together next year too.”\nGrandmother smiled and took Ken's hand.",
   "word_slugs": [
     "shichigatsu",
     "doyoubi",

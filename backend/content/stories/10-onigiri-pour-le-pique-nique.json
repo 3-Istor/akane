@@ -278,7 +278,7 @@
       "t": "大丈夫",
       "r": "だいじょうぶ",
       "g": "ça va, pas de souci",
-      "ge": "it's okay, no problem",
+      "ge": "all right; OK",
       "s": "daijoubu"
     },
     {
@@ -297,7 +297,7 @@
       "t": "大丈夫",
       "r": "だいじょうぶ",
       "g": "ça va, pas de souci",
-      "ge": "it's okay, no problem",
+      "ge": "all right; OK",
       "s": "daijoubu"
     },
     {
@@ -371,7 +371,7 @@
       "t": "見て",
       "r": "みて",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to look at",
       "s": "miru"
     },
     {
@@ -454,7 +454,7 @@
     {
       "t": "たぶん",
       "g": "peut-être",
-      "ge": "maybe",
+      "ge": "probably",
       "s": "tabun"
     },
     {
@@ -595,7 +595,7 @@
     {
       "t": "しよう",
       "g": "faire",
-      "ge": "to do"
+      "ge": "let's do"
     },
     {
       "t": "。"
@@ -631,7 +631,7 @@
       "t": "お願い",
       "r": "おねがい",
       "g": "demande, prière",
-      "ge": "request, wish"
+      "ge": "please (lit. a request)"
     },
     {
       "t": "ね"
@@ -644,7 +644,7 @@
     }
   ],
   "translation_fr": "Samedi, Ken fait un pique-nique au parc avec Yuki.\nLe matin, Ken a préparé des onigiri dans la cuisine avec grand-mère.\nLes onigiri de grand-mère sont en triangle, très jolis.\nMais ceux de Ken sont ronds et très gros. Il a aussi utilisé beaucoup de nori.\n« Grand-mère, ça va, ceux-là ? »\n« Ça va. Pour un onigiri, c'est le goût qui compte le plus. »\nAu parc, Yuki a regardé les onigiri et a ri.\n« Ken, qu'est-ce que c'est ? Un ballon ? »\n« Des onigiri. Enfin, je crois. »\nYuki en a mangé un. « Oh, c'est bon ! »\nÀ eux deux, ils ont mangé six onigiri.\nYuki a dit : « Refaisons un pique-nique. Et tes gros onigiri aussi, s'il te plaît. »",
-  "translation_en": "On Saturday, Ken is having a picnic in the park with Yuki.\nIn the morning, Ken made onigiri in the kitchen with his grandmother.\nGrandmother's onigiri are triangles and very pretty.\nBut Ken's onigiri are round and very big. He used a lot of nori too.\n“Grandmother, are these okay?”\n“They're fine. With onigiri, taste is what matters most.”\nAt the park, Yuki looked at the onigiri and laughed.\n“Ken, what is this? A ball?”\n“It's an onigiri. Probably.”\nYuki ate one. “Oh, it's delicious!”\nThe two of them ate six onigiri.\nYuki said, “Let's have a picnic again. And your big onigiri too, please.”",
+  "translation_en": "On Saturday, Ken is having a picnic in the park with Yuki.\nIn the morning, Ken made onigiri in the kitchen with his grandmother.\nGrandmother's onigiri are triangular and very pretty.\nBut Ken's onigiri are round and very big. He used a lot of nori too.\n“Grandmother, are these okay?”\n“They're fine. With onigiri, taste is what matters most.”\nAt the park, Yuki looked at the onigiri and laughed.\n“Ken, what is this? A ball?”\n“It's an onigiri. Probably.”\nYuki ate one. “Oh, it's delicious!”\nThe two of them ate six onigiri.\nYuki said, “Let's have a picnic again. And bring your big onigiri too, please.”",
   "word_slugs": [
     "doyoubi",
     "kouen",

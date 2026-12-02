@@ -205,7 +205,7 @@
       "t": "見ました",
       "r": "みました",
       "g": "regarder",
-      "ge": "to look",
+      "ge": "to watch",
       "s": "miru"
     },
     {
@@ -277,7 +277,7 @@
       "t": "休み",
       "r": "やすみ",
       "g": "relâche, congé",
-      "ge": "day off"
+      "ge": "day off; break"
     },
     {
       "t": "です"
@@ -457,7 +457,7 @@
       "t": "頑張りました",
       "r": "がんばりました",
       "g": "faire de son mieux",
-      "ge": "to do your best",
+      "ge": "to do one's best",
       "s": "ganbaru"
     },
     {
@@ -728,7 +728,7 @@
       "t": "寒くない",
       "r": "さむくない",
       "g": "ne pas avoir froid",
-      "ge": "to not be cold",
+      "ge": "not cold",
       "s": "samui"
     },
     {
@@ -742,7 +742,7 @@
     }
   ],
   "translation_fr": "Un matin de février, Ken a ouvert la fenêtre.\n« Oh ! De la neige ! »\nÀ Tokyo, il ne neige pas beaucoup. Mais aujourd'hui, la ville, les arbres et les toits, tout est blanc.\nIl a regardé la télévision. À cause de la neige, les trains sont en retard. Aujourd'hui, pas de cours à l'université.\nKen a mis son manteau et il est allé au parc avec Yuki.\nAu parc, beaucoup d'enfants jouent dans la neige.\n« Ken, faisons un bonhomme de neige. »\nIls y ont travaillé dur pendant une heure. Il fait très froid. Mais c'est amusant.\nLe bonhomme de neige est très grand. Mais il n'a pas de bonnet.\nKen a donné son propre bonnet au bonhomme de neige.\n« Magnifique ! »\nÀ ce moment-là : « Atchoum ! »\nYuki a ri et a rendu le bonnet à Ken.\n« Le bonhomme de neige, lui, n'a pas froid. »",
-  "translation_en": "One morning in February, Ken opened the window.\n“Wow! It's snow!”\nIn Tokyo, it doesn't snow much. But today the town, the trees and the roofs are all white.\nHe watched TV. Because of the snow, the trains are late. Today there are no classes at the university.\nKen put on his coat and went to the park with Yuki.\nIn the park, lots of children are playing in the snow.\n“Ken, let's make a snowman.”\nThe two of them worked hard for an hour. It is very cold. But it is fun.\nThe snowman is very big. But it doesn't have a hat.\nKen gave his own hat to the snowman.\n“Wonderful!”\nJust then, “Achoo!”\nYuki laughed and gave the hat back to Ken.\n“The snowman isn't cold.”",
+  "translation_en": "One morning in February, Ken opened the window.\n“Wow! It's snow!”\nIn Tokyo, it doesn't snow much. But today the town, the trees and the roofs are all white.\nHe watched TV. Because of the snow, the trains are late. Today there are no classes at the university.\nKen put on his coat and went to the park with Yuki.\nIn the park, lots of children are playing in the snow.\n“Ken, let's make a snowman.”\nThe two of them worked hard for an hour. It is very cold. But it is fun.\nThe snowman is very big. But it doesn't have a hat.\nKen gave his own hat to the snowman.\n“Wonderful!”\nJust then, “Achoo!”\nYuki laughed and gave the hat back to Ken.\n“Snowmen don't get cold, you know.”",
   "word_slugs": [
     "yuki",
     "mado",

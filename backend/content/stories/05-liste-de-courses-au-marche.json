@@ -285,7 +285,7 @@
     {
       "t": "おじさん",
       "g": "monsieur",
-      "ge": "man, mister"
+      "ge": "man; mister (middle-aged man)"
     },
     {
       "t": "が"
@@ -365,7 +365,7 @@
       "t": "二匹",
       "r": "にひき",
       "g": "deux (animaux)",
-      "ge": "two (animals)",
+      "ge": "two (animals, fish)",
       "s": "hiki"
     },
     {
@@ -694,7 +694,7 @@
       "t": "山",
       "r": "やま",
       "g": "montagne (gros tas)",
-      "ge": "mountain (big pile)",
+      "ge": "mountain (here: a big pile)",
       "s": "yama"
     },
     {
@@ -711,7 +711,7 @@
     }
   ],
   "translation_fr": "Samedi matin, grand-mère a écrit une liste de courses sur une feuille.\n« Ken, fais les courses au marché, s'il te plaît. »\nKen regarde la liste. Poisson, tofu, poireau japonais, œufs. Et puis « les fruits que Ken aime ».\nDès le matin, le marché est très animé.\nLe poissonnier a dit : « Le poisson est pas cher aujourd'hui ! »\nKen a acheté deux poissons. Ensuite, il a aussi acheté du tofu, du poireau et des œufs.\nÀ l'étal de fruits, Ken réfléchit. Des pommes ? Des mandarines ?\n« Je les aime tous, c'est difficile. »\nKen a acheté trois pommes et dix mandarines.\nIl est rentré à la maison et a montré ses achats à grand-mère.\nGrand-mère a ri. « Ce soir, c'est nabe de poisson et une montagne de fruits, hein. »",
-  "translation_en": "On Saturday morning, Grandmother wrote a shopping list on a piece of paper.\n“Ken, please do the shopping at the market for me.”\nKen looks at the list. Fish, tofu, green onions, eggs. And then, “the fruit Ken likes.”\nThe market is very lively from the morning on.\nThe fishmonger said, “The fish is cheap today!”\nKen bought two fish. Then he also bought tofu, green onions and eggs.\nAt the fruit stall, Ken thinks. Apples? Mandarin oranges?\n“I like them all, so it's hard.”\nKen bought three apples and ten mandarin oranges.\nHe went home and showed them to Grandmother.\nGrandmother laughed. “Tonight it's fish nabe and a mountain of fruit, then.”",
+  "translation_en": "On Saturday morning, Grandmother wrote a shopping list on a piece of paper.\n“Ken, please do the shopping at the market for me.”\nKen looks at the list. Fish, tofu, green onions, eggs. And then, “the fruit Ken likes.”\nFrom early morning, the market is very lively.\nThe fishmonger said, “The fish is cheap today!”\nKen bought two fish. Then he also bought tofu, green onions and eggs.\nAt the fruit stall, Ken thinks. Apples? Mandarin oranges?\n“I like them all, so it's hard to choose.”\nKen bought three apples and ten mandarin oranges.\nHe went home and showed them to Grandmother.\nGrandmother laughed. “Tonight it's fish nabe and a mountain of fruit, then.”",
   "word_slugs": [
     "doyoubi",
     "kami-papier",

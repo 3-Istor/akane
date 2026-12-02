@@ -129,7 +129,7 @@
     {
       "t": "どうぞ",
       "g": "je vous en prie",
-      "ge": "please",
+      "ge": "please (go ahead)",
       "s": "douzo"
     },
     {
@@ -459,7 +459,7 @@
     {
       "t": "どうぞ",
       "g": "je vous en prie",
-      "ge": "please",
+      "ge": "please (go ahead)",
       "s": "douzo"
     },
     {
@@ -608,7 +608,7 @@
     }
   ],
   "translation_fr": "Dimanche, Ken et sa grand-mère sont allés à Kyoto.\nDans un vieux quartier, il y a une petite boutique de thé.\n« Bienvenue. Entrez, je vous en prie. »\nLa personne de la boutique est une femme aimable.\nGrand-mère aime le sencha. Ken a envie de boire du matcha.\nLa femme prépare le thé dans une théière japonaise. Les tasses à thé sont blanches et petites.\nKen boit une gorgée de matcha.\n« C'est un peu amer. »\nLa femme sourit et sert une douceur sucrée.\n« Avec la douceur, je vous en prie. »\nKen mange la douceur et boit encore une fois.\n« Ah, c'est bon ! »\nGrand-mère a ri, elle aussi. Avant de rentrer, ils ont aussi acheté du hojicha.",
-  "translation_en": "On Sunday, Ken and his grandmother went to Kyoto.\nIn an old neighborhood, there is a small tea shop.\n“Welcome. Please come in.”\nThe person at the shop is a kind woman.\nGrandmother likes sencha. Ken wants to drink matcha.\nThe woman makes the tea in a Japanese teapot. The teacups are white and small.\nKen drinks a sip of matcha.\n“It's a little bitter.”\nThe woman smiled and served a sweet treat.\n“Please, have it with the sweet.”\nKen eats the sweet and drinks once more.\n“Oh, it's delicious!”\nGrandmother laughed too. Before going home, they also bought some hojicha.",
+  "translation_en": "On Sunday, Ken and his grandmother went to Kyoto.\nIn an old neighborhood, there is a small tea shop.\n“Welcome. Please come in.”\nThe person at the shop is a kind woman.\nGrandmother likes sencha. Ken wants to drink matcha.\nThe woman makes the tea in a Japanese teapot. The teacups are white and small.\nKen takes a sip of matcha.\n“It's a little bitter.”\nThe woman smiled and served a sweet treat.\n“Please, have it with the sweet.”\nKen eats the sweet and drinks once more.\n“Oh, it's delicious!”\nGrandmother laughed too. Before going home, they also bought some hojicha.",
   "word_slugs": [
     "nichiyoubi",
     "obaasan",

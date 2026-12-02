@@ -184,7 +184,7 @@
     {
       "t": "しよう",
       "g": "choisir (〜にする)",
-      "ge": "to choose (〜にする)"
+      "ge": "let's go with (〜にする: to decide on)"
     },
     {
       "t": "ね"
@@ -231,7 +231,7 @@
       "t": "夜",
       "r": "よる",
       "g": "soir",
-      "ge": "evening",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -276,7 +276,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
-      "ge": "home",
+      "ge": "house",
       "s": "ie"
     },
     {
@@ -390,7 +390,7 @@
     {
       "t": "おめでとう",
       "g": "félicitations",
-      "ge": "congratulations"
+      "ge": "congratulations (お誕生日おめでとう: happy birthday)"
     },
     {
       "t": "！"
@@ -418,7 +418,7 @@
       "t": "僕",
       "r": "ぼく",
       "g": "moi",
-      "ge": "me",
+      "ge": "I; me (masculine)",
       "s": "boku"
     },
     {
@@ -712,7 +712,7 @@
     }
   ],
   "translation_fr": "Le 20 octobre, c'est l'anniversaire de Ken. Mais Ken l'avait oublié.\nGrand-mère et Yuki préparaient un gâteau dans la cuisine.\n« Ken adore les choses sucrées, alors faisons un grand gâteau. »\nYuki a aussi acheté un cadeau.\nÀ neuf heures du soir, Ken est rentré à la maison. Dedans, tout est sombre et silencieux.\n« Je suis rentré. Tiens ? »\nÀ ce moment-là, la lumière s'est allumée.\n« Joyeux anniversaire ! »\n« Aujourd'hui, c'est mon anniversaire ? Je l'avais oublié ! »\nQuand Ken a ouvert la boîte du cadeau de Yuki, il y avait dedans un parapluie neuf.\n« Parce que tu oublies souvent ton parapluie. »\nLe gâteau de grand-mère était meilleur que ceux des pâtisseries. Ken en a mangé trois parts.\n« Merci. L'an prochain aussi, j'aimerais bien oublier mon anniversaire. »",
-  "translation_en": "October 20 is Ken's birthday. But Ken had forgotten.\nGrandmother and Yuki were making a cake in the kitchen.\n“Ken loves sweet things, so let's make a big cake.”\nYuki bought a present too.\nAt nine o'clock at night, Ken came home. Inside the house, it is dark and quiet.\n“I'm home. Huh?”\nJust then, the lights came on.\n“Happy birthday!”\n“Today is my birthday? I forgot!”\nWhen Ken opened the box of Yuki's present, there was a new umbrella inside.\n“Because you often forget your umbrella, Ken.”\nGrandmother's cake was more delicious than a store-bought one. Ken ate three pieces.\n“Thank you. I'd like to forget my birthday again next year too.”",
+  "translation_en": "October 20 is Ken's birthday. But Ken had forgotten.\nGrandmother and Yuki were making a cake in the kitchen.\n“Ken loves sweet things, so let's make a big cake.”\nYuki bought a present too.\nAt nine o'clock at night, Ken came home. Inside the house, it is dark and quiet.\n“I'm home. Huh?”\nJust then, the lights came on.\n“Happy birthday!”\n“Today is my birthday? I forgot!”\nWhen Ken opened the box of Yuki's present, there was a new umbrella inside.\n“Because you often forget your umbrella, Ken.”\nGrandmother's cake was more delicious than a store-bought one. Ken ate three whole pieces.\n“Thank you. I'd like to forget my birthday again next year too.”",
   "word_slugs": [
     "hatsuka",
     "wasureru",

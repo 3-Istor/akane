@@ -289,7 +289,7 @@
       "t": "教えてくれました",
       "r": "おしえてくれました",
       "g": "expliquer (pour moi)",
-      "ge": "to explain (for me)",
+      "ge": "to tell; to explain (for someone)",
       "s": "oshieru"
     },
     {
@@ -334,7 +334,7 @@
       "t": "上りました",
       "r": "のぼりました",
       "g": "monter",
-      "ge": "to go up"
+      "ge": "to climb"
     },
     {
       "t": "。"
@@ -358,7 +358,7 @@
       "t": "足",
       "r": "あし",
       "g": "jambe",
-      "ge": "leg"
+      "ge": "leg; foot"
     },
     {
       "t": "が"
@@ -408,7 +408,7 @@
       "t": "頑張って",
       "r": "がんばって",
       "g": "faire de son mieux",
-      "ge": "to do your best",
+      "ge": "do your best; hang in there",
       "s": "ganbaru"
     },
     {
@@ -432,7 +432,7 @@
       "t": "高い",
       "r": "たかい",
       "g": "haut",
-      "ge": "top",
+      "ge": "high",
       "s": "takai"
     },
     {
@@ -467,7 +467,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
-      "ge": "town",
+      "ge": "city",
       "s": "machi"
     },
     {
@@ -476,7 +476,7 @@
     {
       "t": "よく",
       "g": "bien",
-      "ge": "well",
+      "ge": "well; clearly",
       "s": "yoku"
     },
     {
@@ -729,7 +729,7 @@
       "t": "痛くなかった",
       "r": "いたくなかった",
       "g": "avoir mal",
-      "ge": "to hurt",
+      "ge": "didn't hurt",
       "s": "itai"
     },
     {
@@ -740,7 +740,7 @@
     }
   ],
   "translation_fr": "Un week-end d'automne, Ken et Yuki sont allés au célèbre sanctuaire de Fushimi Inari, à Kyoto.\nJusqu'en haut de la montagne, des torii vermillon s'alignent en grand nombre.\n« Que c'est beau ! On dirait un tunnel rouge. »\nLe long du chemin, il y a beaucoup de renards de pierre.\n« Les renards sont les messagers de la divinité », a expliqué Yuki.\nIls ont monté les marches pendant une heure environ.\n« Je suis fatigué. J'ai mal aux jambes. »\n« Encore un petit effort. Courage. »\nEnfin, ils sont arrivés en hauteur. On voit bien toute la ville de Kyoto.\n« Oh, quel beau paysage ! »\nÀ ce moment-là, sur les marches, il y avait un petit renard. Pas un renard de pierre.\n« Kon ! »\nLe renard est aussitôt parti en courant dans la forêt.\nIls ont ri tous les deux. Au retour, leurs jambes ne leur faisaient presque plus mal.",
-  "translation_en": "One weekend in the fall, Ken and Yuki went to the famous Fushimi Inari in Kyoto.\nAll the way to the top of the mountain, lots of red torii stand in rows.\n“Beautiful! It's like a red tunnel.”\nAlong the path, there are many stone foxes.\n“Foxes are the messengers of the deity,” Yuki explained.\nThe two of them climbed the steps for about an hour.\n“I'm tired. My legs hurt.”\n“Just a little more. You can do it.”\nAt last, they reached a high place. They can see the city of Kyoto clearly.\n“Wow, what a beautiful view!”\nJust then, there was a small fox on the steps. Not a stone fox.\n“Kon!”\nThe fox quickly ran off into the forest.\nThe two of them laughed. On the way back, their legs didn't hurt much.",
+  "translation_en": "One weekend in the fall, Ken and Yuki went to the famous Fushimi Inari in Kyoto.\nAll the way to the top of the mountain, lots of red torii stand in rows.\n“Beautiful! It's like a red tunnel.”\nAlong the path, there are many stone foxes.\n“Foxes are the gods' messengers,” Yuki explained.\nThe two of them climbed the steps for about an hour.\n“I'm tired. My legs hurt.”\n“Just a little more. You can do it.”\nAt last, they reached a high place. They can see the city of Kyoto clearly.\n“Wow, what a beautiful view!”\nJust then, there was a small fox on the steps. Not a stone fox.\n“Kon!”\nThe fox quickly ran off into the forest.\nThe two of them laughed. On the way back, their legs didn't hurt much.",
   "word_slugs": [
     "aki",
     "shuumatsu",

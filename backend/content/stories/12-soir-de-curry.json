@@ -162,7 +162,7 @@
       "t": "行っています",
       "r": "いっています",
       "g": "aller (y être)",
-      "ge": "to go (be there)",
+      "ge": "to go (and be there)",
       "s": "iku"
     },
     {
@@ -183,7 +183,7 @@
       "t": "一人",
       "r": "ひとり",
       "g": "seul",
-      "ge": "alone",
+      "ge": "alone (一人で: by oneself)",
       "s": "hitori"
     },
     {
@@ -333,7 +333,7 @@
     {
       "t": "いただきます",
       "g": "bon appétit",
-      "ge": "let's eat (thanks for the food)",
+      "ge": "thank you for the food (said before eating)",
       "s": "itadakimasu"
     },
     {
