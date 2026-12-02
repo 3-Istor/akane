@@ -1,0 +1,26 @@
+# Crédits audio
+
+Les fichiers audio de ce dossier sont générés par synthèse vocale.
+
+- Voix : 四国めたん (Shikoku Metan)
+- Style : ノーマル (identifiant de style VOICEVOX 2)
+- Moteur : VOICEVOX Engine 0.26.2, image Docker `voicevox/voicevox_engine:nvidia-latest`, sur GPU
+- Vitesse : 0.95
+- Format : AAC `.m4a`, mono, 24 kHz, 64 kbit/s
+- Date de génération : 2 décembre 2026
+- Outil : `tools/voice/akane_voice.py`
+
+## Crédit exigé
+
+**VOICEVOX:四国めたん**
+
+Ce crédit doit apparaître dans l'appli, à un endroit que l'on trouve en cherchant un peu, par exemple l'écran de présentation ou la page « À propos ».
+
+## Conditions d'utilisation
+
+- Usage commercial et non commercial autorisé, à condition d'afficher le crédit. Un usage commercial sans crédit demande un contrat payant.
+- Interdits notamment : usage contraire aux bonnes mœurs, activités politiques ou religieuses, soutien ou critique d'une personne ou d'un groupe, informations mensongères ou trompeuses, information products (情報商材), certaines activités du secteur du divertissement pour adultes, organisations criminelles.
+
+Conditions de la voix : https://zunko.jp/con_ongen_kiyaku.html
+Page de la voix : https://voicevox.hiroshiba.jp/product/shikoku_metan/
+Conditions du logiciel VOICEVOX : https://voicevox.hiroshiba.jp/term/
