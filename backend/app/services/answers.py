@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.content.schema import has_kanji
 from app.models import AnswerLog, Card, Item, User
-from app.services import kana
+from app.services import events, kana
 
 
 def kanji_of(text: str) -> set[str]:
@@ -27,9 +27,29 @@ def confused_with(db: Session, item: Item, normalized: str) -> int | None:
     return None
 
 
-def record_answer(db: Session, user: User, card: Card, typed: str, now: datetime) -> str:
+class NotAReadingCard(Exception):
+    """A typed answer was checked on a meaning card."""
+
+
+def check(db: Session, user: User, card_id: int, typed: str) -> tuple[str, str | None] | None:
+    """Verdict and hint code for a typed reading, writing nothing. None when the
+    card is not the user's. Raises NotAReadingCard."""
+    card = db.scalar(select(Card).where(Card.id == card_id, Card.user_id == user.id))
+    if card is None:
+        return None
+    if card.kind != "reading":
+        raise NotAReadingCard(card.id)
+    item = db.get(Item, card.item_id)
+    normalized = kana.normalize(typed)
+    verdict = kana.verdict(normalized, item.reading)
+    return verdict, None if verdict == kana.CORRECT else kana.diagnose(normalized, item.reading)
+
+
+def record_answer(db: Session, user: User, card: Card, typed: str, now: datetime,
+                  confident: bool | None = None, first_typed: str | None = None) -> str:
     """Judge a typed reading, add an AnswerLog (committed with the review) and
-    return the verdict."""
+    return the verdict. A confident wrong answer is a golden error; a first try
+    before a hint adds a hint_shown event."""
     item = db.get(Item, card.item_id)
     normalized = kana.normalize(typed)
     verdict = kana.verdict(normalized, item.reading)
@@ -43,7 +63,14 @@ def record_answer(db: Session, user: User, card: Card, typed: str, now: datetime
             normalized=normalized,
             verdict=verdict,
             confused_with_item_id=confused_with(db, item, normalized) if verdict == kana.WRONG else None,
+            confident=confident,
+            first_typed=first_typed[: kana.MAX_LEN] if first_typed else None,
             created_at=now,
         )
     )
+    if confident is True and verdict == kana.WRONG:
+        events.add_event(db, user, "golden_error", now, feature="golden")
+    if first_typed:
+        code = kana.diagnose(kana.normalize(first_typed), item.reading)
+        events.add_event(db, user, "hint_shown", now, feature="hint", props={"code": code})
     return verdict

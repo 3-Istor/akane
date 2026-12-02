@@ -78,6 +78,10 @@ class ReviewIn(BaseModel):
     duration_ms: int | None = Field(default=None, ge=0)
     # Typed reading (reading cards only); the server computes the verdict.
     typed: str | None = Field(default=None, min_length=1, max_length=40)
+    # Golden error test: the learner said they were sure (reading cards only).
+    confident: bool | None = None
+    # Hint test: the first try, when a hint was shown and `typed` is the second.
+    first_typed: str | None = Field(default=None, min_length=1, max_length=40)
 
 
 class ReviewOut(BaseModel):
@@ -86,7 +90,18 @@ class ReviewOut(BaseModel):
     became_solid: bool
     solid_count: int
     verdict: Verdict | None = None
+    golden: bool = False
     unlocked: list[AchievementBrief] = []
+
+
+class CheckIn(BaseModel):
+    card_id: int
+    typed: str = Field(min_length=1, max_length=40)
+
+
+class CheckOut(BaseModel):
+    verdict: Verdict
+    hint: str | None = None  # a code (romaji, long_vowel, small_tsu, ...), never the reading
 
 
 class WeekOut(BaseModel):

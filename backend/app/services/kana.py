@@ -99,3 +99,34 @@ def verdict(typed_normalized: str, reading: str) -> str:
     if _final_n_only(typed, expected):
         return CLOSE
     return WRONG
+
+
+_SMALL_TO_BIG = str.maketrans("ゃゅょぁぃぅぇぉ", "やゆよあいうえお")
+
+
+def _without_dakuten(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", text) if c not in "\u3099\u309a")
+
+
+def diagnose(typed_normalized: str, reading: str) -> str | None:
+    """Why a wrong or close answer is off, as a code the screen turns into a hint
+    (never the reading itself). None when there is nothing useful to say."""
+    expected = normalize(reading)
+    typed = typed_normalized
+    if typed == expected:
+        return None
+    if _LATIN.search(typed):
+        return "romaji"
+    if _without_long_vowels(typed) == _without_long_vowels(expected):
+        return "long_vowel"
+    if typed.replace("っ", "") == expected.replace("っ", ""):
+        return "small_tsu"
+    if _without_dakuten(typed) == _without_dakuten(expected):
+        return "dakuten"
+    if typed.translate(_SMALL_TO_BIG) == expected.translate(_SMALL_TO_BIG):
+        return "small_kana"
+    if _final_n_only(typed, expected):
+        return "final_n"
+    if typed and len(expected) >= 2 and levenshtein(typed, expected) == 1:
+        return "one_kana"
+    return None

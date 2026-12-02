@@ -201,7 +201,8 @@ def solid_count(db: Session, user: User, kind: str | None = None) -> int:
 
 
 def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int | None,
-           now: datetime, typed: str | None = None, lang: str = FR) -> ReviewOut | None:
+           now: datetime, typed: str | None = None, lang: str = FR,
+           confident: bool | None = None, first_typed: str | None = None) -> ReviewOut | None:
     """None when the card is not the user's. Raises TypedOnMeaningCard."""
     card = db.scalar(select(Card).where(Card.id == card_id, Card.user_id == user.id))
     if card is None:
@@ -210,7 +211,7 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
     if typed is not None:
         if card.kind != srs.READING:
             raise TypedOnMeaningCard(card.id)
-        verdict = answers.record_answer(db, user, card, typed, now)
+        verdict = answers.record_answer(db, user, card, typed, now, confident, first_typed)
     was_solid = srs.is_solid(card)
     state_before = card.state
     log = srs.apply_review(card, rating, now)
@@ -224,6 +225,7 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
         became_solid=(not was_solid) and srs.is_solid(card),
         solid_count=solid_count(db, user),
         verdict=verdict,
+        golden=confident is True and verdict == "wrong",
     )
     if verdict is None:
         out.unlocked = achievements.unlock(db, user, now, achievements.ON_REVIEW, lang=lang)
