@@ -41,6 +41,15 @@ const PATHS = {
       <path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6" />
     </>
   ),
+  // A round-bottomed flask with a bubble: the Labo.
+  flask: (
+    <>
+      <path d="M9.5 3.5h5" />
+      <path d="M10.5 3.5v5.2L5.6 17.4A2.2 2.2 0 0 0 7.5 20.5h9a2.2 2.2 0 0 0 1.9-3.1l-4.9-8.7V3.5" />
+      <path d="M7.6 14.5h8.8" />
+      <circle cx="11" cy="17.3" r="0.9" />
+    </>
+  ),
   home: (
     <>
       <path d="M4 11l8-7 8 7" />

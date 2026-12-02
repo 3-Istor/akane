@@ -9,7 +9,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, path, body) {
+async function request(method, path, body, { keepalive = false } = {}) {
   // redirect: 'manual' so an expired SSO session (redirect to the login page)
   // surfaces as an opaque redirect instead of a CORS failure that looks offline.
   const init = {
@@ -19,6 +19,8 @@ async function request(method, path, body) {
     // The language the app shows: the server answers in it unless the profile says otherwise.
     headers: { Accept: 'application/json', 'Accept-Language': getLanguage() },
   }
+  // keepalive: the request outlives the page (usage events sent as the tab is hidden).
+  if (keepalive) init.keepalive = true
   if (body !== undefined) {
     init.headers['Content-Type'] = 'application/json'
     init.body = JSON.stringify(body)
@@ -46,11 +48,13 @@ async function request(method, path, body) {
   return data
 }
 
-// -> {display_name, new_per_day, reading_per_day, placement_done, language: 'fr'|'en'|null}
+// -> {display_name, new_per_day, reading_per_day, placement_done, language: 'fr'|'en'|null,
+//     is_admin: bool, flags: {golden: bool, hint: bool}} (is_admin and flags missing on an older backend)
 // The profile's language is applied at once (null: the device's).
 export const getMe = () => request('GET', '/me').then(adoptServerLanguage)
 
-// {new_per_day?: 0..30, reading_per_day?: 0..20} (a bare number is new_per_day) -> same shape as getMe
+// {new_per_day?: 0..30, reading_per_day?: 0..20, flags?: {golden?: bool, hint?: bool}} (a bare number is
+// new_per_day; flags are merged with the stored ones) -> same shape as getMe
 export const updateSettings = (settings) =>
   request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings)
 
@@ -67,6 +71,11 @@ export const review = (cardId, rating, durationMs, typed) =>
     duration_ms: durationMs ?? null,
     ...(typed != null && typed !== '' ? { typed: typed.slice(0, 40) } : {}),
   })
+
+// Judges a typed reading without saving anything (the hint before the answer).
+// -> {verdict: 'correct'|'close'|'wrong', hint: string|null}; 404 for another learner's card, 422 for a meaning card
+export const checkReview = (cardId, typed) =>
+  request('POST', '/reviews/check', { card_id: cardId, typed: String(typed ?? '').slice(0, 40) })
 
 // -> {days: bool[7], done, goal, unlocked: AchievementBrief[]}
 // AchievementBrief: {key, kanji, title_fr, unlocks: [{kind, id, label_fr}]}; review, finishStory and postPlacement carry `unlocked` too.
@@ -127,3 +136,11 @@ export const saveProfile = (body) => request('PUT', '/profile', body).then(adopt
 // -> {unlocked: AchievementBrief[] (fallen during this request),
 //     achievements: [{key, kanji, title_fr, description_fr, group, unlocked_at|null, unlocks}]}
 export const getAchievements = () => request('GET', '/achievements')
+
+// Usage events, 1 to 20 per call: [{name, feature?, props?}] -> 204. Sent by lib/track.js only.
+export const postEvents = (events, { keepalive = false } = {}) => request('POST', '/events', { events }, { keepalive })
+
+// Admins only (403 otherwise). days 1..180 ->
+// {days, users: [{id, name, active_days, reviews, retention: number|null, retained_words, events: {"name[:feature]": n}}],
+//  votes: {feature: {like, bof}}}
+export const getAdminUsage = (days = 30) => request('GET', `/admin/usage?days=${encodeURIComponent(days)}`)

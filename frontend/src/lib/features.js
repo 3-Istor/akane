@@ -1,0 +1,68 @@
+// The Labo's catalogue: every feature of Akane, in place, being tested, or coming.
+// Texts live in i18n under lab.<id>.name | what | why | where. `icon` is the kanji of the
+// feature's hanko seal. `source` backs the "why" sentence and comes only from
+// docs/research/2026-12-02-idees-hors-norme.md; null when that research holds none for it.
+// `demo`: the try-it-here panel (components/labo), none touches the real reviews.
+
+export const STATUSES = ['live', 'test', 'soon']
+
+const S = {
+  kormos: { label: 'Kormos & Indrarathne, 2025', url: 'https://www.cambridge.org/core/product/0C9E668335349E90C19D16F6B0F27D69' },
+  lee: {
+    label: 'Lee, 2023',
+    url: 'https://www.cambridge.org/core/journals/recall/article/factors-affecting-incidental-l2-vocabulary-acquisition-and-retention-in-a-gameenhanced-learning-environment/429D5D5AF1E567164C49C70CE3DB05DC',
+  },
+  vowels: { label: 'JSLHR, 2014', url: 'https://pubs.asha.org/doi/10.1044/2014_JSLHR-S-12-0416' },
+  nakata: { label: 'Nakata & Suzuki, 2018', url: 'https://www.cambridge.org/core/product/F58BA8D70385603B9C42E408BFCB8A10' },
+  milkman: { label: 'Milkman et al., 2014', url: 'https://pubmed.ncbi.nlm.nih.gov/25843979/' },
+  butterfield: { label: 'Butterfield & Metcalfe, 2006', url: 'https://link.springer.com/content/pdf/10.1007/s11409-006-6894-z.pdf' },
+  lyster: { label: 'Lyster & Saito, 2010', url: 'https://www.cambridge.org/core/product/4999EE1C8379B2BF026B148EAF373CA1' },
+  satori: { label: 'Satori Reader', url: 'https://www.satorireader.com/how-it-works' },
+  gruber: { label: 'Gruber, Gelman & Ranganath, 2014', url: 'https://orca.cardiff.ac.uk/96033' },
+  uchihara: { label: 'Uchihara, Karas & Thomson, 2025', url: 'https://www.cambridge.org/core/product/6ABB8C1F32D88D53EA8D05A4565E76F6/core-reader' },
+  chase: { label: 'Chase et al., 2009', url: 'https://link.springer.com/doi/10.1007/s10956-009-9180-4' },
+  mazza: { label: 'Mazza et al., 2016', url: 'https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html' },
+  dehaan: { label: 'deHaan, Reed & Kuwada, 2010', url: 'https://www.lltjournal.org/item-detail/543/' },
+  bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
+}
+
+const f = (id, status, icon, { href = null, demo = null, source = null } = {}) => ({ id, status, icon, href, demo, source })
+
+export const FEATURES = [
+  // In place
+  f('typed_reading', 'live', '読', { demo: 'kana', source: S.kormos }),
+  f('stories', 'live', '話', { href: '#/stories', source: S.lee }),
+  f('audio', 'live', '声', { demo: 'audio', source: S.vowels }),
+  f('pitfalls', 'live', '罠', { href: '#/pieges', source: S.nakata }),
+  f('omikuji', 'live', '吉', { href: '#/', source: S.milkman }),
+  f('shrine', 'live', '社', { href: '#/' }),
+  f('profile', 'live', '印', { href: '#/profil' }),
+  f('week', 'live', '灯', { href: '#/' }),
+  f('placement', 'live', '始', { href: '#/placement' }),
+  // Being tested
+  f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
+  f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),
+  // Coming
+  f('furigana_fade', 'soon', '消', { source: S.satori }),
+  f('story_quiz', 'soon', '問'),
+  f('mystery', 'soon', '謎', { source: S.gruber }),
+  f('ear_dojo', 'soon', '耳', { source: S.uchihara }),
+  f('kon_learns', 'soon', '教', { source: S.chase }),
+  f('vigil', 'soon', '夜', { source: S.mazza }),
+  f('jlpt', 'soon', '試'),
+  f('survival', 'soon', '旅', { source: S.dehaan }),
+  f('village', 'soon', '村'),
+  f('night_ai', 'soon', '夢', { source: S.bastani }),
+]
+
+// Features being tested carry a per-learner switch (users.flags), on by default.
+export const FLAG_FEATURES = FEATURES.filter((x) => x.status === 'test').map((x) => x.id)
+
+export const TEXT_FIELDS = ['name', 'what', 'why', 'where']
+export const textKey = (id, field) => `lab.${id}.${field}`
+
+export function featuresByStatus(list = FEATURES) {
+  return STATUSES.map((status) => ({ status, items: list.filter((x) => x.status === status) }))
+}
+
+export const featureById = (id) => FEATURES.find((x) => x.id === id) ?? null
