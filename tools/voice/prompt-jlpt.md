@@ -2,7 +2,7 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
 
 ## Contexte
 
-- Dépôt : https://github.com/3-Istor/akane (public). Clone-le, ou mets à jour un clone existant, sur `main`.
+- Dépôt : https://github.com/3-Istor/akane (public). Clone-le, ou mets à jour un clone existant. Pars de `main` s'il contient `tools/voice/prompt-jlpt.md`, sinon de la branche `jlpt` (pas encore fusionnée).
 - Les scripts d'écoute sont dans `backend/content/jlpt/listening/*.json` (12 pour commencer, N5 et N4). Chaque item a un `id`, un `type` (`immediate_response` : une phrase à laquelle répondre ; `key_points` : un petit message suivi d'une question écrite), un `script` (liste de phrases), la question et les choix. Les items sont originaux.
 - L'outil de génération existe déjà : `tools/voice/akane_voice.py`. Lis d'abord `tools/voice/README.md` en entier. Il utilise la bibliothèque standard Python, ffmpeg s'il est présent (sortie AAC `.m4a`), reprend là où il s'est arrêté et écrit `manifest.json`.
 - `--only jlpt` ne produit que ces fichiers : `jlpt/<id>.m4a`, les phrases du script lues à la suite.
@@ -26,10 +26,10 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
    - aucune erreur restante ;
    - la taille de `jlpt/` (`du -sh`) est notée.
 8. Apporter l'audio au dépôt :
-   - Crée une branche `audio-jlpt` depuis `main` à jour.
+   - Crée une branche `audio-jlpt` depuis la branche de départ (`main` ou `jlpt`, voir plus haut).
    - Copie `~/akane-audio/jlpt/` dans `frontend/public/audio/jlpt/` et remplace `frontend/public/audio/manifest.json`.
    - Dans `frontend/public/audio/CREDITS.md`, ajoute une ligne : les items d'écoute JLPT, même voix, même moteur, la date.
-   - Commit avec un message clair. Pousse la branche et ouvre une pull request vers `main` intitulée « Audio : écoute du cap JLPT (四国めたん) ». Mets dans la description les chiffres de l'étape 7 et la liste de l'étape 6.
+   - Commit avec un message clair. Pousse la branche et ouvre une pull request vers la branche de départ intitulée « Audio : écoute du cap JLPT (四国めたん) ». Mets dans la description les chiffres de l'étape 7 et la liste de l'étape 6.
    - Ne modifie AUCUN autre fichier du dépôt. L'intégration dans l'appli (les items d'écoute sont marqués « bientôt ») est faite à part.
 9. Arrêter le moteur : `docker stop voicevox`.
 

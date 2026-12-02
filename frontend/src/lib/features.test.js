@@ -65,7 +65,7 @@ describe('FEATURES', () => {
   it('move the ear dojo to the tested features only once its voices are there', () => {
     const of = (list, status) => list.filter((x) => x.status === status).map((x) => x.id)
     expect(of(withDojoAudio(FEATURES, false), 'soon')).toContain('ear_dojo')
-    expect(of(withDojoAudio(FEATURES, true), 'test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'ear_dojo'])
+    expect(of(withDojoAudio(FEATURES, true), 'test')).toEqual(['golden', 'hint', 'jlpt', 'furigana_fade', 'story_quiz', 'mystery', 'kon_learns', 'vigil', 'survival', 'ear_dojo'])
     expect(withDojoAudio(FEATURES, true).length).toBe(FEATURES.length)
     expect(FEATURES.find((x) => x.id === 'ear_dojo')).toMatchObject({ href: '#/dojo', demo: 'dojo', flag: true })
   })
