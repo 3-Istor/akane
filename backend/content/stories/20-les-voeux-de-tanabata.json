@@ -2,6 +2,7 @@
   "slug": "les-voeux-de-tanabata",
   "title_jp": "七夕の願い",
   "title_fr": "Les vœux de Tanabata",
+  "title_en": "Tanabata Wishes",
   "theme": "culture",
   "level": 2,
   "sort_order": 20,
@@ -10,12 +11,14 @@
       "t": "七月",
       "r": "しちがつ",
       "g": "juillet",
+      "ge": "July",
       "s": "shichigatsu"
     },
     {
       "t": "七日",
       "r": "なのか",
-      "g": "le sept (du mois)"
+      "g": "le sept (du mois)",
+      "ge": "the seventh (of the month)"
     },
     {
       "t": "は"
@@ -23,7 +26,8 @@
     {
       "t": "七夕",
       "r": "たなばた",
-      "g": "Tanabata (fête des étoiles)"
+      "g": "Tanabata (fête des étoiles)",
+      "ge": "Tanabata (star festival)"
     },
     {
       "t": "です"
@@ -36,7 +40,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -44,7 +49,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Mr. Gen"
     },
     {
       "t": "の"
@@ -53,6 +59,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -62,6 +69,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -71,6 +79,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -80,6 +89,7 @@
       "t": "前",
       "r": "まえ",
       "g": "devant",
+      "ge": "in front of",
       "s": "mae"
     },
     {
@@ -89,12 +99,14 @@
       "t": "大きい",
       "r": "おおきい",
       "g": "grand",
+      "ge": "big",
       "s": "ookii"
     },
     {
       "t": "竹",
       "r": "たけ",
       "g": "bambou",
+      "ge": "bamboo",
       "s": "take"
     },
     {
@@ -102,7 +114,8 @@
     },
     {
       "t": "あって",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "、"
@@ -111,12 +124,14 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "紙",
       "r": "かみ",
       "g": "papier",
+      "ge": "paper",
       "s": "kami-papier"
     },
     {
@@ -125,12 +140,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "付いています",
       "r": "ついています",
-      "g": "être attaché"
+      "g": "être attaché",
+      "ge": "to be attached"
     },
     {
       "t": "。"
@@ -143,7 +160,8 @@
     },
     {
       "t": "これ",
-      "g": "ceci"
+      "g": "ceci",
+      "ge": "this"
     },
     {
       "t": "は"
@@ -152,6 +170,7 @@
       "t": "何",
       "r": "なん",
       "g": "quoi",
+      "ge": "what",
       "s": "nani"
     },
     {
@@ -175,7 +194,8 @@
     {
       "t": "短冊",
       "r": "たんざく",
-      "g": "bande de papier (pour les vœux)"
+      "g": "bande de papier (pour les vœux)",
+      "ge": "paper strip (for wishes)"
     },
     {
       "t": "だ"
@@ -189,7 +209,8 @@
     {
       "t": "願い",
       "r": "ねがい",
-      "g": "vœu"
+      "g": "vœu",
+      "ge": "wish"
     },
     {
       "t": "を"
@@ -198,6 +219,7 @@
       "t": "書いて",
       "r": "かいて",
       "g": "écrire",
+      "ge": "to write",
       "s": "kaku"
     },
     {
@@ -207,6 +229,7 @@
       "t": "竹",
       "r": "たけ",
       "g": "bambou",
+      "ge": "bamboo",
       "s": "take"
     },
     {
@@ -215,7 +238,8 @@
     {
       "t": "付ける",
       "r": "つける",
-      "g": "attacher"
+      "g": "attacher",
+      "ge": "to attach"
     },
     {
       "t": "ん"
@@ -235,7 +259,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Mr. Gen"
     },
     {
       "t": "は"
@@ -243,7 +268,8 @@
     {
       "t": "七夕",
       "r": "たなばた",
-      "g": "Tanabata (fête des étoiles)"
+      "g": "Tanabata (fête des étoiles)",
+      "ge": "Tanabata (star festival)"
     },
     {
       "t": "の"
@@ -251,14 +277,16 @@
     {
       "t": "話",
       "r": "はなし",
-      "g": "histoire"
+      "g": "histoire",
+      "ge": "story"
     },
     {
       "t": "を"
     },
     {
       "t": "してくれました",
-      "g": "faire (pour moi)"
+      "g": "faire (pour moi)",
+      "ge": "to do (for me)"
     },
     {
       "t": "。"
@@ -273,6 +301,7 @@
       "t": "昔",
       "r": "むかし",
       "g": "autrefois",
+      "ge": "long ago",
       "s": "mukashi"
     },
     {
@@ -282,6 +311,7 @@
       "t": "空",
       "r": "そら",
       "g": "ciel",
+      "ge": "sky",
       "s": "sora"
     },
     {
@@ -290,7 +320,8 @@
     {
       "t": "織姫",
       "r": "おりひめ",
-      "g": "Orihime (la tisserande)"
+      "g": "Orihime (la tisserande)",
+      "ge": "Orihime (the weaver)"
     },
     {
       "t": "と"
@@ -298,14 +329,16 @@
     {
       "t": "彦星",
       "r": "ひこぼし",
-      "g": "Hikoboshi (le bouvier)"
+      "g": "Hikoboshi (le bouvier)",
+      "ge": "Hikoboshi (the cowherd)"
     },
     {
       "t": "が"
     },
     {
       "t": "いた",
-      "g": "il y a (personne)"
+      "g": "il y a (personne)",
+      "ge": "there is (person)"
     },
     {
       "t": "。"
@@ -314,6 +347,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -322,18 +356,21 @@
     {
       "t": "いつも",
       "g": "toujours",
+      "ge": "always",
       "s": "itsumo"
     },
     {
       "t": "一緒に",
       "r": "いっしょに",
       "g": "ensemble",
+      "ge": "together",
       "s": "isshoni"
     },
     {
       "t": "遊んで",
       "r": "あそんで",
       "g": "s'amuser",
+      "ge": "to have fun",
       "s": "asobu"
     },
     {
@@ -343,6 +380,7 @@
       "t": "働かなかった",
       "r": "はたらかなかった",
       "g": "travailler",
+      "ge": "to work",
       "s": "hataraku"
     },
     {
@@ -351,6 +389,7 @@
     {
       "t": "だから",
       "g": "c'est pourquoi",
+      "ge": "that's why",
       "s": "dakara"
     },
     {
@@ -359,7 +398,8 @@
     {
       "t": "織姫",
       "r": "おりひめ",
-      "g": "Orihime (la tisserande)"
+      "g": "Orihime (la tisserande)",
+      "ge": "Orihime (the weaver)"
     },
     {
       "t": "の"
@@ -368,6 +408,7 @@
       "t": "お父さん",
       "r": "おとうさん",
       "g": "père",
+      "ge": "father",
       "s": "otousan"
     },
     {
@@ -380,6 +421,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -388,7 +430,8 @@
     {
       "t": "天の川",
       "r": "あまのがわ",
-      "g": "Voie lactée"
+      "g": "Voie lactée",
+      "ge": "Milky Way"
     },
     {
       "t": "で"
@@ -396,7 +439,8 @@
     {
       "t": "分けた",
       "r": "わけた",
-      "g": "séparer"
+      "g": "séparer",
+      "ge": "to separate"
     },
     {
       "t": "。"
@@ -405,6 +449,7 @@
       "t": "今",
       "r": "いま",
       "g": "maintenant",
+      "ge": "now",
       "s": "ima"
     },
     {
@@ -416,7 +461,8 @@
     {
       "t": "一年",
       "r": "いちねん",
-      "g": "un an"
+      "g": "un an",
+      "ge": "one year"
     },
     {
       "t": "に"
@@ -424,7 +470,8 @@
     {
       "t": "一回",
       "r": "いっかい",
-      "g": "une fois"
+      "g": "une fois",
+      "ge": "once"
     },
     {
       "t": "、"
@@ -433,12 +480,14 @@
       "t": "七月",
       "r": "しちがつ",
       "g": "juillet",
+      "ge": "July",
       "s": "shichigatsu"
     },
     {
       "t": "七日",
       "r": "なのか",
-      "g": "le sept (du mois)"
+      "g": "le sept (du mois)",
+      "ge": "the seventh (of the month)"
     },
     {
       "t": "の"
@@ -447,6 +496,7 @@
       "t": "夜",
       "r": "よる",
       "g": "nuit",
+      "ge": "night",
       "s": "yoru"
     },
     {
@@ -456,6 +506,7 @@
       "t": "会える",
       "r": "あえる",
       "g": "pouvoir se voir",
+      "ge": "to be able to meet",
       "s": "au"
     },
     {
@@ -478,7 +529,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -486,7 +538,8 @@
     {
       "t": "短冊",
       "r": "たんざく",
-      "g": "bande de papier (pour les vœux)"
+      "g": "bande de papier (pour les vœux)",
+      "ge": "paper strip (for wishes)"
     },
     {
       "t": "に"
@@ -495,6 +548,7 @@
       "t": "書きました",
       "r": "かきました",
       "g": "écrire",
+      "ge": "to write",
       "s": "kaku"
     },
     {
@@ -506,12 +560,14 @@
     {
       "t": "おいしい",
       "g": "délicieux",
+      "ge": "delicious",
       "s": "oishii"
     },
     {
       "t": "寿司",
       "r": "すし",
       "g": "sushi",
+      "ge": "sushi",
       "s": "sushi"
     },
     {
@@ -520,12 +576,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "食べたい",
       "r": "たべたい",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -537,7 +595,8 @@
     {
       "t": "源さん",
       "r": "げんさん",
-      "g": "M. Gen"
+      "g": "M. Gen",
+      "ge": "Mr. Gen"
     },
     {
       "t": "は"
@@ -546,6 +605,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -556,7 +616,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -567,12 +628,14 @@
     {
       "t": "もう一枚",
       "r": "もういちまい",
-      "g": "encore une (feuille)"
+      "g": "encore une (feuille)",
+      "ge": "one more (sheet)"
     },
     {
       "t": "書きました",
       "r": "かきました",
       "g": "écrire",
+      "ge": "to write",
       "s": "kaku"
     },
     {
@@ -584,7 +647,8 @@
     {
       "t": "織姫",
       "r": "おりひめ",
-      "g": "Orihime (la tisserande)"
+      "g": "Orihime (la tisserande)",
+      "ge": "Orihime (the weaver)"
     },
     {
       "t": "と"
@@ -592,7 +656,8 @@
     {
       "t": "彦星",
       "r": "ひこぼし",
-      "g": "Hikoboshi (le bouvier)"
+      "g": "Hikoboshi (le bouvier)",
+      "ge": "Hikoboshi (the cowherd)"
     },
     {
       "t": "が"
@@ -604,6 +669,7 @@
       "t": "今年",
       "r": "ことし",
       "g": "cette année",
+      "ge": "this year",
       "s": "kotoshi"
     },
     {
@@ -613,17 +679,20 @@
       "t": "会えます",
       "r": "あえます",
       "g": "pouvoir se voir",
+      "ge": "to be able to meet",
       "s": "au"
     },
     {
       "t": "ように",
-      "g": "pourvu que"
+      "g": "pourvu que",
+      "ge": "so that, may"
     },
     {
       "t": "」"
     }
   ],
   "translation_fr": "Le 7 juillet, c'est Tanabata.\nKen est allé à la boutique de M. Gen. Devant la boutique, il y a un grand bambou, et beaucoup de petits papiers y sont attachés.\n« Qu'est-ce que c'est ? »\n« Ce sont des tanzaku. On écrit un vœu dessus et on les attache au bambou. »\nM. Gen lui a raconté l'histoire de Tanabata.\n« Autrefois, dans le ciel, vivaient Orihime et Hikoboshi. Tous les deux s'amusaient toujours ensemble et ne travaillaient plus. Alors le père d'Orihime les a séparés par la Voie lactée. Maintenant, ils ne peuvent se voir qu'une fois par an, la nuit du 7 juillet. »\nKen a écrit sur un tanzaku : « Je veux manger beaucoup de bons sushis. »\nM. Gen a ri.\nKen en a écrit un deuxième : « Pourvu qu'Orihime et Hikoboshi puissent se voir cette année aussi. »",
+  "translation_en": "July 7 is Tanabata.\nKen went to Mr. Gen's shop. In front of the shop there is a big bamboo, with lots of little papers attached to it.\n“What is this?”\n“They're tanzaku. You write a wish and tie it to the bamboo.”\nMr. Gen told him the story of Tanabata.\n“Long ago, Orihime and Hikoboshi lived in the sky. The two of them always played together and didn't work. So Orihime's father separated them with the Milky Way. Now they can meet only once a year, on the night of July 7.”\nKen wrote on a tanzaku: “I want to eat lots of delicious sushi.”\nMr. Gen laughed.\nKen wrote one more: “May Orihime and Hikoboshi be able to meet this year too.”",
   "word_slugs": [
     "shichigatsu",
     "take",

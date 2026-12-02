@@ -2,13 +2,15 @@
   "slug": "yuki-au-cafe",
   "title_jp": "喫茶店のユキ",
   "title_fr": "Yuki au café",
+  "title_en": "Yuki at the Café",
   "theme": "thé",
   "level": 2,
   "sort_order": 16,
   "segments": [
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -17,6 +19,7 @@
       "t": "週末",
       "r": "しゅうまつ",
       "g": "week-end",
+      "ge": "weekend",
       "s": "shuumatsu"
     },
     {
@@ -26,6 +29,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -35,6 +39,7 @@
       "t": "近く",
       "r": "ちかく",
       "g": "près",
+      "ge": "near",
       "s": "chikaku"
     },
     {
@@ -44,6 +49,7 @@
       "t": "喫茶店",
       "r": "きっさてん",
       "g": "café, salon de thé",
+      "ge": "café, coffee shop",
       "s": "kissaten"
     },
     {
@@ -53,6 +59,7 @@
       "t": "働いています",
       "r": "はたらいています",
       "g": "travailler",
+      "ge": "to work",
       "s": "hataraku"
     },
     {
@@ -62,6 +69,7 @@
       "t": "日本茶",
       "r": "にほんちゃ",
       "g": "thé japonais",
+      "ge": "Japanese tea",
       "s": "nihoncha"
     },
     {
@@ -71,6 +79,7 @@
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -84,12 +93,14 @@
     },
     {
       "t": "ある",
-      "g": "un certain"
+      "g": "un certain",
+      "ge": "a certain"
     },
     {
       "t": "日",
       "r": "ひ",
-      "g": "jour"
+      "g": "jour",
+      "ge": "day"
     },
     {
       "t": "、"
@@ -98,6 +109,7 @@
       "t": "外国人",
       "r": "がいこくじん",
       "g": "étranger",
+      "ge": "foreigner",
       "s": "gaikokujin"
     },
     {
@@ -107,6 +119,7 @@
       "t": "お客さん",
       "r": "おきゃくさん",
       "g": "client",
+      "ge": "customer",
       "s": "okyakusan"
     },
     {
@@ -116,12 +129,14 @@
       "t": "入って",
       "r": "はいって",
       "g": "entrer",
+      "ge": "to enter",
       "s": "hairu"
     },
     {
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -131,6 +146,7 @@
       "t": "地図",
       "r": "ちず",
       "g": "plan",
+      "ge": "map",
       "s": "chizu"
     },
     {
@@ -140,6 +156,7 @@
       "t": "持っています",
       "r": "もっています",
       "g": "avoir en main",
+      "ge": "to hold",
       "s": "motsu"
     },
     {
@@ -151,12 +168,14 @@
     {
       "t": "困った",
       "r": "こまった",
-      "g": "embarrassé"
+      "g": "embarrassé",
+      "ge": "troubled"
     },
     {
       "t": "顔",
       "r": "かお",
-      "g": "visage"
+      "g": "visage",
+      "ge": "face"
     },
     {
       "t": "です"
@@ -172,21 +191,24 @@
     },
     {
       "t": "スミマセン",
-      "g": "excusez-moi"
+      "g": "excusez-moi",
+      "ge": "excuse me"
     },
     {
       "t": "…"
     },
     {
       "t": "エキ",
-      "g": "gare"
+      "g": "gare",
+      "ge": "station"
     },
     {
       "t": "、"
     },
     {
       "t": "ドコ",
-      "g": "où"
+      "g": "où",
+      "ge": "where"
     },
     {
       "t": "？"
@@ -201,6 +223,7 @@
       "t": "お客さん",
       "r": "おきゃくさん",
       "g": "client",
+      "ge": "customer",
       "s": "okyakusan"
     },
     {
@@ -210,6 +233,7 @@
       "t": "地図",
       "r": "ちず",
       "g": "plan",
+      "ge": "map",
       "s": "chizu"
     },
     {
@@ -219,6 +243,7 @@
       "t": "古くて",
       "r": "ふるくて",
       "g": "vieux",
+      "ge": "old",
       "s": "furui"
     },
     {
@@ -228,6 +253,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -236,7 +262,8 @@
     {
       "t": "書いてありません",
       "r": "かいてありません",
-      "g": "ne pas être indiqué (écrit)"
+      "g": "ne pas être indiqué (écrit)",
+      "ge": "to not be written"
     },
     {
       "t": "。"
@@ -246,7 +273,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -255,6 +283,7 @@
       "t": "紙",
       "r": "かみ",
       "g": "papier",
+      "ge": "paper",
       "s": "kami-papier"
     },
     {
@@ -264,12 +293,14 @@
       "t": "新しい",
       "r": "あたらしい",
       "g": "nouveau",
+      "ge": "new",
       "s": "atarashii"
     },
     {
       "t": "地図",
       "r": "ちず",
       "g": "plan",
+      "ge": "map",
       "s": "chizu"
     },
     {
@@ -279,6 +310,7 @@
       "t": "書いて",
       "r": "かいて",
       "g": "écrire, dessiner",
+      "ge": "to write, to draw",
       "s": "kaku"
     },
     {
@@ -288,6 +320,7 @@
       "t": "道",
       "r": "みち",
       "g": "chemin",
+      "ge": "way",
       "s": "michi"
     },
     {
@@ -297,6 +330,7 @@
       "t": "教えました",
       "r": "おしえました",
       "g": "indiquer",
+      "ge": "to show",
       "s": "oshieru"
     },
     {
@@ -310,12 +344,14 @@
     },
     {
       "t": "この",
-      "g": "ce"
+      "g": "ce",
+      "ge": "this"
     },
     {
       "t": "道",
       "r": "みち",
       "g": "rue",
+      "ge": "street",
       "s": "michi"
     },
     {
@@ -324,12 +360,14 @@
     {
       "t": "まっすぐ",
       "g": "tout droit",
+      "ge": "straight ahead",
       "s": "massugu"
     },
     {
       "t": "行って",
       "r": "いって",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -338,7 +376,8 @@
     {
       "t": "二つ目",
       "r": "ふたつめ",
-      "g": "le deuxième"
+      "g": "le deuxième",
+      "ge": "the second one"
     },
     {
       "t": "の"
@@ -347,6 +386,7 @@
       "t": "角",
       "r": "かど",
       "g": "coin de rue",
+      "ge": "street corner",
       "s": "kado"
     },
     {
@@ -356,6 +396,7 @@
       "t": "右",
       "r": "みぎ",
       "g": "droite",
+      "ge": "right",
       "s": "migi"
     },
     {
@@ -365,11 +406,13 @@
       "t": "曲がって",
       "r": "まがって",
       "g": "tourner",
+      "ge": "to turn",
       "s": "magaru"
     },
     {
       "t": "ください",
-      "g": "s'il vous plaît"
+      "g": "s'il vous plaît",
+      "ge": "please"
     },
     {
       "t": "。"
@@ -384,6 +427,7 @@
       "t": "お客さん",
       "r": "おきゃくさん",
       "g": "client",
+      "ge": "customer",
       "s": "okyakusan"
     },
     {
@@ -392,6 +436,7 @@
     {
       "t": "うれしそう",
       "g": "avoir l'air content",
+      "ge": "to look happy",
       "s": "ureshii"
     },
     {
@@ -401,6 +446,7 @@
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -414,28 +460,32 @@
     },
     {
       "t": "アリガトウ",
-      "g": "merci"
+      "g": "merci",
+      "ge": "thank you"
     },
     {
       "t": "！"
     },
     {
       "t": "マッチャ",
-      "g": "matcha"
+      "g": "matcha",
+      "ge": "matcha"
     },
     {
       "t": "、"
     },
     {
       "t": "ヒトツ",
-      "g": "un"
+      "g": "un",
+      "ge": "one"
     },
     {
       "t": "、"
     },
     {
       "t": "オネガイシマス",
-      "g": "s'il vous plaît"
+      "g": "s'il vous plaît",
+      "ge": "please"
     },
     {
       "t": "。"
@@ -448,7 +498,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -457,6 +508,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -465,7 +517,8 @@
     {
       "t": "点てました",
       "r": "たてました",
-      "g": "préparer (le matcha)"
+      "g": "préparer (le matcha)",
+      "ge": "to prepare (matcha)"
     },
     {
       "t": "。"
@@ -474,6 +527,7 @@
       "t": "お客さん",
       "r": "おきゃくさん",
       "g": "client",
+      "ge": "customer",
       "s": "okyakusan"
     },
     {
@@ -482,12 +536,14 @@
     {
       "t": "一口",
       "r": "ひとくち",
-      "g": "une gorgée"
+      "g": "une gorgée",
+      "ge": "a sip"
     },
     {
       "t": "飲んで",
       "r": "のんで",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -497,6 +553,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
@@ -510,18 +567,21 @@
     },
     {
       "t": "オイシイ",
-      "g": "délicieux"
+      "g": "délicieux",
+      "ge": "delicious"
     },
     {
       "t": "！"
     },
     {
       "t": "モウ",
-      "g": "encore"
+      "g": "encore",
+      "ge": "more"
     },
     {
       "t": "ヒトツ",
-      "g": "un"
+      "g": "un",
+      "ge": "one"
     },
     {
       "t": "！"
@@ -535,7 +595,8 @@
     {
       "t": "一時間後",
       "r": "いちじかんご",
-      "g": "une heure plus tard"
+      "g": "une heure plus tard",
+      "ge": "an hour later"
     },
     {
       "t": "、"
@@ -544,6 +605,7 @@
       "t": "お客さん",
       "r": "おきゃくさん",
       "g": "client",
+      "ge": "customer",
       "s": "okyakusan"
     },
     {
@@ -552,12 +614,14 @@
     {
       "t": "まだ",
       "g": "encore",
+      "ge": "still",
       "s": "mada"
     },
     {
       "t": "店",
       "r": "みせ",
       "g": "boutique",
+      "ge": "shop",
       "s": "mise"
     },
     {
@@ -565,7 +629,8 @@
     },
     {
       "t": "いました",
-      "g": "être là"
+      "g": "être là",
+      "ge": "to be there"
     },
     {
       "t": "。"
@@ -574,6 +639,7 @@
       "t": "抹茶",
       "r": "まっちゃ",
       "g": "matcha",
+      "ge": "matcha",
       "s": "matcha"
     },
     {
@@ -583,12 +649,14 @@
       "t": "三杯",
       "r": "さんばい",
       "g": "trois (tasses)",
+      "ge": "three (cups)",
       "s": "hai-compteur-verres"
     },
     {
       "t": "飲んで",
       "r": "のんで",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -598,6 +666,7 @@
       "t": "駅",
       "r": "えき",
       "g": "gare",
+      "ge": "station",
       "s": "eki"
     },
     {
@@ -605,7 +674,8 @@
     },
     {
       "t": "こと",
-      "g": "chose, sujet"
+      "g": "chose, sujet",
+      "ge": "thing, matter"
     },
     {
       "t": "を"
@@ -614,6 +684,7 @@
       "t": "忘れていました",
       "r": "わすれていました",
       "g": "oublier",
+      "ge": "to forget",
       "s": "wasureru"
     },
     {
@@ -621,6 +692,7 @@
     }
   ],
   "translation_fr": "Le week-end, Yuki travaille dans un café près de la gare. C'est une boutique de thé japonais.\nUn jour, un client étranger est entré. Il tient un plan, mais il a l'air embarrassé.\n« Excusez-moi... La gare, où ? »\nLe plan du client est vieux, et la gare n'y figure pas.\nYuki a dessiné un nouveau plan sur un papier et lui a indiqué le chemin.\n« Suivez cette rue tout droit, et tournez à droite au deuxième coin de rue. »\nLe client a dit, l'air content :\n« Merci ! Un matcha, s'il vous plaît. »\nYuki a préparé le matcha. Le client en a bu une gorgée et a souri.\n« Délicieux ! Encore un ! »\nUne heure plus tard, le client était encore dans la boutique. Il avait bu trois matchas et oublié la gare.",
+  "translation_en": "On weekends, Yuki works at a café near the station. It is a Japanese tea shop.\nOne day, a foreign customer came in. He has a map, but he looks troubled.\n“Excuse me... Station, where?”\nThe customer's map is old, and the station isn't on it.\nYuki drew a new map on a piece of paper and showed him the way.\n“Go straight along this street, and turn right at the second corner.”\nThe customer said happily,\n“Thank you! One matcha, please.”\nYuki prepared the matcha. The customer took a sip and smiled.\n“Delicious! One more!”\nAn hour later, the customer was still in the shop. He had drunk three cups of matcha and forgotten all about the station.",
   "word_slugs": [
     "shuumatsu",
     "eki",

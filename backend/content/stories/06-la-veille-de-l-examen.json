@@ -2,6 +2,7 @@
   "slug": "la-veille-de-l-examen",
   "title_jp": "試験の前の日",
   "title_fr": "La veille de l'examen",
+  "title_en": "The Day Before the Exam",
   "theme": "quotidien",
   "level": 2,
   "sort_order": 6,
@@ -10,6 +11,7 @@
       "t": "明日",
       "r": "あした",
       "g": "demain",
+      "ge": "tomorrow",
       "s": "ashita"
     },
     {
@@ -19,6 +21,7 @@
       "t": "大学",
       "r": "だいがく",
       "g": "université",
+      "ge": "university",
       "s": "daigaku"
     },
     {
@@ -28,6 +31,7 @@
       "t": "歴史",
       "r": "れきし",
       "g": "histoire",
+      "ge": "history",
       "s": "rekishi"
     },
     {
@@ -37,6 +41,7 @@
       "t": "試験",
       "r": "しけん",
       "g": "examen",
+      "ge": "exam",
       "s": "shiken"
     },
     {
@@ -50,7 +55,8 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "は"
@@ -59,6 +65,7 @@
       "t": "先週",
       "r": "せんしゅう",
       "g": "la semaine dernière",
+      "ge": "last week",
       "s": "senshuu"
     },
     {
@@ -68,6 +75,7 @@
       "t": "毎晩",
       "r": "まいばん",
       "g": "tous les soirs",
+      "ge": "every evening",
       "s": "maiban"
     },
     {
@@ -77,6 +85,7 @@
       "t": "図書館",
       "r": "としょかん",
       "g": "bibliothèque",
+      "ge": "library",
       "s": "toshokan"
     },
     {
@@ -86,6 +95,7 @@
       "t": "勉強しています",
       "r": "べんきょうしています",
       "g": "étudier",
+      "ge": "to study",
       "s": "benkyou"
     },
     {
@@ -95,6 +105,7 @@
       "t": "今晩",
       "r": "こんばん",
       "g": "ce soir",
+      "ge": "tonight",
       "s": "konban"
     },
     {
@@ -104,6 +115,7 @@
       "t": "家",
       "r": "いえ",
       "g": "maison",
+      "ge": "home",
       "s": "ie"
     },
     {
@@ -113,6 +125,7 @@
       "t": "勉強します",
       "r": "べんきょうします",
       "g": "étudier",
+      "ge": "to study",
       "s": "benkyou"
     },
     {
@@ -128,6 +141,7 @@
       "t": "江戸時代",
       "r": "えどじだい",
       "g": "période d'Edo",
+      "ge": "Edo period",
       "s": "edojidai"
     },
     {
@@ -137,6 +151,7 @@
       "t": "明治",
       "r": "めいじ",
       "g": "ère Meiji",
+      "ge": "Meiji era",
       "s": "meiji"
     },
     {
@@ -146,6 +161,7 @@
       "t": "大名",
       "r": "だいみょう",
       "g": "daimyo",
+      "ge": "daimyo (feudal lord)",
       "s": "daimyou"
     },
     {
@@ -155,6 +171,7 @@
       "t": "将軍",
       "r": "しょうぐん",
       "g": "shogun",
+      "ge": "shogun",
       "s": "shougun"
     },
     {
@@ -164,11 +181,13 @@
       "t": "覚える",
       "r": "おぼえる",
       "g": "retenir",
+      "ge": "to memorize",
       "s": "oboeru"
     },
     {
       "t": "こと",
-      "g": "chose"
+      "g": "chose",
+      "ge": "thing"
     },
     {
       "t": "が"
@@ -177,6 +196,7 @@
       "t": "多い",
       "r": "おおい",
       "g": "nombreux",
+      "ge": "many",
       "s": "ooi"
     },
     {
@@ -197,7 +217,8 @@
     {
       "t": "十一時",
       "r": "じゅういちじ",
-      "g": "onze heures"
+      "g": "onze heures",
+      "ge": "eleven o'clock"
     },
     {
       "t": "です"
@@ -214,12 +235,14 @@
     {
       "t": "とても",
       "g": "très",
+      "ge": "very",
       "s": "totemo"
     },
     {
       "t": "眠い",
       "r": "ねむい",
       "g": "avoir sommeil",
+      "ge": "to be sleepy",
       "s": "nemui"
     },
     {
@@ -233,12 +256,14 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
@@ -246,6 +271,7 @@
     {
       "t": "おばあさん",
       "g": "grand-mère",
+      "ge": "grandmother",
       "s": "obaasan"
     },
     {
@@ -255,6 +281,7 @@
       "t": "部屋",
       "r": "へや",
       "g": "chambre",
+      "ge": "room",
       "s": "heya"
     },
     {
@@ -264,6 +291,7 @@
       "t": "来ました",
       "r": "きました",
       "g": "venir",
+      "ge": "to come",
       "s": "kuru"
     },
     {
@@ -272,12 +300,14 @@
     {
       "t": "熱い",
       "r": "あつい",
-      "g": "chaud"
+      "g": "chaud",
+      "ge": "hot"
     },
     {
       "t": "ほうじ茶",
       "r": "ほうじちゃ",
       "g": "hojicha",
+      "ge": "hojicha",
       "s": "houjicha"
     },
     {
@@ -286,6 +316,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -295,6 +326,7 @@
       "t": "持っています",
       "r": "もっています",
       "g": "tenir, apporter",
+      "ge": "to hold, to bring",
       "s": "motsu"
     },
     {
@@ -310,6 +342,7 @@
       "t": "頑張って",
       "r": "がんばって",
       "g": "courage",
+      "ge": "good luck",
       "s": "ganbaru"
     },
     {
@@ -321,6 +354,7 @@
     {
       "t": "でも",
       "g": "mais",
+      "ge": "but",
       "s": "demo"
     },
     {
@@ -330,11 +364,13 @@
       "t": "寝る",
       "r": "ねる",
       "g": "dormir",
+      "ge": "to sleep",
       "s": "neru"
     },
     {
       "t": "こと",
-      "g": "chose"
+      "g": "chose",
+      "ge": "thing"
     },
     {
       "t": "も"
@@ -343,6 +379,7 @@
       "t": "大切",
       "r": "たいせつ",
       "g": "important",
+      "ge": "important",
       "s": "taisetsu"
     },
     {
@@ -370,6 +407,7 @@
       "t": "お茶",
       "r": "おちゃ",
       "g": "thé",
+      "ge": "tea",
       "s": "ocha"
     },
     {
@@ -379,6 +417,7 @@
       "t": "飲んで",
       "r": "のんで",
       "g": "boire",
+      "ge": "to drink",
       "s": "nomu"
     },
     {
@@ -387,6 +426,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -396,6 +436,7 @@
       "t": "食べました",
       "r": "たべました",
       "g": "manger",
+      "ge": "to eat",
       "s": "taberu"
     },
     {
@@ -404,6 +445,7 @@
     {
       "t": "そして",
       "g": "puis",
+      "ge": "then",
       "s": "soshite"
     },
     {
@@ -412,12 +454,14 @@
     {
       "t": "すぐ",
       "g": "tout de suite",
+      "ge": "right away",
       "s": "sugu"
     },
     {
       "t": "寝ました",
       "r": "ねました",
       "g": "se coucher",
+      "ge": "to go to bed",
       "s": "neru"
     },
     {
@@ -429,7 +473,8 @@
     {
       "t": "次",
       "r": "つぎ",
-      "g": "suivant"
+      "g": "suivant",
+      "ge": "next"
     },
     {
       "t": "の"
@@ -437,7 +482,8 @@
     {
       "t": "日",
       "r": "ひ",
-      "g": "jour"
+      "g": "jour",
+      "ge": "day"
     },
     {
       "t": "の"
@@ -446,6 +492,7 @@
       "t": "試験",
       "r": "しけん",
       "g": "examen",
+      "ge": "exam",
       "s": "shiken"
     },
     {
@@ -457,12 +504,14 @@
     {
       "t": "あまり",
       "g": "pas très",
+      "ge": "not very",
       "s": "amari"
     },
     {
       "t": "難しくなかった",
       "r": "むずかしくなかった",
       "g": "difficile (négatif passé)",
+      "ge": "difficult (past negative)",
       "s": "muzukashii"
     },
     {
@@ -477,7 +526,8 @@
     {
       "t": "一週間後",
       "r": "いっしゅうかんご",
-      "g": "une semaine plus tard"
+      "g": "une semaine plus tard",
+      "ge": "a week later"
     },
     {
       "t": "、"
@@ -486,6 +536,7 @@
       "t": "成績",
       "r": "せいせき",
       "g": "résultats",
+      "ge": "results",
       "s": "seiseki"
     },
     {
@@ -495,6 +546,7 @@
       "t": "出ました",
       "r": "でました",
       "g": "sortir",
+      "ge": "to come out",
       "s": "deru"
     },
     {
@@ -504,6 +556,7 @@
       "t": "合格",
       "r": "ごうかく",
       "g": "réussite",
+      "ge": "pass",
       "s": "goukaku"
     },
     {
@@ -527,7 +580,8 @@
     },
     {
       "t": "ありがとう",
-      "g": "merci"
+      "g": "merci",
+      "ge": "thank you"
     },
     {
       "t": "！"
@@ -549,12 +603,14 @@
       "t": "笑って",
       "r": "わらって",
       "g": "sourire",
+      "ge": "to smile",
       "s": "warau"
     },
     {
       "t": "言いました",
       "r": "いいました",
       "g": "dire",
+      "ge": "to say",
       "s": "iu"
     },
     {
@@ -565,7 +621,8 @@
     },
     {
       "t": "じゃあ",
-      "g": "alors"
+      "g": "alors",
+      "ge": "well then"
     },
     {
       "t": "、"
@@ -573,7 +630,8 @@
     {
       "t": "次",
       "r": "つぎ",
-      "g": "prochain"
+      "g": "prochain",
+      "ge": "next"
     },
     {
       "t": "の"
@@ -582,6 +640,7 @@
       "t": "試験",
       "r": "しけん",
       "g": "examen",
+      "ge": "exam",
       "s": "shiken"
     },
     {
@@ -591,6 +650,7 @@
       "t": "前",
       "r": "まえ",
       "g": "avant",
+      "ge": "before",
       "s": "mae"
     },
     {
@@ -602,6 +662,7 @@
     {
       "t": "おにぎり",
       "g": "onigiri",
+      "ge": "onigiri",
       "s": "onigiri"
     },
     {
@@ -611,6 +672,7 @@
       "t": "作る",
       "r": "つくる",
       "g": "faire",
+      "ge": "to make",
       "s": "tsukuru"
     },
     {
@@ -624,6 +686,7 @@
     }
   ],
   "translation_fr": "Demain, c'est l'examen d'histoire à l'université.\nDepuis la semaine dernière, Ken étudie tous les soirs à la bibliothèque. Ce soir, il étudie à la maison.\n« La période d'Edo, l'ère Meiji, les daimyos, les shoguns. Il y a tant de choses à retenir. »\nIl est onze heures. Ken a très sommeil.\nÀ ce moment-là, grand-mère est entrée dans sa chambre. Elle apporte du hojicha chaud et des onigiri.\n« Courage. Mais dormir, c'est important aussi. »\nKen a bu le thé et mangé les onigiri. Puis il s'est couché tout de suite.\nL'examen du lendemain n'était pas très difficile.\nUne semaine plus tard, les résultats sont tombés. Reçu !\n« Merci, grand-mère ! »\nGrand-mère a dit en souriant : « Alors, avant le prochain examen aussi, je te ferai des onigiri. »",
+  "translation_en": "Tomorrow is the university history exam.\nSince last week, Ken has been studying at the library every evening. Tonight he is studying at home.\n“The Edo period, Meiji, daimyo, shoguns. There's so much to memorize.”\nIt is eleven o'clock. Ken is very sleepy.\nJust then, Grandmother came into his room. She has hot hojicha and onigiri.\n“Do your best. But sleeping is important too.”\nKen drank the tea and ate the onigiri. Then he went to bed right away.\nThe exam the next day was not very difficult.\nA week later, the results came out. He passed!\n“Thank you, Grandmother!”\nGrandmother smiled and said, “Well then, I'll make onigiri before the next exam too.”",
   "word_slugs": [
     "ashita",
     "rekishi",

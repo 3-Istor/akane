@@ -2,6 +2,7 @@
   "slug": "mille-torii-a-kyoto",
   "title_jp": "京都の千本鳥居",
   "title_fr": "Les mille torii de Kyoto",
+  "title_en": "The Thousand Torii of Kyoto",
   "theme": "voyage",
   "level": 2,
   "sort_order": 23,
@@ -10,6 +11,7 @@
       "t": "秋",
       "r": "あき",
       "g": "automne",
+      "ge": "fall",
       "s": "aki"
     },
     {
@@ -19,6 +21,7 @@
       "t": "週末",
       "r": "しゅうまつ",
       "g": "week-end",
+      "ge": "weekend",
       "s": "shuumatsu"
     },
     {
@@ -26,14 +29,16 @@
     },
     {
       "t": "ケン",
-      "g": "Ken (prénom)"
+      "g": "Ken (prénom)",
+      "ge": "Ken (name)"
     },
     {
       "t": "と"
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "は"
@@ -41,7 +46,8 @@
     {
       "t": "京都",
       "r": "きょうと",
-      "g": "Kyoto"
+      "g": "Kyoto",
+      "ge": "Kyoto"
     },
     {
       "t": "の"
@@ -50,6 +56,7 @@
       "t": "有名",
       "r": "ゆうめい",
       "g": "célèbre",
+      "ge": "famous",
       "s": "yuumei"
     },
     {
@@ -58,7 +65,8 @@
     {
       "t": "伏見稲荷",
       "r": "ふしみいなり",
-      "g": "Fushimi Inari (sanctuaire)"
+      "g": "Fushimi Inari (sanctuaire)",
+      "ge": "Fushimi Inari (shrine)"
     },
     {
       "t": "へ"
@@ -67,6 +75,7 @@
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -79,6 +88,7 @@
       "t": "山",
       "r": "やま",
       "g": "montagne",
+      "ge": "mountain",
       "s": "yama"
     },
     {
@@ -87,7 +97,8 @@
     {
       "t": "上",
       "r": "うえ",
-      "g": "haut"
+      "g": "haut",
+      "ge": "top"
     },
     {
       "t": "まで"
@@ -99,12 +110,14 @@
       "t": "赤い",
       "r": "あかい",
       "g": "rouge, vermillon",
+      "ge": "red, vermilion",
       "s": "akai"
     },
     {
       "t": "鳥居",
       "r": "とりい",
       "g": "torii",
+      "ge": "torii (shrine gate)",
       "s": "torii"
     },
     {
@@ -113,12 +126,14 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "並んでいます",
       "r": "ならんでいます",
-      "g": "être alignés"
+      "g": "être alignés",
+      "ge": "to be lined up"
     },
     {
       "t": "。"
@@ -132,6 +147,7 @@
     {
       "t": "きれい",
       "g": "beau",
+      "ge": "beautiful",
       "s": "kirei"
     },
     {
@@ -141,15 +157,18 @@
       "t": "赤い",
       "r": "あかい",
       "g": "rouge",
+      "ge": "red",
       "s": "akai"
     },
     {
       "t": "トンネル",
-      "g": "tunnel"
+      "g": "tunnel",
+      "ge": "tunnel"
     },
     {
       "t": "みたい",
-      "g": "comme"
+      "g": "comme",
+      "ge": "like"
     },
     {
       "t": "だ"
@@ -170,6 +189,7 @@
       "t": "道",
       "r": "みち",
       "g": "chemin",
+      "ge": "way",
       "s": "michi"
     },
     {
@@ -185,6 +205,7 @@
       "t": "石",
       "r": "いし",
       "g": "pierre",
+      "ge": "stone",
       "s": "ishi"
     },
     {
@@ -193,6 +214,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -201,11 +223,13 @@
     {
       "t": "たくさん",
       "g": "beaucoup",
+      "ge": "a lot",
       "s": "takusan"
     },
     {
       "t": "あります",
-      "g": "il y a"
+      "g": "il y a",
+      "ge": "there is"
     },
     {
       "t": "。"
@@ -219,6 +243,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -228,6 +253,7 @@
       "t": "神様",
       "r": "かみさま",
       "g": "divinité",
+      "ge": "deity",
       "s": "kamisama"
     },
     {
@@ -236,7 +262,8 @@
     {
       "t": "使い",
       "r": "つかい",
-      "g": "messager"
+      "g": "messager",
+      "ge": "messenger"
     },
     {
       "t": "なんだ"
@@ -252,7 +279,8 @@
     },
     {
       "t": "ユキ",
-      "g": "Yuki (prénom)"
+      "g": "Yuki (prénom)",
+      "ge": "Yuki (name)"
     },
     {
       "t": "が"
@@ -261,6 +289,7 @@
       "t": "教えてくれました",
       "r": "おしえてくれました",
       "g": "expliquer (pour moi)",
+      "ge": "to explain (for me)",
       "s": "oshieru"
     },
     {
@@ -273,6 +302,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -281,17 +311,20 @@
     {
       "t": "一時間",
       "r": "いちじかん",
-      "g": "une heure"
+      "g": "une heure",
+      "ge": "one hour"
     },
     {
       "t": "ぐらい",
       "g": "environ",
+      "ge": "about",
       "s": "gurai"
     },
     {
       "t": "階段",
       "r": "かいだん",
       "g": "escalier",
+      "ge": "stairs",
       "s": "kaidan"
     },
     {
@@ -300,7 +333,8 @@
     {
       "t": "上りました",
       "r": "のぼりました",
-      "g": "monter"
+      "g": "monter",
+      "ge": "to go up"
     },
     {
       "t": "。"
@@ -314,7 +348,8 @@
     {
       "t": "疲れた",
       "r": "つかれた",
-      "g": "être fatigué"
+      "g": "être fatigué",
+      "ge": "to be tired"
     },
     {
       "t": "。"
@@ -322,7 +357,8 @@
     {
       "t": "足",
       "r": "あし",
-      "g": "jambe"
+      "g": "jambe",
+      "ge": "leg"
     },
     {
       "t": "が"
@@ -331,6 +367,7 @@
       "t": "痛い",
       "r": "いたい",
       "g": "avoir mal",
+      "ge": "to hurt",
       "s": "itai"
     },
     {
@@ -348,12 +385,14 @@
     {
       "t": "もう",
       "g": "encore",
+      "ge": "more",
       "s": "mou"
     },
     {
       "t": "少し",
       "r": "すこし",
       "g": "un peu",
+      "ge": "a little",
       "s": "sukoshi"
     },
     {
@@ -369,6 +408,7 @@
       "t": "頑張って",
       "r": "がんばって",
       "g": "faire de son mieux",
+      "ge": "to do your best",
       "s": "ganbaru"
     },
     {
@@ -382,7 +422,8 @@
     },
     {
       "t": "やっと",
-      "g": "enfin"
+      "g": "enfin",
+      "ge": "at last"
     },
     {
       "t": "、"
@@ -391,12 +432,14 @@
       "t": "高い",
       "r": "たかい",
       "g": "haut",
+      "ge": "top",
       "s": "takai"
     },
     {
       "t": "所",
       "r": "ところ",
-      "g": "endroit"
+      "g": "endroit",
+      "ge": "place"
     },
     {
       "t": "に"
@@ -405,6 +448,7 @@
       "t": "着きました",
       "r": "つきました",
       "g": "arriver",
+      "ge": "to arrive",
       "s": "tsuku-arriver"
     },
     {
@@ -413,7 +457,8 @@
     {
       "t": "京都",
       "r": "きょうと",
-      "g": "Kyoto"
+      "g": "Kyoto",
+      "ge": "Kyoto"
     },
     {
       "t": "の"
@@ -422,6 +467,7 @@
       "t": "町",
       "r": "まち",
       "g": "ville",
+      "ge": "town",
       "s": "machi"
     },
     {
@@ -430,12 +476,14 @@
     {
       "t": "よく",
       "g": "bien",
+      "ge": "well",
       "s": "yoku"
     },
     {
       "t": "見えます",
       "r": "みえます",
-      "g": "être visible"
+      "g": "être visible",
+      "ge": "to be visible"
     },
     {
       "t": "。"
@@ -448,7 +496,8 @@
     },
     {
       "t": "わあ",
-      "g": "oh"
+      "g": "oh",
+      "ge": "wow"
     },
     {
       "t": "、"
@@ -456,6 +505,7 @@
     {
       "t": "きれい",
       "g": "beau",
+      "ge": "beautiful",
       "s": "kirei"
     },
     {
@@ -465,6 +515,7 @@
       "t": "景色",
       "r": "けしき",
       "g": "paysage",
+      "ge": "scenery",
       "s": "keshiki"
     },
     {
@@ -478,12 +529,14 @@
     },
     {
       "t": "その",
-      "g": "ce"
+      "g": "ce",
+      "ge": "that"
     },
     {
       "t": "時",
       "r": "とき",
-      "g": "moment"
+      "g": "moment",
+      "ge": "moment"
     },
     {
       "t": "、"
@@ -492,6 +545,7 @@
       "t": "階段",
       "r": "かいだん",
       "g": "escalier",
+      "ge": "stairs",
       "s": "kaidan"
     },
     {
@@ -501,11 +555,13 @@
       "t": "小さい",
       "r": "ちいさい",
       "g": "petit",
+      "ge": "small",
       "s": "chiisai"
     },
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -513,7 +569,8 @@
     },
     {
       "t": "いました",
-      "g": "il y a (être vivant)"
+      "g": "il y a (être vivant)",
+      "ge": "there is (living being)"
     },
     {
       "t": "。"
@@ -522,6 +579,7 @@
       "t": "石",
       "r": "いし",
       "g": "pierre",
+      "ge": "stone",
       "s": "ishi"
     },
     {
@@ -530,6 +588,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -552,7 +611,8 @@
     },
     {
       "t": "コン",
-      "g": "kon (cri du renard)"
+      "g": "kon (cri du renard)",
+      "ge": "kon (fox's cry)"
     },
     {
       "t": "！"
@@ -566,6 +626,7 @@
     {
       "t": "きつね",
       "g": "renard",
+      "ge": "fox",
       "s": "kitsune"
     },
     {
@@ -574,12 +635,14 @@
     {
       "t": "すぐ",
       "g": "tout de suite",
+      "ge": "right away",
       "s": "sugu"
     },
     {
       "t": "森",
       "r": "もり",
       "g": "forêt",
+      "ge": "forest",
       "s": "mori"
     },
     {
@@ -589,12 +652,14 @@
       "t": "走って",
       "r": "はしって",
       "g": "courir",
+      "ge": "to run",
       "s": "hashiru"
     },
     {
       "t": "行きました",
       "r": "いきました",
       "g": "aller",
+      "ge": "to go",
       "s": "iku"
     },
     {
@@ -607,6 +672,7 @@
       "t": "二人",
       "r": "ふたり",
       "g": "les deux",
+      "ge": "the two of them",
       "s": "futari"
     },
     {
@@ -616,6 +682,7 @@
       "t": "笑いました",
       "r": "わらいました",
       "g": "rire",
+      "ge": "to laugh",
       "s": "warau"
     },
     {
@@ -624,7 +691,8 @@
     {
       "t": "帰り",
       "r": "かえり",
-      "g": "retour"
+      "g": "retour",
+      "ge": "way back"
     },
     {
       "t": "の"
@@ -633,6 +701,7 @@
       "t": "道",
       "r": "みち",
       "g": "chemin",
+      "ge": "way",
       "s": "michi"
     },
     {
@@ -644,7 +713,8 @@
     {
       "t": "足",
       "r": "あし",
-      "g": "jambe"
+      "g": "jambe",
+      "ge": "leg"
     },
     {
       "t": "が"
@@ -652,12 +722,14 @@
     {
       "t": "あまり",
       "g": "pas très",
+      "ge": "not very",
       "s": "amari"
     },
     {
       "t": "痛くなかった",
       "r": "いたくなかった",
       "g": "avoir mal",
+      "ge": "to hurt",
       "s": "itai"
     },
     {
@@ -668,6 +740,7 @@
     }
   ],
   "translation_fr": "Un week-end d'automne, Ken et Yuki sont allés au célèbre sanctuaire de Fushimi Inari, à Kyoto.\nJusqu'en haut de la montagne, des torii vermillon s'alignent en grand nombre.\n« Que c'est beau ! On dirait un tunnel rouge. »\nLe long du chemin, il y a beaucoup de renards de pierre.\n« Les renards sont les messagers de la divinité », a expliqué Yuki.\nIls ont monté les marches pendant une heure environ.\n« Je suis fatigué. J'ai mal aux jambes. »\n« Encore un petit effort. Courage. »\nEnfin, ils sont arrivés en hauteur. On voit bien toute la ville de Kyoto.\n« Oh, quel beau paysage ! »\nÀ ce moment-là, sur les marches, il y avait un petit renard. Pas un renard de pierre.\n« Kon ! »\nLe renard est aussitôt parti en courant dans la forêt.\nIls ont ri tous les deux. Au retour, leurs jambes ne leur faisaient presque plus mal.",
+  "translation_en": "One weekend in the fall, Ken and Yuki went to the famous Fushimi Inari in Kyoto.\nAll the way to the top of the mountain, lots of red torii stand in rows.\n“Beautiful! It's like a red tunnel.”\nAlong the path, there are many stone foxes.\n“Foxes are the messengers of the deity,” Yuki explained.\nThe two of them climbed the steps for about an hour.\n“I'm tired. My legs hurt.”\n“Just a little more. You can do it.”\nAt last, they reached a high place. They can see the city of Kyoto clearly.\n“Wow, what a beautiful view!”\nJust then, there was a small fox on the steps. Not a stone fox.\n“Kon!”\nThe fox quickly ran off into the forest.\nThe two of them laughed. On the way back, their legs didn't hurt much.",
   "word_slugs": [
     "aki",
     "shuumatsu",
