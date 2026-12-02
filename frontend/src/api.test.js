@@ -141,3 +141,39 @@ describe('language', () => {
     expect(getLanguage()).toBe('en')
   })
 })
+
+describe('labo calls', () => {
+  it('checks a typed reading without reviewing it', async () => {
+    const { checkReview } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{"verdict":"close","hint":"small_tsu"}', { status: 200 }))
+    expect(await checkReview(7, 'きって')).toEqual({ verdict: 'close', hint: 'small_tsu' })
+    expect(fn.mock.calls[0][0]).toBe('/api/reviews/check')
+    expect(fn.mock.calls[0][1].method).toBe('POST')
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ card_id: 7, typed: 'きって' })
+  })
+
+  it('posts usage events, with keepalive when asked', async () => {
+    const { postEvents } = await import('./api.js')
+    const fn = stubFetch(async () => new Response(null, { status: 204 }))
+    await postEvents([{ name: 'lab_open' }], { keepalive: true })
+    await postEvents([{ name: 'lab_open' }])
+    expect(fn.mock.calls[0][0]).toBe('/api/events')
+    expect(fn.mock.calls[0][1].keepalive).toBe(true)
+    expect(fn.mock.calls[1][1].keepalive).toBeUndefined()
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ events: [{ name: 'lab_open' }] })
+  })
+
+  it('reads the admin usage for a number of days', async () => {
+    const { getAdminUsage } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{"days":30,"users":[],"votes":{}}', { status: 200 }))
+    expect(await getAdminUsage()).toEqual({ days: 30, users: [], votes: {} })
+    expect(fn.mock.calls[0][0]).toBe('/api/admin/usage?days=30')
+  })
+
+  it('sends test flags through the settings', async () => {
+    const { updateSettings } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{}', { status: 200 }))
+    await updateSettings({ flags: { golden: false } })
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({ flags: { golden: false } })
+  })
+})

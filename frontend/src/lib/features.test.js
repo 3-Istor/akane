@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest'
+import en from '../i18n/en.js'
+import fr from '../i18n/fr.js'
+import { FEATURES, FLAG_FEATURES, featuresByStatus, STATUSES, TEXT_FIELDS, textKey } from './features.js'
+
+const DEMOS = ['kana', 'audio', 'golden', 'hint']
+
+describe('FEATURES', () => {
+  it('have unique ids the event API accepts', () => {
+    const ids = FEATURES.map((x) => x.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9_]{1,40}$/)
+  })
+
+  it('give every feature its four texts in French and in English', () => {
+    for (const { id } of FEATURES) {
+      for (const field of TEXT_FIELDS) {
+        expect(fr, `fr ${textKey(id, field)}`).toHaveProperty([textKey(id, field)])
+        expect(en, `en ${textKey(id, field)}`).toHaveProperty([textKey(id, field)])
+      }
+    }
+  })
+
+  it('hold the minimum catalogue of the plan', () => {
+    const of = (status) => FEATURES.filter((x) => x.status === status).map((x) => x.id)
+    expect(of('live')).toEqual(
+      expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement']),
+    )
+    expect(of('test')).toEqual(['golden', 'hint'])
+    expect(of('soon')).toEqual(
+      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'village', 'night_ai']),
+    )
+    expect(FLAG_FEATURES).toEqual(['golden', 'hint'])
+  })
+
+  it('have a known status, a seal kanji, a known demo, and sources with a label and an https url', () => {
+    for (const x of FEATURES) {
+      expect(STATUSES).toContain(x.status)
+      expect([...x.icon]).toHaveLength(1)
+      if (x.demo !== null) expect(DEMOS).toContain(x.demo)
+      if (x.href !== null) expect(x.href).toMatch(/^#\//)
+      if (x.source !== null) {
+        expect(x.source.label).toBeTruthy()
+        expect(x.source.url).toMatch(/^https:\/\//)
+      }
+    }
+    expect(FEATURES.find((x) => x.id === 'golden').demo).toBe('golden')
+    expect(FEATURES.find((x) => x.id === 'hint').demo).toBe('hint')
+  })
+
+  it('group by status in the order live, test, soon', () => {
+    const groups = featuresByStatus()
+    expect(groups.map((g) => g.status)).toEqual(['live', 'test', 'soon'])
+    expect(groups.reduce((n, g) => n + g.items.length, 0)).toBe(FEATURES.length)
+  })
+})

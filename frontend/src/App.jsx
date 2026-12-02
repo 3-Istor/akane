@@ -4,8 +4,10 @@ import Unlocked from './components/Unlocked.jsx'
 import { useEffect } from 'react'
 import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
+import { track } from './lib/track.js'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
+import Labo from './screens/Labo.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
 import Placement from './screens/Placement.jsx'
 import Profile from './screens/Profile.jsx'
@@ -37,6 +39,7 @@ function Screen({ name, params }) {
   if (name === 'progress') return <Progress />
   if (name === 'pitfalls') return <Pitfalls />
   if (name === 'profile') return <Profile />
+  if (name === 'labo') return <Labo />
   return <NotFound />
 }
 
@@ -48,6 +51,10 @@ export default function App() {
   useEffect(() => {
     getMe().catch(() => {})
   }, [])
+  // Usage measure: one screen_view per screen shown (sent in batches, never in the way).
+  useEffect(() => {
+    track('screen_view', { props: { screen: name } })
+  }, [name])
   const tab = tabFor(name)
   // The seals toast lives above the screens, so it survives a navigation (placement -> home).
   return (

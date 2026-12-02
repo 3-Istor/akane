@@ -2,7 +2,7 @@ import { useT } from '../i18n/index.js'
 import { dayInitials, dayNames, weekdayIndex } from '../lib/week.js'
 
 // A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise.
-function Lantern({ lit }) {
+export function Lantern({ lit }) {
   return (
     <svg className="lantern" viewBox="0 0 40 56" aria-hidden="true" focusable="false">
       <path d="M20 1 V6" stroke="#0f1830" strokeWidth="2.5" strokeLinecap="round" />
