@@ -7,9 +7,10 @@ import WeekDots from '../components/WeekDots.jsx'
 import Art from '../components/Art.jsx'
 import KonTrail from '../components/KonTrail.jsx'
 import Omikuji from '../components/Omikuji.jsx'
+import { useT } from '../i18n/index.js'
 import { companionForTheme } from '../lib/universe.js'
 import { formatInterval } from '../lib/format.js'
-import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
+import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { play, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
 import {
@@ -34,26 +35,28 @@ function reducedMotion() {
 }
 
 function ReloadButton({ message }) {
-  if (message !== SESSION_EXPIRED) return null
+  const t = useT()
+  if (message !== sessionExpired()) return null
   return (
     <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-      Recharger
+      {t('common.reload')}
     </Button>
   )
 }
 
 function StoryCard({ story, onRead, busy }) {
+  const t = useT()
   return (
     <section className="card session__story" aria-labelledby="story-title">
       <Art name={companionForTheme(story.theme).art} className="session__teller" decorative />
-      <span className="session__kicker">Histoire du jour</span>
+      <span className="session__kicker">{t('session.storyOfDay')}</span>
       <h2 id="story-title" lang="ja" className="session__story-jp">
         {story.title_jp}
       </h2>
       <p className="session__story-fr">{story.title_fr}</p>
       <Button variant="primary" block onClick={onRead} disabled={busy}>
         <span className="session__inline">
-          <Icon name="book" /> Lire l'histoire
+          <Icon name="book" /> {t('session.readStory')}
         </span>
       </Button>
     </section>
@@ -61,6 +64,7 @@ function StoryCard({ story, onRead, busy }) {
 }
 
 export default function Session() {
+  const t = useT()
   const [phase, setPhase] = useState('loading') // loading | failed | cards | end | done
   const [cards, setCards] = useState([])
   const [story, setStory] = useState(null)
@@ -151,7 +155,7 @@ export default function Session() {
     const current = cards[index]
     if (revealed || peek || isReadingCard(current) || !canPeek(current?.item)) return
     setPeek(true)
-    logLookup({ kind: 'reading', item_slug: current.item.slug }, () => setBanner(SESSION_EXPIRED))
+    logLookup({ kind: 'reading', item_slug: current.item.slug }, () => setBanner(sessionExpired()))
     cardRef.current?.focus({ preventScroll: true }) // Space or Enter still turns the card
   }
 
@@ -214,7 +218,7 @@ export default function Session() {
         }
       } catch (error) {
         // The card stays where it is so the answer can be given again.
-        setBanner(errorMessage(error, OFFLINE_REVIEW))
+        setBanner(errorMessage(error, offlineReview()))
         setBusy(false)
       }
     },
@@ -288,24 +292,24 @@ export default function Session() {
       <div className="session__sun" aria-hidden="true" />
 
       <header className="session__head">
-        <a href="#/" className="session__back" aria-label="Retour à l'accueil">
+        <a href="#/" className="session__back" aria-label={t('common.backHome')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="session__title">
           <span lang="ja" className="session__title-jp">
             復習
           </span>
-          <h1 className="session__title-fr">Session du jour</h1>
+          <h1 className="session__title-fr">{t('session.title')}</h1>
         </div>
         {phase === 'cards' && (
-          <span className="session__count" aria-label={`Carte ${index + 1} sur ${total}`}>
+          <span className="session__count" aria-label={t('session.cardOf', { n: index + 1, total })}>
             {index + 1} / {total}
           </span>
         )}
       </header>
 
       {phase === 'cards' && (
-        <KonTrail total={total} done={index} current={index} label="Cartes de la session" mood={mood} beat={beat} />
+        <KonTrail total={total} done={index} current={index} label={t('session.trail')} mood={mood} beat={beat} />
       )}
 
       <Banner action={<ReloadButton message={banner} />}>{banner}</Banner>
@@ -313,12 +317,12 @@ export default function Session() {
         {announce}
       </p>
 
-      {phase === 'loading' && <p className="session__calm muted">On prépare tes cartes…</p>}
+      {phase === 'loading' && <p className="session__calm muted">{t('session.preparing')}</p>}
 
       {phase === 'failed' && (
         <div className="session__stack">
           <Button variant="paper" onClick={() => setAttempt((n) => n + 1)}>
-            Réessayer
+            {t('common.retry')}
           </Button>
         </div>
       )}
@@ -341,7 +345,7 @@ export default function Session() {
             answer={answer}
           />
           {revealed && (
-            <div className="session__ratings" role="group" aria-label="Comment ça s'est passé ?">
+            <div className="session__ratings" role="group" aria-label={t('session.howDidItGo')}>
               {RATINGS.map((r) => (
                 <Button
                   key={r.value}
@@ -354,12 +358,12 @@ export default function Session() {
                   aria-disabled={busy && !stamped ? true : undefined}
                   aria-keyshortcuts={String(r.value)}
                 >
-                  {r.label}
+                  {ratingLabel(r.value)}
                 </Button>
               ))}
               {preselected !== null && (
                 <p id="preselect-note" className="session__preselect">
-                  {typingDefault ? `Entrée pour « ${ratingLabel(preselected)} », ou choisis une autre note.` : 'Note proposée, tu peux en choisir une autre.'}
+                  {typingDefault ? t('session.enterFor', { label: ratingLabel(preselected) }) : t('session.suggested')}
                 </p>
               )}
             </div>
@@ -371,7 +375,7 @@ export default function Session() {
             onClick={toggleAutoListen}
           >
             <span className="session__switch" aria-hidden="true" />
-            Écoute automatique
+            {t('session.autoListen')}
           </button>
         </>
       )}
@@ -380,15 +384,15 @@ export default function Session() {
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
-            <p className="session__calm-title">Rien à réviser pour l'instant</p>
+            <p className="session__calm-title">{t('home.nothingDue')}</p>
             <p className="muted">
-              {completedToday ? 'Ta séance du jour est faite. ' : ''}
-              Tes mots reviendront quand il sera temps.
+              {completedToday ? `${t('session.doneToday')} ` : ''}
+              {t('session.wordsComeBack')}
             </p>
           </div>
           {story && <StoryCard story={story} onRead={() => go(`/story/${encodeURIComponent(story.slug)}`)} />}
           <a href="#/" className="link-action">
-            Retour à l'accueil
+            {t('common.backHome')}
           </a>
         </div>
       )}
@@ -397,8 +401,8 @@ export default function Session() {
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />
-            <p className="session__calm-title">Toutes les cartes sont passées</p>
-            <p className="muted">{total > 1 ? `${total} cartes revues. Bien joué.` : '1 carte revue. Bien joué.'}</p>
+            <p className="session__calm-title">{t('session.allDone')}</p>
+            <p className="muted">{t('session.reviewed', { n: total })}</p>
           </div>
           {story ? (
             <>
@@ -408,12 +412,12 @@ export default function Session() {
                 onRead={() => finish(`/story/${encodeURIComponent(story.slug)}`)}
               />
               <button type="button" className="link-action" onClick={() => finish()} disabled={busy}>
-                Terminer sans l'histoire
+                {t('session.finishWithoutStory')}
               </button>
             </>
           ) : (
             <Button variant="primary" size="lg" block onClick={() => finish()} disabled={busy}>
-              Terminé
+              {t('session.finish')}
             </Button>
           )}
         </div>
@@ -426,17 +430,17 @@ export default function Session() {
             <p className="session__calm-title">
               <span lang="ja">お疲れさま</span>
             </p>
-            <p className="muted">La lanterne du jour est allumée.</p>
+            <p className="muted">{t('session.lanternLit')}</p>
           </div>
           <section className="card session__week" aria-labelledby="week-title">
             <h2 id="week-title" className="session__week-title">
-              Séance enregistrée
+              {t('session.saved')}
             </h2>
             <WeekDots days={week.days} done={week.done} goal={week.goal} />
           </section>
           <Omikuji />
           <Button variant="paper" block onClick={() => go('/')}>
-            Retour à l'accueil
+            {t('common.backHome')}
           </Button>
         </div>
       )}

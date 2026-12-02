@@ -7,8 +7,8 @@ import Omikuji from '../components/Omikuji.jsx'
 import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import Shrine from '../components/Shrine.jsx'
 import WeekDots from '../components/WeekDots.jsx'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
-import { count } from '../lib/format.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
+import { t, useT } from '../i18n/index.js'
 import { sessionCounts } from '../lib/review.js'
 import { go } from '../router.js'
 import { loadProfile } from './Profile.jsx'
@@ -33,19 +33,20 @@ function saveLater() {
 }
 
 function sessionSummary(session) {
-  if (!session) return "On regarde ce qui t'attend…"
+  if (!session) return t('home.looking')
   const { reviews, readings, fresh } = sessionCounts(session)
   const parts = []
-  if (reviews) parts.push(count(reviews, 'révision', 'révisions'))
-  if (readings) parts.push(count(readings, 'lecture', 'lectures'))
-  if (fresh) parts.push(count(fresh, 'nouveau mot', 'nouveaux mots'))
-  if (session.story) parts.push('1 histoire')
-  if (parts.length === 0) return session.completed_today ? 'Tu peux revoir tes mots si tu veux' : "Rien à réviser pour l'instant"
+  if (reviews) parts.push(t('count.reviews', { n: reviews }))
+  if (readings) parts.push(t('home.readings', { n: readings }))
+  if (fresh) parts.push(t('home.newWords', { n: fresh }))
+  if (session.story) parts.push(t('home.oneStory'))
+  if (parts.length === 0) return t(session.completed_today ? 'home.reviewIfYouLike' : 'home.nothingDue')
   // The label already says the day is done: the summary offers more.
-  return session.completed_today ? `Encore si tu veux : ${parts.join(' · ')}` : parts.join(' · ')
+  return session.completed_today ? t('home.moreIfYouLike', { list: parts.join(' · ') }) : parts.join(' · ')
 }
 
 export default function Home() {
+  const t = useT()
   const [me, setMe] = useState(null)
   const [session, setSession] = useState(null)
   const [stats, setStats] = useState(null)
@@ -121,12 +122,12 @@ export default function Home() {
 
   return (
     <main className="home">
-      <h1 className="visually-hidden">{me ? `Bonjour ${me.display_name}` : 'Bonjour'}</h1>
+      <h1 className="visually-hidden">{me ? t('home.hello', { name: me.display_name }) : t('home.helloAlone')}</h1>
       {/* No name until the profile is there, so the account name never flickers into the nickname. */}
       <Shrine
         name={profile ? profile.nickname || profile.display_name : profileFailed ? me?.display_name : undefined}
         corner={
-          <a href="#/profil" className="home__avatar" aria-label="Ton profil et tes succès">
+          <a href="#/profil" className="home__avatar" aria-label={t('home.profileLink')}>
             <Avatar
               size={40}
               character={profile?.character}
@@ -141,13 +142,13 @@ export default function Home() {
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : banner ? (
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-              Réessayer
+              {t('common.retry')}
             </Button>
           ) : null
         }
@@ -158,31 +159,28 @@ export default function Home() {
       {showInvite && (
         <section className="card home__invite" aria-labelledby="invite-title">
           <h2 id="invite-title" className="home__invite-title">
-            On commence par un petit test ?
+            {t('home.inviteTitle')}
           </h2>
-          <p>
-            Je te montre des mots, tu me dis si tu les connais. Comme ça, tes révisions partent de ton vrai niveau.
-            Compte cinq minutes.
-          </p>
+          <p>{t('home.inviteText')}</p>
           <Button variant="primary" block onClick={() => go('/placement')}>
-            Faire le test
+            {t('home.inviteStart')}
           </Button>
           <button type="button" className="link-action home__later" onClick={putOff}>
-            Plus tard
+            {t('home.inviteLater')}
           </button>
         </section>
       )}
 
       {!showInvite && me && (
-        <Button variant="primary" size="lg" block className="home__session" sub={sessionFailed ? 'Tes cartes se chargeront en ouvrant la session' : sessionSummary(session)} onClick={() => go('/session')}>
-          {session?.completed_today ? "Faite pour aujourd'hui" : 'Session du jour'}
+        <Button variant="primary" size="lg" block className="home__session" sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)} onClick={() => go('/session')}>
+          {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
         </Button>
       )}
 
       {session?.completed_today && <Omikuji />}
 
       {stats && (
-        <section className="card home__progress" aria-label="Ta semaine">
+        <section className="card home__progress" aria-label={t('home.week')}>
           <div className="home__solid">
             <span className="home__hanko" lang="ja" aria-hidden="true">
               覚
@@ -190,13 +188,13 @@ export default function Home() {
             <div className="home__solid-text">
               <p className="home__solid-line">
                 <span>
-                  <strong className="home__solid-count">{retained}</strong> {retained > 1 ? 'mots retenus' : 'mot retenu'}
+                  <strong className="home__solid-count">{retained}</strong> {t('words.retained', { n: retained })}
                 </span>
                 <HelpButton open={help} onToggle={() => setHelp((o) => !o)} controls="home-retained-help" />
               </p>
               <p className="home__solid-more">
-                {stats.solid_reading > 0 && <>{count(stats.solid_reading, 'lecture retenue', 'lectures retenues')} · </>}
-                en route : {stats.meaning_learning ?? 0}
+                {stats.solid_reading > 0 && <>{t('readings.retainedCount', { n: stats.solid_reading })} · </>}
+                {t('common.onTheWay', { n: stats.meaning_learning ?? 0 })}
               </p>
             </div>
           </div>
@@ -207,7 +205,7 @@ export default function Home() {
 
       {placementPending && later && (
         <a href="#/placement" className="link-action home__retest">
-          Faire le test de placement
+          {t('home.retest')}
         </a>
       )}
     </main>

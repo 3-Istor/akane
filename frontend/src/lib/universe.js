@@ -1,5 +1,6 @@
 // The world around the lessons: time of day at the shrine, Kon's anecdotes, the daily omikuji,
 // and the companions met through the stories. Pure functions, tested in universe.test.js.
+import { has, t } from '../i18n/index.js'
 
 // ---- Time of day -------------------------------------------------------------------------------
 
@@ -27,32 +28,19 @@ export function sceneName(seasonName, part) {
   return seasonName === 'automne' ? `scene-${part}` : `scene-${seasonName}-${part}`
 }
 
-// What Kon's shrine says when you arrive. `jp` is read aloud in kana, `fr` is its meaning.
+// What Kon's shrine says when you arrive. `jp` is read aloud in kana; its meaning is greeting.<part>
+// in the dictionaries.
 export const GREETINGS = {
-  matin: { jp: 'おはよう', fr: 'Bonjour (le matin)' },
-  jour: { jp: 'こんにちは', fr: 'Bonjour' },
-  soir: { jp: 'こんばんは', fr: 'Bonsoir' },
-  nuit: { jp: 'こんばんは', fr: 'Bonsoir, il se fait tard' },
+  matin: { jp: 'おはよう' },
+  jour: { jp: 'こんにちは' },
+  soir: { jp: 'こんばんは' },
+  nuit: { jp: 'こんばんは' },
 }
 
 // ---- Kon's anecdotes ---------------------------------------------------------------------------
 
-export const FACTS = [
-  "Les renards ne sont pas Inari : ce sont ses messagers. Inari veille sur le riz, les récoltes et le commerce.",
-  "コン (kon), c'est le cri du renard en japonais. D'où le nom de Kon.",
-  "Les inari-zushi, ces poches de tofu frit farcies de riz, portent le nom d'Inari : on dit que les renards adorent le tofu frit.",
-  "Le sanctuaire Fushimi Inari, à Kyoto, aligne des milliers de torii vermillon, offerts par des familles et des entreprises.",
-  "Aux sanctuaires d'Inari, les plaques à vœux ema ont souvent la forme d'une tête de renard. On y dessine son visage.",
-  "Selon les légendes, plus un renard vieillit, plus il gagne de queues, jusqu'à neuf.",
-  "Un omikuji qui annonce une mauvaise fortune se noue sur place : on laisse la malchance au sanctuaire.",
-  "茜 (akane) est la garance, une plante dont la racine donne une teinture rouge. 茜色, c'est le rouge du ciel au couchant.",
-  "Le matcha est du thé vert en poudre, battu à l'eau chaude avec un petit fouet en bambou, le chasen.",
-  "On dit いただきます avant de manger et ごちそうさま après, pour remercier de ce qu'on reçoit.",
-  "Edo est l'ancien nom de Tokyo. En 1868, la ville est rebaptisée 東京, « la capitale de l'Est ».",
-  "振り仮名 (furigana), ce sont les petits kana posés au-dessus des kanji pour en donner la lecture.",
-  "Les lanternes de pierre tōrō sont arrivées au Japon avec le bouddhisme, depuis la Chine, avant d'orner aussi les sanctuaires.",
-  "Le shiba inu est le plus petit des six chiens de race originaires du Japon.",
-]
+// Dictionary keys of Kon's anecdotes (fact.0 ... fact.13).
+export const FACTS = Array.from({ length: 14 }, (_, i) => `fact.${i}`)
 
 // The next anecdote after `index`, wrapping round.
 export function nextFact(index) {
@@ -61,33 +49,34 @@ export function nextFact(index) {
 
 // ---- Omikuji -----------------------------------------------------------------------------------
 
+// rankKey: omikuji.rank.<rankKey> in the dictionaries; key: the fortune's meaning.
 export const FORTUNES = [
-  { rank: '大吉', rankReading: 'だいきち', rankFr: 'Grande chance', jp: '今日は何でもできます。', reading: 'きょうは なんでも できます。', fr: "Aujourd'hui, tu peux tout faire." },
-  { rank: '大吉', rankReading: 'だいきち', rankFr: 'Grande chance', jp: '新しい言葉が友だちになります。', reading: 'あたらしい ことばが ともだちに なります。', fr: 'Les mots nouveaux deviennent des amis.' },
-  { rank: '大吉', rankReading: 'だいきち', rankFr: 'Grande chance', jp: '茜色の空がきれいです。', reading: 'あかねいろの そらが きれいです。', fr: 'Le ciel couleur garance est beau.' },
-  { rank: '中吉', rankReading: 'ちゅうきち', rankFr: 'Belle chance', jp: 'ゆっくり行きましょう。', reading: 'ゆっくり いきましょう。', fr: 'Allons-y doucement.' },
-  { rank: '中吉', rankReading: 'ちゅうきち', rankFr: 'Belle chance', jp: 'お茶を飲んで、休みましょう。', reading: 'おちゃを のんで、やすみましょう。', fr: 'Bois un thé et repose-toi.' },
-  { rank: '中吉', rankReading: 'ちゅうきち', rankFr: 'Belle chance', jp: '読めば読むほど、楽しくなります。', reading: 'よめば よむほど、たのしく なります。', fr: 'Plus tu lis, plus ça devient amusant.' },
-  { rank: '小吉', rankReading: 'しょうきち', rankFr: 'Petite chance', jp: '一つずつ覚えましょう。', reading: 'ひとつずつ おぼえましょう。', fr: 'Retenons les mots un par un.' },
-  { rank: '小吉', rankReading: 'しょうきち', rankFr: 'Petite chance', jp: '間違いは先生です。', reading: 'まちがいは せんせいです。', fr: 'Les erreurs sont des professeurs.' },
-  { rank: '吉', rankReading: 'きち', rankFr: 'Chance', jp: '明日もここで待っています。', reading: 'あしたも ここで まっています。', fr: "Je t'attends ici demain aussi." },
-  { rank: '吉', rankReading: 'きち', rankFr: 'Chance', jp: 'おいしい物を食べてください。', reading: 'おいしい ものを たべてください。', fr: 'Mange quelque chose de bon.' },
-  { rank: '吉', rankReading: 'きち', rankFr: 'Chance', jp: '散歩に行きませんか。', reading: 'さんぽに いきませんか。', fr: 'Et si on allait se promener ?' },
-  { rank: '末吉', rankReading: 'すえきち', rankFr: 'Chance à venir', jp: '小さい一歩も一歩です。', reading: 'ちいさい いっぽも いっぽです。', fr: 'Un petit pas reste un pas.' },
+  { rank: '大吉', rankReading: 'だいきち', rankKey: 'daikichi', jp: '今日は何でもできます。', reading: 'きょうは なんでも できます。', key: 'omikuji.fortune.0' },
+  { rank: '大吉', rankReading: 'だいきち', rankKey: 'daikichi', jp: '新しい言葉が友だちになります。', reading: 'あたらしい ことばが ともだちに なります。', key: 'omikuji.fortune.1' },
+  { rank: '大吉', rankReading: 'だいきち', rankKey: 'daikichi', jp: '茜色の空がきれいです。', reading: 'あかねいろの そらが きれいです。', key: 'omikuji.fortune.2' },
+  { rank: '中吉', rankReading: 'ちゅうきち', rankKey: 'chukichi', jp: 'ゆっくり行きましょう。', reading: 'ゆっくり いきましょう。', key: 'omikuji.fortune.3' },
+  { rank: '中吉', rankReading: 'ちゅうきち', rankKey: 'chukichi', jp: 'お茶を飲んで、休みましょう。', reading: 'おちゃを のんで、やすみましょう。', key: 'omikuji.fortune.4' },
+  { rank: '中吉', rankReading: 'ちゅうきち', rankKey: 'chukichi', jp: '読めば読むほど、楽しくなります。', reading: 'よめば よむほど、たのしく なります。', key: 'omikuji.fortune.5' },
+  { rank: '小吉', rankReading: 'しょうきち', rankKey: 'shokichi', jp: '一つずつ覚えましょう。', reading: 'ひとつずつ おぼえましょう。', key: 'omikuji.fortune.6' },
+  { rank: '小吉', rankReading: 'しょうきち', rankKey: 'shokichi', jp: '間違いは先生です。', reading: 'まちがいは せんせいです。', key: 'omikuji.fortune.7' },
+  { rank: '吉', rankReading: 'きち', rankKey: 'kichi', jp: '明日もここで待っています。', reading: 'あしたも ここで まっています。', key: 'omikuji.fortune.8' },
+  { rank: '吉', rankReading: 'きち', rankKey: 'kichi', jp: 'おいしい物を食べてください。', reading: 'おいしい ものを たべてください。', key: 'omikuji.fortune.9' },
+  { rank: '吉', rankReading: 'きち', rankKey: 'kichi', jp: '散歩に行きませんか。', reading: 'さんぽに いきませんか。', key: 'omikuji.fortune.10' },
+  { rank: '末吉', rankReading: 'すえきち', rankKey: 'suekichi', jp: '小さい一歩も一歩です。', reading: 'ちいさい いっぽも いっぽです。', key: 'omikuji.fortune.11' },
 ]
 
 // Like real omikuji, a lucky item.
 export const LUCKY_ITEMS = [
-  { jp: 'お茶', reading: 'おちゃ', fr: 'le thé' },
-  { jp: 'ラーメン', reading: 'ラーメン', fr: 'les ramen' },
-  { jp: '傘', reading: 'かさ', fr: 'un parapluie' },
-  { jp: '本', reading: 'ほん', fr: 'un livre' },
-  { jp: 'おにぎり', reading: 'おにぎり', fr: 'un onigiri' },
-  { jp: '手紙', reading: 'てがみ', fr: 'une lettre' },
-  { jp: '電車', reading: 'でんしゃ', fr: 'le train' },
-  { jp: '花', reading: 'はな', fr: 'une fleur' },
-  { jp: '時計', reading: 'とけい', fr: 'une montre' },
-  { jp: '鉛筆', reading: 'えんぴつ', fr: 'un crayon' },
+  { jp: 'お茶', reading: 'おちゃ', key: 'omikuji.item.0' },
+  { jp: 'ラーメン', reading: 'ラーメン', key: 'omikuji.item.1' },
+  { jp: '傘', reading: 'かさ', key: 'omikuji.item.2' },
+  { jp: '本', reading: 'ほん', key: 'omikuji.item.3' },
+  { jp: 'おにぎり', reading: 'おにぎり', key: 'omikuji.item.4' },
+  { jp: '手紙', reading: 'てがみ', key: 'omikuji.item.5' },
+  { jp: '電車', reading: 'でんしゃ', key: 'omikuji.item.6' },
+  { jp: '花', reading: 'はな', key: 'omikuji.item.7' },
+  { jp: '時計', reading: 'とけい', key: 'omikuji.item.8' },
+  { jp: '鉛筆', reading: 'えんぴつ', key: 'omikuji.item.9' },
 ]
 
 // FNV-1a: a small stable hash, so a given day always draws the same slip.
@@ -117,12 +106,13 @@ export function dayKey(date = new Date()) {
 
 // ---- Companions --------------------------------------------------------------------------------
 
+// Role and hint (how to meet them) in the dictionaries: companion.<id>.role, companion.<id>.hint.
 export const COMPANIONS = [
-  { id: 'kon', art: 'kon-a', jp: 'コン', name: 'Kon', role: "Renard d'Inari, gardien du sanctuaire", themes: [], hint: '' },
-  { id: 'ken', art: 'ken', jp: 'ケン', name: 'Ken', role: 'Shiba inu, étudiant à Tokyo', themes: ['quotidien', 'voyage'], hint: 'Lis une histoire du quotidien ou de voyage.' },
-  { id: 'yuki', art: 'yuki', jp: 'ユキ', name: 'Yuki', role: 'Lapine blanche, amoureuse du thé', themes: ['thé'], hint: 'Lis une histoire sur le thé.' },
-  { id: 'obaachan', art: 'obaachan', jp: 'おばあちゃん', name: 'Obaachan', role: 'Grand-mère tanuki, reine de la cuisine', themes: ['cuisine'], hint: 'Lis une histoire de cuisine.' },
-  { id: 'gensan', art: 'gensan', jp: '源さん', name: 'Gen-san', role: "Hibou, lanternier d'Edo", themes: ['histoire', 'culture'], hint: "Lis une histoire d'Edo ou de culture." },
+  { id: 'kon', art: 'kon-a', jp: 'コン', name: 'Kon', themes: [] },
+  { id: 'ken', art: 'ken', jp: 'ケン', name: 'Ken', themes: ['quotidien', 'voyage'] },
+  { id: 'yuki', art: 'yuki', jp: 'ユキ', name: 'Yuki', themes: ['thé'] },
+  { id: 'obaachan', art: 'obaachan', jp: 'おばあちゃん', name: 'Obaachan', themes: ['cuisine'] },
+  { id: 'gensan', art: 'gensan', jp: '源さん', name: 'Gen-san', themes: ['histoire', 'culture'] },
 ]
 
 // The companion who tells stories of this theme (Ken by default).
@@ -141,4 +131,9 @@ const STORY_SCENES = { cuisine: 'scene-cuisine' }
 
 export function storyScene(theme) {
   return STORY_SCENES[theme] ?? null
+}
+
+// A story theme as shown ("cuisine" -> "cooking"); the server sends the French theme as a key.
+export function themeLabel(theme) {
+  return has(`theme.${theme}`) ? t(`theme.${theme}`) : (theme ?? '')
 }

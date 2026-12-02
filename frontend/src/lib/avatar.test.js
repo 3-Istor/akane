@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { setLanguage } from '../i18n/index.js'
 import anchors from '../art/avatar-anchors.json'
 import {
   ACCESSORY_SLOT,
@@ -95,6 +96,13 @@ describe('unlockLine', () => {
     expect(unlockLine({ kind: 'background', id: 'hiver', label_fr: 'Le sanctuaire en hiver' })).toBe('Nouveau : le sanctuaire en hiver')
     expect(unlockLine({ kind: 'character', id: 'mike', label_fr: 'Mike' })).toBe('Nouveau : Mike')
     expect(unlockLine({ kind: 'bandana', id: 'sakura', label_fr: 'Sakura' })).toBe('Nouveau : foulard Sakura')
+  })
+
+  it('says it in English with the English labels the server sends', () => {
+    setLanguage('en')
+    expect(unlockLine({ kind: 'accessory', id: 'mugiwara', label_fr: 'Straw hat' })).toBe('New: straw hat')
+    expect(unlockLine({ kind: 'bandana', id: 'fuji', label_fr: 'Wisteria' })).toBe('New: Wisteria bandana')
+    expect(unlockLine({ kind: 'character', id: 'mike', label_fr: 'Mike' })).toBe('New: Mike')
   })
 })
 

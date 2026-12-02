@@ -1,6 +1,8 @@
+import { adoptServerLanguage, getLanguage } from './i18n/index.js'
+
 export class ApiError extends Error {
   constructor(status, detail) {
-    super(typeof detail === 'string' ? detail : `Erreur ${status}`)
+    super(typeof detail === 'string' ? detail : `Error ${status}`)
     this.name = 'ApiError'
     this.status = status
     this.detail = detail
@@ -14,7 +16,8 @@ async function request(method, path, body) {
     method,
     credentials: 'same-origin',
     redirect: 'manual',
-    headers: { Accept: 'application/json' },
+    // The language the app shows: the server answers in it unless the profile says otherwise.
+    headers: { Accept: 'application/json', 'Accept-Language': getLanguage() },
   }
   if (body !== undefined) {
     init.headers['Content-Type'] = 'application/json'
@@ -24,7 +27,7 @@ async function request(method, path, body) {
   try {
     res = await fetch(`/api${path}`, init)
   } catch {
-    throw new ApiError(0, 'hors ligne')
+    throw new ApiError(0, 'offline')
   }
   if (res.type === 'opaqueredirect') throw new ApiError(401, 'session')
   let data = null
@@ -43,8 +46,9 @@ async function request(method, path, body) {
   return data
 }
 
-// -> {display_name, new_per_day, reading_per_day, placement_done}
-export const getMe = () => request('GET', '/me')
+// -> {display_name, new_per_day, reading_per_day, placement_done, language: 'fr'|'en'|null}
+// The profile's language is applied at once (null: the device's).
+export const getMe = () => request('GET', '/me').then(adoptServerLanguage)
 
 // {new_per_day?: 0..30, reading_per_day?: 0..20} (a bare number is new_per_day) -> same shape as getMe
 export const updateSettings = (settings) =>
@@ -103,19 +107,22 @@ export const reviewPitfallsNow = (itemSlugs) => request('POST', '/pitfalls/revie
 export const postLookup = (body) => request('POST', '/lookups', body)
 
 // Fire-and-forget lookup log: never blocks the screen, failures are ignored except an expired session,
-// which is handed to onExpired (the screen's usual "Connexion expirée" path).
+// which is handed to onExpired (the screen's usual "session expired" path).
 export function logLookup(body, onExpired) {
   postLookup(body).catch((error) => {
     if (error?.status === 401) onExpired?.()
   })
 }
 
-// -> {nickname, display_name, character, bandana, accessory, background,
-//     catalog: {characters, bandanas, accessories, backgrounds}: [{id, label_fr, unlocked, unlock_title_fr, hex?}]}
-export const getProfile = () => request('GET', '/profile')
+// Fields named *_fr (meaning_fr, title_fr, label_fr...) carry the text in the language of the request.
 
-// body {nickname: string|null, character, bandana, accessory: string|null, background} -> same as getProfile; 422 if locked
-export const saveProfile = (body) => request('PUT', '/profile', body)
+// -> {nickname, display_name, character, bandana, accessory, background, language,
+//     catalog: {characters, bandanas, accessories, backgrounds}: [{id, label_fr, unlocked, unlock_title_fr, hex?}]}
+export const getProfile = () => request('GET', '/profile').then(adoptServerLanguage)
+
+// body {nickname: string|null, character, bandana, accessory: string|null, background, language?: 'fr'|'en'|null}
+// (language absent: unchanged) -> same as getProfile; 422 if locked
+export const saveProfile = (body) => request('PUT', '/profile', body).then(adoptServerLanguage)
 
 // -> {unlocked: AchievementBrief[] (fallen during this request),
 //     achievements: [{key, kanji, title_fr, description_fr, group, unlocked_at|null, unlocks}]}

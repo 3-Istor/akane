@@ -3,7 +3,8 @@ import { bind, unbind } from 'wanakana'
 import SpeakerButton from '../components/SpeakerButton.jsx'
 import { exampleUrl, wordUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
-import { VERDICTS } from '../lib/review.js'
+import { useT } from '../i18n/index.js'
+import { verdictLabel } from '../lib/review.js'
 import './ReviewCard.css'
 
 // Big word sizes down with its length so it never overflows a 375px card.
@@ -13,6 +14,7 @@ function wordSize(jp) {
 }
 
 function Example({ item }) {
+  const t = useT()
   const parts = splitExample(item.example_jp, item.jp)
   if (parts.length === 0) return null
   return (
@@ -29,7 +31,7 @@ function Example({ item }) {
             ),
           )}
         </p>
-        <SpeakerButton url={exampleUrl(item.slug)} label="Écouter l'exemple" size="sm" />
+        <SpeakerButton url={exampleUrl(item.slug)} label={t('card.listenExample')} size="sm" />
       </div>
       {item.example_fr && <p className="review-card__example-fr">{item.example_fr}</p>}
     </div>
@@ -57,6 +59,7 @@ const ReadingInput = forwardRef(function ReadingInput({ id, onSubmit }, ref) {
     input.focus({ preventScroll: true })
     return () => unbind(input)
   }, [ref])
+  const t = useT()
   const onKeyDown = (event) => {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
     event.preventDefault()
@@ -67,7 +70,7 @@ const ReadingInput = forwardRef(function ReadingInput({ id, onSubmit }, ref) {
   return (
     <div className="review-card__type">
       <label htmlFor={id} className="review-card__type-label">
-        Ta lecture en kana (tape en romaji)
+        {t('card.typeLabel')}
       </label>
       <input
         ref={ref}
@@ -89,15 +92,16 @@ const ReadingInput = forwardRef(function ReadingInput({ id, onSubmit }, ref) {
 
 // Verdict of a typed reading, on the back of a reading card.
 function Verdict({ answer }) {
+  const t = useT()
   if (!answer?.verdict) return null
   const { verdict, typed } = answer
   return (
     <p className={`review-card__verdict review-card__verdict--${verdict}`} role="status">
-      <strong>{VERDICTS[verdict]}</strong>
+      <strong>{verdictLabel(verdict)}</strong>
       {verdict === 'wrong' && (
         <>
           {' '}
-          <span className="visually-hidden">tu as tapé </span>
+          <span className="visually-hidden">{t('card.youTyped')} </span>
           <del lang="ja" className="review-card__typed">
             {typed}
           </del>
@@ -107,7 +111,7 @@ function Verdict({ answer }) {
         <>
           {' '}
           <span className="review-card__typed-close">
-            tu as tapé <span lang="ja">{typed}</span>
+            {t('card.youTyped')} <span lang="ja">{typed}</span>
           </span>
         </>
       )}
@@ -116,29 +120,27 @@ function Verdict({ answer }) {
 }
 
 // One review card, of kind "meaning" or "reading".
-// Meaning, front: the word only, and a "Lecture" button that shows its reading without turning it.
-// Reading, front: the word, "Comment ça se lit ?", and the typing field (shown at once on a computer,
-// behind "Taper" on a phone). Back: reading, meaning, example, and the verdict when the answer was typed.
+// Meaning, front: the word only, and a "Reading" button that shows its reading without turning it.
+// Reading, front: the word, "How do you read it?", and the typing field (shown at once on a computer,
+// behind "Type" on a phone). Back: reading, meaning, example, and the verdict when the answer was typed.
 // The card is the reveal control until it is turned; keys are handled by the session screen. Buttons
 // and the field sit next to the card, not inside it, so interactive elements never nest.
 const ReviewCard = forwardRef(function ReviewCard(
   { card, revealed, onReveal, stamped, peek, onPeek, typing, onStartTyping, onTyped, inputRef, answer },
   ref,
 ) {
+  const t = useT()
   const { item, is_new: isNew } = card
   const reading = card.kind === 'reading'
   const front = !revealed
+  // `pos` comes from the server in the request's language.
   const label = reading
-    ? isNew
-      ? 'nouvelle lecture'
-      : 'révision'
+    ? t(isNew ? 'card.newReading' : 'card.review')
     : revealed
-      ? [item.pos, isNew ? 'nouveau' : null].filter(Boolean).join(' · ')
-      : isNew
-        ? 'nouveau mot'
-        : 'révision'
+      ? [item.pos, isNew ? t('card.new') : null].filter(Boolean).join(' · ')
+      : t(isNew ? 'card.newWord' : 'card.review')
   const peekable = front && !reading && canPeek(item)
-  const hint = reading && typing ? 'Entrée pour valider, ou touche la carte pour voir la réponse' : 'Touche la carte pour voir la réponse'
+  const hint = t(reading && typing ? 'card.hintTyping' : 'card.hint')
   return (
     <div className={`review-card-wrap${reading ? ' review-card-wrap--reading' : ''}`}>
       <div
@@ -149,8 +151,8 @@ const ReviewCard = forwardRef(function ReviewCard(
         aria-label={
           front
             ? reading
-              ? `${item.jp}. Comment ça se lit ? Touche pour voir la réponse`
-              : `${item.jp}${peek && peekable ? `, ${item.reading}` : ''}. Touche pour voir la réponse`
+              ? t('card.ariaReading', { jp: item.jp })
+              : t('card.ariaMeaning', { word: `${item.jp}${peek && peekable ? `, ${item.reading}` : ''}` })
             : undefined
         }
         onClick={front ? onReveal : undefined}
@@ -161,7 +163,7 @@ const ReviewCard = forwardRef(function ReviewCard(
           </div>
         )}
         <span className="review-card__label">
-          {reading && <span className="review-card__chip">Lecture</span>}
+          {reading && <span className="review-card__chip">{t('card.readingChip')}</span>}
           {label}
         </span>
         {peekable && (
@@ -178,7 +180,7 @@ const ReviewCard = forwardRef(function ReviewCard(
         >
           {item.jp}
         </div>
-        {front && reading && <p className="review-card__question">Comment ça se lit ?</p>}
+        {front && reading && <p className="review-card__question">{t('card.howRead')}</p>}
         {front ? (
           <p className="review-card__hint">{hint}</p>
         ) : (
@@ -192,7 +194,7 @@ const ReviewCard = forwardRef(function ReviewCard(
               >
                 {item.reading}
               </p>
-              <SpeakerButton url={wordUrl(item.slug)} label="Écouter le mot" />
+              <SpeakerButton url={wordUrl(item.slug)} label={t('card.listenWord')} />
             </div>
             {reading && <Verdict answer={answer} />}
             <hr className="review-card__rule" />
@@ -209,7 +211,7 @@ const ReviewCard = forwardRef(function ReviewCard(
           aria-keyshortcuts="L"
           onClick={onPeek}
         >
-          Lecture
+          {t('card.peek')}
         </button>
       )}
       {front && reading && typing && (
@@ -217,9 +219,9 @@ const ReviewCard = forwardRef(function ReviewCard(
       )}
       {front && reading && !typing && (
         <div className="review-card__type-offer">
-          <span className="review-card__type-note">Dans ta tête, ou tape ta réponse.</span>
+          <span className="review-card__type-note">{t('card.inYourHead')}</span>
           <button type="button" className="btn btn--paper btn--sm" onClick={onStartTyping}>
-            <span>Taper</span>
+            <span>{t('card.type')}</span>
           </button>
         </div>
       )}

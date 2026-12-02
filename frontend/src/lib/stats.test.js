@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { chartBars, chartSummary, formatPercent, frenchDate, lookupSummary } from './stats.js'
+import { setLanguage } from '../i18n/index.js'
+import { chartBars, chartSummary, formatPercent, formatDay, lookupSummary } from './stats.js'
 import { placePopover } from './popover.js'
 
 describe('formatPercent', () => {
@@ -14,10 +15,17 @@ describe('formatPercent', () => {
   })
 })
 
-describe('frenchDate', () => {
+describe('formatDay', () => {
   it('reads the calendar date without a time zone shift', () => {
-    expect(frenchDate('2026-11-30')).toBe('30 novembre')
-    expect(frenchDate('2026-12-01')).toBe('1er décembre')
+    expect(formatDay('2026-11-30')).toBe('30 novembre')
+    expect(formatDay('2026-12-01')).toBe('1er décembre')
+  })
+
+  it('writes the date in English when the app is in English', () => {
+    setLanguage('en')
+    expect(formatDay('2026-11-30')).toBe('November 30')
+    expect(formatDay('2026-12-01')).toBe('December 1')
+    expect(formatPercent(0.876)).toBe('88%')
   })
 })
 

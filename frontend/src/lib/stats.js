@@ -1,25 +1,12 @@
-const MONTHS = [
-  'janvier',
-  'février',
-  'mars',
-  'avril',
-  'mai',
-  'juin',
-  'juillet',
-  'août',
-  'septembre',
-  'octobre',
-  'novembre',
-  'décembre',
-]
+import { getLanguage, t } from '../i18n/index.js'
 
 export const RETENTION_TARGET = 0.9
 
-// 0.876 -> "88 %" (French spacing, narrow no-break space); null or not a number -> null.
-export function formatPercent(ratio) {
+// 0.876 -> "88 %" in French (narrow no-break space), "88%" in English; null or not a number -> null.
+export function formatPercent(ratio, lang = getLanguage()) {
   if (ratio == null || !Number.isFinite(ratio)) return null
   const clamped = Math.min(1, Math.max(0, ratio))
-  return `${Math.round(clamped * 100)} %`
+  return lang === 'fr' ? `${Math.round(clamped * 100)}\u202f%` : `${Math.round(clamped * 100)}%`
 }
 
 // "2026-11-30" -> {day: 30, month: 11}, read as a calendar date (no time zone shift).
@@ -29,11 +16,16 @@ export function parseDay(iso) {
   return { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) }
 }
 
-// "2026-11-30" -> "30 novembre"
-export function frenchDate(iso) {
+// "2026-11-30" -> "30 novembre" / "November 30" ("1er décembre" in French), via Intl.
+export function formatDay(iso, lang = getLanguage()) {
   const d = parseDay(iso)
   if (!d) return ''
-  return `${d.day === 1 ? '1er' : d.day} ${MONTHS[d.month - 1]}`
+  const date = new Date(Date.UTC(d.year, d.month - 1, d.day))
+  if (lang === 'fr') {
+    const month = new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(date)
+    return `${d.day === 1 ? '1er' : d.day} ${month}`
+  }
+  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date)
 }
 
 // per_day [{day, reviews}] (oldest first, the last one is today) -> bars with heights in [0, 1].
@@ -55,17 +47,19 @@ export function chartBars(perDay) {
 // Short spoken summary of the chart, for its aria-label.
 export function chartSummary(perDay) {
   const bars = chartBars(perDay)
-  if (bars.length === 0) return 'Pas encore de révisions à afficher'
+  if (bars.length === 0) return t('chart.empty')
   const total = bars.reduce((s, b) => s + b.reviews, 0)
   const today = bars[bars.length - 1]
-  const first = frenchDate(bars[0].day)
-  const last = frenchDate(today.day)
-  const list = bars.map((b) => b.reviews).join(', ')
-  const totalText = `${total} ${total > 1 ? 'révisions' : 'révision'}`
-  return `Révisions par jour du ${first} au ${last} : ${list}. ${totalText} en tout, ${today.reviews} aujourd'hui.`
+  return t('chart.summary', {
+    first: formatDay(bars[0].day),
+    last: formatDay(today.day),
+    list: bars.map((b) => b.reviews).join(', '),
+    total: t('count.reviews', { n: total }),
+    today: today.reviews,
+  })
 }
 
-// stats -> {reading, meaning, top} for "Ce que tu cherches", or null when nothing was looked up in 30 days
+// stats -> {reading, meaning, top} for "What you look up", or null when nothing was looked up in 30 days
 // (or the server does not send the figures yet). top: the 5 most looked-up words.
 export function lookupSummary(stats) {
   const reading = Math.max(0, Number(stats?.lookups_30d?.reading) || 0)

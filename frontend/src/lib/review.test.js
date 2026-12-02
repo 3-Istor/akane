@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { setLanguage } from '../i18n/index.js'
 import {
   clampSetting,
   FINE_POINTER,
@@ -8,7 +9,7 @@ import {
   ratingLabel,
   sessionCounts,
   solidAnnouncement,
-  VERDICTS,
+  verdictLabel,
 } from './review.js'
 
 describe('preselectFor', () => {
@@ -27,7 +28,10 @@ describe('preselectFor', () => {
     expect(ratingLabel(9)).toBe('')
   })
   it('labels every verdict in French', () => {
-    expect(VERDICTS).toEqual({ correct: 'Exact', close: 'Presque', wrong: 'Pas cette fois' })
+    expect(['correct', 'close', 'wrong'].map(verdictLabel)).toEqual(['Exact', 'Presque', 'Pas cette fois'])
+    setLanguage('en')
+    expect(['correct', 'close', 'wrong'].map(verdictLabel)).toEqual(['Correct', 'Almost', 'Not this time'])
+    expect(ratingLabel(1)).toBe('Again')
   })
 })
 

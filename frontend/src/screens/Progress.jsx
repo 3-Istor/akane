@@ -6,11 +6,11 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import WeekDots from '../components/WeekDots.jsx'
-import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
-import { count } from '../lib/format.js'
+import { errorMessage, sessionExpired } from '../lib/errors.js'
+import { t, useT } from '../i18n/index.js'
 import { pitfallCount } from '../lib/pitfalls.js'
 import { clampSetting } from '../lib/review.js'
-import { chartBars, chartSummary, formatPercent, frenchDate, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
+import { chartBars, chartSummary, formatPercent, formatDay, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
 import './Progress.css'
 
 const CHART = { width: 336, height: 160, top: 20, bottom: 24, slot: 24, bar: 16 }
@@ -41,7 +41,7 @@ function DayChart({ perDay }) {
         const showValue = b.reviews > 0 && (b.today || i === peak)
         return (
           <g key={b.day} className={b.today ? 'chart__day chart__day--today' : 'chart__day'}>
-            <title>{`${frenchDate(b.day)} : ${count(b.reviews, 'révision', 'révisions')}`}</title>
+            <title>{t('chart.dayTitle', { date: formatDay(b.day), reviews: t('count.reviews', { n: b.reviews }) })}</title>
             <rect className="chart__hit" x={i * CHART.slot} y="0" width={CHART.slot} height={CHART.height} />
             {h > 0 && <path className="chart__bar" d={barPath(x, base - h, CHART.bar, h)} />}
             {showValue && (
@@ -60,15 +60,16 @@ function DayChart({ perDay }) {
 }
 
 function Retention({ ratio }) {
+  const t = useT()
   const percent = formatPercent(ratio)
   const target = formatPercent(RETENTION_TARGET)
   return (
     <section className="card progress__retention" aria-labelledby="retention-title">
       <h2 id="retention-title" className="progress__card-title">
-        Rétention sur 30 jours
+        {t('progress.retention')}
       </h2>
       {percent === null ? (
-        <p className="muted">Pas encore assez de données. Continue tes révisions, le chiffre viendra.</p>
+        <p className="muted">{t('progress.notEnough')}</p>
       ) : (
         <>
           <p className="progress__percent">{percent}</p>
@@ -77,7 +78,7 @@ function Retention({ ratio }) {
             <div className="meter__target" style={{ left: `${RETENTION_TARGET * 100}%` }} />
           </div>
           <p className="progress__target">
-            <span className="progress__target-mark" aria-hidden="true" /> Objectif {target} de bonnes réponses
+            <span className="progress__target-mark" aria-hidden="true" /> {t('progress.target', { target })}
           </p>
         </>
       )}
@@ -85,27 +86,28 @@ function Retention({ ratio }) {
   )
 }
 
-// "Ce que tu cherches": readings and meanings looked up in 30 days, and the most looked-up words.
+// "What you look up": readings and meanings looked up in 30 days, and the most looked-up words.
 function Lookups({ summary }) {
+  const t = useT()
   return (
     <section className="card progress__lookups" aria-labelledby="lookups-title">
       <h2 id="lookups-title" className="progress__card-title">
-        Ce que tu cherches
+        {t('progress.lookups')}
       </h2>
       <dl className="progress__figures progress__figures--plain">
         <div>
-          <dt>Lectures cherchées</dt>
+          <dt>{t('progress.readingsLooked')}</dt>
           <dd>{summary.reading}</dd>
         </div>
         <div>
-          <dt>Sens cherchés</dt>
+          <dt>{t('progress.meaningsLooked')}</dt>
           <dd>{summary.meaning}</dd>
         </div>
       </dl>
-      <p className="progress__note">Sur les 30 derniers jours.</p>
+      <p className="progress__note">{t('progress.last30')}</p>
       {summary.top.length > 0 && (
         <>
-          <h3 className="progress__sub-title">Les mots que tu cherches le plus</h3>
+          <h3 className="progress__sub-title">{t('progress.topLookups')}</h3>
           <ol className="progress__top">
             {summary.top.map((word) => (
               <li key={word.slug} className="progress__top-item">
@@ -118,7 +120,7 @@ function Lookups({ summary }) {
                   </span>
                   <span className="progress__top-fr">{word.meaning_fr}</span>
                 </span>
-                <span className="progress__top-count">{word.count} fois</span>
+                <span className="progress__top-count">{t('common.times', { n: word.count })}</span>
               </li>
             ))}
           </ol>
@@ -129,7 +131,8 @@ function Lookups({ summary }) {
 }
 
 // One "retained" counter with its hanko: 覚 for meanings, 読 for readings; below it, the cards on their way.
-function Solid({ value, learning, hanko, one, many, children }) {
+function Solid({ value, learning, hanko, labelKey, children }) {
+  const t = useT()
   const n = Math.max(0, Number(value) || 0)
   const onWay = Math.max(0, Number(learning) || 0)
   return (
@@ -140,18 +143,18 @@ function Solid({ value, learning, hanko, one, many, children }) {
       <div className="progress__solid-text">
         <strong className="progress__solid-count">{n}</strong>
         <span className="progress__solid-label">
-          {n > 1 ? many : one}
+          {t(labelKey, { n })}
           {children}
         </span>
-        <span className="progress__solid-way">en route : {onWay}</span>
+        <span className="progress__solid-way">{t('common.onTheWay', { n: onWay })}</span>
       </div>
     </div>
   )
 }
 
 const SETTINGS = [
-  { key: 'new_per_day', label: 'Nouveaux mots par jour', min: 0, max: 30 },
-  { key: 'reading_per_day', label: 'Nouvelles lectures par jour', min: 0, max: 20 },
+  { key: 'new_per_day', label: 'progress.newPerDay', min: 0, max: 30 },
+  { key: 'reading_per_day', label: 'progress.readingsPerDay', min: 0, max: 20 },
 ]
 
 function Stepper({ id, label, value, min, max, onChange, busy }) {
@@ -164,7 +167,7 @@ function Stepper({ id, label, value, min, max, onChange, busy }) {
         <button
           type="button"
           className="stepper__btn"
-          aria-label={`${label} : un de moins`}
+          aria-label={t('progress.oneLess', { label })}
           onClick={() => onChange(value - 1)}
           disabled={busy || value <= min}
         >
@@ -176,7 +179,7 @@ function Stepper({ id, label, value, min, max, onChange, busy }) {
         <button
           type="button"
           className="stepper__btn"
-          aria-label={`${label} : un de plus`}
+          aria-label={t('progress.oneMore', { label })}
           onClick={() => onChange(value + 1)}
           disabled={busy || value >= max}
         >
@@ -187,8 +190,9 @@ function Stepper({ id, label, value, min, max, onChange, busy }) {
   )
 }
 
-// Réglages: new words and new readings per day, saved at each step.
+// Settings: new words and new readings per day, saved at each step.
 function Settings({ me, onSaved, onError }) {
+  const t = useT()
   const [busy, setBusy] = useState(false)
   const change = async (key, min, max, value) => {
     const next = clampSetting(value, min, max)
@@ -206,13 +210,13 @@ function Settings({ me, onSaved, onError }) {
   return (
     <section className="card progress__settings" aria-labelledby="settings-title">
       <h2 id="settings-title" className="progress__card-title">
-        Réglages
+        {t('progress.settings')}
       </h2>
       {SETTINGS.filter((s) => me[s.key] != null).map((s) => (
         <Stepper
           key={s.key}
           id={`setting-${s.key}`}
-          label={s.label}
+          label={t(s.label)}
           value={clampSetting(me[s.key], s.min, s.max)}
           min={s.min}
           max={s.max}
@@ -220,12 +224,13 @@ function Settings({ me, onSaved, onError }) {
           onChange={(v) => change(s.key, s.min, s.max, v)}
         />
       ))}
-      <p className="progress__note">Pris en compte à la prochaine session.</p>
+      <p className="progress__note">{t('progress.nextSession')}</p>
     </section>
   )
 }
 
 export default function Progress() {
+  const t = useT()
   const [stats, setStats] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -270,26 +275,26 @@ export default function Progress() {
   return (
     <main className="progress">
       <header className="progress__head">
-        <a href="#/" className="progress__back" aria-label="Retour à l'accueil">
+        <a href="#/" className="progress__back" aria-label={t('common.backHome')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="progress__title">
           <span lang="ja" className="progress__title-jp" aria-hidden="true">
             進歩
           </span>
-          <h1 className="progress__title-fr">Progression</h1>
+          <h1 className="progress__title-fr">{t('progress.title')}</h1>
         </div>
       </header>
 
       <Banner
         action={
-          banner === SESSION_EXPIRED ? (
+          banner === sessionExpired() ? (
             <Button variant="paper" size="sm" onClick={() => window.location.reload()}>
-              Recharger
+              {t('common.reload')}
             </Button>
           ) : (
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-              Réessayer
+              {t('common.retry')}
             </Button>
           )
         }
@@ -297,25 +302,25 @@ export default function Progress() {
         {banner}
       </Banner>
 
-      {stats === null && !banner && <p className="muted">On fait les comptes…</p>}
+      {stats === null && !banner && <p className="muted">{t('progress.loading')}</p>}
 
       {stats && (
         <>
-          <section className="card progress__hero" aria-label="Tes mots">
+          <section className="card progress__hero" aria-label={t('progress.yourWords')}>
             <div className="progress__solids">
-              <Solid value={stats.solid_meaning ?? stats.solid} learning={stats.meaning_learning} hanko="覚" one="mot retenu" many="mots retenus">
+              <Solid value={stats.solid_meaning ?? stats.solid} learning={stats.meaning_learning} hanko="覚" labelKey="words.retained">
                 <HelpButton open={help} onToggle={() => setHelp((o) => !o)} controls="progress-retained-help" />
               </Solid>
-              <Solid value={stats.solid_reading ?? 0} learning={stats.reading_learning} hanko="読" one="lecture retenue" many="lectures retenues" />
+              <Solid value={stats.solid_reading ?? 0} learning={stats.reading_learning} hanko="読" labelKey="readings.retained" />
             </div>
             <HelpText id="progress-retained-help" open={help} />
             <dl className="progress__figures">
               <div>
-                <dt>En cours</dt>
+                <dt>{t('progress.learning')}</dt>
                 <dd>{stats.learning}</dd>
               </div>
               <div>
-                <dt>Révisions en tout</dt>
+                <dt>{t('progress.totalReviews')}</dt>
                 <dd>{stats.total_reviews}</dd>
               </div>
             </dl>
@@ -326,7 +331,7 @@ export default function Progress() {
           {stats.week && (
             <section className="card progress__week" aria-labelledby="week-title">
               <h2 id="week-title" className="progress__card-title">
-                Cette semaine
+                {t('progress.thisWeek')}
               </h2>
               <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />
             </section>
@@ -334,14 +339,14 @@ export default function Progress() {
 
           {pitfalls > 0 && (
             <a href="#/pieges" className="btn btn--paper btn--md btn--block progress__pitfalls">
-              <span>Tes pièges ({pitfalls})</span>
-              <span className="btn__sub">Les erreurs qui reviennent</span>
+              <span>{t('progress.pitfalls', { n: pitfalls })}</span>
+              <span className="btn__sub">{t('progress.pitfallsSub')}</span>
             </a>
           )}
 
           <a href="#/profil" className="btn btn--paper btn--md btn--block progress__profile">
-            <span>Ton profil et tes succès</span>
-            <span className="btn__sub">Ton avatar, ton nom et tes sceaux</span>
+            <span>{t('home.profileLink')}</span>
+            <span className="btn__sub">{t('progress.profileSub')}</span>
           </a>
 
           {stories && <Companions stories={stories} />}
@@ -350,15 +355,15 @@ export default function Progress() {
 
           <section className="progress__days" aria-labelledby="days-title">
             <h2 id="days-title" className="progress__days-title">
-              Tes 14 derniers jours
+              {t('progress.days')}
             </h2>
             {stats.per_day?.length > 0 && stats.per_day.every((d) => !d.reviews) && (
-              <p className="muted">Aucune révision ces deux dernières semaines. La prochaine session lancera la courbe.</p>
+              <p className="muted">{t('progress.noReviews14')}</p>
             )}
             {stats.per_day?.length ? (
               <DayChart perDay={stats.per_day} />
             ) : (
-              <p className="muted">Pas encore de révisions à montrer.</p>
+              <p className="muted">{t('progress.noReviewsYet')}</p>
             )}
           </section>
         </>
@@ -367,7 +372,7 @@ export default function Progress() {
       {me && <Settings me={me} onSaved={setMe} onError={(error) => setBanner(errorMessage(error))} />}
 
       <a href="#/placement" className="link-action progress__retest">
-        Refaire le test de niveau
+        {t('progress.retest')}
       </a>
     </main>
   )

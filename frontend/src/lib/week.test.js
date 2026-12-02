@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { DAY_INITIALS, weekdayIndex } from './week.js'
+import { dayInitials, dayNames, weekdayIndex } from './week.js'
 
 describe('week', () => {
-  it('has French initials Monday to Sunday', () => {
-    expect(DAY_INITIALS).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D'])
+  it('has initials and names Monday to Sunday in both languages', () => {
+    expect(dayInitials('fr')).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D'])
+    expect(dayInitials('en')).toEqual(['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+    expect(dayNames('fr')[0]).toBe('lundi')
+    expect(dayNames('en')[6]).toBe('Sunday')
+    expect(dayInitials()).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D'])
   })
 
   it('maps a date to its index from Monday', () => {

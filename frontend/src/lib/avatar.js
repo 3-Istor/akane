@@ -1,6 +1,7 @@
 // The avatar, composed in the browser from layers: a background scene, the character (whose
 // neck cloth takes the CSS variable --bandana) and one accessory placed at the character's anchor.
 // Pure functions, tested in avatar.test.js.
+import { t } from '../i18n/index.js'
 import { daypart, sceneName, season } from './universe.js'
 
 // The avatar box, in the units of avatar-<id>.svg and avatar-anchors.json.
@@ -74,27 +75,20 @@ export function sceneCrop(scene) {
   return CROPS[scene] ?? SHRINE_CROP
 }
 
-// One line per cosmetic an achievement unlocks: "Nouveau : chapeau de paille".
+// One line per cosmetic an achievement unlocks: "Nouveau : chapeau de paille" / "New: straw hat".
 // Common nouns (accessories, backgrounds) take a small letter after the colon; names keep theirs.
+// The server sends the label in the request's language, in `label_fr`.
 export function unlockLine(unlock) {
   const label = unlock?.label_fr ?? ''
-  if (unlock?.kind === 'bandana') return `Nouveau : foulard ${label}`
+  if (unlock?.kind === 'bandana') return t('unlock.bandana', { label })
   if (unlock?.kind === 'accessory' || unlock?.kind === 'background') {
-    return `Nouveau : ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    return t('unlock.thing', { label: `${label.charAt(0).toLowerCase()}${label.slice(1)}` })
   }
-  return `Nouveau : ${label}`
+  return t('unlock.thing', { label })
 }
 
-// Achievement groups as sent by the server, with their French headings, in display order.
-export const GROUP_TITLES = {
-  'premiers-pas': 'Premiers pas',
-  mots: 'Mots retenus',
-  lectures: 'Lectures retenues',
-  semaines: 'Semaines',
-  histoires: 'Histoires',
-  pieges: 'Pièges',
-  moments: 'Moments',
-}
+// Achievement groups as sent by the server, in display order; headings in the dictionaries (group.<id>).
+export const GROUPS = ['premiers-pas', 'mots', 'lectures', 'semaines', 'histoires', 'pieges', 'moments']
 
 // [{group, title, items}] keeping the server's order inside a group; unknown groups go last.
 export function groupAchievements(list = []) {
@@ -103,11 +97,10 @@ export function groupAchievements(list = []) {
     if (!groups.has(a.group)) groups.set(a.group, [])
     groups.get(a.group).push(a)
   }
-  const known = Object.keys(GROUP_TITLES)
-  const rank = (g) => (known.includes(g) ? known.indexOf(g) : known.length)
+  const rank = (g) => (GROUPS.includes(g) ? GROUPS.indexOf(g) : GROUPS.length)
   return [...groups.entries()]
     .sort(([a], [b]) => rank(a) - rank(b))
-    .map(([group, items]) => ({ group, title: GROUP_TITLES[group] ?? group, items }))
+    .map(([group, items]) => ({ group, title: GROUPS.includes(group) ? t(`group.${group}`) : group, items }))
 }
 
 // The profile body to send: an empty or blank nickname means "use the account name" (null).
@@ -147,12 +140,9 @@ export function unlockedFirst(entries = []) {
   return [...entries.filter((e) => e.unlocked), ...entries.filter((e) => !e.unlocked)]
 }
 
-// French message for a refused PUT /api/profile (422). The server says "Locked character: mike" or
+// Message for a refused PUT /api/profile (422). The server says "Locked character: mike" or
 // "Unknown accessory: x" for a cosmetic; anything else (validation list) is about the nickname.
-export const LOCKED_SAVE = "Ce choix n'est pas encore débloqué."
-export const BAD_NICKNAME = "Ce pseudo n'est pas valable (1 à 40 caractères)."
-
 export function profileSaveError(detail) {
-  if (typeof detail === 'string' && /^(Locked|Unknown) /.test(detail)) return LOCKED_SAVE
-  return BAD_NICKNAME
+  if (typeof detail === 'string' && /^(Locked|Unknown) /.test(detail)) return t('profile.lockedSave')
+  return t('profile.badNickname')
 }

@@ -1,6 +1,9 @@
 import Art from './components/Art.jsx'
 import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
+import { useEffect } from 'react'
+import { getMe } from './api.js'
+import { useT } from './i18n/index.js'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
@@ -12,13 +15,14 @@ import Stories from './screens/Stories.jsx'
 import Story from './screens/Story.jsx'
 
 function NotFound() {
+  const t = useT()
   return (
     <main className="not-found">
       <Art name="kon-again" className="not-found__kon" decorative />
-      <h1>Page introuvable</h1>
-      <p className="muted">Cette page n'existe pas, ou plus.</p>
+      <h1>{t('notFound.title')}</h1>
+      <p className="muted">{t('notFound.text')}</p>
       <a href="#/" className="link-action">
-        Retour à l'accueil
+        {t('common.backHome')}
       </a>
     </main>
   )
@@ -37,7 +41,13 @@ function Screen({ name, params }) {
 }
 
 export default function App() {
+  // Every screen re-renders with the app when the language changes.
+  useT()
   const { name, params } = useRoute()
+  // The profile's language, whatever screen opens first (getMe applies it).
+  useEffect(() => {
+    getMe().catch(() => {})
+  }, [])
   const tab = tabFor(name)
   // The seals toast lives above the screens, so it survives a navigation (placement -> home).
   return (

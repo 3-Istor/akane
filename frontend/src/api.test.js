@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError, finishStory, getAchievements, getMe, logLookup, saveProfile } from './api.js'
-import { errorMessage, SESSION_EXPIRED } from './lib/errors.js'
+import { errorMessage, sessionExpired } from './lib/errors.js'
+import { setLanguage } from './i18n/index.js'
 
 function stubFetch(impl) {
   const fn = vi.fn(impl)
@@ -24,7 +25,7 @@ describe('request', () => {
     const err = await getMe().catch((e) => e)
     expect(err).toBeInstanceOf(ApiError)
     expect(err.status).toBe(401)
-    expect(errorMessage(err)).toBe(SESSION_EXPIRED)
+    expect(errorMessage(err)).toBe(sessionExpired())
   })
 
   it('still reports a network failure as offline', async () => {
@@ -118,5 +119,25 @@ describe('profile', () => {
     const fn = stubFetch(async () => new Response('{"unlocked":[],"achievements":[]}', { status: 200 }))
     expect(await getAchievements()).toEqual({ unlocked: [], achievements: [] })
     expect(fn.mock.calls[0][0]).toBe('/api/achievements')
+  })
+})
+
+describe('language', () => {
+  it('sends the language shown in Accept-Language on every request', async () => {
+    const fn = stubFetch(async () => new Response('{}', { status: 200 }))
+    setLanguage('en')
+    await getAchievements()
+    setLanguage('fr')
+    await finishStory('s', false)
+    expect(fn.mock.calls[0][1].headers['Accept-Language']).toBe('en')
+    expect(fn.mock.calls[1][1].headers['Accept-Language']).toBe('fr')
+  })
+
+  it("applies the profile's language from GET /api/me", async () => {
+    const { getLanguage, getLanguageSetting } = await import('./i18n/index.js')
+    stubFetch(async () => new Response('{"display_name":"A","language":"en"}', { status: 200 }))
+    await getMe()
+    expect(getLanguageSetting()).toBe('en')
+    expect(getLanguage()).toBe('en')
   })
 })

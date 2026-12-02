@@ -1,11 +1,12 @@
+import { useT } from '../i18n/index.js'
 import Icon from './Icon.jsx'
 import './TabBar.css'
 
 export const TABS = [
-  { route: 'home', href: '#/', icon: 'home', label: 'Accueil' },
-  { route: 'stories', href: '#/stories', icon: 'book', label: 'Histoires' },
-  { route: 'progress', href: '#/progress', icon: 'chart', label: 'Progrès' },
-  { route: 'profile', href: '#/profil', icon: 'person', label: 'Profil' },
+  { route: 'home', href: '#/', icon: 'home', label: 'tab.home' },
+  { route: 'stories', href: '#/stories', icon: 'book', label: 'tab.stories' },
+  { route: 'progress', href: '#/progress', icon: 'chart', label: 'tab.progress' },
+  { route: 'profile', href: '#/profil', icon: 'person', label: 'tab.profile' },
 ]
 
 // Screens that show the bar, and the tab each one lights. Focus screens (session, story, placement) have none.
@@ -17,10 +18,11 @@ export function tabFor(routeName) {
 
 // The bar at the foot of the main screens. The spacer keeps the end of the page above it.
 export default function TabBar({ active }) {
+  const t = useT()
   return (
     <>
       <div className="tabbar-spacer" aria-hidden="true" />
-      <nav className="tabbar" aria-label="Navigation principale">
+      <nav className="tabbar" aria-label={t('tab.nav')}>
         <ul className="tabbar__list">
           {TABS.map((tab) => {
             const on = tab.route === active
@@ -28,7 +30,7 @@ export default function TabBar({ active }) {
               <li key={tab.route} className="tabbar__item">
                 <a href={tab.href} className={`tabbar__tab${on ? ' tabbar__tab--on' : ''}`} aria-current={on ? 'page' : undefined}>
                   <Icon name={tab.icon} size={24} strokeWidth={on ? 2.5 : 2.2} />
-                  <span className="tabbar__label">{tab.label}</span>
+                  <span className="tabbar__label">{t(tab.label)}</span>
                 </a>
               </li>
             )

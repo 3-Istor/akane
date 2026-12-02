@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { unlockLine } from '../lib/avatar.js'
-import { count } from '../lib/format.js'
+import { t } from '../i18n/index.js'
 import { dismissFirst, pending, subscribe } from '../lib/unlocked.js'
 import Art from './Art.jsx'
 import Seal from './Seal.jsx'
@@ -21,7 +21,7 @@ function Single({ seal }) {
     <>
       <Seal kanji={seal.kanji} stamp className="unlocked__seal" />
       <span className="unlocked__text">
-        <span className="unlocked__kicker">Succès débloqué</span>
+        <span className="unlocked__kicker">{t('unlocked.kicker')}</span>
         <span className="unlocked__title">{seal.title_fr}</span>
         {(seal.unlocks ?? []).map((u) => (
           <span key={`${u.kind}-${u.id}`} className="unlocked__new">
@@ -36,8 +36,8 @@ function Single({ seal }) {
 function Summary({ item }) {
   return (
     <span className="unlocked__text">
-      <span className="unlocked__kicker">Nouveaux sceaux</span>
-      <span className="unlocked__title">{count(item.count, 'succès débloqué', 'succès débloqués')}</span>
+      <span className="unlocked__kicker">{t('unlocked.summaryKicker')}</span>
+      <span className="unlocked__title">{t('unlocked.summary', { n: item.count })}</span>
       <span className="unlocked__seals">
         {item.seals.map((s) => (
           <Seal key={s.key} kanji={s.kanji} size="sm" />
@@ -45,7 +45,7 @@ function Summary({ item }) {
         {item.count > item.seals.length && <span className="unlocked__plus">+{item.count - item.seals.length}</span>}
       </span>
       <a href="#/profil" className="unlocked__link">
-        Voir mes succès
+        {t('unlocked.seeAll')}
       </a>
     </span>
   )
@@ -108,7 +108,7 @@ export default function Unlocked() {
             +{rest}
           </span>
         )}
-        <span className="visually-hidden">{rest > 0 ? `Encore ${rest}, touche pour la suite.` : 'Touche pour fermer.'}</span>
+        <span className="visually-hidden">{rest > 0 ? t('unlocked.more', { n: rest }) : t('unlocked.close')}</span>
       </div>
     </div>
   )

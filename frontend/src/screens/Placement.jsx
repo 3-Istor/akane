@@ -5,19 +5,21 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Segments from '../components/Segments.jsx'
+import { useT } from '../i18n/index.js'
 import { errorMessage } from '../lib/errors.js'
 import { placementLists } from '../lib/placement.js'
 import { go } from '../router.js'
 import './Placement.css'
 
 const ANSWERS = [
-  { value: 'known', label: 'Je connais', variant: 'primary' },
-  { value: 'recognized', label: 'Je reconnais', variant: 'paper' },
-  { value: 'unknown', label: 'Je ne connais pas', variant: 'indigo' },
+  { value: 'known', label: 'placement.known', variant: 'primary' },
+  { value: 'recognized', label: 'placement.recognized', variant: 'paper' },
+  { value: 'unknown', label: 'placement.unknown', variant: 'indigo' },
 ]
 
-// One word at a time: "Je connais" / "Je reconnais" / "Je ne connais pas". Sends everything at the end.
+// One word at a time: "I know it" / "I recognize it" / "I don't know it". Sends everything at the end.
 export default function Placement() {
+  const t = useT()
   const [items, setItems] = useState(null)
   const [answers, setAnswers] = useState([]) // [{slug, answer: 'known' | 'recognized' | 'unknown'}]
   const [banner, setBanner] = useState('')
@@ -71,10 +73,10 @@ export default function Placement() {
   return (
     <main className="placement">
       <header className="placement__head">
-        <a href="#/" className="placement__back" aria-label="Retour à l'accueil">
+        <a href="#/" className="placement__back" aria-label={t('common.backHome')}>
           <Icon name="chevron-left" size={22} />
         </a>
-        <h1 className="placement__title">Test de placement</h1>
+        <h1 className="placement__title">{t('placement.title')}</h1>
         {items && total > 0 && (
           <span className="placement__count">
             {Math.min(answers.length + 1, total)} / {total}
@@ -82,23 +84,20 @@ export default function Placement() {
         )}
       </header>
 
-      {items && total > 0 && <Segments total={total} done={answers.length} label="Mots du test" />}
+      {items && total > 0 && <Segments total={total} done={answers.length} label={t('placement.trail')} />}
 
       <Banner>{banner}</Banner>
 
-      {items === null && !banner && <p className="muted">On choisit quelques mots…</p>}
+      {items === null && !banner && <p className="muted">{t('placement.choosing')}</p>}
       {items === null && banner && (
         <Button variant="paper" onClick={() => setAttempt((n) => n + 1)}>
-          Réessayer
+          {t('common.retry')}
         </Button>
       )}
 
       {items && !finished && item && (
         <>
-          <p className="placement__intro muted">
-            Tu connais ce mot ? « Je reconnais » si tu le comprends sans en être sûr. Réponds franchement, c'est juste
-            pour ne pas te faire réviser ce que tu sais déjà.
-          </p>
+          <p className="placement__intro muted">{t('placement.intro')}</p>
           <section className="card placement__card" aria-live="polite">
             <p className="placement__word" lang="ja">
               {item.jp}
@@ -112,7 +111,7 @@ export default function Placement() {
           <div className="placement__answers">
             {ANSWERS.map((a) => (
               <Button key={a.value} variant={a.variant} block onClick={() => answer(a.value)} disabled={sending}>
-                {a.label}
+                {t(a.label)}
               </Button>
             ))}
           </div>
@@ -121,22 +120,22 @@ export default function Placement() {
             className="link-action placement__skip"
             onClick={() => send(answers)}
             disabled={sending}
-            aria-label="Passer la suite du test"
+            aria-label={t('placement.skipLabel')}
           >
-            Passer
+            {t('placement.skip')}
           </button>
         </>
       )}
 
       {items && finished && (
         <div className="placement__end">
-          <p className="placement__end-title">{total === 0 ? 'Pas de mots à tester pour le moment.' : "Merci, c'est noté."}</p>
+          <p className="placement__end-title">{t(total === 0 ? 'placement.noWords' : 'placement.thanks')}</p>
           {total === 0 || banner ? (
             <Button variant="primary" block onClick={() => send(answers)} disabled={sending}>
-              {total === 0 ? "Retour à l'accueil" : 'Envoyer mes réponses'}
+              {t(total === 0 ? 'common.backHome' : 'placement.send')}
             </Button>
           ) : (
-            <p className="muted">On enregistre tes réponses…</p>
+            <p className="muted">{t('placement.saving')}</p>
           )}
         </div>
       )}

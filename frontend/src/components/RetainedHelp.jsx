@@ -1,17 +1,16 @@
+import { useT } from '../i18n/index.js'
 import './RetainedHelp.css'
-
-export const RETAINED_HELP =
-  "Un mot est retenu quand tu t'en souviens encore après trois semaines. Ce chiffre monte doucement les premières semaines : c'est normal."
 
 // The small "?" next to the "mots retenus" counter. It opens the explanation (HelpText) below.
 export function HelpButton({ open, onToggle, controls }) {
+  const t = useT()
   return (
     <button
       type="button"
       className={`help-btn${open ? ' help-btn--open' : ''}`}
       aria-expanded={open}
       aria-controls={controls}
-      aria-label="Qu'est-ce qu'un mot retenu ?"
+      aria-label={t('help.retainedButton')}
       onClick={onToggle}
     >
       <span aria-hidden="true">?</span>
@@ -20,9 +19,10 @@ export function HelpButton({ open, onToggle, controls }) {
 }
 
 export function HelpText({ id, open }) {
+  const t = useT()
   return (
     <p id={id} className="help-text" hidden={!open}>
-      {RETAINED_HELP}
+      {t('help.retained')}
     </p>
   )
 }
