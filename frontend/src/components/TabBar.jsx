@@ -6,12 +6,24 @@ export const TABS = [
   { route: 'home', href: '#/', icon: 'home', label: 'tab.home' },
   { route: 'stories', href: '#/stories', icon: 'book', label: 'tab.stories' },
   { route: 'progress', href: '#/progress', icon: 'chart', label: 'tab.progress' },
-  { route: 'profile', href: '#/profil', icon: 'person', label: 'tab.profile' },
+  { route: 'village', href: '#/village', icon: 'village', label: 'tab.village' },
   { route: 'labo', href: '#/labo', icon: 'flask', label: 'tab.labo' },
 ]
 
 // Screens that show the bar, and the tab each one lights. Focus screens (session, story, placement) have none.
-const TAB_OF = { home: 'home', stories: 'stories', progress: 'progress', pitfalls: 'progress', profile: 'profile', labo: 'labo' }
+// The profile is your own card in the village: it lights the Village tab.
+const TAB_OF = {
+  home: 'home',
+  stories: 'stories',
+  progress: 'progress',
+  pitfalls: 'progress',
+  profile: 'village',
+  labo: 'labo',
+  village: 'village',
+  place: 'village',
+  ideas: 'village',
+  villager: 'village',
+}
 
 export function tabFor(routeName) {
   return TAB_OF[routeName] ?? null

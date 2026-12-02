@@ -274,7 +274,7 @@ export default function Profile() {
   return (
     <main className="profile">
       <header className="profile__head">
-        <a href="#/" className="profile__back" aria-label={t('common.backHome')}>
+        <a href="#/village" className="profile__back" aria-label={t('village.card.back')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="profile__title">

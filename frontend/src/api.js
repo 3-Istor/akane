@@ -145,3 +145,47 @@ export const postEvents = (events, { keepalive = false } = {}) => request('POST'
 // {days, users: [{id, name, active_days, reviews, retention: number|null, retained_words, events: {"name[:feature]": n}}],
 //  votes: {feature: {like, bof}}}
 export const getAdminUsage = (days = 30) => request('GET', `/admin/usage?days=${encodeURIComponent(days)}`)
+
+// ---- The village, la place and the idea box ----
+// Person: {id, name: string|null (null: show a neutral name), avatar: {character, bandana, accessory, background}}
+// Activity: {id: 'achievement:1'|'story:1'|'session:1', kind, user_id, at, achievement?: {key, kanji, title_fr},
+//            story?: {slug, title_jp, title_fr}, reactions: [{reaction, count, mine}]}
+
+// -> {me, learners: [Person & {me, since, seals, recent_seals: [{key, kanji, title_fr}], last_active}], activity: Activity[]}
+export const getVillage = () => request('GET', '/village')
+
+// -> Person & {me, since, sessions, stories_read, words_retained, achievements: [{key, kanji, title_fr, unlocked_at}],
+//    companions: ['kon', ...], activity: Activity[]}; 404 for an unknown learner
+export const getVillager = (id) => request('GET', `/village/${encodeURIComponent(id)}`)
+
+// Adds the reaction, or takes it back -> {target, reactions}; 422 on one's own activity
+export const react = (target, reaction) => request('POST', '/village/reactions', { target, reaction })
+
+// after: the last message id held (0: the latest 50); since: the previous answer's cursor.
+// -> {messages: [{id, author: Person, body, sticker, created_at, mine, can_delete}], deleted: [id], cursor}
+export const getPlace = (after = 0, since) => {
+  const q = new URLSearchParams({ after: String(after) })
+  if (since) q.set('since', since)
+  return request('GET', `/place?${q}`)
+}
+
+// {body?: string (500 at most), sticker?: id} -> the message (201); 429 when sending too fast
+export const postMessage = (message) => request('POST', '/place', message)
+
+// Own message, or any for an admin -> 204; 403 otherwise
+export const deleteMessage = (id) => request('DELETE', `/place/${encodeURIComponent(id)}`)
+
+// -> {is_admin, ideas: [{id, author: Person, body, category, mood, screen, status, votes, voted, mine, can_delete, created_at}]}
+export const getIdeas = () => request('GET', '/ideas')
+
+// {body, category?: 'idee'|'souci'|'contenu'|'autre', mood?: 'joie'|'bof'|'gene'|'coeur', screen?} -> the idea (201)
+export const postIdea = (idea) => request('POST', '/ideas', idea)
+
+// +1 or take it back -> the idea; 422 on one's own idea
+export const voteIdea = (id, on) => request(on ? 'PUT' : 'DELETE', `/ideas/${encodeURIComponent(id)}/vote`)
+
+// Admins only: status 'nouvelle'|'prevue'|'faite'|'pas_pour_nous' -> the idea; 403 otherwise
+export const setIdeaStatus = (id, status) => request('PATCH', `/ideas/${encodeURIComponent(id)}`, { status })
+
+// Own idea, or any for an admin -> 204
+export const deleteIdea = (id) => request('DELETE', `/ideas/${encodeURIComponent(id)}`)

@@ -279,6 +279,10 @@ export default function Labo() {
         </section>
       ))}
 
+      <a href="#/village/idees?from=labo" className="link-action labo__ideas">
+        {t('ideas.link')}
+      </a>
+
       {me?.is_admin === true && <AdminUsage />}
     </main>
   )

@@ -7,14 +7,18 @@ import { useT } from './i18n/index.js'
 import { track } from './lib/track.js'
 import { useRoute } from './router.js'
 import Home from './screens/Home.jsx'
+import Ideas from './screens/Ideas.jsx'
 import Labo from './screens/Labo.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
+import Place from './screens/Place.jsx'
 import Placement from './screens/Placement.jsx'
 import Profile from './screens/Profile.jsx'
 import Progress from './screens/Progress.jsx'
 import Session from './screens/Session.jsx'
 import Stories from './screens/Stories.jsx'
 import Story from './screens/Story.jsx'
+import Village from './screens/Village.jsx'
+import Villager from './screens/Villager.jsx'
 
 function NotFound() {
   const t = useT()
@@ -40,6 +44,10 @@ function Screen({ name, params }) {
   if (name === 'pitfalls') return <Pitfalls />
   if (name === 'profile') return <Profile />
   if (name === 'labo') return <Labo />
+  if (name === 'village') return <Village />
+  if (name === 'place') return <Place />
+  if (name === 'ideas') return <Ideas />
+  if (name === 'villager') return <Villager key={params.id} id={params.id} />
   return <NotFound />
 }
 

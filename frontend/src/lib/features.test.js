@@ -24,11 +24,11 @@ describe('FEATURES', () => {
   it('hold the minimum catalogue of the plan', () => {
     const of = (status) => FEATURES.filter((x) => x.status === status).map((x) => x.id)
     expect(of('live')).toEqual(
-      expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement']),
+      expect.arrayContaining(['typed_reading', 'stories', 'audio', 'pitfalls', 'omikuji', 'shrine', 'profile', 'week', 'placement', 'village']),
     )
     expect(of('test')).toEqual(['golden', 'hint'])
     expect(of('soon')).toEqual(
-      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'village', 'night_ai']),
+      expect.arrayContaining(['furigana_fade', 'story_quiz', 'mystery', 'ear_dojo', 'kon_learns', 'vigil', 'jlpt', 'survival', 'night_ai']),
     )
     expect(FLAG_FEATURES).toEqual(['golden', 'hint'])
   })

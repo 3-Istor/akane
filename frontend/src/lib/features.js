@@ -50,7 +50,7 @@ export const FEATURES = [
   f('vigil', 'soon', '夜', { source: S.mazza }),
   f('jlpt', 'soon', '試'),
   f('survival', 'soon', '旅', { source: S.dehaan }),
-  f('village', 'soon', '村'),
+  f('village', 'live', '村', { href: '#/village' }),
   f('night_ai', 'soon', '夢', { source: S.bastani }),
 ]
 
