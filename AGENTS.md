@@ -6,7 +6,9 @@ Progress is counted in "mots solides" (verified words with stability of 21 days 
 forgiving weekly goal of 5 days out of 7. The UI is in French.
 
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
-`backend/content/`), has no streak, no points and no leaderboard, and has no audio yet. Its world: Kon the fox at an
+`backend/content/`), and has no streak, no points and no leaderboard. Japanese audio (one VOICEVOX voice,
+四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
+`frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;

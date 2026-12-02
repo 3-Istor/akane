@@ -35,6 +35,8 @@ function wordLabel(segment) {
 // the indexes in `revealed`). With `on` (handlers called as handler(segment, event, index)), segments with a
 // reading or a gloss become buttons: onClick, onPointerDown, onPointerEnter, onPointerLeave, onFocus, onBlur.
 // activeIndex marks the word whose gloss is open, in the element with id popupId.
+// With `speaking` (a Set, given while a story is listened to), every segment carries data-seg={index}
+// and those in the set get the class kana__speaking.
 export default function Kana({
   segments = [],
   showFurigana = true,
@@ -43,6 +45,7 @@ export default function Kana({
   activeIndex = -1,
   popupId,
   className = '',
+  speaking,
 }) {
   const classes = ['kana', !showFurigana && 'kana--no-furigana', className].filter(Boolean).join(' ')
   const bind = (name, segment, i) => (on?.[name] ? (event) => on[name](segment, event, i) : undefined)
@@ -50,11 +53,20 @@ export default function Kana({
     <p className={classes} lang="ja">
       {segments.map((segment, i) => {
         const reveal = Boolean(revealed?.has(i))
-        if (!on || !isInteractive(segment)) return <Surface key={i} segment={segment} reveal={reveal} />
+        const spoken = Boolean(speaking?.has(i))
+        if (!on || !isInteractive(segment)) {
+          if (!speaking) return <Surface key={i} segment={segment} reveal={reveal} />
+          return (
+            <span key={i} data-seg={i} className={spoken ? 'kana__speaking' : undefined}>
+              <Surface segment={segment} reveal={reveal} />
+            </span>
+          )
+        }
         const wordClasses = [
           'kana__word',
           !segment.g && 'kana__word--plain',
           i === activeIndex && 'kana__word--active',
+          spoken && 'kana__speaking',
         ]
           .filter(Boolean)
           .join(' ')
@@ -63,6 +75,7 @@ export default function Kana({
             key={i}
             type="button"
             className={wordClasses}
+            data-seg={speaking ? i : undefined}
             aria-label={wordLabel(segment)}
             aria-expanded={popupId && segment.g ? i === activeIndex : undefined}
             aria-controls={popupId && i === activeIndex ? popupId : undefined}

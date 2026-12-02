@@ -11,6 +11,7 @@ import { companionForTheme } from '../lib/universe.js'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, OFFLINE_REVIEW, SESSION_EXPIRED } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
+import { play, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
 import {
   isReadingCard,
   isTextEntry,
@@ -78,6 +79,7 @@ export default function Session() {
   const [answer, setAnswer] = useState(null) // {typed, verdict} of the current reading card
   const [mood, setMood] = useState(null) // Kon on the path: 'good' | 'again', replayed by `beat`
   const [beat, setBeat] = useState(0)
+  const [autoListen, setAutoListen] = useState(readAutoListen) // the word is heard as the card turns
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -125,11 +127,24 @@ export default function Session() {
     ;(inputRef.current ?? cardRef.current)?.focus({ preventScroll: true })
   }, [phase, index])
 
+  // Always called from a tap or a key, so the browser lets the word play.
   const reveal = useCallback(() => {
+    const slug = cards[index]?.item?.slug
+    if (autoListen && slug) play(wordUrl(slug))
     setRevealed(true)
     // The card stops being a button; keep the focus inside the screen so 1 to 4 still work.
     screenRef.current?.focus({ preventScroll: true })
-  }, [])
+  }, [cards, index, autoListen])
+
+  const toggleAutoListen = () => {
+    setAutoListen((on) => {
+      saveAutoListen(!on)
+      if (on) stop()
+      return !on
+    })
+  }
+
+  useEffect(() => () => stop(), [])
 
   // Shows the reading on the front without turning the card; logged once per card, no effect on the rating.
   const peekReading = () => {
@@ -154,6 +169,7 @@ export default function Session() {
   const advance = useCallback(
     (from) => {
       clearTimeout(timer.current)
+      stop()
       setStamped(false)
       setRevealed(false)
       setPeek(false)
@@ -230,6 +246,8 @@ export default function Session() {
     if (phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
     // Letters, digits and Enter typed in the reading field belong to the field.
     if (isTextEntry(event.target)) return
+    // Enter or Space on a speaker button plays it instead of rating the card.
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.speaker')) return
     const onCardOrScreen = event.target === event.currentTarget || event.target === cardRef.current
     if (stamped) {
       if (event.key === ' ' || event.key === 'Enter' || /^[1-4]$/.test(event.key)) {
@@ -346,6 +364,15 @@ export default function Session() {
               )}
             </div>
           )}
+          <button
+            type="button"
+            className={`session__auto${autoListen ? ' session__auto--on' : ''}`}
+            aria-pressed={autoListen}
+            onClick={toggleAutoListen}
+          >
+            <span className="session__switch" aria-hidden="true" />
+            Écoute automatique
+          </button>
         </>
       )}
 

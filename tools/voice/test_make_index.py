@@ -1,0 +1,45 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import make_index as mi  # noqa: E402
+
+MANIFEST = {
+    "style_id": 2,
+    "files": {
+        "words/ame": {"key": "words/ame", "path": "words/ame.m4a", "text": "あめ"},
+        "examples/ame": {"key": "examples/ame", "path": "examples/ame.m4a", "text": "雨です。"},
+        "stories/b/02": {"key": "stories/b/02", "path": "stories/b/02.m4a", "story": "b", "index": 2,
+                         "seg_start": 4, "seg_end": 4},
+        "stories/b/10": {"key": "stories/b/10", "path": "stories/b/10.m4a", "story": "b", "index": 10,
+                         "seg_start": 5, "seg_end": 9},
+        "stories/b/01": {"key": "stories/b/01", "path": "stories/b/01.m4a", "story": "b", "index": 1,
+                         "seg_start": 0, "seg_end": 4},
+        "stories/a/01": {"key": "stories/a/01", "path": "stories/a/01.m4a", "story": "a", "index": 1,
+                         "seg_start": 0, "seg_end": 2},
+    },
+}
+
+
+def test_story_index_orders_sentences_and_skips_words():
+    assert mi.story_index(MANIFEST) == {
+        "a": [[0, 2, "01"]],
+        "b": [[0, 4, "01"], [4, 4, "02"], [5, 9, "10"]],
+    }
+
+
+def test_story_index_empty_manifest():
+    assert mi.story_index({}) == {}
+
+
+def test_write_index(tmp_path):
+    (tmp_path / "manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    assert mi.main(["--audio", str(tmp_path)]) == 0
+    data = json.loads((tmp_path / "stories.json").read_text(encoding="utf-8"))
+    assert data["b"][2] == [5, 9, "10"]
+    assert not (tmp_path / "stories.json.tmp").exists()
+
+
+def test_missing_manifest(tmp_path):
+    assert mi.main(["--audio", str(tmp_path)]) == 1

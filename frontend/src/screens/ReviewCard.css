@@ -296,3 +296,21 @@
   font-size: 14px;
   color: var(--on-indigo-muted);
 }
+
+/* Audio on the back of the card */
+.review-card__reading-row,
+.review-card__example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.review-card__reading-row .review-card__reading,
+.review-card__example-row .review-card__example-jp {
+  min-width: 0;
+}
+
+.review-card__example-row {
+  align-items: flex-start;
+}

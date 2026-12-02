@@ -22,8 +22,9 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 
 ## Tranche 2 : voix
 
-- [ ] Audio des mots et des phrases, généré à l'avance sur la machine de Brian (moteur local de type VOICEVOX), stocké dans le stockage de la plateforme
-- [ ] Mode « écouter l'histoire » avec surlignage (recherche 8, idée 10)
+- [x] Audio des mots, des exemples et des phrases d'histoires, généré à l'avance sur la machine de Brian (VOICEVOX, une seule voix : 四国めたん), servi avec le frontend (`frontend/public/audio/`, `tools/voice/`) ; bouton « Écouter » au dos des cartes et « Écoute automatique »
+- [x] Mode « écouter l'histoire » avec surlignage de la phrase lue (recherche 8, idée 10)
+- [ ] Une voix par personnage (Kon, Yuki, Ken, grand-mère…) pour les dialogues des histoires
 - [ ] Accent tonal dessiné au-dessus des kana (recherche 8, idée 11)
 
 ## Tranche 3 : boucle de nuit

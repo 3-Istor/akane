@@ -340,6 +340,11 @@ export default function Profile() {
       )}
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
+
+      {/* Required by the voice's terms (VOICEVOX) */}
+      <p className="profile__credit">
+        Voix : VOICEVOX:<span lang="ja">四国めたん</span>
+      </p>
     </main>
   )
 }

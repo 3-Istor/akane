@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { finishStory, getStory, logLookup } from '../api.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
@@ -7,6 +7,8 @@ import Button from '../components/Button.jsx'
 import { companionForTheme, storyScene } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
+import { useAudioState } from '../components/SpeakerButton.jsx'
+import { pause, play, resume, sentenceForSegment, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import { errorMessage, SESSION_EXPIRED } from '../lib/errors.js'
 import { count } from '../lib/format.js'
 import { placePopover } from '../lib/popover.js'
@@ -40,7 +42,8 @@ function isFocusVisible(element) {
   }
 }
 
-function readerHint(fine, furigana) {
+function readerHint(fine, furigana, listening) {
+  if (listening) return fine ? 'Clique sur une phrase pour l\'écouter.' : 'Touche une phrase pour l\'écouter.'
   if (furigana) return fine ? 'Clique sur un mot souligné pour voir son sens.' : 'Touche un mot souligné pour voir son sens.'
   return fine
     ? 'Survole un mot pour voir sa lecture, clique pour voir son sens.'
@@ -110,6 +113,53 @@ function LookedUpWords({ words, unchecked, onToggle }) {
   )
 }
 
+function reducedMotion() {
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+}
+
+// Brings the sentence being read into view, only when it is hidden behind the bar or below the screen.
+function followSentence(text) {
+  const first = text?.querySelector('.kana__speaking')
+  if (!first) return
+  const nodes = text.querySelectorAll('.kana__speaking')
+  const top = first.getBoundingClientRect().top
+  const bottom = nodes[nodes.length - 1].getBoundingClientRect().bottom
+  const height = window.innerHeight
+  if (top >= 96 && bottom <= height - 48) return
+  window.scrollBy({ top: top - height * 0.35, behavior: reducedMotion() ? 'auto' : 'smooth' })
+}
+
+// "Écouter l'histoire": plays the sentences in order; while listening, a bar stays at the top.
+function ListenBar({ listening, paused, current, total, onStart, onPause, onResume, onStop }) {
+  if (!listening) {
+    return (
+      <button type="button" className="story__listen" onClick={onStart}>
+        <Icon name="speaker" size={22} />
+        Écouter l'histoire
+      </button>
+    )
+  }
+  return (
+    <div className="story__listenbar" role="group" aria-label="Écoute de l'histoire">
+      <button
+        type="button"
+        className="story__listen story__listen--on"
+        onClick={paused ? onResume : onPause}
+        aria-label={paused ? 'Reprendre l\'écoute' : 'Mettre l\'écoute en pause'}
+      >
+        <Icon name={paused ? 'play' : 'pause'} size={22} />
+        {paused ? 'Reprendre' : 'Pause'}
+      </button>
+      <span className="story__listen-count" aria-live="polite">
+        Phrase {current + 1} / {total}
+      </span>
+      <button type="button" className="story__listen-stop" onClick={onStop}>
+        Arrêter
+      </button>
+    </div>
+  )
+}
+
 function Translation({ text }) {
   return (
     <div className="story__translation" id="story-translation">
@@ -137,6 +187,10 @@ export default function Story({ slug }) {
   const [busy, setBusy] = useState(false)
   const [added, setAdded] = useState(0)
   const [finishError, setFinishError] = useState('')
+  const [sentences, setSentences] = useState(null) // [[segStart, segEnd, "NN"]] or null: no audio
+  const [listening, setListening] = useState(false)
+  const [sentence, setSentence] = useState(-1) // sentence being heard
+  const audio = useAudioState()
 
   const textRef = useRef(null)
   const popRef = useRef(null)
@@ -145,6 +199,83 @@ export default function Story({ slug }) {
   const pointerRef = useRef(null) // pointerType of the last pointerdown on a word
   const hoverTimer = useRef(null)
   const fine = useMemo(hasFinePointer, [])
+  const failures = useRef(0) // files that would not play in a row
+
+  // The sentence index is fetched once, the first time a story opens; a story without audio has no button.
+  useEffect(() => {
+    let ignore = false
+    setSentences(null)
+    storySentences(slug)
+      .then((list) => {
+        if (!ignore) setSentences(list)
+      })
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [slug])
+
+  const stopListening = useCallback(() => {
+    stop()
+    setListening(false)
+    setSentence(-1)
+  }, [])
+
+  useEffect(() => stopListening, [slug, stopListening])
+
+  // Plays sentence i, then the next ones. Called from a tap, then from the end of the previous file.
+  const playSentence = useCallback(
+    (i) => {
+      if (!sentences || i < 0 || i >= sentences.length) {
+        stopListening()
+        return
+      }
+      setSentence(i)
+      play(sentenceUrl(slug, sentences[i][2]), {
+        onEnd: () => {
+          failures.current = 0
+          playSentence(i + 1)
+        },
+        onError: () => {
+          failures.current += 1
+          if (failures.current >= 2) {
+            stopListening()
+            setBanner("L'audio ne se charge pas, réessaie dans un instant.")
+          } else playSentence(i + 1)
+        },
+      })
+    },
+    [sentences, slug, stopListening],
+  )
+
+  const startListening = () => {
+    setGloss(null)
+    setTapReading(-1)
+    setHoverIndex(-1)
+    failures.current = 0
+    setListening(true)
+    playSentence(sentence >= 0 ? sentence : 0)
+  }
+
+  const jumpTo = (segmentIndex) => {
+    const i = sentenceForSegment(sentences, segmentIndex)
+    if (i < 0) return
+    failures.current = 0
+    playSentence(i)
+  }
+
+  const onTextClick = (event) => {
+    if (event.target.closest?.('.kana__word')) return // the word's own handler jumps
+    const node = event.target.closest?.('[data-seg]')
+    if (node) jumpTo(Number(node.dataset.seg))
+  }
+
+  const listenWords = { onClick: (segment, event, index) => jumpTo(index) }
+  const speaking = useMemo(() => (listening ? sentenceSegments(sentences?.[sentence]) : undefined), [listening, sentences, sentence])
+
+  useEffect(() => {
+    if (listening && sentence >= 0) followSentence(textRef.current)
+  }, [listening, sentence])
 
   useEffect(() => {
     let ignore = false
@@ -309,6 +440,7 @@ export default function Story({ slug }) {
     setBusy(true)
     try {
       setFinishError('')
+      stopListening()
       const addWords = chosen.length > 0
       const result = await finishStory(slug, addWords, addWords ? chosen : undefined)
       announceUnlocked(result?.unlocked)
@@ -390,12 +522,30 @@ export default function Story({ slug }) {
             <p className="story__title-fr">{story.title_fr}</p>
           </div>
 
-          <div className="story__text" ref={textRef}>
+          {phase === 'reading' && sentences && (
+            <ListenBar
+              listening={listening}
+              paused={audio.status === 'paused'}
+              current={Math.max(0, sentence)}
+              total={sentences.length}
+              onStart={startListening}
+              onPause={pause}
+              onResume={resume}
+              onStop={stopListening}
+            />
+          )}
+
+          <div
+            className={`story__text${listening ? ' story__text--listening' : ''}`}
+            ref={textRef}
+            onClick={listening ? onTextClick : undefined}
+          >
             <Kana
               segments={story.segments}
               showFurigana={furigana}
               revealed={revealed}
-              on={phase === 'reading' ? words : undefined}
+              speaking={speaking}
+              on={phase === 'reading' ? (listening ? listenWords : words) : undefined}
               activeIndex={gloss?.index ?? -1}
               popupId={GLOSS_ID}
               className="story__kana"
@@ -403,7 +553,7 @@ export default function Story({ slug }) {
             {gloss && <Gloss gloss={gloss} popRef={popRef} />}
           </div>
           {phase === 'reading' && (
-            <p className="story__hint">{readerHint(fine, furigana)}</p>
+            <p className="story__hint">{readerHint(fine, furigana, listening)}</p>
           )}
 
           <div className="story__stack">
@@ -461,6 +611,12 @@ export default function Story({ slug }) {
             </section>
           )}
         </>
+      )}
+
+      {story && phase !== 'missing' && (
+        <p className="story__credit">
+          Voix : VOICEVOX:<span lang="ja">四国めたん</span>
+        </p>
       )}
     </main>
   )

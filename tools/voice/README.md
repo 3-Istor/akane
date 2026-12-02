@@ -41,10 +41,20 @@ Le manifeste contient : moteur, version, style et nom de la voix, vitesse, date,
 - Les modèles AivisSpeech ont aussi chacun leur licence. Vérifier celle du modèle choisi.
 - Garder le crédit et la licence de la voix retenue dans les notes du projet.
 
-## Suite
+## Dans l'app
 
-Le dossier produit n'est pas dans le dépôt. En tranche 2, il sera envoyé vers le stockage de fichiers de la plateforme et lu dans l'app à partir du manifeste.
+L'audio est versionné dans `frontend/public/audio/` (PR #8) et servi par le nginx du frontend sous `/audio/` (cache d'une semaine, `stories.json` une heure). Le crédit `VOICEVOX:四国めたん` est affiché en bas du lecteur d'histoire et de la page profil (voir `frontend/public/audio/CREDITS.md`).
+
+L'app ne charge pas `manifest.json` (environ 400 Ko). Elle trouve les mots et les exemples par convention (`/audio/words/<slug>.m4a`, `/audio/examples/<slug>.m4a` ; un fichier absent cache simplement le bouton) et les phrases des histoires dans un petit index, `frontend/public/audio/stories.json` : `{ "<slug-histoire>": [[seg_start, seg_end, "NN"], ...] }`.
+
+Après une régénération :
+
+1. Copier le dossier produit dans `frontend/public/audio/` (en gardant `CREDITS.md`, à mettre à jour si la voix change).
+2. Réécrire l'index des histoires : `python3 tools/voice/make_index.py` (lit `frontend/public/audio/manifest.json`, option `--audio DIR`).
+3. Ouvrir une PR avec les fichiers changés.
+
+Les noms de fichiers ne changent pas d'une génération à l'autre : un navigateur peut garder l'ancien son jusqu'à une semaine.
 
 ## Tests
 
-`cd /home/claude/akane && backend/.venv/bin/python -m pytest tools/voice -q` (aucun réseau, faux moteur).
+`backend/.venv/bin/python -m pytest tools/voice -q` depuis la racine du dépôt (aucun réseau, faux moteur ; couvre aussi `make_index.py`).
