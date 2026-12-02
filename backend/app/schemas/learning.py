@@ -11,6 +11,7 @@ class MeOut(BaseModel):
     new_per_day: int
     reading_per_day: int
     placement_done: bool
+    language: Literal["fr", "en"] | None = None  # the profile's choice; None: the device's
 
 
 class SettingsIn(BaseModel):
@@ -20,6 +21,8 @@ class SettingsIn(BaseModel):
     reading_per_day: int | None = Field(default=None, ge=0, le=20)
 
 
+# Fields named *_fr carry the text in the language of the request (French when
+# the English is missing), and `pos` is an English label in English.
 class ItemOut(BaseModel):
     slug: str
     jp: str

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.models import Card, Item, LookupLog, ReviewLog, User
 from app.schemas.learning import DayCount, LookupCounts, StatsOut, TopLookup
 from app.services import days, srs
+from app.services.language import FR, pick
 from app.services.session import solid_count, week_out
 
 REVIEW_STATE = int(fsrs.State.Review)
@@ -54,7 +55,7 @@ def learning_count(db: Session, user: User, kind: str) -> int:
     ) or 0
 
 
-def _lookups(db: Session, user: User, now: datetime) -> tuple[LookupCounts, list[TopLookup]]:
+def _lookups(db: Session, user: User, now: datetime, lang: str = FR) -> tuple[LookupCounts, list[TopLookup]]:
     since = now - timedelta(days=RETENTION_DAYS)
     base = (LookupLog.user_id == user.id, LookupLog.created_at >= since)
     by_kind = dict(
@@ -62,24 +63,26 @@ def _lookups(db: Session, user: User, now: datetime) -> tuple[LookupCounts, list
     )
     count = func.count(LookupLog.id)
     rows = db.execute(
-        select(Item.slug, Item.jp, Item.reading, Item.meaning_fr, count)
+        select(Item.slug, Item.jp, Item.reading, Item.meaning_fr, Item.meaning_en, count)
         .join(Item, Item.id == LookupLog.item_id)
         .where(*base)
         .group_by(Item.id)
         .order_by(count.desc(), Item.slug)
         .limit(TOP_LOOKUPS)
     ).all()
-    top = [TopLookup(slug=r[0], jp=r[1], reading=r[2], meaning_fr=r[3], count=r[4]) for r in rows]
+    top = [
+        TopLookup(slug=r[0], jp=r[1], reading=r[2], meaning_fr=pick(r[3], r[4], lang), count=r[5]) for r in rows
+    ]
     return LookupCounts(reading=by_kind.get("reading", 0), meaning=by_kind.get("meaning", 0)), top
 
 
-def stats(db: Session, user: User, now: datetime) -> StatsOut:
+def stats(db: Session, user: User, now: datetime, lang: str = FR) -> StatsOut:
     total_cards = db.scalar(select(func.count(Card.id)).where(Card.user_id == user.id)) or 0
     solid_meaning = solid_count(db, user, srs.MEANING)
     solid_reading = solid_count(db, user, srs.READING)
     solid = solid_meaning + solid_reading
     total_reviews = db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == user.id)) or 0
-    counts, top = _lookups(db, user, now)
+    counts, top = _lookups(db, user, now, lang)
     return StatsOut(
         solid=solid,
         solid_meaning=solid_meaning,

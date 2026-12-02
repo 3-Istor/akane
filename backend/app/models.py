@@ -19,6 +19,8 @@ class User(Base):
     new_per_day: Mapped[int] = mapped_column(Integer, default=8)
     reading_per_day: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
     placement_done: Mapped[bool] = mapped_column(default=False)
+    # 'fr', 'en', or None: the language of the device (Accept-Language).
+    language: Mapped[str | None] = mapped_column(String(2), default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -31,9 +33,11 @@ class Item(Base):
     jp: Mapped[str] = mapped_column(String(255))
     reading: Mapped[str] = mapped_column(String(255))
     meaning_fr: Mapped[str] = mapped_column(String(255))
+    meaning_en: Mapped[str | None] = mapped_column(String(255), default=None)
     pos: Mapped[str] = mapped_column(String(64))
     example_jp: Mapped[str | None] = mapped_column(Text, default=None)
     example_fr: Mapped[str | None] = mapped_column(Text, default=None)
+    example_en: Mapped[str | None] = mapped_column(Text, default=None)
     freq_rank: Mapped[int] = mapped_column(Integer)
     tags: Mapped[list] = mapped_column(JSON, default=list)
 
@@ -81,10 +85,12 @@ class Story(Base):
     slug: Mapped[str] = mapped_column(String(255), unique=True)
     title_jp: Mapped[str] = mapped_column(String(255))
     title_fr: Mapped[str] = mapped_column(String(255))
+    title_en: Mapped[str | None] = mapped_column(String(255), default=None)
     theme: Mapped[str] = mapped_column(String(64))
     level: Mapped[int] = mapped_column(Integer)
     segments: Mapped[list] = mapped_column(JSON)
     translation_fr: Mapped[str] = mapped_column(Text)
+    translation_en: Mapped[str | None] = mapped_column(Text, default=None)
     word_slugs: Mapped[list] = mapped_column(JSON, default=list)
     sort_order: Mapped[int] = mapped_column(Integer)
 

@@ -8,17 +8,18 @@ from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
 from app.services import achievements, answers, days, srs
+from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
 WEEK_GOAL = 5
 
 
-def card_out(card: Card, item: Item, now: datetime) -> CardOut:
+def card_out(card: Card, item: Item, now: datetime, lang: str = FR) -> CardOut:
     return CardOut(
         card_id=card.id,
         kind=card.kind,
         is_new=card.last_review is None,
-        item=ItemOut.model_validate(item, from_attributes=True),
+        item=ItemOut(**item_fields(item, lang)),
         intervals={str(k): v for k, v in srs.preview_intervals(card, now).items()},
     )
 
@@ -33,12 +34,19 @@ def introduced_today(db: Session, user: User, now: datetime, kind: str = srs.MEA
     return sum(1 for at in rows if days.today(srs.as_utc(at)) == today)
 
 
-def _next_story(db: Session, user: User) -> StoryBrief | None:
+def _next_story(db: Session, user: User, lang: str = FR) -> StoryBrief | None:
     finished = select(StoryRead.story_id).where(StoryRead.user_id == user.id)
     story = db.scalars(
         select(Story).where(Story.id.not_in(finished)).order_by(Story.sort_order).limit(1)
     ).first()
-    return StoryBrief.model_validate(story, from_attributes=True) if story else None
+    if story is None:
+        return None
+    return StoryBrief(
+        slug=story.slug,
+        title_jp=story.title_jp,
+        title_fr=pick(story.title_fr, story.title_en, lang),
+        theme=story.theme,
+    )
 
 
 def completed_on(db: Session, user: User, day) -> bool:
@@ -80,7 +88,7 @@ def _reading_reviewed_today(db: Session, user: User, item_ids: set[int], now: da
     return {item_id for item_id, last in rows if days.today(srs.as_utc(last)) == today}
 
 
-def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
+def _due_cards(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     rows = db.execute(
         select(Card, Item)
         .join(Item, Item.id == Card.item_id)
@@ -92,7 +100,7 @@ def _due_cards(db: Session, user: User, now: datetime) -> list[CardOut]:
     busy = _meaning_busy_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.READING}, now)
     read = _reading_reviewed_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.MEANING}, now)
     return [
-        card_out(c, i, now)
+        card_out(c, i, now, lang)
         for c, i in rows
         if not (c.kind == srs.READING and c.item_id in busy)
         and not (c.kind == srs.MEANING and c.item_id in read)
@@ -152,17 +160,17 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
-def start_session_without_new(db: Session, user: User, now: datetime) -> SessionOut:
+def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
     return SessionOut(
-        due=_due_cards(db, user, now),
+        due=_due_cards(db, user, now, lang),
         new=[],
-        story=_next_story(db, user),
+        story=_next_story(db, user, lang),
         completed_today=completed_on(db, user, days.today(now)),
     )
 
 
-def start_session(db: Session, user: User, now: datetime) -> SessionOut:
-    due = _due_cards(db, user, now)
+def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
+    due = _due_cards(db, user, now, lang)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []
@@ -170,16 +178,16 @@ def start_session(db: Session, user: User, now: datetime) -> SessionOut:
         db.add_all([c for c, _ in pairs])
         try:
             db.commit()
-            new = [card_out(c, i, now) for c, i in pairs]
+            new = [card_out(c, i, now, lang) for c, i in pairs]
         except IntegrityError:
             # A concurrent request introduced the same items: keep its cards.
             db.rollback()
-            return start_session_without_new(db, user, now)
+            return start_session_without_new(db, user, now, lang)
 
     return SessionOut(
         due=due,
         new=new,
-        story=_next_story(db, user),
+        story=_next_story(db, user, lang),
         completed_today=completed_on(db, user, days.today(now)),
     )
 
@@ -193,7 +201,7 @@ def solid_count(db: Session, user: User, kind: str | None = None) -> int:
 
 
 def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int | None,
-           now: datetime, typed: str | None = None) -> ReviewOut | None:
+           now: datetime, typed: str | None = None, lang: str = FR) -> ReviewOut | None:
     """None when the card is not the user's. Raises TypedOnMeaningCard."""
     card = db.scalar(select(Card).where(Card.id == card_id, Card.user_id == user.id))
     if card is None:
@@ -218,10 +226,10 @@ def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int 
         verdict=verdict,
     )
     if verdict is None:
-        out.unlocked = achievements.unlock(db, user, now, achievements.ON_REVIEW)
+        out.unlocked = achievements.unlock(db, user, now, achievements.ON_REVIEW, lang=lang)
     else:
         out.unlocked = achievements.unlock(
-            db, user, now, achievements.ON_TYPED_REVIEW, item_ids={card.item_id}
+            db, user, now, achievements.ON_TYPED_REVIEW, item_ids={card.item_id}, lang=lang
         )
     return out
 
@@ -237,7 +245,7 @@ def week_out(db: Session, user: User, now: datetime) -> WeekOut:
     return WeekOut(days=flags, done=sum(flags), goal=WEEK_GOAL)
 
 
-def complete_session(db: Session, user: User, now: datetime) -> WeekOut:
+def complete_session(db: Session, user: User, now: datetime, lang: str = FR) -> WeekOut:
     today = days.today(now)
     first_today = False
     if not completed_on(db, user, today):
@@ -249,7 +257,7 @@ def complete_session(db: Session, user: User, now: datetime) -> WeekOut:
             db.rollback()  # concurrent completion: already recorded
     # Moments count for the completion that recorded the day, not for a repeat.
     unlocked = achievements.unlock(
-        db, user, now, achievements.ON_COMPLETE, session_at=now if first_today else None
+        db, user, now, achievements.ON_COMPLETE, session_at=now if first_today else None, lang=lang
     )
     week = week_out(db, user, now)
     week.unlocked = unlocked

@@ -135,3 +135,75 @@ def test_repository_word_slugs_are_carried_by_segments():
         if missing:
             problems.append(f"{st.slug}: {missing}")
     assert not problems, "word_slugs without a segment carrying them: " + "; ".join(problems)
+
+
+# English (docs/superpowers/specs/2026-12-02-english.md)
+
+
+def test_english_fields_are_accepted_and_synced(db, tmp_path):
+    make_dir(
+        tmp_path,
+        words=[word(meaning_en="water", example_jp="水です。", example_fr="C'est de l'eau.", example_en="It's water.")],
+        stories=[story(title_en="Morning", translation_en="Some water.",
+                       segments=[{"t": "水", "r": "みず", "g": "eau", "ge": "water", "s": "a-b"}, {"t": "です"}])],
+    )
+    sync(db, tmp_path)
+    db.commit()
+    item, st = db.query(Item).one(), db.query(Story).one()
+    assert (item.meaning_en, item.example_en) == ("water", "It's water.")
+    assert (st.title_en, st.translation_en) == ("Morning", "Some water.")
+    assert st.segments[0]["ge"] == "water"
+    assert "ge" not in st.segments[1]
+
+
+def test_english_fields_are_optional_and_emptied_when_removed(db, tmp_path):
+    make_dir(tmp_path, words=[word(meaning_en="water")], stories=[story(title_en="Morning")])
+    sync(db, tmp_path)
+    db.commit()
+    make_dir(tmp_path, words=[word()], stories=[story()])
+    r = sync(db, tmp_path)
+    db.commit()
+    assert (r.words_updated, r.stories_updated) == (1, 1)
+    assert db.query(Item).one().meaning_en is None
+    assert db.query(Story).one().title_en is None
+
+
+def test_english_example_needs_a_japanese_one(tmp_path):
+    make_dir(tmp_path, words=[word(example_en="It's water.")])
+    with pytest.raises(ContentError):
+        load_words(tmp_path / "words")
+
+
+def test_english_gloss_needs_a_french_one(tmp_path):
+    make_dir(tmp_path, stories=[story(segments=[{"t": "水", "r": "みず", "ge": "water"}])])
+    with pytest.raises(ContentError):
+        load_stories(tmp_path / "stories", {"a-b"})
+
+
+def test_english_em_dash_is_rejected(tmp_path):
+    make_dir(tmp_path, words=[word(meaning_en="water — drink")])
+    with pytest.raises(ContentError):
+        load_words(tmp_path / "words")
+
+
+# The English content is being written in parallel: flip to a plain test (drop
+# the mark) once every file carries it. The server falls back to French until then.
+@pytest.mark.xfail(strict=False, reason="English content not filled in yet")
+def test_repository_content_is_all_in_english():
+    words = load_words(REPO_CONTENT / "words")
+    stories = load_stories(REPO_CONTENT / "stories", {w.slug for w in words})
+    missing = []
+    for w in words:
+        if not w.meaning_en:
+            missing.append(f"{w.slug}: meaning_en")
+        if w.example_jp is not None and not w.example_en:
+            missing.append(f"{w.slug}: example_en")
+    for st in stories:
+        if not st.title_en:
+            missing.append(f"{st.slug}: title_en")
+        if not st.translation_en:
+            missing.append(f"{st.slug}: translation_en")
+        for n, seg in enumerate(st.segments):
+            if seg.g is not None and not seg.ge:
+                missing.append(f"{st.slug}: segment {n} ge")
+    assert not missing, f"{len(missing)} English fields missing, first: " + "; ".join(missing[:10])

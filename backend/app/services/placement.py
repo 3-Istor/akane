@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.models import Card, Item, Story, StoryRead, User
 from app.schemas.learning import FinishOut, PlacementItemOut, StoryFull, StoryListItem
 from app.services import achievements, days, srs
+from app.services.language import FR, pick, segments as localized_segments
 
 PLACEMENT_SIZE = 50
 # Placement cards must not use up the day's new-word quota (introduced_today
@@ -71,19 +72,27 @@ def _read_ids(db: Session, user: User) -> set[int]:
     return set(db.scalars(select(StoryRead.story_id).where(StoryRead.user_id == user.id)))
 
 
-def list_stories(db: Session, user: User) -> list[StoryListItem]:
+def list_stories(db: Session, user: User, lang: str = FR) -> list[StoryListItem]:
     read = _read_ids(db, user)
     stories = db.scalars(select(Story).order_by(Story.sort_order)).all()
     return [
-        StoryListItem(**_brief(s), read=s.id in read) for s in stories
+        StoryListItem(**_brief(s, lang), read=s.id in read) for s in stories
     ]
 
 
-def _brief(s: Story) -> dict:
-    return {k: getattr(s, k) for k in ("slug", "title_jp", "title_fr", "theme", "level")}
+def _brief(s: Story, lang: str = FR) -> dict:
+    """`title_fr` carries the title in `lang`."""
+    return {
+        "slug": s.slug,
+        "title_jp": s.title_jp,
+        "title_fr": pick(s.title_fr, s.title_en, lang),
+        "theme": s.theme,
+        "level": s.level,
+    }
 
 
-def get_story(db: Session, user: User, slug: str) -> StoryFull | None:
+def get_story(db: Session, user: User, slug: str, lang: str = FR) -> StoryFull | None:
+    """Title, translation, glosses (`g`) and word meanings in `lang`, French when missing."""
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
         return None
@@ -91,12 +100,16 @@ def get_story(db: Session, user: User, slug: str) -> StoryFull | None:
     words = {}
     if linked:
         for item in db.scalars(select(Item).where(Item.slug.in_(linked))):
-            words[item.slug] = {"jp": item.jp, "reading": item.reading, "meaning_fr": item.meaning_fr}
+            words[item.slug] = {
+                "jp": item.jp,
+                "reading": item.reading,
+                "meaning_fr": pick(item.meaning_fr, item.meaning_en, lang),
+            }
     return StoryFull(
-        **_brief(s),
-        segments=s.segments,
+        **_brief(s, lang),
+        segments=localized_segments(s.segments, lang),
         words=words,
-        translation_fr=s.translation_fr,
+        translation_fr=pick(s.translation_fr, s.translation_en, lang),
         word_slugs=s.word_slugs,
         read=s.id in _read_ids(db, user),
     )
@@ -109,6 +122,7 @@ def finish_story(
     add_words: bool,
     now: datetime,
     only_slugs: list[str] | None = None,
+    lang: str = FR,
 ) -> FinishOut | None:
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
@@ -129,7 +143,7 @@ def finish_story(
                 added += 1
         try:
             db.commit()
-            unlocked = achievements.unlock(db, user, now, achievements.ON_STORY)
+            unlocked = achievements.unlock(db, user, now, achievements.ON_STORY, lang=lang)
             return FinishOut(added=added, unlocked=unlocked)
         except IntegrityError:
             db.rollback()  # concurrent request won: retry against fresh state

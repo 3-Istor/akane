@@ -21,23 +21,29 @@ from app.services import session as learning
 logger = logging.getLogger("app.achievements")
 
 
-def _a(key: str, kanji: str, title_fr: str, description_fr: str, group: str) -> dict:
-    return {"key": key, "kanji": kanji, "title_fr": title_fr, "description_fr": description_fr, "group": group}
+def _a(key: str, kanji: str, title_fr: str, description_fr: str, group: str,
+       title_en: str, description_en: str) -> dict:
+    return {"key": key, "kanji": kanji, "title_fr": title_fr, "description_fr": description_fr, "group": group,
+            "title_en": title_en, "description_en": description_en}
 
 
 SOLID_STEPS = [(10, "芽"), (50, "葉"), (100, "木"), (250, "林"), (500, "森"), (1000, "山")]
 READING_STEPS = [(10, "音"), (50, "声"), (100, "響")]
-WEEK_STEPS = [(1, "灯", "Première semaine", "une semaine"),
-              (4, "月", "Quatre semaines", "4 semaines"),
-              (12, "季", "Douze semaines", "12 semaines")]
+WEEK_STEPS = [(1, "灯", "Première semaine", "une semaine", "First week", "a week"),
+              (4, "月", "Quatre semaines", "4 semaines", "Four weeks", "4 weeks"),
+              (12, "季", "Douze semaines", "12 semaines", "Twelve weeks", "12 weeks")]
 STORIES_STEP = 10
 
-# Storytellers and the story themes they tell.
+# Storytellers: kanji, French title and description end, English ones, and the story themes they tell.
 STORYTELLERS = {
-    "obaachan": ("味", "Les histoires de la grand-mère", "de cuisine de la grand-mère", ("cuisine",)),
-    "yuki": ("茶", "Les histoires de Yuki", "sur le thé de Yuki", ("thé",)),
-    "gensan": ("史", "Les histoires de Gen-san", "d'histoire et de culture de Gen-san", ("histoire", "culture")),
-    "ken": ("旅", "Les histoires de Ken", "du quotidien et de voyage de Ken", ("quotidien", "voyage")),
+    "obaachan": ("味", "Les histoires de la grand-mère", "de cuisine de la grand-mère",
+                 "Grandma's stories", "Grandma's cooking stories", ("cuisine",)),
+    "yuki": ("茶", "Les histoires de Yuki", "sur le thé de Yuki",
+             "Yuki's stories", "Yuki's tea stories", ("thé",)),
+    "gensan": ("史", "Les histoires de Gen-san", "d'histoire et de culture de Gen-san",
+               "Gen-san's stories", "Gen-san's history and culture stories", ("histoire", "culture")),
+    "ken": ("旅", "Les histoires de Ken", "du quotidien et de voyage de Ken",
+            "Ken's stories", "Ken's everyday and travel stories", ("quotidien", "voyage")),
 }
 
 
@@ -45,36 +51,56 @@ def _number(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
+def _number_en(n: int) -> str:
+    return f"{n:,}"
+
+
 CATALOG: list[dict] = [
-    _a("premiere-seance", "初", "Première séance", "Finir sa première séance.", "premiers-pas"),
-    _a("premiere-histoire", "読", "Première histoire", "Lire une histoire jusqu'au bout.", "premiers-pas"),
-    _a("placement", "測", "Point de départ", "Faire le test de placement.", "premiers-pas"),
+    _a("premiere-seance", "初", "Première séance", "Finir sa première séance.", "premiers-pas",
+       "First session", "Finish your first session."),
+    _a("premiere-histoire", "読", "Première histoire", "Lire une histoire jusqu'au bout.", "premiers-pas",
+       "First story", "Read a story to the very end."),
+    _a("placement", "測", "Point de départ", "Faire le test de placement.", "premiers-pas",
+       "Starting point", "Take the placement test."),
     *[
         _a(f"solides-{n}", k, f"{_number(n)} mots retenus",
-           f"Avoir {_number(n)} mots retenus : vérifiés, et dont tu te souviens encore après trois semaines.", "mots")
+           f"Avoir {_number(n)} mots retenus : vérifiés, et dont tu te souviens encore après trois semaines.", "mots",
+           f"{_number_en(n)} words remembered",
+           f"Remember {_number_en(n)} words: checked, and still there after three weeks.")
         for n, k in SOLID_STEPS
     ],
     *[
         _a(f"lectures-{n}", k, f"{n} lectures retenues",
-           f"Savoir lire {n} mots en kanji, et t'en souvenir encore après trois semaines.", "lectures")
+           f"Savoir lire {n} mots en kanji, et t'en souvenir encore après trois semaines.", "lectures",
+           f"{n} readings remembered",
+           f"Know how to read {n} kanji words, and still remember after three weeks.")
         for n, k in READING_STEPS
     ],
     *[
-        _a(f"semaines-{n}", k, title, f"Atteindre l'objectif de 5 jours sur 7 pendant {what}.", "semaines")
-        for n, k, title, what in WEEK_STEPS
+        _a(f"semaines-{n}", k, title, f"Atteindre l'objectif de 5 jours sur 7 pendant {what}.", "semaines",
+           title_en, f"Reach the goal of 5 days out of 7 for {what_en}.")
+        for n, k, title, what, title_en, what_en in WEEK_STEPS
     ],
-    _a(f"histoires-{STORIES_STEP}", "話", "Dix histoires", "Lire dix histoires.", "histoires"),
-    _a("histoires-toutes", "巻", "Toutes les histoires", "Lire toutes les histoires.", "histoires"),
+    _a(f"histoires-{STORIES_STEP}", "話", "Dix histoires", "Lire dix histoires.", "histoires",
+       "Ten stories", "Read ten stories."),
+    _a("histoires-toutes", "巻", "Toutes les histoires", "Lire toutes les histoires.", "histoires",
+       "Every story", "Read every story."),
     *[
-        _a(f"conteur-{who}", k, title, f"Lire toutes les histoires {what}.", "histoires")
-        for who, (k, title, what, _) in STORYTELLERS.items()
+        _a(f"conteur-{who}", k, title, f"Lire toutes les histoires {what}.", "histoires",
+           title_en, f"Read all of {what_en}.")
+        for who, (k, title, what, title_en, what_en, _) in STORYTELLERS.items()
     ],
     _a("piege-vaincu", "克", "Piège vaincu",
-       "Bien lire un mot qui était un piège, jusqu'à ce qu'il n'en soit plus un.", "pieges"),
-    _a("leve-tot", "朝", "Lève-tôt", "Finir une séance avant 8 h.", "moments"),
-    _a("oiseau-de-nuit", "夜", "Oiseau de nuit", "Finir une séance après 22 h.", "moments"),
-    _a("neige", "雪", "Jour de neige", "Finir une séance entre décembre et février.", "moments"),
-    _a("nouvel-an", "福", "Nouvel An", "Finir une séance le 1er janvier.", "moments"),
+       "Bien lire un mot qui était un piège, jusqu'à ce qu'il n'en soit plus un.", "pieges",
+       "Pitfall overcome", "Read a pitfall word right until it stops being one."),
+    _a("leve-tot", "朝", "Lève-tôt", "Finir une séance avant 8 h.", "moments",
+       "Early bird", "Finish a session before 8 am."),
+    _a("oiseau-de-nuit", "夜", "Oiseau de nuit", "Finir une séance après 22 h.", "moments",
+       "Night owl", "Finish a session after 10 pm."),
+    _a("neige", "雪", "Jour de neige", "Finir une séance entre décembre et février.", "moments",
+       "Snow day", "Finish a session between December and February."),
+    _a("nouvel-an", "福", "Nouvel An", "Finir une séance le 1er janvier.", "moments",
+       "New Year", "Finish a session on January 1st."),
 ]
 BY_KEY = {a["key"]: a for a in CATALOG}
 
@@ -83,13 +109,20 @@ EARLY_FROM, EARLY_UNTIL, NIGHT_FROM = 4, 8, 22
 SNOW_MONTHS = {12, 1, 2}
 
 
-def title_of(key: str) -> str:
-    return BY_KEY[key]["title_fr"]
+def title_of(key: str, lang: str = "fr") -> str:
+    return BY_KEY[key]["title_en" if lang == "en" else "title_fr"]
 
 
-def brief(key: str) -> AchievementBrief:
+def description_of(key: str, lang: str = "fr") -> str:
+    return BY_KEY[key]["description_en" if lang == "en" else "description_fr"]
+
+
+def brief(key: str, lang: str = "fr") -> AchievementBrief:
+    """The API's `title_fr` carries the title in `lang`."""
     a = BY_KEY[key]
-    return AchievementBrief(key=key, kanji=a["kanji"], title_fr=a["title_fr"], unlocks=cosmetics.unlocked_by(key))
+    return AchievementBrief(
+        key=key, kanji=a["kanji"], title_fr=title_of(key, lang), unlocks=cosmetics.unlocked_by(key, lang)
+    )
 
 
 def unlocked_keys(db: Session, user: User) -> set[str]:
@@ -103,10 +136,18 @@ def unlocked_at(db: Session, user: User) -> dict[str, datetime]:
     return {k: srs.as_utc(at) for k, at in rows}
 
 
-def list_achievements(db: Session, user: User) -> list[AchievementOut]:
+def list_achievements(db: Session, user: User, lang: str = "fr") -> list[AchievementOut]:
     done = unlocked_at(db, user)
     return [
-        AchievementOut(**a, unlocked_at=done.get(a["key"]), unlocks=cosmetics.unlocked_by(a["key"]))
+        AchievementOut(
+            key=a["key"],
+            kanji=a["kanji"],
+            title_fr=title_of(a["key"], lang),
+            description_fr=description_of(a["key"], lang),
+            group=a["group"],
+            unlocked_at=done.get(a["key"]),
+            unlocks=cosmetics.unlocked_by(a["key"], lang),
+        )
         for a in CATALOG
     ]
 
@@ -287,11 +328,12 @@ def unlock(
     groups: set[str] | None = None,
     session_at: datetime | None = None,
     item_ids: set[int] | None = None,
+    lang: str = "fr",
 ) -> list[AchievementBrief]:
     """Evaluate after a learning action has been saved. Never fails the action:
-    an error is logged and nothing is reported as unlocked."""
+    an error is logged and nothing is reported as unlocked. Titles in `lang`."""
     try:
-        return [brief(k) for k in evaluate(db, user, now, groups, session_at, item_ids)]
+        return [brief(k, lang) for k in evaluate(db, user, now, groups, session_at, item_ids)]
     except Exception:
         logger.exception("achievement evaluation failed")
         db.rollback()
