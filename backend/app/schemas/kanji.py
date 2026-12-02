@@ -22,7 +22,7 @@ class ComponentOut(BaseModel):
     meaning: str  # the hand-written keyword
     original: str | None  # the full form of a variant (氵 is 水)
     phonetic: bool  # KanjiVG marks it as the element that gives the sound
-    in_akane: bool  # it is also a kanji of Akane, with its own page
+    page: str | None  # the kanji of Akane with its own page (the component, or its full form), if any
 
 
 class KanjiWordOut(BaseModel):

@@ -1,0 +1,129 @@
+import { useEffect, useState } from 'react'
+import { getKanjiList } from '../api.js'
+import Banner from '../components/Banner.jsx'
+import Icon from '../components/Icon.jsx'
+import { useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
+import KanjiView, { Credits } from '../components/kanji/KanjiView.jsx'
+import '../components/kanji/Kanji.css'
+import { useT } from '../i18n/index.js'
+import { errorMessage } from '../lib/errors.js'
+import { track } from '../lib/track.js'
+import { go } from '../router.js'
+
+function Header({ back, label }) {
+  const t = useT()
+  return (
+    <header className="kanji-screen__head">
+      <a href={back} className="kanji-screen__back" aria-label={label}>
+        <Icon name="chevron-left" size={24} />
+      </a>
+      <div className="kanji-screen__title">
+        <span lang="ja" className="kanji-screen__title-jp" aria-hidden="true">
+          漢字
+        </span>
+        <h1 className="kanji-screen__title-fr">{t('kanji.title')}</h1>
+      </div>
+    </header>
+  )
+}
+
+function Tile({ k }) {
+  const t = useT()
+  return (
+    <li>
+      <a
+        href={`#/kanji/${encodeURIComponent(k.char)}`}
+        className={`kanji-tile${k.met ? ' kanji-tile--met' : ''}${k.solid ? ' kanji-tile--solid' : ''}`}
+        aria-label={`${k.char}, ${k.meaning}${k.solid ? `, ${t('kanji.status.solid')}` : k.met ? `, ${t('kanji.status.learning')}` : ''}`}
+      >
+        <span lang="ja" className="kanji-tile__char">
+          {k.char}
+        </span>
+        <span className="kanji-tile__meaning">{k.meaning}</span>
+      </a>
+    </li>
+  )
+}
+
+function List() {
+  const t = useT()
+  const on = useKanjiFlag()
+  const [list, setList] = useState(null)
+  const [banner, setBanner] = useState('')
+  useEffect(() => {
+    let ignore = false
+    getKanjiList()
+      .then((body) => !ignore && setList(body.kanji))
+      .catch((e) => !ignore && setBanner(errorMessage(e)))
+    return () => {
+      ignore = true
+    }
+  }, [])
+  const met = list?.filter((k) => k.met) ?? []
+  const rest = list?.filter((k) => !k.met) ?? []
+  return (
+    <main className="kanji-screen">
+      <Header back="#/progress" label={t('kanji.backProgress')} />
+      <Banner>{banner}</Banner>
+      <p className="kanji-screen__intro">{t('kanji.intro')}</p>
+      {!on && (
+        <section className="card kanji-off">
+          <p>{t('kanji.off')}</p>
+          <a className="link-action" href="#/labo">
+            {t('kanji.offLink')}
+          </a>
+        </section>
+      )}
+      {list && (
+        <>
+          <section aria-labelledby="kanji-met">
+            <h2 id="kanji-met" className="kanji-screen__group">
+              {t('kanji.met', { n: met.length })}
+            </h2>
+            {met.some((k) => k.solid) && <p className="kanji-screen__empty">{t('kanji.legend')}</p>}
+            {met.length ? (
+              <ul className="kanji-grid-list">
+                {met.map((k) => (
+                  <Tile key={k.char} k={k} />
+                ))}
+              </ul>
+            ) : (
+              <p className="kanji-screen__empty">{t('kanji.metEmpty')}</p>
+            )}
+          </section>
+          <section aria-labelledby="kanji-rest">
+            <h2 id="kanji-rest" className="kanji-screen__group">
+              {t('kanji.rest', { n: rest.length })}
+            </h2>
+            <ul className="kanji-grid-list">
+              {rest.map((k) => (
+                <Tile key={k.char} k={k} />
+              ))}
+            </ul>
+          </section>
+          <Credits />
+        </>
+      )}
+    </main>
+  )
+}
+
+function Detail({ char }) {
+  const t = useT()
+  useEffect(() => {
+    const from = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('from') ?? 'list'
+    track('kanji_open', { feature: 'kanji', props: { from } })
+  }, [char])
+  return (
+    <main className="kanji-screen kanji-screen--detail">
+      <Header back="#/kanji" label={t('kanji.backList')} />
+      <div className="kanji-screen__paper">
+        <KanjiView char={char} onOpen={(c) => go(`/kanji/${encodeURIComponent(c)}`)} />
+      </div>
+    </main>
+  )
+}
+
+export default function Kanji({ char }) {
+  return char ? <Detail key={char} char={char} /> : <List />
+}

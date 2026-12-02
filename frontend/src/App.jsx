@@ -11,6 +11,7 @@ import Home from './screens/Home.jsx'
 import Jlpt from './screens/Jlpt.jsx'
 import JlptDrill from './screens/JlptDrill.jsx'
 import JlptTest from './screens/JlptTest.jsx'
+import Kanji from './screens/Kanji.jsx'
 import Ideas from './screens/Ideas.jsx'
 import Labo from './screens/Labo.jsx'
 import Pitfalls from './screens/Pitfalls.jsx'
@@ -56,6 +57,8 @@ function Screen({ name, params }) {
   if (name === 'place') return <Place />
   if (name === 'ideas') return <Ideas />
   if (name === 'villager') return <Villager key={params.id} id={params.id} />
+  if (name === 'kanjiList') return <Kanji />
+  if (name === 'kanji') return <Kanji key={params.char} char={params.char} />
   return <NotFound />
 }
 

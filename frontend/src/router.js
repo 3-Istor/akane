@@ -18,6 +18,8 @@ const ROUTES = [
   { name: 'place', pattern: /^\/village\/place$/ },
   { name: 'ideas', pattern: /^\/village\/idees$/ },
   { name: 'villager', pattern: /^\/village\/(\d+)$/, keys: ['id'] },
+  { name: 'kanjiList', pattern: /^\/kanji$/ },
+  { name: 'kanji', pattern: /^\/kanji\/([^/]+)$/, keys: ['char'] },
 ]
 
 const notFound = () => ({ name: 'notFound', params: {} })

@@ -190,7 +190,7 @@ def family(phon: str, members: list[str], dic: dict) -> dict | None:
 
     `dic`: char -> {on: [...], grade, meaning_fr, meaning_en}. The phonetic itself counts as a member when it is a
     jōyō kanji. The family reading is the on reading shared by the most members (ties: the phonetic's own
-    reading, then kana order). None when fewer than two members are jōyō or none has an on reading."""
+    reading, then kana order). None when fewer than two members are jōyō or share a reading."""
     head = head_of(phon)
     chars = [c for c in dict.fromkeys([head, *members]) if c in dic and dic[c].get("grade") in JOYO_GRADES]
     if len(chars) < 2:
@@ -200,6 +200,8 @@ def family(phon: str, members: list[str], dic: dict) -> dict | None:
         return None
     head_on = dic.get(head, {}).get("on", [])
     best = max(counts, key=lambda r: (counts[r], r in head_on, -ord(r[0])))
+    if counts[best] < 2:  # nobody sings together: not a family
+        return None
     return {
         "phon": phon,
         "head": head,

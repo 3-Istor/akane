@@ -129,7 +129,7 @@ def get_kanji(db: Session, user: User, ch: str, lang: str) -> KanjiOut | None:
         keyword = c.meanings[comp["c"]]
         components.append({
             "char": comp["c"], "meaning": pick(keyword["fr"], keyword["en"], lang), "original": comp.get("original"),
-            "phonetic": comp["phon"], "in_akane": comp["c"] in c.kanji or comp.get("original") in c.kanji,
+            "phonetic": comp["phon"], "page": next((x for x in (comp["c"], comp.get("original")) if x in c.kanji), None),
         })
     families = []
     member = None

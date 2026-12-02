@@ -13,6 +13,8 @@ import { useAudioState } from '../components/SpeakerButton.jsx'
 import { pause, play, resume, sentenceForSegment, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
+import { kanjiIn } from '../lib/kanji.js'
+import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
 import { firstLookup, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
 import { track } from '../lib/track.js'
@@ -69,13 +71,14 @@ function usePaperGround() {
   }, [])
 }
 
-function Gloss({ gloss, popRef }) {
+function Gloss({ gloss, popRef, onKanji }) {
   const { segment, place } = gloss
+  const chars = onKanji ? kanjiIn(segment.t) : []
   return (
     <div
       ref={popRef}
       id={GLOSS_ID}
-      role="tooltip"
+      role={chars.length ? 'group' : 'tooltip'}
       className={`gloss${place ? ' gloss--placed' : ''}${place?.above ? ' gloss--above' : ''}`}
       style={place ? { left: place.left, top: place.top } : undefined}
     >
@@ -88,6 +91,7 @@ function Gloss({ gloss, popRef }) {
         </p>
       )}
       <p className="gloss__fr">{segment.g}</p>
+      {chars.length > 0 && <KanjiButtons chars={chars} onOpen={onKanji} className="gloss__kanji" />}
     </div>
   )
 }
@@ -183,6 +187,8 @@ export default function Story({ slug }) {
   const [attempt, setAttempt] = useState(0)
   const [furigana, setFurigana] = useState(readFurigana)
   const [gloss, setGloss] = useState(null) // {index, segment, anchor, place}
+  const kanjiOn = useKanjiFlag() // switch `kanji`: "Voir le kanji" in the gloss
+  const [kanji, setKanji] = useState(null) // the kanji shown in the sheet over the story
   const [tapReading, setTapReading] = useState(-1) // word whose furigana a tap revealed
   const [hoverIndex, setHoverIndex] = useState(-1)
   const [focusIndex, setFocusIndex] = useState(-1)
@@ -669,7 +675,8 @@ export default function Story({ slug }) {
               popupId={GLOSS_ID}
               className="story__kana"
             />
-            {gloss && <Gloss gloss={gloss} popRef={popRef} />}
+            {gloss && <Gloss gloss={gloss} popRef={popRef} onKanji={kanjiOn ? setKanji : null} />}
+            {kanji && <KanjiSheet char={kanji} from="story" onClose={() => setKanji(null)} />}
           </div>
           {phase === 'reading' && (
             <>

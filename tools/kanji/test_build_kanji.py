@@ -95,6 +95,7 @@ def test_family_tie_prefers_the_phonetic_reading_and_needs_two_members():
     dic = {"方": entry(["ホウ"]), "防": entry(["ボウ"]), "訪": entry(["ホウ"]), "妨": entry(["ボウ"])}
     assert bk.family("方", ["防", "訪", "妨"], dic)["reading"] == "ホウ"
     assert bk.family("方", [], dic) is None
+    assert bk.family("厶", ["私", "台"], {"私": entry(["シ"]), "台": entry(["ダイ"])}) is None
     assert bk.head_of("戋/戔V") == "戋"
 
 

@@ -84,6 +84,10 @@ def test_bad_content_is_refused():
     with pytest.raises(ContentError, match="nobody"):
         kc.validate(d, meanings)
     d = copy.deepcopy(data)
+    d["families"]["青"]["same"] = 1
+    with pytest.raises(ContentError, match="read alike"):
+        kc.validate(d, meanings)
+    d = copy.deepcopy(data)
     d["kanji"]["晴"]["strokes"] = []
     with pytest.raises(ContentError, match="no strokes"):
         kc.validate(d, meanings)
@@ -108,7 +112,9 @@ def test_kanji_page_in_french(client, as_user, db):
     body = r.json()
     assert body["char"] == "晴" and body["on"] == ["セイ"] and len(body["strokes"]) == 12
     assert body["meaning"] == "éclaircir"
-    assert [(c["char"], c["phonetic"], c["in_akane"]) for c in body["components"]] == [("日", False, True), ("青", True, True)]
+    assert [(c["char"], c["phonetic"], c["page"]) for c in body["components"]] == [("日", False, "日"), ("青", True, "青")]
+    parts = client.get("/api/kanji/海").json()["components"]
+    assert parts[0]["char"] == "氵" and parts[0]["original"] == "水" and parts[0]["page"] == "水"
     assert body["components"][1]["meaning"] == "bleu"
     assert body["words"] == [{"slug": "hare", "jp": "晴れ", "reading": "はれ", "meaning": "beau temps", "status": "solid"}]
     fam = body["families"][0]

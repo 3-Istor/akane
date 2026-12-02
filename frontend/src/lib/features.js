@@ -30,6 +30,10 @@ const S = {
     label: 'Educational Psychology Review, 2023',
     url: 'https://link.springer.com/10.1007/s10648-023-09814-5',
   },
+  phonetic: {
+    label: 'Cambridge Core',
+    url: 'https://www.cambridge.org/core/product/3D8611EC3445D7034F54C77A2392AECE/core-reader',
+  },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -61,6 +65,7 @@ export const FEATURES = [
   f('furigana_fade', 'test', '消', { href: '#/stories', demo: 'fade', source: S.satori }),
   f('story_quiz', 'test', '問', { href: '#/stories', demo: 'quiz', source: S.prequestion }),
   f('mystery', 'test', '謎', { href: '#/', demo: 'mystery', source: S.gruber }),
+  f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('kon_learns', 'soon', '教', { source: S.chase }),

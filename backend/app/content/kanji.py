@@ -50,8 +50,8 @@ def validate(data: dict, meanings: dict) -> KanjiContent:
     for key, fam in families.items():
         if fam["reading"] not in [r for m in fam["members"] for r in m["on"]]:
             errors.append(f"kanji family [{key}]: its reading is nobody's")
-        if len(fam["members"]) < 2:
-            errors.append(f"kanji family [{key}]: fewer than two members")
+        if fam.get("same", 0) < 2:
+            errors.append(f"kanji family [{key}]: fewer than two members read alike")
     for c, m in meanings.items():
         if not m.get("fr") or not m.get("en"):
             errors.append(f"kanji meanings [{c}]: a keyword in French and English")

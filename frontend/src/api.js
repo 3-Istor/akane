@@ -230,3 +230,15 @@ export const setIdeaStatus = (id, status) => request('PATCH', `/ideas/${encodeUR
 
 // Own idea, or any for an admin -> 204
 export const deleteIdea = (id) => request('DELETE', `/ideas/${encodeURIComponent(id)}`)
+
+// ---- Les kanji (switch `kanji`) ----
+// -> {kanji: [{char, meaning, strokes: n, met, solid}]}, in order of the most frequent word that uses each
+export const getKanjiList = () => request('GET', '/kanji')
+
+// -> {char, meaning, on: string[], kun: string[], strokes: string[] (SVG paths, 109 x 109 box, KanjiVG), met,
+//     components: [{char, meaning, original, phonetic, page: string|null}],
+//     words: [{slug, jp, reading, meaning, status: 'solid'|'learning'|null}],
+//     families: [{phonetic, phonetic_meaning, role: 'member'|'head', reading, same, near, near_readings, total,
+//                 members: [{char, on, meaning, match: 'same'|'near'|'other', in_akane, met}]}],
+//     guess: {family, known: string[], choices: string[]} | null}; 404 for a kanji outside Akane's words
+export const getKanji = (char) => request('GET', `/kanji/${encodeURIComponent(char)}`)
