@@ -148,7 +148,7 @@
 }
 
 .labo-chip--test {
-  background: #e8c15a;
+  background: var(--gold);
   color: var(--ink);
 }
 
@@ -188,8 +188,8 @@
 }
 
 .labo-group--test .labo-group__jp {
-  background: #e8c15a;
-  border-color: #8a6512;
+  background: var(--gold);
+  border-color: var(--gold-deep);
   color: var(--ink);
 }
 
@@ -272,9 +272,9 @@
 
 /* The gold seal of the features being tested */
 .seal--gold {
-  background: linear-gradient(145deg, #f3d77a, #d9a520);
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
   color: var(--ink);
-  border-color: #8a6512;
+  border-color: var(--gold-deep);
 }
 
 .lab-card__head {
@@ -312,7 +312,7 @@
 }
 
 .lab-tag--on {
-  background: #e8c15a;
+  background: var(--gold);
 }
 
 .lab-tag--off {
@@ -493,7 +493,7 @@ details[open] > .lab-card__summary {
 }
 
 .lab-switch__toggle--on::before {
-  background: #e0b23e;
+  background: var(--gold);
 }
 
 .lab-switch__toggle--on .lab-switch__knob {
@@ -702,7 +702,7 @@ details[open] > .lab-card__summary {
 
 .admin-user__warn {
   padding: var(--space-2) var(--space-3);
-  border-left: 4px solid #d9a520;
+  border-left: 4px solid var(--gold-deep);
   background: #f7ecc6;
   border-radius: 4px 8px 8px 4px;
   font-size: 14px;

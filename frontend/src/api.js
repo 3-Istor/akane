@@ -63,13 +63,14 @@ export const updateSettings = (settings) =>
 export const startSession = () => request('POST', '/session/start')
 
 // rating 1..4, typed: the reading typed on a reading card (omitted otherwise)
-// -> {card_id, due, became_solid, solid_count, verdict?: 'correct'|'close'|'wrong'}
-export const review = (cardId, rating, durationMs, typed) =>
+// extras: {confident?: bool, first_typed?: string} on a typed reading (golden error, hint), from reviewExtras
+// -> {card_id, due, became_solid, solid_count, verdict?: 'correct'|'close'|'wrong', golden: bool}
+export const review = (cardId, rating, durationMs, typed, extras) =>
   request('POST', '/reviews', {
     card_id: cardId,
     rating,
     duration_ms: durationMs ?? null,
-    ...(typed != null && typed !== '' ? { typed: typed.slice(0, 40) } : {}),
+    ...(typed != null && typed !== '' ? { typed: typed.slice(0, 40), ...(extras ?? {}) } : {}),
   })
 
 // Judges a typed reading without saving anything (the hint before the answer).

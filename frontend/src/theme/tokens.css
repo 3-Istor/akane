@@ -13,6 +13,11 @@
   --vermilion: #c63a22;
   --vermilion-light: #e2553c;
   --outline: #0f1830;
+  /* Gold: the golden error and the seals of the features being tested */
+  --gold-light: #fbeaa9;
+  --gold: #e9c24f;
+  --gold-deep: #b8861a;
+  --gold-ink: #4a3300;
 
   /* Type */
   --font-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;

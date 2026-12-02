@@ -209,6 +209,16 @@ export default {
   'card.peek': 'Reading',
   'card.inYourHead': 'In your head, or type your answer.',
   'card.type': 'Type',
+  'card.sureGroup': 'Are you sure of your reading?',
+  'card.sure': 'Sure',
+  'card.guess': 'Guessing',
+  'card.sureHelp': 'Enter for "Guessing", Shift + Enter for "Sure".',
+  'card.checking': 'One moment…',
+  'card.hintTitle': 'Hint',
+  'card.secondTry': 'Second try, in kana',
+  'card.firstTry': 'first try',
+  'card.goldenTitle': 'Golden error',
+  'card.golden': 'You were sure: this one will stick.',
 
   // Placement
   'placement.title': 'Placement test',

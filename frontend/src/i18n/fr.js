@@ -210,6 +210,16 @@ export default {
   'card.peek': 'Lecture',
   'card.inYourHead': 'Dans ta tête, ou tape ta réponse.',
   'card.type': 'Taper',
+  'card.sureGroup': 'Tu es sûr·e de ta lecture ?',
+  'card.sure': 'Sûr·e',
+  'card.guess': 'Je tente',
+  'card.sureHelp': 'Entrée pour « Je tente », Maj + Entrée pour « Sûr·e ».',
+  'card.checking': 'Un instant…',
+  'card.hintTitle': 'Indice',
+  'card.secondTry': 'Second essai, en kana',
+  'card.firstTry': 'premier essai',
+  'card.goldenTitle': 'Erreur dorée',
+  'card.golden': 'Tu étais sûr·e : celle-ci va rester.',
 
   // Placement
   'placement.title': 'Test de placement',

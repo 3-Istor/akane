@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { setLanguage } from '../i18n/index.js'
+import { setLanguage, t } from '../i18n/index.js'
 import {
   clampSetting,
   FINE_POINTER,
+  HINT_CODES,
+  hintFrom,
+  isGolden,
   isTextEntry,
   prefersTyping,
+  preselectAfterHint,
   preselectFor,
   ratingLabel,
+  reviewExtras,
   sessionCounts,
   solidAnnouncement,
   verdictLabel,
@@ -99,5 +104,75 @@ describe('clampSetting', () => {
     ['x', 0, 30, 0],
   ])('%j in [%i, %i] -> %i', (v, min, max, out) => {
     expect(clampSetting(v, min, max)).toBe(out)
+  })
+})
+
+describe('hints and golden errors', () => {
+  it('preselects Hard after a hint that led to the right reading', () => {
+    expect(preselectAfterHint('correct', true)).toBe(2)
+    expect(preselectAfterHint('close', true)).toBe(2)
+    expect(preselectAfterHint('wrong', true)).toBe(1)
+  })
+
+  it('keeps the usual preselection without a hint', () => {
+    expect(preselectAfterHint('correct', false)).toBe(3)
+    expect(preselectAfterHint('close', false)).toBe(2)
+    expect(preselectAfterHint('wrong', false)).toBe(1)
+    expect(preselectAfterHint(undefined, false)).toBeNull()
+    expect(preselectAfterHint(undefined, true)).toBeNull()
+  })
+
+  it('gives a hint only on a first wrong try, with a known code, when the flag is on', () => {
+    const on = { hint: true }
+    expect(hintFrom(on, { verdict: 'wrong', hint: 'small_tsu' }, false)).toBe('small_tsu')
+    expect(hintFrom(on, { verdict: 'close', hint: 'long_vowel' }, false)).toBe('long_vowel')
+    expect(hintFrom(on, { verdict: 'correct', hint: null }, false)).toBeNull()
+    expect(hintFrom(on, { verdict: 'wrong', hint: null }, false)).toBeNull()
+    expect(hintFrom(on, { verdict: 'wrong', hint: 'small_tsu' }, true)).toBeNull()
+    expect(hintFrom(on, { verdict: 'wrong', hint: 'made_up' }, false)).toBeNull()
+    expect(hintFrom({ hint: false }, { verdict: 'wrong', hint: 'small_tsu' }, false)).toBeNull()
+    expect(hintFrom(undefined, { verdict: 'wrong', hint: 'small_tsu' }, false)).toBeNull()
+    expect(hintFrom(on, null, false)).toBeNull()
+  })
+
+  it('has a text for every hint code, in both languages', () => {
+    for (const lang of ['fr', 'en']) {
+      setLanguage(lang)
+      for (const code of HINT_CODES) expect(t(`hint.${code}`)).not.toBe(`hint.${code}`)
+    }
+    setLanguage('fr')
+  })
+
+  it('turns the back gold only for a wrong answer given while sure', () => {
+    expect(isGolden({ verdict: 'wrong', confident: true })).toBe(true)
+    expect(isGolden({ verdict: 'wrong', confident: false })).toBe(false)
+    expect(isGolden({ verdict: 'wrong' })).toBe(false)
+    expect(isGolden({ verdict: 'close', confident: true })).toBe(false)
+    expect(isGolden({ verdict: 'correct', confident: true })).toBe(false)
+    expect(isGolden(null)).toBe(false)
+  })
+
+  it('sends confident and first_typed only when they mean something', () => {
+    expect(reviewExtras(null)).toEqual({})
+    expect(reviewExtras({ typed: 'きて', verdict: 'correct' })).toEqual({})
+    expect(reviewExtras({ typed: 'きて', verdict: 'correct', confident: false })).toEqual({ confident: false })
+    expect(reviewExtras({ typed: 'きて', verdict: 'correct', confident: true, firstTyped: 'kitte' })).toEqual({
+      confident: true,
+      first_typed: 'きって',
+    })
+    expect(reviewExtras({ typed: 'きて', confident: 'yes', firstTyped: '' })).toEqual({})
+    expect(reviewExtras({ typed: 'きて', firstTyped: 'あ'.repeat(50) }).first_typed).toHaveLength(40)
+  })
+
+  it('lets every text of the golden and hint flows exist in both languages', () => {
+    const keys = ['card.sure', 'card.guess', 'card.sureGroup', 'card.sureHelp', 'card.golden', 'card.goldenTitle', 'card.hintTitle', 'card.secondTry', 'card.firstTry', 'card.checking']
+    for (const lang of ['fr', 'en']) {
+      setLanguage(lang)
+      for (const key of keys) {
+        expect(t(key)).not.toBe(key)
+        expect(t(key)).not.toContain('—')
+      }
+    }
+    setLanguage('fr')
   })
 })

@@ -314,3 +314,144 @@
 .review-card__example-row {
   align-items: flex-start;
 }
+
+/* Sure or Guessing, under the field (golden error, being tested) */
+.review-card__answer {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card__sure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  margin-right: 6px;
+}
+
+.review-card__sure-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.review-card__sure-btn {
+  min-height: 52px;
+}
+
+.review-card__sure-btn[aria-disabled='true'] {
+  opacity: 0.7;
+}
+
+.review-card__sure-help {
+  font-size: 13px;
+  color: var(--on-indigo-muted);
+}
+
+/* The hint before the answer: a slip named on the front, never the reading */
+.review-card__hint-box {
+  padding: var(--space-3);
+  border: 2px solid var(--outline);
+  border-left: 6px solid var(--vermilion);
+  border-radius: 6px 12px 12px 6px;
+  background: var(--warm-white);
+  font-size: 16px;
+  line-height: 1.4;
+  animation: review-card-turn 220ms ease-out;
+}
+
+.review-card__hint-box strong {
+  margin-right: 4px;
+  color: var(--vermilion);
+}
+
+.review-card__first-try {
+  margin-top: calc(-1 * var(--space-2));
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.review-card__first-try del {
+  font-size: 16px;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 2px;
+}
+
+/* The golden error: the back lights up in gold, with one slow shine across it */
+.review-card--golden {
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--paper) 0%, var(--gold-light) 45%, var(--gold) 100%);
+  box-shadow:
+    6px 6px 0 var(--gold-deep),
+    0 0 0 5px rgb(233 194 79 / 0.3);
+}
+
+.review-card--golden::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 250 240 / 0.6) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: review-card-shine 1.8s ease-out 250ms 1 forwards;
+  pointer-events: none;
+}
+
+.review-card--golden .review-card__rule {
+  border-top-color: var(--gold-ink);
+}
+
+.review-card__golden {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--gold-ink);
+  border-radius: 12px;
+  background: rgb(255 250 240 / 0.7);
+  color: var(--gold-ink);
+}
+
+.review-card__golden-seal {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold-ink);
+  border-radius: 4px;
+  background: var(--gold);
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 800;
+  transform: rotate(-6deg);
+  animation: hanko 400ms cubic-bezier(0.2, 0.7, 0.3, 1.2) both;
+}
+
+.review-card__golden-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.review-card__golden-text strong {
+  font-size: 18px;
+}
+
+@keyframes review-card-shine {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card__hint-box,
+  .review-card__golden-seal {
+    animation: none;
+  }
+
+  .review-card--golden::after {
+    display: none;
+  }
+}

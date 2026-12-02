@@ -1,5 +1,6 @@
 // Helpers of the review flow (session screen), kept pure for the tests.
 import { t } from '../i18n/index.js'
+import { normalizeKana } from './reading.js'
 
 // Labels come from the dictionaries: ratingLabel(value).
 export const RATINGS = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }]
@@ -13,6 +14,37 @@ export function verdictLabel(verdict) {
 // Verdict of a typed reading -> the rating preselected after the flip (null: none).
 export function preselectFor(verdict) {
   return { correct: 3, close: 2, wrong: 1 }[verdict] ?? null
+}
+
+// The hint codes the server may send (POST /reviews/check), each with its `hint.<code>` text.
+export const HINT_CODES = ['romaji', 'long_vowel', 'small_tsu', 'dakuten', 'small_kana', 'final_n', 'one_kana']
+
+// After a hint, even the right reading was not found alone: Hard (2) is preselected, never Good.
+export function preselectAfterHint(verdict, usedHint) {
+  const rating = preselectFor(verdict)
+  return usedHint && rating === 3 ? 2 : rating
+}
+
+// Result of POST /reviews/check -> the hint code to show before a second try, or null (go on as usual):
+// only with the hint flag on, on the first try, for a reading that is not right, with a known code.
+export function hintFrom(flags, result, alreadyHinted) {
+  if (!flags?.hint || alreadyHinted || !result || result.verdict === 'correct') return null
+  return HINT_CODES.includes(result.hint) ? result.hint : null
+}
+
+// A wrong reading typed while sure: the golden error, whose back is drawn in gold.
+export function isGolden(answer) {
+  return answer?.confident === true && answer.verdict === 'wrong'
+}
+
+// Answer of a reading card -> extra fields of POST /reviews: `confident` once the learner chose
+// Sure or Guessing, `first_typed` (normalized like `typed`) when a hint led to a second try.
+export function reviewExtras(answer) {
+  const extras = {}
+  if (typeof answer?.confident === 'boolean') extras.confident = answer.confident
+  const first = typeof answer?.firstTyped === 'string' ? answer.firstTyped.trim() : ''
+  if (first) extras.first_typed = (normalizeKana(first) || first).slice(0, 40)
+  return extras
 }
 
 export function ratingLabel(value) {

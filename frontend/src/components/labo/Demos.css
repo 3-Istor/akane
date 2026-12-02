@@ -264,11 +264,11 @@
 
 /* The golden back: the card lights up in gold, with a slow shine across it */
 .demo-card--golden {
-  background: linear-gradient(150deg, #fbeaa9 0%, #f1cf63 55%, #e0b23e 100%);
-  border-color: #5a3f05;
+  background: linear-gradient(160deg, var(--paper) 0%, var(--gold-light) 45%, var(--gold) 100%);
+  border-color: var(--gold-ink);
   box-shadow:
-    4px 4px 0 #5a3f05,
-    0 0 0 4px rgb(240 200 90 / 0.35);
+    4px 4px 0 var(--gold-ink),
+    0 0 0 4px rgb(233 194 79 / 0.3);
   overflow: hidden;
   animation: demo-pop 260ms ease-out;
 }
@@ -284,14 +284,14 @@
 }
 
 .demo-card--golden .demo-card__verdict {
-  border-top-color: #5a3f05;
+  border-top-color: var(--gold-ink);
 }
 
 .demo-card__golden-title {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #4a3300;
+  color: var(--gold-ink);
   font-size: 20px !important;
 }
 
@@ -301,7 +301,7 @@
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 2px solid #5a3f05;
+  border: 2px solid var(--gold-ink);
   border-radius: 4px;
   background: var(--warm-white);
   font-family: var(--font-jp);

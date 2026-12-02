@@ -84,6 +84,22 @@ describe('v0.2 calls', () => {
     expect(JSON.parse(fn.mock.calls[2][1].body)).toEqual({ card_id: 3, rating: 2, duration_ms: 900 })
   })
 
+  it('sends confident and first_typed with a typed reading only', async () => {
+    const { review } = await import('./api.js')
+    const fn = stubFetch(async () => new Response('{"card_id":1,"golden":true}', { status: 200 }))
+    await review(1, 1, 800, 'こんにち', { confident: true, first_typed: 'こんいち' })
+    await review(2, 3, 800, undefined, { confident: true })
+    expect(JSON.parse(fn.mock.calls[0][1].body)).toEqual({
+      card_id: 1,
+      rating: 1,
+      duration_ms: 800,
+      typed: 'こんにち',
+      confident: true,
+      first_typed: 'こんいち',
+    })
+    expect(JSON.parse(fn.mock.calls[1][1].body)).toEqual({ card_id: 2, rating: 3, duration_ms: 800 })
+  })
+
   it('patches settings from an object or a number', async () => {
     const { updateSettings } = await import('./api.js')
     const fn = stubFetch(async () => new Response('{}', { status: 200 }))

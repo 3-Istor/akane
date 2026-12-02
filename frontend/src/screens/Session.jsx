@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { completeSession, logLookup, review, startSession } from '../api.js'
+import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -13,13 +13,16 @@ import { formatInterval } from '../lib/format.js'
 import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { play, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
+import { flagsOf } from '../lib/labo.js'
 import {
+  hintFrom,
   isReadingCard,
   isTextEntry,
   prefersTyping,
-  preselectFor,
+  preselectAfterHint,
   RATINGS,
   ratingLabel,
+  reviewExtras,
   solidAnnouncement,
 } from '../lib/review.js'
 import { announceUnlocked } from '../lib/unlocked.js'
@@ -80,7 +83,11 @@ export default function Session() {
   const [attempt, setAttempt] = useState(0)
   const [typingDefault] = useState(() => prefersTyping()) // fine pointer: the field is shown at once
   const [typing, setTyping] = useState(typingDefault)
-  const [answer, setAnswer] = useState(null) // {typed, verdict} of the current reading card
+  const [answer, setAnswer] = useState(null) // {typed, verdict, confident?, firstTyped?} of the current reading card
+  // Features being tested (Labo), off until /api/me says otherwise: the card then works as it always did.
+  const [flags, setFlags] = useState({ golden: false, hint: false })
+  const [hint, setHint] = useState(null) // {code, firstTyped}: the hint shown before a second try
+  const [checking, setChecking] = useState(false) // POST /reviews/check in flight
   const [mood, setMood] = useState(null) // Kon on the path: 'good' | 'again', replayed by `beat`
   const [beat, setBeat] = useState(0)
   const [autoListen, setAutoListen] = useState(readAutoListen) // the word is heard as the card turns
@@ -91,6 +98,7 @@ export default function Session() {
   const shownAt = useRef(0)
   const firstDuration = useRef(null) // time to the first answer, kept across a failed attempt
   const timer = useRef(null)
+  const pendingCheck = useRef(null) // card_id of the check in flight; cleared when the card turns or changes
 
   useEffect(() => {
     let ignore = false
@@ -122,6 +130,19 @@ export default function Session() {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
+  // The learner's test flags. Without them (older backend, offline), both stay off.
+  useEffect(() => {
+    let ignore = false
+    getMe()
+      .then((me) => {
+        if (!ignore) setFlags(flagsOf(me))
+      })
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
+
   // A new card is on screen: start its clock and give it the focus for the keyboard.
   useEffect(() => {
     if (phase !== 'cards') return
@@ -135,6 +156,8 @@ export default function Session() {
   const reveal = useCallback(() => {
     const slug = cards[index]?.item?.slug
     if (autoListen && slug) play(wordUrl(slug))
+    pendingCheck.current = null
+    setChecking(false)
     setRevealed(true)
     // The card stops being a button; keep the focus inside the screen so 1 to 4 still work.
     screenRef.current?.focus({ preventScroll: true })
@@ -159,15 +182,49 @@ export default function Session() {
     cardRef.current?.focus({ preventScroll: true }) // Space or Enter still turns the card
   }
 
-  // Enter in the field: judge the typed reading, turn the card, preselect a rating.
+  // The card turned by a tap after a hint: the first try is the answer that was given.
+  const revealCard = useCallback(() => {
+    const current = cards[index]
+    if (hint && !answer && current) setAnswer({ typed: hint.firstTyped, verdict: verdictFor(hint.firstTyped, current.item.reading) })
+    reveal()
+  }, [cards, index, hint, answer, reveal])
+
+  // Enter in the field (or Sure / Guessing): judge the typed reading, turn the card, preselect a rating.
+  // With the hint on, a first try that is not right is checked by the server first: if it names the
+  // slip, the card stays on its front for a second try. If the check fails, the card turns as usual.
   const submitTyped = useCallback(
-    (typed) => {
+    async (typed, { sure = false } = {}) => {
       const current = cards[index]
-      if (!current || revealed) return
-      setAnswer({ typed, verdict: verdictFor(typed, current.item.reading) })
+      if (!current || revealed || pendingCheck.current !== null) return
+      const confident = flags.golden ? sure : undefined
+      if (flags.hint && !hint) {
+        pendingCheck.current = current.card_id
+        setChecking(true)
+        let result = null
+        try {
+          result = await checkReview(current.card_id, normalizeKana(typed) || typed)
+        } catch {
+          result = null // network or server trouble: no hint, the usual flow
+        }
+        // The card was turned (or left) while the server answered: nothing more to do here.
+        if (pendingCheck.current !== current.card_id) return
+        pendingCheck.current = null
+        setChecking(false)
+        const code = hintFrom(flags, result, false)
+        if (code) {
+          setHint({ code, firstTyped: typed })
+          const input = inputRef.current
+          if (input) {
+            input.value = ''
+            input.focus({ preventScroll: true })
+          }
+          return
+        }
+      }
+      setAnswer({ typed, verdict: verdictFor(typed, current.item.reading), confident, firstTyped: hint?.firstTyped })
       reveal()
     },
-    [cards, index, revealed, reveal],
+    [cards, index, revealed, reveal, flags, hint],
   )
 
   const advance = useCallback(
@@ -179,6 +236,9 @@ export default function Session() {
       setPeek(false)
       setTyping(typingDefault)
       setAnswer(null)
+      setHint(null)
+      pendingCheck.current = null
+      setChecking(false)
       setBusy(false)
       if (from + 1 >= cards.length) setPhase('end')
       else setIndex(from + 1)
@@ -203,7 +263,13 @@ export default function Session() {
       }
       const durationMs = firstDuration.current
       try {
-        const result = await review(card.card_id, rating, durationMs, answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined)
+        const result = await review(
+          card.card_id,
+          rating,
+          durationMs,
+          answer?.typed ? normalizeKana(answer.typed) || answer.typed : undefined,
+          reviewExtras(answer),
+        )
         setBanner('')
         announceUnlocked(result?.unlocked)
         setMood(rating === 1 ? 'again' : rating >= 3 ? 'good' : null)
@@ -244,7 +310,7 @@ export default function Session() {
     }
   }
 
-  const preselected = revealed ? preselectFor(answer?.verdict) : null
+  const preselected = revealed ? preselectAfterHint(answer?.verdict, Boolean(answer?.firstTyped)) : null
 
   const onKeyDown = (event) => {
     if (phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -268,7 +334,7 @@ export default function Session() {
       }
       if ((event.key === ' ' || event.key === 'Enter') && onCardOrScreen) {
         event.preventDefault()
-        reveal()
+        revealCard()
       }
       return
     }
@@ -334,7 +400,7 @@ export default function Session() {
             ref={cardRef}
             card={card}
             revealed={revealed}
-            onReveal={reveal}
+            onReveal={revealCard}
             stamped={stamped}
             peek={peek}
             onPeek={peekReading}
@@ -343,6 +409,10 @@ export default function Session() {
             onTyped={submitTyped}
             inputRef={inputRef}
             answer={answer}
+            askSure={flags.golden}
+            hintCode={hint?.code ?? null}
+            checking={checking}
+            keyboard={typingDefault}
           />
           {revealed && (
             <div className="session__ratings" role="group" aria-label={t('session.howDidItGo')}>
