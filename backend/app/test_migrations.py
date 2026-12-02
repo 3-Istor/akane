@@ -191,3 +191,26 @@ def test_labo_migration_is_additive_and_downgrades(tmp_path, monkeypatch):
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_jlpt_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0009")
+    upgrade_to(db_path, monkeypatch, "0012")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO jlpt_attempts (id, user_id, seed, avoid, started_at) "
+                  "VALUES (1, 1, 7, '[]', '2026-12-02')")
+        c.execute("INSERT INTO jlpt_responses (user_id, attempt_id, mode, item_id, level, section, b, choice, "
+                  "correct, created_at) VALUES (1, 1, 'test', 'n5-kr-01', 'N5', 'vocab', -2.3, 0, 1, '2026-12-02')")
+        assert c.execute("SELECT count(*) FROM jlpt_responses").fetchone() == (1,)
+
+    downgrade_to(db_path, monkeypatch, "0009")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        assert not tables & {"jlpt_attempts", "jlpt_responses"}
+        assert c.execute("SELECT count(*) FROM users").fetchone() == (1,)
+
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

@@ -191,3 +191,45 @@ class Event(Base):
     feature: Mapped[str | None] = mapped_column(String(40), default=None)
     props: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class JlptAttempt(Base):
+    """One adaptive JLPT test. The items come from the bank files (app/content/jlpt.py)."""
+
+    __tablename__ = "jlpt_attempts"
+    __table_args__ = (Index("ix_jlpt_attempts_user_id_started_at", "user_id", "started_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    seed: Mapped[int] = mapped_column(Integer)
+    # Items of the previous test, avoided while others remain.
+    avoid: Mapped[list] = mapped_column(JSON, default=list)
+    pending_item: Mapped[str | None] = mapped_column(String(40), default=None)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    theta: Mapped[float | None] = mapped_column(default=None)
+    se: Mapped[float | None] = mapped_column(default=None)
+    # The estimate as shown: overall and per section (services/jlpt_cat.summarize).
+    result: Mapped[dict | None] = mapped_column(JSON, default=None)
+
+
+class JlptResponse(Base):
+    """One answer to a bank item, in a test (attempt_id) or a drill (attempt_id empty)."""
+
+    __tablename__ = "jlpt_responses"
+    __table_args__ = (
+        Index("ix_jlpt_responses_user_id_created_at", "user_id", "created_at"),
+        Index("ix_jlpt_responses_attempt_id", "attempt_id"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    attempt_id: Mapped[int | None] = mapped_column(ForeignKey("jlpt_attempts.id"), default=None)
+    mode: Mapped[str] = mapped_column(String(8))  # "test" or "drill"
+    item_id: Mapped[str] = mapped_column(String(40))
+    level: Mapped[str] = mapped_column(String(2))
+    section: Mapped[str] = mapped_column(String(8))
+    b: Mapped[float]
+    choice: Mapped[int | None] = mapped_column(Integer, default=None)  # None: "I don't know"
+    correct: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

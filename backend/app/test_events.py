@@ -119,7 +119,7 @@ def test_purge_runs_at_most_once_an_hour(client, db):
 def test_me_has_default_flags_and_is_admin(client, db):
     sign_in(client, "u1")
     body = client.get("/api/me").json()
-    assert body["flags"] == {"golden": True, "hint": True}
+    assert body["flags"] == {"golden": True, "hint": True, "jlpt": True}
     assert body["is_admin"] is True  # id 1
 
     sign_in(client, "u2")
@@ -130,12 +130,12 @@ def test_patch_flags_merges(client, db):
     sign_in(client, "u1")
 
     r = client.patch("/api/me/settings", json={"flags": {"golden": False}})
-    assert r.json()["flags"] == {"golden": False, "hint": True}
+    assert r.json()["flags"] == {"golden": False, "hint": True, "jlpt": True}
     r = client.patch("/api/me/settings", json={"flags": {"hint": False}})
-    assert r.json()["flags"] == {"golden": False, "hint": False}
+    assert r.json()["flags"] == {"golden": False, "hint": False, "jlpt": True}
     r = client.patch("/api/me/settings", json={"new_per_day": 4})
-    assert r.json()["flags"] == {"golden": False, "hint": False}
-    assert client.get("/api/me").json()["flags"] == {"golden": False, "hint": False}
+    assert r.json()["flags"] == {"golden": False, "hint": False, "jlpt": True}
+    assert client.get("/api/me").json()["flags"] == {"golden": False, "hint": False, "jlpt": True}
     assert db.get(User, 1).flags == {"golden": False, "hint": False}
 
 
