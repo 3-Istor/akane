@@ -60,6 +60,16 @@ describe('the band', () => {
     expect(plusMinusLevels(0.8)).toBe(1)
     expect(plusMinusLevels(1.5)).toBe(2)
   })
+
+  it("draws the server's posterior range when the estimate has it", () => {
+    // An asymmetric range (few answers): the band follows lo and hi, not theta +- 1.645 se.
+    const est = { theta: -1, se: 0.5, lo: -1.4, hi: 0.6 }
+    const r = bandRange(est)
+    expect(r.from).toBe(bandPercent(-1.4))
+    expect(r.to).toBe(bandPercent(0.6))
+    expect(plusMinusLevels(est)).toBe(0.5) // (0.6 + 1.4) / 2 / 1.35 = 0.74 -> ½
+    expect(plusMinusLevels({ theta: 0, se: 0.8 })).toBe(plusMinusLevels(0.8))
+  })
 })
 
 describe('pathStatus', () => {

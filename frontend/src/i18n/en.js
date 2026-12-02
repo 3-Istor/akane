@@ -577,7 +577,8 @@ export default {
   'jlpt.noneText': 'A short adaptive test: each question is picked near your level, from N5 to N3. Allow about fifteen minutes.',
   'jlpt.range': 'Likely range: {low} to {high}',
   'jlpt.rangeOne': 'Likely range: {low}',
-  'jlpt.plusMinus': 'estimate ± {n} level',
+  'jlpt.plusMinus_one': 'estimate ± {levels} level',
+  'jlpt.plusMinus_other': 'estimate ± {levels} levels',
   'jlpt.half': '½',
   'jlpt.questions_one': 'from {n} question',
   'jlpt.questions_other': 'from {n} questions',
@@ -650,6 +651,7 @@ export default {
   'jlpt.ask.grammar_form': 'What goes in the brackets?',
   'jlpt.ask.sentence_order': 'Put the four pieces in order. Which one goes on the star ★?',
   'jlpt.ask.reading_short': 'Read the text, then answer the question.',
+  'jlpt.blank': 'a blank',
   'jlpt.optionsLabel': 'The four possible answers',
   // Drills
   'jlpt.drill.title': 'Training: {section}',

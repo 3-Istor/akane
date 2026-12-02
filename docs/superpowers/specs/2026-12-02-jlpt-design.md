@@ -52,7 +52,9 @@ montrées à la fin, item par item.
 **Résultat honnête.** Seuil d'un niveau L = sa difficulté de départ (50 % de réussite attendue sur les items de L).
 Pour N5, N4 et N3 : probabilité a posteriori d'être au-dessus du seuil. 95 % ou plus : « solide » ; 5 % ou moins :
 « pas encore » ; entre les deux : « en cours ». Ces seuils correspondent aux bords de la fourchette à 90 % : les mots ne contredisent jamais la fourchette (un premier essai à 80 % disait « N4 solide » avec une fourchette « de N5 à N4 »). Résumé : « N5 solide, N4 en cours ». Fourchette : niveau atteint aux
-deux bouts de l'intervalle à 90 % (« entre N5 et N4 »). Par section : même calcul sur les seules réponses de la
+deux bouts de l'intervalle à 90 % (« entre N5 et N4 »), lus sur l'a posteriori lui-même (quantiles 5 % et 95 %,
+`lo` et `hi`) et non θ ± 1,645 ES : avec peu de réponses l'a posteriori n'est pas symétrique, et l'approximation
+contredisait les mots dans environ 4 % des cas simulés. Par section : même calcul sur les seules réponses de la
 section, montré seulement à partir de 4 réponses. N2 : jamais estimé (la banque s'arrête à N3, « au-delà de ce que le
 test mesure »). Jamais de score sur 180, jamais « tu aurais réussi ». L'écran dit ce que le test ne mesure pas.
 
@@ -77,7 +79,8 @@ essais d'un autre (404).
 
 **API.** `GET /api/jlpt` (aperçu), `POST /api/jlpt/tests` (commencer ou reprendre), `GET /api/jlpt/tests/{id}`,
 `POST /api/jlpt/tests/{id}/answer`, `GET /api/jlpt/drill?section=`, `POST /api/jlpt/drill/answer`,
-`POST /api/jlpt/drill/add-word`. Les items envoyés au navigateur n'ont pas la bonne réponse.
+`POST /api/jlpt/drill/add-word`. Les items envoyés au navigateur n'ont pas la bonne réponse. La question qu'un test attend n'est ni proposée ni corrigée
+en entraînement (409) : la correction d'entraînement donnerait la réponse.
 
 **Sessions en France.** Données de la recherche (1.4), affichées comme telles avec « à vérifier sur le site officiel
 (jlpt.jp) et celui de l'Inalco » : décembre 2026 (dimanche 6 décembre, Arcueil, passée) ; juillet 2027 à l'Inalco,

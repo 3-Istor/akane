@@ -578,7 +578,8 @@ export default {
   'jlpt.noneText': 'Un test court et adaptatif : chaque question est choisie près de ton niveau, de N5 à N3. Compte une quinzaine de minutes.',
   'jlpt.range': 'Fourchette probable : de {low} à {high}',
   'jlpt.rangeOne': 'Fourchette probable : {low}',
-  'jlpt.plusMinus': 'estimation ± {n} niveau',
+  'jlpt.plusMinus_one': 'estimation ± {levels} niveau',
+  'jlpt.plusMinus_other': 'estimation ± {levels} niveaux',
   'jlpt.half': '½',
   'jlpt.questions_one': 'sur {n} question',
   'jlpt.questions_other': 'sur {n} questions',
@@ -651,6 +652,7 @@ export default {
   'jlpt.ask.grammar_form': "Qu'est-ce qui va entre les parenthèses ?",
   'jlpt.ask.sentence_order': "Remets les quatre morceaux dans l'ordre. Lequel va sur l'étoile ★ ?",
   'jlpt.ask.reading_short': 'Lis le texte, puis réponds à la question.',
+  'jlpt.blank': 'un blanc',
   'jlpt.optionsLabel': 'Les quatre réponses possibles',
   // Drills
   'jlpt.drill.title': 'Entraînement : {section}',

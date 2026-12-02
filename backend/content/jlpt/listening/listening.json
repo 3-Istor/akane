@@ -128,7 +128,7 @@
     "type": "key_points",
     "script": [
       "きょうは かようびです。",
-      "スーパーの にくと さかなは、きょう だけ はんがくです。",
+      "スーパーの にくと さかなは、きょう だけ やすいです。",
       "やさいは あしたから やすく なります。"
     ],
     "question": "きょう やすい ものは なんですか。",
@@ -147,8 +147,8 @@
         "t": "ぜんぶ"
       }
     ],
-    "explanation_fr": "Aujourd'hui seulement, viande et poisson à moitié prix. Les légumes, c'est demain.",
-    "explanation_en": "Today only, meat and fish are half price. Vegetables are tomorrow."
+    "explanation_fr": "Aujourd'hui seulement, viande et poisson sont moins chers. Les légumes, c'est demain.",
+    "explanation_en": "Today only, meat and fish are cheaper. Vegetables are tomorrow."
   },
   {
     "id": "n4-li-01",
@@ -239,7 +239,7 @@
         "t": "小説"
       },
       {
-        "t": "6冊目の 本だけ"
+        "t": "新しい 本"
       }
     ],
     "explanation_fr": "辞書と 雑誌は 借りられません : dictionnaires et revues restent sur place.",

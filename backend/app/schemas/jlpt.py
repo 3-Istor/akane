@@ -28,6 +28,9 @@ class LevelStatus(BaseModel):
 class Estimate(BaseModel):
     theta: float
     se: float
+    # Ends of the 90 % posterior range in logits (absent from results stored before they existed).
+    lo: float | None = None
+    hi: float | None = None
     n: int
     reached: str
     low: str

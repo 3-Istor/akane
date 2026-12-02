@@ -24,21 +24,32 @@ export function bandPercent(theta) {
 
 export const cutPercent = (level) => bandPercent(CUTS[level])
 
+// Ends of the 90 % interval in logits: the server's posterior range (lo, hi) when the estimate has it,
+// else theta +- 1.645 se (results stored before lo and hi existed).
+function ends(estimate) {
+  if (typeof estimate.lo === 'number' && typeof estimate.hi === 'number') return [estimate.lo, estimate.hi]
+  const se = Math.max(0, Number(estimate.se) || 0)
+  return [estimate.theta - Z90 * se, estimate.theta + Z90 * se]
+}
+
 // The 90 % interval of an estimate, as % of the band: {from, to, at}.
 export function bandRange(estimate) {
   if (!estimate || typeof estimate.theta !== 'number') return null
-  const se = Math.max(0, Number(estimate.se) || 0)
-  return {
-    from: bandPercent(estimate.theta - Z90 * se),
-    to: bandPercent(estimate.theta + Z90 * se),
-    at: bandPercent(estimate.theta),
-  }
+  const [lo, hi] = ends(estimate)
+  return { from: bandPercent(lo), to: bandPercent(hi), at: bandPercent(estimate.theta) }
 }
 
 // Half-width of the 90 % interval in levels, by halves, at least a half: 0.5, 1, 1.5...
-export function plusMinusLevels(se) {
-  const raw = (Z90 * Math.max(0, Number(se) || 0)) / LEVEL_GAP
-  return Math.max(0.5, Math.round(raw * 2) / 2)
+// Takes an estimate ({theta, se, lo?, hi?}) or, as before, a standard error.
+export function plusMinusLevels(estimateOrSe) {
+  let half
+  if (estimateOrSe && typeof estimateOrSe === 'object') {
+    const [lo, hi] = ends(estimateOrSe)
+    half = Math.max(0, hi - lo) / 2
+  } else {
+    half = Z90 * Math.max(0, Number(estimateOrSe) || 0)
+  }
+  return Math.max(0.5, Math.round((half / LEVEL_GAP) * 2) / 2)
 }
 
 // "N5 solide, N4 en cours": the measured levels worth naming, in order. A level "not yet" is named only

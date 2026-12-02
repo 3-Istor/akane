@@ -171,14 +171,21 @@ def test_drill_target_aims_at_about_seventy_percent():
 
 
 def test_the_status_words_never_contradict_the_range():
-    rng = random.Random(3)
-    bs = [-2.5 + 0.2 * i for i in range(20)]
-    for _ in range(60):
-        pairs = [(b, rng.random() < cat.p_correct(rng.uniform(-3, 1.5), b)) for b in rng.sample(bs, 12)]
+    # Seed 1 and up to 30 answers: with theta +- 1.645 se, about 4 % of these cases said
+    # "N4 solide" next to a range "de N5 à ...". The range now comes from the posterior.
+    rng = random.Random(1)
+    order = cat.BANDS
+    for _ in range(400):
+        n = rng.choice([4, 5, 8, 12, 25, 30])
+        true = rng.uniform(-4, 3)
+        pairs = [(b, rng.random() < cat.p_correct(true, b)) for b in (rng.uniform(-2.8, 1.4) for _ in range(n))]
         s = cat.summarize(pairs)
-        order = cat.BANDS
+        assert s["lo"] <= s["theta"] <= s["hi"]
         for level, info in s["levels"].items():
+            low, at, high = order.index(s["low"]), order.index(level), order.index(s["high"])
             if info["status"] == "solid":
-                assert order.index(s["low"]) >= order.index(level), (s, level)
-            if info["status"] == "not_yet":
-                assert order.index(s["high"]) < order.index(level), (s, level)
+                assert low >= at, (s, level)
+            elif info["status"] == "not_yet":
+                assert high < at, (s, level)
+            else:
+                assert low < at <= high, (s, level)

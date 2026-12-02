@@ -237,7 +237,14 @@ def drill(db: Session, user: User, section: str | None, now: datetime) -> dict:
             )
         )
     )
-    pool = [i for i in bank() if i.section == section]
+    waiting = set(
+        db.scalars(
+            select(JlptAttempt.pending_item).where(
+                JlptAttempt.user_id == user.id, JlptAttempt.finished_at.is_(None)
+            )
+        )
+    )
+    pool = [i for i in bank() if i.section == section and i.id not in waiting]
     fresh = [i for i in pool if i.id not in recent]
     rng = random.Random()
     # Closest to the target first, a little shuffled so that two drills differ.
@@ -268,6 +275,16 @@ def drill_answer(db: Session, user: User, item_id: str, choice: int | None, now:
     item = bank_by_id().get(item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Unknown item")
+    # A drill answer reveals the key: never for the question a test of this learner is waiting on.
+    pending = db.scalar(
+        select(JlptAttempt.id).where(
+            JlptAttempt.user_id == user.id,
+            JlptAttempt.finished_at.is_(None),
+            JlptAttempt.pending_item == item.id,
+        )
+    )
+    if pending is not None:
+        raise HTTPException(status_code=409, detail="This question is waiting in your test")
     correct = choice == item.answer
     db.add(
         JlptResponse(

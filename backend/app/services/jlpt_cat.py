@@ -29,7 +29,6 @@ BANDS = ("pre_n5", "N5", "N4", "N3")
 # "not yet" when it is all below; otherwise "in progress". So the words never contradict the range.
 SOLID_P = 0.95
 NOT_YET_P = 0.05
-Z90 = 1.645
 DRILL_SUCCESS = 0.7
 
 
@@ -86,22 +85,46 @@ def status_of(p: float) -> str:
     return "in_progress"
 
 
+def _range90(post) -> tuple[float, float]:
+    """Ends of the central 90 % posterior interval, read on the grid.
+    low: first point with more than 5 % of the mass at or below it; high: first point with
+    at least 95 %. So P(theta >= cut) >= 95 % exactly when low >= cut, and <= 5 % exactly
+    when high < cut: the status words and the range come from the same posterior."""
+    cum, low, high = 0.0, None, GRID[-1]
+    for t, w in zip(GRID, post):
+        cum += w
+        if low is None and cum > NOT_YET_P:
+            low = t
+        if cum >= SOLID_P:
+            high = t
+            break
+    return (GRID[0] if low is None else low), high
+
+
 def summarize(pairs) -> dict:
     """Estimate with its uncertainty: never one precise score."""
     pairs = list(pairs)
-    theta, se = eap(pairs)
+    post = _posterior(pairs)
+    theta = sum(t * w for t, w in zip(GRID, post))
+    se = math.sqrt(sum((t - theta) ** 2 * w for t, w in zip(GRID, post)))
+    lo, hi = _range90(post)
+    above = lambda cut: sum(w for t, w in zip(GRID, post) if t >= cut)  # noqa: E731
     levels = {}
     for name, cut in CUTS.items():
-        p = prob_above(pairs, cut)
+        p = above(cut)
         levels[name] = {"p": round(p, 3), "status": status_of(p)}
     return {
         "theta": round(theta, 3),
         "se": round(se, 3),
+        "lo": round(lo, 3),
+        "hi": round(hi, 3),
         "n": len(pairs),
         "reached": reached(theta),
-        "low": reached(theta - Z90 * se),
-        "high": reached(theta + Z90 * se),
-        "beyond": prob_above(pairs, CEILING) >= 0.5,
+        # The 90 % range from the posterior itself (not theta +- 1.645 se, which is not always
+        # symmetric with few answers and could then disagree with the status words).
+        "low": reached(lo),
+        "high": reached(hi),
+        "beyond": above(CEILING) >= 0.5,
         "levels": levels,
     }
 

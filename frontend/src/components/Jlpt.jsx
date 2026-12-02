@@ -92,11 +92,12 @@ function RangeLine({ estimate }) {
   const t = useT()
   const low = levelName(t, estimate.low)
   const high = levelName(t, estimate.high)
+  const pm = plusMinusLevels(estimate)
   return (
     <p className="jlpt-estimate__range">
       {estimate.low === estimate.high ? t('jlpt.rangeOne', { low }) : t('jlpt.range', { low, high })}
       {' · '}
-      {t('jlpt.plusMinus', { n: formatHalves(plusMinusLevels(estimate.se)) })}
+      {t('jlpt.plusMinus', { n: pm, levels: formatHalves(pm) })}
       {' · '}
       {t('jlpt.questions', { n: estimate.n })}
     </p>
@@ -149,11 +150,12 @@ export function JlptEstimate({ result, finishedAt, titleId }) {
 }
 
 function Stem({ item }) {
+  const t = useT()
   return (
     <p className="jq__stem" lang="ja">
       {stemParts(item.stem, item.target).map((part, i) => {
         if (part.kind === 'target') return <u key={i} className="jq__target">{part.text}</u>
-        if (part.kind === 'blank') return <span key={i} className="jq__blank" aria-label="＿" />
+        if (part.kind === 'blank') return <span key={i} className="jq__blank" role="img" aria-label={t('jlpt.blank')} />
         if (part.kind === 'star') return <span key={i} className="jq__blank jq__blank--star">★</span>
         if (part.kind === 'gap') return <span key={i} className="jq__gap">（　　）</span>
         return <span key={i}>{part.text}</span>

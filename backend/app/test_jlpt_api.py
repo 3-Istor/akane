@@ -247,6 +247,27 @@ def test_a_drill_answer_is_corrected_and_explained(client, db):
     assert client.post("/api/jlpt/drill/answer", json={"item_id": "nope", "choice": 0}).status_code == 404
 
 
+def test_a_drill_never_reveals_the_answer_to_the_test_question_waiting(client, db):
+    sign_in(client, "u1")
+    data = client.post("/api/jlpt/tests").json()
+    pending = data["item"]["id"]
+    r = client.post("/api/jlpt/drill/answer", json={"item_id": pending, "choice": 0})
+    assert r.status_code == 409
+    assert "answer" not in r.json()
+    assert db.query(JlptResponse).count() == 0
+    # Nor is it offered in a drill while it waits.
+    section = bank_by_id()[pending].section
+    for _ in range(5):
+        assert pending not in [i["id"] for i in client.get(f"/api/jlpt/drill?section={section}").json()["items"]]
+    # Another learner's waiting question is not this learner's: their drill works.
+    sign_in(client, "u2")
+    assert client.post("/api/jlpt/drill/answer", json={"item_id": pending, "choice": 0}).status_code == 200
+    # Once answered in the test, the item can be drilled.
+    sign_in(client, "u1")
+    client.post(f"/api/jlpt/tests/{data['id']}/answer", json={"item_id": pending, "choice": None})
+    assert client.post("/api/jlpt/drill/answer", json={"item_id": pending, "choice": 0}).status_code == 200
+
+
 def test_drills_do_not_change_the_estimate(client):
     sign_in(client, "u1")
     run_test(client)
