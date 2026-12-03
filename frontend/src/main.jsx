@@ -5,6 +5,9 @@ import './theme/tokens.css'
 import './theme/base.css'
 import './theme/choice.css'
 import App from './App.jsx'
+import { enableWebFonts } from './lib/webfonts.js'
+
+enableWebFonts()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
