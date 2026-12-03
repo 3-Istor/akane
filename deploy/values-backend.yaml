@@ -3,21 +3,21 @@ replicaCount: 1
 image:
   repository: ghcr.io/3-istor/akane/backend
   # Built by the repo's first CI run; Image Updater then writes released versions.
-  tag: "0.7.0"
+  tag: "0.8.0"
 service:
   enabled: true
   type: ClusterIP
   ports:
-    - name: http
-      port: 8000
-      targetPort: 8000
+  - name: http
+    port: 8000
+    targetPort: 8000
 project_name: "akane"
 app_name: "akane"
 secrets:
   enabled: true
   vaultRole: "akane-akane-role"
 imagePullSecrets:
-  - name: app-registry
+- name: app-registry
 ingress:
   enabled: false
 auth:
@@ -91,14 +91,14 @@ offhours:
 mcp:
   enabled: true
   tools:
-    - list_learners
-    - get_learner_digest
-    - save_plan
+  - list_learners
+  - get_learner_digest
+  - save_plan
 # Who sees the usage dashboard in the Labo (users.id, comma-separated). Not a secret.
 env:
-  - name: ADMIN_USER_IDS
-    value: '1'
-  - name: MCP_ENABLED
-    value: "true"
-  - name: MCP_WRITE_AZP
-    value: agent-akane-akane-nuit
+- name: ADMIN_USER_IDS
+  value: '1'
+- name: MCP_ENABLED
+  value: "true"
+- name: MCP_WRITE_AZP
+  value: agent-akane-akane-nuit
