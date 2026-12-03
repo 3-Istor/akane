@@ -5,6 +5,12 @@ server {
     # Resolved per request so nginx starts before the backend exists; ignores DNS search domains.
     resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
 
+    # Compressed on the way out: the handwriting patterns chunk is 2.2 MB raw, 0.75 MB gzipped.
+    gzip on;
+    gzip_min_length 1024;
+    gzip_vary on;
+    gzip_types text/css application/javascript text/javascript application/json image/svg+xml;
+
     location /api/ {
         set $backend ${BACKEND_HOST};
         proxy_pass $backend;

@@ -39,10 +39,16 @@ KanjiVG.
 - Chargé à la demande : les écrans d'écriture sont un chunk à part et `patterns.json` un autre, importé à la
   première case. Ni la session ni les histoires ne le portent.
 - Crédit visible sur chaque écran d'écriture et sur la fiche du Labo.
+- Servi compressé (gzip dans `nginx.conf.template` : 2,2 Mo deviennent 0,75 Mo) et gardé en cache un an (noms
+  hachés sous `/assets/`). La licence complète est remise en tête des chunks construits (`frontend/vite.notices.js`).
+- Pas de web worker : sur un ordinateur, lire une case prend 1 à 20 ms (médiane 4 ms, 駅 le plus long) ; un
+  téléphone est plusieurs fois plus lent, mais une case est lue seule, après la pause. « Vérifier » ne relit pas
+  une case déjà lue (les candidats sont gardés par tracé), pour ne pas bloquer l'écran sur une phrase de 12 cases.
 
 Limites connues : pas de petits kana ni de ー dans les modèles (un petit っ est reconnu comme つ, ー comme 一) ; 4
 kanji d'Akane ne sont pas dans les modèles (碗, 鎧, 兜, 輿) : leur case dit « je ne sais pas lire celui-là » et
-ne compte pas.
+ne compte pas. Après « Vérifier », ils sont listés avec un lien vers leur page (ordre des traits et tracé) pour
+comparer à l'œil.
 
 ## Juger une case
 
@@ -57,7 +63,8 @@ ou rouge doux avec ce que l'outil a lu. Le caractère attendu n'apparaît qu'à 
 Une rangée de cases (carrés de genkō yōshi, papier, encre, vermillon), une par caractère à écrire (kana et
 kanji) ; la ponctuation est déjà imprimée. Chaque case est un canvas à événements de pointeur (stylet, doigt,
 souris), `touch-action: none`. Rejet de la paume comme le tracé des kanji : tant qu'un stylet est posé ou
-survole (et une seconde après), un toucher est ignoré, sur toutes les cases. Après une courte pause (1,2 s)
+survole (et une seconde après), un toucher est ignoré, sur toutes les cases, et un toucher qui glisse entre les
+cases ne fait pas défiler la page pendant un trait. Après une courte pause (1,2 s)
 sans nouveau trait, la case est reconnue et la suivante devient active ; toucher une case la rend active.
 Boutons : annuler le dernier trait, effacer la case. Au clavier : un champ « taper en kana » (WanaKana, ou le
 clavier japonais du système) remplace le pavé ; ce qui est tapé n'est jamais compté comme une faute d'écriture.

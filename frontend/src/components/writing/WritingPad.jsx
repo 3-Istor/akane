@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
 import { pointerDown } from '../../lib/kanji.js'
-import { AUTO_ADVANCE_MS, boxesFor, firstBox, formsOf, judge, loadRecognizer, nextBox, nextResult } from '../../lib/writing.js'
+import { AUTO_ADVANCE_MS, boxesFor, firstBox, formsOf, holdScroll, judge, loadRecognizer, nextBox, nextResult } from '../../lib/writing.js'
 
 const UNIT = 100 // strokes are kept in box units (0..100), whatever size the box is drawn at
 const INK = '#1b1b1f'
@@ -131,6 +131,8 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
   const timer = useRef(null)
   const pending = useRef(null) // index of the box waiting to be read
   const missed = useRef(new Set()) // keys once red, for the record
+  // Candidates per strokes array (a new array each time the ink changes): "Vérifier" never reads a box twice.
+  const readings = useRef(new WeakMap())
   const inkRef = useRef(ink)
   inkRef.current = ink
   const [size, setSize] = useState(76)
@@ -175,6 +177,18 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
+  // No scroll while writing: a palm or a second finger landing between the squares (where the page may pan)
+  // while a stroke is drawn, or just after the pen, does not move the page under the pen.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return undefined
+    const hold = (event) => {
+      if (event.cancelable && holdScroll({ drawing: drawing.current, penAt: penAt.current }, event.timeStamp)) event.preventDefault()
+    }
+    el.addEventListener('touchmove', hold, { passive: false })
+    return () => el.removeEventListener('touchmove', hold)
+  }, [])
+
   const readBox = useCallback(
     (index, strokesNow) => {
       const box = boxes[index]
@@ -184,7 +198,12 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
         setResults((r) => ({ ...r, [box.key]: undefined }))
         return null
       }
-      const verdict = judge(box.char, rec.read(strokes, UNIT), rec.known)
+      let candidates = readings.current.get(strokes)
+      if (!candidates) {
+        candidates = rec.read(strokes, UNIT)
+        readings.current.set(strokes, candidates)
+      }
+      const verdict = judge(box.char, candidates, rec.known)
       if (verdict.status === 'miss') missed.current.add(box.key)
       const result = nextResult({ missed: missed.current.has(box.key) }, verdict)
       setResults((r) => ({ ...r, [box.key]: result }))

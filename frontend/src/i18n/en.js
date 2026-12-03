@@ -1163,6 +1163,7 @@ export default {
   "writing.result.firstTry": "Read at the first try: {ok} of {n}.",
   "writing.result.nothing": "Akane could not read anything this time.",
   "writing.result.seeKanji": "See the strokes again:",
+  "writing.result.unread": "Akane cannot read these kanji yet: they do not count. Compare your shape with the stroke order:",
   "writing.again": "Start again",
   "writing.check": "Check",
   "writing.bigBoxes": "Bigger squares",

@@ -2,6 +2,7 @@
 // (docs/superpowers/specs/2026-12-03-ecrire-design.md). The recogniser itself is KanjiCanvas
 // (src/vendor/kanjicanvas), loaded on demand by loadRecognizer.
 import { toHiragana } from 'wanakana'
+import { PALM_MS } from './kanji.js'
 
 // A pause this long after the last stroke: the box is read and the next one becomes active.
 export const AUTO_ADVANCE_MS = 1200
@@ -86,6 +87,12 @@ export function forRecognizer(strokes, size) {
   return strokes
     .filter((s) => s.length > 0)
     .map((s) => spread(s.map(([x, y]) => [x * k, y * k])))
+}
+
+// Should a touch that moves on the pad (outside a square) be kept from scrolling the page? While a stroke is
+// drawn, and for as long as a touch would be taken for a palm after the pen (PALM_MS, as the tracing pad).
+export function holdScroll({ drawing, penAt }, now) {
+  return Boolean(drawing) || now - (penAt ?? -Infinity) < PALM_MS
 }
 
 // ---------------------------------------------------------------- targets

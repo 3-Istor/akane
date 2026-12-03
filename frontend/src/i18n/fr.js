@@ -1164,6 +1164,7 @@ export default {
   "writing.result.firstTry": "Reconnus du premier coup : {ok} sur {n}.",
   "writing.result.nothing": "Akane n'a rien pu lire cette fois.",
   "writing.result.seeKanji": "Revoir le tracé :",
+  "writing.result.unread": "Akane ne sait pas encore lire ces kanji : ils ne comptent pas. Compare ta forme avec le tracé :",
   "writing.again": "Recommencer",
   "writing.check": "Vérifier",
   "writing.bigBoxes": "Cases plus grandes",

@@ -15,4 +15,10 @@ Handwriting recognition for "Écrire pour de vrai" (`docs/superpowers/specs/2026
   the author (paper: "The Stroke Correspondence Problem, Revisited", in the repository); they do not come
   from KanjiVG.
 
+- The kana drawings are the author's (jTegaki files of the same MIT repository), not Akane's: only the conversion
+  is ours. Rerun on commit `a9214105`, the tool gives `patterns.json` byte for byte. No small kana or ー pattern
+  was added (they are folded, `frontend/src/lib/writing.js`).
+- The minifier drops comments: `frontend/vite.notices.js` puts `LICENSE.TXT` back at the top of the built chunks
+  that hold these files.
+
 Never edit these files by hand: rerun the tool.

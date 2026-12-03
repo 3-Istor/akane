@@ -380,3 +380,16 @@
     transition: none;
   }
 }
+
+/* The kanji buttons of a result are links (to the kanji page): centred like the buttons, never underlined. */
+.writing-result a.kanji-buttons__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Once checked, the ink tools go (`hidden`, which the flex display above would otherwise override). */
+.wpad__tools[hidden] {
+  display: none;
+}

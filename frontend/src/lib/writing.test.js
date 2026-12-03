@@ -192,3 +192,39 @@ describe('results', () => {
     ])
   })
 })
+
+describe('review fixes', () => {
+  it('keeps the page from scrolling while a stroke is drawn and just after the pen', async () => {
+    const { holdScroll } = await import('./writing.js')
+    expect(holdScroll({ drawing: { id: 1 }, penAt: -Infinity }, 5000)).toBe(true)
+    expect(holdScroll({ drawing: null, penAt: 4500 }, 5000)).toBe(true)
+    expect(holdScroll({ drawing: null, penAt: 1000 }, 5000)).toBe(false)
+    expect(holdScroll({ drawing: null, penAt: null }, 5000)).toBe(false)
+  })
+
+  it('says an unreadable kanji is unknown, never a miss, so it is left out of the record', () => {
+    for (const c of '碗鎧兜輿') {
+      expect(known.has(c), c).toBe(false)
+      expect(judge(c, ['石', '木'], known).status).toBe('unknown')
+    }
+    const boxes = [{ char: '茶', write: true }, { char: '碗', write: true }]
+    expect(attemptChars(boxes, [{ status: 'ok' }, { status: 'unknown', guess: '石' }])).toEqual([{ char: '茶', ok: true }])
+  })
+
+  it('puts the KanjiCanvas notice, with its link, on the built chunks of the recogniser', async () => {
+    const { default: plugin, noticeComment } = await import('../../vite.notices.js')
+    const { readFileSync } = await import('node:fs')
+    const licence = readFileSync(new URL('../vendor/kanjicanvas/LICENSE.TXT', import.meta.url), 'utf8')
+    const note = noticeComment(licence)
+    expect(note.startsWith('/*!')).toBe(true)
+    expect(note).toContain('http://github.com/asdfjkl/kanjicanvas')
+    expect(note).toContain('Copyright (c) 2019 Dominik Klein')
+    const bundle = {
+      a: { type: 'chunk', moduleIds: ['/app/src/vendor/kanjicanvas/recognize.js'], code: 'x()' },
+      b: { type: 'chunk', moduleIds: ['/app/src/main.jsx'], code: 'y()' },
+    }
+    plugin().generateBundle({}, bundle)
+    expect(bundle.a.code).toBe(`${note}x()`)
+    expect(bundle.b.code).toBe('y()')
+  })
+})

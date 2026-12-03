@@ -122,7 +122,9 @@ function Exercise({ target, exercise, onNext, nextLabel, children }) {
     const chars = attemptChars(boxes, results)
     const ok = chars.filter((c) => c.ok).length
     const missedKanji = [...new Set(chars.filter((c) => !c.ok && isKanji(c.char)).map((c) => c.char))]
-    setChecked({ chars, ok, total: boxes.filter((b) => b.write).length, missedKanji })
+    // Kanji the recogniser has no pattern for (碗, 鎧, 兜, 輿): never counted, compared by eye with the tracing pad.
+    const unread = [...new Set(boxes.filter((b, i) => results[i]?.status === 'unknown').map((b) => b.char))]
+    setChecked({ chars, ok, total: boxes.filter((b) => b.write).length, missedKanji, unread })
     track('writing_done', {
       feature: 'writing',
       props: { exercise, boxes: boxes.filter((b) => b.write).length, ok, via: 'pen', ms: Date.now() - startedAt.current },
@@ -186,8 +188,18 @@ function Exercise({ target, exercise, onNext, nextLabel, children }) {
               <p>{t(checked.typed === 'ok' ? 'writing.result.typedOk' : 'writing.result.typedMiss')}</p>
             ) : checked.chars.length ? (
               <p>{t('writing.result.firstTry', { ok: checked.ok, n: checked.chars.length })}</p>
-            ) : (
+            ) : checked.unread?.length ? null : (
               <p>{t('writing.result.nothing')}</p>
+            )}
+            {checked.unread?.length > 0 && (
+              <div className="kanji-buttons writing-result__unread">
+                <span className="kanji-buttons__label">{t('writing.result.unread')}</span>
+                {checked.unread.map((c) => (
+                  <a key={c} className="kanji-buttons__btn" lang="ja" href={`#/kanji/${encodeURIComponent(c)}?from=writing`} aria-label={t('kanji.seeAria', { char: c })}>
+                    {c}
+                  </a>
+                ))}
+              </div>
             )}
             {checked.missedKanji.length > 0 && (
               <div className="kanji-buttons">

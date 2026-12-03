@@ -38,6 +38,12 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
   `patterns.json` est construit par `tools/writing/vendor_kanjicanvas.py` à partir des 2 213 modèles de kanji du dépôt
   (arrondis au dixième) et des 144 kana dessinés dans jTegaki (`hiragana/`, `katakana/`), convertis avec la
   normalisation de la reconnaissance. Les modèles ont été dessinés par l'auteur ; ils ne viennent pas de KanjiVG.
+- Les kana ne sont pas un travail à nous : les tracés jTegaki sont ceux de l'auteur, dans le même dépôt MIT ; Akane
+  n'a écrit que la conversion (`tools/writing/vendor_kanjicanvas.py`). Relancé sur le commit `a9214105`, l'outil
+  redonne `patterns.json` à l'octet près. Aucun modèle de petit kana ni de ー n'a été ajouté : ils sont jugés comme
+  leur grand kana et comme 一 (`fold` dans `frontend/src/lib/writing.js`).
+- Notice dans le code servi : le minifieur retire les commentaires, alors `frontend/vite.notices.js` remet la licence
+  complète (avec le lien) en tête des chunks `recognize-*.js` et `patterns-*.js`.
 - Attribution visible dans l'appli : sur chaque écran d'écriture (`#/ecrire`) et dans la démo du Labo.
 
 ## KANJIDIC2
