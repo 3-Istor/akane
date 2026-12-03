@@ -75,3 +75,10 @@ describe('writing routes', () => {
     expect(parsePath('#/ecrire/phrase?story=pluie&mode=french')).toEqual({ name: 'writingSentence', params: {} })
   })
 })
+
+describe('twins routes', () => {
+  it('opens the list and one group, its "+" escaped', () => {
+    expect(parsePath('#/jumeaux')).toEqual({ name: 'twins', params: {} })
+    expect(parsePath('#/jumeaux/asagohan%2Bbangohan')).toEqual({ name: 'twin', params: { key: 'asagohan+bangohan' } })
+  })
+})

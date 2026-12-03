@@ -1,12 +1,11 @@
 """écrire pour de vrai: per-character handwriting misses
 
 Revision ID: 0019
-Revises: 0016
+Revises: 0018
 Create Date: 2026-12-03
 
 Additive: a new table, which the previous release never reads.
-Chained onto 0016 for now: other batches may add 0017 and 0018; whichever merges later rechains its
-down_revision onto the last migration of main.
+Chained onto 0018 (les jumeaux), after 0017 (sound effects).
 """
 from typing import Sequence, Union
 
@@ -14,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0019"
-down_revision: Union[str, Sequence[str], None] = "0016"
+down_revision: Union[str, Sequence[str], None] = "0018"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

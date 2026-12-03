@@ -1,5 +1,22 @@
-import { describe, expect, it } from 'vitest'
-import { firstLookup, glossTab, IDLE, lookedUpWords, lookupBody, tapOutside, tapSegment } from './reader.js'
+import { describe, expect, it, vi } from 'vitest'
+import * as audio from './audio.js'
+import {
+  activateWord,
+  firstLookup,
+  glossTab,
+  IDLE,
+  lookedUpWords,
+  lookupBody,
+  sentencePlayButtons,
+  tapOutside,
+  wordClick,
+} from './reader.js'
+import { glossSentence } from './reader.js'
+
+vi.mock('./audio.js', async (original) => {
+  const real = await original()
+  return { ...real, play: vi.fn(), stop: vi.fn(), pause: vi.fn() }
+})
 
 const word = { t: '雨', r: 'あめ', g: 'pluie', s: 'ame' }
 const other = { t: '店', r: 'みせ', g: 'boutique', s: 'mise' }
@@ -7,45 +24,89 @@ const kanaOnly = { t: 'ラーメン', g: 'ramen', s: 'ramen' }
 const readingOnly = { t: '東', r: 'ひがし' }
 const plain = { t: 'は' }
 
-describe('tapSegment', () => {
-  it('shows the reading on the first tap', () => {
-    expect(tapSegment(IDLE, 3, word)).toEqual({ state: { reading: 3, gloss: -1 }, opened: 'reading' })
+describe('activateWord', () => {
+  it('opens the gloss at once, with the reading above the word', () => {
+    expect(activateWord(IDLE, 3, word)).toEqual({ state: { reading: 3, gloss: 3 }, opened: 'meaning' })
   })
 
-  it('opens the gloss on a second tap on the same word', () => {
-    const first = tapSegment(IDLE, 3, word).state
-    expect(tapSegment(first, 3, word)).toEqual({ state: { reading: 3, gloss: 3 }, opened: 'meaning' })
+  it('closes it on a second tap on the same word', () => {
+    expect(activateWord({ reading: 3, gloss: 3 }, 3, word)).toEqual({ state: IDLE, opened: null })
   })
 
-  it('closes the gloss on a third tap and keeps the reading', () => {
-    const second = { reading: 3, gloss: 3 }
-    expect(tapSegment(second, 3, word)).toEqual({ state: { reading: 3, gloss: -1 }, opened: null })
+  it('moves to another word in one tap', () => {
+    expect(activateWord({ reading: 3, gloss: 3 }, 7, other)).toEqual({ state: { reading: 7, gloss: 7 }, opened: 'meaning' })
   })
 
-  it('starts over on another word', () => {
-    const second = { reading: 3, gloss: 3 }
-    expect(tapSegment(second, 7, other)).toEqual({ state: { reading: 7, gloss: -1 }, opened: 'reading' })
-    const first = { reading: 3, gloss: -1 }
-    expect(tapSegment(first, 7, other)).toEqual({ state: { reading: 7, gloss: -1 }, opened: 'reading' })
+  it('opens the gloss of a word without reading', () => {
+    expect(activateWord(IDLE, 5, kanaOnly)).toEqual({ state: { reading: -1, gloss: 5 }, opened: 'meaning' })
   })
 
-  it('opens the gloss at once on a word without reading', () => {
-    expect(tapSegment(IDLE, 5, kanaOnly)).toEqual({ state: { reading: -1, gloss: 5 }, opened: 'meaning' })
-  })
-
-  it('only shows the reading of a word without gloss', () => {
-    const first = tapSegment(IDLE, 2, readingOnly)
+  it('only shows, then hides, the reading of a word without gloss', () => {
+    const first = activateWord(IDLE, 2, readingOnly)
     expect(first).toEqual({ state: { reading: 2, gloss: -1 }, opened: 'reading' })
-    expect(tapSegment(first.state, 2, readingOnly)).toEqual({ state: { reading: 2, gloss: -1 }, opened: null })
+    expect(activateWord(first.state, 2, readingOnly)).toEqual({ state: IDLE, opened: null })
   })
 
   it('ignores plain text', () => {
     const state = { reading: 1, gloss: -1 }
-    expect(tapSegment(state, 4, plain)).toEqual({ state, opened: null })
+    expect(activateWord(state, 4, plain)).toEqual({ state, opened: null })
   })
 
   it('hides everything on a tap outside', () => {
     expect(tapOutside()).toEqual({ reading: -1, gloss: -1 })
+  })
+})
+
+describe('wordClick', () => {
+  const event = (extra = {}) => ({ currentTarget: { id: 'word' }, stopPropagation: vi.fn(), detail: 1, ...extra })
+
+  it('opens the gloss on a tap, a click or Enter, the same way every time', () => {
+    for (const e of [event({ pointerType: 'touch' }), event(), event({ detail: 0 })]) {
+      const apply = vi.fn()
+      const click = wordClick({ current: () => IDLE, apply })
+      click(word, e, 3)
+      expect(apply).toHaveBeenCalledWith({ state: { reading: 3, gloss: 3 }, opened: 'meaning' }, { index: 3, segment: word, anchor: e.currentTarget })
+    }
+  })
+
+  it('while the story is heard: opens the gloss, never touches the audio, and keeps the tap off the text', () => {
+    audio.play.mockClear()
+    audio.stop.mockClear()
+    audio.pause.mockClear()
+    const apply = vi.fn()
+    const e = event({ pointerType: 'touch' })
+    wordClick({ current: () => IDLE, apply })(word, e, 3)
+    expect(apply.mock.calls[0][0].opened).toBe('meaning')
+    expect(e.stopPropagation).toHaveBeenCalled()
+    expect(audio.play).not.toHaveBeenCalled()
+    expect(audio.stop).not.toHaveBeenCalled()
+    expect(audio.pause).not.toHaveBeenCalled()
+  })
+
+  it('reads the open gloss at the moment of the tap', () => {
+    let state = IDLE
+    const click = wordClick({ current: () => state, apply: (r) => (state = r.state) })
+    click(word, event(), 3)
+    expect(state).toEqual({ reading: 3, gloss: 3 })
+    click(word, event(), 3)
+    expect(state).toEqual(IDLE)
+  })
+})
+
+describe('sentencePlayButtons', () => {
+  const segs = [{ t: '雨' }, { t: 'が' }, { t: '降る' }, { t: '。' }, { t: '\n' }, { t: '店' }, { t: '。' }]
+
+  it('puts one button after the last segment of each sentence, skipping a line break', () => {
+    expect(sentencePlayButtons([[0, 4, '01'], [5, 6, '02']], segs)).toEqual({ 3: 0, 6: 1 })
+  })
+
+  it('gives nothing without audio', () => {
+    expect(sentencePlayButtons(null, segs)).toEqual({})
+    expect(sentencePlayButtons([], segs)).toEqual({})
+  })
+
+  it('stays inside the text for a sentence past its end', () => {
+    expect(sentencePlayButtons([[5, 40, '02']], segs)).toEqual({ 6: 0 })
   })
 })
 
@@ -115,5 +176,21 @@ describe('glossTab', () => {
   it('leaves Tab alone without buttons or outside the gloss', () => {
     expect(glossTab('anchor', 0, false)).toBe(null)
     expect(glossTab(null, 2, false)).toBe(null)
+  })
+})
+
+describe('glossSentence', () => {
+  const segments = [{ t: '私' }, { t: 'は' }, { t: '猫' }, { t: '。' }, { t: '犬' }, { t: 'も' }, { t: 'いる' }, { t: '！' }, { t: '\n' }, { t: '終' }]
+  it('uses the audio sentences when the story has some', () => {
+    expect(glossSentence(5, [[0, 3, '01'], [4, 8, '02']], segments)).toEqual([4, 8])
+  })
+  it('cuts at the punctuation without audio', () => {
+    expect(glossSentence(2, null, segments)).toEqual([0, 3])
+    expect(glossSentence(4, null, segments)).toEqual([4, 7])
+    expect(glossSentence(9, null, segments)).toEqual([9, 9])
+  })
+  it('is null outside the text', () => {
+    expect(glossSentence(-1, null, segments)).toBeNull()
+    expect(glossSentence(10, null, segments)).toBeNull()
   })
 })

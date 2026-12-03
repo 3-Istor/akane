@@ -30,6 +30,8 @@ const TAB_OF = {
   writingDictation: 'progress',
   writingSentence: 'progress',
   survival: 'home',
+  twins: 'progress',
+  twin: 'progress',
 }
 
 export function tabFor(routeName) {

@@ -95,6 +95,9 @@ export function holdScroll({ drawing, penAt }, now) {
   return Boolean(drawing) || now - (penAt ?? -Infinity) < PALM_MS
 }
 
+// The shared sound (lib/sfx.js) for a square's verdict: 'ok', 'ko', or none (unreadable, empty).
+export const verdictSound = (status) => (status === 'ok' ? 'ok' : status === 'miss' ? 'ko' : null)
+
 // ---------------------------------------------------------------- targets
 
 // A token of a target: {t, r?, accept_kana} (a story segment or a word). Its two written forms.

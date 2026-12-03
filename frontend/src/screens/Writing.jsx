@@ -15,6 +15,7 @@ import { useT } from '../i18n/index.js'
 import { wordUrl } from '../lib/audio.js'
 import { errorMessage } from '../lib/errors.js'
 import { attemptChars, defaultForms, isKanji, targetText, typedMatches } from '../lib/writing.js'
+import { sfxVerdict } from '../lib/sfx.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 
@@ -125,6 +126,7 @@ function Exercise({ target, exercise, onNext, nextLabel, children }) {
     // Kanji the recogniser has no pattern for (碗, 鎧, 兜, 輿): never counted, compared by eye with the tracing pad.
     const unread = [...new Set(boxes.filter((b, i) => results[i]?.status === 'unknown').map((b) => b.char))]
     setChecked({ chars, ok, total: boxes.filter((b) => b.write).length, missedKanji, unread })
+    if (chars.length) sfxVerdict(ok === chars.length)
     track('writing_done', {
       feature: 'writing',
       props: { exercise, boxes: boxes.filter((b) => b.write).length, ok, via: 'pen', ms: Date.now() - startedAt.current },
@@ -135,6 +137,7 @@ function Exercise({ target, exercise, onNext, nextLabel, children }) {
   const checkTyped = (value = typed) => {
     const good = typedMatches(value, target.tokens)
     setChecked({ chars: [], ok: good ? 1 : 0, total: 1, missedKanji: [], typed: good ? 'ok' : 'miss' })
+    sfxVerdict(good)
     track('writing_done', { feature: 'writing', props: { exercise, boxes: 0, ok: good ? 1 : 0, via: 'keys' } })
   }
 

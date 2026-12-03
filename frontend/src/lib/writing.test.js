@@ -202,6 +202,14 @@ describe('review fixes', () => {
     expect(holdScroll({ drawing: null, penAt: null }, 5000)).toBe(false)
   })
 
+  it('plays the shared sounds: ok when right, ko when missed, nothing for an unreadable or empty square', async () => {
+    const { verdictSound } = await import('./writing.js')
+    expect(verdictSound('ok')).toBe('ok')
+    expect(verdictSound('miss')).toBe('ko')
+    expect(verdictSound('unknown')).toBe(null)
+    expect(verdictSound('empty')).toBe(null)
+  })
+
   it('says an unreadable kanji is unknown, never a miss, so it is left out of the record', () => {
     for (const c of '碗鎧兜輿') {
       expect(known.has(c), c).toBe(false)

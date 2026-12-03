@@ -25,6 +25,8 @@ const ROUTES = [
   { name: 'writing', pattern: /^\/ecrire$/ },
   { name: 'writingDictation', pattern: /^\/ecrire\/dictee$/ },
   { name: 'writingSentence', pattern: /^\/ecrire\/phrase$/ },
+  { name: 'twins', pattern: /^\/jumeaux$/ },
+  { name: 'twin', pattern: /^\/jumeaux\/([^/]+)$/, keys: ['key'] },
 ]
 
 const notFound = () => ({ name: 'notFound', params: {} })

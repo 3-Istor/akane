@@ -4,6 +4,7 @@
 // docs/research/2026-12-02-idees-hors-norme.md or docs/research/idees-recherche.md, with the reference
 // given there (the JLPT path: docs/research/2026-12-02-jlpt.md); null when that research holds none for it.
 // `demo`: the try-it-here panel (components/labo), none touches the real reviews.
+// `source` is one source or a list of them (les jumeaux has two).
 // `flag`: the feature has its per-learner switch even before it is tested (the ear dojo, whose
 // status depends on its audio: 'test' once /audio/dojo/index.json exists, 'soon' until then).
 
@@ -38,6 +39,9 @@ const S = {
     label: 'Guan et al., 2011',
     url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf',
   },
+  // Les jumeaux: interleaving helps most on highly similar categories; similar new words learned in blocks hurt.
+  interleaving: { label: 'Memory & Cognition, 2016', url: 'https://doi.org/10.3758/s13421-016-0615-x' },
+  waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -77,6 +81,7 @@ export const FEATURES = [
   f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
   f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: S.guan }),
+  f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),
@@ -99,5 +104,8 @@ export const textKey = (id, field) => `lab.${id}.${field}`
 export function featuresByStatus(list = FEATURES) {
   return STATUSES.map((status) => ({ status, items: list.filter((x) => x.status === status) }))
 }
+
+// A fiche's sources as a list (none, one or several).
+export const sourcesOf = (feature) => (feature?.source ? [].concat(feature.source) : [])
 
 export const featureById = (id) => FEATURES.find((x) => x.id === id) ?? null

@@ -68,6 +68,24 @@ const PATHS = {
     </>
   ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  // A small shrine bell (suzu) for the soft sounds; with a stroke across when they are muted.
+  bell: (
+    <>
+      <path d="M12 3.5v1.5" />
+      <path d="M6.5 16.5c0-6 1.8-9.5 5.5-9.5s5.5 3.5 5.5 9.5z" />
+      <path d="M4.5 16.5h15" />
+      <path d="M10.2 19.2a2 2 0 0 0 3.6 0" />
+    </>
+  ),
+  'bell-off': (
+    <>
+      <path d="M12 3.5v1.5" />
+      <path d="M6.5 16.5c0-6 1.8-9.5 5.5-9.5s5.5 3.5 5.5 9.5z" />
+      <path d="M4.5 16.5h15" />
+      <path d="M10.2 19.2a2 2 0 0 0 3.6 0" />
+      <path d="M4 4l16 16" />
+    </>
+  ),
   home: (
     <>
       <path d="M4 11l8-7 8 7" />

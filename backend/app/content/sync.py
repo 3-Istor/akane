@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.content.jlpt import load_bank, load_listening
 from app.content.packs import item_data, load_packs
 from app.content.schema import load_stories, load_words
+from app.content import twins as twins_content
 from app.models import Item, Story
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
@@ -45,6 +46,9 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     jlpt = load_bank(content_dir / "jlpt" / "items", {w.slug for w in words})
     load_listening(content_dir / "jlpt" / "listening")
     packs = load_packs(content_dir / "packs", {w.slug for w in words}, {w.freq_rank for w in words})
+    # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
+    if (content_dir / "twins.json").exists():
+        twins_content.load(content_dir / "twins.json", {w.slug for w in words})
     report = SyncReport(jlpt_items=len(jlpt))
 
     items = {i.slug: i for i in db.scalars(select(Item))}

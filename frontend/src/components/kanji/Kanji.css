@@ -425,7 +425,7 @@ button.kanji-member {
 }
 
 .kanji-guess__clue,
-.kanji-guess__result {
+p.kanji-guess__result {
   margin: 0;
   font-size: 14px;
 }
@@ -438,7 +438,12 @@ button.kanji-member {
 }
 
 .kanji-guess__choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-width: 64px;
+  padding: 4px 12px;
   min-height: var(--touch-min);
   font-family: var(--font-jp);
   font-size: 18px;

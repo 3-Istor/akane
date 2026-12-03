@@ -1,7 +1,9 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
+import Icon from '../Icon.jsx'
+import { sfx } from '../../lib/sfx.js'
 import { pointerDown } from '../../lib/kanji.js'
-import { AUTO_ADVANCE_MS, boxesFor, firstBox, formsOf, holdScroll, judge, loadRecognizer, nextBox, nextResult } from '../../lib/writing.js'
+import { AUTO_ADVANCE_MS, boxesFor, firstBox, formsOf, holdScroll, judge, loadRecognizer, nextBox, nextResult, verdictSound } from '../../lib/writing.js'
 
 const UNIT = 100 // strokes are kept in box units (0..100), whatever size the box is drawn at
 const INK = '#1b1b1f'
@@ -94,6 +96,11 @@ function Box({ box, index, total, active, strokes, result, revealed, onDown, onM
       {(state === 'ok' || state === 'miss') && (
         <span className="wbox__guess" lang="ja" aria-hidden="true">
           {result.guess}
+        </span>
+      )}
+      {(state === 'ok' || state === 'miss') && (
+        <span className={`choice__mark choice__mark--${state === 'ok' ? 'ok' : 'ko'}`} aria-hidden="true">
+          <Icon name={state === 'ok' ? 'check' : 'close'} size={11} strokeWidth={3.4} />
         </span>
       )}
       {state === 'unknown' && (
@@ -255,6 +262,9 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
       pending.current = null
       const result = readBox(index)
       if (!result) return
+      // Read after a pause, not right after a tap: only once a tap has woken the audio (lib/sfx.js).
+      const sound = verdictSound(result.status)
+      if (sound) sfx(sound, { gesture: false })
       // The next box: the one right after if still blank, else the next box without a verdict.
       const after = boxes.findIndex((b, i) => i > index && b.write)
       const next = after !== -1 && !inkRef.current[boxes[after].key]?.length ? after : nextBox(boxes, boxes.map((b) => (inkRef.current[b.key]?.length ? {} : null)), index)
@@ -285,6 +295,7 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
         } catch {
           // The browser no longer tracks this pointer: the stroke still draws while it stays on the box.
         }
+        if (index !== active) sfx('tap')
         setActive(index)
         const p = toUnit(event, event.currentTarget.getBoundingClientRect())
         drawing.current = { id: event.pointerId, type: event.pointerType, key: box.key, index, points: [p] }

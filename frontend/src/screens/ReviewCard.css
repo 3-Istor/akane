@@ -220,7 +220,7 @@
 
 .review-card__verdict {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2);
   font-size: 16px;
@@ -230,12 +230,22 @@
   font-size: 18px;
 }
 
-.review-card__verdict--correct strong {
-  color: var(--ink);
+.review-card__verdict .choice__mark {
+  margin-left: 0;
+  width: 24px;
+  height: 24px;
 }
 
-.review-card__verdict--close strong,
+/* The shared colours of right and wrong (theme/choice.css), with their mark */
+.review-card__verdict--correct strong {
+  color: var(--ok-ink);
+}
+
 .review-card__verdict--wrong strong {
+  color: var(--ko-ink);
+}
+
+.review-card__verdict--close strong {
   color: var(--vermilion);
 }
 

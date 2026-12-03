@@ -217,13 +217,13 @@
 }
 
 .wbox--ok {
-  border-color: #3d7a4c;
-  background-color: #eef6e8;
+  border-color: var(--ok);
+  background-color: var(--ok-bg);
 }
 
 .wbox--miss {
-  border-color: var(--vermilion-light);
-  background-color: #fbe9e2;
+  border-color: var(--ko);
+  background-color: var(--ko-bg);
 }
 
 .wbox--unknown {
@@ -231,11 +231,11 @@
 }
 
 .wbox--active.wbox--ok {
-  box-shadow: 0 0 0 2px #3d7a4c, var(--shadow-small);
+  box-shadow: 0 0 0 2px var(--ok), var(--shadow-small);
 }
 
 .wbox--active.wbox--miss {
-  box-shadow: 0 0 0 2px var(--vermilion-light), var(--shadow-small);
+  box-shadow: 0 0 0 2px var(--ko), var(--shadow-small);
 }
 
 .wbox__guess {
@@ -251,11 +251,23 @@
 }
 
 .wbox--ok .wbox__guess {
-  color: #2f6b3d;
+  color: var(--ok-ink);
 }
 
 .wbox--miss .wbox__guess {
-  color: var(--vermilion);
+  color: var(--ko-ink);
+}
+
+/* The shared check or cross of lib/choice.js (theme/choice.css), small, in the square's lower corner: colour is
+   never the only sign. */
+.wbox .choice__mark {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  pointer-events: none;
 }
 
 .wbox__expected {
@@ -351,11 +363,11 @@
 }
 
 .writing-result--ok {
-  border-color: #3d7a4c;
+  border-color: var(--ok);
 }
 
 .writing-result--miss {
-  border-color: var(--vermilion-light);
+  border-color: var(--ko);
 }
 
 .writing-result__answer {

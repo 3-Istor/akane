@@ -87,8 +87,7 @@ que si les deux côtés ont autant de phrases. Les guillemets 「」 et « » so
 
 ## Suivi
 
-Table `writing_chars` (migration `0019`, additive, `down_revision = "0016"` pour l'instant, à rechaîner sur la
-dernière migration de `main` au moment de fusionner) : par apprenant et caractère, essais, ratés, réussites de
+Table `writing_chars` (migration `0019`, additive, chaînée sur `0018`, les jumeaux) : par apprenant et caractère, essais, ratés, réussites de
 suite, date du dernier raté. Un caractère est raté s'il a été rouge au moins une fois dans l'essai. « Les kanji
 que je rate » : ratés au moins deux fois et pas encore réussis trois fois de suite depuis. Liste sur l'écran des
 kanji et dans Progrès, avec un bouton pour s'entraîner (dictée de mots qui les contiennent) et le tracé existant
