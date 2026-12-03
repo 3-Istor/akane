@@ -23,7 +23,17 @@ learner and Paris day, table `night_plans`). Callers carry a Keycloak token of r
 from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api/night-plan` gives Home its card
 "Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
 and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
-tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
+tell the next night whether the plan was followed. Traces (table `night_traces`, migration `0022` chained on `0021`):
+each digest served is kept as served and completed by the next `save_plan` for that learner and day (the plan as stored,
+`prompt_version` and `model`, optional arguments of `save_plan`, and the token estimate), never a name or text a user
+wrote, purged after 90 days when a trace is written (at most once an hour). The instructions carry a line "Version des
+consignes : AAAA-MM-JJ.N" the agent passes as `prompt_version`. Each plan's outcome is computed on read
+(`app/services/night_traces.py`) over its day and the 3 after: followed, focus cards' pass rate at their first review
+against the learner's other cards in the same window, wrong readings of the focus words before and after, planned story
+read. `GET /api/admin/night/eval?since=` (by version, with counts; shown in the Labo under the night section) and
+`GET /api/admin/night/traces?since=` (JSON export for an offline review), admins only. The agent never rewrites its
+instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff that goes through a pull request bumping
+the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
