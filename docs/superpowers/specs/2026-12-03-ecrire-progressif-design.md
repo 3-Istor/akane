@@ -50,7 +50,10 @@ Stade d'un élément :
 | `review`   | 1 de mémoire                        | 1 de mémoire                        |
 
 Une phrase a jusqu'à 12 cases : trois tracés plus deux rappels feraient 60 cases, trop pour une séance au
-téléphone ; une seule copie suffit, la vue de la phrase (« Regarde bien ») reste avant pour la copie.
+téléphone ; une seule copie suffit. En « copier puis rappeler », la vue de la phrase (« Regarde bien ») ne vient
+plus que pour une phrase déjà écrite : pour une phrase nouvelle, le tracé sur l'ombre la montre déjà. Le bouton
+« Revoir la phrase » pendant l'écriture disparaît : il montrait la phrase de mémoire sans malus ; « Voir l'ombre »
+le remplace, avec le malus.
 
 Chaque étape est vérifiée case par case comme avant (vert, rouge, ce qui a été lu). Après la dernière étape :
 la réponse, puis les quatre boutons de la session, avec l'intervalle de chacun (aperçu FSRS sans fuzz), le son
@@ -91,8 +94,19 @@ attendu est le premier candidat, « reconnu de justesse » sinon.
 
 ## Les kanji ratés
 
-Inchangé (`writing_chars`, `POST /api/writing/attempts`), mais seules les étapes de mémoire sans ombre sont
-envoyées : un tracé sur l'ombre est une copie, il ne dit rien de ce qu'on sait.
+Même table (`writing_chars`, `POST /api/writing/attempts`), mais seules les étapes de mémoire comptent : un tracé
+sur l'ombre est une copie, il ne dit rien de ce qu'on sait.
+
+Constat sur la prod : l'écriture « faite » trois fois, aucun kanji raté enregistré alors que c'était très dur. Sur
+`main`, une case ne comptait que si elle avait été écrite puis lue par la reconnaissance : une case laissée vide
+(« je ne sais pas »), une réponse au clavier ou un mot quitté sans vérifier n'enregistraient rien, et la liste ne
+montre un caractère qu'à partir de deux ratés. Celui qui bloque n'écrit rien : rien n'était compté. Désormais, dans
+une étape de mémoire :
+
+- une case laissée vide au moment de vérifier compte comme ratée ;
+- « Voir l'ombre » abandonne les cases pas encore justes : elles sont enregistrées comme ratées à ce moment-là (la
+  vérification qui suit n'envoie plus rien) ;
+- le clavier reste hors compte (promesse de l'écran : « rien n'est compté comme une faute d'écriture »).
 
 ## API
 

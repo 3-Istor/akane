@@ -566,6 +566,9 @@ function Sentence() {
     } else setIndex(index + 1)
     setLooking(mode === 'copy')
   }
+  // Copy then recall: the sentence is looked at, then hidden. A new sentence skips that view: its first step is a
+  // trace over its shadow, which already shows it.
+  const look = looking && sentence?.stage !== 'new'
   const segments = sentence?.tokens.map((tok) => (tok.r ? { t: tok.t, r: tok.r } : { t: tok.t }))
   const other = mode === 'copy' ? 'french' : 'copy'
   return (
@@ -581,7 +584,7 @@ function Sentence() {
           </a>
         </section>
       )}
-      {on && sentence && looking && (
+      {on && sentence && look && (
         <section className="card writing-prompt writing-look" aria-labelledby="look-title">
           <p className="writing-prompt__step" id="look-title">
             {t('writing.copy.look')}
@@ -595,15 +598,15 @@ function Sentence() {
           <p className="writing-prompt__from">{t('writing.from', { title: sentence.story_title })}</p>
         </section>
       )}
-      {on && target && !looking && (
+      {on && target && !look && (
         <Exercise key={target.key} target={target} exercise={mode} input={input} onInput={setInput} onNext={next}>
           <section className="card writing-prompt">
             {mode === 'copy' ? (
               <>
-                <p className="writing-prompt__step">{t('writing.copy.write')}</p>
-                <button type="button" className="kanji-ctl kanji-ctl--quiet" onClick={() => setLooking(true)}>
-                  {t('writing.copy.peek')}
-                </button>
+                {/* No "look again" here: it would show the sentence during a step from memory without the shadow's
+                    malus. "Voir l'ombre" does that, with the malus. */}
+                <p className="writing-prompt__step">{t(sentence.stage === 'new' ? 'writing.copy.trace' : 'writing.copy.write')}</p>
+                {sentence.fr && <p className="muted">{sentence.fr}</p>}
               </>
             ) : (
               <>
