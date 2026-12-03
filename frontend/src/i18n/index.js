@@ -2,11 +2,13 @@
 // The language is the profile's choice ('fr' | 'en'), or the device's when there is none
 // (navigator.language starting with 'fr' -> French, anything else -> English).
 import { useSyncExternalStore } from 'react'
-import en from './en.js'
 import fr from './fr.js'
 
 export const LANGUAGES = ['fr', 'en']
-const DICTIONARIES = { fr, en }
+// French is the fallback of every key, so it is always there. English comes in its own chunk, fetched when it is
+// the language shown (main.jsx waits for it before the first render): a French learner never downloads it.
+const DICTIONARIES = { fr }
+const LOADERS = { en: () => import('./en.js') }
 // The profile's choice, kept on the device so the first screen is already in the right language.
 const STORAGE_KEY = 'akane.language'
 
@@ -38,7 +40,30 @@ function saveSetting(value) {
 
 let setting = readSetting()
 let language = effectiveLanguage(setting)
+let loaded = 0 // Bumped when a dictionary arrives, so useT re-renders with it.
 const listeners = new Set()
+
+function notify() {
+  for (const fn of listeners) fn()
+}
+
+// For tests and tools that have the dictionary at hand: no fetch.
+export function registerDictionary(lang, dict) {
+  DICTIONARIES[lang] = dict
+}
+
+// Fetches the dictionary of `lang` (the language shown by default) if it is not there yet. Until it lands, t()
+// answers in French. Never rejects: a failed fetch leaves the French text and is tried again on the next change.
+export function loadDictionary(lang = language) {
+  if (DICTIONARIES[lang] || !LOADERS[lang]) return Promise.resolve()
+  return LOADERS[lang]()
+    .then((module) => {
+      DICTIONARIES[lang] = module.default
+      loaded += 1
+      notify()
+    })
+    .catch(() => {})
+}
 
 function applyToDocument() {
   if (typeof document !== 'undefined') document.documentElement.lang = language
@@ -64,7 +89,8 @@ export function setLanguage(value) {
   setting = next
   language = nextLanguage
   applyToDocument()
-  for (const fn of listeners) fn()
+  notify()
+  loadDictionary(nextLanguage)
 }
 
 // The profile's language as the server sends it (GET /api/me, /api/profile): absent means unknown.
@@ -85,7 +111,7 @@ export function pluralForm(lang, n) {
 }
 
 export function has(key, lang = language) {
-  const dict = DICTIONARIES[lang]
+  const dict = DICTIONARIES[lang] ?? DICTIONARIES.fr
   return key in dict || `${key}_one` in dict
 }
 
@@ -105,8 +131,10 @@ export function t(key, vars, lang = language) {
 }
 
 // In a component: re-renders it when the language changes, and returns t.
+const textVersion = () => `${language}|${loaded}`
+
 export function useT() {
-  useSyncExternalStore(subscribe, getLanguage, getLanguage)
+  useSyncExternalStore(subscribe, textVersion, textVersion)
   return t
 }
 
