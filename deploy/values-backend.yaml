@@ -8,16 +8,16 @@ service:
   enabled: true
   type: ClusterIP
   ports:
-  - name: http
-    port: 8000
-    targetPort: 8000
+    - name: http
+      port: 8000
+      targetPort: 8000
 project_name: "akane"
 app_name: "akane"
 secrets:
   enabled: true
   vaultRole: "akane-akane-role"
 imagePullSecrets:
-- name: app-registry
+  - name: app-registry
 ingress:
   enabled: false
 auth:
@@ -91,17 +91,14 @@ offhours:
 mcp:
   enabled: true
   tools:
-  - list_learners
-  - get_learner_digest
-  - save_plan
+    - list_learners
+    - get_learner_digest
+    - save_plan
 # Who sees the usage dashboard in the Labo (users.id, comma-separated). Not a secret.
 env:
-- name: ADMIN_USER_IDS
-  value: "1"
-# Turns on the /mcp endpoint of the API (off: /mcp answers 404).
-- name: MCP_ENABLED
-  value: "true"
-# The Keycloak client (azp) of the agent akane-nuit, the only caller allowed to write a plan.
-# To check in the CMP (agent's page); while it does not match, save_plan refuses and nothing is written.
-- name: MCP_WRITE_AZP
-  value: "agent-akane-nuit"
+  - name: ADMIN_USER_IDS
+    value: '1'
+  - name: MCP_ENABLED
+    value: "true"
+  - name: MCP_WRITE_AZP
+    value: agent-akane-akane-nuit

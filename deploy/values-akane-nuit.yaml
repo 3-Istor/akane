@@ -11,10 +11,10 @@ agent:
   template: data-analyst
   description: "La boucle de nuit : prépare la séance du lendemain des apprenants choisis par un admin, à partir de leurs statistiques."
   model: claude-sonnet-5-5
-  effort: low
+  effort: medium
   # 1 call to list_learners, then 2 per learner (digest, save_plan), then the answer: 3 + 2 per learner,
-  # 11 for 4 learners. Raise it with the number of chosen learners, never above 20 (8 learners).
-  maxSteps: 11
+  # 11 for 4 learners (12 leaves one retry). Raise it with the number of chosen learners, never above 20 (8 learners).
+  maxSteps: 12
   # The backend sleeps from 01:00 to 06:00 Europe/Paris (offhours): run while it is awake.
   trigger:
     type: schedule
