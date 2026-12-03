@@ -217,7 +217,18 @@ def test_bilan_is_the_callers_own(client, db, world):
     assert b["overview"]["cards"] == 1 and b["overview"]["reviews_total"] == 1
     assert [r["slug"] for r in client.get("/api/bilan/words").json()] == ["aiko-only"]
     assert {e["slug"] for e in client.get("/api/bilan/journal").json()["entries"]} == {"aiko-only"}
-    assert client.get("/api/bilan/words/onnanohito").json()["history"] == []
+    detail = client.get("/api/bilan/words/onnanohito").json()
+    assert detail["history"] == [] and detail["lookups"] == [] and detail["word"]["tags"] == []
+    export = client.get("/api/bilan/export").text
+    assert "onnanohito" not in export and "sushi" not in export and "女" not in export
+    digest = bilan.digest_part(db, world["other"], NOW)
+    assert digest["leech"] == [] and digest["looked"] == [] and digest["kanji_gap"] == []
+
+
+def test_bilan_needs_a_signed_in_learner(client):
+    for path in ("/api/bilan", "/api/bilan/words", "/api/bilan/words/sushi", "/api/bilan/journal",
+                 "/api/bilan/export"):
+        assert client.get(path).status_code == 401, path
 
 
 def test_export_is_compact_own_and_holds_no_free_text(client, db, world):

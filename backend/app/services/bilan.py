@@ -687,7 +687,8 @@ def journal(db: Session, user: User, before: int | None, limit: int, item_slug: 
     answers: dict[tuple[int, datetime], AnswerLog] = {}
     if card_ids:
         for cid, lid, at in db.execute(select(ReviewLog.card_id, ReviewLog.id, ReviewLog.reviewed_at)
-                                       .where(ReviewLog.card_id.in_(card_ids)).order_by(ReviewLog.id)):
+                                       .where(ReviewLog.user_id == user.id, ReviewLog.card_id.in_(card_ids))
+                                       .order_by(ReviewLog.id)):
             previous[cid].append((lid, srs.as_utc(at)))
         for a in db.scalars(select(AnswerLog).where(AnswerLog.user_id == user.id, AnswerLog.card_id.in_(card_ids))):
             answers[(a.card_id, srs.as_utc(a.created_at))] = a
