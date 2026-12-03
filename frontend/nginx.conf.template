@@ -35,6 +35,12 @@ server {
         try_files $uri =404;
     }
 
+    # Words that have their audio ("Écouter" buttons), rewritten with each regeneration.
+    location = /audio/words.json {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
     # Voices of the ear dojo (tools/voice/dojo_voices.py): its arrival switches the dojo on.
     location = /audio/dojo/index.json {
         add_header Cache-Control "public, max-age=3600";
