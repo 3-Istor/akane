@@ -95,6 +95,10 @@
   color: var(--ko-ink);
 }
 
+.choice-verdict__answer {
+  white-space: nowrap;
+}
+
 .choice-verdict__more {
   margin: var(--space-1) 0 0;
   font-weight: 400;

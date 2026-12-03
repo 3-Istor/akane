@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
 import { wordUrl } from '../../lib/audio.js'
+import { sfxVerdict } from '../../lib/sfx.js'
 import { answerOf, localResult, promptKey, wordsClass } from '../../lib/twins.js'
 import Button from '../Button.jsx'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import SpeakerButton from '../SpeakerButton.jsx'
 import './TwinsRound.css'
 
@@ -50,6 +52,46 @@ export function Contrast({ round, audio = true }) {
   )
 }
 
+// The choices of one question and what it says once answered, with the look of every exercise
+// (components/Choice.jsx): the chosen one green with a check or red with a cross, the right one then green too,
+// and a sentence in a live region, so colour is never the only sign.
+export function TwinsChoices({ question, chosen, target, onChoose }) {
+  const t = useT()
+  const answered = Boolean(chosen)
+  const right = chosen === question.target
+  return (
+    <>
+      <div className="twins-q__choices" role="group" aria-labelledby="twins-ask">
+        {question.choices.map((c) => {
+          const state = choiceState({ answered, chosen: c.slug === chosen, right: c.slug === question.target })
+          return (
+            <button
+              key={c.slug}
+              type="button"
+              className={`twins-choice ${choiceClass(state)}`}
+              aria-pressed={c.slug === chosen}
+              aria-disabled={answered ? true : undefined}
+              onClick={() => onChoose(c.slug)}
+            >
+              <span lang={c.jp ? 'ja' : undefined} className={`twins-choice__label${c.jp ? ' twins-choice__jp' : ''}`}>
+                {c.label}
+              </span>
+              <ChoiceMark state={state} />
+            </button>
+          )
+        })}
+      </div>
+      <ChoiceVerdict
+        right={answered ? right : null}
+        answer={target?.jp ?? ''}
+        className="twins-q__feedback"
+      >
+        {answered && target ? t('twins.more', { word: target.jp, reading: target.reading, meaning: target.meaning }) : null}
+      </ChoiceVerdict>
+    </>
+  )
+}
+
 // Les jumeaux: the contrast card, then the interleaved questions with green or red feedback, then the result.
 // `submit(answers)` resolves to {correct, total, interval_days}: the server in the app, a local judge in the demo.
 // Nothing here touches the reviews.
@@ -69,6 +111,7 @@ export default function TwinsRound({ round, submit, onDone, onLater, doneLabel, 
   const choose = (slug) => {
     if (chosen) return
     setChosen(slug)
+    sfxVerdict(slug === question.target)
     answers.current = [...answers.current, answerOf(question, slug)]
     // The next button takes the focus, so Enter or Space goes on.
     setTimeout(() => nextRef.current?.focus({ preventScroll: true }), 0)
@@ -98,7 +141,6 @@ export default function TwinsRound({ round, submit, onDone, onLater, doneLabel, 
     setChosen(null)
   }
 
-  const right = chosen === question?.target
   const target = question ? bySlug[question.target] : null
 
   return (
@@ -147,30 +189,7 @@ export default function TwinsRound({ round, submit, onDone, onLater, doneLabel, 
             )}
             {question.hint && <p className="twins-q__hint">{question.hint}</p>}
           </div>
-          <div className="twins-q__choices" role="group" aria-labelledby="twins-ask">
-            {question.choices.map((c) => {
-              const state = !chosen ? '' : c.slug === question.target ? ' twins-choice--ok' : c.slug === chosen ? ' twins-choice--ko' : ' twins-choice--idle'
-              return (
-                <button
-                  key={c.slug}
-                  type="button"
-                  className={`twins-choice${state}`}
-                  aria-disabled={chosen ? true : undefined}
-                  onClick={() => choose(c.slug)}
-                >
-                  <span lang={c.jp ? 'ja' : undefined} className={c.jp ? 'twins-choice__jp' : undefined}>
-                    {c.label}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          <p className="twins-q__feedback" aria-live="polite">
-            {chosen &&
-              (right
-                ? t('twins.right', { word: target.jp, reading: target.reading })
-                : t('twins.wrong', { word: target.jp, reading: target.reading, meaning: target.meaning }))}
-          </p>
+          <TwinsChoices question={question} chosen={chosen} target={target} onChoose={choose} />
           {chosen && (
             <Button variant="primary" block ref={nextRef} onClick={next} disabled={busy}>
               {index + 1 >= round.questions.length ? t('twins.see') : t('twins.next')}

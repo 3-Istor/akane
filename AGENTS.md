@@ -104,9 +104,9 @@ KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the cred
 
 Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
 groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words
-together: groups written by hand with a fr/en hook (`backend/content/twins.json`, checked by `app/content/twins.py`
-and the content sync), found by kanji (same length, one differing kanji, a shared kanji) or by kana (same kind,
-readings of 4 kana or more one kana apart), and from the learner's own confusions (`confused_with`, a wrong reading
+on the same day (a new word whose twin came today waits a day in `POST /api/session/start`, switch on): groups written by hand with a fr/en hook (`backend/content/twins.json`, checked by `app/content/twins.py`
+and the content sync), found by kanji (same length, one differing kanji, a shared kanji) or by kana (same kind, written
+with kanji, homophones or 5 mora or more one mora apart; shorter near-misses such as 弁当 / 伝統 are noise), and from the learner's own confusions (`confused_with`, a wrong reading
 typed twice that is another word's), never shown to anyone else; computed from the words at each request
 (`app/services/twins.py`), keyed by their sorted slugs joined by `+`. A round: the contrast card (shared part dimmed,
 differing kanji in vermilion with its keyword, audio), then 3 to 6 interleaved questions (meaning, word, reading,

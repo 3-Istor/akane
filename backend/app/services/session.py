@@ -7,11 +7,12 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, night, reading_aids, srs, vigil
+from app.services import achievements, answers, days, night, reading_aids, srs, twins, vigil
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
 WEEK_GOAL = 5
+TWIN_SLACK = 30  # extra candidates, for the words that wait a day because a twin came today
 
 
 def card_out(card: Card, item: Item, now: datetime, lang: str = FR) -> CardOut:
@@ -121,13 +122,15 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     first = sorted(first, key=lambda i: focus.index(i.id))[:quota]
     items = list(first)
     if quota > len(first):
-        items += db.scalars(
+        candidates = db.scalars(
             # Words of a themed pack (kind "pack") come only when the learner adds them.
             select(Item)
             .where(Item.id.not_in(has_card), Item.id.not_in([i.id for i in first]), Item.kind == "word")
             .order_by(Item.freq_rank)
-            .limit(quota - len(first))
+            .limit(quota - len(first) + TWIN_SLACK)
         ).all()
+        # Les jumeaux: never two look-alike words as new words on the same day.
+        items += twins.spread_new_words(db, user, now, first, list(candidates), quota - len(first))
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
 
 

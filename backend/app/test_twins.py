@@ -98,11 +98,41 @@ def test_a_group_inside_a_curated_one_is_not_repeated(db):
     assert "gakkou+gakusei" not in groups
 
 
-def test_words_sharing_most_kana_are_twins(db):
-    word(db, "okaasan-x", "お母さんx", "おかあさん", "mère")
-    word(db, "obaasan-x", "おばあさんx", "おばあさん", "grand-mère")
+def test_near_homophones_of_five_mora_or_more_are_twins(db):
+    word(db, "muzu-x", "難しいx", "むずかしい", "difficile", pos="adjectif-i")
+    word(db, "hazu-x", "恥ずかしいx", "はずかしい", "gênant", pos="adjectif-i")
     groups = service.static_groups(db.query(Item).all())
-    assert groups["obaasan-x+okaasan-x"]["origin"] == "kana"
+    assert groups["hazu-x+muzu-x"]["origin"] == "kana"
+
+
+def test_homophones_written_with_different_kanji_are_twins(db):
+    word(db, "hashi-a", "箸x", "はし", "baguettes")
+    word(db, "hashi-b", "橋x", "はし", "pont")
+    word(db, "hashi-c", "はしx", "はし", "bord")  # written in kana: not a twin
+    word(db, "hashi-d", "端x", "はし", "bord", pos="verbe")  # another kind of word: not a twin
+    groups = service.static_groups(db.query(Item).all())
+    assert groups["hashi-a+hashi-b"]["origin"] == "kana"
+    assert not any("hashi-c" in g["slugs"] or "hashi-d" in g["slugs"] for g in groups.values())
+
+
+def test_short_words_one_mora_apart_are_noise_not_twins(db):
+    # 4 mora, one apart: they share too little for a learner to mix them up (弁当 / 伝統 / 神道, 新聞 / 半分).
+    word(db, "bentou-x", "弁当", "べんとう", "bento")
+    word(db, "dentou-x", "伝統", "でんとう", "tradition")
+    word(db, "shintou-x", "神道", "しんとう", "shinto")
+    word(db, "shinbun-x", "新聞", "しんぶん", "journal")
+    word(db, "hanbun-x", "半分", "はんぶん", "moitié")
+    # りゅうがく / にゅうがく: 5 kana but 4 mora (りゅ・う・が・く).
+    word(db, "ryuugaku-x", "留学x", "りゅうがく", "études à l'étranger")
+    word(db, "nyuugaku-x", "入学y", "にゅうがく", "entrée à l'école")
+    groups = service.static_groups(db.query(Item).all())
+    assert not [g for g in groups.values() if g["origin"] == "kana"]
+
+
+def test_mora_join_small_kana_and_count_sokuon_and_n():
+    assert service.mora("りゅうがく") == ["りゅ", "う", "が", "く"]
+    assert service.mora("がっこう") == ["が", "っ", "こ", "う"]
+    assert service.mora("きょう") == ["きょ", "う"]
 
 
 def test_a_large_family_is_cut_into_groups_of_two_to_four():
@@ -355,3 +385,34 @@ def test_the_switch_off_hides_everything(client, db):
 def test_the_twins_switch_is_on_by_default(client, db):
     me(client, db)
     assert client.get("/api/me").json()["flags"]["twins"] is True
+
+
+# New words: never two twins on the same day ------------------------------------------------------------------------
+
+
+def _new_slugs(client):
+    return [c["item"]["slug"] for c in client.post("/api/session/start").json()["new"]]
+
+
+def test_two_twins_never_come_as_new_words_on_the_same_day(client, db):
+    u = me(client, db)
+    u.new_per_day = 3
+    db.commit()
+    meals(db)  # three twins, next to each other in frequency
+    word(db, "neko-n", "猫", "ねこ", "chat")
+    word(db, "inu-n", "犬", "いぬ", "chien")
+    assert _new_slugs(client) == ["asagohan", "neko-n", "inu-n"]  # the other meals wait
+
+    set_now(NOW + timedelta(days=1))
+    # A twin met yesterday no longer holds one back, but two twins still never come the same day.
+    assert [s for s in _new_slugs(client) if s.endswith("gohan")] == ["hirugohan"]
+
+
+def test_new_words_are_unchanged_with_the_switch_off(client, db):
+    u = me(client, db)
+    u.new_per_day = 3
+    db.commit()
+    client.patch("/api/me/settings", json={"flags": {"twins": False}})
+    meals(db)
+    word(db, "neko-n", "猫", "ねこ", "chat")
+    assert _new_slugs(client) == ["asagohan", "hirugohan", "bangohan"]

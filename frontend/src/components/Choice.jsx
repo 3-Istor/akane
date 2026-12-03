@@ -19,6 +19,19 @@ export function ChoiceMark({ state }) {
   )
 }
 
+// "Pas tout à fait, la réponse : …", the answer kept on one line (Japanese would break anywhere, 昼 | ご飯).
+const SLOT = '\u0000'
+function WrongLine({ t, answer }) {
+  const [before, after = ''] = t('choice.wrong', { answer: SLOT }).split(SLOT)
+  return (
+    <>
+      {nbsp(before)}
+      <span className="choice-verdict__answer">{answer ?? ''}</span>
+      {nbsp(after)}
+    </>
+  )
+}
+
 // "Juste" or "Pas tout à fait, la réponse : …", with the same mark. right: null before an answer
 // (the live region is already there, empty, so the answer is announced). children: a line more.
 // live={false} when a live region around it already announces it.
@@ -41,7 +54,7 @@ export function ChoiceVerdict({ right, answer, live = true, onIndigo = false, cl
             <span className={`choice__mark choice__mark--${right ? 'ok' : 'ko'}`} aria-hidden="true">
               <Icon name={right ? 'check' : 'close'} size={15} strokeWidth={3.2} />
             </span>
-            <span>{nbsp(right ? t('choice.right') : t('choice.wrong', { answer: answer ?? '' }))}</span>
+            <span>{right ? nbsp(t('choice.right')) : <WrongLine t={t} answer={answer} />}</span>
           </p>
           {children && <p className="choice-verdict__more">{typeof children === 'string' ? nbsp(children) : children}</p>}
         </>

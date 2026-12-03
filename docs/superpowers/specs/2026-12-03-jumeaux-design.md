@@ -18,8 +18,8 @@ cartes FSRS les montrent un par un, jamais côte à côte : rien n'oblige à che
   CogSci, « Effect of similarity and training experiences on new vocabulary learning »,
   https://escholarship.org/uc/item/85r106kk).
 
-D'où la règle : jamais deux jumeaux introduits ensemble comme mots nouveaux (rien ne change dans les mots nouveaux du
-jour) ; on les met en contraste seulement quand chacun est connu seul, c'est-à-dire quand sa carte de sens est en
+D'où la règle : jamais deux jumeaux introduits le même jour comme mots nouveaux (interrupteur allumé, un mot dont un
+jumeau est arrivé aujourd'hui attend le lendemain, `spread_new_words` ; les mots de la boucle de nuit restent tels quels) ; on les met en contraste seulement quand chacun est connu seul, c'est-à-dire quand sa carte de sens est en
 révision (état FSRS Review), et en questions entrelacées.
 
 ## Les groupes (2 à 4 mots)
@@ -32,8 +32,12 @@ Calculés à la demande à partir des mots d'Akane en base (706 mots, quelques m
 2. Par kanji : des mots de même longueur, pareils sauf un caractère, ce caractère étant un kanji des deux côtés et la
    partie commune contenant au moins un kanji (今_ : 今日, 今朝, 今晩... ; _ご飯). Une famille de plus de quatre mots est
    coupée en paquets équilibrés de 2 à 4 par fréquence. 甘い / 赤い ne partagent qu'un い : pas des jumeaux.
-3. Par kana : deux mots de même nature dont les lectures d'au moins quatre kana ne diffèrent que d'un kana
-   (おかあさん / おばあさん, おしえる / おぼえる, むずかしい / はずかしい).
+3. Par kana, seulement quand un apprenant peut vraiment les confondre, à l'oreille ou en tapant une lecture : des mots
+   de même nature, écrits avec des kanji, et soit homophones (箸 / 橋, 回 / 階), soit de même nombre de mores (au moins
+   cinq) et pareils sauf une more (難しい / 恥ずかしい). Deux mots de quatre mores ou moins qui diffèrent d'une more
+   partagent trop peu pour être confondus : 弁当 / 伝統 / 神道, 新聞 / 半分, 人形 / 残業 ne sont plus des jumeaux
+   (règle du 3 décembre, revue). Un petit ゃ, ゅ, ょ compte avec le kana qui le précède ; っ, ん et ー comptent seuls.
+   Sur le contenu actuel, ces trois paires sont aussi écrites à la main, avec leur phrase-clé.
 4. Les confusions de l'apprenant, et de lui seul : une confusion enregistrée (`answer_logs.confused_with_item_id`) ou
    une même lecture fausse tapée deux fois qui est la lecture d'un autre mot. Si un groupe existant contient déjà les
    deux mots, il est marqué « le tien » ; sinon une paire personnelle est créée. Personne d'autre ne la voit.

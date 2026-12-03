@@ -26,7 +26,8 @@ from app.services.language import FR, pick
 FEATURE = "twins"
 INTERVALS = (1, 3, 7, 14, 30)
 MIN_WORDS, MAX_WORDS = 2, 4
-KANA_MIN_LEN = 4
+NEAR_MIN_MORA = 5  # near-homophones: at least 4 mora shared, one differing
+SMALL_KANA = set("ゃゅょぁぃぅぇぉゎ")
 REPEATED_MIN = 2  # a wrong reading typed this often that is another word's reading makes a pair
 ORIGIN_ORDER = {"mine": 0, "curated": 1, "kanji": 2, "kana": 3}
 KINDS = ("meaning", "word", "reading", "sentence")
@@ -83,16 +84,33 @@ def _kanji_families(words: list[Item]) -> list[list[Item]]:
     return [v for v in by.values() if len(v) >= MIN_WORDS]
 
 
+def mora(reading: str) -> list[str]:
+    """The mora of a reading: a small ゃ, ゅ, ょ (or ぁ...) joins the kana before it; っ, ん and ー count alone."""
+    out: list[str] = []
+    for ch in kana.normalize(reading):
+        if ch in SMALL_KANA and out:
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
+
+
 def _kana_families(words: list[Item]) -> list[list[Item]]:
-    """Words of the same kind whose readings of 4 kana or more differ by one kana only."""
+    """Words a learner plausibly mixes up by ear or when typing a reading, of the same kind (part of speech):
+    - homophones written with different kanji (橋 / 箸, 回 / 階);
+    - near-homophones: the same number of mora, at least 5, all the same but one (難しい / 恥ずかしい).
+    Words of 4 mora or fewer one mora apart (弁当 / 伝統, 新聞 / 半分) share too little to be confused: noise."""
     by: dict[tuple, list[Item]] = defaultdict(list)
     for w in words:
-        r = kana.normalize(w.reading)
-        if len(r) < KANA_MIN_LEN:
+        if not has_kanji(w.jp):
             continue
-        for i in range(len(r)):
-            by[(w.pos, len(r), i, r[:i] + "_" + r[i + 1:])].append(w)
-    return [v for v in by.values() if len(v) >= MIN_WORDS]
+        m = mora(w.reading)
+        by[(w.pos, "same", "".join(m))].append(w)
+        if len(m) < NEAR_MIN_MORA:
+            continue
+        for i in range(len(m)):
+            by[(w.pos, "near", len(m), i, "".join(m[:i]) + "_" + "".join(m[i + 1:]))].append(w)
+    return [v for v in by.values() if len({w.jp for w in v}) >= MIN_WORDS]
 
 
 def static_groups(items: list[Item]) -> dict[str, dict]:
@@ -114,6 +132,42 @@ def static_groups(items: list[Item]) -> dict[str, dict]:
                     continue  # already inside a group written by hand (or found by kanji)
                 grp = _group(chunk, origin)
                 out.setdefault(grp["key"], grp)
+    return out
+
+
+def partners(items: list[Item]) -> dict[str, set[str]]:
+    """For each word, the words it is a twin of in some group (written by hand, by kanji or by kana)."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for g in static_groups(items).values():
+        for s in g["slugs"]:
+            out[s].update(x for x in g["slugs"] if x != s)
+    return out
+
+
+def spread_new_words(db: Session, user: User, now: datetime, first: list[Item], candidates: list[Item],
+                     quota: int) -> list[Item]:
+    """The day's new words, never two twins on the same Paris day (learning look-alike new words together hurts):
+    a candidate whose twin was introduced today, or is already chosen, waits for another day. `first` (the night
+    plan's focus) is kept as it is; `candidates` come in order. Switch `twins` off: the candidates as they come."""
+    if quota <= 0:
+        return []
+    if not is_on(user):
+        return candidates[:quota]
+    twin_of = partners(_all_items(db))
+    today_ = days.today(now)
+    taken = {slug for slug, at in db.execute(
+        select(Item.slug, Card.introduced_at).join(Card, Card.item_id == Item.id).where(
+            Card.user_id == user.id, Card.kind == srs.MEANING))
+        if at is not None and days.today(srs.as_utc(at)) == today_}
+    taken |= {i.slug for i in first}
+    out = []
+    for item in candidates:
+        if len(out) >= quota:
+            break
+        if twin_of.get(item.slug, set()) & taken:
+            continue
+        out.append(item)
+        taken.add(item.slug)
     return out
 
 

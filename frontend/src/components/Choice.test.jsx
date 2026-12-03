@@ -43,7 +43,8 @@ describe('ChoiceVerdict', () => {
   it('names the right answer when wrong, with a cross', () => {
     const out = html(ChoiceVerdict, { right: false, answer: 'parapluie' }, 'Tu le croiseras.')
     expect(out).toContain('choice-verdict--ko')
-    expect(out).toContain('Pas tout à fait, la réponse : parapluie')
+    expect(out.replace(/<[^>]+>/g, '').replace(/\u00a0/g, ' ')).toContain('Pas tout à fait, la réponse : parapluie')
+    expect(out).toContain('<span class="choice-verdict__answer">parapluie</span>') // kept on one line
     expect(out).toContain('Tu le croiseras.')
   })
 
@@ -53,6 +54,7 @@ describe('ChoiceVerdict', () => {
 
   it('speaks English too', () => {
     setLanguage('en')
-    expect(html(ChoiceVerdict, { right: false, answer: 'umbrella' })).toContain('Not quite, the answer: umbrella')
+    const out = html(ChoiceVerdict, { right: false, answer: 'umbrella' })
+    expect(out.replace(/<[^>]+>/g, '')).toContain('Not quite, the answer: umbrella')
   })
 })
