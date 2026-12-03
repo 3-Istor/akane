@@ -6,9 +6,47 @@ import { PALM_MS } from './kanji.js'
 
 // A pause this long after the last stroke: the box is read and the next one becomes active.
 export const AUTO_ADVANCE_MS = 1200
-// The recogniser's candidates that count: the expected character among the first 5 (kanji) or 3 (kana).
-export const TOP_KANJI = 5
-export const TOP_KANA = 3
+// How lenient the recogniser is, chosen in the game ("Je trace au : doigt / stylet / souris",
+// docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md): a square is right when the expected character is
+// among the first N candidates. A stylus draws clean shapes; a mouse draws wobbly ones and gets the most room.
+export const INPUTS = ['finger', 'stylus', 'mouse']
+export const TOPS = {
+  stylus: { kanji: 3, kana: 2 },
+  finger: { kanji: 5, kana: 3 },
+  mouse: { kanji: 10, kana: 5 },
+}
+// The finger's: the leniency before the choice existed.
+export const TOP_KANJI = TOPS.finger.kanji
+export const TOP_KANA = TOPS.finger.kana
+const INPUT_KEY = 'akane.writing.input'
+
+// Without a choice on this device: a finger on a touch screen, a mouse elsewhere.
+export function defaultInput(media = globalThis.matchMedia) {
+  try {
+    return media?.('(pointer: coarse)')?.matches ? 'finger' : 'mouse'
+  } catch {
+    return 'finger'
+  }
+}
+
+export function readInput(media) {
+  try {
+    const stored = globalThis.localStorage?.getItem(INPUT_KEY)
+    if (INPUTS.includes(stored)) return stored
+  } catch {
+    // Private mode: no memory on this device.
+  }
+  return defaultInput(media)
+}
+
+export function saveInput(input) {
+  if (!INPUTS.includes(input)) return
+  try {
+    globalThis.localStorage?.setItem(INPUT_KEY, input)
+  } catch {
+    // Private mode: the choice lasts until the page is reloaded.
+  }
+}
 // The recogniser works in a 256 box; drawn points are spread evenly every RESAMPLE units of it.
 export const RECOGNIZER_BOX = 256
 const RESAMPLE = 4
@@ -45,16 +83,18 @@ export function recognisable(ch, known) {
   return variants(ch).some((c) => known.has(c))
 }
 
-// {status: 'ok' | 'miss' | 'unknown' | 'empty', guess}: whether the expected character is among the first
-// candidates (5 for a kanji, 3 for a kana), leniently. 'unknown': the recogniser has no pattern for it.
-export function judge(expected, candidates, known = null) {
+// {status: 'ok' | 'miss' | 'unknown' | 'empty', guess, sure?}: whether the expected character is among the first
+// candidates for this input (TOPS), leniently. 'unknown': the recogniser has no pattern for it. `sure` (when right):
+// it was the very first candidate ("reconnu à coup sûr"), else it was a near thing ("de justesse"). Never a score.
+export function judge(expected, candidates, known = null, input = 'finger') {
   const list = (candidates ?? []).map((c) => (typeof c === 'string' ? c : c.char))
   if (!list.length) return { status: 'empty', guess: null }
   if (!recognisable(expected, known)) return { status: 'unknown', guess: list[0] }
-  const top = isKana(expected) ? TOP_KANA : TOP_KANJI
+  const tops = TOPS[input] ?? TOPS.finger
+  const top = isKana(expected) ? tops.kana : tops.kanji
   const want = fold(expected)
-  const hit = list.slice(0, top).find((c) => fold(c) === want)
-  return hit ? { status: 'ok', guess: expected } : { status: 'miss', guess: list[0] }
+  const rank = list.slice(0, top).findIndex((c) => fold(c) === want)
+  return rank !== -1 ? { status: 'ok', guess: expected, sure: rank === 0 } : { status: 'miss', guess: list[0] }
 }
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -210,3 +250,37 @@ export function loadRecognizer() {
   }
   return loading
 }
+
+// ---------------------------------------------------------------- écrire, pas à pas
+
+// The steps of one written item by its stage (server: new, learning, review) and kind: traces over the shadow of
+// the characters, then writings from memory. A sentence has up to 12 squares: one copy is enough.
+export const WRITING_STEPS = {
+  word: { new: { trace: 3, recall: 2 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
+  sentence: { new: { trace: 1, recall: 1 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
+}
+
+// ['trace', 'trace', 'trace', 'recall', 'recall'] for a new word.
+export function planSteps(stage, kind = 'word') {
+  const plan = WRITING_STEPS[kind]?.[stage] ?? WRITING_STEPS.word.review
+  return [...Array(plan.trace).fill('trace'), ...Array(plan.recall).fill('recall')]
+}
+
+// The shadow shown during a step from memory (the malus): the highest rating left. The server applies the same.
+// New or learning: Hard (FSRS keeps it at the same learning step, it comes back soon). In review: Again (Hard would
+// still push it further away).
+export const SHADOW_CAP = { new: 2, learning: 2, review: 1 }
+
+export function ratingCap(stage, shadowShown) {
+  return shadowShown ? (SHADOW_CAP[stage] ?? 1) : 4
+}
+
+// Akane's suggestion after the last step (outlined, never chosen for the learner): Good when every square was
+// right the first time, Again otherwise; never above the cap.
+export function suggestedRating(chars, cap = 4) {
+  const clean = chars.length > 0 && chars.every((c) => c.ok)
+  return Math.min(clean ? 3 : 1, cap)
+}
+
+// Which steps feed "Les kanji que je rate": only steps from memory without the shadow (a trace is a copy).
+export const recordsMisses = (step, shadowShown) => step === 'recall' && !shadowShown
