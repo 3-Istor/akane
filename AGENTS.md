@@ -193,6 +193,13 @@ plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away tod
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
 
+Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
+in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
+render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
+a new screen goes there too, and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
+French stays in the main chunk. The Google Fonts stylesheet loads as `media="print"` and is switched on by
+`lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
