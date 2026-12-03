@@ -19,3 +19,35 @@ def get_or_create_user(db: Session, sub: str, display_name: str) -> User:
         return db.scalar(select(User).where(User.sub == sub))
     db.refresh(user)
     return user
+
+
+def delete_user(db: Session, user_id: int) -> bool:
+    """Delete a user and every row they own, in every table (an admin removing an unused duplicate account).
+
+    Every column that points at users.id is read from the models' metadata, so a table added later is covered.
+    Rows of other people that only make sense with the user's rows go too (votes on their ideas, reactions to their
+    activity); `messages.deleted_by` (an admin who deleted someone else's message) is emptied. False when unknown."""
+    from sqlalchemy import delete, or_, update
+
+    from app.database import Base
+    from app.models import Achievement, DayLog, Idea, IdeaVote, Message, Reaction, StoryRead
+
+    if db.get(User, user_id) is None:
+        return False
+    targets = [f"achievement:{i}" for i in db.scalars(select(Achievement.id).where(Achievement.user_id == user_id))]
+    targets += [f"story:{i}" for i in db.scalars(select(StoryRead.id).where(StoryRead.user_id == user_id))]
+    targets += [f"session:{i}" for i in db.scalars(select(DayLog.id).where(DayLog.user_id == user_id))]
+    if targets:
+        db.execute(delete(Reaction).where(Reaction.target.in_(targets)))
+    db.execute(delete(IdeaVote).where(IdeaVote.idea_id.in_(select(Idea.id).where(Idea.user_id == user_id))))
+    db.execute(update(Message).where(Message.deleted_by == user_id, Message.user_id != user_id).values(deleted_by=None))
+    # Children first (review_logs before cards, jlpt_responses before jlpt_attempts...).
+    for table in reversed(Base.metadata.sorted_tables):
+        if table.name == User.__tablename__:
+            continue
+        columns = [c for c in table.columns if any(fk.column.table.name == User.__tablename__ for fk in c.foreign_keys)]
+        if columns:
+            db.execute(delete(table).where(or_(*(c == user_id for c in columns))))
+    db.execute(delete(User.__table__).where(User.__table__.c.id == user_id))
+    db.commit()
+    return True
