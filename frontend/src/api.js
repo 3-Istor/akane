@@ -53,7 +53,19 @@ async function request(method, path, body, { keepalive = false } = {}) {
 //     is_admin: bool, flags: {golden: bool, hint: bool}, sound_effects: bool} (is_admin, flags and
 //     sound_effects missing on an older backend)
 // The profile's language and sound setting are applied at once (null language: the device's).
-export const getMe = () => request('GET', '/me').then(adoptServerLanguage).then(adoptServerSound)
+// Calls made while one is on its way share it (App and Home both ask at start): one request, not two.
+let meInFlight = null
+export function getMe() {
+  if (!meInFlight) {
+    meInFlight = request('GET', '/me')
+      .then(adoptServerLanguage)
+      .then(adoptServerSound)
+      .finally(() => {
+        meInFlight = null
+      })
+  }
+  return meInFlight
+}
 
 // {new_per_day?: 0..30, reading_per_day?: 0..20, flags?: {golden?: bool, hint?: bool}, sound_effects?: bool} (a bare number is
 // new_per_day; flags are merged with the stored ones) -> same shape as getMe

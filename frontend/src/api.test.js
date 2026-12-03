@@ -23,6 +23,17 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+describe('getMe', () => {
+  it('shares one request between calls made while it is on its way', async () => {
+    const fn = stubFetch(async () => new Response('{"display_name":"A"}', { status: 200 }))
+    const [a, b] = await Promise.all([getMe(), getMe()])
+    expect(fn).toHaveBeenCalledTimes(1)
+    expect(a).toEqual(b)
+    await getMe()
+    expect(fn).toHaveBeenCalledTimes(2)
+  })
+})
+
 describe('request', () => {
   it('asks fetch not to follow redirects', async () => {
     const fn = stubFetch(async () => new Response('{"display_name":"A"}', { status: 200 }))
