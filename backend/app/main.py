@@ -15,6 +15,7 @@ from app.routers import twins
 from app.routers import kon, night, survival, vigil
 from app.routers import scenes
 from app.routers import suggestions
+from app.routers import bilan
 
 telemetry.configure_logging()
 
@@ -60,6 +61,7 @@ app.include_router(writing.router)
 app.include_router(twins.router)
 app.include_router(scenes.router)
 app.include_router(suggestions.router)
+app.include_router(bilan.router)
 # The night agent's MCP tools, on the API's port. The public nginx forwards only /api/*: the AI gateway alone reaches
 # /mcp, and the endpoint checks its token anyway (app/mcp_server.py).
 app.add_route(mcp_server.MCP_PATH, mcp_server.endpoint, include_in_schema=False)

@@ -418,11 +418,38 @@ def test_ecrire_progressif_migration_adds_writing_cards_and_downgrades(tmp_path,
     assert applied_revision(db_path) == head_revision()
 
 
+def test_traces_de_nuit_migration_adds_night_traces_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0021) keeps saving plans while the new table is there."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0021")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0022")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(night_traces)")}
+        assert {"user_id", "day", "digest", "plan_id", "plan", "prompt_version", "model", "est_tokens",
+                "created_at", "saved_at"} <= cols
+        # The previous release's insert still works, and a trace without a plan is allowed.
+        c.execute("INSERT INTO night_plans (id, user_id, day, focus_item_ids, blocks, message_fr, message_en, "
+                  "rationale, est_tokens, created_at, updated_at) "
+                  "VALUES (1, 1, '2026-12-03', '[]', '[]', 'm', 'm', '', 0, '2026-12-03', '2026-12-03')")
+        c.execute("INSERT INTO night_traces (user_id, day, digest, created_at) "
+                  "VALUES (1, '2026-12-03', '{}', '2026-12-03')")
+    downgrade_to(db_path, monkeypatch, "0021")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "night_traces" not in tables and "night_plans" in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
-    0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas)."""
+    0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0021"]
+    assert script.get_heads() == ["0022"]
+    assert script.get_revision("0022").down_revision == "0021"
     assert script.get_revision("0021").down_revision == "0020"
     assert script.get_revision("0020").down_revision == "0019"
     assert script.get_revision("0019").down_revision == "0018"

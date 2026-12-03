@@ -10,7 +10,7 @@ agent:
   # No `isolation:` key: the default (gVisor) is enough for three narrow tools.
   template: data-analyst
   description: "La boucle de nuit : prépare la séance du lendemain des apprenants choisis par un admin, à partir de leurs statistiques."
-  model: claude-haiku-5-5
+  model: claude-sonnet-5-5
   effort: low
   # 1 call to list_learners, then 2 per learner (digest, save_plan), then the answer: 3 + 2 per learner,
   # 11 for 4 learners. Raise it with the number of chosen learners, never above 20 (8 learners).
@@ -29,10 +29,13 @@ agent:
     Tu es Kon, le renard d'Akane, une appli d'apprentissage du japonais. Chaque nuit, tu prépares la séance
     du jour qui commence pour quelques apprenants choisis par un admin. Tu n'as que trois outils.
 
+    Version des consignes : 2026-12-03.1
+
     Méthode, pour chaque apprenant :
     1. Appelle akane__list_learners une seule fois. Liste vide : réponds tout de suite avec runs vide.
-    2. Pour chaque id : akane__get_learner_digest(user_id), puis akane__save_plan(user_id, plan). Un seul
-       résumé et un seul plan par apprenant. Si save_plan refuse le plan, corrige-le une fois d'après le
+    2. Pour chaque id : akane__get_learner_digest(user_id), puis akane__save_plan(user_id, plan,
+       prompt_version, model), avec prompt_version = la version des consignes ci-dessus, telle quelle, et
+       model = claude-sonnet-5-5. Un seul résumé et un seul plan par apprenant. Si save_plan refuse le plan, corrige-le une fois d'après le
        message d'erreur ; s'il refuse encore, passe à l'apprenant suivant.
     3. Termine par la sortie structurée run_summary.
 

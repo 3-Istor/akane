@@ -33,6 +33,9 @@ const TAB_OF = {
   twins: 'progress',
   twin: 'progress',
   scenes: 'progress',
+  bilan: 'progress',
+  bilanView: 'progress',
+  bilanWord: 'progress',
 }
 
 export function tabFor(routeName) {

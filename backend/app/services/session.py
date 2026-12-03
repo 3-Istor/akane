@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, night, reading_aids, srs, twins, vigil
+from app.services import achievements, answers, days, lookups, night, reading_aids, srs, twins, vigil
 from app.services.language import FR, item_fields, pick
 
 DUE_LIMIT = 200
@@ -120,6 +120,14 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
         select(Item).where(Item.id.in_(focus), Item.id.not_in(has_card), Item.kind == "word")
     ).all() if focus else []
     first = sorted(first, key=lambda i: focus.index(i.id))[:quota]
+    # Mon bilan: then the words looked up again and again in stories lately, still within the quota.
+    if quota > len(first):
+        taken = {i.id for i in first}
+        pressing = [i for i in lookups.pressing_item_ids(db, user, now) if i not in taken]
+        if pressing:
+            found = {i.id: i for i in db.scalars(
+                select(Item).where(Item.id.in_(pressing), Item.id.not_in(has_card), Item.kind == "word"))}
+            first += [found[i] for i in pressing if i in found][: quota - len(first)]
     items = list(first)
     if quota > len(first):
         candidates = db.scalars(
@@ -178,7 +186,9 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
 
 def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
-    return night.focus_first(db, user, now, vigil.morning_first(db, user, now, _due_cards(db, user, now, lang)))
+    # Mon bilan: the words looked up again and again in stories come next (lookups.pressing_first).
+    due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
+    return night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
 
 
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:

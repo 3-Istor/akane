@@ -50,6 +50,8 @@ const S = {
   waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
   swain: { label: 'Swain & Lapkin, 1995', url: 'https://en.wikipedia.org/wiki/Comprehensible_output' },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
+  // Mon bilan: true retention against desired retention (docs/research/idees-recherche.md, ajout du 03/12/2026).
+  retention: { label: 'Expertium, Retention', url: 'https://expertium.github.io/Retention.html' },
 }
 
 const f = (id, status, icon, { href = null, demo = null, source = null, flag = false } = {}) => ({
@@ -73,6 +75,8 @@ export const FEATURES = [
   f('profile', 'live', '印', { href: '#/profil' }),
   f('week', 'live', '灯', { href: '#/' }),
   f('placement', 'live', '始', { href: '#/placement' }),
+  // Mon bilan: two sources, true vs desired retention and the interference of related words that spacing reduces.
+  f('bilan', 'live', '振', { href: '#/bilan', source: [S.retention, S.nakata] }),
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),

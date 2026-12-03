@@ -4,6 +4,7 @@ import Unlocked from './components/Unlocked.jsx'
 import { Suspense, useEffect } from 'react'
 import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
+import { PATH_VIEW } from './lib/bilan.js'
 import { screen } from './lib/chunks.js'
 import { track } from './lib/track.js'
 import { parsePath, useRoute } from './router.js'
@@ -12,6 +13,7 @@ import Home from './screens/Home.jsx'
 // Every screen but Home comes in its own chunk, loaded the first time it is opened (the first route before the first
 // render, see preloadRoute; the usual next ones once the first screen is drawn, see prefetchScreens): the first load
 // carries only what Home needs.
+const Bilan = screen(() => import('./screens/Bilan.jsx'))
 const Dojo = screen(() => import('./screens/Dojo.jsx'))
 const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
 const JlptDrill = screen(() => import('./screens/JlptDrill.jsx'))
@@ -66,6 +68,9 @@ export const ROUTE_SCREENS = {
   writing: Writing,
   writingDictation: Writing,
   writingSentence: Writing,
+  bilan: Bilan,
+  bilanView: Bilan,
+  bilanWord: Bilan,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -141,6 +146,9 @@ function Screen({ name, params }) {
   if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
   if (name === 'scenes') return <Scenes />
   if (name === 'scene') return <Scene key={params.slug} slug={params.slug} />
+  if (name === 'bilan') return <Bilan view="overview" />
+  if (name === 'bilanView') return <Bilan key={params.view} view={PATH_VIEW[params.view]} />
+  if (name === 'bilanWord') return <Bilan key={params.slug} view="word" slug={params.slug} />
   return <NotFound />
 }
 

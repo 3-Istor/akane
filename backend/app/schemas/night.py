@@ -1,6 +1,6 @@
 """La boucle de nuit: the plan the night agent writes (strict), and what the app serves from it."""
 import re
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -141,3 +141,88 @@ class AdminNightOut(BaseModel):
 
 class AdminNightIn(BaseModel):
     ai_plan: bool
+
+
+# ------------------------------------------------------------------ traces and evaluation (admins)
+
+class OutcomeCount(BaseModel):
+    n: int  # cards reviewed in the window (first review of each)
+    ok: int  # of those, passed (rating 2 to 4)
+    rate: float | None = None  # ok / n, None when n is 0
+
+
+class OutcomeStory(BaseModel):
+    slug: str
+    read: bool
+
+
+class PlanOutcome(BaseModel):
+    complete: bool  # the window (the plan's day and the days after it) is over
+    followed: bool | None = None  # None for a plan whose day is not over
+    seen: bool | None = None
+    session_done: bool | None = None
+    focus: OutcomeCount
+    others: OutcomeCount
+    wrong_before: int  # wrong typed readings on the focus items, before the plan's day
+    wrong_after: int  # and from it
+    story: OutcomeStory | None = None
+
+
+class NightEvalVersion(BaseModel):
+    prompt_version: str  # "?" when unknown
+    plans: int
+    complete: int  # the totals below count only these
+    followed: int
+    followed_rate: float | None = None
+    focus_n: int
+    focus_ok: int
+    focus_rate: float | None = None
+    others_n: int
+    others_ok: int
+    others_rate: float | None = None
+    story_planned: int
+    story_read: int
+    wrong_before: int
+    wrong_after: int
+
+
+class NightEvalPlan(PlanOutcome):
+    plan_id: int
+    user_id: int
+    name: str
+    day: date
+    prompt_version: str
+    model: str | None = None
+    est_tokens: int
+    blocks: list[str]
+    focus_count: int
+
+
+class NightEvalOut(BaseModel):
+    since: date
+    outcome_days: int
+    versions: list[NightEvalVersion]
+    plans: list[NightEvalPlan]
+
+
+class NightTraceOut(BaseModel):
+    id: int
+    user_id: int
+    day: date
+    digest_at: datetime
+    saved_at: datetime | None = None
+    prompt_version: str | None = None
+    model: str | None = None
+    est_tokens: int | None = None
+    digest: dict | None = None
+    plan: dict | None = None
+    superseded: bool
+    outcome: PlanOutcome | None = None
+
+
+class NightTracesOut(BaseModel):
+    since: date
+    outcome_days: int
+    retention_days: int
+    truncated: bool
+    traces: list[NightTraceOut]

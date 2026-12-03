@@ -19,7 +19,7 @@ from app.models import (
 )
 from app.schemas.events import EventName
 from app.schemas.night import FIXED_BLOCKS, PlanIn
-from app.services import days, events, kana, srs
+from app.services import bilan, days, events, kana, srs
 from app.services.jlpt import weakest_section
 from app.services.language import FR, pick
 
@@ -288,6 +288,9 @@ def build_digest(db: Session, user: User, now: datetime) -> dict:
         "stories": _stories(db, user),
         "usage_14d": _usage(db, user, since),
         "last_plan": _last_plan(db, user, day),
+        # Mon bilan: weak families, leeches, words looked up but not retained, sound known but not the kanji,
+        # sure vs guessing [n, ok], median time of right answers by card kind (numbers and item ids only).
+        "bilan": bilan.digest_part(db, user, now),
     }
 
 

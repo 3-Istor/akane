@@ -282,6 +282,18 @@ export const getAdminNight = () => request('GET', '/admin/night')
 
 // -> the user's row, as in getAdminNight
 export const setAdminNight = (userId, aiPlan) => request('PUT', `/admin/night/${Number(userId)}`, { ai_plan: Boolean(aiPlan) })
+
+// Admins only. The outcome of past plans by version of the agent's instructions.
+// -> {since, outcome_days, versions: [{prompt_version, plans, complete, followed, followed_rate, focus_n, focus_ok,
+//     focus_rate, others_n, others_ok, others_rate, story_planned, story_read, wrong_before, wrong_after}],
+//     plans: [{plan_id, user_id, name, day, prompt_version, model, est_tokens, blocks, focus_count, complete,
+//     followed, seen, session_done, focus: {n, ok, rate}, others: {n, ok, rate}, wrong_before, wrong_after,
+//     story: {slug, read} | null}]}
+export const getAdminNightEval = () => request('GET', '/admin/night/eval')
+
+// The traces export (digest, plan, version, outcome), opened in the admin's browser as JSON.
+export const adminNightTracesUrl = (since) =>
+  `/api/admin/night/traces${since ? `?since=${encodeURIComponent(since)}` : ''}`
 // ---- Les kanji (switch `kanji`) ----
 // -> {kanji: [{char, meaning, strokes: n, met, solid}]}, in order of the most frequent word that uses each
 export const getKanjiList = () => request('GET', '/kanji')
@@ -346,3 +358,17 @@ export const getSuggestions = (dojoAudio = false) => request('GET', `/suggestion
 export const dismissSuggestion = (id) => request('POST', `/suggestions/${encodeURIComponent(id)}/dismiss`)
 
 export const getScenePrompt = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}/claude`)
+
+// Mon bilan (the learner's own data only): the analysis, the words, one word with its history, the review journal
+// (newest first, by pages: next page with before = next_before) and the compact export for an AI (a string).
+export const getBilan = () => request('GET', '/bilan')
+export const getBilanWords = () => request('GET', '/bilan/words')
+export const getBilanWord = (slug) => request('GET', `/bilan/words/${encodeURIComponent(slug)}`)
+export const getBilanJournal = ({ before, limit = 50, item } = {}) => {
+  const q = new URLSearchParams({ limit: String(limit) })
+  if (before) q.set('before', String(before))
+  if (item) q.set('item', item)
+  return request('GET', `/bilan/journal?${q}`)
+}
+export const getBilanExport = () => request('GET', '/bilan/export')
+export const BILAN_EXPORT_URL = '/api/bilan/export?download=1'

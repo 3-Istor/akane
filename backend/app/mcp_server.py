@@ -9,6 +9,7 @@ import json
 import logging
 from contextlib import asynccontextmanager, contextmanager
 from functools import lru_cache
+from typing import Annotated
 
 import jwt
 from mcp.server.mcpserver import Context, MCPServer
@@ -16,18 +17,22 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.streamable_http_manager import StreamableHTTPASGIApp
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
+from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app.config import get_settings
 from app.database import SessionLocal
 from app.schemas.night import PlanIn
-from app.services import night
+from app.services import night, night_traces
 from app.services.clock import utcnow
 
 logger = logging.getLogger(__name__)
 
 TOOLS = ("list_learners", "get_learner_digest", "save_plan")
+# save_plan's run metadata, kept with the trace: "2026-12-03.1", "claude-sonnet-5-5".
+PROMPT_VERSION = r"^[0-9A-Za-z][0-9A-Za-z._-]{0,39}$"
+MODEL = r"^[0-9A-Za-z][0-9A-Za-z._:/@-]{0,59}$"
 MCP_PATH = "/mcp"
 
 
@@ -125,24 +130,35 @@ def list_learners(ctx: Context) -> str:
 @server.tool(annotations=_READ, structured_output=False)
 def get_learner_digest(user_id: int, ctx: Context) -> str:
     """Aggregated stats of one chosen learner over 14 days: retention, due load, confusions, weak dojo contrasts,
-    JLPT, stories, words close to retained, new word candidates, usage, last plan and whether it was followed.
+    JLPT, stories, words close to retained, new word candidates, usage, last plan and whether it was followed;
+    `bilan`: weak word families, leech ids, looked up but not retained [id, n], kanji_gap (sound known, kanji not
+    yet), cal sure/guess [n, ok], ms median time of right answers by card kind.
     Keys: r reading, k card kind (m meaning, r reading), s stability in days, n count, ok success rate."""
     _tool_caller(ctx)
     with open_db() as db:
         try:
-            return night.compact(night.digest(db, user_id, now()))
+            # Kept as served (table night_traces), to review the instructions later.
+            return night.compact(night_traces.served_digest(db, user_id, now()))
         except night.NotSelected:
             raise ToolError("This learner is not chosen for a night plan")
 
 
 @server.tool(annotations=_WRITE, structured_output=False)
-def save_plan(user_id: int, plan: PlanIn, ctx: Context) -> str:
+def save_plan(
+    user_id: int,
+    plan: PlanIn,
+    ctx: Context,
+    prompt_version: Annotated[str | None, Field(
+        max_length=40, pattern=PROMPT_VERSION,
+        description="The version of your instructions, as written in them (Version des consignes)")] = None,
+    model: Annotated[str | None, Field(max_length=60, pattern=MODEL, description="Your model id, if known")] = None,
+) -> str:
     """Save the plan of one chosen learner for the day the digest names (one per learner and day: saving again
-    replaces it). Item ids and story slugs must come from that learner's digest."""
+    replaces it). Item ids and story slugs must come from that learner's digest. Pass prompt_version (and model)."""
     _tool_caller(ctx, write=True)
     with open_db() as db:
         try:
-            result = night.save_plan(db, user_id, plan, now())
+            result = night_traces.saved_plan(db, user_id, plan, now(), prompt_version, model)
         except night.NotSelected:
             raise ToolError("This learner is not chosen for a night plan")
         except night.PlanRejected as rejected:

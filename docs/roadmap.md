@@ -72,6 +72,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 3 : boucle de nuit
 
 - [x] Session Claude planifiée : lit les stats et prépare la séance du lendemain (la boucle de nuit, en test ; les histoires restent écrites hors ligne)
+- [x] Traces de la boucle de nuit : résumé servi, plan, version des consignes et modèle gardés 90 jours (`night_traces`), effet de chaque plan mesuré à la lecture et comparé par version dans le Labo, export JSON et revue hebdomadaire par pull request (`tools/night/review-prompt.md`) ; l'agent ne réécrit jamais ses consignes
+- [ ] Traces, suite : première revue des consignes après deux semaines de plans versionnés
 - [ ] Histoires tissées depuis la file FSRS, avec vérificateur de vocabulaire sans IA (recherche 5, idée 7)
 - [ ] Tableau de bord honnête : mots solides, rétention réelle, couverture de texte (recherche 7, idée 19)
 - [ ] Rappel en production et quiz éclair après l'histoire (recherche 1, idées 1 et 3) ; le quiz est en test au Labo, à écrire aussi pour les histoires de la nuit

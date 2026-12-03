@@ -1,0 +1,696 @@
+/* Mon bilan: paper cards on indigo, like Progress; charts in indigo ink with a vermilion accent. */
+.bilan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.bilan__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bilan__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.bilan__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bilan__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.bilan__title-fr {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+/* The four views, a row of paper tabs */
+.bilan__views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bilan__view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: 0 4px;
+  border: var(--border);
+  border-radius: var(--radius-button);
+  background: var(--indigo-raised);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.bilan__view--on {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-small);
+}
+
+.bilan__intro {
+  color: var(--on-indigo-muted);
+  font-size: 15px;
+}
+
+.bilan__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bilan__card-title {
+  font-size: 19px;
+}
+
+.bilan__note {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.bilan__todo {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--vermilion);
+  border-radius: 4px;
+  background: var(--warm-white);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.bilan .bilan__intro + .bilan__todo,
+.bilan > .bilan__todo {
+  color: var(--ink);
+}
+
+.bilan__todo-mark {
+  color: var(--vermilion);
+  font-size: 11px;
+}
+
+.bilan__advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.bilan__advice-list li::marker {
+  color: var(--vermilion);
+}
+
+/* Key figures */
+.bilan__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.bilan__figures dt,
+.bilan__pairs dt {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.bilan__figures dd,
+.bilan__pairs dd {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.bilan__pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* Charts */
+.bchart,
+.lchart,
+.stagebar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bchart__base,
+.lchart__base {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+}
+
+.bchart__bar {
+  fill: var(--indigo);
+}
+
+.bchart__bar--now {
+  fill: var(--indigo-raised);
+}
+
+.bchart__part {
+  fill: var(--vermilion);
+}
+
+.bchart__value,
+.bchart__label,
+.lchart__label {
+  fill: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.bchart__value {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.lchart__line {
+  fill: none;
+  stroke: var(--indigo);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.lchart__dot {
+  fill: var(--indigo);
+}
+
+.lchart__series--reading .lchart__line,
+.lchart__series--predicted .lchart__line {
+  stroke: var(--gold-deep);
+  stroke-dasharray: 5 4;
+}
+
+.lchart__series--reading .lchart__dot,
+.lchart__series--predicted .lchart__dot {
+  fill: var(--gold-deep);
+}
+
+.lchart__target {
+  stroke: var(--vermilion);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+
+.bilan__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.bilan__key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--indigo);
+}
+
+.bilan__key--reading,
+.bilan__key--predicted {
+  background: var(--gold-deep);
+}
+
+.bilan__key--again,
+.bilan__key--target {
+  background: var(--vermilion);
+}
+
+.bilan__key--target {
+  height: 3px;
+}
+
+/* Stages of the cards */
+.stagebar {
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  background: var(--warm-white);
+}
+
+.stagebar__seg--new,
+.bilan__key--stage-new {
+  fill: var(--paper);
+  background: var(--paper);
+  outline: 1px solid var(--ink-muted);
+}
+
+.stagebar__seg--short,
+.bilan__key--stage-short {
+  fill: var(--ko-bg);
+  background: var(--ko-bg);
+}
+
+.stagebar__seg--week,
+.bilan__key--stage-week {
+  fill: var(--gold);
+  background: var(--gold);
+}
+
+.stagebar__seg--month,
+.bilan__key--stage-month {
+  fill: var(--indigo-track);
+  background: var(--indigo-track);
+}
+
+.stagebar__seg--solid,
+.bilan__key--stage-solid {
+  fill: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.bilan__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bilan__stage-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bilan__stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* Meaning vs reading */
+.bilan__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bilan__table th,
+.bilan__table td {
+  padding: 6px 4px;
+  border-bottom: 1px dashed var(--ink-muted);
+  text-align: right;
+}
+
+.bilan__table th[scope='row'] {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.bilan__table thead th {
+  font-weight: 700;
+}
+
+.bilan__ex,
+.bilan__reasons,
+.bilan__lookups {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 14px;
+}
+
+.bilan__export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Families */
+.bilan__families {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bilan__family {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bilan__family--weak {
+  border-color: var(--vermilion);
+}
+
+.bilan__family-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bilan__family-name {
+  font-size: 18px;
+}
+
+.bilan__chip {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--warm-white);
+}
+
+.bilan__chip--weak {
+  background: var(--ko-bg);
+  color: var(--ko-ink);
+}
+
+.bilan__chip--ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.bilan__chip--few {
+  color: var(--ink-muted);
+}
+
+.bilan__family-figures {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.bilan__family-rate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+}
+
+.ratebar {
+  position: relative;
+  flex: 0 0 96px;
+  height: 10px;
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  background: var(--warm-white);
+  overflow: hidden;
+}
+
+.ratebar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--indigo);
+}
+
+.ratebar__fill--warn {
+  background: var(--vermilion);
+}
+
+.bilan__worst,
+.bilan__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bilan__word-chip {
+  padding: 4px 10px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: var(--font-jp);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Words */
+.bilan__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bilan__filter {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--indigo-raised);
+  color: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bilan__filter--on {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bilan__filter-n {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.bilan__words,
+.bilan__journal {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bilan__words.card,
+.bilan__journal.card {
+  padding: 4px var(--space-3);
+}
+
+.bilan__word + .bilan__word,
+.bilan__entry + .bilan__entry {
+  border-top: 1px dashed var(--ink-muted);
+}
+
+.bilan__word-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bilan__word-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.bilan__word-jp {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.bilan__word-reading {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.bilan__word-fr {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.bilan__word-stats {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.bilan__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bilan__tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--outline);
+  background: var(--warm-white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bilan__tag--leech,
+.bilan__tag--confused {
+  background: var(--ko-bg);
+  color: var(--ko-ink);
+}
+
+.bilan__tag--golden {
+  background: var(--gold-light);
+  color: var(--gold-ink);
+}
+
+.bilan__tag--sound_not_kanji,
+.bilan__tag--looked_up {
+  background: var(--paper);
+}
+
+/* One word */
+.bilan__wordhead-jp {
+  font-family: var(--font-jp);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.bilan__wordhead-reading {
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.bilan__wordhead-fr {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bilan__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.bilan__cardpanel h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.bilan__kv {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.bilan__kv div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bilan__kv dt {
+  color: var(--ink-muted);
+}
+
+.bilan__kv dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Journal */
+.bilan__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.bilan__entry-when {
+  color: var(--ink-muted);
+  min-width: 7.5em;
+}
+
+.bilan__entry-jp {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bilan__entry-kind {
+  color: var(--ink-soft);
+}
+
+.bilan__rating {
+  padding: 0 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--paper);
+}
+
+.bilan__rating--1 {
+  background: var(--ko-bg);
+  color: var(--ko-ink);
+}
+
+.bilan__rating--3,
+.bilan__rating--4 {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.bilan__entry-more {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+}
+
+.bilan__stage-count {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.lchart__value {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
