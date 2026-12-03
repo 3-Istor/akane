@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   exampleUrl,
+  getWordIndex,
+  hasWordAudio,
+  loadWordIndex,
+  playSequence,
+  resetWordIndex,
+  subscribeWordIndex,
   isMissing,
   looksLikeAudio,
   probe,
@@ -111,5 +117,70 @@ describe('probe', () => {
     })
     expect(await probe('/audio/words/x.m4a', fetcher)).toBe(true)
     expect(isMissing('/audio/words/x.m4a')).toBe(false)
+  })
+})
+
+describe('word audio index', () => {
+  const json = (body, type = 'application/json') => ({ ok: true, headers: { get: () => type }, json: async () => body })
+
+  beforeEach(() => resetWordIndex())
+
+  it('knows which words have their audio, once loaded', async () => {
+    const fetcher = vi.fn(async () => json(['hare', 'ame']))
+    expect(hasWordAudio('hare')).toBe(false) // not loaded yet: no button
+    await loadWordIndex(fetcher)
+    expect(hasWordAudio('hare')).toBe(true)
+    expect(hasWordAudio('kumo')).toBe(false)
+    expect(hasWordAudio(undefined)).toBe(false)
+    await loadWordIndex(fetcher)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(fetcher).toHaveBeenCalledWith('/audio/words.json')
+  })
+
+  it('tells its listeners when it arrives', async () => {
+    const listener = vi.fn()
+    const stopListening = subscribeWordIndex(listener)
+    await loadWordIndex(async () => json(['hare']))
+    expect(listener).toHaveBeenCalledTimes(1)
+    expect(getWordIndex().has('hare')).toBe(true)
+    stopListening()
+  })
+
+  it('shows no button when the index is missing, and asks again next time', async () => {
+    await loadWordIndex(async () => json('<html>', 'text/html'))
+    expect(hasWordAudio('hare')).toBe(false)
+    await loadWordIndex(async () => {
+      throw new TypeError('offline')
+    })
+    expect(hasWordAudio('hare')).toBe(false)
+    await loadWordIndex(async () => json(['hare']))
+    expect(hasWordAudio('hare')).toBe(true)
+  })
+
+  it('ignores what is not a list of slugs', async () => {
+    await loadWordIndex(async () => json({ hare: true }))
+    expect(hasWordAudio('hare')).toBe(false)
+  })
+})
+
+describe('playSequence', () => {
+  it('plays each url after the other, skips a missing one, then says it is done', () => {
+    const calls = []
+    const player = (url, handlers) => calls.push({ url, ...handlers })
+    const onDone = vi.fn()
+    playSequence(['/a', null, '/b', '/c'], { player, onDone })
+    expect(calls.map((c) => c.url)).toEqual(['/a'])
+    calls[0].onEnd()
+    calls[1].onError()
+    expect(calls.map((c) => c.url)).toEqual(['/a', '/b', '/c'])
+    expect(onDone).not.toHaveBeenCalled()
+    calls[2].onEnd()
+    expect(onDone).toHaveBeenCalledTimes(1)
+  })
+
+  it('stops when another sound replaces it (its onEnd is never called)', () => {
+    const calls = []
+    playSequence(['/a', '/b'], { player: (url, handlers) => calls.push({ url, ...handlers }) })
+    expect(calls).toHaveLength(1)
   })
 })

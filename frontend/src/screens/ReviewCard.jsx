@@ -4,8 +4,9 @@ import Button from '../components/Button.jsx'
 import { ChoiceMark } from '../components/Choice.jsx'
 import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
+import ListenWord from '../components/ListenWord.jsx'
 import { KanjiButtons } from '../components/kanji/KanjiSheet.jsx'
-import { exampleUrl, wordUrl } from '../lib/audio.js'
+import { exampleUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
 import { useT } from '../i18n/index.js'
 import { kanjiIn } from '../lib/kanji.js'
@@ -300,7 +301,7 @@ const ReviewCard = forwardRef(function ReviewCard(
               >
                 {item.reading}
               </p>
-              <SpeakerButton url={wordUrl(item.slug)} label={t('card.listenWord')} />
+              <ListenWord slug={item.slug} word={item.jp} size="md" />
             </div>
             {reading && <Verdict answer={answer} />}
             {golden && <GoldenNote />}

@@ -51,6 +51,48 @@ export function resetStoryIndex() {
   indexPromise = null
 }
 
+// Words that have their audio: /audio/words.json, a sorted list of slugs written by tools/voice/make_index.py.
+// Until it is loaded, and when it cannot be, no word shows a "listen" button: never a broken button.
+let wordIndex = null // Set of slugs, once loaded
+let wordPromise = null
+const wordListeners = new Set()
+
+export function loadWordIndex(fetcher = globalThis.fetch) {
+  if (wordIndex) return Promise.resolve(wordIndex)
+  if (!wordPromise) {
+    wordPromise = Promise.resolve()
+      .then(() => fetcher(`${BASE}/words.json`))
+      .then((response) => {
+        const type = response?.headers?.get?.('content-type') ?? ''
+        if (!response?.ok || type.includes('text/html')) throw new Error('words.json missing')
+        return response.json()
+      })
+      .then((list) => {
+        wordIndex = new Set(Array.isArray(list) ? list.filter((s) => typeof s === 'string') : [])
+        wordListeners.forEach((listener) => listener())
+        return wordIndex
+      })
+      .catch(() => null)
+      .finally(() => {
+        wordPromise = null
+      })
+  }
+  return wordPromise
+}
+
+export const hasWordAudio = (slug) => Boolean(slug && wordIndex?.has(slug))
+export const getWordIndex = () => wordIndex
+
+export function subscribeWordIndex(listener) {
+  wordListeners.add(listener)
+  return () => wordListeners.delete(listener)
+}
+
+export function resetWordIndex() {
+  wordIndex = null
+  wordPromise = null
+}
+
 // Files known to be missing (404, or the SPA page answered instead): their buttons are hidden.
 const missing = new Set()
 export const isMissing = (url) => missing.has(url)
@@ -135,6 +177,21 @@ export function play(url, { onEnd, onError } = {}) {
     finish()
     failed?.(error)
   })
+}
+
+// Plays urls one after the other (the example words of a kanji); a file that fails is skipped. Another sound
+// started meanwhile ends the sequence, since a replaced sound's onEnd is never called.
+export function playSequence(urls, { onDone, player = play } = {}) {
+  const list = urls.filter(Boolean)
+  const step = (i) => {
+    if (i >= list.length) {
+      onDone?.()
+      return
+    }
+    const next = () => step(i + 1)
+    player(list[i], { onEnd: next, onError: next })
+  }
+  step(0)
 }
 
 export function stop() {

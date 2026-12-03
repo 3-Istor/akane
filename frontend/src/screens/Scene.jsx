@@ -6,6 +6,7 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
+import ListenWord from '../components/ListenWord.jsx'
 import { useT } from '../i18n/index.js'
 import { isMissing, play, probe, wordUrl } from '../lib/audio.js'
 import { errorMessage } from '../lib/errors.js'
@@ -230,7 +231,7 @@ function Shadowing({ scene, task }) {
           <ul className="scene-shadow__words">
             {task.words.map((w) => (
               <li key={w.slug} className="scene-word">
-                <SpeakerButton url={wordUrl(w.slug)} size="sm" label={t('scenes.listenWord', { word: w.jp })} />
+                <ListenWord slug={w.slug} word={w.jp} />
                 <span className="scene-word__line">
                   <span lang="ja" className="scene-word__jp">
                     {w.jp}

@@ -6,6 +6,7 @@ import { answerOf, localResult, promptKey, wordsClass } from '../../lib/twins.js
 import Button from '../Button.jsx'
 import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import SpeakerButton from '../SpeakerButton.jsx'
+import ListenWord from '../ListenWord.jsx'
 import './TwinsRound.css'
 
 function Parts({ parts, className }) {
@@ -43,7 +44,7 @@ export function Contrast({ round, audio = true }) {
                 ))}
               </span>
             )}
-            {audio && <SpeakerButton url={wordUrl(w.slug)} size="sm" label={t('twins.listen', { word: w.jp })} />}
+            {audio && <ListenWord slug={w.slug} word={w.jp} />}
           </li>
         ))}
       </ul>

@@ -6,6 +6,7 @@ import Button from '../components/Button.jsx'
 import { ChoiceVerdict } from '../components/Choice.jsx'
 import { sfxVerdict } from '../lib/sfx.js'
 import Icon from '../components/Icon.jsx'
+import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
 import { JlptQuestion } from '../components/Jlpt.jsx'
 import Segments from '../components/Segments.jsx'
 import { useT } from '../i18n/index.js'
@@ -18,10 +19,17 @@ function Feedback({ item, verdict, onAdd, added }) {
   const t = useT()
   const word = verdict.word
   const wordText = word ? `${word.jp}${word.reading !== word.jp ? ` (${word.reading})` : ''}` : ''
+  const index = useWordIndex()
   return (
     <section className={`card jlpt-feedback${verdict.correct ? ' jlpt-feedback--right' : ''}`} aria-live="polite">
       <ChoiceVerdict right={verdict.correct} answer={item.options[verdict.answer]} live={false} className="jlpt-feedback__verdict" />
       <p className="jlpt-feedback__why">{verdict.explanation_fr}</p>
+      {word && index?.has(word.slug) && (
+        <p className="jlpt-feedback__word">
+          <span lang="ja">{wordText}</span>
+          <ListenWord slug={word.slug} word={word.jp} />
+        </p>
+      )}
       {word && !verdict.correct && (verdict.can_add || added !== null) && (
         <>
           {added === null ? (

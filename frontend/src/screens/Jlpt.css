@@ -383,6 +383,15 @@
   font-size: 15px;
 }
 
+.jlpt-feedback__word {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 700;
+}
+
 .jlpt-feedback__added {
   font-size: 15px;
   font-weight: 700;

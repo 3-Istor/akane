@@ -11,6 +11,7 @@ import Kana from '../components/Kana.jsx'
 import SoundToggle from '../components/SoundToggle.jsx'
 import { FadeHint, MysteryBand, MysteryNote, MysteryRecap, PretestCard, QuizCard, QuizResult } from '../components/story/Lire.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
+import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
 import { pause, play, resume, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
@@ -113,9 +114,12 @@ function Gloss({ gloss, popRef, onKanji, onClose }) {
       <button type="button" className="gloss__close" aria-label={t('story.glossClose')} onClick={onClose}>
         <Icon name="close" size={16} strokeWidth={2.6} />
       </button>
-      <p lang="ja" className="gloss__jp">
-        {segment.t}
-      </p>
+      <div className="gloss__head">
+        <p lang="ja" className="gloss__jp">
+          {segment.t}
+        </p>
+        <ListenWord slug={segment.s} word={segment.t} className="gloss__listen" />
+      </div>
       {segment.r && segment.r !== segment.t && (
         <p lang="ja" className="gloss__reading">
           {segment.r}
@@ -239,6 +243,7 @@ export default function Story({ slug }) {
   const [furigana, setFurigana] = useState(readFurigana)
   const [gloss, setGloss] = useState(null) // {index, segment, anchor, place}
   const kanjiOn = useKanjiFlag() // switch `kanji`: "Voir le kanji" in the gloss
+  useWordIndex() // loaded before the first gloss, so its 🔊 is there when it opens
   const writingOn = useWritingFlag() // switch `writing`: "Écrire une phrase de l'histoire" at the end
   const [kanji, setKanji] = useState(null) // {char, anchor}: the kanji shown in the sheet over the story
   const [tapReading, setTapReading] = useState(-1) // word whose furigana a tap revealed

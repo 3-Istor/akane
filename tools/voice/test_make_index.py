@@ -43,3 +43,16 @@ def test_write_index(tmp_path):
 
 def test_missing_manifest(tmp_path):
     assert mi.main(["--audio", str(tmp_path)]) == 1
+
+
+def test_word_index_lists_word_slugs_sorted():
+    manifest = {"files": {**MANIFEST["files"],
+                          "words/ame-2": {"key": "words/ame-2", "path": "words/ame-2.m4a", "text": "あめ"}}}
+    assert mi.word_index(manifest) == ["ame", "ame-2"]
+
+
+def test_write_index_also_writes_words(tmp_path):
+    (tmp_path / "manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    assert mi.main(["--audio", str(tmp_path)]) == 0
+    assert json.loads((tmp_path / "words.json").read_text(encoding="utf-8")) == ["ame"]
+    assert not (tmp_path / "words.json.tmp").exists()

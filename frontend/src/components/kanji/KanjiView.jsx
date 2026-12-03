@@ -5,6 +5,10 @@ import { errorMessage } from '../../lib/errors.js'
 import { familyCount, uniqueKun } from '../../lib/kanji.js'
 import { track } from '../../lib/track.js'
 import Art from '../Art.jsx'
+import Icon from '../Icon.jsx'
+import ListenWord, { useWordIndex } from '../ListenWord.jsx'
+import { useAudioState } from '../SpeakerButton.jsx'
+import { playSequence, stop, wordUrl } from '../../lib/audio.js'
 import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import { sfx, sfxVerdict } from '../../lib/sfx.js'
 import Credits from './Credits.jsx'
@@ -204,6 +208,28 @@ function Family({ family, current, onOpen }) {
   )
 }
 
+// "Écouter les mots": the kanji's words that have their audio, one after the other (a bare reading has none).
+// A second tap stops them.
+function ListenAll({ words }) {
+  const t = useT()
+  const index = useWordIndex()
+  const state = useAudioState()
+  const urls = words.filter((w) => index?.has(w.slug)).map((w) => wordUrl(w.slug))
+  if (urls.length === 0) return null
+  const playing = state.status === 'playing' && urls.includes(state.url)
+  return (
+    <button
+      type="button"
+      className={`kanji-listen${playing ? ' kanji-listen--playing' : ''}`}
+      aria-pressed={playing}
+      onClick={() => (playing ? stop() : playSequence(urls))}
+    >
+      <Icon name="speaker" size={18} />
+      <span>{t(playing ? 'kanji.listenStop' : 'kanji.listenWords', { n: urls.length })}</span>
+    </button>
+  )
+}
+
 // One kanji: big, in ink; its components; Akane's words that use it; its sound families; the stroke
 // order and the tracing pad. `onOpen(char)` opens another kanji (a component, a family member).
 // `compact` (Labo demo) leaves out the words.
@@ -274,6 +300,8 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
             )}
           </dl>
           <p className="kanji-hero__strokes">{t('kanji.strokes', { n: data.strokes.length })}</p>
+          {/* While Kon waits for a guess, the words heard would give the reading away. */}
+          {!compact && !guess && <ListenAll words={data.words} />}
         </div>
       </header>
 
@@ -315,6 +343,7 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
                 )}
                 <span className="kanji-word__meaning">{w.meaning}</span>
                 {w.status && <span className="kanji-word__status">{t(`kanji.status.${w.status}`)}</span>}
+                {!guess && <ListenWord slug={w.slug} word={w.jp} className="kanji-word__listen" />}
               </li>
             ))}
           </ul>
