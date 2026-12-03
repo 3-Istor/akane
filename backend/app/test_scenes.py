@@ -91,6 +91,7 @@ def test_every_answer_is_polite():
                 assert core.endswith(POLITE) or text in SET_PHRASES, (s.slug, t.id, text)
 
 
+@pytest.mark.skipif(not AUDIO_WORDS.is_dir(), reason="the frontend audio is not in the backend image (CI)")
 def test_key_words_have_their_audio():
     for s in scenes.load().scenes:
         for t in s.tasks:
