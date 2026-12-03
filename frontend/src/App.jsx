@@ -4,8 +4,10 @@ import Unlocked from './components/Unlocked.jsx'
 import { lazy, Suspense, useEffect } from 'react'
 import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
+import { PATH_VIEW } from './lib/bilan.js'
 import { track } from './lib/track.js'
 import { useRoute } from './router.js'
+import Bilan from './screens/Bilan.jsx'
 import Dojo from './screens/Dojo.jsx'
 import Home from './screens/Home.jsx'
 import Jlpt from './screens/Jlpt.jsx'
@@ -85,6 +87,9 @@ function Screen({ name, params }) {
   if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
   if (name === 'scenes') return <Scenes />
   if (name === 'scene') return <Scene key={params.slug} slug={params.slug} />
+  if (name === 'bilan') return <Bilan view="overview" />
+  if (name === 'bilanView') return <Bilan key={params.view} view={PATH_VIEW[params.view]} />
+  if (name === 'bilanWord') return <Bilan key={params.slug} view="word" slug={params.slug} />
   return <NotFound />
 }
 

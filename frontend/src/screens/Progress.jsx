@@ -373,6 +373,11 @@ export default function Progress() {
             </section>
           )}
 
+          <a href="#/bilan" className="btn btn--paper btn--md btn--block progress__bilan">
+            <span>{t('bilan.progressLink')}</span>
+            <span className="btn__sub">{t('bilan.progressSub')}</span>
+          </a>
+
           {pitfalls > 0 && (
             <a href="#/pieges" className="btn btn--paper btn--md btn--block progress__pitfalls">
               <span>{t('progress.pitfalls', { n: pitfalls })}</span>

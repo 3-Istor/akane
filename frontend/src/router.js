@@ -29,6 +29,9 @@ const ROUTES = [
   { name: 'twin', pattern: /^\/jumeaux\/([^/]+)$/, keys: ['key'] },
   { name: 'scenes', pattern: /^\/scenes$/ },
   { name: 'scene', pattern: /^\/scenes\/([^/]+)$/, keys: ['slug'] },
+  { name: 'bilan', pattern: /^\/bilan$/ },
+  { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
+  { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
 ]
 
 const notFound = () => ({ name: 'notFound', params: {} })

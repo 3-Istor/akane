@@ -331,3 +331,17 @@ export const getSuggestions = (dojoAudio = false) => request('GET', `/suggestion
 export const dismissSuggestion = (id) => request('POST', `/suggestions/${encodeURIComponent(id)}/dismiss`)
 
 export const getScenePrompt = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}/claude`)
+
+// Mon bilan (the learner's own data only): the analysis, the words, one word with its history, the review journal
+// (newest first, by pages: next page with before = next_before) and the compact export for an AI (a string).
+export const getBilan = () => request('GET', '/bilan')
+export const getBilanWords = () => request('GET', '/bilan/words')
+export const getBilanWord = (slug) => request('GET', `/bilan/words/${encodeURIComponent(slug)}`)
+export const getBilanJournal = ({ before, limit = 50, item } = {}) => {
+  const q = new URLSearchParams({ limit: String(limit) })
+  if (before) q.set('before', String(before))
+  if (item) q.set('item', item)
+  return request('GET', `/bilan/journal?${q}`)
+}
+export const getBilanExport = () => request('GET', '/bilan/export')
+export const BILAN_EXPORT_URL = '/api/bilan/export?download=1'

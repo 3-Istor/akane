@@ -508,7 +508,8 @@ def families(data: Data, rows: list[dict]) -> list[dict]:
         weak = (reviews >= WEAK_MIN_REVIEWS and again >= WEAK_MIN_AGAINS and (rate or 0) >= threshold) \
             or looked >= WEAK_LOOKUPS
         status = "weak" if weak else ("few" if reviews < WEAK_MIN_REVIEWS else "ok")
-        worst = [r["slug"] for r in sorted(members, key=lambda r: -r["trouble"]) if r["trouble"] > 0][:5]
+        worst = [{"slug": r["slug"], "jp": r["jp"]}
+                 for r in sorted(members, key=lambda r: -r["trouble"]) if r["trouble"] > 0][:5]
         out.append({
             "id": fid, "kind": kind, "words": len(members),
             "solid": sum(1 for r in members if r["meaning"] and r["meaning"]["solid"]),
@@ -578,9 +579,21 @@ def exercises(db: Session, user: User, now: datetime) -> dict:
 def advice(ov: dict, fams: list[dict], rows: list[dict], cal: dict) -> list[dict]:
     """What to do, as codes the app words (i18n bilan.advice.*): most useful first."""
     out = []
+    # A theme is not named again when a fine family inside it (the days in "time", the counters in
+    # "numbers-counters") is already named: one sentence per problem.
+    themes_of = defaultdict(set)
+    for r in rows:
+        if r["family"]:
+            themes_of[r["family"]].add(r["theme"])
+    named_themes: set[str] = set()
     for f in fams:
-        if f["status"] == "weak" and len([a for a in out if a["code"] == "family"]) < 3:
-            out.append({"code": "family", "id": f["id"], "kind": f["kind"]})
+        if f["status"] != "weak" or len([a for a in out if a["code"] == "family"]) >= 3:
+            continue
+        if f["kind"] == "theme" and f["id"] in named_themes:
+            continue
+        out.append({"code": "family", "id": f["id"], "kind": f["kind"]})
+        if f["kind"] == "family":
+            named_themes |= themes_of[f["id"]]
     count = {t: sum(1 for r in rows if t in r["tags"]) for t in TAGS}
     if count["looked_up"]:
         out.append({"code": "looked_up", "n": count["looked_up"]})
