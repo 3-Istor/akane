@@ -8,7 +8,7 @@ from app.database import Base
 from app.models import (
     Achievement, AnswerLog, Card, DayLog, EarTrial, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
     JlptResponse, LookupLog, Message, NightPlan, Profile, Reaction, ReviewLog, ScenePractice, Story, StoryAnswer,
-    StoryRead, TwinGroup, TwinRound, User, Vigil, WritingChar,
+    StoryRead, TwinGroup, TwinRound, User, Vigil, WritingCard, WritingChar,
 )
 
 NOW = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -65,6 +65,8 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
         ExpeditionLog(user_id=uid, words=[], note="note"),
         NightPlan(user_id=uid, day=date(2026, 12, 3), message_fr="m", message_en="m"),
         WritingChar(user_id=uid, char="日"),
+        WritingCard(user_id=uid, key=f"w:{item.slug}", state=2, stability=3.0, difficulty=5.0, due=NOW, reviews=1),
+        WritingCard(user_id=uid, key=f"s:{story.slug}:0", state=1, step=0, due=NOW),
         TwinGroup(user_id=uid, key="a+b", due=NOW),
         TwinRound(user_id=uid, key="a+b", source="practice", total=3, correct=3),
         ScenePractice(user_id=uid, scene="s", task="t", rating="easy", mode="tiles"),
@@ -83,8 +85,8 @@ def test_every_table_owned_by_a_user_is_in_this_test():
     """A new table with a user column must get a row in own_everything (the delete is generic; this test is not)."""
     covered = {"cards", "review_logs", "answer_logs", "lookup_logs", "story_answers", "profiles", "events",
                "ear_trials", "jlpt_attempts", "jlpt_responses", "messages", "reactions", "ideas", "idea_votes",
-               "vigils", "expedition_logs", "night_plans", "writing_chars", "twin_groups", "twin_rounds",
-               "scene_practice", "achievements", "story_reads", "day_logs"}
+               "vigils", "expedition_logs", "night_plans", "writing_chars", "writing_cards", "twin_groups",
+               "twin_rounds", "scene_practice", "achievements", "story_reads", "day_logs"}
     assert {t.name for t, _ in user_columns()} == covered
 
 
@@ -116,6 +118,8 @@ def test_admin_deletes_an_account_and_everything_it_owns(client, db):
     assert db.scalar(select(func.count(IdeaVote.id))) == 1  # the admin's vote on the keeper's idea
     assert db.query(Message).filter_by(user_id=keeper_id, body="effacé").one().deleted_by is None
     assert db.scalar(select(func.count(Card.id)).where(Card.user_id == keeper_id)) == 1
+    assert db.scalar(select(func.count(WritingCard.id)).where(WritingCard.user_id == victim_id)) == 0
+    assert db.scalar(select(func.count(WritingCard.id)).where(WritingCard.user_id == keeper_id)) == 2
     assert db.get(Item, item.id) is not None and db.get(Story, story.id) is not None
 
 

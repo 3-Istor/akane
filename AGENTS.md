@@ -210,7 +210,8 @@ gains `bilan` (weak families, leech ids, looked up but not retained, kanji gap, 
 looked up 3 times or more in stories in 14 days and not retained comes first among due cards (after the night plan and
 the vigil, never a card not due) and among new words within the quota (`lookups.pressing_item_ids`). Events
 `bilan_open`, `bilan_export`. Admins delete an account and every row it owns with `DELETE /api/admin/users/{id}`
-(`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`).
+(`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`, `writing_cards`
+included; one transaction; `test_admin_delete.py` fails when a new user table has no row in its test).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
