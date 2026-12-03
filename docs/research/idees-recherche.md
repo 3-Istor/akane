@@ -198,3 +198,10 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - Sources : *Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese*, Journal of Educational Psychology 103(3), 509-522, https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf ; *The critical importance of retrieval for learning*, Science 319, 966-968, https://pubmed.ncbi.nlm.nih.gov/18276894/
 - **Solidité** : moyenne (chinois et non japonais, et pas d'étude sur l'écriture de phrases entières). « Regarder, cacher, écrire, vérifier » : pas d'étude solide trouvée pour des adultes en japonais, présenté sans promesse.
 - **Pour Brian** : à tester, il l'a demandé et écrit au stylet. Ça ne contredit pas « tracer tous les kanji » plus bas : l'écriture reste optionnelle, sur des mots et phrases déjà rencontrés, sans exiger l'ordre des traits.
+
+## Ajout du 03/12/2026 : écrire pas à pas (ombre puis mémoire)
+
+- **Dans l'app** : un mot nouveau se trace sur son ombre, puis s'écrit de mémoire, puis l'apprenant le note (FSRS) ; montrer l'ombre de mémoire le fait revenir vite (`docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md`).
+- **Preuve** : « cover, copy, compare » (copier un modèle, le cacher, l'écrire, comparer) est une méthode autogérée efficace pour l'orthographe et d'autres savoirs scolaires (Skinner, McLaughlin et Logan, 1997). Passer un test de mémoire fait retenir plus longtemps que réétudier (Roediger et Karpicke, 2006).
+- Sources : *Cover, copy, and compare: A self-managed academic intervention effective across skills, students, and settings*, Journal of Behavioral Education 7, 295-306 (référence vérifiée dans le CV de C. H. Skinner, https://cehhs.utk.edu/tpte/wp-content/uploads/sites/23/2024/07/cskinner-vita.pdf) ; *Test-enhanced learning: Taking memory tests improves long-term retention*, Psychological Science 17(3), 249-255, doi:10.1111/j.1467-9280.2006.01693.x, https://pubmed.ncbi.nlm.nih.gov/16507066/
+- **Solidité** : moyenne pour l'ombre (élèves, surtout en anglais, pas des adultes en japonais) ; forte pour le rappel.

@@ -108,13 +108,22 @@ lets the learner write words and short sentences freely, pen, finger or mouse, i
 (`frontend/src/components/writing/WritingPad.jsx`, logic in `frontend/src/lib/writing.js`; palm rejection as the tracing pad).
 Each square is read on the device after a pause by KanjiCanvas (MIT with a backlink clause, any stroke order), vendored in
 `frontend/src/vendor/kanjicanvas/` (`recognize.js`, `patterns.json` built by `tools/writing/vendor_kanjicanvas.py`, loaded
-in their own chunks only on writing screens); right when the expected character is in its first 5 (kanji) or 3 (kana)
-candidates, small kana and lookalikes folded; its credit must stay visible. Exercises: word dictation (audio and meaning),
+in their own chunks only on writing screens); right when the expected character is in its first N candidates, N chosen
+in the game ("Je trace au : doigt / stylet / souris", kept on the device in `akane.writing.input`; kanji/kana: stylus 3/2,
+finger 5/3, mouse 10/5), small kana and lookalikes folded, with a soft "à coup sûr / de justesse" hint, never a score;
+its credit must stay visible. Écrire, pas à pas (design `docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md`):
+each written item (a word `w:<slug>`, a sentence `s:<story>:<n>`) has its own FSRS card in `writing_cards` (migration
+`0021`, chained on `0020`), never touching the reading or meaning cards; a new word is traced 3 times over a pale shadow
+of its characters then written twice from memory (a new sentence once each), a learning or known one once from memory
+(`WRITING_STEPS` in `lib/writing.js`); then the learner rates it with the session's four buttons and sounds. Showing the
+shadow during a step from memory is a malus: at most Hard while learning, Again in review, enforced by the server. Exercises: word dictation (audio and meaning),
 copy then recall and write from French (sentences of 12 characters or fewer from read stories, lines paired with the
 translation); kana are accepted for a word whose kanji are not in the reviews yet; a keyboard fallback is never counted.
-`GET /api/writing/sentences?story=`, `GET /api/writing/words?kanji=`, `POST /api/writing/attempts` (verdicts per character,
-40 at most), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
-when the switch is off; private table `writing_chars`, migration `0019` (chained on `0018`). Events `writing_open`, `writing_done`.
+`GET /api/writing/sentences?story=` (due, new, then the others), `GET /api/writing/words?kanji=` (without `kanji`: due
+words, then at most 3 new ones; each item with `key`, `stage`, `intervals`), `POST /api/writing/reviews` (`{key, rating,
+shadow}`), `POST /api/writing/attempts` (verdicts per character, 40 at most, sent only for steps from memory without the
+shadow), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
+when the switch is off; private tables `writing_chars` (migration `0019`, chained on `0018`) and `writing_cards`. Events `writing_open`, `writing_done`.
 
 Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
 groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words
@@ -138,7 +147,9 @@ marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/
 `--ok`, `--ok-bg`, `--ok-ink`, `--ko`, `--ko-bg`, `--ko-ink` (and `--ok-on-indigo`, `--ko-on-indigo`) of `theme/tokens.css`;
 new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
 no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
-end, `seal` when a seal falls), peaking at about -18 dBFS, skipped while the Japanese audio of `lib/audio.js` plays (and
+end, `seal` when a seal falls; on Home `omikuji` at the draw, `ema` when a tag of "Et maintenant ?" is opened,
+`lantern` once a day when today's lantern is lit, only if a tap already woke the audio), peaking at about -10.5 dBFS
+through a soft limiter, skipped while the Japanese audio of `lib/audio.js` plays (and
 hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
 interruption. A profile setting, not a Labo flag: column
 `users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and

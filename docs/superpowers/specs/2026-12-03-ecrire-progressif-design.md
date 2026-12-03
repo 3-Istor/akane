@@ -10,7 +10,7 @@ découvrir, sans modèle, avec une reconnaissance réglée pour un stylet, déco
 
 1. Un échafaudage qui suit ce qu'il sait déjà, « comme Anki » : un mot nouveau se trace d'abord sur une ombre
    pâle de ses caractères, plusieurs fois, puis s'écrit sans l'ombre ; ensuite il se note lui-même (À revoir,
-   Difficile, Correct, Facile, les boutons de la session) ; un mot qu'il maîtrise revient sans ombre, et la
+   Difficile, Bien, Facile, les boutons de la session) ; un mot qu'il maîtrise revient sans ombre, et la
    montrer quand même est un malus : le mot revient vite.
 2. La tolérance de la reconnaissance choisie dans le jeu, pas dans les réglages : « Je trace au : doigt / stylet /
    souris ».
@@ -54,7 +54,7 @@ téléphone ; une seule copie suffit, la vue de la phrase (« Regarde bien ») r
 
 Chaque étape est vérifiée case par case comme avant (vert, rouge, ce qui a été lu). Après la dernière étape :
 la réponse, puis les quatre boutons de la session, avec l'intervalle de chacun (aperçu FSRS sans fuzz), le son
-de chaque bouton (`RATE_SOUNDS`). Akane suggère (contour) « Correct » si tout a été reconnu au premier coup,
+de chaque bouton (`RATE_SOUNDS`). Akane suggère (contour) « Bien » si tout a été reconnu au premier coup,
 « À revoir » sinon ; c'est l'apprenant qui choisit.
 
 ### Le malus de l'ombre
