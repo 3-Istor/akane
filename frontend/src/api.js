@@ -270,6 +270,18 @@ export const getAdminNight = () => request('GET', '/admin/night')
 
 // -> the user's row, as in getAdminNight
 export const setAdminNight = (userId, aiPlan) => request('PUT', `/admin/night/${Number(userId)}`, { ai_plan: Boolean(aiPlan) })
+
+// Admins only. The outcome of past plans by version of the agent's instructions.
+// -> {since, outcome_days, versions: [{prompt_version, plans, complete, followed, followed_rate, focus_n, focus_ok,
+//     focus_rate, others_n, others_ok, others_rate, story_planned, story_read, wrong_before, wrong_after}],
+//     plans: [{plan_id, user_id, name, day, prompt_version, model, est_tokens, blocks, focus_count, complete,
+//     followed, seen, session_done, focus: {n, ok, rate}, others: {n, ok, rate}, wrong_before, wrong_after,
+//     story: {slug, read} | null}]}
+export const getAdminNightEval = () => request('GET', '/admin/night/eval')
+
+// The traces export (digest, plan, version, outcome), opened in the admin's browser as JSON.
+export const adminNightTracesUrl = (since) =>
+  `/api/admin/night/traces${since ? `?since=${encodeURIComponent(since)}` : ''}`
 // ---- Les kanji (switch `kanji`) ----
 // -> {kanji: [{char, meaning, strokes: n, met, solid}]}, in order of the most frequent word that uses each
 export const getKanjiList = () => request('GET', '/kanji')
