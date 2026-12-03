@@ -5,7 +5,7 @@ L'agent `akane-nuit` prépare chaque nuit à 00:20 (Europe/Paris) la séance des
 ## Ce qui est dans le dépôt
 
 - `deploy/values-backend.yaml` : bloc `mcp:` (`enabled`, outils `list_learners`, `get_learner_digest`, `save_plan`, sans `port:` : le premier port du service, 8000) et variables `MCP_ENABLED`, `MCP_WRITE_AZP` dans la liste `env:`.
-- `deploy/values-akane-nuit.yaml` : l'agent (`agent:`), modèle d'agent `data-analyst`, isolation par défaut (gVisor), Claude Haiku 5.5, effort bas, 11 étapes au plus, déclenché à 00:20, consigne en français, sortie `run_summary`.
+- `deploy/values-akane-nuit.yaml` : l'agent (`agent:`), modèle d'agent `data-analyst`, isolation par défaut (gVisor), Claude Sonnet 5.5, effort bas, 11 étapes au plus, déclenché à 00:20, consigne en français, sortie `run_summary`.
 - Le backend démarre comme avant (`uvicorn app.main:app`, port 8000). Les outils sont montés dans l'appli FastAPI au chemin `/mcp` ; le nginx public ne transmet que `/api/*`, donc `/mcp` n'est pas joignable depuis un navigateur. Le jeton est vérifié quand même.
 
 Les clés `mcp:` et `agent:` sont écrites d'après la documentation du CNP (seules les clés qu'elle nomme) : le schéma du chart n'est pas dans ce dépôt et il refuse toute clé inconnue. Si la vérification des valeurs (`deploy-values.yml`) les refuse, corriger d'après son message.
@@ -24,9 +24,9 @@ Ces points ne se vérifient pas depuis le dépôt. Tant qu'ils ne sont pas confi
 
 ## Ce que Brian clique dans le CMP (une fois)
 
-1. **Activer l'IA sur le projet** `akane` : projet `akane` › onglet IA › activer. Modèles autorisés : cocher seulement `claude-haiku-5-5`.
+1. **Activer l'IA sur le projet** `akane` : projet `akane` › onglet IA › activer. Modèles autorisés : cocher seulement `claude-sonnet-5-5`.
 2. **Budget** : budget quotidien du projet ou de l'agent à **200 000 tokens** (le plan en consomme 20 000 à 40 000 pour 5 apprenants ; la marge couvre les essais au chat de test).
-3. **Créer l'agent** `akane-nuit` (application de type agent, valeurs `deploy/values-akane-nuit.yaml`) et lui accorder ses droits : modèle `claude-haiku-5-5`, outils `akane__list_learners`, `akane__get_learner_digest`, `akane__save_plan`, et **rien d'autre** (pas de recherche web, pas d'autre outil). Modèle d'agent `data-analyst` (pas de modèle « scheduled » : c'est le déclencheur qui planifie), isolation par défaut.
+3. **Créer l'agent** `akane-nuit` (application de type agent, valeurs `deploy/values-akane-nuit.yaml`) et lui accorder ses droits : modèle `claude-sonnet-5-5`, outils `akane__list_learners`, `akane__get_learner_digest`, `akane__save_plan`, et **rien d'autre** (pas de recherche web, pas d'autre outil). Modèle d'agent `data-analyst` (pas de modèle « scheduled » : c'est le déclencheur qui planifie), isolation par défaut.
 4. **Le client de l'agent** : sur la page de l'agent, relever son client Keycloak (`azp` de ses jetons). S'il ne vaut pas `agent-akane-nuit`, changer `MCP_WRITE_AZP` dans `deploy/values-backend.yaml` (pull request). Tant qu'il ne correspond pas, `save_plan` refuse tout : rien n'est écrit, rien ne casse.
 5. **Cocher les apprenants** : dans l'appli, Labo › tableau de bord (admins) › « Séances préparées la nuit », interrupteur par apprenant. Personne n'est coché par défaut.
 
@@ -50,7 +50,7 @@ Dans le tableau de bord, chaque apprenant montre ses plans des 30 derniers jours
 
 ## Coût attendu
 
-Par apprenant et par nuit, environ 3 000 à 4 000 tokens (estimation de l'appli, enregistrée avec chaque plan). Le contexte de l'agent grandit avec le nombre d'apprenants : compter 20 000 à 40 000 tokens par nuit pour 5 apprenants, sur Claude Haiku. Le vrai compte est dans le CMP (usage IA du projet). `maxSteps: 11` (3 + 2 par apprenant, 4 apprenants) : au-delà de 4 apprenants cochés, monter `maxSteps` (20 au plus, soit 8 apprenants).
+Par apprenant et par nuit, environ 3 000 à 4 000 tokens (estimation de l'appli, enregistrée avec chaque plan). Le contexte de l'agent grandit avec le nombre d'apprenants : compter 20 000 à 40 000 tokens par nuit pour 5 apprenants, sur Claude Sonnet. Le vrai compte est dans le CMP (usage IA du projet). `maxSteps: 11` (3 + 2 par apprenant, 4 apprenants) : au-delà de 4 apprenants cochés, monter `maxSteps` (20 au plus, soit 8 apprenants).
 
 ## Si ça ne marche pas
 
