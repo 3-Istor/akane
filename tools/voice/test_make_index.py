@@ -53,6 +53,26 @@ def test_word_index_lists_word_slugs_sorted():
 
 def test_write_index_also_writes_words(tmp_path):
     (tmp_path / "manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    (tmp_path / "words").mkdir()
+    (tmp_path / "words" / "ame.m4a").write_bytes(b"")
     assert mi.main(["--audio", str(tmp_path)]) == 0
     assert json.loads((tmp_path / "words.json").read_text(encoding="utf-8")) == ["ame"]
     assert not (tmp_path / "words.json.tmp").exists()
+
+
+def test_write_index_leaves_out_a_word_whose_file_is_missing(tmp_path):
+    (tmp_path / "manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    assert mi.main(["--audio", str(tmp_path)]) == 0
+    assert json.loads((tmp_path / "words.json").read_text(encoding="utf-8")) == []
+
+
+def test_shipped_words_json_matches_the_shipped_audio():
+    """frontend/public/audio/words.json is up to date: exactly the words/<slug>.m4a files shipped, as the manifest
+    says (rerun make_index.py after a regeneration)."""
+    audio = mi.DEFAULT_AUDIO
+    index = json.loads((audio / "words.json").read_text(encoding="utf-8"))
+    files = sorted(p.stem for p in (audio / "words").glob("*.m4a"))
+    assert index == sorted(index)
+    assert index == files
+    manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
+    assert index == [s for s in mi.word_index(manifest) if s in set(files)]

@@ -12,6 +12,7 @@ export function NextTag({ item, onGo, onDismiss }) {
   const words = suggestionWords(item)
   if (!words) return null
   const textId = `next-${item.id}-text`
+  const tonight = item.id === 'vigil' // the evening vigil: "Pas ce soir", as on its own card
   const label = words.name ? t('next.discoverName', { name: t(words.name) }) : t(words.kind)
   return (
     <li className={`ema-tag ema-tag--${item.kind}`}>
@@ -27,10 +28,10 @@ export function NextTag({ item, onGo, onDismiss }) {
         <button
           type="button"
           className="link-action ema-tag__later"
-          aria-label={t('next.notTodayLabel', { what: t(words.button) })}
+          aria-label={t(tonight ? 'next.notTonightLabel' : 'next.notTodayLabel', { what: t(words.button) })}
           onClick={() => onDismiss(item)}
         >
-          {t('next.notToday')}
+          {t(tonight ? 'next.notTonight' : 'next.notToday')}
         </button>
       </div>
     </li>
@@ -57,7 +58,7 @@ export default function NextSteps({ items, onDismiss }) {
 
   const go = (item) => track('suggestion_click', { feature: SUGGESTION_FEATURE, props: { id: item.id, kind: item.kind } })
   const dismiss = (item) => {
-    setSaid(t('next.dismissed'))
+    setSaid(t(item.id === 'vigil' ? 'next.dismissedTonight' : 'next.dismissed'))
     onDismiss(item)
     titleRef.current?.focus() // the tag is gone: keep the keyboard on the board
   }

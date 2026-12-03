@@ -53,7 +53,9 @@ def write_index(audio_dir: Path) -> Path:
     manifest = json.loads((audio_dir / "manifest.json").read_text(encoding="utf-8"))
     out = audio_dir / "stories.json"
     _write_json(out, story_index(manifest))
-    _write_json(audio_dir / "words.json", word_index(manifest))
+    # Only the files really there: a slug in the manifest whose file was not shipped would draw a broken button.
+    _write_json(audio_dir / "words.json",
+                [slug for slug in word_index(manifest) if (audio_dir / "words" / f"{slug}.m4a").is_file()])
     return out
 
 

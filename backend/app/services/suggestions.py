@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -166,15 +166,20 @@ def tried(db: Session, user: User) -> set[str]:
     out: set[str] = set()
     by_name = {name: f for f, (_, _, names) in DISCOVER.items() for name in names}
     by_screen = {screen: f for f, (_, screens, _) in DISCOVER.items() for screen in screens}
-    for name, feature, props in db.execute(select(Event.name, Event.feature, Event.props).where(Event.user_id == user.id)):
-        if name in NOT_TRYING:
-            continue
+    # One aggregate query on the (user_id, created_at) index: the distinct (name, feature, screen) triples of this
+    # learner, a few dozen rows at most, never every event they sent.
+    screen = case((Event.name == "screen_view", Event.props["screen"].as_string()), else_=None)
+    rows = db.execute(
+        select(Event.name, Event.feature, screen).distinct()
+        .where(Event.user_id == user.id, Event.name.not_in(NOT_TRYING))
+    )
+    for name, feature, seen in rows:
         if feature in DISCOVER:
             out.add(feature)
         if name in by_name:
             out.add(by_name[name])
-        if name == "screen_view" and isinstance(props, dict) and props.get("screen") in by_screen:
-            out.add(by_screen[props["screen"]])
+        if seen in by_screen:
+            out.add(by_screen[seen])
     owned = {
         "twins": TwinRound, "writing": WritingChar, "speaking": ScenePractice, "jlpt": JlptResponse,
         "survival": ExpeditionLog, "ear_dojo": EarTrial,

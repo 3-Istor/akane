@@ -6,7 +6,7 @@ Ni série, ni points, ni classement, aucune IA à l'exécution. Pas de migration
 
 ## 1. « Écouter » partout où un mot apparaît
 
-- Index : `tools/voice/make_index.py` écrit aussi `frontend/public/audio/words.json`, la liste triée des slugs qui ont leur fichier (706 mots, environ 6 Ko ; nginx le garde une heure comme `stories.json`). L'appli ne charge jamais `manifest.json` (400 Ko).
+- Index : `tools/voice/make_index.py` écrit aussi `frontend/public/audio/words.json`, la liste triée des slugs du manifeste dont le fichier `words/<slug>.m4a` est bien là (un test vérifie qu'elle correspond exactement aux fichiers livrés) (706 mots, environ 6 Ko ; nginx le garde une heure comme `stories.json`). L'appli ne charge jamais `manifest.json` (400 Ko).
 - `lib/audio.js` : `loadWordIndex()` (une fois, rechargé à la visite suivante si la requête échoue), `hasWordAudio(slug)`, `playSequence(urls)` (les mots l'un après l'autre ; un autre son lancé entre-temps arrête la suite, un fichier en erreur est sauté).
 - `components/ListenWord.jsx` : un petit bouton 🔊 rond (le `SpeakerButton` existant), étiqueté « Écouter 晴れ », dessiné seulement quand l'index liste le mot. Index absent ou pas encore là : pas de bouton, jamais un bouton cassé.
 - Où : la glose d'un mot touché dans une histoire (à côté du mot ; l'index est chargé dès l'ouverture de l'histoire pour que le bouton soit là à la première glose), la page d'un kanji (chaque mot qui l'utilise, et en haut « Écouter les mots » qui enchaîne les huit premiers mots, puisqu'une lecture seule n'a pas d'audio), la carte de contraste des jumeaux, les mots clés des scènes, l'explication d'un exercice JLPT quand l'item correspond à un mot d'Akane, le dos des cartes de lecture.
@@ -26,7 +26,7 @@ Avant la séance du jour, l'accueil ne change pas. Une fois la séance faite, un
 
 ### Utile maintenant : règles fixes, dans cet ordre (`backend/app/services/suggestions.py`)
 
-1. `vigil` : la veillée est possible (après 18 h à Paris, séance faite, des mots du jour ; interrupteur `vigil`). La carte de la veillée de l'accueil s'efface alors pour ne pas dire deux fois la même chose ; « Pas aujourd'hui » vaut aussi « Pas ce soir ».
+1. `vigil` : la veillée est possible (après 18 h à Paris, séance faite, des mots du jour ; interrupteur `vigil`). La carte de la veillée de l'accueil s'efface alors pour ne pas dire deux fois la même chose ; son étiquette dit « Pas ce soir » (« Not tonight ») au lieu de « Pas aujourd'hui », et la range aussi comme la carte.
 2. `twins` : un groupe de jumeaux prêt et dû (`twins`).
 3. `write` : une phrase courte de l'histoire lue aujourd'hui, à écrire (`writing`).
 4. `scene` : la scène d'une histoire lue aujourd'hui ou hier, pas encore jouée depuis (`speaking`). La suggestion de scène de l'accueil (7 jours) s'efface alors.
@@ -46,6 +46,7 @@ Un test du Labo allumé que l'apprenant n'a jamais essayé, dans l'ordre : kanji
 - Écartée (« Pas aujourd'hui ») : absente ce jour et le lendemain.
 - Ignorée (montrée hier, ni touchée ni écartée) : pas montrée aujourd'hui, la suivante prend sa place. Montrée plus tôt aujourd'hui : elle reste.
 - Touchée aujourd'hui : faite pour aujourd'hui.
+- « Essayé » se lit en une requête agrégée (`SELECT DISTINCT` nom, fonctionnalité, écran, filtrée sur `user_id`), jamais tous les événements.
 - Tout est lu dans les lignes de l'apprenant seulement ; les tests vérifient que les événements et données d'un autre ne changent rien.
 
 ### Accessibilité, 390 px

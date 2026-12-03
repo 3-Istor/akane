@@ -160,6 +160,41 @@ def test_a_screen_seen_or_a_lab_try_counts_as_tried(client, db):
     assert found and found[0] not in ("kanji", "twins")
 
 
+def test_tried_reads_distinct_names_not_every_event(client, db):
+    """One aggregate query (SELECT DISTINCT, filtered on user_id) however many events the learner sent."""
+    from sqlalchemy import event as sa_event
+
+    u = me(client, db)
+    other = me(client, db, sub="u2", name="Aiko")
+    for i in range(300):
+        db.add(Event(user_id=u.id, name="screen_view", props={"screen": "home"}, created_at=NOW - timedelta(minutes=i)))
+        db.add(Event(user_id=u.id, name="review", feature=None, props={"n": i}, created_at=NOW - timedelta(minutes=i)))
+    db.add(Event(user_id=u.id, name="screen_view", props={"screen": "scenes"}, created_at=NOW))
+    db.add(Event(user_id=u.id, name="jlpt_drill", feature=None, created_at=NOW))
+    db.add(Event(user_id=u.id, name="lab_open", feature="kanji", created_at=NOW))
+    db.add(Event(user_id=other.id, name="lab_try", feature="survival", created_at=NOW))
+    db.commit()
+
+    statements = []
+    engine = db.get_bind()
+
+    def before(conn, cursor, statement, parameters, context, executemany):
+        statements.append(statement)
+
+    sa_event.listen(engine, "before_cursor_execute", before)
+    try:
+        found = service.tried(db, u)
+    finally:
+        sa_event.remove(engine, "before_cursor_execute", before)
+    on_events = [s for s in statements if "FROM events" in s]
+    assert len(on_events) == 1
+    sql = on_events[0]
+    assert "DISTINCT" in sql and "events.user_id = " in sql
+    distinct = db.execute(service.select(Event.name).distinct().where(Event.user_id == u.id)).all()
+    assert len(distinct) == 4  # the query's answer stays small: a handful of names, not 600 rows
+    assert found == {"speaking", "jlpt"}  # lab_open is not trying; another learner's events do not count
+
+
 def test_opening_or_voting_in_the_labo_is_not_trying(client, db):
     u = me(client, db)
     done(db, u)

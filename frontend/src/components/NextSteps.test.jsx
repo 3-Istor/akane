@@ -35,6 +35,20 @@ describe('NextSteps', () => {
     expect(html).toContain('Not today')
   })
 
+  it('says "Pas ce soir" on the evening vigil', () => {
+    setLanguage('fr')
+    const vigil = [{ id: 'vigil', kind: 'useful', feature: 'vigil', href: '#/veillee', vars: { n: 4 } }]
+    const html = render({ items: vigil })
+    expect(html).toContain('Pas ce soir</button>')
+    expect(html).toContain('aria-label="Pas ce soir : Ouvrir la veillée"')
+    expect(html).not.toContain('Pas aujourd&#x27;hui</button>')
+    setLanguage('en')
+    const en = render({ items: vigil })
+    expect(en).toContain('Not tonight</button>')
+    expect(en).toContain('aria-label="Not tonight: ')
+    setLanguage('fr')
+  })
+
   it('draws nothing without a suggestion it knows', () => {
     expect(render({ items: [] })).toBe('')
     expect(render({ items: [{ id: 'teleport', kind: 'useful', feature: 'x', href: '#/x', vars: {} }] })).toBe('')

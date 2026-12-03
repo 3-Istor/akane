@@ -171,7 +171,7 @@ only when `frontend/public/audio/words.json` lists the word (slugs with audio, w
 with `stories.json`; loaded once by `loadWordIndex` in `lib/audio.js`): never a broken button.
 
 Et maintenant ? (same design note): once the day's session is done, Home shows a small wooden ema board
-(`components/NextSteps.jsx`, CSS only) with at most three tags, each one sentence, one button and "Pas aujourd'hui";
+(`components/NextSteps.jsx`, CSS only) with at most three tags, each one sentence, one button and "Pas aujourd'hui" ("Pas ce soir" on the vigil's);
 before that, Home is unchanged. `GET /api/suggestions?dojo_audio=` (`app/services/suggestions.py`): one "useful now"
 rule, one feature to discover, another useful rule. Useful rules, in this order, each behind its switch: the evening
 vigil (Home's vigil card then steps aside), a twin group due, a sentence of today's story to write, the scene of a
