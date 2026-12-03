@@ -10,7 +10,7 @@ from app.routers import (
     admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
 )
 from app.routers import kanji
-from app.routers import kon, night, survival, vigil
+from app.routers import kon, night, survival, vigil, writing
 
 telemetry.configure_logging()
 
@@ -52,6 +52,7 @@ app.include_router(kon.router)
 app.include_router(vigil.router)
 app.include_router(survival.router)
 app.include_router(night.router)
+app.include_router(writing.router)
 # The night agent's MCP tools, on the API's port. The public nginx forwards only /api/*: the AI gateway alone reaches
 # /mcp, and the endpoint checks its token anyway (app/mcp_server.py).
 app.add_route(mcp_server.MCP_PATH, mcp_server.endpoint, include_in_schema=False)

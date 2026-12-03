@@ -385,3 +385,21 @@ class NightPlan(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     # When the learner first started a session on the plan's day (followed or not, for the next night).
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class WritingChar(Base):
+    """Écrire pour de vrai: one learner's handwriting record of one character (kana or kanji), as judged on
+    the device by the recogniser. Private: only its learner reads it."""
+
+    __tablename__ = "writing_chars"
+    __table_args__ = (UniqueConstraint("user_id", "char", name="uq_writing_chars_user_id_char"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    char: Mapped[str] = mapped_column(String(4))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    misses: Mapped[int] = mapped_column(Integer, default=0)
+    # Written right this many times in a row since the last miss.
+    streak: Mapped[int] = mapped_column(Integer, default=0)
+    last_missed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
