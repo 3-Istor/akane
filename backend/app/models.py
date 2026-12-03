@@ -385,3 +385,20 @@ class NightPlan(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     # When the learner first started a session on the plan's day (followed or not, for the next night).
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class ScenePractice(Base):
+    """Parler pour de vrai: the learner's last self-rating of one task of a scene (no FSRS), and how many tries."""
+
+    __tablename__ = "scene_practice"
+    __table_args__ = (UniqueConstraint("user_id", "scene", "task", name="uq_scene_practice_user_id_scene_task"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    scene: Mapped[str] = mapped_column(String(80))
+    task: Mapped[str] = mapped_column(String(40))
+    rating: Mapped[str] = mapped_column(String(12))  # "easy", "hesitated" or "stuck"
+    correct: Mapped[bool | None] = mapped_column(default=None)  # the built answer was accepted (None: not built)
+    mode: Mapped[str] = mapped_column(String(8))  # "tiles" or "typing"
+    tries: Mapped[int] = mapped_column(Integer, default=1)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
