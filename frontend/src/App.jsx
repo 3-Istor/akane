@@ -1,37 +1,93 @@
 import Art from './components/Art.jsx'
 import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
+import { screen } from './lib/chunks.js'
 import { track } from './lib/track.js'
-import { useRoute } from './router.js'
-import Dojo from './screens/Dojo.jsx'
+import { parsePath, useRoute } from './router.js'
 import Home from './screens/Home.jsx'
-import Jlpt from './screens/Jlpt.jsx'
-import JlptDrill from './screens/JlptDrill.jsx'
-import JlptTest from './screens/JlptTest.jsx'
-import Kanji from './screens/Kanji.jsx'
-import Ideas from './screens/Ideas.jsx'
-import Labo from './screens/Labo.jsx'
-import Pitfalls from './screens/Pitfalls.jsx'
-import Place from './screens/Place.jsx'
-import Placement from './screens/Placement.jsx'
-import Profile from './screens/Profile.jsx'
-import Progress from './screens/Progress.jsx'
-import Session from './screens/Session.jsx'
-import Stories from './screens/Stories.jsx'
-import Story from './screens/Story.jsx'
-import Survival from './screens/Survival.jsx'
-import Twins from './screens/Twins.jsx'
-import Scene from './screens/Scene.jsx'
-import Scenes from './screens/Scenes.jsx'
-import Vigil from './screens/Vigil.jsx'
-import Village from './screens/Village.jsx'
-import Villager from './screens/Villager.jsx'
 
+// Every screen but Home comes in its own chunk, loaded the first time it is opened (the first route before the first
+// render, see preloadRoute; the usual next ones once the first screen is drawn, see prefetchScreens): the first load
+// carries only what Home needs.
+const Dojo = screen(() => import('./screens/Dojo.jsx'))
+const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
+const JlptDrill = screen(() => import('./screens/JlptDrill.jsx'))
+const JlptTest = screen(() => import('./screens/JlptTest.jsx'))
+const Kanji = screen(() => import('./screens/Kanji.jsx'))
+const Ideas = screen(() => import('./screens/Ideas.jsx'))
+const Labo = screen(() => import('./screens/Labo.jsx'))
+const Pitfalls = screen(() => import('./screens/Pitfalls.jsx'))
+const Place = screen(() => import('./screens/Place.jsx'))
+const Placement = screen(() => import('./screens/Placement.jsx'))
+const Profile = screen(() => import('./screens/Profile.jsx'))
+const Progress = screen(() => import('./screens/Progress.jsx'))
+const Session = screen(() => import('./screens/Session.jsx'))
+const Stories = screen(() => import('./screens/Stories.jsx'))
+const Story = screen(() => import('./screens/Story.jsx'))
+const Survival = screen(() => import('./screens/Survival.jsx'))
+const Twins = screen(() => import('./screens/Twins.jsx'))
+const Scene = screen(() => import('./screens/Scene.jsx'))
+const Scenes = screen(() => import('./screens/Scenes.jsx'))
+const Vigil = screen(() => import('./screens/Vigil.jsx'))
+const Village = screen(() => import('./screens/Village.jsx'))
+const Villager = screen(() => import('./screens/Villager.jsx'))
 // Écrire pour de vrai: the pad and its recogniser load in their own chunks, only on the writing screens.
-const Writing = lazy(() => import('./screens/Writing.jsx'))
+const Writing = screen(() => import('./screens/Writing.jsx'))
+
+// The screen of each route name (Home is in the main chunk).
+const ROUTE_SCREENS = {
+  session: Session,
+  placement: Placement,
+  stories: Stories,
+  story: Story,
+  progress: Progress,
+  pitfalls: Pitfalls,
+  profile: Profile,
+  labo: Labo,
+  dojo: Dojo,
+  jlpt: Jlpt,
+  jlptTest: JlptTest,
+  jlptDrill: JlptDrill,
+  village: Village,
+  place: Place,
+  ideas: Ideas,
+  villager: Villager,
+  kanjiList: Kanji,
+  kanji: Kanji,
+  vigil: Vigil,
+  survival: Survival,
+  twins: Twins,
+  twin: Twins,
+  scenes: Scenes,
+  scene: Scene,
+  writing: Writing,
+  writingDictation: Writing,
+  writingSentence: Writing,
+}
+
+// The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
+export function preloadRoute(hash = window.location.hash) {
+  return ROUTE_SCREENS[parsePath(hash).name]?.preload() ?? Promise.resolve()
+}
+
+// The screens opened most from Home, fetched once the first screen is drawn and the network is quiet, so a tap
+// does not wait for its chunk. The others (Labo's tests, the JLPT, the dojo...) come when opened.
+const AHEAD = [Session, Stories, Story, Progress, Village, Labo, Profile]
+
+function prefetchScreens() {
+  const run = () => AHEAD.forEach((s) => s.preload())
+  const idle = () =>
+    window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 3000 })
+      else run()
+    }, 1500)
+  if (document.readyState === 'complete') idle()
+  else window.addEventListener('load', idle, { once: true })
+}
+
 
 function LazyWriting({ view }) {
   const t = useT()
@@ -95,6 +151,7 @@ export default function App() {
   // The profile's language, whatever screen opens first (getMe applies it).
   useEffect(() => {
     getMe().catch(() => {})
+    prefetchScreens()
   }, [])
   // Usage measure: one screen_view per screen shown (sent in batches, never in the way).
   useEffect(() => {
@@ -104,7 +161,10 @@ export default function App() {
   // The seals toast lives above the screens, so it survives a navigation (placement -> home).
   return (
     <>
-      <Screen name={name} params={params} />
+      {/* A screen's chunk takes a moment on the first visit only: the page stays empty rather than flash a loader. */}
+      <Suspense fallback={<main aria-busy="true" />}>
+        <Screen name={name} params={params} />
+      </Suspense>
       {tab && <TabBar active={tab} />}
       <Unlocked />
     </>

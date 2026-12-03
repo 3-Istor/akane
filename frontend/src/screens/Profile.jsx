@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getAchievements, getMe, getProfile, saveProfile } from '../api.js'
+import { getAchievements, getMe, saveProfile } from '../api.js'
 import Art, { ArtImg } from '../components/Art.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -11,16 +11,13 @@ import { setLanguage, useLanguage, useT } from '../i18n/index.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { formatDay } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
+import { loadProfile } from '../lib/profile.js'
 import { dayKey } from '../lib/universe.js'
 import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import './Profile.css'
 
 // The profile for the avatar; seals caught up from past progress come with it and are shown.
-export async function loadProfile() {
-  const profile = await getProfile()
-  announceUnlocked(profile?.unlocked)
-  return profile
-}
+export { loadProfile }
 
 // The grid of seals (its `unlocked` is normally empty, the profile has caught up already).
 async function loadAchievements() {

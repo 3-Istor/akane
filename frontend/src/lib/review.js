@@ -1,6 +1,9 @@
 // Helpers of the review flow (session screen), kept pure for the tests.
 import { t } from '../i18n/index.js'
 import { normalizeKana, verdictFor } from './reading.js'
+import { isReadingCard, sessionCounts } from './cards.js'
+
+export { isReadingCard, sessionCounts }
 
 // Labels come from the dictionaries: ratingLabel(value).
 export const RATINGS = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }]
@@ -76,9 +79,6 @@ export function ratingLabel(value) {
   return RATINGS.some((r) => r.value === value) ? t(`rating.${value}`) : ''
 }
 
-export function isReadingCard(card) {
-  return card?.kind === 'reading'
-}
 
 // A key pressed in a text field belongs to the field: no session shortcut fires.
 export function isTextEntry(target) {
@@ -99,17 +99,6 @@ export function prefersTyping(matchMedia = typeof window !== 'undefined' ? windo
   }
 }
 
-// Session payload -> {reviews, readings, fresh}: meaning cards due, reading cards (due or new), new words.
-export function sessionCounts(session) {
-  const due = Array.isArray(session?.due) ? session.due : []
-  const fresh = Array.isArray(session?.new) ? session.new : []
-  const readings = [...due, ...fresh].filter(isReadingCard).length
-  return {
-    reviews: due.filter((c) => !isReadingCard(c)).length,
-    readings,
-    fresh: fresh.filter((c) => !isReadingCard(c)).length,
-  }
-}
 
 // What the live region says when a card becomes solid.
 export function solidAnnouncement(card) {
