@@ -15,8 +15,13 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The Japanese fonts' stylesheet is about 200 kB on the wire (one rule per slice of glyphs): loaded as "print"
+         so it never holds back the first paint, then switched on by src/main.jsx once it is there. Until then, and
+         if Google Fonts cannot be reached, the device's fonts (theme/tokens.css) draw the text. -->
     <link
+      id="webfonts"
       rel="stylesheet"
+      media="print"
       href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
     />
   </head>

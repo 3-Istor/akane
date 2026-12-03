@@ -198,3 +198,20 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - Sources : *Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese*, Journal of Educational Psychology 103(3), 509-522, https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf ; *The critical importance of retrieval for learning*, Science 319, 966-968, https://pubmed.ncbi.nlm.nih.gov/18276894/
 - **Solidité** : moyenne (chinois et non japonais, et pas d'étude sur l'écriture de phrases entières). « Regarder, cacher, écrire, vérifier » : pas d'étude solide trouvée pour des adultes en japonais, présenté sans promesse.
 - **Pour Brian** : à tester, il l'a demandé et écrit au stylet. Ça ne contredit pas « tracer tous les kanji » plus bas : l'écriture reste optionnelle, sur des mots et phrases déjà rencontrés, sans exiger l'ordre des traits.
+
+## Ajout du 03/12/2026 : écrire pas à pas (ombre puis mémoire)
+
+- **Dans l'app** : un mot nouveau se trace sur son ombre, puis s'écrit de mémoire, puis l'apprenant le note (FSRS) ; montrer l'ombre de mémoire le fait revenir vite (`docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md`).
+- **Preuve** : « cover, copy, compare » (copier un modèle, le cacher, l'écrire, comparer) est une méthode autogérée efficace pour l'orthographe et d'autres savoirs scolaires (Skinner, McLaughlin et Logan, 1997). Passer un test de mémoire fait retenir plus longtemps que réétudier (Roediger et Karpicke, 2006).
+- Sources : *Cover, copy, and compare: A self-managed academic intervention effective across skills, students, and settings*, Journal of Behavioral Education 7, 295-306 (référence vérifiée dans le CV de C. H. Skinner, https://cehhs.utk.edu/tpte/wp-content/uploads/sites/23/2024/07/cskinner-vita.pdf) ; *Test-enhanced learning: Taking memory tests improves long-term retention*, Psychological Science 17(3), 249-255, doi:10.1111/j.1467-9280.2006.01693.x, https://pubmed.ncbi.nlm.nih.gov/16507066/
+- **Solidité** : moyenne pour l'ombre (élèves, surtout en anglais, pas des adultes en japonais) ; forte pour le rappel.
+
+---
+
+## Ajout du 03/12/2026 : Mon bilan
+
+- **Dans l'app** : un bilan de l'apprenant (`#/bilan`, `docs/superpowers/specs/2026-12-03-bilan-design.md`) : rétention réelle face à la rétention visée, mots retenus par semaine, charge à venir, familles fragiles, sangsues, confusions, mots cherchés, le son su sans le kanji, temps de réponse, sûr·e ou je tente.
+- **Preuve** : la rétention réelle doit rester proche de la rétention visée, « plus elles sont proches, mieux c'est » ; la récupérabilité moyenne ne se compare pas à la cible (Expertium). Les mots d'un même ensemble sémantique appris ensemble causent plus d'erreurs d'interférence, et l'espacement les réduit (Nakata et Suzuki). Le temps de réponse est un indicateur utile de la difficulté de rappel (Mettler, Massey et Kellman, 2016).
+- Sources : *Retention*, https://expertium.github.io/Retention.html ; *Effects of massing and spacing on the learning of semantically related and unrelated words*, https://www.cambridge.org/core/product/F58BA8D70385603B9C42E408BFCB8A10 ; *A comparison of adaptive and fixed schedules of practice*, JEP: General 145(7), https://kellmanlab.psych.ucla.edu/wp-content/uploads/sites/357/2025/09/mettler_massey_kellman_2016.pdf
+- **Solidité** : moyenne pour le tableau de bord lui-même (aucune étude ne mesure l'effet d'un bilan sur l'apprentissage) ; bonne pour les mesures choisies.
+- **Pour Brian** : demandé par lui (« voir les problèmes, en grand et en petit »).

@@ -58,7 +58,7 @@ function draw(canvas, strokes, live) {
   }
 }
 
-function Box({ box, index, total, active, strokes, result, revealed, onDown, onMove, onUp, canvasRef, size }) {
+function Box({ box, index, total, active, strokes, result, revealed, shadow, onDown, onMove, onUp, canvasRef, size }) {
   const t = useT()
   const state = result?.status
   const classes = [
@@ -72,7 +72,7 @@ function Box({ box, index, total, active, strokes, result, revealed, onDown, onM
     .join(' ')
   const verdict =
     state === 'ok'
-      ? t('writing.box.ok', { guess: result.guess })
+      ? t(result.sure === false ? 'writing.box.okNear' : 'writing.box.ok', { guess: result.guess })
       : state === 'miss'
         ? t('writing.box.miss', { guess: result.guess })
         : state === 'unknown'
@@ -82,11 +82,16 @@ function Box({ box, index, total, active, strokes, result, revealed, onDown, onM
             : t('writing.box.empty')
   return (
     <div className={classes} style={{ '--wbox': `${size}px` }}>
+      {shadow && (
+        <span className="wbox__shadow" lang="ja" aria-hidden="true">
+          {box.char}
+        </span>
+      )}
       <canvas
         ref={canvasRef}
         className="wbox__canvas"
         role="img"
-        aria-label={`${t('writing.box.label', { n: index + 1, total })}, ${verdict}${revealed ? `, ${t('writing.box.expected', { char: box.char })}` : ''}`}
+        aria-label={`${t('writing.box.label', { n: index + 1, total })}, ${verdict}${revealed || shadow ? `, ${t('writing.box.expected', { char: box.char })}` : ''}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -123,9 +128,14 @@ function Box({ box, index, total, active, strokes, result, revealed, onDown, onM
 // pause without a new stroke, the box is read by the recogniser (any stroke order) and the next box becomes
 // active; a tap on a box makes it active. A box is green when the expected character is among the
 // recogniser's first candidates, red otherwise, with what it read; the expected characters show only with
-// `revealed`. `onToggleForm(token)`: a word that may be written in kana gets a switch under its boxes.
+// `revealed`. `shadow`: each square shows its character, pale, to trace over (Écrire, pas à pas). `input`
+// ('finger' | 'stylus' | 'mouse'): how lenient the recogniser is (TOPS of lib/writing.js).
+// `onToggleForm(token)`: a word that may be written in kana gets a switch under its boxes.
 // Ref: check() reads any box still waiting and returns {boxes, results}; reset() wipes the ink.
-const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm, rec, revealed = false, big = false, onChange }, ref) {
+const WritingPad = forwardRef(function WritingPad(
+  { tokens, forms, onToggleForm, rec, revealed = false, shadow = false, input = 'finger', big = false, onChange },
+  ref,
+) {
   const t = useT()
   const boxes = useMemo(() => withKeys(tokens, forms), [tokens, forms])
   const [ink, setInk] = useState({}) // key -> strokes
@@ -210,20 +220,20 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
         candidates = rec.read(strokes, UNIT)
         readings.current.set(strokes, candidates)
       }
-      const verdict = judge(box.char, candidates, rec.known)
+      const verdict = judge(box.char, candidates, rec.known, input)
       if (verdict.status === 'miss') missed.current.add(box.key)
       const result = nextResult({ missed: missed.current.has(box.key) }, verdict)
       setResults((r) => ({ ...r, [box.key]: result }))
       setStatus(
         result.status === 'ok'
-          ? t('writing.box.ok', { guess: result.guess })
+          ? t(result.sure ? 'writing.box.okSure' : 'writing.box.okNear', { guess: result.guess })
           : result.status === 'miss'
             ? t('writing.box.miss', { guess: result.guess })
             : t('writing.box.unknown'),
       )
       return result
     },
-    [boxes, rec, t],
+    [boxes, rec, t, input],
   )
 
   const flush = useCallback(() => {
@@ -244,6 +254,10 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
         return readBox(i, strokes)
       })
       return { boxes, results: out }
+    },
+    // The verdicts so far, without reading the boxes still waiting (nothing shown, nothing heard).
+    verdicts() {
+      return { boxes, results: boxes.map((b) => results[b.key] ?? null) }
     },
     reset() {
       clearTimeout(timer.current)
@@ -392,6 +406,7 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
                       strokes={ink[b.key] ?? []}
                       result={results[b.key]}
                       revealed={revealed}
+                      shadow={shadow}
                       size={size}
                       onDown={h.onDown}
                       onMove={h.onMove}

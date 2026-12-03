@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blockLabel, planBlocks, showPlan, tokens } from './nightplan.js'
+import { blockLabel, daysAgo, followedKey, isSmall, planBlocks, share, showPlan, SMALL_SAMPLE, tokens, trend } from './nightplan.js'
 
 describe('planBlocks', () => {
   it('keeps known kinds with a local link only', () => {
@@ -53,5 +53,33 @@ describe('shortDay', () => {
     expect(shortDay('2026-12-02', 'fr')).toBe('mer. 2 déc.')
     expect(shortDay('2026-12-02', 'en')).toBe('Wed 2 Dec')
     expect(shortDay('nope')).toBe(null)
+  })
+})
+
+describe('evaluation helpers', () => {
+  it('shows a rate with its counts, or nothing', () => {
+    expect(share(1, 2, 'fr')).toBe('50 % (1/2)')
+    expect(share(2, 3, 'en')).toBe('67% (2/3)')
+    expect(share(0, 0)).toBeNull()
+    expect(share(null, 4)).toBeNull()
+  })
+
+  it('flags small samples', () => {
+    expect(isSmall(3)).toBe(true)
+    expect(isSmall(SMALL_SAMPLE)).toBe(false)
+    expect(isSmall(undefined)).toBe(false)
+  })
+
+  it('says whether a plan was followed, or not yet known', () => {
+    expect(followedKey({ followed: true })).toBe('admin.eval.yes')
+    expect(followedKey({ followed: false })).toBe('admin.eval.no')
+    expect(followedKey({ followed: null })).toBe('admin.eval.pending')
+    expect(trend(2, 1)).toBe('2 → 1')
+    expect(trend(undefined, 0)).toBe('0 → 0')
+  })
+
+  it('gives the first day of an export', () => {
+    expect(daysAgo(28, new Date(2026, 11, 3, 9))).toBe('2026-11-05')
+    expect(daysAgo(0, new Date(2026, 0, 1, 23))).toBe('2026-01-01')
   })
 })

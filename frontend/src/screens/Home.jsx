@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
 import { dismissSuggestion, getNightPlan, getScenes, getSuggestions, getVigil } from '../api.js'
-import { SceneSuggestion } from './Scenes.jsx'
+import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -12,14 +12,14 @@ import Shrine from '../components/Shrine.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { t, useT } from '../i18n/index.js'
-import { sessionCounts } from '../lib/review.js'
+import { sessionCounts } from '../lib/cards.js'
 import { nbsp } from '../lib/lire.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import { offerVigil, parisDay, readNotTonight, saveNotTonight } from '../lib/vigil.js'
 import { Lantern } from '../components/WeekDots.jsx'
 import Icon from '../components/Icon.jsx'
-import { loadProfile } from './Profile.jsx'
+import { loadProfile } from '../lib/profile.js'
 import { NIGHT_FEATURE, blockLabel, planBlocks, showPlan } from '../lib/nightplan.js'
 import { hasSuggestion, withoutSuggestion } from '../lib/suggestions.js'
 import { loadIndex as loadDojoIndex } from '../lib/dojo.js'
@@ -399,7 +399,7 @@ export default function Home() {
             </div>
           </div>
           <HelpText id="home-retained-help" open={help} />
-          {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
+          {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} chime />}
         </section>
       )}
 

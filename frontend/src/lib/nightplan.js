@@ -49,3 +49,34 @@ export function shortDay(iso, lang = 'fr') {
     timeZone: 'UTC',
   }).format(date)
 }
+
+// ---- Traces de la boucle de nuit: the evaluation table (GET /api/admin/night/eval) ----
+
+// Under this many cards (or plans), a rate says little: the table says so next to it.
+export const SMALL_SAMPLE = 20
+
+export const isSmall = (n) => typeof n === 'number' && n < SMALL_SAMPLE
+
+// (1, 2) -> "50 % (1/2)" (fr) / "50% (1/2)" (en); null when there is nothing to count.
+export function share(ok, n, lang = 'fr') {
+  if (typeof ok !== 'number' || typeof n !== 'number' || n <= 0) return null
+  const pct = Math.round((100 * ok) / n)
+  return `${pct}${lang === 'fr' ? ' %' : '%'} (${ok}/${n})`
+}
+
+// Wrong readings of the focus words before the plan's day and from it: "2 → 1".
+export const trend = (before, after) => `${before ?? 0} → ${after ?? 0}`
+
+// The i18n key of a plan's "followed" cell: yes, no, or not known yet.
+export function followedKey(row) {
+  if (row?.followed === true) return 'admin.eval.yes'
+  if (row?.followed === false) return 'admin.eval.no'
+  return 'admin.eval.pending'
+}
+
+// The first day of the traces export, `days` before `now`, as the API reads it (YYYY-MM-DD, local calendar day).
+export function daysAgo(days, now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days)
+  const pad = (x) => String(x).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}

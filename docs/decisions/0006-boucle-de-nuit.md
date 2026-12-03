@@ -19,3 +19,4 @@ Le choix d'un plan à partir de chiffres est un travail de tri qui gagne à êtr
 - 0003 reste vraie pour l'appli : aucune clé d'API, aucun appel à un modèle dans une requête.
 - Règle de deux : l'agent reçoit des données privées agrégées et un seul outil d'écriture étroit, jamais de contenu non fiable (texte libre d'un utilisateur, web).
 - Seuls les apprenants cochés par un admin et qui ne l'ont pas coupé au Labo sont concernés ; la fiche du Labo dit ce qui est envoyé et ce que ça coûte.
+- Ajout du 3 décembre 2026 : l'agent tourne sur Claude Sonnet. Ses entrées et sorties sont gardées 90 jours avec la version de ses consignes (`night_traces`) pour mesurer si les plans aident ; l'agent ne réécrit jamais ses consignes, un changement passe par une pull request validée par un humain.

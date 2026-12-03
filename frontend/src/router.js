@@ -29,7 +29,13 @@ const ROUTES = [
   { name: 'twin', pattern: /^\/jumeaux\/([^/]+)$/, keys: ['key'] },
   { name: 'scenes', pattern: /^\/scenes$/ },
   { name: 'scene', pattern: /^\/scenes\/([^/]+)$/, keys: ['slug'] },
+  { name: 'bilan', pattern: /^\/bilan$/ },
+  { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
+  { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
 ]
+
+// Every route's name, for tests (App.jsx maps each one but home to a screen in its own chunk).
+export const ROUTE_NAMES = ROUTES.map((route) => route.name)
 
 const notFound = () => ({ name: 'notFound', params: {} })
 

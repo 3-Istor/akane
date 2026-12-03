@@ -235,3 +235,68 @@ def test_routes_require_sign_in(client):
     assert client.get("/api/me").status_code == 401
     assert client.post("/api/session/start").status_code == 401
     assert client.get("/health").status_code == 200
+
+
+def _story(db):
+    story = Story(slug="the", title_jp="お茶", title_fr="Thé", theme="t", level=1, segments=[], translation_fr="",
+                  word_slugs=[], sort_order=1)
+    db.add(story)
+    db.commit()
+    return story
+
+
+def _looked_up(db, user, item, story, n, days_ago=1):
+    from app.models import LookupLog
+
+    for k in range(n):
+        db.add(LookupLog(user_id=user.id, kind="meaning", item_id=item.id, story_id=story.id,
+                         created_at=NOW - timedelta(days=days_ago, minutes=k)))
+    db.commit()
+
+
+def test_words_looked_up_three_times_in_stories_come_first_among_due_cards(client, as_user, db):
+    """Mon bilan: looked up 3 times or more in stories in 14 days and not retained: first among due cards,
+    never a card that is not due; a retained word, an old lookup or a session peek do not count."""
+    from app.models import LookupLog
+
+    as_user()
+    items = make_items(db, 6)
+    client.get("/api/me")
+    u = me(db)
+    u.new_per_day = 0
+    story = _story(db)
+    for n, item in enumerate(items):
+        card = srs.new_card(u.id, item.id, NOW - timedelta(days=10))
+        card.state, card.stability, card.difficulty = 2, 5.0, 5.0
+        card.last_review, card.due = NOW - timedelta(days=5), NOW - timedelta(hours=6 - n)
+        if item.slug == "w5":
+            card.due = NOW + timedelta(days=3)  # not due: never brought forward
+        if item.slug == "w6":
+            card.stability, card.verified = 30.0, True  # retained: no push
+        db.add(card)
+    db.commit()
+    _looked_up(db, u, items[3], story, 4)  # w4, most looked up
+    _looked_up(db, u, items[2], story, 3)  # w3
+    _looked_up(db, u, items[4], story, 5)  # w5, not due
+    _looked_up(db, u, items[5], story, 5)  # w6, retained (and not due yet anyway: due 1 h ago, see below)
+    _looked_up(db, u, items[1], story, 5, days_ago=20)  # w2, too long ago
+    for k in range(4):  # w1: peeks during the session, not story lookups
+        db.add(LookupLog(user_id=u.id, kind="reading", item_id=items[0].id, created_at=NOW - timedelta(hours=k)))
+    db.commit()
+
+    due = [c["item"]["slug"] for c in client.post("/api/session/start").json()["due"]]
+    assert due == ["w4", "w3", "w1", "w2", "w6"]
+
+
+def test_words_looked_up_often_come_first_among_new_words(client, as_user, db):
+    as_user()
+    items = make_items(db, 8)
+    client.get("/api/me")
+    u = me(db)
+    u.new_per_day = 3
+    story = _story(db)
+    _looked_up(db, u, items[6], story, 3)  # w7
+    _looked_up(db, u, items[7], story, 2)  # w8: twice is not enough
+    db.commit()
+    new = [c["item"]["slug"] for c in client.post("/api/session/start").json()["new"]]
+    assert new == ["w7", "w1", "w2"]

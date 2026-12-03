@@ -390,6 +390,31 @@ class NightPlan(Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
 
 
+class NightTrace(Base):
+    """La boucle de nuit, its traces: the exact digest served to the agent for one learner and day (captured when
+    get_learner_digest answers), then the plan saved next for that learner and day, with the version of the agent's
+    instructions and its model. Numbers, item ids and the agent's own text only, never a name or text a user wrote.
+    Kept 90 days (services/night_traces.py), to measure whether plans helped and review the instructions."""
+
+    __tablename__ = "night_traces"
+    __table_args__ = (Index("ix_night_traces_user_id_day", "user_id", "day"),
+                      Index("ix_night_traces_created_at", "created_at"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    # The digest as served; None when save_plan came without a digest served that day.
+    digest: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # The plan saved after that digest (fields as stored), and the night_plans row it wrote.
+    plan_id: Mapped[int | None] = mapped_column(ForeignKey("night_plans.id"), default=None)
+    plan: Mapped[dict | None] = mapped_column(JSON, default=None)
+    prompt_version: Mapped[str | None] = mapped_column(String(40), default=None)
+    model: Mapped[str | None] = mapped_column(String(60), default=None)
+    est_tokens: Mapped[int | None] = mapped_column(Integer, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    saved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
 class WritingChar(Base):
     """Écrire pour de vrai: one learner's handwriting record of one character (kana or kanji), as judged on
     the device by the recogniser. Private: only its learner reads it."""
@@ -406,6 +431,29 @@ class WritingChar(Base):
     streak: Mapped[int] = mapped_column(Integer, default=0)
     last_missed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class WritingCard(Base):
+    """Écrire, pas à pas: one learner's handwriting schedule of one written item (FSRS, apart from the reading and
+    meaning cards). key: "w:<item slug>" (a word of the dictation) or "s:<story slug>:<n>" (a sentence of a story).
+    No row: the item is new (traced over its shadow first). Private: only its learner reads it."""
+
+    __tablename__ = "writing_cards"
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_writing_cards_user_id_key"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    key: Mapped[str] = mapped_column(String(300))
+    state: Mapped[int] = mapped_column(Integer)  # fsrs.State
+    step: Mapped[int | None] = mapped_column(Integer, default=None)
+    stability: Mapped[float | None] = mapped_column(default=None)
+    difficulty: Mapped[float | None] = mapped_column(default=None)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_review: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    reviews: Mapped[int] = mapped_column(Integer, default=0)
+    # Times the shadow was shown during a step from memory (the malus).
+    shadows: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class TwinGroup(Base):

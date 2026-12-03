@@ -15,6 +15,7 @@ EventName = Literal[
     "twins_open", "twins_round",
     "scene_rate", "scene_claude",
     "suggestion_shown", "suggestion_click", "suggestion_dismiss",
+    "bilan_open", "bilan_export",
 ]
 # The test switches and their defaults.
 FLAGS = {

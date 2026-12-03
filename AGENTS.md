@@ -23,7 +23,17 @@ learner and Paris day, table `night_plans`). Callers carry a Keycloak token of r
 from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api/night-plan` gives Home its card
 "Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
 and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
-tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
+tell the next night whether the plan was followed. Traces (table `night_traces`, migration `0022` chained on `0021`):
+each digest served is kept as served and completed by the next `save_plan` for that learner and day (the plan as stored,
+`prompt_version` and `model`, optional arguments of `save_plan`, and the token estimate), never a name or text a user
+wrote, purged after 90 days when a trace is written (at most once an hour). The instructions carry a line "Version des
+consignes : AAAA-MM-JJ.N" the agent passes as `prompt_version`. Each plan's outcome is computed on read
+(`app/services/night_traces.py`) over its day and the 3 after: followed, focus cards' pass rate at their first review
+against the learner's other cards in the same window, wrong readings of the focus words before and after, planned story
+read. `GET /api/admin/night/eval?since=` (by version, with counts; shown in the Labo under the night section) and
+`GET /api/admin/night/traces?since=` (JSON export for an offline review), admins only. The agent never rewrites its
+instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff that goes through a pull request bumping
+the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
@@ -108,13 +118,22 @@ lets the learner write words and short sentences freely, pen, finger or mouse, i
 (`frontend/src/components/writing/WritingPad.jsx`, logic in `frontend/src/lib/writing.js`; palm rejection as the tracing pad).
 Each square is read on the device after a pause by KanjiCanvas (MIT with a backlink clause, any stroke order), vendored in
 `frontend/src/vendor/kanjicanvas/` (`recognize.js`, `patterns.json` built by `tools/writing/vendor_kanjicanvas.py`, loaded
-in their own chunks only on writing screens); right when the expected character is in its first 5 (kanji) or 3 (kana)
-candidates, small kana and lookalikes folded; its credit must stay visible. Exercises: word dictation (audio and meaning),
+in their own chunks only on writing screens); right when the expected character is in its first N candidates, N chosen
+in the game ("Je trace au : doigt / stylet / souris", kept on the device in `akane.writing.input`; kanji/kana: stylus 3/2,
+finger 5/3, mouse 10/5), small kana and lookalikes folded, with a soft "à coup sûr / de justesse" hint, never a score;
+its credit must stay visible. Écrire, pas à pas (design `docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md`):
+each written item (a word `w:<slug>`, a sentence `s:<story>:<n>`) has its own FSRS card in `writing_cards` (migration
+`0021`, chained on `0020`), never touching the reading or meaning cards; a new word is traced 3 times over a pale shadow
+of its characters then written twice from memory (a new sentence once each), a learning or known one once from memory
+(`WRITING_STEPS` in `lib/writing.js`); then the learner rates it with the session's four buttons and sounds. Showing the
+shadow during a step from memory is a malus: at most Hard while learning, Again in review, enforced by the server. Exercises: word dictation (audio and meaning),
 copy then recall and write from French (sentences of 12 characters or fewer from read stories, lines paired with the
 translation); kana are accepted for a word whose kanji are not in the reviews yet; a keyboard fallback is never counted.
-`GET /api/writing/sentences?story=`, `GET /api/writing/words?kanji=`, `POST /api/writing/attempts` (verdicts per character,
-40 at most), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
-when the switch is off; private table `writing_chars`, migration `0019` (chained on `0018`). Events `writing_open`, `writing_done`.
+`GET /api/writing/sentences?story=` (due, new, then the others), `GET /api/writing/words?kanji=` (without `kanji`: due
+words, then at most 3 new ones; each item with `key`, `stage`, `intervals`), `POST /api/writing/reviews` (`{key, rating,
+shadow}`), `POST /api/writing/attempts` (verdicts per character, 40 at most, sent only for steps from memory: a square left
+empty counts as missed, and showing the shadow records the squares not yet right as missed), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
+when the switch is off; private tables `writing_chars` (migration `0019`, chained on `0018`) and `writing_cards`. Events `writing_open`, `writing_done`.
 
 Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
 groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words
@@ -138,7 +157,9 @@ marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/
 `--ok`, `--ok-bg`, `--ok-ink`, `--ko`, `--ko-bg`, `--ko-ink` (and `--ok-on-indigo`, `--ko-on-indigo`) of `theme/tokens.css`;
 new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
 no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
-end, `seal` when a seal falls), peaking at about -18 dBFS, skipped while the Japanese audio of `lib/audio.js` plays (and
+end, `seal` when a seal falls; on Home `omikuji` at the draw, `ema` when a tag of "Et maintenant ?" is opened,
+`lantern` once a day when today's lantern is lit, only if a tap already woke the audio), peaking at about -10.5 dBFS
+through a soft limiter, skipped while the Japanese audio of `lib/audio.js` plays (and
 hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
 interruption. A profile setting, not a Labo flag: column
 `users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and
@@ -181,6 +202,33 @@ never tried (its events except opening or voting in the Labo, its screens, its o
 plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away today and tomorrow; one shown yesterday and
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
+
+Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from Progress and the
+Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
+learner's own analysis, computed at each request from the existing tables (`app/services/bilan.py`, no table, no
+migration): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
+cards), reviews, "again" and minutes per day, cards due over 14 days, stages by stability, the FSRS-6 forgetting curve
+observed beside predicted, meaning vs reading, sure vs guessing, the other exercises; families (the 12 content themes
+and four fine ones: days of the week, counters, numbers, relative time) marked fragile by fixed rules; one row per word
+with tags and reasons (`leech`, `confused`, `looked_up`, `sound_not_kanji`, `slow`, `golden`); one sentence of advice
+per weak point (codes from the server, texts `bilan.advice.*`). `duration_ms` (card shown to first rating) is the
+latency, compared only with the learner's own median. `GET /api/bilan`, `GET /api/bilan/words`,
+`GET /api/bilan/words/{slug}` (404 unknown), `GET /api/bilan/journal?before=&limit=&item=` (newest first, 50 by
+default, 200 at most), `GET /api/bilan/export` (`?download=1`: a file), a compact JSON for an AI with a legend, never
+a name or text written to others, typed readings only when kana; all strictly the caller's own data. The night digest
+gains `bilan` (weak families, leech ids, looked up but not retained, kanji gap, sure/guess, median times). A word
+looked up 3 times or more in stories in 14 days and not retained comes first among due cards (after the night plan and
+the vigil, never a card not due) and among new words within the quota (`lookups.pressing_item_ids`). Events
+`bilan_open`, `bilan_export`. Admins delete an account and every row it owns with `DELETE /api/admin/users/{id}`
+(`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`, `writing_cards`
+included; one transaction; `test_admin_delete.py` fails when a new user table has no row in its test).
+
+Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
+in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
+render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
+a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
+French stays in the main chunk. The Google Fonts stylesheet loads as `media="print"` and is switched on by
+`lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)

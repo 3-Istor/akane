@@ -770,6 +770,55 @@ details[open] > .lab-card__summary {
   color: var(--ink-soft);
 }
 
+/* ---------------------------------------------------------------- admin: did the night plans help? */
+
+.admin-eval__scroll {
+  overflow-x: auto;
+}
+
+.admin-eval__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-eval__table caption {
+  text-align: left;
+}
+
+.admin-eval__table th,
+.admin-eval__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #d6cbb3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-eval__table thead th {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.admin-eval__open {
+  color: var(--ink-muted);
+}
+
+.admin-eval__none,
+.admin-eval__small {
+  color: var(--ink-muted);
+}
+
+.admin-eval__caveat {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.admin-eval__plans summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
 /* What the fiche sends to an AI: a cool note, apart from the warm "why" */
 .lab-block--sent,
 .lab-block--cost {

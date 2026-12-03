@@ -6,6 +6,7 @@ import MidDot from '../components/MidDot.jsx'
 import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
 import AdminNight from '../components/labo/AdminNight.jsx'
+import AdminNightEval from '../components/labo/AdminNightEval.jsx'
 import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
 import DojoDemo from '../components/labo/DojoDemo.jsx'
@@ -329,6 +330,7 @@ export default function Labo() {
 
       {me?.is_admin === true && <AdminUsage />}
       {me?.is_admin === true && <AdminNight />}
+      {me?.is_admin === true && <AdminNightEval />}
     </main>
   )
 }

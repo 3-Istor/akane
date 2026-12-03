@@ -659,3 +659,25 @@ def test_mcp_session_manager_restarts_with_each_lifespan(db, signer, mcp_on, mon
         with TestClient(app) as http:
             assert _mcp_call(http, signer, "tools/list").status_code == 200
     assert _mcp_call(TestClient(app), signer, "tools/list").status_code == 404
+
+
+def test_the_focus_comes_before_the_words_looked_up_in_stories(client, db, world):
+    """Mon bilan's pressing words (looked up 3 times in stories) come after the night focus, among due and new."""
+    from app.models import LookupLog
+
+    w = world["words"]
+    aiko = world["aiko"]
+    story = db.query(Story).filter_by(slug="the").one()
+    for item in (w[3], w[9]):  # w4 is due, w10 is new
+        for k in range(4):
+            db.add(LookupLog(user_id=aiko.id, kind="meaning", item_id=item.id, story_id=story.id,
+                             created_at=NIGHT - timedelta(hours=k + 1)))
+    db.commit()
+    choose(db, aiko)
+    night.save_plan(db, aiko.id, a_plan(world, focus_item_ids=[w[2].id, w[8].id]), NIGHT)
+    set_now(MORNING)
+    sign_in(client, db, "u2")
+    session = client.post("/api/session/start").json()
+    assert [c["item"]["slug"] for c in session["due"]] == ["w3", "w4", "w1", "w2"]
+    new = [c["item"]["slug"] for c in session["new"]]
+    assert new[:2] == ["w9", "w10"]

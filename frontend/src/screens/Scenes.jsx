@@ -5,25 +5,10 @@ import Icon from '../components/Icon.jsx'
 import { useT } from '../i18n/index.js'
 import { errorMessage } from '../lib/errors.js'
 import { progressLabel, sceneForStory } from '../lib/scenes.js'
+import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import './Scenes.css'
 
-// The suggestion of Home and of this list: a story read this week leads to its scene.
-export function SceneSuggestion({ suggestion, className = '' }) {
-  const t = useT()
-  if (!suggestion) return null
-  return (
-    <a href={`#/scenes/${suggestion.scene}`} className={`scenes-suggest ${className}`.trim()}>
-      <span className="scenes-suggest__hanko" lang="ja" aria-hidden="true">
-        話
-      </span>
-      <span className="scenes-suggest__text">
-        <strong>{t('scenes.suggest', { story: suggestion.story_title })}</strong>
-        <span>{t('scenes.suggestSub', { scene: suggestion.title })}</span>
-      </span>
-      <Icon name="chevron-right" size={20} />
-    </a>
-  )
-}
+export { SceneSuggestion }
 
 // The end of a story: its scene, when the switch is on and a scene lists the story.
 export function StorySceneLink({ storySlug }) {

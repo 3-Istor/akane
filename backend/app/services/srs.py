@@ -42,7 +42,7 @@ def new_card(
     )
 
 
-def _to_fsrs(card: Card) -> fsrs.Card:
+def _to_fsrs(card) -> fsrs.Card:
     return fsrs.Card(
         card_id=card.id if card.id is not None else 0,
         state=fsrs.State(card.state),
@@ -54,7 +54,9 @@ def _to_fsrs(card: Card) -> fsrs.Card:
     )
 
 
-def apply_review(card: Card, rating: int, now: datetime, *, fuzz: bool = True) -> ReviewLog:
+def schedule(card, rating: int, now: datetime, *, fuzz: bool = True) -> fsrs.Card:
+    """One FSRS review of anything shaped like a card (id, state, step, stability, difficulty, due, last_review):
+    a reading or meaning card, or a handwriting card of Écrire (WritingCard). Updates it in place."""
     if rating not in (1, 2, 3, 4):
         raise ValueError(f"rating must be 1..4, got {rating!r}")
     updated, _ = scheduler(fuzz).review_card(_to_fsrs(card), fsrs.Rating(rating), now)
@@ -64,6 +66,11 @@ def apply_review(card: Card, rating: int, now: datetime, *, fuzz: bool = True) -
     card.difficulty = updated.difficulty
     card.due = updated.due
     card.last_review = updated.last_review
+    return updated
+
+
+def apply_review(card: Card, rating: int, now: datetime, *, fuzz: bool = True) -> ReviewLog:
+    updated = schedule(card, rating, now, fuzz=fuzz)
     if rating >= 3:
         card.verified = True
     return ReviewLog(
@@ -76,7 +83,7 @@ def apply_review(card: Card, rating: int, now: datetime, *, fuzz: bool = True) -
     )
 
 
-def preview_intervals(card: Card, now: datetime) -> dict[int, int]:
+def preview_intervals(card, now: datetime) -> dict[int, int]:
     sched = scheduler(fuzz=False)
     base = _to_fsrs(card)
     out: dict[int, int] = {}

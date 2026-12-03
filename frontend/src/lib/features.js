@@ -39,11 +39,19 @@ const S = {
     label: 'Guan et al., 2011',
     url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf',
   },
+  // Écrire, pas à pas: copy a model then write it covered (cover, copy, compare), and recall rather than reread.
+  skinner: {
+    label: 'Skinner, McLaughlin & Logan, 1997',
+    url: 'https://cehhs.utk.edu/tpte/wp-content/uploads/sites/23/2024/07/cskinner-vita.pdf',
+  },
+  roediger: { label: 'Roediger & Karpicke, 2006', url: 'https://pubmed.ncbi.nlm.nih.gov/16507066/' },
   // Les jumeaux: interleaving helps most on highly similar categories; similar new words learned in blocks hurt.
   interleaving: { label: 'Memory & Cognition, 2016', url: 'https://doi.org/10.3758/s13421-016-0615-x' },
   waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
   swain: { label: 'Swain & Lapkin, 1995', url: 'https://en.wikipedia.org/wiki/Comprehensible_output' },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
+  // Mon bilan: true retention against desired retention (docs/research/idees-recherche.md, ajout du 03/12/2026).
+  retention: { label: 'Expertium, Retention', url: 'https://expertium.github.io/Retention.html' },
 }
 
 const f = (id, status, icon, { href = null, demo = null, source = null, flag = false } = {}) => ({
@@ -67,6 +75,8 @@ export const FEATURES = [
   f('profile', 'live', '印', { href: '#/profil' }),
   f('week', 'live', '灯', { href: '#/' }),
   f('placement', 'live', '始', { href: '#/placement' }),
+  // Mon bilan: two sources, true vs desired retention and the interference of related words that spacing reduces.
+  f('bilan', 'live', '振', { href: '#/bilan', source: [S.retention, S.nakata] }),
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),
@@ -81,7 +91,7 @@ export const FEATURES = [
   f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
   f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
-  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: S.guan }),
+  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: [S.skinner, S.roediger] }),
   f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
   // Parler pour de vrai: the Claude button only opens a link in the learner's own account (no AI call by the app).
   f('speaking', 'test', '言', { href: '#/scenes', demo: 'speaking', source: S.swain }),
