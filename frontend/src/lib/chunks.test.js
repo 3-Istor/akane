@@ -28,6 +28,22 @@ describe('reloadOnce', () => {
     expect(reloadOnce({ storage, location })).toBe(false)
     expect(location.reload).not.toHaveBeenCalled()
   })
+
+  it('never reloads when there is no storage at all', () => {
+    const location = { reload: vi.fn() }
+    expect(reloadOnce({ storage: null, location })).toBe(false)
+    expect(reloadOnce({ storage: undefined, location })).toBe(false)
+    expect(location.reload).not.toHaveBeenCalled()
+  })
+
+  it('never reloads when reading the storage itself throws', () => {
+    const location = { reload: vi.fn() }
+    const storage = () => {
+      throw new Error('SecurityError')
+    }
+    expect(reloadOnce({ storage, location })).toBe(false)
+    expect(location.reload).not.toHaveBeenCalled()
+  })
 })
 
 describe('reloadingLoader', () => {

@@ -6,15 +6,22 @@ import { createElement, lazy } from 'react'
 const KEY = 'akane.chunkReload'
 const WINDOW_MS = 60 * 1000
 
-export function reloadOnce({ storage = globalThis.sessionStorage, location = globalThis.location, now = Date.now() } = {}) {
+// Reading window.sessionStorage itself can throw (storage blocked by the browser), hence inside the try.
+const sessionStore = () => globalThis.sessionStorage
+
+export function reloadOnce({ storage = sessionStore, location = globalThis.location, now = Date.now() } = {}) {
+  if (typeof location?.reload !== 'function') return false
   try {
-    const last = Number(storage?.getItem(KEY) ?? 0)
+    const store = typeof storage === 'function' ? storage() : storage
+    // Without a place to remember the reload, never reload: a loop is worse than an error.
+    if (!store) return false
+    const last = Number(store.getItem(KEY) ?? 0)
     if (now - last < WINDOW_MS) return false
-    storage?.setItem(KEY, String(now))
+    store.setItem(KEY, String(now))
   } catch {
-    return false // No storage (private mode): no reload, rather than a possible loop.
+    return false // Storage denied (private mode, blocked): no reload, rather than a possible loop.
   }
-  location?.reload()
+  location.reload()
   return true
 }
 
