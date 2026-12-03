@@ -314,13 +314,51 @@ function TaskCard({ scene, task, mode, onMode, onRated, position, total }) {
   )
 }
 
-// "Continuer avec Claude": the text is shown first; the app only opens a link in the learner's own Claude.
+// "Continuer avec Claude": the text is shown first, open, above the links; the app only opens a link in the
+// learner's own Claude.
+export function ClaudeLinks({ data, onSent = () => {} }) {
+  const t = useT()
+  const [status, setStatus] = useState('')
+  const [open, setOpen] = useState(true)
+  const openWeb = () => {
+    onSent('web')
+    window.open(data.web_url, '_blank', 'noopener,noreferrer')
+  }
+  const copy = async () => {
+    const ok = await copyText(data.prompt)
+    if (ok) onSent('copy')
+    else setOpen(true)
+    setStatus(t(ok ? 'scenes.claude.copied' : 'scenes.claude.copyFailed'))
+  }
+  return (
+    <>
+      <details className="scene-claude__prompt" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+        <summary>{t('scenes.claude.show', { n: data.words })}</summary>
+        <pre tabIndex={0}>{data.prompt}</pre>
+      </details>
+      <Button variant="indigo" block onClick={openWeb}>
+        {t('scenes.claude.open')}
+      </Button>
+      <div className="scene-claude__more">
+        <a className="link-action" href={data.app_url} onClick={() => onSent('app')}>
+          {t('scenes.claude.app')}
+        </a>
+        <button type="button" className="link-action" onClick={copy}>
+          {t('scenes.claude.copy')}
+        </button>
+      </div>
+      <p className="scene-claude__status" role="status">
+        {status}
+      </p>
+      <p className="scene-claude__privacy">{t('scenes.claude.privacy')}</p>
+    </>
+  )
+}
+
 export function ClaudeBlock({ slug }) {
   const t = useT()
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
-  const [status, setStatus] = useState('')
-  const [open, setOpen] = useState(false)
   useEffect(() => {
     let ignore = false
     getScenePrompt(slug)
@@ -331,16 +369,6 @@ export function ClaudeBlock({ slug }) {
     }
   }, [slug])
   const sent = (via) => track('scene_claude', { feature: FEATURE, props: { scene: slug, via } })
-  const openWeb = () => {
-    sent('web')
-    window.open(data.web_url, '_blank', 'noopener,noreferrer')
-  }
-  const copy = async () => {
-    const ok = await copyText(data.prompt)
-    if (ok) sent('copy')
-    else setOpen(true)
-    setStatus(t(ok ? 'scenes.claude.copied' : 'scenes.claude.copyFailed'))
-  }
   return (
     <section className="card scene-claude" aria-labelledby="claude-title">
       <h2 id="claude-title" className="scene-claude__title">
@@ -348,29 +376,7 @@ export function ClaudeBlock({ slug }) {
       </h2>
       <p>{t('scenes.claude.text')}</p>
       {failed && <p className="muted">{t('scenes.claude.failed')}</p>}
-      {data && (
-        <>
-          <Button variant="indigo" block onClick={openWeb}>
-            {t('scenes.claude.open')}
-          </Button>
-          <div className="scene-claude__more">
-            <a className="link-action" href={data.app_url} onClick={() => sent('app')}>
-              {t('scenes.claude.app')}
-            </a>
-            <button type="button" className="link-action" onClick={copy}>
-              {t('scenes.claude.copy')}
-            </button>
-          </div>
-          <p className="scene-claude__status" role="status">
-            {status}
-          </p>
-          <details className="scene-claude__prompt" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-            <summary>{t('scenes.claude.show', { n: data.words })}</summary>
-            <pre>{data.prompt}</pre>
-          </details>
-          <p className="scene-claude__privacy">{t('scenes.claude.privacy')}</p>
-        </>
-      )}
+      {data && <ClaudeLinks data={data} onSent={sent} />}
     </section>
   )
 }

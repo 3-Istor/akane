@@ -39,7 +39,7 @@ Un jeu de rôle corrigé, sans clé d'API : le bouton ouvre une nouvelle convers
 
 - `GET /api/scenes/{slug}/claude` construit le texte (< 3 000 caractères, dans la langue de l'interface) : la scène, ses tâches, le niveau de l'apprenant (l'estimation JLPT la plus récente, en fourchette, sinon « débutant, vers le N5 »), jusqu'à 60 de ses mots (les mots retenus d'abord, puis les plus stables en cours, kanji et lecture), et les règles : jouer le serveur ou le vendeur en japonais simple et poli de niveau N5, une réplique à la fois, attendre la réponse, donner un indice (pas la réponse) si l'apprenant écrit en français ou bloque, corriger en reformulant naturellement puis une note courte en français, à la fin un tableau des fautes et des meilleures formulations et 3 mots à ajouter à Akane, jamais de longues explications. **Rien d'autre sur l'apprenant** : ni nom, ni pseudo, ni adresse, ni identifiant (test de confidentialité).
 - Liens : `https://claude.ai/new?q=<texte encodé>` dans un nouvel onglet (a longtemps prérempli le champ sur le web, sans être documenté officiellement), « Ouvrir dans l'app Claude » avec `claude://claude.ai/new?q=…` (lien profond documenté de Claude Desktop, qui préremplit le champ ; `q` coupé vers 14 000 caractères : https://support.claude.com/en/articles/14729294), et « Copier le texte » en secours (`navigator.clipboard`, avec un message si la copie est refusée).
-- Transparence : le texte envoyé est affiché avant d'ouvrir, dans un bloc repliable. Événement `scene_claude` (la voie : web, app ou copie ; jamais le texte).
+- Transparence : le texte envoyé est affiché avant d'ouvrir, déplié par défaut au-dessus des boutons (repliable). Événement `scene_claude` (la voie : web, app ou copie ; jamais le texte).
 
 ## Entrées
 

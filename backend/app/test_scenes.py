@@ -299,3 +299,5 @@ def test_the_text_for_claude_keeps_at_most_sixty_words_and_stays_short(client, s
     for s in scenes.content().scenes:
         body = client.get(f"/api/scenes/{s.slug}/claude").json()
         assert body["words"] <= 60 and len(body["prompt"]) < 3000, s.slug
+        # The desktop app cuts q near 14,000 characters: the encoded text stays well below.
+        assert len(body["app_url"]) < 12000, s.slug

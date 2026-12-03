@@ -41,6 +41,24 @@ describe('judge', () => {
     expect(judge('めにゅをください', MENU)).toEqual({ verdict: 'close', index: 0, slip: 'long' })
   })
 
+  it('accepts digits for counters and the usual IME writings listed as alternatives', () => {
+    const beer = CONTENT.scenes.find((x) => x.slug === 'restaurant-commander').tasks.find((x) => x.id === 'bieres')
+    expect(judge('ビールを2つください', beer.answers).verdict).toBe('correct')
+    expect(judge('ビール２つお願いします', beer.answers).verdict).toBe('correct')
+    const tip = CONTENT.scenes.find((x) => x.slug === 'restaurant-commander').tasks.find((x) => x.id === 'conseil')
+    expect(judge('お勧めは何ですか', tip.answers).verdict).toBe('correct')
+    const bag = CONTENT.scenes.find((x) => x.slug === 'konbini').tasks.find((x) => x.id === 'sac')
+    expect(judge('ふくろはいりません', bag.answers).verdict).toBe('correct')
+  })
+
+  it('refuses an extra word, a swapped word and a missing question mark word', () => {
+    expect(judge('二人ですます', FUTARI).verdict).toBe('wrong')
+    expect(judge('三人でお願いします', FUTARI).verdict).toBe('wrong')
+    const toilet = [[tok('トイレ'), tok('は'), tok('どこ'), tok('です'), tok('か')]]
+    expect(judge('トイレはどこです', toilet).verdict).toBe('wrong')
+    expect(judge('トイレをどこですか', toilet).verdict).toBe('wrong')
+  })
+
   it('refuses another sentence, a missing word and an empty answer', () => {
     expect(judge('三人です', FUTARI).verdict).toBe('wrong')
     expect(judge('二人', FUTARI).verdict).toBe('wrong')

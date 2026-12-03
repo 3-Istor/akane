@@ -1199,7 +1199,7 @@ export default {
   'scenes.claude.copy': 'Copy the text',
   'scenes.claude.copied': 'Text copied: paste it into a new Claude chat.',
   'scenes.claude.copyFailed': "Copying didn't work: select the text below.",
-  'scenes.claude.show': 'See the text sent (with {n} of your words)',
+  'scenes.claude.show': 'The text sent (with {n} of your words)',
   'scenes.claude.privacy': "Akane calls no AI: the text opens in your own Claude account and you read it before sending. It holds the scene, your level and your words, nothing else (neither your name nor your account).",
   'scenes.claude.failed': "The text for Claude couldn't be prepared.",
   'scenes.progressLink': 'Speaking for real',

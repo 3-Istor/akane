@@ -1200,7 +1200,7 @@ export default {
   'scenes.claude.copy': 'Copier le texte',
   'scenes.claude.copied': 'Texte copié : colle-le dans une nouvelle conversation Claude.',
   'scenes.claude.copyFailed': 'La copie n’a pas marché : sélectionne le texte ci-dessous.',
-  'scenes.claude.show': 'Voir le texte envoyé (avec {n} de tes mots)',
+  'scenes.claude.show': 'Le texte envoyé (avec {n} de tes mots)',
   'scenes.claude.privacy': 'Akane n’appelle aucune IA : le texte s’ouvre dans ton propre compte Claude et tu le relis avant de l’envoyer. Il contient la scène, ton niveau et tes mots, rien d’autre (ni ton nom ni ton compte).',
   'scenes.claude.failed': 'Le texte pour Claude n’a pas pu être préparé.',
   'scenes.progressLink': 'Parler pour de vrai',

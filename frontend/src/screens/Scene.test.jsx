@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '../i18n/index.js'
-import { Feedback, Tiles } from './Scene.jsx'
+import { ClaudeLinks, Feedback, Tiles } from './Scene.jsx'
 import { SceneSuggestion } from './Scenes.jsx'
 
 const TASK = {
@@ -57,5 +57,22 @@ describe('SceneSuggestion', () => {
     expect(html).toContain('href="#/scenes/restaurant-entrer"')
     expect(html).toContain('Tu as lu « Des ramen » : et si tu le disais toi-même ?')
     expect(renderToStaticMarkup(createElement(SceneSuggestion, { suggestion: null }))).toBe('')
+  })
+})
+
+describe('ClaudeLinks', () => {
+  it('shows the text, open, before the links that send it', () => {
+    setLanguage('fr')
+    const data = {
+      prompt: 'Joue une petite scène avec moi.',
+      web_url: 'https://claude.ai/new?q=Joue%20une',
+      app_url: 'claude://claude.ai/new?q=Joue%20une',
+      words: 3,
+    }
+    const html = renderToStaticMarkup(createElement(ClaudeLinks, { data }))
+    expect(html).toMatch(/<details[^>]* open=""/)
+    expect(html.indexOf('Joue une petite scène')).toBeLessThan(html.indexOf('Ouvrir dans Claude'))
+    expect(html).toContain('href="claude://claude.ai/new?q=Joue%20une"')
+    expect(html).toContain('Copier le texte')
   })
 })
