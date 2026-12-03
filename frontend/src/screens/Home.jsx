@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
-import { getNightPlan, getVigil } from '../api.js'
+import { getNightPlan, getScenes, getVigil } from '../api.js'
+import { SceneSuggestion } from './Scenes.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -182,6 +183,7 @@ export default function Home() {
   const [vigil, setVigil] = useState(null)
   const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
   const [night, setNight] = useState(null)
+  const [sceneHint, setSceneHint] = useState(null)
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -249,6 +251,18 @@ export default function Home() {
       ignore = true
     }
   }, [me?.ai_plan])
+
+  // Parler pour de vrai: a story read this week suggests its scene (only with the switch on).
+  useEffect(() => {
+    if (me?.flags?.speaking !== true) return
+    let ignore = false
+    getScenes()
+      .then((data) => !ignore && setSceneHint(data?.suggestion ?? null))
+      .catch(() => {}) // Without it, Home is as usual.
+    return () => {
+      ignore = true
+    }
+  }, [me?.flags?.speaking])
 
   // The vigil is asked for only once the day's session is done; the server says whether it is evening.
   useEffect(() => {
@@ -362,6 +376,8 @@ export default function Home() {
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
         </section>
       )}
+
+      {me?.flags?.speaking === true && <SceneSuggestion suggestion={sceneHint} />}
 
       {me?.flags?.survival === true && (
         <a href="#/survie" className="home__survival">

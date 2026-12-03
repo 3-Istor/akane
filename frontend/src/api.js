@@ -294,3 +294,15 @@ export function getKanji(char, now = Date.now()) {
   return promise
 }
 export const clearKanjiCache = () => kanjiCache.clear()
+
+// Parler pour de vrai (flag speaking).
+// -> {on, scenes: [{slug, icon, jp, title, place, tasks, done, stuck, stories: [{slug, title}]}],
+//     suggestion: {scene, title, story_slug, story_title} | null}
+export const getScenes = () => request('GET', '/scenes')
+// -> the scene with role, tip and items: [{id, prompt, cue, answers, distractors, words, note, last, tries}]
+export const getScene = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}`)
+// rating: 'easy' | 'hesitated' | 'stuck'; mode: 'tiles' | 'typing'. No FSRS change.
+export const rateSceneTask = (slug, task, rating, correct, mode) =>
+  request('POST', `/scenes/${encodeURIComponent(slug)}/ratings`, { task, rating, correct, mode })
+// -> {prompt, web_url, app_url, level, words}: the text to open in the learner's own Claude.
+export const getScenePrompt = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}/claude`)

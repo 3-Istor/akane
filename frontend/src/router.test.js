@@ -57,6 +57,8 @@ describe('JLPT routes', () => {
   it('matches the vigil and the survival expedition', () => {
     expect(parsePath('#/veillee')).toEqual({ name: 'vigil', params: {} })
     expect(parsePath('#/survie')).toEqual({ name: 'survival', params: {} })
+    expect(parsePath('#/scenes')).toEqual({ name: 'scenes', params: {} })
+    expect(parsePath('#/scenes/gare')).toEqual({ name: 'scene', params: { slug: 'gare' } })
   })
 })
 

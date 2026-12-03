@@ -351,6 +351,13 @@ export default function Progress() {
             </a>
           )}
 
+          {me && me.flags?.speaking !== false && (
+            <a href="#/scenes" className="btn btn--paper btn--md btn--block progress__scenes">
+              <span>{t('scenes.progressLink')}</span>
+              <span className="btn__sub">{t('scenes.progressSub')}</span>
+            </a>
+          )}
+
           {me && me.flags?.kanji !== false && (
             <a href="#/kanji" className="btn btn--paper btn--md btn--block progress__kanji">
               <span>{t('kanji.progressLink')}</span>

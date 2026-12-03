@@ -19,6 +19,7 @@ import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../li
 import { firstLookup, glossTab, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
+import { StorySceneLink } from './Scenes.jsx'
 import './Story.css'
 
 // v2: furigana everywhere is now off by default, so an earlier "on" is forgotten once.
@@ -757,6 +758,7 @@ export default function Story({ slug }) {
               </p>
               <QuizResult quiz={story.quiz} choices={quizChoices} onReread={reread} />
               {mystery && <MysteryRecap mystery={mystery} />}
+              <StorySceneLink storySlug={story.slug} />
               <Button variant="primary" block onClick={() => go('/')}>
                 {t('common.backHome')}
               </Button>
