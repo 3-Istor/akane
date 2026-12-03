@@ -12,6 +12,7 @@ import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { formatDay } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { dayKey } from '../lib/universe.js'
+import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import './Profile.css'
 
 // The profile for the avatar; seals caught up from past progress come with it and are shown.
@@ -187,6 +188,33 @@ function LanguagePicker({ setting, onPick, busy }) {
           </button>
         ))}
       </div>
+    </section>
+  )
+}
+
+// "Sons": the soft sounds of the app, on by default; the same switch as the bell of the session.
+function SoundSetting() {
+  const t = useT()
+  const on = useSoundEnabled()
+  return (
+    <section className="card profile__sound" aria-labelledby="sound-title">
+      <h2 id="sound-title" className="picker__title">
+        {t('sfx.title')}
+      </h2>
+      <button
+        type="button"
+        className={`sound-switch${on ? ' sound-switch--on' : ''}`}
+        aria-pressed={on}
+        aria-describedby="sound-note"
+        onClick={() => toggleSound(!on)}
+      >
+        <span className="sound-switch__track" aria-hidden="true" />
+        <Icon name={on ? 'bell' : 'bell-off'} size={20} />
+        {t('sfx.switch')}
+      </button>
+      <p id="sound-note" className="profile__sound-note">
+        {t('sfx.note')}
+      </p>
     </section>
   )
 }
@@ -411,6 +439,7 @@ export default function Profile() {
       )}
 
       {profile && <LanguagePicker setting={languageSetting} onPick={pickLanguage} busy={languageBusy} />}
+      {profile && <SoundSetting />}
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
 

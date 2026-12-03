@@ -3,6 +3,7 @@ import { unlockLine } from '../lib/avatar.js'
 import { t } from '../i18n/index.js'
 import { dismissFirst, pending, subscribe } from '../lib/unlocked.js'
 import Art from './Art.jsx'
+import { sfx } from '../lib/sfx.js'
 import Seal from './Seal.jsx'
 import './Unlocked.css'
 
@@ -57,6 +58,12 @@ export default function Unlocked() {
   const [held, setHeld] = useState(false) // focus or pointer on the toast: no auto-advance
   const cardRef = useRef(null)
   const keepFocus = useRef(false)
+
+  // A soft hanko thump and a bell as each seal appears (never the first sound of a visit: see sfx).
+  const currentKey = current?.key
+  useEffect(() => {
+    if (currentKey) sfx('seal', { gesture: false })
+  }, [currentKey])
 
   useEffect(() => {
     if (!current || held || reducedMotion()) return

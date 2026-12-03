@@ -1,6 +1,7 @@
 from datetime import date, datetime, timezone
 
 from sqlalchemy import false as sa_false
+from sqlalchemy import true as sa_true
 from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -27,6 +28,8 @@ class User(Base):
     # La boucle de nuit: an admin chose this learner for a plan prepared at night (the learner can
     # still opt out with the Labo flag night_plan).
     ai_plan: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
+    # The soft sound effects of the app (taps, right/wrong, ratings), on by default; a profile setting.
+    sound_effects: Mapped[bool] = mapped_column(default=True, server_default=sa_true())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 

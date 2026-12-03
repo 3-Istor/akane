@@ -18,6 +18,18 @@
   --gold: #e9c24f;
   --gold-deep: #b8861a;
   --gold-ink: #4a3300;
+  /* Right and wrong answers (theme/choice.css): a moss/matcha green and a brick vermilion, never
+     colour alone (a check or a cross and a sentence go with them). Text pairs pass WCAG AA:
+     --ok-ink on --ok-bg 6.6:1, --ko-ink on --ko-bg 6.5:1, white on --ok 5.1:1 and on --ko 6.5:1;
+     on the indigo grounds, --ok-on-indigo 8.9:1 and --ko-on-indigo 7.1:1. */
+  --ok: #4d7a35;
+  --ok-bg: #e3ecd0;
+  --ok-ink: #2f5a24;
+  --ok-on-indigo: #b7d79a;
+  --ko: #a8361f;
+  --ko-bg: #f8ddd3;
+  --ko-ink: #8f2a17;
+  --ko-on-indigo: #f2a48e;
 
   /* Type */
   --font-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;

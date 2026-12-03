@@ -4,6 +4,7 @@ import { demoHint, demoVerdict } from '../../lib/labo.js'
 import Button from '../Button.jsx'
 import DemoCard from './DemoCard.jsx'
 import DemoInput from './DemoInput.jsx'
+import { ChoiceMark } from '../Choice.jsx'
 
 const WORD = { jp: '来て', reading: 'きて' }
 
@@ -48,7 +49,10 @@ export default function HintDemo({ onTry }) {
       <div className="demo demo--hint">
         <DemoCard word={WORD.jp} reading={WORD.reading} meaning={meaning} back>
           <div className="demo-card__verdict" role="status">
-            <strong>{right ? t(result.second ? 'demo.hint.rightSecond' : 'demo.hint.rightFirst') : t(`verdict.${result.verdict}`)}</strong>
+            <strong className={`demo-card__said demo-card__said--${result.verdict}`}>
+              {result.verdict !== 'close' && <ChoiceMark state={right ? 'ok' : 'ko'} />}
+              {right ? t(result.second ? 'demo.hint.rightSecond' : 'demo.hint.rightFirst') : t(`verdict.${result.verdict}`)}
+            </strong>
             {!right && (
               <>
                 <span className="demo-card__typed">

@@ -1,6 +1,7 @@
 import { forwardRef, useEffect } from 'react'
 import { bind, unbind } from 'wanakana'
 import Button from '../components/Button.jsx'
+import { ChoiceMark } from '../components/Choice.jsx'
 import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
 import { KanjiButtons } from '../components/kanji/KanjiSheet.jsx'
@@ -103,6 +104,7 @@ function Verdict({ answer }) {
   return (
     <>
       <p className={`review-card__verdict review-card__verdict--${verdict}`} role="status">
+        {verdict !== 'close' && <ChoiceMark state={verdict === 'correct' ? 'ok' : 'ko'} />}
         <strong>{verdictLabel(verdict)}</strong>
         {verdict === 'wrong' && (
           <>

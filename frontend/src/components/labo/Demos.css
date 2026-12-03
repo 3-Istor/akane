@@ -238,6 +238,26 @@
   font-size: 17px;
 }
 
+.demo-card__said {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demo-card__said .choice__mark {
+  margin-left: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.demo-card__said--correct {
+  color: var(--ok-ink);
+}
+
+.demo-card__said--wrong {
+  color: var(--ko-ink);
+}
+
 .demo-card__typed {
   color: var(--ink-muted);
 }

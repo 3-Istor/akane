@@ -1,11 +1,10 @@
 """les jumeaux: each learner's calendar per group of look-alike words, and the rounds played
 
 Revision ID: 0018
-Revises: 0016
+Revises: 0017
 Create Date: 2026-12-03
 
-New tables only: the previous release never reads them. Chained onto 0016 for now: another batch may add 0017;
-whichever merges second rechains its down_revision onto the other.
+New tables only: the previous release never reads them. Chained onto 0017 (sound effects).
 """
 from typing import Sequence, Union
 
@@ -13,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0018"
-down_revision: Union[str, Sequence[str], None] = "0016"
+down_revision: Union[str, Sequence[str], None] = "0017"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

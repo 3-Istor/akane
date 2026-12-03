@@ -3,6 +3,8 @@ import { useT } from '../../i18n/index.js'
 import { play, stop } from '../../lib/audio.js'
 import { pitchMarks, sourceFor } from '../../lib/dojo.js'
 import Art from '../Art.jsx'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
+import { sfxVerdict } from '../../lib/sfx.js'
 import Icon from '../Icon.jsx'
 import './Dojo.css'
 
@@ -105,9 +107,10 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
       if (answered) return
       cancel.current?.()
       setPlayingSlot(-1)
+      sfxVerdict(odd ? trial.slots[value]?.slug === trial.target : value === trial.target)
       onAnswer(value)
     },
-    [answered, onAnswer],
+    [answered, onAnswer, odd, trial],
   )
 
   useEffect(() => {
@@ -163,12 +166,12 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
         <div className="dojo-answers dojo-answers--odd">
           {trial.slots.map((slot, i) => {
             const word = words.get(slot.slug)
-            const state = !answered ? '' : i === oddIndex ? ' dojo-answer--right' : i === choice ? ' dojo-answer--wrong' : ' dojo-answer--done'
+            const state = choiceState({ answered, chosen: i === choice, right: i === oddIndex })
             return (
               <button
                 key={i}
                 type="button"
-                className={`dojo-answer dojo-answer--slot${state}${playingSlot === i ? ' dojo-answer--playing' : ''}`}
+                className={`dojo-answer dojo-answer--slot ${choiceClass(state)}${playingSlot === i ? ' dojo-answer--playing' : ''}`}
                 onClick={() => answer(i)}
                 disabled={answered}
                 aria-label={t('dojo.slotLabel', { n: i + 1 })}
@@ -184,6 +187,7 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
                     {shown(word)}
                   </span>
                 )}
+                <ChoiceMark state={state} />
               </button>
             )
           })}
@@ -191,12 +195,12 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
       ) : (
         <div className={`dojo-answers dojo-answers--${pairWords.length}`}>
           {pairWords.map((word, i) => {
-            const state = !answered ? '' : word.slug === trial.target ? ' dojo-answer--right' : word.slug === choice ? ' dojo-answer--wrong' : ' dojo-answer--done'
+            const state = choiceState({ answered, chosen: word.slug === choice, right: word.slug === trial.target })
             return (
               <button
                 key={word.slug}
                 type="button"
-                className={`dojo-answer${state}`}
+                className={`dojo-answer ${choiceClass(state)}`}
                 onClick={() => answer(word.slug)}
                 disabled={answered}
                 aria-label={t('dojo.answerLabel', { reading: pitch ? word.jp : word.reading, meaning: word.meaning })}
@@ -205,11 +209,7 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
                   {i + 1}
                 </span>
                 <WordFace word={word} showPitch={pitch} />
-                {answered && word.slug === trial.target && (
-                  <span className="dojo-answer__check" aria-hidden="true">
-                    <Icon name="check" size={18} strokeWidth={3} />
-                  </span>
-                )}
+                <ChoiceMark state={state} />
               </button>
             )
           })}
@@ -231,15 +231,18 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
           <div className={`dojo-feedback__card dojo-feedback__card--${right ? 'right' : 'wrong'}`}>
             <Art name={right ? 'kon-correct' : 'kon-again'} className="dojo-feedback__kon" decorative once />
             <div className="dojo-feedback__text">
-              <p className="dojo-feedback__verdict">
+              <ChoiceVerdict
+                right={right}
+                answer={odd ? t('dojo.slot', { n: oddIndex + 1 }) : shown(target)}
+                live={false}
+                className="dojo-feedback__verdict"
+              >
                 {odd
                   ? right
                     ? t('dojo.oddRight', { n: oddIndex + 1, word: shown(target) })
                     : t('dojo.oddWrong', { n: oddIndex + 1, word: shown(target), other: shown(other) })
-                  : right
-                    ? t('dojo.right', { word: shown(target) })
-                    : t('dojo.wrong', { word: shown(target) })}
-              </p>
+                  : null}
+              </ChoiceVerdict>
               <p className="dojo-feedback__compare">{t('dojo.compare')}</p>
               <div className="dojo-compare">
                 {pairWords.map((word) => (

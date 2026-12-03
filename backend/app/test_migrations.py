@@ -332,16 +332,24 @@ def test_night_loop_migration_adds_ai_plan_and_night_plans_and_downgrades(tmp_pa
 
 def test_twins_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
     db_path = tmp_path / "app.db"
-    upgrade_to(db_path, monkeypatch, "0016")
+    upgrade_to(db_path, monkeypatch, "0017")
     upgrade_to(db_path, monkeypatch, "0018")
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"twin_groups", "twin_rounds"} <= tables
 
-    downgrade_to(db_path, monkeypatch, "0016")
+    downgrade_to(db_path, monkeypatch, "0017")
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert not {"twin_groups", "twin_rounds"} & tables
 
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()
+
+
+def test_migrations_form_one_ordered_chain():
+    """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux)."""
+    script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
+    assert script.get_heads() == ["0018"]
+    assert script.get_revision("0018").down_revision == "0017"
+    assert script.get_revision("0017").down_revision == "0016"

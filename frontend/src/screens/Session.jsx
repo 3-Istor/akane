@@ -12,6 +12,8 @@ import Art from '../components/Art.jsx'
 import KonTrail from '../components/KonTrail.jsx'
 import Omikuji from '../components/Omikuji.jsx'
 import KonNotebook from '../components/KonNotebook.jsx'
+import SoundToggle from '../components/SoundToggle.jsx'
+import { RATE_SOUNDS, sfx } from '../lib/sfx.js'
 import WordFlip from '../components/WordFlip.jsx'
 import { isKonMistake } from '../lib/kon.js'
 import { useT } from '../i18n/index.js'
@@ -216,8 +218,10 @@ export default function Session() {
   }, [phase, index, wake])
 
   // Always called from a tap or a key, so the browser lets the word play.
-  const reveal = useCallback(() => {
+  // sound: what is heard as the card turns when no word is about to play (the word comes first).
+  const reveal = useCallback((sound = 'flip') => {
     const slug = cards[index]?.item?.slug
+    if (!(autoListen && slug)) sfx(sound)
     if (autoListen && slug) play(wordUrl(slug))
     pendingCheck.current = null
     setChecking(false)
@@ -295,7 +299,7 @@ export default function Session() {
         }
       }
       setAnswer({ typed, verdict, confident, firstTyped: hint?.firstTyped })
-      reveal()
+      reveal(verdict === 'correct' ? 'ok' : verdict === 'wrong' ? 'ko' : 'flip')
     },
     [cards, index, revealed, reveal, flags, hint],
   )
@@ -330,6 +334,7 @@ export default function Session() {
       }
       if (busy) return
       setBusy(true)
+      sfx(RATE_SOUNDS[rating])
       // Measured at the first attempt: time spent offline before a retry is not thinking time.
       if (firstDuration.current === null) {
         firstDuration.current = Math.max(0, Math.round(performance.now() - shownAt.current))
@@ -376,6 +381,7 @@ export default function Session() {
       }
       setWeek(result)
       setPhase('done')
+      sfx('done')
     } catch (error) {
       setBanner(errorMessage(error))
     } finally {
@@ -449,6 +455,7 @@ export default function Session() {
             {index + 1} / {total}
           </span>
         )}
+        <SoundToggle tone="indigo" />
       </header>
 
       {showWake && <WakeUp words={wake} onDone={wakeUp} />}

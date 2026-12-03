@@ -77,8 +77,7 @@ puis les groupes écrits à la main, puis par kanji, puis par kana. « Plus tard
   à la demande sur `#/jumeaux/<clé>`). Fiche Labo « en test » avec une démo (朝 / 昼 / 晩ご飯, jugée sur place) et les
   deux sources.
 
-Migration `0018` (tables `twin_groups` et `twin_rounds`, additive), chaînée sur `0016` pour l'instant : à rechaîner si
-une autre migration arrive avant.
+Migration `0018` (tables `twin_groups` et `twin_rounds`, additive), chaînée sur `0017` (les petits sons).
 
 ## Hors de ce lot
 

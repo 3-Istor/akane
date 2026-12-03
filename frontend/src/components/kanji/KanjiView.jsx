@@ -5,6 +5,8 @@ import { errorMessage } from '../../lib/errors.js'
 import { familyCount, uniqueKun } from '../../lib/kanji.js'
 import { track } from '../../lib/track.js'
 import Art from '../Art.jsx'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
+import { sfx, sfxVerdict } from '../../lib/sfx.js'
 import Credits from './Credits.jsx'
 import StrokePlayer from './StrokePlayer.jsx'
 import TracePad from './TracePad.jsx'
@@ -25,8 +27,12 @@ function Kun({ value }) {
 function Guess({ guess, on, onAnswer }) {
   const t = useT()
   const [choice, setChoice] = useState(undefined) // undefined: not answered; null: "I don't know"
+  const answered = choice !== undefined
   const answer = (value) => {
+    if (answered) return
     setChoice(value)
+    if (value === null) sfx('tap')
+    else sfxVerdict(on.includes(value))
     onAnswer(value)
   }
   const ok = choice != null && on.includes(choice)
@@ -41,24 +47,37 @@ function Guess({ guess, on, onAnswer }) {
         <p className="kanji-guess__clue">
           {t('kanji.guess.clue', { known: guess.known.join('、'), family: guess.family })}
         </p>
-        {choice === undefined ? (
-          <div className="kanji-guess__choices" role="group" aria-labelledby="kanji-guess-title">
-            {guess.choices.map((c) => (
-              <button key={c} type="button" className="kanji-guess__choice" lang="ja" onClick={() => answer(c)}>
+        <div className="kanji-guess__choices" role="group" aria-labelledby="kanji-guess-title">
+          {guess.choices.map((c) => {
+            const state = choiceState({ answered, chosen: c === choice, right: on.includes(c) })
+            return (
+              <button
+                key={c}
+                type="button"
+                className={`kanji-guess__choice ${choiceClass(state)}`}
+                lang="ja"
+                aria-disabled={answered ? true : undefined}
+                onClick={() => answer(c)}
+              >
                 {c}
+                <ChoiceMark state={state} />
               </button>
-            ))}
+            )
+          })}
+          {!answered && (
             <button type="button" className="kanji-ctl kanji-ctl--quiet" onClick={() => answer(null)}>
               {t('kanji.guess.skip')}
             </button>
-          </div>
-        ) : (
+          )}
+        </div>
+        <ChoiceVerdict right={choice == null ? null : ok} answer={on.join('、')} className="kanji-guess__result">
+          {ok
+            ? t('kanji.guess.right', { reading: on.join('、') })
+            : t(familyRead ? 'kanji.guess.exception' : 'kanji.guess.answer', { reading: on.join('、') })}
+        </ChoiceVerdict>
+        {choice === null && (
           <p className="kanji-guess__result" role="status">
-            {ok
-              ? t('kanji.guess.right', { reading: on.join('、') })
-              : familyRead
-                ? t('kanji.guess.exception', { reading: on.join('、') })
-                : t('kanji.guess.answer', { reading: on.join('、') })}
+            {t('kanji.guess.answer', { reading: on.join('、') })}
           </p>
         )}
       </div>
