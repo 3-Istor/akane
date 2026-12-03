@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { getLanguage, useT } from '../../i18n/index.js'
 import { fadeSummary, missed, nbsp, quizVerdict } from '../../lib/lire.js'
+import { sfxVerdict } from '../../lib/sfx.js'
 import Art from '../Art.jsx'
 import Button from '../Button.jsx'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import Icon from '../Icon.jsx'
 import Seal from '../Seal.jsx'
 import './Lire.css'
 
-// One multiple-choice question: tap a choice, the right one lights up, then "next".
-// feedback(chosen) -> what to say once answered. No score, no red cross: a wrong choice is only dimmed.
-export function ChoiceQuestion({ id, prompt, choices, answer, feedback, nextLabel, onNext, onAnswer }) {
+// One multiple-choice question: tap a choice and it answers at once, green with a check when right,
+// red with a cross when wrong, the right one then green too (components/Choice.jsx), and a sentence says it.
+// more(chosen) -> an optional line under the verdict. A soft sound goes with it (lib/sfx.js).
+export function ChoiceQuestion({ id, prompt, choices, answer, more, nextLabel, onNext, onAnswer }) {
   const [chosen, setChosen] = useState(null)
   const nextRef = useRef(null)
   const answered = chosen !== null
@@ -24,6 +27,7 @@ export function ChoiceQuestion({ id, prompt, choices, answer, feedback, nextLabe
   const choose = (i) => {
     if (answered) return
     setChosen(i)
+    sfxVerdict(i === answer)
     onAnswer?.(i)
   }
 
@@ -34,31 +38,25 @@ export function ChoiceQuestion({ id, prompt, choices, answer, feedback, nextLabe
       </div>
       <div className="choice-q__choices" role="group" aria-labelledby={`${id}-prompt`}>
         {choices.map((choice, i) => {
-          const classes = [
-            'choice-q__choice',
-            answered && i === answer && 'choice-q__choice--right',
-            answered && i === chosen && i !== answer && 'choice-q__choice--missed',
-          ]
-            .filter(Boolean)
-            .join(' ')
+          const state = choiceState({ answered, chosen: i === chosen, right: i === answer })
           return (
             <button
               key={i}
               type="button"
-              className={classes}
+              className={`choice-q__choice ${choiceClass(state)}`}
               aria-pressed={i === chosen}
-              aria-disabled={answered && i !== chosen ? true : undefined}
+              aria-disabled={answered ? true : undefined}
               onClick={() => choose(i)}
             >
-              {answered && i === answer && <Icon name="check" size={18} strokeWidth={3} />}
               <span>{nbsp(choice)}</span>
+              <ChoiceMark state={state} />
             </button>
           )
         })}
       </div>
-      <p className="choice-q__feedback" role="status">
-        {answered ? nbsp(feedback(chosen)) : ''}
-      </p>
+      <ChoiceVerdict right={answered ? chosen === answer : null} answer={choices[answer]} className="choice-q__feedback">
+        {answered ? more?.(chosen) : null}
+      </ChoiceVerdict>
       {answered && (
         <Button ref={nextRef} variant="primary" block onClick={() => onNext(chosen)}>
           {nextLabel}
@@ -113,9 +111,7 @@ export function PretestCard({ questions, onDone }) {
         }
         choices={q.choices}
         answer={q.answer}
-        feedback={(chosen) =>
-          `${t(chosen === q.answer ? 'pretest.right' : 'pretest.wrong')} ${t('pretest.answer', { meaning: q.choices[q.answer] })}`
-        }
+        more={() => t('pretest.spot')}
         nextLabel={t(last ? 'pretest.read' : 'pretest.next')}
         onNext={next}
       />
@@ -160,7 +156,6 @@ export function QuizCard({ quiz, onDone }) {
         prompt={<p className="choice-q__question choice-q__question--big">{nbsp(q.q)}</p>}
         choices={q.choices}
         answer={q.answer}
-        feedback={(chosen) => (chosen === q.answer ? t('quiz.right') : t('quiz.wrong', { answer: q.choices[q.answer] }))}
         nextLabel={t(last ? 'quiz.end' : 'quiz.next')}
         onNext={next}
       />

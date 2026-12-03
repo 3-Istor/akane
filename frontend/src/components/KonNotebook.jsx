@@ -5,6 +5,8 @@ import { wordUrl } from '../lib/audio.js'
 import { normalizeKana } from '../lib/reading.js'
 import Art from './Art.jsx'
 import Button from './Button.jsx'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from './Choice.jsx'
+import { sfx, sfxVerdict } from '../lib/sfx.js'
 import SpeakerButton from './SpeakerButton.jsx'
 import DemoInput from './labo/DemoInput.jsx'
 import './labo/Demos.css'
@@ -26,9 +28,11 @@ export default function KonNotebook({ mistake, judge, onDone, doneLabel, audio =
     if (busy || result || !typed) return
     setBusy(true)
     setFailed(false)
+    sfx('tap')
     try {
       const out = await judge(normalizeKana(typed) || typed, via)
-      setResult({ ...out, typed })
+      setResult({ ...out, typed, via })
+      sfxVerdict(out?.verdict === 'correct')
     } catch {
       setFailed(true)
     } finally {
@@ -113,6 +117,25 @@ export default function KonNotebook({ mistake, judge, onDone, doneLabel, audio =
           </div>
         </>
       )}
+
+      {result && result.via === 'choice' && (
+        <div className="kon-notebook__choices" role="group" aria-labelledby="kon-notebook-title">
+          {choices.map((c) => {
+            const state = choiceState({ answered: true, chosen: c === result.typed, right: c === result.reading })
+            return (
+              <Button key={c} variant="paper" block className={choiceClass(state)} aria-disabled="true">
+                <span lang="ja" className="kon-notebook__choice">
+                  {c}
+                </span>
+                <ChoiceMark state={state} />
+              </Button>
+            )
+          })}
+        </div>
+      )}
+
+      {/* Kon's own line above already speaks the verdict aloud: this one only shows it. */}
+      <ChoiceVerdict right={result ? right : null} answer={result?.reading} live={false} className="kon-notebook__verdict" />
 
       {result && (
         <Button variant="primary" block onClick={() => onDone?.()}>

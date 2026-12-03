@@ -20,6 +20,7 @@ def _me(user: User) -> MeOut:
         is_admin=events.is_admin(user),
         ai_plan=bool(user.ai_plan),
         flags=events.flags_of(user),
+        sound_effects=user.sound_effects is not False,
     )
 
 
@@ -36,5 +37,7 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
         user.reading_per_day = body.reading_per_day
     if body.flags is not None:
         user.flags = {**(user.flags or {}), **body.flags}
+    if body.sound_effects is not None:
+        user.sound_effects = body.sound_effects
     db.commit()
     return _me(user)

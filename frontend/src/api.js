@@ -1,4 +1,5 @@
 import { adoptServerLanguage, getLanguage } from './i18n/index.js'
+import { adoptServerSound } from './lib/sfx.js'
 
 export class ApiError extends Error {
   constructor(status, detail) {
@@ -49,14 +50,15 @@ async function request(method, path, body, { keepalive = false } = {}) {
 }
 
 // -> {display_name, new_per_day, reading_per_day, placement_done, language: 'fr'|'en'|null,
-//     is_admin: bool, flags: {golden: bool, hint: bool}} (is_admin and flags missing on an older backend)
-// The profile's language is applied at once (null: the device's).
-export const getMe = () => request('GET', '/me').then(adoptServerLanguage)
+//     is_admin: bool, flags: {golden: bool, hint: bool}, sound_effects: bool} (is_admin, flags and
+//     sound_effects missing on an older backend)
+// The profile's language and sound setting are applied at once (null language: the device's).
+export const getMe = () => request('GET', '/me').then(adoptServerLanguage).then(adoptServerSound)
 
-// {new_per_day?: 0..30, reading_per_day?: 0..20, flags?: {golden?: bool, hint?: bool}} (a bare number is
+// {new_per_day?: 0..30, reading_per_day?: 0..20, flags?: {golden?: bool, hint?: bool}, sound_effects?: bool} (a bare number is
 // new_per_day; flags are merged with the stored ones) -> same shape as getMe
 export const updateSettings = (settings) =>
-  request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings)
+  request('PATCH', '/me/settings', typeof settings === 'number' ? { new_per_day: settings } : settings).then(adoptServerSound)
 
 // -> {due: Card[], new: Card[], story: {slug, title_jp, title_fr, theme, mystery: string | null} | null, completed_today}
 // Card: {card_id, kind: 'meaning'|'reading', is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}

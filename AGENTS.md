@@ -24,7 +24,7 @@ from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api
 "Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
 and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
 tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
-`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first). Japanese audio (one VOICEVOX voice,
+`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
@@ -101,6 +101,23 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 `backend/content/kanji/kanji.json` is built offline by `tools/kanji/build_kanji.py` from KanjiVG (CC BY-SA 3.0) and
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
+
+Right and wrong look the same in every multiple-choice exercise (story "Devine !" and quiz, Kon's notebook, JLPT drills
+and test review, the kanji guess, the ear dojo, the Labo demos; the typed reading's verdict uses the same colours): the
+chosen option turns green with a check when right, red with a cross when wrong, and then the right option turns green too,
+with a sentence ("Juste" / "Pas tout à fait, la réponse : …") in a live region. Logic in `frontend/src/lib/choice.js`,
+marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/src/theme/choice.css` from the tokens
+`--ok`, `--ok-bg`, `--ok-ink`, `--ko`, `--ko-bg`, `--ko-ink` (and `--ok-on-indigo`, `--ko-on-indigo`) of `theme/tokens.css`;
+new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
+no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
+end, `seal` when a seal falls), peaking at about -18 dBFS, skipped while the Japanese audio of `lib/audio.js` plays (and
+hushed when it starts), the AudioContext built on the first tap. A profile setting, not a Labo flag: column
+`users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and
+`PATCH /api/me/settings`, cached on the device (`akane.sfx`); the switch is in the profile ("Sons") and a bell
+(`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
+on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, and never touches
+the audio (`wordClick` in `frontend/src/lib/reader.js`); each sentence has a small ▶ ("Écouter la phrase n") to hear
+just that sentence (while the whole story plays, it goes on from there), placed by `sentencePlayButtons`.
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)

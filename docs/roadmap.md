@@ -23,6 +23,7 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 - [x] v0.4.0 : interface en anglais, barre d'onglets
 - [x] v0.5.0 : Labo, mesure d'usage, erreur dorée, indice avant la réponse
 - [x] v0.6 : lire mieux, village, cap JLPT, dojo de l'oreille, Kon apprend aussi, veillée, expédition survie, kanji, boucle de nuit (code ; l'agent reste à activer dans le CMP)
+- [ ] polish (après v0.6.0, retours de Brian) : couleurs juste / faux partagées dans tous les QCM (`--ok`, `--ko`, `theme/choice.css`), petits sons Web Audio avec cloche pour couper (réglage `sound_effects`, migration `0017`), dans l'histoire un toucher sur un mot ouvre toujours sa glose, même pendant l'écoute, et chaque phrase a son bouton ▶
 
 ## Labo (v0.4)
 

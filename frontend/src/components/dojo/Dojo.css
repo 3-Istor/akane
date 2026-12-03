@@ -437,37 +437,15 @@
   outline-offset: 2px;
 }
 
-.dojo-answer--right {
-  background: var(--warm-white);
-  box-shadow: 0 0 0 3px var(--vermilion), var(--shadow-button);
-}
-
-.dojo-answer--wrong {
-  background: #d9cdb4;
-  box-shadow: var(--shadow-small);
-}
-
-.dojo-answer--wrong .dojo-answer__kana {
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
-.dojo-answer--done {
-  box-shadow: var(--shadow-small);
-}
-
-.dojo-answer__check {
+/* Answered: the shared colours of right and wrong (theme/choice.css); the mark sits on the corner */
+.dojo-answer .choice__mark {
   position: absolute;
   top: -10px;
   right: -8px;
-  display: grid;
-  place-items: center;
   width: 28px;
   height: 28px;
-  color: var(--warm-white);
-  background: var(--vermilion);
+  margin: 0;
   border: 2px solid var(--outline);
-  border-radius: 50%;
 }
 
 /* Feedback */

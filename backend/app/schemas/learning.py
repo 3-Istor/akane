@@ -17,6 +17,8 @@ class MeOut(BaseModel):
     # La boucle de nuit: an admin chose this learner for a plan prepared at night (flag night_plan opts out).
     ai_plan: bool = False
     flags: dict[str, bool] = Field(default_factory=lambda: dict(FLAGS))
+    # The soft sound effects (a profile setting, not a Labo test).
+    sound_effects: bool = True
 
 
 class SettingsIn(BaseModel):
@@ -26,6 +28,7 @@ class SettingsIn(BaseModel):
     reading_per_day: int | None = Field(default=None, ge=0, le=20)
     # Test switches of the Labo; only the keys in schemas.events.FLAGS.
     flags: dict[str, StrictBool] | None = None
+    sound_effects: StrictBool | None = None
 
     @field_validator("flags")
     @classmethod

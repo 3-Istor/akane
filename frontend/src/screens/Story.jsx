@@ -4,19 +4,20 @@ import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
-import { t, useT } from '../i18n/index.js'
+import { getLanguage, t, useT } from '../i18n/index.js'
 import { companionForTheme, storyScene, themeLabel } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
+import SoundToggle from '../components/SoundToggle.jsx'
 import { FadeHint, MysteryBand, MysteryNote, MysteryRecap, PretestCard, QuizCard, QuizResult } from '../components/story/Lire.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
-import { pause, play, resume, sentenceForSegment, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
+import { pause, play, resume, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
-import { firstLookup, glossTab, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
+import { firstLookup, glossTab, lookedUpWords, lookupBody, sentencePlayButtons, wordClick } from '../lib/reader.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import './Story.css'
@@ -168,6 +169,26 @@ function ListenBar({ listening, paused, current, total, onStart, onPause, onResu
   )
 }
 
+// The small play button at the end of each sentence: hears just that sentence (or, while the whole
+// story is heard, goes on from there). Words keep their own tap for the gloss.
+function SentencePlay({ n, on, onPlay }) {
+  const t = useT()
+  return (
+    <button
+      type="button"
+      className={`story__say${on ? ' story__say--on' : ''}`}
+      lang={getLanguage()}
+      aria-label={t('story.playSentence', { n: n + 1 })}
+      onClick={(event) => {
+        event.stopPropagation()
+        onPlay(n)
+      }}
+    >
+      <Icon name="play" size={13} strokeWidth={0} className="story__say-icon" />
+    </button>
+  )
+}
+
 function Translation({ text }) {
   return (
     <div className="story__translation" id="story-translation">
@@ -201,6 +222,7 @@ export default function Story({ slug }) {
   const [sentences, setSentences] = useState(null) // [[segStart, segEnd, "NN"]] or null: no audio
   const [listening, setListening] = useState(false)
   const [sentence, setSentence] = useState(-1) // sentence being heard
+  const [solo, setSolo] = useState(-1) // one sentence heard from its own play button, outside "listen"
   const audio = useAudioState()
   const [mysteryFound, setMysteryFound] = useState(false)
   const [quizChoices, setQuizChoices] = useState(null) // the quiz's answers, once done
@@ -210,7 +232,6 @@ export default function Story({ slug }) {
   const popRef = useRef(null)
   const doneRef = useRef(null)
   const seenRef = useRef(new Set()) // lookups already logged in this opening of the story
-  const pointerRef = useRef(null) // pointerType of the last pointerdown on a word
   const hoverTimer = useRef(null)
   const fine = useMemo(hasFinePointer, [])
   const failures = useRef(0) // files that would not play in a row
@@ -233,6 +254,7 @@ export default function Story({ slug }) {
     stop()
     setListening(false)
     setSentence(-1)
+    setSolo(-1)
   }, [])
 
   useEffect(() => stopListening, [slug, stopListening])
@@ -266,26 +288,36 @@ export default function Story({ slug }) {
     setGloss(null)
     setTapReading(-1)
     setHoverIndex(-1)
+    setSolo(-1)
     failures.current = 0
     setListening(true)
-    playSentence(sentence >= 0 ? sentence : 0)
+    playSentence(sentence >= 0 ? sentence : solo >= 0 ? solo : 0)
   }
 
-  const jumpTo = (segmentIndex) => {
-    const i = sentenceForSegment(sentences, segmentIndex)
-    if (i < 0) return
+  // A sentence's own play button: while the story is heard, the reading goes on from there;
+  // otherwise only that sentence is heard, lit as it plays.
+  const playOne = (i) => {
+    if (!sentences?.[i]) return
     failures.current = 0
-    playSentence(i)
+    if (listening) {
+      playSentence(i)
+      return
+    }
+    setSolo(i)
+    play(sentenceUrl(slug, sentences[i][2]), {
+      onEnd: () => setSolo((current) => (current === i ? -1 : current)),
+      onError: () => {
+        setSolo((current) => (current === i ? -1 : current))
+        setBanner(t('story.audioFails'))
+      },
+    })
   }
 
-  const onTextClick = (event) => {
-    if (event.target.closest?.('.kana__word')) return // the word's own handler jumps
-    const node = event.target.closest?.('[data-seg]')
-    if (node) jumpTo(Number(node.dataset.seg))
-  }
-
-  const listenWords = { onClick: (segment, event, index) => jumpTo(index) }
-  const speaking = useMemo(() => (listening ? sentenceSegments(sentences?.[sentence]) : undefined), [listening, sentences, sentence])
+  const heard = listening ? sentence : solo
+  const speaking = useMemo(
+    () => (heard >= 0 ? sentenceSegments(sentences?.[heard]) : listening ? new Set() : undefined),
+    [listening, sentences, heard],
+  )
 
   useEffect(() => {
     if (listening && sentence >= 0) followSentence(textRef.current)
@@ -351,30 +383,18 @@ export default function Story({ slug }) {
     record('reading', index, segment)
   }
 
+  // A tap, a click or Enter on a word opens its gloss, whether the story is being heard or not, and
+  // never touches the audio (lib/reader.js wordClick); each sentence has its own play button.
   const words = {
-    onPointerDown: (segment, event) => {
-      pointerRef.current = event.pointerType
-    },
-    onClick: (segment, event, index) => {
-      const anchor = event.currentTarget
-      const pointer = pointerRef.current
-      pointerRef.current = null
-      const keyboard = event.detail === 0 // Enter or Space: focus already shows the furigana
-      const mouse = !keyboard && (pointer ? pointer === 'mouse' : fine)
-      if (keyboard || mouse) {
-        if (!segment.g) return
-        if (gloss?.index === index) setGloss(null)
-        else openGloss(index, segment, anchor)
-        return
-      }
-      // Touch: first tap the reading, second tap the meaning. With furigana everywhere the reading is already there.
-      const before = { reading: hiddenReading(index) ? tapReading : index, gloss: gloss?.index ?? -1 }
-      const { state, opened } = tapSegment(before, index, segment)
-      setTapReading(state.reading)
-      if (state.gloss === -1) setGloss(null)
-      else if (opened === 'meaning') openGloss(index, segment, anchor)
-      if (opened === 'reading' && hiddenReading(index)) readingLookup(index, segment)
-    },
+    onClick: wordClick({
+      current: () => ({ reading: tapReading, gloss: gloss?.index ?? -1 }),
+      apply: ({ state, opened }, { index, segment, anchor }) => {
+        setTapReading(state.reading)
+        if (state.gloss === -1) setGloss(null)
+        else if (opened === 'meaning') openGloss(index, segment, anchor)
+        if (state.reading === index && segment.r && hiddenReading(index)) readingLookup(index, segment)
+      },
+    }),
     onPointerEnter: (segment, event, index) => {
       if (event.pointerType !== 'mouse') return
       setHoverIndex(index)
@@ -537,15 +557,27 @@ export default function Story({ slug }) {
     }
   }, [mystery, mysteryFound, phase, markFound])
   useEffect(() => {
-    if (mystery && listening && speaking?.has(mystery.seg)) markFound()
-  }, [mystery, listening, speaking, markFound])
+    if (mystery && speaking?.has(mystery.seg)) markFound()
+  }, [mystery, speaking, markFound])
 
   const marked = useMemo(() => {
     const lit = mysteryFound ? rangeSet(mysteryRange) : new Set()
     for (const i of rangeSet(flash)) lit.add(i)
     return lit
   }, [mysteryFound, mysteryRange, flash])
-  const after = mysteryFound && mysteryRange ? { [mysteryRange[1]]: <MysteryNote mystery={mystery} /> } : undefined
+  // After a segment: a sentence's play button, and the mystery's note after its sentence.
+  const playAt = useMemo(() => (phase === 'reading' ? sentencePlayButtons(sentences, story?.segments) : {}), [phase, sentences, story])
+  const after = (() => {
+    const out = {}
+    for (const [at, n] of Object.entries(playAt)) {
+      out[at] = <SentencePlay key={`say-${n}`} n={n} on={heard === n} onPlay={playOne} />
+    }
+    if (mysteryFound && mysteryRange) {
+      const note = <MysteryNote key="mystery" mystery={mystery} />
+      out[mysteryRange[1]] = out[mysteryRange[1]] ? [out[mysteryRange[1]], note] : note
+    }
+    return Object.keys(out).length ? out : undefined
+  })()
 
   // Answered or skipped, the pre-test is stored and the server never asks it again for this story.
   const pretestDone = (answers) => {
@@ -597,6 +629,7 @@ export default function Story({ slug }) {
             Furigana
           </button>
         )}
+        {phase === 'reading' && <SoundToggle tone="paper" />}
       </header>
 
       {story && phase === 'reading' && storyScene(story.theme) && (
@@ -669,11 +702,7 @@ export default function Story({ slug }) {
             />
           )}
 
-          <div
-            className={`story__text${listening ? ' story__text--listening' : ''}`}
-            ref={textRef}
-            onClick={listening ? onTextClick : undefined}
-          >
+          <div className={`story__text${listening ? ' story__text--listening' : ''}`} ref={textRef}>
             <Kana
               segments={story.segments}
               showFurigana={furigana}
@@ -684,7 +713,7 @@ export default function Story({ slug }) {
               marked={marked}
               hunt={phase === 'reading' ? hunt : undefined}
               after={after}
-              on={phase === 'reading' ? (listening ? listenWords : words) : undefined}
+              on={phase === 'reading' ? words : undefined}
               activeIndex={gloss?.index ?? -1}
               popupId={GLOSS_ID}
               className="story__kana"

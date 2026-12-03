@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { answerJlptTest, startJlptTest } from '../api.js'
+import { ChoiceMark } from '../components/Choice.jsx'
 import Art from '../components/Art.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -32,11 +33,15 @@ function Review({ answers }) {
               {a.item.stem ?? a.item.question}
             </p>
             {!a.correct && (
-              <p className="jlpt-review__line">
-                {t('jlpt.test.yours', { answer: a.choice === null ? t('jlpt.test.none') : a.item.options[a.choice] })}
+              <p className="jlpt-review__line jlpt-review__line--ko">
+                <ChoiceMark state="ko" />
+                <span>{t('jlpt.test.yours', { answer: a.choice === null ? t('jlpt.test.none') : a.item.options[a.choice] })}</span>
               </p>
             )}
-            <p className="jlpt-review__line jlpt-review__line--right">{t('jlpt.test.right', { answer: a.item.options[a.answer] })}</p>
+            <p className="jlpt-review__line jlpt-review__line--right">
+              <ChoiceMark state={a.correct ? 'ok' : 'answer'} />
+              <span>{t('jlpt.test.right', { answer: a.item.options[a.answer] })}</span>
+            </p>
             <p className="jlpt-review__why">{a.explanation_fr}</p>
           </li>
         ))}

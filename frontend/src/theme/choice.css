@@ -1,0 +1,128 @@
+/* Right and wrong, the same in every multiple-choice exercise (lib/choice.js, components/Choice.jsx).
+   An option carries `choice`, then once answered one of:
+   - choice--ok: the chosen one, right: green, a check;
+   - choice--ko: the chosen one, wrong: brick red, a cross;
+   - choice--answer: the right one when the choice was wrong: green, a check, so you see where it is;
+   - choice--rest: the others, quieted.
+   Two classes, so these win over each exercise's own look of an option. */
+.choice.choice--ok,
+.choice.choice--answer {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok-ink);
+  font-weight: 700;
+  opacity: 1;
+  text-decoration: none;
+}
+
+.choice.choice--ok {
+  box-shadow: 3px 3px 0 var(--ok);
+}
+
+.choice.choice--answer {
+  box-shadow: var(--shadow-small);
+}
+
+.choice.choice--ko {
+  background: var(--ko-bg);
+  border-color: var(--ko);
+  color: var(--ko-ink);
+  box-shadow: 3px 3px 0 var(--ko);
+  opacity: 1;
+  text-decoration: none;
+}
+
+.choice.choice--rest {
+  opacity: 0.55;
+}
+
+.choice.choice--ok,
+.choice.choice--ko,
+.choice.choice--answer,
+.choice.choice--rest {
+  cursor: default;
+}
+
+/* The mark at the end of an answered option: a round seal with a check or a cross */
+.choice__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: #fff;
+  animation: choice-mark-in 180ms ease-out;
+}
+
+.choice__mark--ok,
+.choice__mark--answer {
+  background: var(--ok);
+}
+
+.choice__mark--ko {
+  background: var(--ko);
+}
+
+@keyframes choice-mark-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* The sentence that says it, always next to the colours: "Juste" or "Pas tout à fait, la réponse : …" */
+.choice-verdict {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.choice-verdict__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 800;
+}
+
+.choice-verdict--ok .choice-verdict__line {
+  color: var(--ok-ink);
+}
+
+.choice-verdict--ko .choice-verdict__line {
+  color: var(--ko-ink);
+}
+
+.choice-verdict__more {
+  margin: var(--space-1) 0 0;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.choice-verdict .choice__mark {
+  margin-left: 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* On an indigo ground */
+.choice-verdict--on-indigo.choice-verdict--ok .choice-verdict__line {
+  color: var(--ok-on-indigo);
+}
+
+.choice-verdict--on-indigo.choice-verdict--ko .choice-verdict__line {
+  color: var(--ko-on-indigo);
+}
+
+.choice-verdict--on-indigo .choice-verdict__more {
+  color: var(--on-indigo-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice__mark {
+    animation: none;
+  }
+}
