@@ -408,6 +408,29 @@ class WritingChar(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class WritingCard(Base):
+    """Écrire, pas à pas: one learner's handwriting schedule of one written item (FSRS, apart from the reading and
+    meaning cards). key: "w:<item slug>" (a word of the dictation) or "s:<story slug>:<n>" (a sentence of a story).
+    No row: the item is new (traced over its shadow first). Private: only its learner reads it."""
+
+    __tablename__ = "writing_cards"
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_writing_cards_user_id_key"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    key: Mapped[str] = mapped_column(String(300))
+    state: Mapped[int] = mapped_column(Integer)  # fsrs.State
+    step: Mapped[int | None] = mapped_column(Integer, default=None)
+    stability: Mapped[float | None] = mapped_column(default=None)
+    difficulty: Mapped[float | None] = mapped_column(default=None)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_review: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    reviews: Mapped[int] = mapped_column(Integer, default=0)
+    # Times the shadow was shown during a step from memory (the malus).
+    shadows: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class TwinGroup(Base):
     """Les jumeaux: where one learner is with one group of look-alike words (key: its word slugs, sorted, joined by
     '+'). A small expanding calendar of its own (1, 3, 7, 14, 30 days), apart from FSRS: no card changes."""

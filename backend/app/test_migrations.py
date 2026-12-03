@@ -1,6 +1,7 @@
 import sqlite3
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
@@ -389,11 +390,40 @@ def test_parler_migration_adds_scene_practice_and_downgrades(tmp_path, monkeypat
     assert applied_revision(db_path) == head_revision()
 
 
+def test_ecrire_progressif_migration_adds_writing_cards_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0020) keeps writing its misses while the new table is there."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0020")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0021")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(writing_cards)")}
+        assert {"user_id", "key", "state", "step", "stability", "difficulty", "due", "last_review", "reviews",
+                "shadows", "created_at"} <= cols
+        c.execute("INSERT INTO writing_cards (user_id, key, state, step, due, reviews, shadows, created_at) "
+                  "VALUES (1, 'w:yoru', 1, 0, '2026-12-03', 1, 0, '2026-12-03')")
+        # The previous release's insert still works.
+        c.execute("INSERT INTO writing_chars (user_id, char, attempts, misses, streak, updated_at) "
+                  "VALUES (1, '夜', 1, 1, 0, '2026-12-03')")
+        with pytest.raises(sqlite3.IntegrityError):
+            c.execute("INSERT INTO writing_cards (user_id, key, state, step, due, reviews, shadows, created_at) "
+                      "VALUES (1, 'w:yoru', 1, 0, '2026-12-03', 1, 0, '2026-12-03')")
+    downgrade_to(db_path, monkeypatch, "0020")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "writing_cards" not in tables and "writing_chars" in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
-    0019 écrire pour de vrai, 0020 parler pour de vrai)."""
+    0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0020"]
+    assert script.get_heads() == ["0021"]
+    assert script.get_revision("0021").down_revision == "0020"
     assert script.get_revision("0020").down_revision == "0019"
     assert script.get_revision("0019").down_revision == "0018"
     assert script.get_revision("0018").down_revision == "0017"
