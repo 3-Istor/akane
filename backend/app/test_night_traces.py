@@ -233,6 +233,11 @@ def test_traces_default_to_seven_days(client, db, world, followed_plan):
     assert len(client.get("/api/admin/night/traces").json()["traces"]) == 1
 
 
+def test_eval_and_traces_need_a_signed_in_user(client):
+    assert client.get("/api/admin/night/eval").status_code == 401
+    assert client.get("/api/admin/night/traces").status_code == 401
+
+
 def test_eval_and_traces_are_admin_only_and_check_since(client, db, world):
     sign_in(client, db, "u2")
     assert client.get("/api/admin/night/eval").status_code == 403
