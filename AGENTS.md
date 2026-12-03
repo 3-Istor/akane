@@ -163,6 +163,25 @@ JLPT estimate or "beginner", up to 60 of the learner's words, the rules; never a
 calls no AI: the link opens in the learner's own Claude. Events `scene_rate`, `scene_claude`. Migration `0020`
 (chained on `0019`).
 
+"Écouter" wherever a word appears (design `docs/superpowers/specs/2026-12-03-et-maintenant-design.md`): a small 🔊
+(`components/ListenWord.jsx`, label "Écouter 晴れ") in the story gloss, on a kanji page next to each word (and "Écouter les
+mots" at its top, the first eight one after the other; none while Kon waits for a guess), on the twins contrast card,
+the scenes' key words, a JLPT drill explanation whose item is an Akane word, and the reading card's back. It is drawn
+only when `frontend/public/audio/words.json` lists the word (slugs with audio, written by `tools/voice/make_index.py`
+with `stories.json`; loaded once by `loadWordIndex` in `lib/audio.js`): never a broken button.
+
+Et maintenant ? (same design note): once the day's session is done, Home shows a small wooden ema board
+(`components/NextSteps.jsx`, CSS only) with at most three tags, each one sentence, one button and "Pas aujourd'hui";
+before that, Home is unchanged. `GET /api/suggestions?dojo_audio=` (`app/services/suggestions.py`): one "useful now"
+rule, one feature to discover, another useful rule. Useful rules, in this order, each behind its switch: the evening
+vigil (Home's vigil card then steps aside), a twin group due, a sentence of today's story to write, the scene of a
+story read today or yesterday (the 7-day scene hint then steps aside), the kanji missed in writing, the ear dojo (voices
+there, tried before, not yet today), the first JLPT test or a retest after 14 days. Discover: a switched-on Labo test
+never tried (its events except opening or voting in the Labo, its screens, its own rows), with `lab.<id>.line`. The night
+plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away today and tomorrow; one shown yesterday and
+neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
+`suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 

@@ -57,6 +57,9 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Les jumeaux, suite : deux renards ou deux masques de kitsune dessinés par `tools/art/`, mesure du taux de confusions avant et après les manches
 - [x] Parler pour de vrai, en test (`speaking`) : 11 scènes de la vie au Japon (restaurant en trois temps, café, konbini, gare, chemin, se présenter, hôtel, vêtements, médecin ; `backend/content/scenes/scenes.json`), réponse construite en étiquettes ou en kana, corrigée dans le navigateur, « Répète à voix haute », ressenti par tâche sans FSRS (table `scene_practice`, migration 0020), et « Continuer avec Claude » : un lien qui ouvre le jeu de rôle dans le compte Claude de l'apprenant, sans IA appelée par l'appli (`docs/superpowers/specs/2026-12-03-parler-design.md`)
 - [ ] Parler pour de vrai, suite : audio des phrases entières des scènes (`tools/voice/`), mesurer les tâches « pas sorti » qui deviennent « facile » et les ouvertures de Claude
+- [x] Écouter partout : un 🔊 à côté de chaque mot (glose d'une histoire, page d'un kanji et « Écouter les mots », jumeaux, scènes, explications JLPT, dos des cartes de lecture), seulement si l'index `audio/words.json` liste le mot (`docs/superpowers/specs/2026-12-03-et-maintenant-design.md`)
+- [x] Et maintenant ? : après la séance du jour, une planche ema avec au plus trois suggestions (une utile, une fonctionnalité jamais essayée, une autre utile), « Pas aujourd'hui » gardé par le serveur, `GET /api/suggestions` (même note)
+- [ ] Et maintenant ?, suite : mesurer les suggestions montrées, touchées et écartées (événements `suggestion_*`) et retirer celles que Brian écarte toujours
 - [ ] Boucle de nuit, suite : activer l'IA du projet et créer l'agent dans le CMP (runbook), confirmer le client `azp` de l'agent, lire après deux semaines combien de plans sont suivis
 
 ## Tranche 2 : voix
