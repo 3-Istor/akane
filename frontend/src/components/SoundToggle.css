@@ -1,0 +1,39 @@
+/* The bell of the soft sounds: a round button, quiet, in a header */
+.sound-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.sound-toggle--indigo {
+  border: 2px solid rgb(243 234 216 / 0.35);
+  color: var(--paper);
+}
+
+.sound-toggle--paper {
+  border: 2px solid #c9bc9f;
+  color: var(--ink);
+  background: var(--warm-white);
+}
+
+.sound-toggle--off.sound-toggle--indigo {
+  color: var(--on-indigo-muted);
+  border-style: dashed;
+}
+
+.sound-toggle--off.sound-toggle--paper {
+  color: var(--ink-muted);
+  border-style: dashed;
+}
+
+.sound-toggle:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}

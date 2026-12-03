@@ -22,6 +22,11 @@ const ROUTES = [
   { name: 'kanji', pattern: /^\/kanji\/([^/]+)$/, keys: ['char'] },
   { name: 'vigil', pattern: /^\/veillee$/ },
   { name: 'survival', pattern: /^\/survie$/ },
+  { name: 'writing', pattern: /^\/ecrire$/ },
+  { name: 'writingDictation', pattern: /^\/ecrire\/dictee$/ },
+  { name: 'writingSentence', pattern: /^\/ecrire\/phrase$/ },
+  { name: 'twins', pattern: /^\/jumeaux$/ },
+  { name: 'twin', pattern: /^\/jumeaux\/([^/]+)$/, keys: ['key'] },
   { name: 'scenes', pattern: /^\/scenes$/ },
   { name: 'scene', pattern: /^\/scenes\/([^/]+)$/, keys: ['slug'] },
 ]

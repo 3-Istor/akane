@@ -1,4 +1,6 @@
-// Pure helpers for the story reader: tap gestures, lookup dedupe, looked-up words.
+import { sentenceRange } from './lire.js'
+
+// Pure helpers for the story reader: word gestures, sentence play buttons, lookup dedupe, looked-up words.
 
 export const IDLE = Object.freeze({ reading: -1, gloss: -1 })
 
@@ -7,18 +9,56 @@ export function isInteractive(segment) {
   return Boolean(segment && (segment.r || segment.g))
 }
 
-// Touch gesture on segment `index`. state: {reading, gloss} (indexes, -1 for none).
-// First tap shows the reading, a second tap on the same word opens the gloss, a third closes the gloss.
-// A word without reading opens its gloss at once; a word without gloss only shows its reading.
+// A word tapped, clicked, or activated with Enter or Space, on segment `index`, whether the story is
+// being heard or not. state: {reading, gloss} (indexes, -1 for none).
+// A word with a gloss opens it at once (its reading shows above the word too); the same word again
+// closes it. A word without gloss only shows its reading, and hides it on a second tap.
 // Returns {state, opened}: opened is 'reading', 'meaning' or null, for the lookup log.
-export function tapSegment(state, index, segment) {
+export function activateWord(state, index, segment) {
   const current = state ?? IDLE
   if (!isInteractive(segment)) return { state: current, opened: null }
-  if (current.gloss === index) return { state: { reading: segment.r ? index : -1, gloss: -1 }, opened: null }
-  const readingShown = current.reading === index || !segment.r
-  if (readingShown && segment.g) return { state: { reading: segment.r ? index : -1, gloss: index }, opened: 'meaning' }
-  if (segment.r) return { state: { reading: index, gloss: -1 }, opened: current.reading === index ? null : 'reading' }
-  return { state: current, opened: null }
+  if (current.gloss === index) return { state: IDLE, opened: null }
+  if (segment.g) return { state: { reading: segment.r ? index : -1, gloss: index }, opened: 'meaning' }
+  if (current.reading === index) return { state: IDLE, opened: null }
+  return { state: { reading: index, gloss: -1 }, opened: 'reading' }
+}
+
+// The click handler of the story's words, the same while the story is heard: a word never starts,
+// stops or moves the audio (each sentence has its own play button for that), and its click never
+// reaches the text around it. current() -> {reading, gloss} now; apply(result, {index, segment, anchor}).
+export function wordClick({ current, apply }) {
+  return (segment, event, index) => {
+    event?.stopPropagation?.()
+    const result = activateWord(current(), index, segment)
+    apply(result, { index, segment, anchor: event?.currentTarget ?? null })
+    return result
+  }
+}
+
+// Where each sentence's small play button goes: {segmentIndex: sentenceIndex}, after the sentence's
+// last segment that is not a bare line break (and never past the text). sentences: [[start, end, name]].
+export function sentencePlayButtons(sentences, segments) {
+  const out = {}
+  if (!Array.isArray(sentences) || !Array.isArray(segments) || segments.length === 0) return out
+  sentences.forEach(([start, end], i) => {
+    let at = Math.min(end, segments.length - 1)
+    while (at > start && !String(segments[at]?.t ?? '').trim()) at -= 1
+    if (at >= start && at >= 0) out[at] = i
+  })
+  return out
+}
+
+// The segment range [start, end] of the sentence that holds segment `index`, for the gloss to leave in
+// sight: from the story's audio sentences when there are some, else cut at 。！？ and line breaks
+// (lib/lire.js sentenceRange). null for an index outside the text.
+export function glossSentence(index, sentences, segments) {
+  const list = segments ?? []
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return null
+  if (Array.isArray(sentences)) {
+    const found = sentences.find(([start, end]) => index >= start && index <= end)
+    if (found) return [found[0], Math.min(found[1], list.length - 1)]
+  }
+  return sentenceRange(list, index)
 }
 
 // Tap outside any word: everything hides.

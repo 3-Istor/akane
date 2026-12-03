@@ -5,6 +5,7 @@ import MidDot from '../MidDot.jsx'
 import Button from '../Button.jsx'
 import DemoCard from './DemoCard.jsx'
 import DemoInput from './DemoInput.jsx'
+import { ChoiceMark } from '../Choice.jsx'
 
 const WORD = { jp: '今日', reading: 'きょう' }
 
@@ -50,7 +51,10 @@ export default function GoldenDemo({ onTry }) {
                 <span><MidDot text={t('demo.golden.text')} /></span>
               </>
             ) : (
-              <strong>{t(result.verdict === 'correct' ? 'demo.golden.right' : `verdict.${result.verdict}`)}</strong>
+              <strong className={`demo-card__said demo-card__said--${result.verdict}`}>
+                {result.verdict !== 'close' && <ChoiceMark state={result.verdict === 'correct' ? 'ok' : 'ko'} />}
+                {t(result.verdict === 'correct' ? 'demo.golden.right' : `verdict.${result.verdict}`)}
+              </strong>
             )}
             {result.verdict === 'wrong' && !golden && <span>{t('demo.golden.wrong')}</span>}
             {result.verdict !== 'correct' && (

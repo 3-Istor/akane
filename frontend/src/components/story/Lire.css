@@ -130,35 +130,17 @@
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.choice-q__choice:active {
+.choice-q__choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.choice-q__choice:active:not([aria-disabled='true']) {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--outline);
 }
 
-.choice-q__choice[aria-disabled='true'] {
-  opacity: 0.55;
-}
-
-/* The right choice turns gold, the chosen wrong one only fades: no red, no cross */
-.choice-q__choice--right {
-  background: var(--gold-light);
-  border-color: var(--gold-deep);
-  color: var(--gold-ink);
-  font-weight: 700;
-  opacity: 1 !important;
-}
-
-.choice-q__choice--missed {
-  text-decoration: line-through;
-  text-decoration-color: var(--ink-muted);
-}
-
 .choice-q__feedback {
   min-height: 1.4em;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--ink-soft);
 }
 
 /* The quiz's result, in the end card */

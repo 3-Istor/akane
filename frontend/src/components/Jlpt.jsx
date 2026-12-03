@@ -1,6 +1,7 @@
 // Pieces of the JLPT screens: the path of seals, an estimate with its range, one question.
 import Art from './Art.jsx'
-import Icon from './Icon.jsx'
+import { ChoiceMark, choiceClass, choiceState } from './Choice.jsx'
+import { sfx } from '../lib/sfx.js'
 import Seal from './Seal.jsx'
 import { useT } from '../i18n/index.js'
 import {
@@ -189,16 +190,8 @@ export function JlptQuestion({ item, selected, onSelect, reveal = null, disabled
       </section>
       <div className="jq__options" role="radiogroup" aria-label={t('jlpt.optionsLabel')}>
         {item.options.map((text, i) => {
-          const right = reveal && i === reveal.answer
-          const wrong = reveal && i === reveal.choice && i !== reveal.answer
-          const cls = [
-            'jq__opt',
-            selected === i && !reveal && 'jq__opt--on',
-            right && 'jq__opt--right',
-            wrong && 'jq__opt--wrong',
-          ]
-            .filter(Boolean)
-            .join(' ')
+          const state = choiceState({ answered: Boolean(reveal), chosen: reveal?.choice === i, right: reveal?.answer === i })
+          const cls = ['jq__opt', choiceClass(state), selected === i && !reveal && 'jq__opt--on'].filter(Boolean).join(' ')
           return (
             <button
               key={i}
@@ -207,7 +200,10 @@ export function JlptQuestion({ item, selected, onSelect, reveal = null, disabled
               aria-checked={selected === i}
               className={cls}
               disabled={disabled || !!reveal}
-              onClick={() => onSelect(i)}
+              onClick={() => {
+                if (selected !== i) sfx('tap')
+                onSelect(i)
+              }}
             >
               <span className="jq__num" aria-hidden="true">
                 {i + 1}
@@ -215,7 +211,7 @@ export function JlptQuestion({ item, selected, onSelect, reveal = null, disabled
               <span className="jq__text" lang="ja">
                 {text}
               </span>
-              {right && <Icon name="check" size={20} strokeWidth={3} className="jq__mark" />}
+              <ChoiceMark state={state} />
             </button>
           )
         })}

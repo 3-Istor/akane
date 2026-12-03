@@ -1,0 +1,321 @@
+/* Les jumeaux: two (to four) paper slips side by side, the part they share faded like old ink, the kanji that
+   tells them apart in vermilion. Right and wrong come from theme/choice.css (classes choice--ok, --ko, --answer, --rest). */
+.twins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  container-type: inline-size;
+}
+
+.twins__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.twins__seal {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 30px;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-small);
+  transform: rotate(-4deg);
+}
+
+.twins__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.session--calm .twins__kicker,
+.twins-screen .twins__kicker {
+  color: var(--vermilion-light);
+}
+
+.twins__line {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.twins__later {
+  align-self: center;
+}
+
+/* The words */
+.twins-words {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.twins-words--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.twins-words--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.twins-words--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.twins-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 6px 14px 6px 14px;
+  box-shadow: var(--shadow-small);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.twins-word__jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.twins-words--3 .twins-word__jp {
+  font-size: 24px;
+}
+
+.twins-word__reading {
+  font-family: var(--font-jp);
+  font-size: 15px;
+}
+
+.twins-char--shared {
+  opacity: 0.45;
+}
+
+.twins-word__jp .twins-char--key {
+  color: var(--vermilion);
+}
+
+.twins-word__reading .twins-char--key {
+  font-weight: 700;
+}
+
+.twins-word__meaning {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.twins-word__keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.twins-key {
+  padding: 1px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermilion);
+  background: var(--warm-white);
+  border: 1.5px solid var(--vermilion);
+  border-radius: 999px;
+}
+
+.twins-key__char {
+  font-family: var(--font-jp);
+}
+
+.twins-hook {
+  margin: 0;
+  padding: var(--space-3);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-left: 6px solid var(--vermilion);
+  border-radius: 10px;
+}
+
+/* The questions */
+.twins-q {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.twins-q__ask {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.twins-q__prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.twins-q__prompt p {
+  margin: 0;
+}
+
+.twins-q__text {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.twins-q__text--word,
+.twins-q__text--reading {
+  font-family: var(--font-jp);
+  font-size: 36px;
+}
+
+.twins-q__text--sentence {
+  font-family: var(--font-jp);
+  font-size: 22px;
+}
+
+.twins-q__hint {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.twins-q__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.twins-choice {
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-2);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.twins-choice__label {
+  flex: 1;
+  text-align: center;
+}
+
+.twins-choice:active:not([aria-disabled]) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-button-pressed);
+}
+
+.twins-choice:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.twins-choice__jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+}
+
+.twins-q__feedback {
+  min-height: 1.4em;
+}
+
+/* The result */
+.twins-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.twins-result p {
+  margin: 0;
+}
+
+.twins-result__score {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.twins-result__unsaved {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Narrow (the Labo demo inside its fiche): one word per line, the word on the left, the rest beside it. */
+@container (max-width: 340px) {
+  .twins-words--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .twins-words--3 .twins-word {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'jp reading speaker' 'jp meaning speaker' 'jp keys speaker';
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: 2px;
+    text-align: left;
+  }
+
+  .twins-words--3 .twins-word__jp {
+    grid-area: jp;
+  }
+
+  .twins-words--3 .twins-word__reading {
+    grid-area: reading;
+  }
+
+  .twins-words--3 .twins-word__meaning {
+    grid-area: meaning;
+  }
+
+  .twins-words--3 .twins-word__keys {
+    grid-area: keys;
+    justify-content: flex-start;
+  }
+
+  .twins-words--3 .speaker {
+    grid-area: speaker;
+  }
+}

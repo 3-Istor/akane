@@ -342,11 +342,13 @@
 }
 
 .scene-feedback--ok {
-  background: #dcebcf;
+  border-color: var(--ok);
+  background: var(--ok-bg);
 }
 
 .scene-feedback--no {
-  background: #f6d5cb;
+  border-color: var(--ko);
+  background: var(--ko-bg);
 }
 
 .scene-feedback p {
@@ -354,20 +356,10 @@
 }
 
 .scene-feedback__verdict {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   font-size: 18px;
-  font-weight: 700;
 }
 
-.scene-feedback--ok .scene-feedback__verdict {
-  color: #285a1e;
-}
 
-.scene-feedback--no .scene-feedback__verdict {
-  color: #9b2a15;
-}
 
 .scene-feedback__label {
   margin-top: var(--space-2) !important;
@@ -501,11 +493,11 @@
 }
 
 .scene-rate__button--easy {
-  background: #dcebcf;
+  background: var(--ok-bg);
 }
 
 .scene-rate__button--stuck {
-  background: #f6d5cb;
+  background: var(--ko-bg);
 }
 
 .scene-rate__note {
@@ -622,11 +614,11 @@
 }
 
 .scene-done__rating--stuck {
-  color: #9b2a15;
+  color: var(--ko-ink);
 }
 
 .scene-done__rating--easy {
-  color: #285a1e;
+  color: var(--ok-ink);
 }
 
 .scene-stories {

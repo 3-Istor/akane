@@ -152,7 +152,7 @@ body.paper-ground {
 /* Gloss popover */
 .gloss {
   position: absolute;
-  z-index: 5;
+  z-index: 7; /* above the listen bar: a word's gloss opens while the story is heard */
   top: 0;
   left: 0;
   width: min(240px, 100%);
@@ -163,6 +163,31 @@ body.paper-ground {
   border-radius: 12px;
   box-shadow: var(--shadow-button);
   visibility: hidden;
+}
+
+.gloss {
+  padding-right: 40px; /* room for its x */
+}
+
+/* The x: a 40 px target in the corner, so the gloss goes away in one tap. */
+.gloss__close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.gloss__close:focus-visible {
+  outline-offset: -3px;
 }
 
 .gloss--placed {
@@ -433,8 +458,59 @@ body.paper-ground {
   text-underline-offset: 3px;
 }
 
-.story__text--listening {
+/* Each sentence's small play button, in the line after its last word: discreet, round, vermilion */
+.story__say {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 2px 0 4px;
+  padding: 0;
+  vertical-align: 0.15em;
+  border: 1.5px solid color-mix(in srgb, var(--vermilion) 55%, transparent);
+  border-radius: 50%;
+  background: var(--warm-white);
+  color: var(--vermilion);
+  line-height: 1;
   cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+/* A hit area of 44 px around the small circle, without moving the text */
+.story__say::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+
+.story__say:hover,
+.story__say:focus-visible {
+  opacity: 1;
+}
+
+.story__say:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.story__say--on {
+  opacity: 1;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--warm-white);
+}
+
+.story__say-icon {
+  fill: currentColor;
+  margin-left: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__say {
+    transition: none;
+  }
 }
 
 /* The sentence being heard: soft vermilion wash and underline */

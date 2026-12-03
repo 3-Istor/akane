@@ -366,8 +366,8 @@
 }
 
 .jlpt-feedback--right {
-  border-color: var(--vermilion);
-  box-shadow: 6px 6px 0 var(--vermilion);
+  border-color: var(--ok);
+  box-shadow: 6px 6px 0 var(--ok);
 }
 
 .jlpt-feedback__verdict {
@@ -378,9 +378,6 @@
   font-weight: 800;
 }
 
-.jlpt-feedback--right .jlpt-feedback__verdict {
-  color: var(--vermilion);
-}
 
 .jlpt-feedback__why {
   font-size: 15px;
@@ -429,11 +426,25 @@
 }
 
 .jlpt-review__line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
   font-size: 15px;
+}
+
+.jlpt-review__line .choice__mark {
+  margin-left: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.jlpt-review__line--ko {
+  color: var(--ko-ink);
 }
 
 .jlpt-review__line--right {
   font-weight: 700;
+  color: var(--ok-ink);
 }
 
 .jlpt-review__why {

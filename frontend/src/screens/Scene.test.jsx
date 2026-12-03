@@ -33,6 +33,8 @@ describe('Feedback', () => {
     )
     expect(html).toContain('Pas tout à fait.')
     expect(html).toContain('scene-feedback--no')
+    expect(html).toContain('choice-verdict--ko')
+    expect(html).toContain('choice__mark--ko')
     expect(html).toContain('Aussi correct')
     expect(html).toContain('お願いします')
     expect(html).toContain('Pour les personnes')
@@ -43,6 +45,7 @@ describe('Feedback', () => {
       createElement(Feedback, { task: TASK, result: { verdict: 'close', index: 0, slip: 'particle', given: true } }),
     )
     expect(html).toContain('scene-feedback--ok')
+    expect(html).toContain('choice-verdict--ok')
     expect(html).toContain('La particule s’écrit は')
   })
 })

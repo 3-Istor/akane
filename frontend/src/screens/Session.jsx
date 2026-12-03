@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
+import { getTwinsToday, postTwinRound } from '../api.js'
+import TwinsRound from '../components/twins/TwinsRound.jsx'
+import { isTwinRound } from '../lib/twins.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -9,6 +12,8 @@ import Art from '../components/Art.jsx'
 import KonTrail from '../components/KonTrail.jsx'
 import Omikuji from '../components/Omikuji.jsx'
 import KonNotebook from '../components/KonNotebook.jsx'
+import SoundToggle from '../components/SoundToggle.jsx'
+import { RATE_SOUNDS, sfx } from '../lib/sfx.js'
 import WordFlip from '../components/WordFlip.jsx'
 import { isKonMistake } from '../lib/kon.js'
 import { useT } from '../i18n/index.js'
@@ -125,6 +130,8 @@ export default function Session() {
   // la veillée before the cards, and Kon's notebook after the last card.
   const [wake, setWake] = useState(null)
   const [kon, setKon] = useState(null)
+  // Les jumeaux (Labo): at most one round a day, after the cards (and Kon's notebook), before the story.
+  const [twins, setTwins] = useState(null)
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -188,6 +195,9 @@ export default function Session() {
     getKonMistake()
       .then((data) => !ignore && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
       .catch(() => {})
+    getTwinsToday()
+      .then((data) => !ignore && setTwins(isTwinRound(data?.round) ? data.round : null))
+      .catch(() => {})
     return () => {
       ignore = true
     }
@@ -208,8 +218,10 @@ export default function Session() {
   }, [phase, index, wake])
 
   // Always called from a tap or a key, so the browser lets the word play.
-  const reveal = useCallback(() => {
+  // sound: what is heard as the card turns when no word is about to play (the word comes first).
+  const reveal = useCallback((sound = 'flip') => {
     const slug = cards[index]?.item?.slug
+    if (!(autoListen && slug)) sfx(sound)
     if (autoListen && slug) play(wordUrl(slug))
     pendingCheck.current = null
     setChecking(false)
@@ -287,7 +299,7 @@ export default function Session() {
         }
       }
       setAnswer({ typed, verdict, confident, firstTyped: hint?.firstTyped })
-      reveal()
+      reveal(verdict === 'correct' ? 'ok' : verdict === 'wrong' ? 'ko' : 'flip')
     },
     [cards, index, revealed, reveal, flags, hint],
   )
@@ -322,6 +334,7 @@ export default function Session() {
       }
       if (busy) return
       setBusy(true)
+      sfx(RATE_SOUNDS[rating])
       // Measured at the first attempt: time spent offline before a retry is not thinking time.
       if (firstDuration.current === null) {
         firstDuration.current = Math.max(0, Math.round(performance.now() - shownAt.current))
@@ -368,6 +381,7 @@ export default function Session() {
       }
       setWeek(result)
       setPhase('done')
+      sfx('done')
     } catch (error) {
       setBanner(errorMessage(error))
     } finally {
@@ -379,6 +393,7 @@ export default function Session() {
 
   const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
   const showKon = Boolean(kon) && !showWake && phase === 'end' && cards.length > 0
+  const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -440,6 +455,7 @@ export default function Session() {
             {index + 1} / {total}
           </span>
         )}
+        <SoundToggle tone="indigo" />
       </header>
 
       {showWake && <WakeUp words={wake} onDone={wakeUp} />}
@@ -450,6 +466,15 @@ export default function Session() {
           judge={(typed, via) => postKonLesson(kon.answer_id, typed, via)}
           doneLabel={t('kon.continue')}
           onDone={() => setKon(null)}
+        />
+      )}
+
+      {showTwins && (
+        <TwinsRound
+          round={twins}
+          submit={(answers) => postTwinRound(twins.key, 'session', answers)}
+          onDone={() => setTwins(null)}
+          onLater={() => setTwins(null)}
         />
       )}
 
@@ -531,7 +556,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && total === 0 && !showWake && (
+      {phase === 'end' && total === 0 && !showWake && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -548,7 +573,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && total > 0 && !showWake && !showKon && (
+      {phase === 'end' && total > 0 && !showWake && !showKon && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />

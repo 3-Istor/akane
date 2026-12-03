@@ -4,6 +4,7 @@ import { judge } from '../../lib/scenes.js'
 import { Feedback, Tiles } from '../../screens/Scene.jsx'
 import Button from '../Button.jsx'
 import '../../screens/Scenes.css'
+import { sfxVerdict } from '../../lib/sfx.js'
 
 // One task of the scene "Demander l'addition", judged here: nothing is sent, nothing is kept.
 const OKAIKEI = { t: 'お会計', r: 'おかいけい' }
@@ -25,7 +26,9 @@ export default function SpeakingDemo({ onTry }) {
   const [result, setResult] = useState(null)
   const check = (text) => {
     onTry?.()
-    setResult({ ...judge(text, TASK.answers), given: Boolean(text) })
+    const verdict = { ...judge(text, TASK.answers), given: Boolean(text) }
+    if (verdict.given) sfxVerdict(verdict.verdict !== 'wrong')
+    setResult(verdict)
   }
   const again = () => {
     setResult(null)

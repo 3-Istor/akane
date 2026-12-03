@@ -9,6 +9,7 @@ import SpeakerButton from '../components/SpeakerButton.jsx'
 import { useT } from '../i18n/index.js'
 import { isMissing, play, probe, wordUrl } from '../lib/audio.js'
 import { errorMessage } from '../lib/errors.js'
+import { sfx, sfxVerdict } from '../lib/sfx.js'
 import { answerText, copyText, FEATURE, judge, sentenceUrl, tilesFor, tilesText } from '../lib/scenes.js'
 import { track } from '../lib/track.js'
 import './Scenes.css'
@@ -51,10 +52,12 @@ export function Tiles({ task, onCheck, disabled }) {
   const [pool, setPool] = useState(() => tilesFor(task))
   const [chosen, setChosen] = useState([])
   const take = (tile) => {
+    sfx('tap')
     setPool((list) => list.filter((x) => x.key !== tile.key))
     setChosen((list) => [...list, tile])
   }
   const give = (tile) => {
+    sfx('tap')
     setChosen((list) => list.filter((x) => x.key !== tile.key))
     setPool((list) => [...list, tile])
   }
@@ -160,10 +163,15 @@ export function Feedback({ task, result }) {
   const model = task.answers[result.index >= 0 ? result.index : 0]
   const others = task.answers.filter((a) => a !== model)
   return (
-    <section className={`scene-feedback scene-feedback--${ok ? 'ok' : 'no'}`} aria-live="polite">
-      <p className="scene-feedback__verdict">
-        <Icon name={ok ? 'check' : 'close'} size={20} strokeWidth={3} />
-        {t(result.given ? `scenes.verdict.${result.verdict}` : 'scenes.verdict.shown')}
+    <section
+      className={`scene-feedback scene-feedback--${ok ? 'ok' : 'no'} choice-verdict choice-verdict--${ok ? 'ok' : 'ko'}`}
+      aria-live="polite"
+    >
+      <p className="scene-feedback__verdict choice-verdict__line">
+        <span className={`choice__mark choice__mark--${ok ? 'ok' : 'ko'}`} aria-hidden="true">
+          <Icon name={ok ? 'check' : 'close'} size={15} strokeWidth={3.2} />
+        </span>
+        <span>{t(result.given ? `scenes.verdict.${result.verdict}` : 'scenes.verdict.shown')}</span>
       </p>
       {result.slip && <p className="scene-feedback__slip">{t(`scenes.slip.${result.slip}`)}</p>}
       <p className="scene-feedback__label">{t(ok ? 'scenes.yourAnswer' : 'scenes.model')}</p>
@@ -265,7 +273,12 @@ function TaskCard({ scene, task, mode, onMode, onRated, position, total }) {
   const t = useT()
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
-  const check = (text) => setResult({ ...judge(text, task.answers), given: Boolean(text) })
+  const check = (text) => {
+    const verdict = { ...judge(text, task.answers), given: Boolean(text) }
+    // A sound only for an answer given: "show me" is not a mistake.
+    if (verdict.given) sfxVerdict(verdict.verdict !== 'wrong')
+    setResult(verdict)
+  }
   const rate = async (rating) => {
     setBusy(true)
     const correct = result.given ? result.verdict !== 'wrong' : false

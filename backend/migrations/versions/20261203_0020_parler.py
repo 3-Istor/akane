@@ -1,11 +1,10 @@
 """parler pour de vrai: the learner's last self-rating per scene task
 
 Revision ID: 0020
-Revises: 0016
+Revises: 0019
 Create Date: 2026-12-03
 
-Additive: one new table, which the previous release never reads. Chained onto 0016 for now:
-other batches add 0015, 0017... in parallel; whichever merges later rechains its down_revision.
+Additive: one new table, which the previous release never reads. Chained onto 0019 (écrire).
 """
 from typing import Sequence, Union
 
@@ -13,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0020"
-down_revision: Union[str, Sequence[str], None] = "0016"
+down_revision: Union[str, Sequence[str], None] = "0019"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

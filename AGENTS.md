@@ -24,7 +24,7 @@ from stored runs); a learner opts out with the Labo flag `night_plan`. `GET /api
 "Kon a préparé ta séance"; `POST /api/session/start` puts the due focus cards first (never a card that is not due)
 and the focus new words first within the quota; events `night_plan_seen`, `night_plan_block`, `night_plan_start`
 tell the next night whether the plan was followed. Runbook (CMP clicks, test chat, suspend, cost):
-`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first). Japanese audio (one VOICEVOX voice,
+`docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
@@ -102,6 +102,52 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
+Écrire pour de vrai (`#/ecrire`, `#/ecrire/dictee?kanji=`, `#/ecrire/phrase?story=&mode=copy|french`, from Progress, the
+kanji screens and a story's end; switch `writing`, on by default; design `docs/superpowers/specs/2026-12-03-ecrire-design.md`)
+lets the learner write words and short sentences freely, pen, finger or mouse, in a row of genkō yōshi squares
+(`frontend/src/components/writing/WritingPad.jsx`, logic in `frontend/src/lib/writing.js`; palm rejection as the tracing pad).
+Each square is read on the device after a pause by KanjiCanvas (MIT with a backlink clause, any stroke order), vendored in
+`frontend/src/vendor/kanjicanvas/` (`recognize.js`, `patterns.json` built by `tools/writing/vendor_kanjicanvas.py`, loaded
+in their own chunks only on writing screens); right when the expected character is in its first 5 (kanji) or 3 (kana)
+candidates, small kana and lookalikes folded; its credit must stay visible. Exercises: word dictation (audio and meaning),
+copy then recall and write from French (sentences of 12 characters or fewer from read stories, lines paired with the
+translation); kana are accepted for a word whose kanji are not in the reviews yet; a keyboard fallback is never counted.
+`GET /api/writing/sentences?story=`, `GET /api/writing/words?kanji=`, `POST /api/writing/attempts` (verdicts per character,
+40 at most), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
+when the switch is off; private table `writing_chars`, migration `0019` (chained on `0018`). Events `writing_open`, `writing_done`.
+
+Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
+groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words
+on the same day (a new word whose twin came today waits a day in `POST /api/session/start`, switch on): groups written by hand with a fr/en hook (`backend/content/twins.json`, checked by `app/content/twins.py`
+and the content sync), found by kanji (same length, one differing kanji, a shared kanji) or by kana (same kind, written
+with kanji, homophones or 5 mora or more one mora apart; shorter near-misses such as 弁当 / 伝統 are noise), and from the learner's own confusions (`confused_with`, a wrong reading
+typed twice that is another word's), never shown to anyone else; computed from the words at each request
+(`app/services/twins.py`), keyed by their sorted slugs joined by `+`. A round: the contrast card (shared part dimmed,
+differing kanji in vermilion with its keyword, audio), then 3 to 6 interleaved questions (meaning, word, reading,
+sentence), judged by the server. At most one round a day in the session (after the cards and Kon's notebook, before the
+story), the learner's own groups first; practice on demand from Progress (`#/jumeaux`, `#/jumeaux/<key>`). No FSRS
+card changes: each group has its own calendar of 1, 3, 7, 14, 30 days (a wrong answer: 1 day), tables `twin_groups`
+and `twin_rounds`, event `twins_round`. `GET /api/twins/today`, `GET /api/twins`, `GET /api/twins/{key}`,
+`POST /api/twins/rounds` (403 when the switch is off). Migration `0018` (chained on `0017`).
+
+Right and wrong look the same in every multiple-choice exercise (story "Devine !" and quiz, Kon's notebook, JLPT drills
+and test review, the kanji guess, the ear dojo, the Labo demos; the typed reading's verdict and the scenes' verdict use the same colours): the
+chosen option turns green with a check when right, red with a cross when wrong, and then the right option turns green too,
+with a sentence ("Juste" / "Pas tout à fait, la réponse : …") in a live region. Logic in `frontend/src/lib/choice.js`,
+marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/src/theme/choice.css` from the tokens
+`--ok`, `--ok-bg`, `--ok-ink`, `--ko`, `--ko-bg`, `--ko-ink` (and `--ok-on-indigo`, `--ko-on-indigo`) of `theme/tokens.css`;
+new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
+no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
+end, `seal` when a seal falls), peaking at about -18 dBFS, skipped while the Japanese audio of `lib/audio.js` plays (and
+hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
+interruption. A profile setting, not a Labo flag: column
+`users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and
+`PATCH /api/me/settings`, cached on the device (`akane.sfx`); the switch is in the profile ("Sons") and a bell
+(`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
+on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, under its sentence
+(above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
+the audio (`wordClick` in `frontend/src/lib/reader.js`); each sentence has a small ▶ ("Écouter la phrase n") to hear
+just that sentence (while the whole story plays, it goes on from there), placed by `sentencePlayButtons`.
 Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
 was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
 11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the
@@ -115,7 +161,7 @@ per task, no FSRS), 409 when the switch is off; `GET /api/scenes/{slug}` puts st
 JLPT estimate or "beginner", up to 60 of the learner's words, the rules; never a name or an account) and the links
 `https://claude.ai/new?q=` and `claude://claude.ai/new?q=`; the screen shows the text first and offers copying. The app
 calls no AI: the link opens in the learner's own Claude. Events `scene_rate`, `scene_claude`. Migration `0020`
-(chained on `0016` for now; rechain at merge).
+(chained on `0019`).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)

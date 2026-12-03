@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getMe, getPitfalls, getStats, listStories, updateSettings } from '../api.js'
+import { getMe, getPitfalls, getStats, getTwins, listStories, updateSettings } from '../api.js'
 import Companions from '../components/Companions.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -11,7 +11,39 @@ import { t, useT } from '../i18n/index.js'
 import { pitfallCount } from '../lib/pitfalls.js'
 import { clampSetting } from '../lib/review.js'
 import { chartBars, chartSummary, formatPercent, formatDay, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
+import { TwinRow } from './Twins.jsx'
+import { previewGroups } from '../lib/twins.js'
 import './Progress.css'
+
+// Les jumeaux (Labo switch `twins`): a few of the learner's groups, and the way to all of them.
+function TwinsSection({ data }) {
+  const t = useT()
+  const shown = previewGroups(data.groups)
+  return (
+    <section className="card progress__twins" aria-labelledby="twins-progress-title">
+      <h2 id="twins-progress-title" className="progress__card-title">
+        <span lang="ja" aria-hidden="true">
+          双子
+        </span>{' '}
+        {t('twins.title')}
+      </h2>
+      {shown.length > 0 ? (
+        <ul className="twins-list">
+          {shown.map((g) => (
+            <TwinRow key={g.key} group={g} />
+          ))}
+        </ul>
+      ) : (
+        <p className="progress__twins-none">{t('twins.progressNone', { n: data.waiting })}</p>
+      )}
+      {data.groups.length > 0 && (
+        <a href="#/jumeaux" className="link-action progress__twins-all">
+          {t('twins.allCount', { n: data.groups.length })}
+        </a>
+      )}
+    </section>
+  )
+}
 
 const CHART = { width: 336, height: 160, top: 20, bottom: 24, slot: 24, bar: 16 }
 
@@ -238,6 +270,7 @@ export default function Progress() {
   const [me, setMe] = useState(null)
   const [stories, setStories] = useState(null)
   const [help, setHelp] = useState(false)
+  const [twins, setTwins] = useState(null)
 
   // Pitfalls and settings are extras: the page stands without them.
   useEffect(() => {
@@ -251,6 +284,9 @@ export default function Progress() {
     listStories()
       .then((data) => !ignore && setStories(Array.isArray(data) ? data : []))
       .catch(() => {})
+    getTwins() // 403 when switched off: no section
+      .then((data) => !ignore && setTwins(Array.isArray(data?.groups) ? data : null))
+      .catch(() => !ignore && setTwins(null))
     return () => {
       ignore = true
     }
@@ -344,6 +380,8 @@ export default function Progress() {
             </a>
           )}
 
+          {twins && <TwinsSection data={twins} />}
+
           {me && me.flags?.ear_dojo !== false && (
             <a href="#/dojo" className="btn btn--paper btn--md btn--block progress__dojo">
               <span>{t('progress.dojo')}</span>
@@ -362,6 +400,13 @@ export default function Progress() {
             <a href="#/kanji" className="btn btn--paper btn--md btn--block progress__kanji">
               <span>{t('kanji.progressLink')}</span>
               <span className="btn__sub">{t('kanji.progressSub')}</span>
+            </a>
+          )}
+
+          {me && me.flags?.writing !== false && (
+            <a href="#/ecrire" className="btn btn--paper btn--md btn--block progress__writing">
+              <span>{t('writing.progressLink')}</span>
+              <span className="btn__sub">{t('writing.progressSub')}</span>
             </a>
           )}
 
