@@ -12,7 +12,7 @@ language.
 It does not call any AI model at runtime (content is prepared offline and stored as JSON in
 `backend/content/`), and has no streak, no points and no leaderboard. The single, explicit exception is la boucle
 de nuit (decision `docs/decisions/0006-boucle-de-nuit.md`): a CNP-hosted agent (`deploy/values-akane-nuit.yaml`,
-Claude Haiku, 00:20 Europe/Paris) prepares the next session of the learners an admin ticked, never inside a user
+Claude Sonnet, 00:20 Europe/Paris) prepares the next session of the learners an admin ticked, never inside a user
 request. The backend only serves it three MCP tools (`backend/app/mcp_server.py`, official `mcp` SDK, streamable
 HTTP mounted in the FastAPI app at `/mcp` on port 8000 when `MCP_ENABLED`; the public nginx forwards only `/api/*`,
 so browsers never reach it): `list_learners`, `get_learner_digest` (aggregated numbers and content ids only, never names or text a

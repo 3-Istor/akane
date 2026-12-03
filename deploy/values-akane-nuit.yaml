@@ -10,7 +10,7 @@ agent:
   # No `isolation:` key: the default (gVisor) is enough for three narrow tools.
   template: data-analyst
   description: "La boucle de nuit : prépare la séance du lendemain des apprenants choisis par un admin, à partir de leurs statistiques."
-  model: claude-haiku-5-5
+  model: claude-sonnet-5-5
   effort: low
   # 1 call to list_learners, then 2 per learner (digest, save_plan), then the answer: 3 + 2 per learner,
   # 11 for 4 learners. Raise it with the number of chosen learners, never above 20 (8 learners).
