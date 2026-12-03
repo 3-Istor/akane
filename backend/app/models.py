@@ -385,3 +385,34 @@ class NightPlan(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     # When the learner first started a session on the plan's day (followed or not, for the next night).
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class TwinGroup(Base):
+    """Les jumeaux: where one learner is with one group of look-alike words (key: its word slugs, sorted, joined by
+    '+'). A small expanding calendar of its own (1, 3, 7, 14, 30 days), apart from FSRS: no card changes."""
+
+    __tablename__ = "twin_groups"
+    __table_args__ = (UniqueConstraint("user_id", "key", name="uq_twin_groups_user_id_key"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    key: Mapped[str] = mapped_column(String(200))
+    step: Mapped[int] = mapped_column(Integer, default=0)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class TwinRound(Base):
+    """One round of les jumeaux: a group, how many questions, how many right; in the session or on demand."""
+
+    __tablename__ = "twin_rounds"
+    __table_args__ = (Index("ix_twin_rounds_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    key: Mapped[str] = mapped_column(String(200))
+    source: Mapped[str] = mapped_column(String(8))  # "session" or "practice"
+    total: Mapped[int] = mapped_column(Integer)
+    correct: Mapped[int] = mapped_column(Integer)
+    answers: Mapped[list] = mapped_column(JSON, default=list)  # [{kind, target, chosen}]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
