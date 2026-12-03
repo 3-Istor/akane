@@ -15,6 +15,7 @@ import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
+import { useWritingFlag } from '../components/writing/MissedKanji.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
 import { firstLookup, glossTab, lookedUpWords, lookupBody, tapSegment } from '../lib/reader.js'
 import { track } from '../lib/track.js'
@@ -188,6 +189,7 @@ export default function Story({ slug }) {
   const [furigana, setFurigana] = useState(readFurigana)
   const [gloss, setGloss] = useState(null) // {index, segment, anchor, place}
   const kanjiOn = useKanjiFlag() // switch `kanji`: "Voir le kanji" in the gloss
+  const writingOn = useWritingFlag() // switch `writing`: "Écrire une phrase de l'histoire" at the end
   const [kanji, setKanji] = useState(null) // {char, anchor}: the kanji shown in the sheet over the story
   const [tapReading, setTapReading] = useState(-1) // word whose furigana a tap revealed
   const [hoverIndex, setHoverIndex] = useState(-1)
@@ -757,6 +759,11 @@ export default function Story({ slug }) {
               </p>
               <QuizResult quiz={story.quiz} choices={quizChoices} onReread={reread} />
               {mystery && <MysteryRecap mystery={mystery} />}
+              {writingOn && (
+                <a href={`#/ecrire/phrase?mode=copy&story=${encodeURIComponent(slug)}`} className="btn btn--paper btn--md btn--block">
+                  <span>{t('writing.storyLink')}</span>
+                </a>
+              )}
               <Button variant="primary" block onClick={() => go('/')}>
                 {t('common.backHome')}
               </Button>

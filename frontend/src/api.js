@@ -294,3 +294,15 @@ export function getKanji(char, now = Date.now()) {
   return promise
 }
 export const clearKanjiCache = () => kanjiCache.clear()
+
+// Écrire pour de vrai (switch `writing`; 403 when off).
+// -> {sentences: [{id, story_slug, story_title, text, tokens: [{t, r, accept_kana}], fr}]}: short sentences of read stories.
+export const getWritingSentences = (story) =>
+  request('GET', `/writing/sentences${story ? `?story=${encodeURIComponent(story)}` : ''}`)
+// -> {words: [{slug, jp, reading, meaning, accept_kana}]}: the learner's words, or those with one of `kanji`.
+export const getWritingWords = (kanji = []) =>
+  request('GET', `/writing/words${kanji.length ? `?kanji=${encodeURIComponent(kanji.join(','))}` : ''}`)
+// chars: [{char, ok}] as judged on the device -> the misses, as GET /writing/misses.
+export const postWritingAttempt = (exercise, chars) => request('POST', '/writing/attempts', { exercise, chars })
+// -> {kanji: [{char, misses, attempts, meaning}], kana: [{char, misses, attempts}]}: missed often, private.
+export const getWritingMisses = () => request('GET', '/writing/misses')

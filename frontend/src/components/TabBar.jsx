@@ -26,6 +26,9 @@ const TAB_OF = {
   jlpt: 'progress',
   kanjiList: 'progress',
   kanji: 'progress',
+  writing: 'progress',
+  writingDictation: 'progress',
+  writingSentence: 'progress',
   survival: 'home',
 }
 

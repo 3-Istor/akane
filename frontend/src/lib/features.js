@@ -34,6 +34,10 @@ const S = {
     label: 'Cambridge Core',
     url: 'https://www.cambridge.org/core/product/3D8611EC3445D7034F54C77A2392AECE/core-reader',
   },
+  guan: {
+    label: 'Guan et al., 2011',
+    url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf',
+  },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
 }
 
@@ -71,6 +75,8 @@ export const FEATURES = [
   // La boucle de nuit: its fiche also says what is sent to the AI and what it costs (lab.night_plan.sent, .cost).
   f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
   f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
+  // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
+  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: S.guan }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),

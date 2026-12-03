@@ -181,3 +181,13 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - **Points et badges pour chaque action** : récompenses attendues = risque de baisse de motivation intrinsèque.
 - **Tracer tous les kanji** : preuve faible, coût en temps élevé pour un objectif de lecture.
 - **Lecture extensive de contenu natif comme solution miracle** : l'effet mesuré est petit.
+
+---
+
+## Ajout du 03/12/2026 : écrire à la main (Écrire pour de vrai)
+
+- **Dans l'app** : dictée de mots, copier puis rappeler, écrire depuis le français, au stylet ou au doigt, reconnaissance caractère par caractère (`docs/superpowers/specs/2026-12-03-ecrire-design.md`).
+- **Preuve** : chez des adultes qui apprennent le chinois, écrire les caractères à la main renforce la forme (l'orthographe) et son lien avec le sens, alors que taper le pinyin renforce surtout le son et le lien caractère-son (Guan, Liu, Chan, Ye et Perfetti, 2011). Se rappeler un mot de langue étrangère fait retenir bien plus que l'étudier à nouveau (Karpicke et Roediger, 2008).
+- Sources : *Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese*, Journal of Educational Psychology 103(3), 509-522, https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf ; *The critical importance of retrieval for learning*, Science 319, 966-968, https://pubmed.ncbi.nlm.nih.gov/18276894/
+- **Solidité** : moyenne (chinois et non japonais, et pas d'étude sur l'écriture de phrases entières). « Regarder, cacher, écrire, vérifier » : pas d'étude solide trouvée pour des adultes en japonais, présenté sans promesse.
+- **Pour Brian** : à tester, il l'a demandé et écrit au stylet. Ça ne contredit pas « tracer tous les kanji » plus bas : l'écriture reste optionnelle, sur des mots et phrases déjà rencontrés, sans exiger l'ordre des traits.

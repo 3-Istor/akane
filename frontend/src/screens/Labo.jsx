@@ -19,6 +19,7 @@ import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
 import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
 import VigilDemo from '../components/labo/VigilDemo.jsx'
+import WritingDemo from '../components/labo/WritingDemo.jsx'
 import { has, useT } from '../i18n/index.js'
 import { EXTRA_FIELDS, featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
 import { loadIndex } from '../lib/dojo.js'
@@ -41,6 +42,7 @@ const DEMOS = {
   survival: SurvivalDemo,
   dojo: DojoDemo,
   kanji: KanjiDemo,
+  writing: WritingDemo,
 }
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.

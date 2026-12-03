@@ -358,6 +358,13 @@ export default function Progress() {
             </a>
           )}
 
+          {me && me.flags?.writing !== false && (
+            <a href="#/ecrire" className="btn btn--paper btn--md btn--block progress__writing">
+              <span>{t('writing.progressLink')}</span>
+              <span className="btn__sub">{t('writing.progressSub')}</span>
+            </a>
+          )}
+
           {me?.flags?.jlpt !== false && (
             <a href="#/jlpt" className="btn btn--paper btn--md btn--block progress__jlpt">
               <span>{t('jlpt.progressLink')}</span>

@@ -22,6 +22,9 @@ const ROUTES = [
   { name: 'kanji', pattern: /^\/kanji\/([^/]+)$/, keys: ['char'] },
   { name: 'vigil', pattern: /^\/veillee$/ },
   { name: 'survival', pattern: /^\/survie$/ },
+  { name: 'writing', pattern: /^\/ecrire$/ },
+  { name: 'writingDictation', pattern: /^\/ecrire\/dictee$/ },
+  { name: 'writingSentence', pattern: /^\/ecrire\/phrase$/ },
 ]
 
 const notFound = () => ({ name: 'notFound', params: {} })
