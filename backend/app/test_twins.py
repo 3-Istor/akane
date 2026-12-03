@@ -89,6 +89,15 @@ def test_words_sharing_a_kanji_and_differing_by_one_kanji_are_twins(db):
     assert not any({"amai", "akai"} <= set(g["slugs"]) for g in groups.values())
 
 
+def test_a_group_inside_a_curated_one_is_not_repeated(db):
+    word(db, "gakusei", "学生", "がくせい", "étudiant")
+    word(db, "gakkou", "学校", "がっこう", "école")
+    word(db, "daigaku", "大学", "だいがく", "université")
+    groups = service.static_groups(db.query(Item).all())
+    assert "daigaku+gakkou+gakusei" in groups
+    assert "gakkou+gakusei" not in groups
+
+
 def test_words_sharing_most_kana_are_twins(db):
     word(db, "okaasan-x", "お母さんx", "おかあさん", "mère")
     word(db, "obaasan-x", "おばあさんx", "おばあさん", "grand-mère")
@@ -142,6 +151,19 @@ def test_contrast_dims_the_shared_part_and_names_the_differing_kanji(db):
     asa = next(w for w in words if w["slug"] == "asagohan")
     assert [(p["t"], p["shared"]) for p in asa["parts"]] == [("朝", False), ("ご", True), ("飯", True)]
     assert asa["keys"][0]["char"] == "朝" and asa["keys"][0]["meaning"]
+    ban = next(w for w in words if w["slug"] == "bangohan")
+    # Only the shared ending of the readings is dimmed: the ん of ばん is not.
+    assert [p["shared"] for p in ban["reading_parts"]] == [False, False, True, True, True]
+
+
+def test_a_kanji_written_in_every_word_is_shared_wherever_it_stands(db):
+    for slug, jp, reading in (("gakusei", "学生", "がくせい"), ("gakkou", "学校", "がっこう"), ("daigaku", "大学", "だいがく")):
+        word(db, slug, jp, reading, slug)
+    items = {i.slug: i for i in db.query(Item)}
+    words = service.contrast({"slugs": ["gakusei", "gakkou", "daigaku"]}, items, "fr")
+    dai = next(w for w in words if w["slug"] == "daigaku")
+    assert [(p["t"], p["shared"]) for p in dai["parts"]] == [("大", False), ("学", True)]
+    assert [k["char"] for k in dai["keys"]] == ["大"]
 
 
 def test_questions_are_interleaved_cover_every_word_and_avoid_ambiguity(db):

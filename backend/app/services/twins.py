@@ -110,8 +110,8 @@ def static_groups(items: list[Item]) -> dict[str, dict]:
         for family in families:
             family = sorted({w.slug for w in family}, key=rank.get)
             for chunk in chunks(family):
-                if origin == "kana" and any(set(chunk) <= set(g["slugs"]) for g in out.values()):
-                    continue  # already twins by kanji or by hand
+                if any(set(chunk) <= set(g["slugs"]) for g in out.values()):
+                    continue  # already inside a group written by hand (or found by kanji)
                 grp = _group(chunk, origin)
                 out.setdefault(grp["key"], grp)
     return out
@@ -185,31 +185,44 @@ def _day_start(now: datetime) -> datetime:
 # The contrast card and the questions ----------------------------------------------------------------------------
 
 
-def _parts(text: str, shared: set[str]) -> list[dict]:
-    return [{"t": ch, "shared": ch in shared} for ch in text]
+def _affix(texts: list[str]) -> tuple[int, int]:
+    """Lengths of the prefix and of the suffix every text shares (never overlapping in the shortest one)."""
+    shortest = min(len(t) for t in texts)
+    pre = 0
+    while pre < shortest and len({t[pre] for t in texts}) == 1:
+        pre += 1
+    suf = 0
+    while suf < shortest - pre and len({t[-1 - suf] for t in texts}) == 1:
+        suf += 1
+    return pre, suf
 
 
-def _common(texts: list[str]) -> set[str]:
-    sets = [set(t) for t in texts]
-    return set.intersection(*sets) if sets else set()
+def _parts(text: str, texts: list[str], kanji_anywhere: bool) -> list[dict]:
+    """Each character, shared (dimmed) when it is in the prefix or suffix all the texts share, or, for the written
+    words, a kanji written in every one of them (学 in 学生, 学校 and 大学). ん in ばんごはん is not shared."""
+    pre, suf = _affix(texts)
+    common = set.intersection(*(set(t) for t in texts)) if kanji_anywhere else set()
+    return [{"t": ch, "shared": i < pre or i >= len(text) - suf or (has_kanji(ch) and ch in common)}
+            for i, ch in enumerate(text)]
 
 
 def contrast(group: dict, items: dict[str, Item], lang: str) -> list[dict]:
     """Each word with its characters marked shared (dimmed) or not, and the keyword of each kanji that differs."""
     words = [items[s] for s in group["slugs"]]
-    shared_jp = _common([w.jp for w in words])
-    shared_kana = _common([kana.normalize(w.reading) for w in words])
+    jps = [w.jp for w in words]
+    readings = [w.reading for w in words]
     kc = kanji_content.content()
     out = []
     for w in words:
+        parts = _parts(w.jp, jps, True)
         keys = []
-        for ch in dict.fromkeys(w.jp):
-            if has_kanji(ch) and ch not in shared_jp:
+        for ch in dict.fromkeys(p["t"] for p in parts if not p["shared"]):
+            if has_kanji(ch):
                 k = kc.kanji.get(ch)
                 keys.append({"char": ch, "meaning": pick(k["meaning_fr"], k["meaning_en"], lang) if k else ""})
         out.append({
             "slug": w.slug, "jp": w.jp, "reading": w.reading, "meaning": pick(w.meaning_fr, w.meaning_en, lang),
-            "parts": _parts(w.jp, shared_jp), "reading_parts": _parts(w.reading, shared_kana), "keys": keys,
+            "parts": parts, "reading_parts": _parts(w.reading, readings, False), "keys": keys,
         })
     return out
 
