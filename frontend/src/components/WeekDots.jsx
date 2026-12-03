@@ -1,5 +1,8 @@
 import { useT } from '../i18n/index.js'
-import { dayInitials, dayNames, weekdayIndex } from '../lib/week.js'
+import { useEffect } from 'react'
+import { dayKey } from '../lib/universe.js'
+import { sfx } from '../lib/sfx.js'
+import { dayInitials, dayNames, lanternChimeDue, markLanternHeard, weekdayIndex } from '../lib/week.js'
 
 // A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise.
 export function Lantern({ lit }) {
@@ -23,10 +26,17 @@ export function Lantern({ lit }) {
 }
 
 // Seven lanterns, Monday to Sunday, lit on days with a finished session. For use on paper.
-export default function WeekDots({ days = [], done = 0, goal = 5 }) {
+// `chime` (Home): the day's lantern glows audibly once a day, only if a tap already woke the audio (lib/sfx.js).
+export default function WeekDots({ days = [], done = 0, goal = 5, chime = false }) {
   const t = useT()
   const names = dayNames()
   const today = weekdayIndex()
+  const lit = Boolean(days[today])
+  useEffect(() => {
+    if (!chime || !lit) return
+    const key = dayKey()
+    if (lanternChimeDue(days, today, key) && sfx('lantern', { gesture: false })) markLanternHeard(key)
+  }, [chime, lit])
   const reached = done >= goal
   return (
     <div className={`week${reached ? ' week--reached' : ''}`}>

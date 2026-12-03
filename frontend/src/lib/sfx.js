@@ -1,16 +1,18 @@
 // Soft sound effects, made on the spot with the Web Audio API: no file, no outside service.
 // A wooden "tok" on a tap, two rising marimba notes when right, one low muted note when wrong,
 // a slightly different tok per FSRS button, a paper whisper when a card turns, a small wind chime
-// at the end of the session and a hanko thump with a bell when a seal falls.
+// at the end of the session and a hanko thump with a bell when a seal falls; on Home, the omikuji sticks shaken
+// in their box, a wooden clack when an ema tag is opened, and a warm glow when the day's lantern lights.
 //
-// Quiet (peaks at about -18 dBFS), never over the Japanese audio (a sound asked while lib/audio.js
+// Soft but heard on a phone (peaks at about -10.5 dBFS, a gentle compressor keeps overlapping chimes under
+// 0 dBFS), never over the Japanese audio (a sound asked while lib/audio.js
 // plays is skipped, and one already sounding is hushed when the Japanese audio starts), and nothing
 // at all when the learner switched sounds off (profile setting `sound_effects`, PATCH /api/me/settings,
 // cached on the device for the first screen). The AudioContext is built on the first sound, which
 // always comes from a tap or a key: iOS only lets audio start from a user gesture.
 import { getSnapshot, subscribe as subscribeAudio } from './audio.js'
 
-export const PEAK = 0.125 // about -18 dBFS
+export const PEAK = 0.3 // about -10.5 dBFS (it was -18 dBFS: too quiet on a phone speaker)
 const STORAGE_KEY = 'akane.sfx'
 
 // FSRS rating (1..4) -> its sound.
@@ -68,7 +70,17 @@ function context() {
     ctx = new Ctx()
     master = ctx.createGain()
     master.gain.value = 1
-    master.connect(ctx.destination)
+    // A soft limiter: when several bells ring together, their sum stays well under 0 dBFS, without pumping.
+    const limiter = ctx.createDynamicsCompressor?.()
+    if (limiter) {
+      limiter.threshold.value = -12
+      limiter.knee.value = 10
+      limiter.ratio.value = 4
+      limiter.attack.value = 0.003
+      limiter.release.value = 0.2
+      master.connect(limiter)
+      limiter.connect(ctx.destination)
+    } else master.connect(ctx.destination)
     // The Japanese audio comes first: a sound still ringing when it starts is hushed at once.
     unsubscribeAudio = subscribeAudio(() => {
       if (getSnapshot().status === 'playing') hush()
@@ -180,7 +192,7 @@ function noise(c, at, { freq, q = 1, peak, decay }) {
 }
 
 // A wooden tok: a short falling sine and a click of filtered noise.
-function tok(c, at, freq, peak = PEAK * 0.55) {
+function tok(c, at, freq, peak = PEAK * 0.6) {
   tone(c, at, { freq, to: freq * 0.72, peak, attack: 0.002, decay: 0.07 })
   noise(c, at, { freq: freq * 3, q: 4, peak: peak * 0.35, decay: 0.025 })
 }
@@ -211,8 +223,11 @@ const RECIPES = {
   hard: (c, at) => tok(c, at, 392),
   good: (c, at) => tok(c, at, 466),
   easy: (c, at) => tok(c, at, 554),
-  // A card turns: paper, barely heard.
-  flip: (c, at) => noise(c, at, { freq: 2400, q: 0.7, peak: PEAK * 0.25, decay: 0.07 }),
+  // A card turns: paper, soft.
+  flip: (c, at) => {
+    noise(c, at, { freq: 2200, q: 0.7, peak: PEAK * 0.45, decay: 0.08 })
+    noise(c, at + 0.03, { freq: 1300, q: 0.9, peak: PEAK * 0.25, decay: 0.06 })
+  },
   // The session is over: a few chimes of a wind bell, pentatonic, unhurried.
   done: (c, at) => {
     const notes = [1318.5, 1568, 1760, 2093, 1568]
@@ -225,6 +240,29 @@ const RECIPES = {
     bell(c, at + 0.16, 1760, PEAK * 0.4, 0.7)
   },
 }
+
+// Home and around it.
+Object.assign(RECIPES, {
+  // The omikuji: bamboo sticks shaken in their wooden box, then the paper slip unfolds.
+  omikuji: (c, at) => {
+    const knocks = [880, 1040, 760, 980, 820, 1120]
+    knocks.forEach((freq, i) => tok(c, at + i * 0.065 + (i % 2) * 0.012, freq, PEAK * (0.42 + (i % 3) * 0.06)))
+    noise(c, at + 0.48, { freq: 1800, q: 0.6, peak: PEAK * 0.4, decay: 0.12 })
+    noise(c, at + 0.6, { freq: 2600, q: 0.7, peak: PEAK * 0.3, decay: 0.09 })
+    bell(c, at + 0.72, 1568, PEAK * 0.35, 0.8)
+  },
+  // An ema tag of "Et maintenant ?": a small wooden plaque knocks against its neighbour.
+  ema: (c, at) => {
+    tok(c, at, 300, PEAK * 0.65)
+    tok(c, at + 0.075, 410, PEAK * 0.45)
+  },
+  // The day's lantern lights: a warm glow that swells and fades (a fifth, low-passed), and one far bell.
+  lantern: (c, at) => {
+    tone(c, at, { freq: 392, type: 'triangle', peak: PEAK * 0.5, attack: 0.28, decay: 1.1, filter: 1400 })
+    tone(c, at + 0.05, { freq: 587.33, type: 'sine', peak: PEAK * 0.32, attack: 0.3, decay: 1.0 })
+    bell(c, at + 0.34, 1567.98, PEAK * 0.3, 0.9)
+  },
+})
 
 export const SOUNDS = Object.keys(RECIPES)
 

@@ -399,7 +399,7 @@ export default function Home() {
             </div>
           </div>
           <HelpText id="home-retained-help" open={help} />
-          {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
+          {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} chime />}
         </section>
       )}
 

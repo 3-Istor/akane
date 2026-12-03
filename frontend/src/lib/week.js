@@ -22,3 +22,25 @@ export function dayNames(lang = getLanguage()) {
 export function weekdayIndex(date = new Date()) {
   return (date.getDay() + 6) % 7
 }
+
+// The day's lantern lights on Home once the session is done: its glow is heard once a day on this device.
+const LANTERN_KEY = 'akane.lantern'
+
+export function lanternHeard(today) {
+  try {
+    return globalThis.localStorage?.getItem(LANTERN_KEY) === today
+  } catch {
+    return false
+  }
+}
+
+export function markLanternHeard(today) {
+  try {
+    globalThis.localStorage?.setItem(LANTERN_KEY, today)
+  } catch {
+    // Private mode: it may be heard again after a reload.
+  }
+}
+
+// Should Home play the lantern's glow now? Today's lantern is lit and its glow was not heard today.
+export const lanternChimeDue = (days, todayIndex, today) => Boolean(days?.[todayIndex]) && !lanternHeard(today)

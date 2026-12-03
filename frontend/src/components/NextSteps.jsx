@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/index.js'
 import { SUGGESTION_FEATURE, shownSuggestions, suggestionWords } from '../lib/suggestions.js'
+import { sfx } from '../lib/sfx.js'
 import { track } from '../lib/track.js'
 import './NextSteps.css'
 
@@ -56,7 +57,10 @@ export default function NextSteps({ items, onDismiss }) {
 
   if (shown.length === 0 && !said) return null
 
-  const go = (item) => track('suggestion_click', { feature: SUGGESTION_FEATURE, props: { id: item.id, kind: item.kind } })
+  const go = (item) => {
+    sfx('ema')
+    track('suggestion_click', { feature: SUGGESTION_FEATURE, props: { id: item.id, kind: item.kind } })
+  }
   const dismiss = (item) => {
     setSaid(t(item.id === 'vigil' ? 'next.dismissedTonight' : 'next.dismissed'))
     onDismiss(item)
