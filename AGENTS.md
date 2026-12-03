@@ -182,6 +182,25 @@ plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away tod
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
 
+Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from Progress and the
+Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
+learner's own analysis, computed at each request from the existing tables (`app/services/bilan.py`, no table, no
+migration): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
+cards), reviews, "again" and minutes per day, cards due over 14 days, stages by stability, the FSRS-6 forgetting curve
+observed beside predicted, meaning vs reading, sure vs guessing, the other exercises; families (the 12 content themes
+and four fine ones: days of the week, counters, numbers, relative time) marked fragile by fixed rules; one row per word
+with tags and reasons (`leech`, `confused`, `looked_up`, `sound_not_kanji`, `slow`, `golden`); one sentence of advice
+per weak point (codes from the server, texts `bilan.advice.*`). `duration_ms` (card shown to first rating) is the
+latency, compared only with the learner's own median. `GET /api/bilan`, `GET /api/bilan/words`,
+`GET /api/bilan/words/{slug}` (404 unknown), `GET /api/bilan/journal?before=&limit=&item=` (newest first, 50 by
+default, 200 at most), `GET /api/bilan/export` (`?download=1`: a file), a compact JSON for an AI with a legend, never
+a name or text written to others, typed readings only when kana; all strictly the caller's own data. The night digest
+gains `bilan` (weak families, leech ids, looked up but not retained, kanji gap, sure/guess, median times). A word
+looked up 3 times or more in stories in 14 days and not retained comes first among due cards (after the night plan and
+the vigil, never a card not due) and among new words within the quota (`lookups.pressing_item_ids`). Events
+`bilan_open`, `bilan_export`. Admins delete an account and every row it owns with `DELETE /api/admin/users/{id}`
+(`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`).
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 
