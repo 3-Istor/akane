@@ -102,6 +102,21 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
+Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
+groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words
+together: groups written by hand with a fr/en hook (`backend/content/twins.json`, checked by `app/content/twins.py`
+and the content sync), found by kanji (same length, one differing kanji, a shared kanji) or by kana (same kind,
+readings of 4 kana or more one kana apart), and from the learner's own confusions (`confused_with`, a wrong reading
+typed twice that is another word's), never shown to anyone else; computed from the words at each request
+(`app/services/twins.py`), keyed by their sorted slugs joined by `+`. A round: the contrast card (shared part dimmed,
+differing kanji in vermilion with its keyword, audio), then 3 to 6 interleaved questions (meaning, word, reading,
+sentence), judged by the server. At most one round a day in the session (after the cards and Kon's notebook, before the
+story), the learner's own groups first; practice on demand from Progress (`#/jumeaux`, `#/jumeaux/<key>`). No FSRS
+card changes: each group has its own calendar of 1, 3, 7, 14, 30 days (a wrong answer: 1 day), tables `twin_groups`
+and `twin_rounds`, event `twins_round`. `GET /api/twins/today`, `GET /api/twins`, `GET /api/twins/{key}`,
+`POST /api/twins/rounds` (403 when the switch is off). Migration `0018` (chained on `0016` for now; rechain if
+`0017` lands first).
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 

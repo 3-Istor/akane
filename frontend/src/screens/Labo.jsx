@@ -18,9 +18,10 @@ import KonDemo from '../components/labo/KonDemo.jsx'
 import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
 import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
+import TwinsDemo from '../components/labo/TwinsDemo.jsx'
 import VigilDemo from '../components/labo/VigilDemo.jsx'
 import { has, useT } from '../i18n/index.js'
-import { EXTRA_FIELDS, featuresByStatus, textKey, withDojoAudio } from '../lib/features.js'
+import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio } from '../lib/features.js'
 import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
 import { track } from '../lib/track.js'
@@ -38,6 +39,7 @@ const DEMOS = {
   mystery: MysteryDemo,
   kon: KonDemo,
   vigil: VigilDemo,
+  twins: TwinsDemo,
   survival: SurvivalDemo,
   dojo: DojoDemo,
   kanji: KanjiDemo,
@@ -143,7 +145,8 @@ function Votes({ id, vote, onVote }) {
 
 function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
   const t = useT()
-  const { id, status, icon, href, demo, source } = feature
+  const { id, status, icon, href, demo } = feature
+  const sources = sourcesOf(feature)
   const Demo = demo ? DEMOS[demo] : null
   const soon = status === 'soon'
   const off = status === 'test' && flag && !flag.on
@@ -173,12 +176,17 @@ function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
           <section className="lab-block lab-block--why">
             <h3 className="lab-block__kicker">{t(soon ? 'lab.whySoon' : 'lab.why')}</h3>
             <p>{t(textKey(id, 'why'))}</p>
-            {source && (
+            {sources.length > 0 && (
               <p className="lab-block__source">
-                {t('lab.source')}{' '}
-                <a href={source.url} target="_blank" rel="noopener noreferrer">
-                  {source.label}
-                </a>
+                {t(sources.length > 1 ? 'lab.sources' : 'lab.source')}{' '}
+                {sources.map((source, i) => (
+                  <span key={source.url}>
+                    {i > 0 && ', '}
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                      {source.label}
+                    </a>
+                  </span>
+                ))}
               </p>
             )}
           </section>

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
+import { getTwinsToday, postTwinRound } from '../api.js'
+import TwinsRound from '../components/twins/TwinsRound.jsx'
+import { isTwinRound } from '../lib/twins.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -125,6 +128,8 @@ export default function Session() {
   // la veillée before the cards, and Kon's notebook after the last card.
   const [wake, setWake] = useState(null)
   const [kon, setKon] = useState(null)
+  // Les jumeaux (Labo): at most one round a day, after the cards (and Kon's notebook), before the story.
+  const [twins, setTwins] = useState(null)
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -187,6 +192,9 @@ export default function Session() {
       .catch(() => {})
     getKonMistake()
       .then((data) => !ignore && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
+      .catch(() => {})
+    getTwinsToday()
+      .then((data) => !ignore && setTwins(isTwinRound(data?.round) ? data.round : null))
       .catch(() => {})
     return () => {
       ignore = true
@@ -379,6 +387,7 @@ export default function Session() {
 
   const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
   const showKon = Boolean(kon) && !showWake && phase === 'end' && cards.length > 0
+  const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -450,6 +459,15 @@ export default function Session() {
           judge={(typed, via) => postKonLesson(kon.answer_id, typed, via)}
           doneLabel={t('kon.continue')}
           onDone={() => setKon(null)}
+        />
+      )}
+
+      {showTwins && (
+        <TwinsRound
+          round={twins}
+          submit={(answers) => postTwinRound(twins.key, 'session', answers)}
+          onDone={() => setTwins(null)}
+          onLater={() => setTwins(null)}
         />
       )}
 
@@ -531,7 +549,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && total === 0 && !showWake && (
+      {phase === 'end' && total === 0 && !showWake && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -548,7 +566,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && total > 0 && !showWake && !showKon && (
+      {phase === 'end' && total > 0 && !showWake && !showKon && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />

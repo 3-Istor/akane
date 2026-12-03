@@ -18,7 +18,7 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 - [x] v0.1.2 : coups d'œil (furigana au survol ou au premier toucher, traduction au clic), mots proposés en fin d'histoire, « Je reconnais » au placement
 - [x] v0.2 : cartes de lecture tapées (kana), pièges repérés à partir de deux erreurs identiques ou d'une confusion répétée (`docs/superpowers/specs/2026-12-01-v02-cartes-lecture.md`)
 - [x] v0.3 : l'univers (direction artistique v2 dans toute l'appli) : sanctuaire selon l'heure sur l'accueil, anecdotes de Kon, semaine en lanternes, omikuji du jour, Kon sur le chemin de la session, conteurs des histoires, compagnons à rencontrer (`docs/superpowers/specs/2026-12-01-v03-univers.md`)
-- [ ] v0.2.1 : exercices de choix entre deux mots confondus
+- [x] v0.2.1 : exercices de choix entre deux mots confondus, devenus les jumeaux (voir le Labo)
 - [x] v0.3.1 : audio VOICEVOX (四国めたん)
 - [x] v0.4.0 : interface en anglais, barre d'onglets
 - [x] v0.5.0 : Labo, mesure d'usage, erreur dorée, indice avant la réponse
@@ -52,6 +52,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Expédition survie, suite : l'histoire « la nuit de Kon dans la grotte » avec les mots du kit, variante Pokémon en kana, audio des mots du kit
 - [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
 - [x] Boucle IA de nuit pour les seuls apprenants choisis par un admin, en test (`night_plan`) : agent CNP Claude Haiku à 00:20, trois outils MCP servis par le backend (`/mcp`, même port que l'API), plan validé par apprenant et par jour, carte « Kon a préparé ta séance » sur l'accueil, cases à cocher et estimation de tokens dans le tableau de bord (`docs/superpowers/specs/2026-12-02-boucle-de-nuit-design.md`, `docs/runbooks/boucle-de-nuit.md`, décision 0006)
+- [x] Les jumeaux, en test (`twins`) : groupes de mots qui se ressemblent (écrits à la main, par kanji, par kana, et nés des confusions de l'apprenant), mis en contraste une fois chaque mot connu seul, puis 3 à 6 questions entrelacées ; une manche par jour au plus dans la séance, entraînement depuis Progrès (`#/jumeaux`), calendrier à part de FSRS (1, 3, 7, 14, 30 jours), tables `twin_groups` et `twin_rounds` (migration 0018) (`docs/superpowers/specs/2026-12-03-jumeaux-design.md`)
+- [ ] Les jumeaux, suite : deux renards ou deux masques de kitsune dessinés par `tools/art/`, mesure du taux de confusions avant et après les manches
 - [ ] Boucle de nuit, suite : activer l'IA du projet et créer l'agent dans le CMP (runbook), confirmer le client `azp` de l'agent, lire après deux semaines combien de plans sont suivis
 
 ## Tranche 2 : voix

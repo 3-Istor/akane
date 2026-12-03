@@ -399,3 +399,18 @@
   font-weight: 800;
   text-align: center;
 }
+
+.progress__twins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.progress__twins-none {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.progress__twins-all {
+  align-self: flex-start;
+}

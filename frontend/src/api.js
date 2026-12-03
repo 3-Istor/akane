@@ -294,3 +294,12 @@ export function getKanji(char, now = Date.now()) {
   return promise
 }
 export const clearKanjiCache = () => kanjiCache.clear()
+
+// Les jumeaux (Labo switch `twins`). -> {round: {key, origin, yours, hook, words, questions} | null}
+export const getTwinsToday = () => request('GET', '/twins/today')
+// -> {groups: [{key, origin, yours, words: [{slug, jp, reading, meaning}], step, due, due_now}], waiting} (403: off)
+export const getTwins = () => request('GET', '/twins')
+// A practice round on a ready group (404 unknown, 409 not ready yet, 403 off)
+export const getTwinGroup = (key) => request('GET', `/twins/${encodeURIComponent(key)}`)
+// {key, source: 'session'|'practice', answers: [{kind, target, chosen}]} -> {correct, total, step, interval_days, due}
+export const postTwinRound = (key, source, answers) => request('POST', '/twins/rounds', { key, source, answers })

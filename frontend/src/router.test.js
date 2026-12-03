@@ -67,3 +67,10 @@ describe('kanji routes', () => {
     expect(parsePath(`#/kanji/${encodeURIComponent('晴')}?from=progress`)).toEqual({ name: 'kanji', params: { char: '晴' } })
   })
 })
+
+describe('twins routes', () => {
+  it('opens the list and one group, its "+" escaped', () => {
+    expect(parsePath('#/jumeaux')).toEqual({ name: 'twins', params: {} })
+    expect(parsePath('#/jumeaux/asagohan%2Bbangohan')).toEqual({ name: 'twin', params: { key: 'asagohan+bangohan' } })
+  })
+})

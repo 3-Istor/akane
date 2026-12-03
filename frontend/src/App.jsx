@@ -23,6 +23,7 @@ import Session from './screens/Session.jsx'
 import Stories from './screens/Stories.jsx'
 import Story from './screens/Story.jsx'
 import Survival from './screens/Survival.jsx'
+import Twins from './screens/Twins.jsx'
 import Vigil from './screens/Vigil.jsx'
 import Village from './screens/Village.jsx'
 import Villager from './screens/Villager.jsx'
@@ -63,6 +64,8 @@ function Screen({ name, params }) {
   if (name === 'kanji') return <Kanji key={params.char} char={params.char} />
   if (name === 'vigil') return <Vigil />
   if (name === 'survival') return <Survival />
+  if (name === 'twins') return <Twins />
+  if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
   return <NotFound />
 }
 
