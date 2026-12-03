@@ -14,6 +14,7 @@ EventName = Literal[
     "writing_open", "writing_done",
     "twins_open", "twins_round",
     "scene_rate", "scene_claude",
+    "suggestion_shown", "suggestion_click", "suggestion_dismiss",
 ]
 # The test switches and their defaults.
 FLAGS = {

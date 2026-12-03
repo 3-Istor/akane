@@ -70,8 +70,11 @@ def _summary(db: Session, scene: content.Scene, rows: list[ScenePractice], lang:
     }
 
 
-def _suggestion(db: Session, user: User, rows: list[ScenePractice], now: datetime, lang: str) -> dict | None:
-    """A scene whose story was read in the last 7 days, and not practised since that reading."""
+def suggestion(db: Session, user: User, rows: list[ScenePractice], now: datetime, lang: str,
+               since: datetime | None = None) -> dict | None:
+    """A scene whose story was read since `since` (default: the last 7 days), and not practised since that reading."""
+    if since is None:
+        since = now - timedelta(days=SUGGEST_DAYS)
     by_story: dict[str, content.Scene] = {}
     for scene in content.content().scenes:
         for s in scene.stories:
@@ -79,7 +82,7 @@ def _suggestion(db: Session, user: User, rows: list[ScenePractice], now: datetim
     reads = db.execute(
         select(Story.slug, Story.title_fr, Story.title_en, StoryRead.finished_at)
         .join(StoryRead, StoryRead.story_id == Story.id)
-        .where(StoryRead.user_id == user.id, StoryRead.finished_at >= now - timedelta(days=SUGGEST_DAYS))
+        .where(StoryRead.user_id == user.id, StoryRead.finished_at >= since)
         .order_by(StoryRead.finished_at.desc())
     ).all()
     last = {}
@@ -103,7 +106,7 @@ def overview(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
     return {
         "on": is_on(user),
         "scenes": [_summary(db, s, rows, lang) for s in content.content().scenes],
-        "suggestion": _suggestion(db, user, rows, now, lang) if is_on(user) else None,
+        "suggestion": suggestion(db, user, rows, now, lang) if is_on(user) else None,
     }
 
 
