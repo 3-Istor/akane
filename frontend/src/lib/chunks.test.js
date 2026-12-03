@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import appSource from '../App.jsx?raw'
+import { ROUTE_SCREENS } from '../App.jsx'
+import { ROUTE_NAMES } from '../router.js'
 import { reloadOnce, reloadingLoader, screen } from './chunks.js'
 
 function memory() {
@@ -88,5 +91,17 @@ describe('screen', () => {
     await Screen.preload()
     await Screen.preload()
     expect(load).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('App screens', () => {
+  it('gives every route but home a screen in its own chunk', () => {
+    const missing = ROUTE_NAMES.filter((name) => name !== 'home' && typeof ROUTE_SCREENS[name]?.preload !== 'function')
+    expect(missing).toEqual([])
+  })
+
+  it('imports no screen statically but Home', () => {
+    const statics = [...appSource.matchAll(/^import\s+[^\n]*from\s+'\.\/screens\/([^']+)'/gm)].map((m) => m[1])
+    expect(statics).toEqual(['Home.jsx'])
   })
 })

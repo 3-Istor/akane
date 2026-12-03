@@ -38,7 +38,7 @@ const Villager = screen(() => import('./screens/Villager.jsx'))
 const Writing = screen(() => import('./screens/Writing.jsx'))
 
 // The screen of each route name (Home is in the main chunk).
-const ROUTE_SCREENS = {
+export const ROUTE_SCREENS = {
   session: Session,
   placement: Placement,
   stories: Stories,

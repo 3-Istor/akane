@@ -11,11 +11,18 @@ import { enableWebFonts } from './lib/webfonts.js'
 enableWebFonts()
 
 // An English learner's dictionary and the chunk of the screen the page opens on come first, fetched together, so
-// the first screen is drawn at once and not in French. Neither ever rejects.
-Promise.all([loadDictionary(), preloadRoute()]).then(() => {
+// the first screen is drawn at once and not in French. Neither ever rejects; on a stalled network the app is drawn
+// after 4 s anyway (French text and the screen's quiet fallback until they arrive), never a blank page for good.
+const FIRST_RENDER_WAIT_MS = 4000
+let rendered = false
+function render() {
+  if (rendered) return
+  rendered = true
   ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
       <App />
     </React.StrictMode>,
   )
-})
+}
+Promise.all([loadDictionary(), preloadRoute()]).then(render)
+window.setTimeout(render, FIRST_RENDER_WAIT_MS)

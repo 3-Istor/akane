@@ -31,6 +31,9 @@ const ROUTES = [
   { name: 'scene', pattern: /^\/scenes\/([^/]+)$/, keys: ['slug'] },
 ]
 
+// Every route's name, for tests (App.jsx maps each one but home to a screen in its own chunk).
+export const ROUTE_NAMES = ROUTES.map((route) => route.name)
+
 const notFound = () => ({ name: 'notFound', params: {} })
 
 // '#/story/matin/?x=1' -> '/story/matin': no '#', no query, no trailing slash.
