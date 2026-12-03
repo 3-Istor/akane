@@ -264,3 +264,20 @@ def test_digest_part_is_numbers_and_ids(db, world):
     assert part["cal"]["sure"] == [1, 0.0]
     text = json.dumps(part, ensure_ascii=False)
     assert "ignore" not in text and "女" not in text
+
+
+def test_a_theme_is_not_advised_again_when_its_fine_family_is(client, db, world):
+    sign_in(client, db, "u1")
+    advice = client.get("/api/bilan").json()["advice"]
+    named = [a["id"] for a in advice if a["code"] == "family"]
+    assert "days" in named and "time" not in named  # the days live in the "time" theme
+
+
+def test_night_digest_carries_the_bilan_part(db, world):
+    from app.services import night
+
+    brian = world["brian"]
+    brian.ai_plan = True
+    db.commit()
+    d = night.digest(db, brian.id, NOW)
+    assert d["bilan"]["weak"][0]["f"] == "days"
