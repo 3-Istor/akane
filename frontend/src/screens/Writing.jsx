@@ -304,7 +304,7 @@ function Dictation() {
           </section>
         </Exercise>
       )}
-      <p className="story__credit writing-voice">
+      <p className="writing-voice">
         {t('common.voice')} VOICEVOX:<span lang="ja">四国めたん</span>
       </p>
       <WritingCredits />
@@ -364,9 +364,7 @@ function Sentence() {
           <p className="writing-prompt__step" id="look-title">
             {t('writing.copy.look')}
           </p>
-          <p className="writing-look__text">
-            <Kana segments={segments} showFurigana />
-          </p>
+          <Kana segments={segments} showFurigana className="writing-look__text" />
           {sentence.fr && <p className="muted">{sentence.fr}</p>}
           <p className="muted">{t('writing.copy.how')}</p>
           <Button variant="primary" block onClick={() => setLooking(false)}>

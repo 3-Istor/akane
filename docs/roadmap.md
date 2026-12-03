@@ -82,6 +82,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Mnémonique écrite par Brian pour chaque kanji (recherche 6, idée 4)
 - [x] Tracé au doigt ou au stylet avec contrôle du sens et de la forme de chaque trait, ordre des traits animé, KanjiVG (idée 5)
 - [ ] Mesurer les devinettes de lecture (`kanji_guess`) après quelques semaines
+- [x] Écrire pour de vrai, en test au Labo (`#/ecrire`, interrupteur `writing`) : mots et phrases courtes des histoires écrits librement au stylet ou au doigt, reconnaissance KanjiCanvas caractère par caractère (ordre des traits libre), dictée, copier puis rappeler, écrire depuis le français, « Les kanji que je rate » (`docs/superpowers/specs/2026-12-03-ecrire-design.md`)
+- [ ] Mesurer `writing_done` après quelques semaines ; des modèles pour les petits kana et ー si les sosies gênent
 
 ## Tranche 6 : univers
 

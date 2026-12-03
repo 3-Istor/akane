@@ -102,6 +102,21 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
+Écrire pour de vrai (`#/ecrire`, `#/ecrire/dictee?kanji=`, `#/ecrire/phrase?story=&mode=copy|french`, from Progress, the
+kanji screens and a story's end; switch `writing`, on by default; design `docs/superpowers/specs/2026-12-03-ecrire-design.md`)
+lets the learner write words and short sentences freely, pen, finger or mouse, in a row of genkō yōshi squares
+(`frontend/src/components/writing/WritingPad.jsx`, logic in `frontend/src/lib/writing.js`; palm rejection as the tracing pad).
+Each square is read on the device after a pause by KanjiCanvas (MIT with a backlink clause, any stroke order), vendored in
+`frontend/src/vendor/kanjicanvas/` (`recognize.js`, `patterns.json` built by `tools/writing/vendor_kanjicanvas.py`, loaded
+in their own chunks only on writing screens); right when the expected character is in its first 5 (kanji) or 3 (kana)
+candidates, small kana and lookalikes folded; its credit must stay visible. Exercises: word dictation (audio and meaning),
+copy then recall and write from French (sentences of 12 characters or fewer from read stories, lines paired with the
+translation); kana are accepted for a word whose kanji are not in the reviews yet; a keyboard fallback is never counted.
+`GET /api/writing/sentences?story=`, `GET /api/writing/words?kanji=`, `POST /api/writing/attempts` (verdicts per character,
+40 at most), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
+when the switch is off; private table `writing_chars`, migration `0019` (chained on `0016` for now: rechain onto main's
+last migration when merging). Events `writing_open`, `writing_done`.
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 

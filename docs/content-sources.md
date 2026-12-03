@@ -26,6 +26,19 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
   SVG inchangés), la structure (composants de premier niveau) et l'élément phonétique (`kvg:phon`), dans
   `backend/content/kanji/kanji.json`. Ce fichier est une adaptation : il reste sous CC BY-SA 3.0.
 - Attribution visible dans l'appli : sous chaque page de kanji, dans la liste `#/kanji` et dans la démo du Labo.
+- Tests seulement : `frontend/src/lib/writing.samples.json` garde les tracés KanjiVG de 21 caractères (kanji et kana)
+  pour simuler une écriture à la main dans les tests de la reconnaissance ; il n'est pas servi à l'appli.
+
+## KanjiCanvas
+
+- Reconnaissance de l'écriture manuscrite pour Écrire pour de vrai, Dominik Klein et Seth Clydesdale, licence MIT
+  avec une clause : la notice de copyright doit inclure un lien vers http://github.com/asdfjkl/kanjicanvas
+  (`frontend/src/vendor/kanjicanvas/LICENSE.TXT`, copie exacte, commit `a9214105`).
+- Usage : `recognize.js` porte en module ES les fonctions de reconnaissance de `kanji-canvas.js` (même algorithme) ;
+  `patterns.json` est construit par `tools/writing/vendor_kanjicanvas.py` à partir des 2 213 modèles de kanji du dépôt
+  (arrondis au dixième) et des 144 kana dessinés dans jTegaki (`hiragana/`, `katakana/`), convertis avec la
+  normalisation de la reconnaissance. Les modèles ont été dessinés par l'auteur ; ils ne viennent pas de KanjiVG.
+- Attribution visible dans l'appli : sur chaque écran d'écriture (`#/ecrire`) et dans la démo du Labo.
 
 ## KANJIDIC2
 

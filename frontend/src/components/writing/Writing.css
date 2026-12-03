@@ -18,6 +18,8 @@
 
 .writing-voice {
   margin: 0;
+  font-size: 12px;
+  color: var(--on-indigo-muted);
 }
 
 /* Hub */
@@ -31,6 +33,8 @@
 }
 
 .writing-hub__entry {
+  flex-direction: row;
+  align-items: center;
   justify-content: flex-start;
   gap: var(--space-3);
   text-align: left;
@@ -154,6 +158,7 @@
 
 /* The pad */
 .writing-paper {
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -172,17 +177,10 @@
   align-items: flex-start;
 }
 
-.wpad__word {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
+/* Words flow like squares on genkō yōshi paper: one continuous row that wraps. */
+.wpad__word,
 .wpad__boxes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: contents;
 }
 
 .wbox {
@@ -283,20 +281,28 @@
 }
 
 .wpad__form {
-  min-height: 32px;
-  padding: 0 10px;
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--ink);
-  background: transparent;
+  color: var(--ink-muted);
+  background: var(--warm-white);
   border: 1.5px solid rgb(27 27 31 / 0.35);
-  border-radius: 999px;
+  border-radius: 10px;
 }
 
-.wpad__form[aria-pressed='true'] {
-  background: var(--ink);
+.wpad__form span {
+  padding: 3px 6px;
+  border-radius: 7px;
+}
+
+.wpad__form .wpad__form-on {
   color: var(--warm-white);
+  background: var(--ink);
 }
 
 /* The expected characters show under the boxes once checked: room for them. */
@@ -333,6 +339,7 @@
 }
 
 .writing-result {
+  color: var(--ink);
   padding: var(--space-3);
   border: 2px solid var(--outline);
   border-radius: 12px;

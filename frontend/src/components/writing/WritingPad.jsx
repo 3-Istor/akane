@@ -134,6 +134,7 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
   const inkRef = useRef(ink)
   inkRef.current = ink
   const [size, setSize] = useState(76)
+  const count = boxes.filter((b) => b.write).length
   const wrapRef = useRef(null)
 
   // The box size follows the pad's width: 4 a row on a phone (6 with big boxes off on an iPad), bigger on demand.
@@ -142,14 +143,16 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
     if (!el) return undefined
     const fit = () => {
       const width = el.clientWidth || 320
-      const perRow = big ? (width > 600 ? 4 : 2) : width > 600 ? 6 : 4
-      setSize(Math.max(64, Math.min(big ? 200 : 120, Math.floor((width - (perRow - 1) * 8) / perRow))))
+      // A short word gets big squares; a sentence 4 a row on a phone, 5 on an iPad (2 and 3 when bigger).
+      const most = big ? (width > 420 ? 3 : 2) : width > 420 ? 5 : 4
+      const perRow = Math.min(most, Math.max(2, count))
+      setSize(Math.max(64, Math.min(big ? 220 : 170, Math.floor((width - (perRow - 1) * 8) / perRow))))
     }
     fit()
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null
     observer?.observe(el)
     return () => observer?.disconnect()
-  }, [big])
+  }, [big, count])
 
   // Crisp canvases: as many pixels as the screen shows, redrawn when the size changes.
   useEffect(() => {
@@ -319,7 +322,9 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
   // Boxes grouped by word, so a word's kana switch sits under its own boxes.
   const groups = []
   boxes.forEach((b, i) => {
-    if (!groups.length || groups.at(-1).token !== b.token) groups.push({ token: b.token, items: [] })
+    // Punctuation stays with the word before it, so it never starts a line of its own.
+    const join = groups.length && (groups.at(-1).token === b.token || !b.write)
+    if (!join) groups.push({ token: b.token, items: [] })
     groups.at(-1).items.push(i)
   })
   const writable = boxes.filter((b) => b.write)
@@ -373,11 +378,16 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
                 <button
                   type="button"
                   className="wpad__form"
-                  aria-pressed={kana}
+                  style={{ '--wbox': `${size}px` }}
                   aria-label={t(kana ? 'writing.form.toKanji' : 'writing.form.toKana', { word: kana ? f.kana : f.kanji })}
                   onClick={() => onToggleForm(g.token)}
                 >
-                  <span lang="ja">{kana ? '漢字' : 'かな'}</span>
+                  <span lang="ja" className={kana ? '' : 'wpad__form-on'}>
+                    漢字
+                  </span>
+                  <span lang="ja" className={kana ? 'wpad__form-on' : ''}>
+                    かな
+                  </span>
                 </button>
               )}
             </div>
@@ -385,9 +395,9 @@ const WritingPad = forwardRef(function WritingPad({ tokens, forms, onToggleForm,
         })}
       </div>
       <p className="wpad__status" role="status">
-        {status}
+        {revealed ? '' : status}
       </p>
-      <div className="wpad__tools">
+      <div className="wpad__tools" hidden={revealed}>
         <button type="button" className="kanji-ctl" onClick={undo} disabled={!activeBox || !ink[activeBox.key]?.length}>
           {t('writing.undo')}
         </button>
