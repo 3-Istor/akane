@@ -52,7 +52,9 @@ Seules les affirmations lues dans la source sont gardées ici.
    les grappes sémantiques sont plus dures, les grappes thématiques (autour d'un même sujet) plus faciles.
    Nakata et Suzuki (2019, en ligne en 2018), 133 étudiants japonais : **pas de différence significative au post-test**
    entre mots liés et non liés, mais **plus d'erreurs d'interférence** pour les mots liés, surtout appris en bloc ;
-   l'espacement réduit ces erreurs, au post-test différé surtout. Source :
+   dans le corps de l'article, l'espacement réduit ces erreurs entre mots d'un même ensemble. Nuance du résumé :
+   contrairement à l'hypothèse des auteurs, l'espacement a plus profité aux scores des mots non liés qu'à ceux des
+   mots liés. Source (*Studies in Second Language Acquisition*, DOI 10.1017/S0272263118000219) :
    https://www.cambridge.org/core/product/F58BA8D70385603B9C42E408BFCB8A10 . Donc : les jours de la semaine
    (sept mots du même ensemble, tous en 〜曜日) sont un cas d'école d'interférence, et le remède mesuré est
    l'espacement, pas le bloc.
