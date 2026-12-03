@@ -16,7 +16,7 @@ Ces points ne se vérifient pas depuis le dépôt. Tant qu'ils ne sont pas confi
 
 | À vérifier | Où | Si ce n'est pas le cas |
 | --- | --- | --- |
-| Le client Keycloak de l'agent (`azp` de ses jetons) vaut `agent-akane-nuit` | page de l'agent `akane-nuit` | changer `MCP_WRITE_AZP` dans `deploy/values-backend.yaml` (pull request). Sinon `save_plan` répond « This client may not write plans ». |
+| Le client Keycloak de l'agent (`azp` de ses jetons) vaut `agent-akane-akane-nuit` (`agent-<projet>-<agent>`, vérifié le 2026-12-03) | page de l'agent `akane-nuit` | changer `MCP_WRITE_AZP` dans `deploy/values-backend.yaml` (pull request). Sinon `save_plan` répond « This client may not write plans ». |
 | La passerelle IA envoie un jeton du realm `3istor` avec le claim `project` = `akane` (chaîne ou liste) | doc de la passerelle, ou un appel au chat de test | sans ce claim, tout appel répond 403 « Wrong project » : signaler à l'équipe plateforme (ne pas retirer la vérification). |
 | La passerelle appelle `/mcp` sur le port 8000 du backend | onglet IA de l'appli `akane` (outils découverts : les trois `akane__*`) | si les outils n'apparaissent pas, voir les journaux (`/mcp` 404 : `MCP_ENABLED` n'est pas `true`). |
 | Le modèle d'agent `data-analyst` existe et accepte un outil d'écriture de l'appli (`akane__save_plan`) | liste des modèles d'agent | prendre `assistant` et corriger `template:`. |
@@ -27,7 +27,7 @@ Ces points ne se vérifient pas depuis le dépôt. Tant qu'ils ne sont pas confi
 1. **Activer l'IA sur le projet** `akane` : projet `akane` › onglet IA › activer. Modèles autorisés : cocher seulement `claude-sonnet-5-5`.
 2. **Budget** : budget quotidien du projet ou de l'agent à **200 000 tokens** (le plan en consomme 20 000 à 40 000 pour 5 apprenants ; la marge couvre les essais au chat de test).
 3. **Créer l'agent** `akane-nuit` (application de type agent, valeurs `deploy/values-akane-nuit.yaml`) et lui accorder ses droits : modèle `claude-sonnet-5-5`, outils `akane__list_learners`, `akane__get_learner_digest`, `akane__save_plan`, et **rien d'autre** (pas de recherche web, pas d'autre outil). Modèle d'agent `data-analyst` (pas de modèle « scheduled » : c'est le déclencheur qui planifie), isolation par défaut.
-4. **Le client de l'agent** : sur la page de l'agent, relever son client Keycloak (`azp` de ses jetons). S'il ne vaut pas `agent-akane-nuit`, changer `MCP_WRITE_AZP` dans `deploy/values-backend.yaml` (pull request). Tant qu'il ne correspond pas, `save_plan` refuse tout : rien n'est écrit, rien ne casse.
+4. **Le client de l'agent** : sur la page de l'agent, relever son client Keycloak (`azp` de ses jetons). S'il ne vaut pas `agent-akane-akane-nuit` (la valeur en prod), changer `MCP_WRITE_AZP` dans `deploy/values-backend.yaml` (pull request). Tant qu'il ne correspond pas, `save_plan` refuse tout : rien n'est écrit, rien ne casse.
 5. **Cocher les apprenants** : dans l'appli, Labo › tableau de bord (admins) › « Séances préparées la nuit », interrupteur par apprenant. Personne n'est coché par défaut.
 
 ## Tester dans le chat de test de l'agent
