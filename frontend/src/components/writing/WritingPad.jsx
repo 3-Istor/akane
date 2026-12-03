@@ -255,6 +255,10 @@ const WritingPad = forwardRef(function WritingPad(
       })
       return { boxes, results: out }
     },
+    // The verdicts so far, without reading the boxes still waiting (nothing shown, nothing heard).
+    verdicts() {
+      return { boxes, results: boxes.map((b) => results[b.key] ?? null) }
+    },
     reset() {
       clearTimeout(timer.current)
       pending.current = null

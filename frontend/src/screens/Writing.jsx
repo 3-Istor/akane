@@ -24,6 +24,7 @@ import {
   planSteps,
   ratingCap,
   readInput,
+  recallChars,
   recordsMisses,
   saveInput,
   suggestedRating,
@@ -227,7 +228,8 @@ function Exercise({ target, exercise, input, onInput, onNext, children }) {
 
   const check = () => {
     const { boxes, results } = pad.current.check()
-    const chars = attemptChars(boxes, results)
+    // From memory, a square left empty is a miss too (the learner did not know it); a trace counts only what was read.
+    const chars = kind === 'recall' ? recallChars(boxes, results) : attemptChars(boxes, results)
     const ok = chars.filter((c) => c.ok).length
     const missedKanji = [...new Set(chars.filter((c) => !c.ok && isKanji(c.char)).map((c) => c.char))]
     // Kanji the recogniser has no pattern for (碗, 鎧, 兜, 輿): never counted, compared by eye with the tracing pad.
@@ -242,8 +244,9 @@ function Exercise({ target, exercise, input, onInput, onNext, children }) {
         shadow: shadow, ms: Date.now() - startedAt.current,
       },
     })
-    // Only a step from memory without the shadow says what is known: "Les kanji que je rate" counts those.
-    if (chars.length && recordsMisses(kind, shadowNow)) postWritingAttempt(exercise, chars).catch((e) => setBanner(errorMessage(e)))
+    // Only a step from memory without the shadow says what is known: "Les kanji que je rate" counts those (with the
+    // shadow, they were recorded when it was shown).
+    if (chars.length && recordsMisses(kind, shadowNow)) record(chars)
   }
 
   const checkTyped = (value = typed) => {
@@ -272,7 +275,16 @@ function Exercise({ target, exercise, input, onInput, onNext, children }) {
     setStep((n) => n + 1)
   }
 
+  const record = (chars) => postWritingAttempt(exercise, chars).catch((e) => setBanner(errorMessage(e)))
+
+  // Showing the shadow while writing from memory gives up on the squares not yet right: they are recorded as missed
+  // now (the check that follows records nothing more).
   const showShadow = () => {
+    if (kind === 'recall' && !shadowNow && pad.current) {
+      const { boxes, results } = pad.current.verdicts()
+      const chars = recallChars(boxes, results)
+      if (chars.length) record(chars)
+    }
     sfx('flip')
     setShadowNow(true)
     setShadowUsed(true)

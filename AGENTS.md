@@ -121,8 +121,8 @@ copy then recall and write from French (sentences of 12 characters or fewer from
 translation); kana are accepted for a word whose kanji are not in the reviews yet; a keyboard fallback is never counted.
 `GET /api/writing/sentences?story=` (due, new, then the others), `GET /api/writing/words?kanji=` (without `kanji`: due
 words, then at most 3 new ones; each item with `key`, `stage`, `intervals`), `POST /api/writing/reviews` (`{key, rating,
-shadow}`), `POST /api/writing/attempts` (verdicts per character, 40 at most, sent only for steps from memory without the
-shadow), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
+shadow}`), `POST /api/writing/attempts` (verdicts per character, 40 at most, sent only for steps from memory: a square left
+empty counts as missed, and showing the shadow records the squares not yet right as missed), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
 when the switch is off; private tables `writing_chars` (migration `0019`, chained on `0018`) and `writing_cards`. Events `writing_open`, `writing_done`.
 
 Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast

@@ -6,6 +6,7 @@ import {
   planSteps,
   ratingCap,
   readInput,
+  recallChars,
   recordsMisses,
   saveInput,
   SHADOW_CAP,
@@ -65,6 +66,26 @@ describe('the malus of the shadow', () => {
     expect(recordsMisses('recall', false)).toBe(true)
     expect(recordsMisses('recall', true)).toBe(false)
     expect(recordsMisses('trace', false)).toBe(false)
+  })
+
+  // Prod: writing "done" three times, no missed kanji recorded. A square left empty, or not yet right when the shadow
+  // is shown, is a miss from memory; only the squares Akane cannot read stay out.
+  it('counts an empty square and a square once red as missed, from memory', () => {
+    const boxes = [
+      { char: '夜', write: true },
+      { char: 'ご', write: true },
+      { char: '飯', write: true },
+      { char: '碗', write: true },
+      { char: '。', write: false },
+    ]
+    const results = [{ status: 'ok' }, null, { status: 'ok', missed: true }, { status: 'unknown', guess: '石' }, null]
+    expect(recallChars(boxes, results)).toEqual([
+      { char: '夜', ok: true },
+      { char: 'ご', ok: false },
+      { char: '飯', ok: false },
+    ])
+    // Nothing written at all when the shadow is shown: every square is missed, even one Akane could not have read.
+    expect(recallChars(boxes, boxes.map(() => null)).filter((c) => !c.ok).map((c) => c.char)).toEqual(['夜', 'ご', '飯', '碗'])
   })
 })
 

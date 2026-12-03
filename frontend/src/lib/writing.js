@@ -284,3 +284,18 @@ export function suggestedRating(chars, cap = 4) {
 
 // Which steps feed "Les kanji que je rate": only steps from memory without the shadow (a trace is a copy).
 export const recordsMisses = (step, shadowShown) => step === 'recall' && !shadowShown
+
+// What a step from memory sends to "Les kanji que je rate": like attemptChars, but a square left empty is a miss
+// (the learner did not know it), and so is any square not yet right when the shadow is shown (revealing the answer
+// is giving up on it). A square written that the recogniser has no pattern for stays out (compared by eye); left
+// empty, it is missed all the same.
+export function recallChars(boxes, results) {
+  const out = []
+  boxes.forEach((box, i) => {
+    if (!box.write) return
+    const r = results[i]
+    if (r?.status === 'unknown') return
+    out.push({ char: box.char, ok: r?.status === 'ok' && !r.missed })
+  })
+  return out
+}
