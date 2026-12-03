@@ -125,7 +125,9 @@ def list_learners(ctx: Context) -> str:
 @server.tool(annotations=_READ, structured_output=False)
 def get_learner_digest(user_id: int, ctx: Context) -> str:
     """Aggregated stats of one chosen learner over 14 days: retention, due load, confusions, weak dojo contrasts,
-    JLPT, stories, words close to retained, new word candidates, usage, last plan and whether it was followed.
+    JLPT, stories, words close to retained, new word candidates, usage, last plan and whether it was followed;
+    `bilan`: weak word families, leech ids, looked up but not retained [id, n], kanji_gap (sound known, kanji not
+    yet), cal sure/guess [n, ok], ms median time of right answers by card kind.
     Keys: r reading, k card kind (m meaning, r reading), s stability in days, n count, ok success rate."""
     _tool_caller(ctx)
     with open_db() as db:
