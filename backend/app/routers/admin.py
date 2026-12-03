@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session
@@ -6,10 +6,10 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.schemas.events import RETENTION_DAYS, UsageOut
-from app.schemas.night import AdminNightIn, AdminNightOut, AdminNightUser
+from app.schemas.night import AdminNightIn, AdminNightOut, AdminNightUser, NightEvalOut, NightTracesOut
 from app.security import current_user
 from app.services import events as service
-from app.services import night
+from app.services import days, night, night_traces
 from app.services import users as users_service
 from app.services.clock import get_now
 
@@ -38,6 +38,35 @@ def _admin(user: User = Depends(current_user)) -> User:
 def get_night(_: User = Depends(_admin), db: Session = Depends(get_db), now: datetime = Depends(get_now)):
     """La boucle de nuit: who is chosen, who opted out, and the estimated tokens of the stored runs."""
     return night.admin_overview(db, now)
+
+
+def _since(since: date | None, now: datetime) -> date | None:
+    """Traces are kept 90 days: an older `since` is refused rather than silently cut."""
+    if since is not None and since < days.today(now) - timedelta(days=night_traces.RETENTION_DAYS):
+        raise HTTPException(status_code=422, detail=f"since is at most {night_traces.RETENTION_DAYS} days ago")
+    return since
+
+
+@router.get("/night/eval", response_model=NightEvalOut)
+def get_night_eval(
+    since: date | None = Query(None, description="First plan day (default: 28 days ago, at most 90)"),
+    _: User = Depends(_admin),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """La boucle de nuit, evaluation: the outcome of past plans by version of the agent's instructions."""
+    return night_traces.evaluation(db, now, _since(since, now))
+
+
+@router.get("/night/traces", response_model=NightTracesOut)
+def get_night_traces(
+    since: date | None = Query(None, description="First day (default: 7 days ago, at most 90)"),
+    _: User = Depends(_admin),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """La boucle de nuit, traces for an offline review: digest served, plan saved, version, model and outcome."""
+    return night_traces.export(db, now, _since(since, now))
 
 
 @router.put("/night/{user_id}", response_model=AdminNightUser)
