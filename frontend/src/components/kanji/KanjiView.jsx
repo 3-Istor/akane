@@ -208,13 +208,14 @@ function Family({ family, current, onOpen }) {
   )
 }
 
-// "Écouter les mots": the kanji's words that have their audio, one after the other (a bare reading has none).
-// A second tap stops them.
+// "Écouter les mots": the kanji's first words that have their audio (8 at most, the learner's own first), one after
+// the other (a bare reading has no audio). A second tap stops them.
+const LISTEN_ALL = 8
 function ListenAll({ words }) {
   const t = useT()
   const index = useWordIndex()
   const state = useAudioState()
-  const urls = words.filter((w) => index?.has(w.slug)).map((w) => wordUrl(w.slug))
+  const urls = words.filter((w) => index?.has(w.slug)).slice(0, LISTEN_ALL).map((w) => wordUrl(w.slug))
   if (urls.length === 0) return null
   const playing = state.status === 'playing' && urls.includes(state.url)
   return (

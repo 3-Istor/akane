@@ -209,7 +209,7 @@ def test_jlpt_retest_after_fourteen_days(client, db):
     db.commit()
     body = get(client)
     retest = next(s for s in body["items"] if s["id"] == "jlpt_retest")
-    assert retest["vars"] == {"days": 15}
+    assert retest["vars"] == {"n": 15}
     assert "jlpt_first" not in ids(body)
 
 

@@ -152,7 +152,7 @@ def _jlpt(db, user, now, lang, flags, ctx):
     since = now - finished[-1]
     if since < jlpt.RETEST_AFTER:
         return None
-    return _out("jlpt_retest", "useful", "jlpt", "#/jlpt", {"days": since.days})
+    return _out("jlpt_retest", "useful", "jlpt", "#/jlpt", {"n": since.days})
 
 
 RULES = (_vigil, _twins, _write, _scene, _kanji_missed, _dojo, _jlpt)

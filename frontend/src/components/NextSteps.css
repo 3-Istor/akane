@@ -136,6 +136,7 @@
   margin: 2px 0 var(--space-2);
   font-size: 16px;
   line-height: 1.45;
+  word-break: keep-all; /* 朝ご飯・昼ご飯 break at the dots, not inside a word */
   overflow-wrap: anywhere;
 }
 
