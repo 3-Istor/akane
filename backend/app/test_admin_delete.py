@@ -128,3 +128,36 @@ def test_delete_user_refusals(client, db):
     assert client.delete("/api/admin/users/1").status_code == 409  # never oneself
     assert client.delete("/api/admin/users/999").status_code == 404
     assert db.get(User, other.id) is not None
+
+
+def test_a_failed_delete_leaves_everything_in_place(client, db, monkeypatch):
+    """One transaction: when a statement fails halfway, nothing is deleted."""
+    from app.services import users as users_service
+
+    sign_in(client, db, "admin")
+    victim = sign_in(client, db, "dup")
+    item = Item(slug="ame", jp="雨", reading="あめ", meaning_fr="pluie", pos="nom", freq_rank=1)
+    story = Story(slug="s", title_jp="雨", title_fr="Pluie", theme="t", level=1, segments=[], translation_fr="",
+                  word_slugs=[], sort_order=1)
+    db.add_all([item, story])
+    db.commit()
+    own_everything(db, victim.id, 1, item, story)
+    victim_id = victim.id
+    before = {t.name: db.scalar(select(func.count()).select_from(t).where(c == victim_id)) for t, c in user_columns()}
+
+    real_execute, calls = db.execute, []
+
+    def failing(statement, *args, **kwargs):
+        calls.append(statement)
+        if len(calls) == 8:
+            raise RuntimeError("the database went away")
+        return real_execute(statement, *args, **kwargs)
+
+    monkeypatch.setattr(db, "execute", failing)
+    with pytest.raises(RuntimeError):
+        users_service.delete_user(db, victim_id)
+    monkeypatch.undo()
+    db.expire_all()
+    assert db.get(User, victim_id) is not None
+    after = {t.name: db.scalar(select(func.count()).select_from(t).where(c == victim_id)) for t, c in user_columns()}
+    assert after == before and sum(after.values()) > 20
