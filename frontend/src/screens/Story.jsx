@@ -17,7 +17,7 @@ import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
-import { firstLookup, glossTab, lookedUpWords, lookupBody, sentencePlayButtons, wordClick } from '../lib/reader.js'
+import { firstLookup, glossTab, lookedUpWords, lookupBody, sentencePlayButtons, glossSentence, wordClick } from '../lib/reader.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import './Story.css'
@@ -72,17 +72,45 @@ function usePaperGround() {
   }, [])
 }
 
-function Gloss({ gloss, popRef, onKanji }) {
+// The band of the page that the gloss must leave readable: the sentence of the word (viewport pixels).
+function sentenceBand(text, range) {
+  if (!text || !range) return null
+  let top = Infinity
+  let bottom = -Infinity
+  for (const node of text.querySelectorAll('[data-seg]')) {
+    const i = Number(node.dataset.seg)
+    if (i < range[0] || i > range[1]) continue
+    for (const rect of node.getClientRects()) {
+      if (!rect.height) continue
+      top = Math.min(top, rect.top)
+      bottom = Math.max(bottom, rect.bottom)
+    }
+  }
+  return Number.isFinite(top) ? { top, bottom } : null
+}
+
+// A word's full gloss, placed under (or above) its sentence so the line being read stays in sight.
+// It goes away as quickly as it came: its x, a tap on it (outside its buttons), a tap anywhere else,
+// the same word again, or Escape.
+function Gloss({ gloss, popRef, onKanji, onClose }) {
+  const t = useT()
   const { segment, place } = gloss
   const chars = onKanji ? kanjiIn(segment.t) : []
   return (
     <div
       ref={popRef}
       id={GLOSS_ID}
-      role={chars.length ? 'group' : 'tooltip'}
+      role="group"
+      aria-label={segment.t}
       className={`gloss${place ? ' gloss--placed' : ''}${place?.above ? ' gloss--above' : ''}`}
       style={place ? { left: place.left, top: place.top } : undefined}
+      onClick={(event) => {
+        if (!event.target.closest?.('button')) onClose()
+      }}
     >
+      <button type="button" className="gloss__close" aria-label={t('story.glossClose')} onClick={onClose}>
+        <Icon name="close" size={16} strokeWidth={2.6} />
+      </button>
       <p lang="ja" className="gloss__jp">
         {segment.t}
       </p>
@@ -437,12 +465,14 @@ export default function Story({ slug }) {
   useLayoutEffect(() => {
     if (!gloss || gloss.place || !textRef.current || !popRef.current) return
     const pop = popRef.current.getBoundingClientRect()
+    const avoid = sentenceBand(textRef.current, glossSentence(gloss.index, sentences, story?.segments))
     const place = placePopover(gloss.anchor.getBoundingClientRect(), textRef.current.getBoundingClientRect(), pop.width, {
       flipBelow: window.innerHeight - 8,
       popHeight: pop.height,
+      avoid,
     })
     setGloss((current) => (current && current.index === gloss.index ? { ...current, place } : current))
-  }, [gloss])
+  }, [gloss, sentences, story])
 
   // Outside tap, Escape or a resize closes the gloss and hides a tapped word's furigana.
   const open = Boolean(gloss) || tapReading >= 0
@@ -708,7 +738,7 @@ export default function Story({ slug }) {
               showFurigana={furigana}
               revealed={revealed}
               speaking={speaking}
-              tagAll={Boolean(story.quiz?.length || mystery)}
+              tagAll={Boolean(story.quiz?.length || mystery || phase === 'reading')}
               fade={fade}
               marked={marked}
               hunt={phase === 'reading' ? hunt : undefined}
@@ -723,6 +753,11 @@ export default function Story({ slug }) {
                 gloss={gloss}
                 popRef={popRef}
                 onKanji={kanjiOn ? (char) => setKanji({ char, anchor: gloss.anchor }) : null}
+                onClose={() => {
+                  gloss.anchor?.focus({ preventScroll: true })
+                  setGloss(null)
+                  setTapReading(-1)
+                }}
               />
             )}
             {kanji && (

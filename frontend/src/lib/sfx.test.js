@@ -9,6 +9,8 @@ import {
   SOUNDS,
   soundEnabled,
   subscribeSound,
+  unlockAudio,
+  installUnlock,
 } from './sfx.js'
 import * as audio from './audio.js'
 
@@ -32,6 +34,7 @@ function fakeContext() {
   class Ctx {
     constructor() {
       made.created += 1
+      made.instance = this
       this.state = 'suspended'
       this.currentTime = 0
       this.sampleRate = 8000
@@ -229,5 +232,54 @@ describe('sfx', () => {
     }
     vi.stubGlobal('AudioContext', Broken)
     expect(sfx('done')).toBe(false)
+  })
+})
+
+describe('audio unlock on the first gesture (iOS)', () => {
+  // The page's document in the app; a plain EventTarget here (the tests run without a DOM).
+  const document = new EventTarget()
+  installUnlock(document)
+
+  it('wakes one shared context on the first tap and plays a silent sample, then a later sound needs no tap', () => {
+    const { Ctx, made } = fakeContext()
+    vi.stubGlobal('AudioContext', Ctx)
+    document.dispatchEvent(new Event('pointerdown'))
+    expect(made.created).toBe(1)
+    expect(made.resumed).toBe(1)
+    expect(made.sources).toBe(1) // the silent sample
+    // A sound after an answer checked by the server (no gesture) uses the same context.
+    expect(sfx('ok')).toBe(true)
+    document.dispatchEvent(new Event('keydown'))
+    expect(made.created).toBe(1)
+  })
+
+  it('wakes the context again after iOS interrupted it', () => {
+    const { Ctx, made } = fakeContext()
+    vi.stubGlobal('AudioContext', Ctx)
+    expect(unlockAudio()).toBe(true)
+    expect(sfx('tap')).toBe(true)
+    const before = made.resumed
+    // iOS puts it in 'interrupted' after a call or a trip to the background.
+    made.instance.state = 'interrupted'
+    document.dispatchEvent(new Event('pointerdown'))
+    expect(made.resumed).toBe(before + 1)
+    expect(made.instance.state).toBe('running')
+    expect(made.created).toBe(1)
+  })
+
+  it('builds nothing while sounds are off', () => {
+    const { Ctx, made } = fakeContext()
+    vi.stubGlobal('AudioContext', Ctx)
+    setSoundEnabled(false)
+    document.dispatchEvent(new Event('touchend'))
+    expect(unlockAudio()).toBe(false)
+    expect(made.created).toBe(0)
+  })
+
+  it('never throws without the Web Audio API', () => {
+    vi.stubGlobal('AudioContext', undefined)
+    vi.stubGlobal('webkitAudioContext', undefined)
+    expect(() => document.dispatchEvent(new Event('pointerdown'))).not.toThrow()
+    expect(unlockAudio()).toBe(false)
   })
 })

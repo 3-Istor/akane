@@ -257,6 +257,7 @@ export default {
   'story.hintTouch': "Touche un mot pour voir sa lecture et son sens.",
   'story.noWords': "Tu n'as cherché aucun mot : rien à ajouter.",
   'story.lookedUp': 'Les mots que tu as cherchés',
+  'story.glossClose': 'Fermer la définition',
   'story.listen': "Écouter l'histoire",
   'story.listenGroup': "Écoute de l'histoire",
   'story.resumeLabel': "Reprendre l'écoute",

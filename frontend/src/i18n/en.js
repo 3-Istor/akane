@@ -256,6 +256,7 @@ export default {
   'story.hintTouch': "Tap a word to see its reading and meaning.",
   'story.noWords': "You didn't look up any words, so there's nothing to add.",
   'story.lookedUp': 'The words you looked up',
+  'story.glossClose': 'Close the definition',
   'story.listen': 'Listen to the story',
   'story.listenGroup': 'Story playback',
   'story.resumeLabel': 'Resume playback',

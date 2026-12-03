@@ -81,6 +81,25 @@ describe('placePopover', () => {
     expect(place.above).toBe(false)
     expect(place.top).toBe(90 - 100 + 6)
   })
+
+  it('opens under the whole sentence, not over its next line', () => {
+    const word = { left: 150, right: 190, top: 200, bottom: 230 }
+    const place = placePopover(word, container, 100, { flipBelow: 812, popHeight: 90, avoid: { top: 160, bottom: 300 } })
+    expect(place).toEqual({ left: 100, top: 300 - 100 + 6, above: false })
+  })
+
+  it('opens above the sentence when it does not fit under it', () => {
+    const word = { left: 150, right: 190, top: 600, bottom: 630 }
+    const place = placePopover(word, container, 100, { flipBelow: 812, popHeight: 90, avoid: { top: 560, bottom: 760 } })
+    expect(place.above).toBe(true)
+    expect(place.top).toBe(560 - 100 - 6 - 90)
+  })
+
+  it('falls back to the word when the sentence leaves no room on either side', () => {
+    const word = { left: 150, right: 190, top: 300, bottom: 330 }
+    const place = placePopover(word, container, 100, { flipBelow: 812, popHeight: 90, avoid: { top: 40, bottom: 780 } })
+    expect(place).toEqual({ left: 100, top: 330 - 100 + 6, above: false })
+  })
 })
 
 describe('lookupSummary', () => {

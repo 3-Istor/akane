@@ -11,6 +11,7 @@ import {
   tapOutside,
   wordClick,
 } from './reader.js'
+import { glossSentence } from './reader.js'
 
 vi.mock('./audio.js', async (original) => {
   const real = await original()
@@ -175,5 +176,21 @@ describe('glossTab', () => {
   it('leaves Tab alone without buttons or outside the gloss', () => {
     expect(glossTab('anchor', 0, false)).toBe(null)
     expect(glossTab(null, 2, false)).toBe(null)
+  })
+})
+
+describe('glossSentence', () => {
+  const segments = [{ t: '私' }, { t: 'は' }, { t: '猫' }, { t: '。' }, { t: '犬' }, { t: 'も' }, { t: 'いる' }, { t: '！' }, { t: '\n' }, { t: '終' }]
+  it('uses the audio sentences when the story has some', () => {
+    expect(glossSentence(5, [[0, 3, '01'], [4, 8, '02']], segments)).toEqual([4, 8])
+  })
+  it('cuts at the punctuation without audio', () => {
+    expect(glossSentence(2, null, segments)).toEqual([0, 3])
+    expect(glossSentence(4, null, segments)).toEqual([4, 7])
+    expect(glossSentence(9, null, segments)).toEqual([9, 9])
+  })
+  it('is null outside the text', () => {
+    expect(glossSentence(-1, null, segments)).toBeNull()
+    expect(glossSentence(10, null, segments)).toBeNull()
   })
 })

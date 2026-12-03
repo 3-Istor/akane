@@ -165,6 +165,31 @@ body.paper-ground {
   visibility: hidden;
 }
 
+.gloss {
+  padding-right: 40px; /* room for its x */
+}
+
+/* The x: a 40 px target in the corner, so the gloss goes away in one tap. */
+.gloss__close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.gloss__close:focus-visible {
+  outline-offset: -3px;
+}
+
 .gloss--placed {
   visibility: visible;
   animation: gloss-in 120ms ease-out;

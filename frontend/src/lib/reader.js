@@ -1,3 +1,5 @@
+import { sentenceRange } from './lire.js'
+
 // Pure helpers for the story reader: word gestures, sentence play buttons, lookup dedupe, looked-up words.
 
 export const IDLE = Object.freeze({ reading: -1, gloss: -1 })
@@ -44,6 +46,19 @@ export function sentencePlayButtons(sentences, segments) {
     if (at >= start && at >= 0) out[at] = i
   })
   return out
+}
+
+// The segment range [start, end] of the sentence that holds segment `index`, for the gloss to leave in
+// sight: from the story's audio sentences when there are some, else cut at 。！？ and line breaks
+// (lib/lire.js sentenceRange). null for an index outside the text.
+export function glossSentence(index, sentences, segments) {
+  const list = segments ?? []
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return null
+  if (Array.isArray(sentences)) {
+    const found = sentences.find(([start, end]) => index >= start && index <= end)
+    if (found) return [found[0], Math.min(found[1], list.length - 1)]
+  }
+  return sentenceRange(list, index)
 }
 
 // Tap outside any word: everything hides.

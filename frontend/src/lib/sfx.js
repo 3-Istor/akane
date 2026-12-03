@@ -74,7 +74,7 @@ function context() {
       if (getSnapshot().status === 'playing') hush()
     })
   }
-  if (ctx.state === 'suspended') ctx.resume?.()?.catch?.(() => {})
+  if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume?.()?.catch?.(() => {})
   return ctx
 }
 
@@ -88,6 +88,36 @@ function hush() {
     }
   }
   hushed = []
+}
+
+// iOS (and Chrome's autoplay rule) only let Web Audio start inside a user gesture, and a sound may come
+// after an answer was checked by the server, outside the tap. So the first tap, click or key of a visit
+// wakes the one shared context and plays one silent sample in it (what iOS needs), and any later gesture
+// wakes it again after iOS suspended or interrupted it (a call, the app in the background).
+// Nothing happens while sounds are off: no context is made for a learner who never hears them.
+const UNLOCK_EVENTS = ['pointerdown', 'touchend', 'keydown']
+const unlockTargets = new WeakSet()
+
+export function unlockAudio() {
+  if (!enabled) return false
+  if (ctx && ctx.state === 'running') return true
+  try {
+    const c = context()
+    if (!c) return false
+    const src = c.createBufferSource()
+    src.buffer = c.createBuffer(1, 1, c.sampleRate || 22050)
+    src.connect(c.destination)
+    src.start(0)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function installUnlock(target = globalThis.document) {
+  if (!target?.addEventListener || unlockTargets.has(target)) return
+  unlockTargets.add(target)
+  UNLOCK_EVENTS.forEach((type) => target.addEventListener(type, unlockAudio, { capture: true, passive: true }))
 }
 
 // For the tests: forget the context and read the stored setting again.
@@ -218,6 +248,8 @@ export function sfx(name, { gesture = true } = {}) {
     return false
   }
 }
+
+installUnlock()
 
 // Right or wrong, for an exercise's answer.
 export const sfxVerdict = (right) => sfx(right ? 'ok' : 'ko')

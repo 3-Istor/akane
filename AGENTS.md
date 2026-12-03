@@ -111,11 +111,13 @@ marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/
 new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
 no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
 end, `seal` when a seal falls), peaking at about -18 dBFS, skipped while the Japanese audio of `lib/audio.js` plays (and
-hushed when it starts), the AudioContext built on the first tap. A profile setting, not a Labo flag: column
+hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
+interruption. A profile setting, not a Labo flag: column
 `users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and
 `PATCH /api/me/settings`, cached on the device (`akane.sfx`); the switch is in the profile ("Sons") and a bell
 (`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
-on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, and never touches
+on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, under its sentence
+(above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
 the audio (`wordClick` in `frontend/src/lib/reader.js`); each sentence has a small ▶ ("Écouter la phrase n") to hear
 just that sentence (while the whole story plays, it goes on from there), placed by `sentencePlayButtons`.
 
