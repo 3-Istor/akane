@@ -5,11 +5,22 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select
 
-from app.models import Card, Item, Story, StoryRead, User, WritingChar
+from app.models import Card, Item, Story, StoryRead, User, WritingCard, WritingChar
 from app.services import srs
 from app.services import writing as service
 
 NOW = datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc)
+CLOCK = {"now": NOW}
+
+
+@pytest.fixture(autouse=True)
+def fixed_now():
+    from app.main import app
+    from app.services.clock import get_now
+
+    CLOCK["now"] = NOW
+    app.dependency_overrides[get_now] = lambda: CLOCK["now"]
+    yield
 
 SEGMENTS = [
     {"t": "金曜日", "r": "きんようび", "g": "vendredi"}, {"t": "の"}, {"t": "夜", "r": "よる", "g": "soir"},
@@ -130,7 +141,11 @@ def test_words_to_dictate_are_the_learners_words(client, setup, db):
     words = client.get("/api/writing/words").json()["words"]
     assert {w["slug"] for w in words} == {"yoru", "ame", "neko"}
     yoru = next(w for w in words if w["slug"] == "yoru")
-    assert yoru == {"slug": "yoru", "jp": "夜", "reading": "よる", "meaning": "soir", "accept_kana": False}
+    intervals = yoru.pop("intervals")
+    assert yoru == {"slug": "yoru", "jp": "夜", "reading": "よる", "meaning": "soir", "accept_kana": False,
+                    "key": "w:yoru", "stage": "new"}
+    assert set(intervals) == {"1", "2", "3", "4"}
+    assert intervals["1"] <= intervals["3"] <= intervals["4"]
 
 
 def test_words_with_given_kanji_put_the_learners_words_first(client, setup, db):
@@ -220,3 +235,107 @@ def test_the_switch_and_its_events(client, setup, db):
         {"name": "writing_done", "feature": "writing", "props": {"exercise": "copy", "boxes": 6, "ok": 5, "via": "pen"}},
     ]})
     assert r.status_code in (200, 202, 204), r.text
+
+
+# ---------------------------------------------------------------- écrire, pas à pas: handwriting cards
+
+def rate(client, key, rating, shadow=False):
+    return client.post("/api/writing/reviews", json={"key": key, "rating": rating, "shadow": shadow})
+
+
+def test_a_new_word_learns_then_goes_into_review_and_away(client, setup, db):
+    add_card(db, setup["user"], setup["items"]["yoru"])
+    word = client.get("/api/writing/words").json()["words"][0]
+    assert (word["key"], word["stage"]) == ("w:yoru", "new")
+    r = rate(client, "w:yoru", 3)
+    assert r.status_code == 200, r.text
+    assert r.json()["stage"] == "learning" and r.json()["rating"] == 3
+    card = db.scalar(select(WritingCard).where(WritingCard.key == "w:yoru"))
+    assert card.reviews == 1 and card.shadows == 0
+    # Not due yet: it does not come back in the dictation, and nothing new is left.
+    assert client.get("/api/writing/words").json()["words"] == []
+    CLOCK["now"] = NOW + timedelta(hours=1)
+    word = client.get("/api/writing/words").json()["words"][0]
+    assert (word["key"], word["stage"]) == ("w:yoru", "learning")
+    assert rate(client, "w:yoru", 4).json()["stage"] == "review"
+    CLOCK["now"] = NOW + timedelta(hours=2)
+    assert client.get("/api/writing/words").json()["words"] == []
+    # Free practice on a kanji brings it anyway, with its stage.
+    words = client.get("/api/writing/words?kanji=夜").json()["words"]
+    assert [(w["slug"], w["stage"]) for w in words] == [("yoru", "review")]
+
+
+def test_due_words_come_first_then_at_most_three_new(client, setup, db):
+    for slug in ("yoru", "ame", "kinyoubi", "soto", "mainichi", "neko"):
+        add_card(db, setup["user"], setup["items"][slug])
+    assert len(client.get("/api/writing/words").json()["words"]) == 3
+    rate(client, "w:soto", 1)
+    CLOCK["now"] = NOW + timedelta(hours=1)
+    words = client.get("/api/writing/words").json()["words"]
+    assert words[0]["slug"] == "soto" and words[0]["stage"] == "learning"
+    assert [w["stage"] for w in words[1:]] == ["new", "new", "new"]
+
+
+def test_the_shadow_caps_the_rating(client, setup, db):
+    add_card(db, setup["user"], setup["items"]["yoru"])
+    # New or learning: at most Hard.
+    r = rate(client, "w:yoru", 4, shadow=True).json()
+    assert r["rating"] == 2 and r["stage"] == "learning"
+    for _ in range(3):
+        CLOCK["now"] += timedelta(days=1)
+        rate(client, "w:yoru", 3)
+    assert rate(client, "w:yoru", 3).json()["stage"] == "review"
+    # In review: Again only, and it comes back soon.
+    CLOCK["now"] += timedelta(days=30)
+    r = rate(client, "w:yoru", 3, shadow=True).json()
+    assert r["rating"] == 1 and r["stage"] == "learning"
+    due = datetime.fromisoformat(r["due"].replace("Z", "+00:00"))
+    assert due - CLOCK["now"] < timedelta(days=1)
+    card = db.scalar(select(WritingCard).where(WritingCard.key == "w:yoru"))
+    assert card.shadows == 2
+
+
+def test_sentence_cards_need_the_story_read(client, setup, db):
+    assert rate(client, "s:pluie:0", 3).status_code == 409
+    assert rate(client, "s:nope:0", 3).status_code == 404
+    read_story(db, setup["user"], setup["story"])
+    assert rate(client, "s:pluie:99", 3).status_code == 404
+    assert rate(client, "s:pluie:1", 3).status_code == 200
+    sentences = client.get("/api/writing/sentences").json()["sentences"]
+    stages = {s["key"]: s["stage"] for s in sentences}
+    assert stages == {"s:pluie:0": "new", "s:pluie:1": "learning", "s:pluie:2": "new"}
+    # Not due: after the new ones.
+    assert sentences[-1]["key"] == "s:pluie:1"
+    CLOCK["now"] = NOW + timedelta(hours=2)
+    assert client.get("/api/writing/sentences").json()["sentences"][0]["key"] == "s:pluie:1"
+
+
+@pytest.mark.parametrize("body", [
+    {"key": "w:yoru", "rating": 0},
+    {"key": "w:yoru", "rating": 5},
+    {"key": "x:yoru", "rating": 3},
+    {"key": "s:pluie", "rating": 3},
+    {"key": "w:", "rating": 3},
+])
+def test_bad_reviews_are_refused(client, setup, db, body):
+    assert client.post("/api/writing/reviews", json=body).status_code == 422
+    assert db.scalars(select(WritingCard)).all() == []
+
+
+def test_unknown_word_and_the_switch(client, setup, db):
+    assert rate(client, "w:nope", 3).status_code == 404
+    client.patch("/api/me/settings", json={"flags": {"writing": False}})
+    assert rate(client, "w:yoru", 3).status_code == 403
+    assert db.scalars(select(WritingCard)).all() == []
+
+
+def test_handwriting_cards_are_private_and_leave_reading_cards_alone(client, as_user, setup, db):
+    card = add_card(db, setup["user"], setup["items"]["yoru"])
+    before = (card.state, card.due, card.stability)
+    rate(client, "w:yoru", 4)
+    db.refresh(card)
+    assert (card.state, card.due, card.stability) == before
+    as_user(sub="u2", name="Yuki")
+    client.get("/api/me")
+    add_card(db, db.scalar(select(User).where(User.sub == "u2")), setup["items"]["yoru"])
+    assert client.get("/api/writing/words").json()["words"][0]["stage"] == "new"

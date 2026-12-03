@@ -39,6 +39,12 @@ const S = {
     label: 'Guan et al., 2011',
     url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/Writing%20strengthens%20Guan%20JEP.pdf',
   },
+  // Écrire, pas à pas: copy a model then write it covered (cover, copy, compare), and recall rather than reread.
+  skinner: {
+    label: 'Skinner, McLaughlin & Logan, 1997',
+    url: 'https://cehhs.utk.edu/tpte/wp-content/uploads/sites/23/2024/07/cskinner-vita.pdf',
+  },
+  roediger: { label: 'Roediger & Karpicke, 2006', url: 'https://pubmed.ncbi.nlm.nih.gov/16507066/' },
   // Les jumeaux: interleaving helps most on highly similar categories; similar new words learned in blocks hurt.
   interleaving: { label: 'Memory & Cognition, 2016', url: 'https://doi.org/10.3758/s13421-016-0615-x' },
   waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
@@ -85,7 +91,7 @@ export const FEATURES = [
   f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
   f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
-  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: S.guan }),
+  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: [S.skinner, S.roediger] }),
   f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
   // Parler pour de vrai: the Claude button only opens a link in the learner's own account (no AI call by the app).
   f('speaking', 'test', '言', { href: '#/scenes', demo: 'speaking', source: S.swain }),

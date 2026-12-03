@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useT } from '../i18n/index.js'
 import { dayKey, omikujiFor } from '../lib/universe.js'
+import { sfx } from '../lib/sfx.js'
 import './Omikuji.css'
 
 // The daily omikuji, a fortune slip drawn at the shrine once the session is done.
@@ -32,6 +33,7 @@ export default function Omikuji() {
   const { fortune, item } = omikujiFor(today)
 
   const draw = () => {
+    sfx('omikuji')
     saveDrawn(today)
     setDrawn(true)
     setFresh(true)

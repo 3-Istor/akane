@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -5,6 +6,13 @@ from pydantic import BaseModel, Field, field_validator
 # Fields named `meaning` and `fr` carry the text in the language of the request (`fr` keeps its name).
 
 MAX_CHARS = 40
+
+
+# Écrire, pas à pas (docs/superpowers/specs/2026-12-03-ecrire-progressif-design.md): where the learner is with a
+# written item. "new": no handwriting card yet (traced over its shadow first); "learning": FSRS learning or
+# relearning; "review": FSRS review (written from memory, the shadow only as a malus).
+Stage = Literal["new", "learning", "review"]
+MAX_KEY = 300
 
 
 class TokenOut(BaseModel):
@@ -21,6 +29,9 @@ class SentenceOut(BaseModel):
     text: str
     tokens: list[TokenOut]
     fr: str | None  # the sentence of the translation, when the lines pair up
+    key: str  # "s:<story slug>:<n>", its handwriting card
+    stage: Stage
+    intervals: dict[str, int]  # seconds until it comes back, per rating "1".."4" (FSRS preview, no fuzz)
 
 
 class SentencesOut(BaseModel):
@@ -33,6 +44,9 @@ class WordOut(BaseModel):
     reading: str
     meaning: str
     accept_kana: bool
+    key: str  # "w:<slug>", its handwriting card
+    stage: Stage
+    intervals: dict[str, int]
 
 
 class WordsOut(BaseModel):
@@ -72,3 +86,19 @@ class MissOut(BaseModel):
 class MissesOut(BaseModel):
     kanji: list[MissOut]
     kana: list[MissOut]
+
+
+class ReviewIn(BaseModel):
+    """The learner's own rating of a written item, after its last step. `shadow`: the shadow was shown during a
+    step from memory (the malus: at most Hard, Again for an item in review)."""
+
+    key: str = Field(min_length=3, max_length=MAX_KEY, pattern=r"^(w:[^:]+|s:[^:]+:\d{1,4})$")
+    rating: int = Field(ge=1, le=4)
+    shadow: bool = False
+
+
+class ReviewOut(BaseModel):
+    key: str
+    stage: Stage  # after this rating
+    rating: int  # the rating kept, after the malus
+    due: datetime

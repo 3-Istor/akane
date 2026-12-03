@@ -174,13 +174,58 @@ describe('sfx', () => {
     expect(made.created).toBe(1)
   })
 
-  it('plays every sound quietly: no gain above the peak of about -18 dBFS', () => {
+  it('plays every sound softly: no gain above the peak of about -10.5 dBFS', () => {
     const { Ctx, made } = fakeContext()
     vi.stubGlobal('AudioContext', Ctx)
     for (const name of SOUNDS) expect(sfx(name)).toBe(true)
-    expect(PEAK).toBeLessThanOrEqual(0.13)
+    // Loud enough to be heard on a phone, far from clipping.
+    expect(PEAK).toBeGreaterThanOrEqual(0.25)
+    expect(PEAK).toBeLessThanOrEqual(0.35)
     expect(made.peaks.length).toBeGreaterThan(0)
     expect(Math.max(...made.peaks)).toBeLessThanOrEqual(PEAK)
+  })
+
+  it('has the sounds of Home: the omikuji, an ema tag, the lantern, and the card that turns', () => {
+    for (const name of ['omikuji', 'ema', 'lantern', 'flip']) expect(SOUNDS).toContain(name)
+  })
+
+  it('stays silent on Home too when switched off', () => {
+    const { Ctx, made } = fakeContext()
+    vi.stubGlobal('AudioContext', Ctx)
+    setSoundEnabled(false)
+    for (const name of ['omikuji', 'ema', 'lantern']) expect(sfx(name)).toBe(false)
+    expect(made.created).toBe(0)
+  })
+
+  it('goes through a soft limiter when the browser has one', () => {
+    const { Ctx } = fakeContext()
+    const set = {}
+    const param = (name) => ({
+      set value(v) {
+        set[name] = v
+      },
+    })
+    let wired = false
+    class WithLimiter extends Ctx {
+      createDynamicsCompressor() {
+        return {
+          threshold: param('threshold'),
+          knee: param('knee'),
+          ratio: param('ratio'),
+          attack: param('attack'),
+          release: param('release'),
+          connect: (n) => {
+            wired = n === this.destination
+            return n
+          },
+        }
+      }
+    }
+    vi.stubGlobal('AudioContext', WithLimiter)
+    expect(sfx('done')).toBe(true)
+    expect(wired).toBe(true)
+    expect(set.threshold).toBeLessThan(0)
+    expect(set.ratio).toBeGreaterThan(1)
   })
 
   it('has one rating sound per FSRS button', () => {

@@ -306,6 +306,9 @@ export const getWritingWords = (kanji = []) =>
   request('GET', `/writing/words${kanji.length ? `?kanji=${encodeURIComponent(kanji.join(','))}` : ''}`)
 // chars: [{char, ok}] as judged on the device -> the misses, as GET /writing/misses.
 export const postWritingAttempt = (exercise, chars) => request('POST', '/writing/attempts', { exercise, chars })
+// Écrire, pas à pas: the learner's own rating (1..4) of a written item after its last step; `shadow`: the shadow was
+// shown from memory (the server caps the rating). -> {key, stage, rating, due}
+export const postWritingReview = (key, rating, shadow) => request('POST', '/writing/reviews', { key, rating, shadow })
 // -> {kanji: [{char, misses, attempts, meaning}], kana: [{char, misses, attempts}]}: missed often, private.
 export const getWritingMisses = () => request('GET', '/writing/misses')
 // Les jumeaux (Labo switch `twins`). -> {round: {key, origin, yours, hook, words, questions} | null}
