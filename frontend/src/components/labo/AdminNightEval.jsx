@@ -54,6 +54,7 @@ export default function AdminNightEval() {
       {state === 'ready' && data.versions.length === 0 && <p className="admin__note">{t('admin.eval.empty')}</p>}
       {state === 'ready' && data.versions.length > 0 && (
         <>
+          <p className="admin-eval__caveat">{t('admin.eval.caveat')}</p>
           <div className="admin-eval__scroll">
             <table className="admin-eval__table">
               <caption className="admin__subtitle">{t('admin.eval.byVersion')}</caption>
@@ -91,7 +92,6 @@ export default function AdminNightEval() {
               </tbody>
             </table>
           </div>
-          <p className="admin-eval__caveat">{t('admin.eval.caveat')}</p>
           <details className="admin-eval__plans">
             <summary>{t('admin.eval.perPlan', { n: data.plans.length })}</summary>
             <div className="admin-eval__scroll">

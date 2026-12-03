@@ -31,6 +31,9 @@ section « Revue hebdomadaire des consignes ». Conception : `docs/superpowers/s
 
 - Peu d'apprenants : une version n'a souvent que quelques dizaines de cartes. Sous 20 cartes ou 10 plans, dis-le et
   ne conclus pas ; préfère « attendre une semaine de plus » à un changement mal fondé.
+- Rien dans le fichier ne mesure l'effet d'un plan : il n'y a pas de groupe sans plan. Les focus sont choisis juste
+  après des erreurs, donc leurs lectures ratées baissent souvent d'elles-mêmes ensuite (retour vers la moyenne) :
+  « avant → après » ne prouve pas que le plan a aidé.
 - Les focus sont choisis parce qu'ils sont fragiles : qu'ils réussissent moins que les autres cartes est attendu.
   Compare les versions entre elles, et le même apprenant d'une version à l'autre, pas les focus aux autres cartes.
 - Un plan non suivi peut tenir à la vie de l'apprenant plutôt qu'aux consignes : cherche un motif répété.

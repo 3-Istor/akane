@@ -40,6 +40,8 @@ Sur la page de l'agent, chat de test (de jour, le backend est éveillé) :
 4. Essayer un refus : « Enregistre un plan avec l'item 999999. » Attendu : « Plan rejected: unknown item ids ».
 5. Recommencer le même jour remplace le plan (un par apprenant et par jour).
 
+**Ordre de déploiement.** Le backend de cette version accepte `prompt_version` et `model` dans `save_plan` ; l'ancien backend (`save_plan(user_id, plan)`) ignore des arguments qu'il ne connaît pas (le modèle d'arguments du SDK `mcp` 2.3.0 laisse passer les clés en trop, vérifié sur `main`) : le plan est enregistré, seule la version est perdue. Déployer quand même le backend (migration `0022` comprise) avant les consignes de l'agent, pour que les premiers plans versionnés soient tracés. Si l'agent part le premier, rien ne casse ; ses plans comptent comme version « inconnue » jusqu'au backend.
+
 Dans le tableau de bord, chaque apprenant montre ses plans des 30 derniers jours, combien ont été suivis, l'estimation de tokens par nuit et la dernière justification. Chaque résumé servi et chaque plan enregistré laissent une trace (voir « Revue hebdomadaire des consignes ») ; un plan enregistré sans `prompt_version` est accepté, sa version est « inconnue ».
 
 ## Suspendre
@@ -56,7 +58,7 @@ Par apprenant et par nuit, environ 3 000 à 4 000 tokens (estimation de l'appli,
 
 L'agent ne réécrit jamais ses propres consignes : une amélioration passe par une pull request qu'un humain relit et fusionne. La revue s'appuie sur les traces que l'appli garde 90 jours (table `night_traces`) : pour chaque plan, le résumé exact servi à l'agent, le plan enregistré, la version des consignes (`prompt_version`), le modèle et l'estimation de tokens.
 
-**1. Regarder le tableau.** Labo › tableau de bord (admins) › « Les plans de la nuit ont-ils aidé ? ». Par version des consignes : plans mesurés, part suivie, réussite des mots de focus à leur révision suivante face aux autres cartes révisées dans la même fenêtre (le jour du plan et les 3 suivants), lectures ratées des focus avant et après, histoire prévue lue. Chaque taux montre ses comptes ; « (peu de données) » sous 20. Les plans dont la fenêtre n'est pas finie sont en grisé et hors des totaux. API : `GET /api/admin/night/eval?since=AAAA-MM-JJ` (28 jours par défaut, 90 au plus).
+**1. Regarder le tableau.** Labo › tableau de bord (admins) › « Ce qui a suivi les plans de la nuit ». Par version des consignes : plans mesurés, part suivie, réussite des mots de focus à leur révision suivante face aux autres cartes révisées dans la même fenêtre (le jour du plan et les 3 suivants), lectures ratées des focus avant et après, histoire prévue lue. Chaque taux montre ses comptes ; « (peu de données) » sous 20. Les plans dont la fenêtre n'est pas finie sont en grisé et hors des totaux. API : `GET /api/admin/night/eval?since=AAAA-MM-JJ` (28 jours par défaut, 90 au plus).
 
 **2. Exporter les traces.** Dans le même encadré, « Exporter les traces (28 jours, JSON) » ouvre `GET /api/admin/night/traces?since=AAAA-MM-JJ` dans le navigateur de l'admin (la connexion de l'entreprise suffit ; 7 jours par défaut, 90 au plus, 1 000 traces au plus, `truncated` le dit). L'enregistrer en fichier. Il n'y a que des ids d'apprenants, des chiffres, des ids d'items et le texte écrit par l'agent : jamais un nom ni un texte écrit par un apprenant. Le garder hors du dépôt.
 
@@ -64,7 +66,7 @@ L'agent ne réécrit jamais ses propres consignes : une amélioration passe par 
 
 **4. Changer les consignes.** Le changement retenu va dans `deploy/values-akane-nuit.yaml`, dans une pull request qui monte aussi la ligne « Version des consignes : AAAA-MM-JJ.N » (le jour, puis un numéro dans le jour). L'agent passe cette version à `save_plan` (`prompt_version`) : sans elle, ses plans comptent comme version « inconnue ». La pull request cite les chiffres qui la justifient. Jamais d'outil en plus, ni de recherche web : la règle de deux ne change pas.
 
-Prudence : les mots de focus sont choisis parce qu'ils sont fragiles, donc ils réussissent souvent moins que les autres cartes ; comparer surtout les versions entre elles. Avec quelques apprenants, une version n'a que quelques dizaines de cartes par semaine : ne changer qu'une chose à la fois, et laisser au moins une à deux semaines à une version avant de conclure.
+Prudence : ces chiffres ne mesurent pas l'effet d'un plan (pas de groupe sans plan pour comparer). Les mots de focus sont choisis parce qu'ils sont fragiles, donc ils réussissent souvent moins que les autres cartes ; ils sont aussi choisis juste après des erreurs, donc leurs lectures ratées baissent souvent d'elles-mêmes ensuite (retour vers la moyenne) : ni « focus contre autres » ni « avant → après » ne disent que le plan a aidé ou nui. Comparer surtout les versions entre elles. Avec quelques apprenants, une version n'a que quelques dizaines de cartes par semaine : ne changer qu'une chose à la fois, et laisser au moins une à deux semaines à une version avant de conclure.
 
 ## Si ça ne marche pas
 
