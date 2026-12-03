@@ -102,6 +102,21 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
+Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
+was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
+11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the
+content sync, read at runtime), 4 to 6 tasks each with 2 to 4 accepted polite answers as tokens `{t, r?, alt?}` and two
+distractor tiles. The learner builds the answer with tiles or in kana (WanaKana), judged in the browser by
+`frontend/src/lib/scenes.js` (kanji or kana per token, punctuation ignored, は/へ/を typed as heard or a long vowel off
+is "close"), says it out loud (the sentence's audio `/audio/scenes/<scene>/<task>.m4a` if it ever exists, else the key
+words), and rates it easy / hesitated / stuck: `POST /api/scenes/{slug}/ratings`, table `scene_practice` (last rating
+per task, no FSRS), 409 when the switch is off; `GET /api/scenes/{slug}` puts stuck then hesitated tasks first.
+"Continuer avec Claude": `GET /api/scenes/{slug}/claude` builds a role-play text under 3,000 characters (the scene, the
+JLPT estimate or "beginner", up to 60 of the learner's words, the rules; never a name or an account) and the links
+`https://claude.ai/new?q=` and `claude://claude.ai/new?q=`; the screen shows the text first and offers copying. The app
+calls no AI: the link opens in the learner's own Claude. Events `scene_rate`, `scene_claude`. Migration `0020`
+(chained on `0016` for now; rechain at merge).
+
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
 

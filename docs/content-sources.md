@@ -2,7 +2,7 @@
 
 ## Contenu de l'appli
 
-Le vocabulaire (sens en français, phrases d'exemple) et les histoires sont originaux. Ils sont écrits et relus avec Claude, puis versionnés dans `backend/content/`. Aucune phrase n'est copiée d'un corpus externe.
+Le vocabulaire (sens en français, phrases d'exemple), les histoires et les scènes de « Parler pour de vrai » sont originaux. Ils sont écrits et relus avec Claude, puis versionnés dans `backend/content/`. Aucune phrase n'est copiée d'un corpus externe.
 
 ## Banque JLPT
 

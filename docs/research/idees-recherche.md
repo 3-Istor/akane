@@ -155,6 +155,13 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - **Solidité** : moyenne. **Effort** : petit.
 - **Pour Brian** : excellent.
 
+### 20. Parler pour de vrai : produire, se faire corriger, répéter
+- **Dans l'app** : des scènes de tous les jours où Brian construit lui-même la phrase (étiquettes ou kana), la compare aux façons de le dire, la répète à voix haute, puis joue la scène avec Claude dans son propre compte (lien, sans IA dans l'appli).
+- **Preuve** : l'hypothèse de l'output (Swain et Lapkin 1995) : produire fait remarquer le « trou », teste une hypothèse et la corrige avec un retour. Griffin et Harley (1996) : apprendre dans le sens L1 vers L2 est la présentation la plus polyvalente pour produire et comprendre ; Terai, Yamashita et Pasich (2021) nuancent : chez les apprenants plus faibles, L2 vers L1 a mieux marché pour des mots isolés. Hamada (2018) : le shadowing aide surtout la perception des sons, et la prononciation chez des apprenants avancés ; court, sur un texte déjà compris.
+- Sources : *Comprehensible output*, https://en.wikipedia.org/wiki/Comprehensible_output ; *List learning of second language vocabulary*, https://www.cambridge.org/core/journals/applied-psycholinguistics/article/list-learning-of-second-language-vocabulary/F00040624B9C1370140CF398F9A1E0B0 ; *Effects of Learning Direction in Retrieval Practice on EFL Vocabulary Learning*, https://www.cambridge.org/core/product/159EE50F4B8835207764FB1B11077F29 ; *Shadowing: What is It? How to Use It. Where Will It Go?*, https://journals.sagepub.com/doi/10.1177/0033688218771380
+- **Solidité** : moyenne. **Effort** : moyen.
+- **Pour Brian** : excellent, c'est sa demande (« au restaurant demain, j'hésiterai »).
+
 ---
 
 ## Top 8 pour les prochaines itérations

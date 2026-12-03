@@ -214,7 +214,7 @@ def known_words(db: Session, user: User, limit: int = PROMPT_WORDS) -> list[str]
 TEXT = {
     FR: {
         "intro": "Joue une petite scène avec moi pour que je m'entraîne à parler japonais.",
-        "scene": "Scène : {title}. {place}",
+        "scene": "Scène : {title}. Le décor, vu de mon côté (je suis le client) : {place}",
         "role": "Tu joues {role}. Ce que je veux réussir à dire :",
         "level": "Mon niveau : {level}.",
         "words": "Mots que je connais : {words}.",
@@ -235,7 +235,7 @@ TEXT = {
     },
     EN: {
         "intro": "Play a short scene with me so I can practise speaking Japanese.",
-        "scene": "Scene: {title}. {place}",
+        "scene": "Scene: {title}. The setting, from my side (I am the customer): {place}",
         "role": "You play {role}. What I want to manage to say:",
         "level": "My level: {level}.",
         "words": "Words I know: {words}.",

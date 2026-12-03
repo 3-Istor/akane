@@ -223,14 +223,16 @@ function Shadowing({ scene, task }) {
             {task.words.map((w) => (
               <li key={w.slug} className="scene-word">
                 <SpeakerButton url={wordUrl(w.slug)} size="sm" label={t('scenes.listenWord', { word: w.jp })} />
-                <span lang="ja" className="scene-word__jp">
-                  {w.jp}
-                </span>
-                {w.reading !== w.jp && (
-                  <span lang="ja" className="scene-word__reading">
-                    {w.reading}
+                <span className="scene-word__line">
+                  <span lang="ja" className="scene-word__jp">
+                    {w.jp}
                   </span>
-                )}
+                  {w.reading !== w.jp && (
+                    <span lang="ja" className="scene-word__reading">
+                      {w.reading}
+                    </span>
+                  )}
+                </span>
                 <span className="scene-word__meaning">{w.meaning_fr}</span>
               </li>
             ))}
