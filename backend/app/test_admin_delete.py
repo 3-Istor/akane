@@ -7,8 +7,8 @@ from sqlalchemy import func, select
 from app.database import Base
 from app.models import (
     Achievement, AnswerLog, Card, DayLog, EarTrial, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
-    JlptResponse, LookupLog, Message, NightPlan, Profile, Reaction, ReviewLog, ScenePractice, Story, StoryAnswer,
-    StoryRead, TwinGroup, TwinRound, User, Vigil, WritingCard, WritingChar,
+    JlptResponse, LookupLog, Message, NightPlan, NightTrace, Profile, Reaction, ReviewLog, ScenePractice, Story,
+    StoryAnswer, StoryRead, TwinGroup, TwinRound, User, Vigil, WritingCard, WritingChar,
 )
 
 NOW = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -41,7 +41,8 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
     achievement = Achievement(user_id=uid, key="first")
     read = StoryRead(user_id=uid, story_id=story.id)
     day = DayLog(user_id=uid, day=date(2026, 12, 2))
-    db.add_all([card, attempt, idea, achievement, read, day])
+    plan = NightPlan(user_id=uid, day=date(2026, 12, 3), message_fr="m", message_en="m")
+    db.add_all([card, attempt, idea, achievement, read, day, plan])
     db.flush()
     db.add_all([
         ReviewLog(user_id=uid, card_id=card.id, rating=3, stability_after=3.0, due_after=NOW),
@@ -63,7 +64,7 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
         IdeaVote(idea_id=idea.id, user_id=other),
         Vigil(user_id=uid, day=date(2026, 12, 2), item_ids=[]),
         ExpeditionLog(user_id=uid, words=[], note="note"),
-        NightPlan(user_id=uid, day=date(2026, 12, 3), message_fr="m", message_en="m"),
+        NightTrace(user_id=uid, day=date(2026, 12, 3), digest={"day": "2026-12-03"}, plan_id=plan.id),
         WritingChar(user_id=uid, char="日"),
         WritingCard(user_id=uid, key=f"w:{item.slug}", state=2, stability=3.0, difficulty=5.0, due=NOW, reviews=1),
         WritingCard(user_id=uid, key=f"s:{story.slug}:0", state=1, step=0, due=NOW),
@@ -85,8 +86,8 @@ def test_every_table_owned_by_a_user_is_in_this_test():
     """A new table with a user column must get a row in own_everything (the delete is generic; this test is not)."""
     covered = {"cards", "review_logs", "answer_logs", "lookup_logs", "story_answers", "profiles", "events",
                "ear_trials", "jlpt_attempts", "jlpt_responses", "messages", "reactions", "ideas", "idea_votes",
-               "vigils", "expedition_logs", "night_plans", "writing_chars", "writing_cards", "twin_groups",
-               "twin_rounds", "scene_practice", "achievements", "story_reads", "day_logs"}
+               "vigils", "expedition_logs", "night_plans", "night_traces", "writing_chars", "writing_cards",
+               "twin_groups", "twin_rounds", "scene_practice", "achievements", "story_reads", "day_logs"}
     assert {t.name for t, _ in user_columns()} == covered
 
 
