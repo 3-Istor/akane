@@ -326,4 +326,8 @@ export const getScene = (slug) => request('GET', `/scenes/${encodeURIComponent(s
 export const rateSceneTask = (slug, task, rating, correct, mode) =>
   request('POST', `/scenes/${encodeURIComponent(slug)}/ratings`, { task, rating, correct, mode })
 // -> {prompt, web_url, app_url, level, words}: the text to open in the learner's own Claude.
+// Et maintenant ?: suggestions once the day's session is done; `dojoAudio`: the ear dojo's voices are there.
+export const getSuggestions = (dojoAudio = false) => request('GET', `/suggestions${dojoAudio ? '?dojo_audio=true' : ''}`)
+export const dismissSuggestion = (id) => request('POST', `/suggestions/${encodeURIComponent(id)}/dismiss`)
+
 export const getScenePrompt = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}/claude`)

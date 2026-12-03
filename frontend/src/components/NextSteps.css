@@ -1,0 +1,167 @@
+/* Et maintenant ?: a small ema (wooden votive board) under a little roof, with paper tags hung on red strings.
+   CSS only: no new illustration. Text on the wood is ink (contrast above 8:1), on the tags ink on warm white. */
+.ema {
+  --ema-wood: #dcb582;
+  --ema-grain: #cfa56e;
+  --ema-roof: #6e4526;
+  --ema-string: var(--vermilion);
+  position: relative;
+  padding-top: 10px;
+}
+
+.ema__roof {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 16px;
+  background: var(--ema-roof);
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  border-radius: 3px 3px 0 0;
+}
+
+.ema__board {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background:
+    repeating-linear-gradient(176deg, transparent 0 22px, var(--ema-grain) 22px 23px, transparent 23px 38px),
+    var(--ema-wood);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.ema__seal {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  transform: rotate(-4deg);
+}
+
+.ema__title {
+  margin: 0;
+  padding-right: 44px;
+  font-family: var(--font-jp);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ema__title:focus {
+  outline: none;
+}
+
+.ema__title:focus-visible {
+  outline: 3px solid var(--outline);
+  outline-offset: 3px;
+}
+
+.ema__sub {
+  margin: 4px 0 0;
+  padding-right: 44px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.ema__tags {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* A paper tag, a little askew, hung by its string */
+.ema-tag {
+  position: relative;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 6px 6px 10px 10px;
+  box-shadow: var(--shadow-small);
+  transform: rotate(-0.6deg);
+}
+
+.ema-tag:nth-child(2) {
+  transform: rotate(0.5deg);
+}
+
+.ema-tag__string {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  width: 2px;
+  height: 14px;
+  background: var(--ema-string);
+}
+
+.ema-tag__string::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--ema-wood);
+}
+
+.ema-tag__kind {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.ema-tag--discover .ema-tag__kind {
+  color: var(--indigo);
+}
+
+.ema-tag__text {
+  margin: 2px 0 var(--space-2);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ema-tag__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.ema-tag__go {
+  text-decoration: none;
+}
+
+.ema .ema-tag__later {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.ema__said {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ema__said:empty {
+  margin: 0;
+}
+
