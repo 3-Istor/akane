@@ -45,3 +45,48 @@ def record_lookup(db: Session, user: User, body: LookupIn, now: datetime) -> Non
         )
     )
     db.commit()
+
+
+# Mon bilan, the turn of the screw: a word looked up this often in stories lately, and not yet retained, comes first.
+PRESS_MIN = 3
+PRESS_DAYS = 14
+
+
+def pressing_item_ids(db: Session, user: User, now: datetime) -> list[int]:
+    """Items looked up PRESS_MIN times or more in stories in the last PRESS_DAYS days whose meaning card is not
+    solid (or that have none yet), most looked up first."""
+    from datetime import timedelta
+
+    from sqlalchemy import func
+
+    from app.models import Card
+    from app.services import srs
+
+    count = func.count(LookupLog.id)
+    rows = db.execute(
+        select(LookupLog.item_id, count)
+        .where(LookupLog.user_id == user.id, LookupLog.story_id.is_not(None), LookupLog.item_id.is_not(None),
+               LookupLog.created_at >= now - timedelta(days=PRESS_DAYS))
+        .group_by(LookupLog.item_id)
+        .having(count >= PRESS_MIN)
+        .order_by(count.desc(), LookupLog.item_id)
+    ).all()
+    ids = [r[0] for r in rows]
+    if not ids:
+        return []
+    solid = set(db.scalars(select(Card.item_id).where(
+        Card.user_id == user.id, Card.kind == srs.MEANING, Card.item_id.in_(ids), Card.verified.is_(True),
+        Card.stability >= srs.SOLID_DAYS,
+    )))
+    return [i for i in ids if i not in solid]
+
+
+def pressing_first(db: Session, user: User, now: datetime, cards: list) -> list:
+    """Due cards (CardOut) of the pressing words first, most looked up first; never a card that is not due."""
+    ids = pressing_item_ids(db, user, now)
+    if not ids:
+        return cards
+    slugs = dict(db.execute(select(Item.id, Item.slug).where(Item.id.in_(ids))).all())
+    rank = {slugs[i]: n for n, i in enumerate(ids) if i in slugs}
+    first = sorted((c for c in cards if c.item.slug in rank), key=lambda c: rank[c.item.slug])
+    return first + [c for c in cards if c.item.slug not in rank]
