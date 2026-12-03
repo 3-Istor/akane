@@ -33,9 +33,7 @@ export default function QuizDemo({ onTry }) {
           choices={choices}
           answer={WORD.answer}
           onAnswer={() => onTry?.()}
-          feedback={(chosen) =>
-            `${t(chosen === WORD.answer ? 'pretest.right' : 'pretest.wrong')} ${t('pretest.answer', { meaning: choices[WORD.answer] })}`
-          }
+          more={() => t('pretest.spot')}
           nextLabel={t('demo.again')}
           onNext={() => setRound((r) => r + 1)}
         />

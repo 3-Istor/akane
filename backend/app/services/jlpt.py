@@ -72,6 +72,11 @@ def _state(attempt: JlptAttempt, responses: list[JlptResponse]) -> cat.TestState
     return state
 
 
+def open_attempt(db: Session, user: User, now: datetime) -> JlptAttempt | None:
+    """The test under way, if any (not stale)."""
+    return _open(db, user, now)
+
+
 def _finished(db: Session, user: User) -> list[JlptAttempt]:
     return list(
         db.scalars(

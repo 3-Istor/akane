@@ -1,7 +1,7 @@
 import Art from './components/Art.jsx'
 import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
 import { track } from './lib/track.js'
@@ -23,9 +23,24 @@ import Session from './screens/Session.jsx'
 import Stories from './screens/Stories.jsx'
 import Story from './screens/Story.jsx'
 import Survival from './screens/Survival.jsx'
+import Twins from './screens/Twins.jsx'
+import Scene from './screens/Scene.jsx'
+import Scenes from './screens/Scenes.jsx'
 import Vigil from './screens/Vigil.jsx'
 import Village from './screens/Village.jsx'
 import Villager from './screens/Villager.jsx'
+
+// Écrire pour de vrai: the pad and its recogniser load in their own chunks, only on the writing screens.
+const Writing = lazy(() => import('./screens/Writing.jsx'))
+
+function LazyWriting({ view }) {
+  const t = useT()
+  return (
+    <Suspense fallback={<main className="kanji-screen"><p className="kanji-screen__intro">{t('writing.loading')}</p></main>}>
+      <Writing view={view} />
+    </Suspense>
+  )
+}
 
 function NotFound() {
   const t = useT()
@@ -63,6 +78,13 @@ function Screen({ name, params }) {
   if (name === 'kanji') return <Kanji key={params.char} char={params.char} />
   if (name === 'vigil') return <Vigil />
   if (name === 'survival') return <Survival />
+  if (name === 'writing') return <LazyWriting view="hub" />
+  if (name === 'writingDictation') return <LazyWriting key={window.location.hash} view="dictation" />
+  if (name === 'writingSentence') return <LazyWriting key={window.location.hash} view="sentence" />
+  if (name === 'twins') return <Twins />
+  if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
+  if (name === 'scenes') return <Scenes />
+  if (name === 'scene') return <Scene key={params.slug} slug={params.slug} />
   return <NotFound />
 }
 

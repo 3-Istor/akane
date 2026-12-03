@@ -5,6 +5,8 @@ import Icon from '../components/Icon.jsx'
 import { useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import Credits from '../components/kanji/Credits.jsx'
 import KanjiView from '../components/kanji/LazyKanjiView.jsx'
+import MissedKanji, { useWritingFlag, useWritingMisses } from '../components/writing/MissedKanji.jsx'
+import '../components/writing/Writing.css'
 import '../components/kanji/Kanji.css'
 import { useT } from '../i18n/index.js'
 import { errorMessage } from '../lib/errors.js'
@@ -49,6 +51,8 @@ function Tile({ k }) {
 function List() {
   const t = useT()
   const on = useKanjiFlag()
+  const writing = useWritingFlag()
+  const misses = useWritingMisses(writing)
   const [list, setList] = useState(null)
   const [banner, setBanner] = useState('')
   useEffect(() => {
@@ -74,6 +78,14 @@ function List() {
             {t('kanji.offLink')}
           </a>
         </section>
+      )}
+      {writing && (
+        <>
+          <MissedKanji misses={misses} empty={false} />
+          <a href="#/ecrire" className="btn btn--paper btn--md btn--block">
+            <span>{t('writing.kanjiListLink')}</span>
+          </a>
+        </>
       )}
       {list && (
         <>
@@ -111,6 +123,7 @@ function List() {
 
 function Detail({ char }) {
   const t = useT()
+  const writing = useWritingFlag()
   useEffect(() => {
     const from = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('from') ?? 'list'
     track('kanji_open', { feature: 'kanji', props: { from } })
@@ -121,6 +134,11 @@ function Detail({ char }) {
       <div className="kanji-screen__paper">
         <KanjiView char={char} onOpen={(c) => go(`/kanji/${encodeURIComponent(c)}`)} />
       </div>
+      {writing && (
+        <a href={`#/ecrire/dictee?kanji=${encodeURIComponent(char)}`} className="btn btn--paper btn--md btn--block">
+          <span>{t('writing.kanjiLink')}</span>
+        </a>
+      )}
     </main>
   )
 }

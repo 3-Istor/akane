@@ -1,0 +1,407 @@
+/* Écrire pour de vrai: genkō yōshi squares on paper, ink for what is written, vermilion for the active square.
+   Verdicts are soft outlines (green, red) with what the recogniser read; never a score. Phone first (390 px). */
+
+.writing-screen .writing-credits {
+  color: var(--on-indigo-muted);
+}
+
+.writing-credits {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.writing-credits a {
+  color: inherit;
+}
+
+.writing-voice {
+  margin: 0;
+  font-size: 12px;
+  color: var(--on-indigo-muted);
+}
+
+/* Hub */
+.writing-hub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.writing-hub__entry {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.writing-hub__seal {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: 2px solid var(--outline);
+  border-radius: 8px;
+  transform: rotate(-4deg);
+}
+
+.writing-hub__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The kanji I keep missing */
+.missed-kanji__title {
+  margin: 0 0 var(--space-2);
+  font-size: 17px;
+}
+
+.missed-kanji__list {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.missed-kanji__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-small);
+}
+
+.missed-kanji__char {
+  font-family: var(--font-jp);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.missed-kanji__count {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.missed-kanji__hint,
+.missed-kanji__kana {
+  font-size: 14px;
+}
+
+.missed-kanji .btn {
+  margin-top: var(--space-2);
+}
+
+/* Prompt */
+.writing-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.writing-prompt p {
+  margin: 0;
+}
+
+.writing-prompt__step {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.writing-prompt__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.writing-prompt__meaning {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.writing-prompt__from {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.writing-prompt .kanji-ctl {
+  align-self: flex-start;
+}
+
+.writing-look__text {
+  font-family: var(--font-jp);
+  font-size: 28px;
+  line-height: 2;
+}
+
+/* The pad */
+.writing-paper {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wpad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wpad__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* Words flow like squares on genkō yōshi paper: one continuous row that wraps. */
+.wpad__word,
+.wpad__boxes {
+  display: contents;
+}
+
+.wbox {
+  position: relative;
+  width: var(--wbox);
+  height: var(--wbox);
+  background-color: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  box-shadow: var(--shadow-small);
+  background-image:
+    repeating-linear-gradient(to bottom, rgb(198 58 34 / 0.28) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(to right, rgb(198 58 34 / 0.28) 0 4px, transparent 4px 8px);
+  background-size: 1px 100%, 100% 1px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.wbox__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.wbox--active {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 2px var(--vermilion), var(--shadow-small);
+}
+
+.wbox--ok {
+  border-color: var(--ok);
+  background-color: var(--ok-bg);
+}
+
+.wbox--miss {
+  border-color: var(--ko);
+  background-color: var(--ko-bg);
+}
+
+.wbox--unknown {
+  border-style: dashed;
+}
+
+.wbox--active.wbox--ok {
+  box-shadow: 0 0 0 2px var(--ok), var(--shadow-small);
+}
+
+.wbox--active.wbox--miss {
+  box-shadow: 0 0 0 2px var(--ko), var(--shadow-small);
+}
+
+.wbox__guess {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.wbox--ok .wbox__guess {
+  color: var(--ok-ink);
+}
+
+.wbox--miss .wbox__guess {
+  color: var(--ko-ink);
+}
+
+/* The shared check or cross of lib/choice.js (theme/choice.css), small, in the square's lower corner: colour is
+   never the only sign. */
+.wbox .choice__mark {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.wbox__expected {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translate(-50%, 100%);
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.wpad__punct {
+  display: grid;
+  place-items: end center;
+  width: calc(var(--wbox) * 0.4);
+  height: var(--wbox);
+  font-family: var(--font-jp);
+  font-size: calc(var(--wbox) * 0.4);
+  color: var(--ink-muted);
+}
+
+.wpad__form {
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--warm-white);
+  border: 1.5px solid rgb(27 27 31 / 0.35);
+  border-radius: 10px;
+}
+
+.wpad__form span {
+  padding: 3px 6px;
+  border-radius: 7px;
+}
+
+.wpad__form .wpad__form-on {
+  color: var(--warm-white);
+  background: var(--ink);
+}
+
+/* The expected characters show under the boxes once checked: room for them. */
+.writing-paper:has(.wbox__expected) .wpad__row {
+  row-gap: 30px;
+  padding-bottom: 26px;
+}
+
+.wpad__status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.wpad__tools,
+.writing-options,
+.writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.writing-actions {
+  flex-direction: column;
+}
+
+.writing-actions .kanji-ctl {
+  align-self: center;
+}
+
+.kanji-ctl:disabled {
+  opacity: 0.45;
+}
+
+.writing-result {
+  color: var(--ink);
+  padding: var(--space-3);
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--warm-white);
+}
+
+.writing-result p {
+  margin: 0 0 var(--space-2);
+}
+
+.writing-result--ok {
+  border-color: var(--ok);
+}
+
+.writing-result--miss {
+  border-color: var(--ko);
+}
+
+.writing-result__answer {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.writing-keys__note {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+}
+
+.writing-switch {
+  align-self: center;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wbox {
+    transition: none;
+  }
+}
+
+/* The kanji buttons of a result are links (to the kanji page): centred like the buttons, never underlined. */
+.writing-result a.kanji-buttons__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Once checked, the ink tools go (`hidden`, which the flex display above would otherwise override). */
+.wpad__tools[hidden] {
+  display: none;
+}

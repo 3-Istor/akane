@@ -245,8 +245,8 @@
 
 .kanji-word {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: 'jp reading status' 'jp meaning status';
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: 'jp reading status listen' 'jp meaning status listen';
   column-gap: 10px;
   align-items: center;
   padding: 6px 10px;
@@ -277,6 +277,39 @@
 .kanji-word__meaning {
   grid-area: meaning;
   font-size: 13px;
+}
+
+.kanji-word__listen {
+  grid-area: listen;
+}
+
+/* "Écouter les mots": a small paper pill under the strokes count */
+.kanji-listen {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kanji-listen:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.kanji-listen--playing {
+  background: var(--vermilion);
+  color: var(--warm-white);
 }
 
 .kanji-word__status {
@@ -425,7 +458,7 @@ button.kanji-member {
 }
 
 .kanji-guess__clue,
-.kanji-guess__result {
+p.kanji-guess__result {
   margin: 0;
   font-size: 14px;
 }
@@ -438,7 +471,12 @@ button.kanji-member {
 }
 
 .kanji-guess__choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-width: 64px;
+  padding: 4px 12px;
   min-height: var(--touch-min);
   font-family: var(--font-jp);
   font-size: 18px;

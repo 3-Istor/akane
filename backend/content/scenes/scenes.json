@@ -1,0 +1,5913 @@
+{
+  "scenes": [
+    {
+      "slug": "restaurant-entrer",
+      "icon": "入",
+      "jp": "お店に入る",
+      "title_fr": "Entrer au restaurant",
+      "title_en": "Walking into a restaurant",
+      "place_fr": "Un soir, tu pousses le rideau d'un petit restaurant de ramen près de la gare.",
+      "place_en": "One evening, you push through the curtain of a small ramen shop near the station.",
+      "role_fr": "le serveur",
+      "role_en": "the waiter",
+      "tip_fr": "« Irasshaimase » n'attend pas de réponse : un petit signe de tête suffit. On montre aussi le nombre de personnes avec les doigts.",
+      "tip_en": "Irasshaimase needs no answer: a small nod is enough. You can also show how many you are with your fingers.",
+      "stories": [
+        "ramen-sous-la-pluie",
+        "les-yatai-d-edo"
+      ],
+      "tasks": [
+        {
+          "id": "combien",
+          "prompt_fr": "Le serveur demande combien vous êtes. Dis : deux personnes.",
+          "prompt_en": "The waiter asks how many you are. Say: two people.",
+          "cue": {
+            "segments": [
+              {
+                "t": "いらっしゃいませ"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "何名様",
+                "r": "なんめいさま"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Bienvenue ! Vous êtes combien ?",
+            "en": "Welcome! How many are you?"
+          },
+          "answers": [
+            [
+              {
+                "t": "二人",
+                "r": "ふたり",
+                "alt": [
+                  "2人"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "二人",
+                "r": "ふたり",
+                "alt": [
+                  "2人"
+                ]
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "二人",
+                "r": "ふたり",
+                "alt": [
+                  "2人"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "二人",
+                "r": "ふたり",
+                "alt": [
+                  "2人"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "席",
+                "r": "せき"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "三人",
+              "r": "さんにん"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "futari"
+          ],
+          "note_fr": "Pour les personnes : 一人 (ひとり), 二人 (ふたり), puis 三人 (さんにん).",
+          "note_en": "For people: 一人 (hitori), 二人 (futari), then 三人 (sannin)."
+        },
+        {
+          "id": "ici",
+          "prompt_fr": "Montre une table libre et demande si c'est possible de s'asseoir là.",
+          "prompt_en": "Point at a free table and ask if you may sit there.",
+          "answers": [
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "座って",
+                "r": "すわって"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "席",
+                "r": "せき"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "そこ"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "suwaru",
+            "ii"
+          ],
+          "note_fr": "「ここ、いいですか」 suffit, avec la main ouverte vers la table.",
+          "note_en": "「ここ、いいですか」 is enough, with an open hand towards the table."
+        },
+        {
+          "id": "menu",
+          "prompt_fr": "Demande le menu.",
+          "prompt_en": "Ask for the menu.",
+          "answers": [
+            [
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "が"
+            },
+            {
+              "t": "本",
+              "r": "ほん"
+            }
+          ],
+          "words": [
+            "onegaishimasu"
+          ]
+        },
+        {
+          "id": "anglais",
+          "prompt_fr": "Demande s'il y a un menu en anglais.",
+          "prompt_en": "Ask if there is an English menu.",
+          "answers": [
+            [
+              {
+                "t": "英語",
+                "r": "えいご"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "英語",
+                "r": "えいご"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "英語",
+                "r": "えいご"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "メニュー"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "日本語",
+              "r": "にほんご"
+            },
+            {
+              "t": "います"
+            }
+          ],
+          "words": [
+            "eigo"
+          ]
+        },
+        {
+          "id": "eau",
+          "prompt_fr": "Demande de l'eau, s'il te plaît.",
+          "prompt_en": "Ask for some water, please.",
+          "answers": [
+            [
+              {
+                "t": "お水",
+                "r": "おみず"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お水",
+                "r": "おみず"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "水",
+                "r": "みず"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お水",
+                "r": "おみず"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "お茶",
+              "r": "おちゃ"
+            },
+            {
+              "t": "で"
+            }
+          ],
+          "words": [
+            "mizu"
+          ],
+          "note_fr": "L'eau est gratuite : on dit お水 (« l'honorable eau »), plus poli que 水 seul.",
+          "note_en": "Water is free: people say お水, politer than plain 水."
+        }
+      ]
+    },
+    {
+      "slug": "restaurant-commander",
+      "icon": "注",
+      "jp": "注文する",
+      "title_fr": "Commander",
+      "title_en": "Ordering",
+      "place_fr": "Tu es assis·e au comptoir. Le menu est sur le mur, des plats en plastique sont dans la vitrine.",
+      "place_en": "You sit at the counter. The menu is on the wall, plastic dishes are in the window.",
+      "role_fr": "le serveur",
+      "role_en": "the waiter",
+      "tip_fr": "On appelle le serveur avec « sumimasen », la main levée : ce n'est pas impoli. Et « kore o kudasai » en montrant la photo marche partout.",
+      "tip_en": "You call the waiter with sumimasen and a raised hand: it is not rude. And kore o kudasai while pointing at the picture works everywhere.",
+      "stories": [
+        "ramen-sous-la-pluie",
+        "soir-de-curry",
+        "les-yatai-d-edo"
+      ],
+      "tasks": [
+        {
+          "id": "appeler",
+          "prompt_fr": "Appelle le serveur et dis que tu veux commander.",
+          "prompt_en": "Call the waiter and say you would like to order.",
+          "answers": [
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "注文",
+                "r": "ちゅうもん"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "注文",
+                "r": "ちゅうもん"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "注文",
+                "r": "ちゅうもん"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "ごめんなさい"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "sumimasen",
+            "onegaishimasu"
+          ],
+          "note_fr": "「すみません」 ici veut dire « s'il vous plaît », pas « pardon ».",
+          "note_en": "「すみません」 here means \"excuse me\" to get attention, not \"sorry\"."
+        },
+        {
+          "id": "ceci",
+          "prompt_fr": "Montre une photo du menu et dis : ceci, s'il vous plaît.",
+          "prompt_en": "Point at a picture on the menu and say: this one, please.",
+          "answers": [
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "それ"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "onegaishimasu"
+          ]
+        },
+        {
+          "id": "ramen",
+          "prompt_fr": "Commande un ramen au miso.",
+          "prompt_en": "Order a miso ramen.",
+          "answers": [
+            [
+              {
+                "t": "味噌",
+                "r": "みそ"
+              },
+              {
+                "t": "ラーメン"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "味噌",
+                "r": "みそ"
+              },
+              {
+                "t": "ラーメン"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "味噌",
+                "r": "みそ"
+              },
+              {
+                "t": "ラーメン"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "一つ",
+                "r": "ひとつ",
+                "alt": [
+                  "1つ"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "味噌",
+                "r": "みそ"
+              },
+              {
+                "t": "ラーメン"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "一つ",
+                "r": "ひとつ",
+                "alt": [
+                  "1つ"
+                ]
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "が"
+            },
+            {
+              "t": "うどん"
+            }
+          ],
+          "words": [
+            "miso",
+            "ramen",
+            "hitotsu"
+          ]
+        },
+        {
+          "id": "conseil",
+          "prompt_fr": "Demande ce que le serveur recommande.",
+          "prompt_en": "Ask what the waiter recommends.",
+          "answers": [
+            [
+              {
+                "t": "おすすめ",
+                "alt": [
+                  "お勧め",
+                  "お薦め",
+                  "オススメ"
+                ]
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何",
+                "r": "なん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "おすすめ",
+                "alt": [
+                  "お勧め",
+                  "お薦め",
+                  "オススメ"
+                ]
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どれ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "おすすめ",
+                "alt": [
+                  "お勧め",
+                  "お薦め",
+                  "オススメ"
+                ]
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何",
+                "r": "なん"
+              },
+              {
+                "t": "でしょう"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "おすすめ",
+                "alt": [
+                  "お勧め",
+                  "お薦め",
+                  "オススメ"
+                ]
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "を"
+            },
+            {
+              "t": "どこ"
+            }
+          ],
+          "words": [
+            "dore"
+          ],
+          "note_fr": "おすすめ : la recommandation. Utile partout, au restaurant comme en boutique.",
+          "note_en": "おすすめ: the recommendation. Useful anywhere, restaurant or shop."
+        },
+        {
+          "id": "bieres",
+          "prompt_fr": "Commande deux bières.",
+          "prompt_en": "Order two beers.",
+          "answers": [
+            [
+              {
+                "t": "ビール"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "二つ",
+                "r": "ふたつ",
+                "alt": [
+                  "2つ"
+                ]
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ビール"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "二つ",
+                "r": "ふたつ",
+                "alt": [
+                  "2つ"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ビール"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "二つ",
+                "r": "ふたつ",
+                "alt": [
+                  "2つ"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ビール"
+              },
+              {
+                "t": "二つ",
+                "r": "ふたつ",
+                "alt": [
+                  "2つ"
+                ]
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "二人",
+              "r": "ふたり"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "biiru",
+            "futatsu"
+          ],
+          "note_fr": "Pour les choses, on compte 一つ, 二つ ; pour les personnes, 一人, 二人.",
+          "note_en": "Things are counted 一つ, 二つ; people 一人, 二人."
+        },
+        {
+          "id": "viande",
+          "prompt_fr": "Dis que tu ne manges pas de viande.",
+          "prompt_en": "Say that you don't eat meat.",
+          "answers": [
+            [
+              {
+                "t": "肉",
+                "r": "にく"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "食べません",
+                "r": "たべません"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "私",
+                "r": "わたし"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "肉",
+                "r": "にく"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "食べません",
+                "r": "たべません"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "肉",
+                "r": "にく"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "ちょっと",
+                "alt": [
+                  "一寸"
+                ]
+              },
+              {
+                "t": "…"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "肉",
+                "r": "にく"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "食べられません",
+                "r": "たべられません"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "魚",
+              "r": "さかな"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "niku",
+            "taberu",
+            "chotto"
+          ],
+          "note_fr": "「肉はちょっと…」 : laisser la phrase en suspens est une façon douce de dire non.",
+          "note_en": "「肉はちょっと…」: leaving the sentence unfinished is a soft way to say no."
+        }
+      ]
+    },
+    {
+      "slug": "restaurant-addition",
+      "icon": "会",
+      "jp": "お会計",
+      "title_fr": "Demander l'addition",
+      "title_en": "Asking for the bill",
+      "place_fr": "Le repas est fini. Il reste un peu de bouillon dans ton bol.",
+      "place_en": "The meal is over. A little broth is left in your bowl.",
+      "role_fr": "le serveur",
+      "role_en": "the waiter",
+      "tip_fr": "Au Japon, on ne laisse pas de pourboire, et on paie souvent à la caisse près de la porte. On pose l'argent dans le petit plateau, pas dans la main.",
+      "tip_en": "There is no tipping in Japan, and you often pay at the till by the door. Put the money in the small tray, not in the hand.",
+      "stories": [
+        "ramen-sous-la-pluie",
+        "soir-de-curry"
+      ],
+      "tasks": [
+        {
+          "id": "bon",
+          "prompt_fr": "Dis au serveur que c'était très bon.",
+          "prompt_en": "Tell the waiter it was very good.",
+          "answers": [
+            [
+              {
+                "t": "とても"
+              },
+              {
+                "t": "おいしかった"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "おいしかった"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すごく",
+                "alt": [
+                  "凄く"
+                ]
+              },
+              {
+                "t": "おいしかった"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "おいしい"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "oishii",
+            "totemo"
+          ],
+          "note_fr": "Au passé : おいしい devient おいしかった.",
+          "note_en": "In the past: おいしい becomes おいしかった."
+        },
+        {
+          "id": "addition",
+          "prompt_fr": "Demande l'addition.",
+          "prompt_en": "Ask for the bill.",
+          "answers": [
+            [
+              {
+                "t": "お会計",
+                "r": "おかいけい"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お会計",
+                "r": "おかいけい"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お会計",
+                "r": "おかいけい"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "お金",
+              "r": "おかね"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "onegaishimasu"
+          ],
+          "note_fr": "お会計 (おかいけい) : l'addition.",
+          "note_en": "お会計 (okaikei): the bill."
+        },
+        {
+          "id": "carte",
+          "prompt_fr": "Demande si tu peux payer par carte.",
+          "prompt_en": "Ask if you can pay by card.",
+          "answers": [
+            [
+              {
+                "t": "カード"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "使えます",
+                "r": "つかえます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "カード"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "払えます",
+                "r": "はらえます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "カード"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "お金",
+              "r": "おかね"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "tsukau"
+          ]
+        },
+        {
+          "id": "separe",
+          "prompt_fr": "Demande à payer chacun sa part.",
+          "prompt_en": "Ask to pay separately.",
+          "answers": [
+            [
+              {
+                "t": "別々",
+                "r": "べつべつ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "別々",
+                "r": "べつべつ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "できます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "別々",
+                "r": "べつべつ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "一緒",
+              "r": "いっしょ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "onegaishimasu"
+          ],
+          "note_fr": "別々 (べつべつ) : séparément. Le contraire : 一緒で (ensemble).",
+          "note_en": "別々 (betsubetsu): separately. The opposite: 一緒で (together)."
+        },
+        {
+          "id": "merci",
+          "prompt_fr": "En partant, remercie pour le repas.",
+          "prompt_en": "On your way out, thank them for the meal.",
+          "answers": [
+            [
+              {
+                "t": "ごちそうさま",
+                "alt": [
+                  "ご馳走様",
+                  "ごちそう様"
+                ]
+              },
+              {
+                "t": "でした"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ごちそうさま",
+                "alt": [
+                  "ご馳走様",
+                  "ごちそう様"
+                ]
+              },
+              {
+                "t": "でした"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "おいしかった"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ごちそうさま",
+                "alt": [
+                  "ご馳走様",
+                  "ごちそう様"
+                ]
+              },
+              {
+                "t": "でした"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "ありがとう"
+              },
+              {
+                "t": "ございました"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "いただきます"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "gochisousamadeshita"
+          ],
+          "note_fr": "「ごちそうさまでした」 se dit en partant, au personnel ou vers la cuisine.",
+          "note_en": "「ごちそうさまでした」 is said on the way out, to the staff or towards the kitchen."
+        }
+      ]
+    },
+    {
+      "slug": "cafe",
+      "icon": "茶",
+      "jp": "喫茶店で",
+      "title_fr": "Au café",
+      "title_en": "At the café",
+      "place_fr": "Un vieux café près de la gare, des tasses blanches, l'odeur du thé torréfié.",
+      "place_en": "An old café near the station, white cups, the smell of roasted tea.",
+      "role_fr": "la serveuse",
+      "role_en": "the waitress",
+      "tip_fr": "Un verre d'eau froide (お冷, おひや) arrive sans le demander, gratuit. Pour les toilettes, お手洗い est plus poli que トイレ.",
+      "tip_en": "A glass of cold water (お冷, ohiya) comes without asking, for free. For the toilets, お手洗い is politer than トイレ.",
+      "stories": [
+        "yuki-au-cafe",
+        "salon-de-the-a-kyoto",
+        "le-premier-matcha"
+      ],
+      "tasks": [
+        {
+          "id": "commande",
+          "prompt_fr": "Commande un matcha et un gâteau.",
+          "prompt_en": "Order a matcha and a cake.",
+          "answers": [
+            [
+              {
+                "t": "抹茶",
+                "r": "まっちゃ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "ケーキ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "抹茶",
+                "r": "まっちゃ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "ケーキ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "抹茶",
+                "r": "まっちゃ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "ケーキ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "抹茶",
+                "r": "まっちゃ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "ケーキ"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "や"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "matcha"
+          ],
+          "note_fr": "と relie deux choses : A と B.",
+          "note_en": "と joins two things: A と B."
+        },
+        {
+          "id": "chaud",
+          "prompt_fr": "La serveuse demande chaud ou glacé. Réponds : chaud, s'il vous plaît.",
+          "prompt_en": "The waitress asks hot or iced. Answer: hot, please.",
+          "cue": {
+            "segments": [
+              {
+                "t": "ホット"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "アイス"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "どちら"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "なさいます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Chaud ou glacé, qu'est-ce que vous prenez ?",
+            "en": "Hot or iced, which would you like?"
+          },
+          "answers": [
+            [
+              {
+                "t": "ホット"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ホット"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ホット"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ホット"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "アイス"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [],
+          "note_fr": "「〜でお願いします」 : pour choisir une option, très courant.",
+          "note_en": "「〜でお願いします」: the usual way to pick an option."
+        },
+        {
+          "id": "surplace",
+          "prompt_fr": "La serveuse demande : sur place ou à emporter ? Dis : sur place.",
+          "prompt_en": "The waitress asks: for here or to go? Say: for here.",
+          "cue": {
+            "segments": [
+              {
+                "t": "店内",
+                "r": "てんない"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お召し上がり",
+                "r": "おめしあがり"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お持ち帰り",
+                "r": "おもちかえり"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Sur place ou à emporter ?",
+            "en": "For here or to go?"
+          },
+          "answers": [
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "食べます",
+                "r": "たべます"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "店内",
+                "r": "てんない"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "持ち帰り",
+              "r": "もちかえり"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "taberu"
+          ],
+          "note_fr": "La serveuse parle en keigo (お召し上がり) ; toi, tu réponds simplement.",
+          "note_en": "The waitress speaks keigo (お召し上がり); you can answer plainly."
+        },
+        {
+          "id": "sucre",
+          "prompt_fr": "Demande si c'est sucré (en montrant un gâteau).",
+          "prompt_en": "Ask if it is sweet (pointing at a cake).",
+          "answers": [
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "甘い",
+                "r": "あまい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "甘い",
+                "r": "あまい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "甘い",
+                "r": "あまい"
+              },
+              {
+                "t": "でしょう"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "辛い",
+              "r": "からい"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "amai"
+          ]
+        },
+        {
+          "id": "toilettes",
+          "prompt_fr": "Demande où sont les toilettes.",
+          "prompt_en": "Ask where the toilets are.",
+          "answers": [
+            [
+              {
+                "t": "お手洗い",
+                "r": "おてあらい"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "トイレ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "トイレ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お手洗い",
+                "r": "おてあらい"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "だれ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "toire",
+            "doko"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "konbini",
+      "icon": "店",
+      "jp": "コンビニで",
+      "title_fr": "Au konbini",
+      "title_en": "At the konbini",
+      "place_fr": "Huit heures du matin, un konbini devant la gare. Tu poses un bento et un onigiri sur le comptoir.",
+      "place_en": "Eight in the morning, a konbini in front of the station. You put a bento and an onigiri on the counter.",
+      "role_fr": "le caissier",
+      "role_en": "the cashier",
+      "tip_fr": "Le caissier propose de réchauffer le bento et demande si tu veux un sac (payant depuis 2020). « Daijoubu desu » est un « non merci » poli.",
+      "tip_en": "The cashier offers to heat your bento and asks if you want a bag (charged since 2020). Daijoubu desu is a polite \"no thanks\".",
+      "stories": [
+        "un-matin-a-tokyo",
+        "onigiri-pour-le-pique-nique"
+      ],
+      "tasks": [
+        {
+          "id": "chauffer",
+          "prompt_fr": "Le caissier propose de réchauffer le bento. Dis oui, s'il vous plaît.",
+          "prompt_en": "The cashier offers to heat the bento. Say yes, please.",
+          "cue": {
+            "segments": [
+              {
+                "t": "お弁当",
+                "r": "おべんとう"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "温めます",
+                "r": "あたためます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Je vous réchauffe le bento ?",
+            "en": "Shall I heat up your bento?"
+          },
+          "answers": [
+            [
+              {
+                "t": "はい"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "はい"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "温めて",
+                "r": "あたためて"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "いいえ"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "hai",
+            "onegaishimasu"
+          ]
+        },
+        {
+          "id": "sac",
+          "prompt_fr": "On te demande si tu veux un sac. Dis que non, merci.",
+          "prompt_en": "You are asked if you want a bag. Say no, thanks.",
+          "cue": {
+            "segments": [
+              {
+                "t": "袋",
+                "r": "ふくろ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "ご利用",
+                "r": "ごりよう"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Vous voulez un sac ?",
+            "en": "Would you like a bag?"
+          },
+          "answers": [
+            [
+              {
+                "t": "大丈夫",
+                "r": "だいじょうぶ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "いいえ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "大丈夫",
+                "r": "だいじょうぶ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "袋",
+                "r": "ふくろ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "いりません"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "いいえ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "結構",
+                "r": "けっこう"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "はい"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "daijoubu",
+            "iie"
+          ],
+          "note_fr": "「大丈夫です」 : « ça ira », le non le plus doux.",
+          "note_en": "「大丈夫です」: \"I'm fine\", the softest no."
+        },
+        {
+          "id": "baguettes",
+          "prompt_fr": "Demande des baguettes.",
+          "prompt_en": "Ask for chopsticks.",
+          "answers": [
+            [
+              {
+                "t": "お箸",
+                "r": "おはし"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お箸",
+                "r": "おはし"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "箸",
+                "r": "はし"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お箸",
+                "r": "おはし"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "スプーン"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "hashi-baguettes"
+          ]
+        },
+        {
+          "id": "parapluies",
+          "prompt_fr": "Demande où sont les parapluies.",
+          "prompt_en": "Ask where the umbrellas are.",
+          "answers": [
+            [
+              {
+                "t": "傘",
+                "r": "かさ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "傘",
+                "r": "かさ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "傘",
+                "r": "かさ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "いつ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "kasa",
+            "doko"
+          ]
+        },
+        {
+          "id": "prix",
+          "prompt_fr": "Montre un article et demande combien il coûte.",
+          "prompt_en": "Point at an item and ask how much it is.",
+          "answers": [
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "これ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "いくつ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "ikura"
+          ],
+          "note_fr": "いくら : combien (d'argent) ; いくつ : combien (de choses).",
+          "note_en": "いくら: how much (money); いくつ: how many (things)."
+        }
+      ]
+    },
+    {
+      "slug": "gare",
+      "icon": "駅",
+      "jp": "駅で",
+      "title_fr": "À la gare",
+      "title_en": "At the station",
+      "place_fr": "Gare de Tokyo, un guichet. Tu veux aller à Kyoto en shinkansen.",
+      "place_en": "Tokyo station, a ticket office. You want to go to Kyoto by shinkansen.",
+      "role_fr": "l'employé du guichet",
+      "role_en": "the ticket clerk",
+      "tip_fr": "Les quais sont numérotés : 何番線 (なんばんせん), « quel quai ». Au shinkansen, 自由席 est la voiture sans réservation, 指定席 avec place réservée.",
+      "tip_en": "Platforms are numbered: 何番線 (nanbansen), \"which platform\". On the shinkansen, 自由席 cars have no reservation, 指定席 have a reserved seat.",
+      "stories": [
+        "shinkansen-vers-le-fuji",
+        "le-parapluie-oublie"
+      ],
+      "tasks": [
+        {
+          "id": "billet",
+          "prompt_fr": "Demande un billet pour Kyoto.",
+          "prompt_en": "Ask for a ticket to Kyoto.",
+          "answers": [
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "まで"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "切符",
+                "r": "きっぷ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "まで"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "一枚",
+                "r": "いちまい",
+                "alt": [
+                  "1枚"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "まで"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "切符",
+                "r": "きっぷ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "一枚",
+                "r": "いちまい",
+                "alt": [
+                  "1枚"
+                ]
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "から"
+            },
+            {
+              "t": "に"
+            }
+          ],
+          "words": [
+            "kippu",
+            "mai"
+          ],
+          "note_fr": "まで : jusqu'à. Un billet se compte 一枚 (いちまい), comme une feuille.",
+          "note_en": "まで: as far as. A ticket is counted 一枚 (ichimai), like a sheet."
+        },
+        {
+          "id": "quai",
+          "prompt_fr": "Demande de quel quai part le train pour Kyoto.",
+          "prompt_en": "Ask which platform the Kyoto train leaves from.",
+          "answers": [
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "行き",
+                "r": "いき",
+                "alt": [
+                  "ゆき"
+                ]
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何番線",
+                "r": "なんばんせん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "行く",
+                "r": "いく"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何番線",
+                "r": "なんばんせん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "京都",
+                "r": "きょうと"
+              },
+              {
+                "t": "行き",
+                "r": "いき",
+                "alt": [
+                  "ゆき"
+                ]
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何番線",
+                "r": "なんばんせん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "来る",
+              "r": "くる"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "iku",
+            "densha",
+            "hoomu"
+          ],
+          "note_fr": "行き (いき ou ゆき) : « à destination de ».",
+          "note_en": "行き (iki or yuki): \"bound for\"."
+        },
+        {
+          "id": "heure",
+          "prompt_fr": "Demande à quelle heure part le prochain train.",
+          "prompt_en": "Ask what time the next train leaves.",
+          "answers": [
+            [
+              {
+                "t": "次",
+                "r": "つぎ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "次",
+                "r": "つぎ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "出ます",
+                "r": "でます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "次",
+                "r": "つぎ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "発",
+                "r": "はつ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "前",
+              "r": "まえ"
+            },
+            {
+              "t": "何人",
+              "r": "なんにん"
+            }
+          ],
+          "words": [
+            "densha",
+            "nanji",
+            "deru"
+          ]
+        },
+        {
+          "id": "arret",
+          "prompt_fr": "Demande si ce train s'arrête à Nagoya.",
+          "prompt_en": "Ask if this train stops at Nagoya.",
+          "answers": [
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "名古屋",
+                "r": "なごや"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "止まります",
+                "r": "とまります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "電車",
+                "r": "でんしゃ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "名古屋",
+                "r": "なごや"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "止まります",
+                "r": "とまります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "名古屋",
+                "r": "なごや"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "止まります",
+                "r": "とまります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "を"
+            },
+            {
+              "t": "行きます",
+              "r": "いきます"
+            }
+          ],
+          "words": [
+            "densha",
+            "tomaru"
+          ]
+        },
+        {
+          "id": "changer",
+          "prompt_fr": "Demande où il faut changer de train.",
+          "prompt_en": "Ask where you need to change trains.",
+          "answers": [
+            [
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "乗り換えます",
+                "r": "のりかえます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "乗り換え",
+                "r": "のりかえ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "乗り換えれば",
+                "r": "のりかえれば"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "いつ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "doko",
+            "norikaeru"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chemin",
+      "icon": "道",
+      "jp": "道を聞く",
+      "title_fr": "Demander son chemin",
+      "title_en": "Asking the way",
+      "place_fr": "Tu es perdu·e dans un quartier calme de Kyoto, ton plan à la main.",
+      "place_en": "You are lost in a quiet part of Kyoto, map in hand.",
+      "role_fr": "une passante",
+      "role_en": "a passer-by",
+      "tip_fr": "Les rues japonaises ont rarement un nom : on se repère aux gares, aux carrefours et aux konbini. Le poste de police (交番) aide volontiers, et souvent on t'accompagne.",
+      "tip_en": "Japanese streets rarely have names: people find their way by stations, crossings and konbini. The police box (交番) is happy to help, and people often walk you there.",
+      "stories": [
+        "yuki-au-cafe",
+        "mille-torii-a-kyoto"
+      ],
+      "tasks": [
+        {
+          "id": "gare",
+          "prompt_fr": "Interpelle poliment quelqu'un et demande où est la gare.",
+          "prompt_en": "Politely stop someone and ask where the station is.",
+          "answers": [
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "駅",
+                "r": "えき"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "駅",
+                "r": "えき"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どこ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "すみません",
+                "alt": [
+                  "済みません"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "駅",
+                "r": "えき"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "どちら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "だれ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "sumimasen",
+            "eki",
+            "doko"
+          ]
+        },
+        {
+          "id": "loin",
+          "prompt_fr": "Demande si c'est loin d'ici.",
+          "prompt_en": "Ask if it is far from here.",
+          "answers": [
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "遠い",
+                "r": "とおい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "遠い",
+                "r": "とおい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ここ"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "遠い",
+                "r": "とおい"
+              },
+              {
+                "t": "でしょう"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "まで"
+            },
+            {
+              "t": "近い",
+              "r": "ちかい"
+            }
+          ],
+          "words": []
+        },
+        {
+          "id": "minutes",
+          "prompt_fr": "Demande combien de minutes il faut à pied.",
+          "prompt_en": "Ask how many minutes it is on foot.",
+          "answers": [
+            [
+              {
+                "t": "歩いて",
+                "r": "あるいて"
+              },
+              {
+                "t": "何分",
+                "r": "なんぷん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "歩いて",
+                "r": "あるいて"
+              },
+              {
+                "t": "何分",
+                "r": "なんぷん"
+              },
+              {
+                "t": "ぐらい",
+                "alt": [
+                  "くらい"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "歩いて",
+                "r": "あるいて"
+              },
+              {
+                "t": "何分",
+                "r": "なんぷん"
+              },
+              {
+                "t": "かかります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "何時",
+              "r": "なんじ"
+            },
+            {
+              "t": "走って",
+              "r": "はしって"
+            }
+          ],
+          "words": [
+            "aruku",
+            "gurai"
+          ],
+          "note_fr": "歩いて : à pied (en marchant).",
+          "note_en": "歩いて: on foot (walking)."
+        },
+        {
+          "id": "verifier",
+          "prompt_fr": "Répète pour vérifier : tout droit, puis à droite ?",
+          "prompt_en": "Repeat to check: straight on, then right?",
+          "cue": {
+            "segments": [
+              {
+                "t": "この"
+              },
+              {
+                "t": "道",
+                "r": "みち"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "まっすぐ"
+              },
+              {
+                "t": "行って",
+                "r": "いって"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "二つ目",
+                "r": "ふたつめ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "角",
+                "r": "かど"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "右",
+                "r": "みぎ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Allez tout droit dans cette rue, et au deuxième coin, à droite.",
+            "en": "Go straight down this street, and right at the second corner."
+          },
+          "answers": [
+            [
+              {
+                "t": "まっすぐ",
+                "alt": [
+                  "真っ直ぐ",
+                  "まっ直ぐ"
+                ]
+              },
+              {
+                "t": "行って",
+                "r": "いって"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "右",
+                "r": "みぎ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "まっすぐ",
+                "alt": [
+                  "真っ直ぐ",
+                  "まっ直ぐ"
+                ]
+              },
+              {
+                "t": "行って",
+                "r": "いって"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "右",
+                "r": "みぎ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "ね"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "まっすぐ",
+                "alt": [
+                  "真っ直ぐ",
+                  "まっ直ぐ"
+                ]
+              },
+              {
+                "t": "行って",
+                "r": "いって"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "右",
+                "r": "みぎ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "曲がります",
+                "r": "まがります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "まっすぐ",
+                "alt": [
+                  "真っ直ぐ",
+                  "まっ直ぐ"
+                ]
+              },
+              {
+                "t": "行って",
+                "r": "いって"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "二つ目",
+                "r": "ふたつめ",
+                "alt": [
+                  "2つ目"
+                ]
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "角",
+                "r": "かど"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "右",
+                "r": "みぎ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "ね"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "左",
+              "r": "ひだり"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "massugu",
+            "migi",
+            "iku"
+          ],
+          "note_fr": "Le ね final demande une confirmation : « c'est bien ça ? ».",
+          "note_en": "A final ね asks for confirmation: \"right?\"."
+        },
+        {
+          "id": "konbini",
+          "prompt_fr": "Demande s'il y a un konbini près d'ici.",
+          "prompt_en": "Ask if there is a konbini near here.",
+          "answers": [
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "近く",
+                "r": "ちかく"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "コンビニ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "近く",
+                "r": "ちかく"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "コンビニ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "近く",
+                "r": "ちかく"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "コンビニ"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "います"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "chikaku",
+            "konbini"
+          ],
+          "note_fr": "Pour un lieu ou un objet, あります ; pour une personne ou un animal, います.",
+          "note_en": "For a place or a thing, あります; for a person or an animal, います."
+        },
+        {
+          "id": "merci",
+          "prompt_fr": "Dis que tu as compris et remercie.",
+          "prompt_en": "Say you understood and thank her.",
+          "answers": [
+            [
+              {
+                "t": "分かりました",
+                "r": "わかりました"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "ありがとう"
+              },
+              {
+                "t": "ございます"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ありがとう"
+              },
+              {
+                "t": "ございます"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "分かりました",
+                "r": "わかりました"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "分かりました",
+                "r": "わかりました"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "ありがとう"
+              },
+              {
+                "t": "ございました"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "すみません"
+            },
+            {
+              "t": "分かります",
+              "r": "わかります"
+            }
+          ],
+          "words": [
+            "wakaru",
+            "arigatougozaimasu"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "se-presenter",
+      "icon": "名",
+      "jp": "自己紹介",
+      "title_fr": "Se présenter",
+      "title_en": "Introducing yourself",
+      "place_fr": "Dans un petit salon de thé, la patronne te demande d'où tu viens. Ici, tu t'appelles Léo, pour l'exercice.",
+      "place_en": "In a small tea house, the owner asks where you come from. Here your name is Léo, for practice.",
+      "role_fr": "la patronne du salon de thé",
+      "role_en": "the tea-house owner",
+      "tip_fr": "On ne se serre pas la main : une petite inclinaison suffit. On ne met jamais « san » après son propre nom.",
+      "tip_en": "No handshake: a slight bow is enough. Never put san after your own name.",
+      "stories": [
+        "yuki-au-cafe",
+        "salon-de-the-a-kyoto"
+      ],
+      "tasks": [
+        {
+          "id": "nom",
+          "prompt_fr": "Dis « enchanté » et ton prénom : Léo.",
+          "prompt_en": "Say \"nice to meet you\" and your name: Léo.",
+          "answers": [
+            [
+              {
+                "t": "はじめまして",
+                "alt": [
+                  "初めまして"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "レオ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "はじめまして",
+                "alt": [
+                  "初めまして"
+                ]
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "レオ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "言います",
+                "r": "いいます"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "はじめまして",
+                "alt": [
+                  "初めまして"
+                ]
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "レオ"
+              },
+              {
+                "t": "と"
+              },
+              {
+                "t": "申します",
+                "r": "もうします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "さん"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "hajimemashite"
+          ],
+          "note_fr": "「レオと申します」 est plus humble ; 「レオです」 suffit.",
+          "note_en": "「レオと申します」 is humbler; 「レオです」 is enough."
+        },
+        {
+          "id": "francais",
+          "prompt_fr": "Dis que tu es français.",
+          "prompt_en": "Say you are French.",
+          "answers": [
+            [
+              {
+                "t": "フランス人",
+                "r": "フランスじん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "私",
+                "r": "わたし"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "フランス人",
+                "r": "フランスじん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "フランス"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "来ました",
+                "r": "きました"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "日本人",
+              "r": "にほんじん"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "furansujin",
+            "watashi"
+          ]
+        },
+        {
+          "id": "etudie",
+          "prompt_fr": "Dis que tu étudies le japonais.",
+          "prompt_en": "Say you are studying Japanese.",
+          "answers": [
+            [
+              {
+                "t": "日本語",
+                "r": "にほんご"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "勉強",
+                "r": "べんきょう"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "今",
+                "r": "いま"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "日本語",
+                "r": "にほんご"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "勉強",
+                "r": "べんきょう"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "日本語",
+                "r": "にほんご"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "勉強",
+                "r": "べんきょう"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "英語",
+              "r": "えいご"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "nihongo",
+            "benkyou"
+          ],
+          "note_fr": "〜しています : en ce moment, une action qui dure.",
+          "note_en": "〜しています: an ongoing action."
+        },
+        {
+          "id": "peu",
+          "prompt_fr": "Dis que tu parles un peu japonais.",
+          "prompt_en": "Say you speak a little Japanese.",
+          "answers": [
+            [
+              {
+                "t": "日本語",
+                "r": "にほんご"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "話せます",
+                "r": "はなせます"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "日本語",
+                "r": "にほんご"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "話せます",
+                "r": "はなせます"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "だけ"
+              },
+              {
+                "t": "話せます",
+                "r": "はなせます"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "たくさん"
+            },
+            {
+              "t": "話します",
+              "r": "はなします"
+            }
+          ],
+          "words": [
+            "nihongo",
+            "sukoshi",
+            "hanasu"
+          ],
+          "note_fr": "話せます : « je peux parler » (forme potentielle de 話す).",
+          "note_en": "話せます: \"I can speak\" (potential form of 話す)."
+        },
+        {
+          "id": "lentement",
+          "prompt_fr": "Demande de parler lentement.",
+          "prompt_en": "Ask her to speak slowly.",
+          "answers": [
+            [
+              {
+                "t": "ゆっくり"
+              },
+              {
+                "t": "話して",
+                "r": "はなして"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "もう"
+              },
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "ゆっくり"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "ゆっくり"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "もう"
+              },
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "ゆっくり"
+              },
+              {
+                "t": "話して",
+                "r": "はなして"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "速く",
+              "r": "はやく"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "hanasu"
+          ]
+        },
+        {
+          "id": "fin",
+          "prompt_fr": "Termine poliment, comme on le fait en se présentant.",
+          "prompt_en": "Close politely, as one does after an introduction.",
+          "answers": [
+            [
+              {
+                "t": "よろしく",
+                "alt": [
+                  "宜しく"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "どうぞ"
+              },
+              {
+                "t": "よろしく",
+                "alt": [
+                  "宜しく"
+                ]
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "ありがとう"
+            },
+            {
+              "t": "ます"
+            }
+          ],
+          "words": [
+            "yoroshikuonegaishimasu",
+            "douzo"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hotel",
+      "icon": "宿",
+      "jp": "ホテルで",
+      "title_fr": "À l'hôtel",
+      "title_en": "At the hotel",
+      "place_fr": "Fin d'après-midi, la réception d'un petit hôtel. Ta réservation est au nom de Martin.",
+      "place_en": "Late afternoon, the front desk of a small hotel. Your booking is under the name Martin.",
+      "role_fr": "la réceptionniste",
+      "role_en": "the receptionist",
+      "tip_fr": "Dans un ryokan, on enlève ses chaussures à l'entrée, et le yukata de la chambre se porte pour aller au bain, pan gauche par-dessus le droit.",
+      "tip_en": "In a ryokan you take your shoes off at the entrance, and the room's yukata is worn to the bath, left side over right.",
+      "stories": [
+        "shinkansen-vers-le-fuji",
+        "mille-torii-a-kyoto"
+      ],
+      "tasks": [
+        {
+          "id": "reservation",
+          "prompt_fr": "Dis que tu as réservé, au nom de Martin.",
+          "prompt_en": "Say you have a booking under the name Martin.",
+          "cue": {
+            "segments": [
+              {
+                "t": "いらっしゃいませ"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "チェックイン"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Bienvenue. C'est pour l'arrivée ?",
+            "en": "Welcome. Are you checking in?"
+          },
+          "answers": [
+            [
+              {
+                "t": "予約",
+                "r": "よやく"
+              },
+              {
+                "t": "した"
+              },
+              {
+                "t": "マルタン"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "マルタン"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "予約",
+                "r": "よやく"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "予約",
+                "r": "よやく"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              },
+              {
+                "t": "マルタン"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "はい"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "マルタン"
+              },
+              {
+                "t": "で"
+              },
+              {
+                "t": "予約",
+                "r": "よやく"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "名前",
+              "r": "なまえ"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "yoyaku"
+          ]
+        },
+        {
+          "id": "bagages",
+          "prompt_fr": "Demande si tu peux laisser tes bagages.",
+          "prompt_en": "Ask if you can leave your luggage.",
+          "answers": [
+            [
+              {
+                "t": "荷物",
+                "r": "にもつ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "預けて",
+                "r": "あずけて"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "荷物",
+                "r": "にもつ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "預けられます",
+                "r": "あずけられます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "荷物",
+                "r": "にもつ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "お願いできます",
+                "r": "おねがいできます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "荷物",
+                "r": "にもつ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "預かって",
+                "r": "あずかって"
+              },
+              {
+                "t": "もらえます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "持って",
+              "r": "もって"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "nimotsu"
+          ],
+          "note_fr": "預ける (あずける) : confier, laisser en garde.",
+          "note_en": "預ける (azukeru): to leave something in someone's care."
+        },
+        {
+          "id": "petitdej",
+          "prompt_fr": "Demande à quelle heure est le petit-déjeuner.",
+          "prompt_en": "Ask what time breakfast is.",
+          "answers": [
+            [
+              {
+                "t": "朝ご飯",
+                "r": "あさごはん"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "朝ご飯",
+                "r": "あさごはん"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "朝食",
+                "r": "ちょうしょく"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "晩ご飯",
+              "r": "ばんごはん"
+            },
+            {
+              "t": "まで"
+            }
+          ],
+          "words": [
+            "asagohan",
+            "nanji"
+          ],
+          "note_fr": "Les hôtels écrivent souvent 朝食 (ちょうしょく) pour le petit-déjeuner.",
+          "note_en": "Hotels often write 朝食 (choushoku) for breakfast."
+        },
+        {
+          "id": "wifi",
+          "prompt_fr": "Demande le mot de passe du wifi.",
+          "prompt_en": "Ask for the wifi password.",
+          "answers": [
+            [
+              {
+                "t": "Wi-Fi",
+                "r": "ワイファイ",
+                "alt": [
+                  "wifi",
+                  "ワイファイ"
+                ]
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "パスワード"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何",
+                "r": "なん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "Wi-Fi",
+                "r": "ワイファイ",
+                "alt": [
+                  "wifi",
+                  "ワイファイ"
+                ]
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "パスワード"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "教えて",
+                "r": "おしえて"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "Wi-Fi",
+                "r": "ワイファイ",
+                "alt": [
+                  "wifi",
+                  "ワイファイ"
+                ]
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "パスワード"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "教えて",
+                "r": "おしえて"
+              },
+              {
+                "t": "もらえます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "が"
+            },
+            {
+              "t": "どこ"
+            }
+          ],
+          "words": [
+            "oshieru"
+          ]
+        },
+        {
+          "id": "depart",
+          "prompt_fr": "Demande jusqu'à quelle heure il faut libérer la chambre (le check-out).",
+          "prompt_en": "Ask until what time you have to leave the room (check-out).",
+          "answers": [
+            [
+              {
+                "t": "チェックアウト"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "まで"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "チェックアウト"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "何時",
+                "r": "なんじ"
+              },
+              {
+                "t": "まで"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "出れば",
+                "r": "でれば"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "から"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "nanji"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vetements",
+      "icon": "服",
+      "jp": "服を買う",
+      "title_fr": "Acheter un vêtement",
+      "title_en": "Buying clothes",
+      "place_fr": "Un magasin de vêtements à Shibuya. Une chemise te plaît.",
+      "place_en": "A clothes shop in Shibuya. You like a shirt.",
+      "role_fr": "la vendeuse",
+      "role_en": "the shop assistant",
+      "tip_fr": "On enlève ses chaussures avant d'entrer dans la cabine d'essayage (試着室). Avec un passeport, certains magasins vendent hors taxe (免税).",
+      "tip_en": "You take your shoes off before stepping into the fitting room (試着室). With a passport, some shops sell tax-free (免税).",
+      "stories": [
+        "liste-de-courses-au-marche",
+        "l-anniversaire-de-ken"
+      ],
+      "tasks": [
+        {
+          "id": "essayer",
+          "prompt_fr": "Demande si tu peux l'essayer.",
+          "prompt_en": "Ask if you can try it on.",
+          "answers": [
+            [
+              {
+                "t": "着て",
+                "r": "きて"
+              },
+              {
+                "t": "みて"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "試着",
+                "r": "しちゃく"
+              },
+              {
+                "t": "して"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "着て",
+                "r": "きて"
+              },
+              {
+                "t": "みて"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "試着",
+                "r": "しちゃく"
+              },
+              {
+                "t": "できます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "見て",
+              "r": "みて"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "kiru-porter"
+          ],
+          "note_fr": "着て みる : essayer de porter (〜てみる : essayer de faire).",
+          "note_en": "着てみる: to try wearing (〜てみる: to try doing)."
+        },
+        {
+          "id": "grand",
+          "prompt_fr": "Demande s'il y a une taille plus grande.",
+          "prompt_en": "Ask if there is a bigger size.",
+          "answers": [
+            [
+              {
+                "t": "もっと"
+              },
+              {
+                "t": "大きい",
+                "r": "おおきい"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "もう"
+              },
+              {
+                "t": "少し",
+                "r": "すこし"
+              },
+              {
+                "t": "大きい",
+                "r": "おおきい"
+              },
+              {
+                "t": "サイズ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "大きい",
+                "r": "おおきい"
+              },
+              {
+                "t": "サイズ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "小さい",
+              "r": "ちいさい"
+            },
+            {
+              "t": "います"
+            }
+          ],
+          "words": [
+            "motto",
+            "ookii"
+          ],
+          "note_fr": "大きいの : « une grande » (の remplace la chose).",
+          "note_en": "大きいの: \"a big one\" (の stands for the thing)."
+        },
+        {
+          "id": "bleu",
+          "prompt_fr": "Demande s'il existe en bleu.",
+          "prompt_en": "Ask if it comes in blue.",
+          "answers": [
+            [
+              {
+                "t": "青い",
+                "r": "あおい"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "青い",
+                "r": "あおい"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "も"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "青",
+                "r": "あお"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "赤い",
+              "r": "あかい"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "aoi"
+          ]
+        },
+        {
+          "id": "prix",
+          "prompt_fr": "Demande combien coûte cette chemise.",
+          "prompt_en": "Ask how much this shirt is.",
+          "answers": [
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "シャツ"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "この"
+              },
+              {
+                "t": "シャツ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "いくら"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "あの"
+            },
+            {
+              "t": "いくつ"
+            }
+          ],
+          "words": [
+            "shatsu",
+            "ikura"
+          ]
+        },
+        {
+          "id": "prendre",
+          "prompt_fr": "Dis que tu la prends.",
+          "prompt_en": "Say you'll take it.",
+          "answers": [
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "します"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "を"
+              },
+              {
+                "t": "ください",
+                "alt": [
+                  "下さい"
+                ]
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "これ"
+              },
+              {
+                "t": "、"
+              },
+              {
+                "t": "お願いします",
+                "r": "おねがいします"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "それ"
+            },
+            {
+              "t": "が"
+            }
+          ],
+          "words": [
+            "onegaishimasu"
+          ],
+          "note_fr": "「これにします」 : « je prends celle-ci », on choisit.",
+          "note_en": "「これにします」: \"I'll take this one\", you decide."
+        }
+      ]
+    },
+    {
+      "slug": "medecin",
+      "icon": "薬",
+      "jp": "病院と薬局",
+      "title_fr": "Chez le médecin",
+      "title_en": "At the doctor's",
+      "place_fr": "Une petite clinique de quartier, puis la pharmacie d'à côté. Tu ne te sens pas bien depuis hier.",
+      "place_en": "A small local clinic, then the pharmacy next door. You have felt unwell since yesterday.",
+      "role_fr": "le médecin, puis le pharmacien",
+      "role_en": "the doctor, then the pharmacist",
+      "tip_fr": "Pour une urgence, le 119 (ambulance). En pharmacie, on « boit » un médicament : 薬を飲む. Prends ton passeport. On te dira « お大事に » : prends soin de toi.",
+      "tip_en": "In an emergency, call 119 (ambulance). In Japanese you \"drink\" medicine: 薬を飲む. Bring your passport. You will hear お大事に: take care.",
+      "stories": [],
+      "tasks": [
+        {
+          "id": "tete",
+          "prompt_fr": "Dis que tu as mal à la tête.",
+          "prompt_en": "Say you have a headache.",
+          "cue": {
+            "segments": [
+              {
+                "t": "どう"
+              },
+              {
+                "t": "しました"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            "fr": "Qu'est-ce qui ne va pas ?",
+            "en": "What seems to be the problem?"
+          },
+          "answers": [
+            [
+              {
+                "t": "頭",
+                "r": "あたま"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "頭",
+                "r": "あたま"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "ちょっと",
+                "alt": [
+                  "一寸"
+                ]
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "頭",
+                "r": "あたま"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "ん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "お腹",
+              "r": "おなか"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "itai"
+          ],
+          "note_fr": "〜が痛いです : j'ai mal à ～.",
+          "note_en": "〜が痛いです: my ～ hurts."
+        },
+        {
+          "id": "fievre",
+          "prompt_fr": "Dis que tu as de la fièvre depuis hier.",
+          "prompt_en": "Say you have had a fever since yesterday.",
+          "answers": [
+            [
+              {
+                "t": "昨日",
+                "r": "きのう"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "熱",
+                "r": "ねつ"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "昨日",
+                "r": "きのう"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "熱",
+                "r": "ねつ"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "ある"
+              },
+              {
+                "t": "ん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "昨日",
+                "r": "きのう"
+              },
+              {
+                "t": "から"
+              },
+              {
+                "t": "熱",
+                "r": "ねつ"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "出て",
+                "r": "でて"
+              },
+              {
+                "t": "います"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "まで"
+            },
+            {
+              "t": "今日",
+              "r": "きょう"
+            }
+          ],
+          "words": [
+            "kinou"
+          ],
+          "note_fr": "熱 (ねつ) : la fièvre ; から : depuis.",
+          "note_en": "熱 (netsu): fever; から: since."
+        },
+        {
+          "id": "ventre",
+          "prompt_fr": "Dis que tu as mal au ventre.",
+          "prompt_en": "Say you have a stomach ache.",
+          "answers": [
+            [
+              {
+                "t": "お腹",
+                "r": "おなか"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お腹",
+                "r": "おなか"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "ちょっと",
+                "alt": [
+                  "一寸"
+                ]
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "お腹",
+                "r": "おなか"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "痛い",
+                "r": "いたい"
+              },
+              {
+                "t": "ん"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "頭",
+              "r": "あたま"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [
+            "onaka",
+            "itai"
+          ]
+        },
+        {
+          "id": "rhume",
+          "prompt_fr": "À la pharmacie, demande s'il y a un médicament contre le rhume.",
+          "prompt_en": "At the pharmacy, ask if they have cold medicine.",
+          "answers": [
+            [
+              {
+                "t": "風邪",
+                "r": "かぜ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "薬",
+                "r": "くすり"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "風邪薬",
+                "r": "かぜぐすり"
+              },
+              {
+                "t": "は"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "風邪",
+                "r": "かぜ"
+              },
+              {
+                "t": "の"
+              },
+              {
+                "t": "薬",
+                "r": "くすり"
+              },
+              {
+                "t": "が"
+              },
+              {
+                "t": "あります"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "います"
+            },
+            {
+              "t": "を"
+            }
+          ],
+          "words": [],
+          "note_fr": "風邪 (かぜ) : le rhume ; s'écrit autrement que 風 (le vent), même lecture.",
+          "note_en": "風邪 (kaze): a cold; written differently from 風 (wind), same reading."
+        },
+        {
+          "id": "combien",
+          "prompt_fr": "Demande combien de fois par jour il faut le prendre.",
+          "prompt_en": "Ask how many times a day to take it.",
+          "answers": [
+            [
+              {
+                "t": "一日",
+                "r": "いちにち",
+                "alt": [
+                  "1日"
+                ]
+              },
+              {
+                "t": "何回",
+                "r": "なんかい"
+              },
+              {
+                "t": "飲みます",
+                "r": "のみます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "一日",
+                "r": "いちにち",
+                "alt": [
+                  "1日"
+                ]
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "何回",
+                "r": "なんかい"
+              },
+              {
+                "t": "飲みます",
+                "r": "のみます"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "一日",
+                "r": "いちにち",
+                "alt": [
+                  "1日"
+                ]
+              },
+              {
+                "t": "何回",
+                "r": "なんかい"
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ],
+            [
+              {
+                "t": "一日",
+                "r": "いちにち",
+                "alt": [
+                  "1日"
+                ]
+              },
+              {
+                "t": "に"
+              },
+              {
+                "t": "何回",
+                "r": "なんかい"
+              },
+              {
+                "t": "飲めば",
+                "r": "のめば"
+              },
+              {
+                "t": "いい",
+                "alt": [
+                  "良い"
+                ]
+              },
+              {
+                "t": "です"
+              },
+              {
+                "t": "か"
+              },
+              {
+                "t": "。"
+              }
+            ]
+          ],
+          "distractors": [
+            {
+              "t": "食べます",
+              "r": "たべます"
+            },
+            {
+              "t": "何時",
+              "r": "なんじ"
+            }
+          ],
+          "words": [
+            "nomu",
+            "kai-fois"
+          ],
+          "note_fr": "Un médicament se « boit » : 飲みます, même en comprimé.",
+          "note_en": "Medicine is \"drunk\": 飲みます, even a pill."
+        }
+      ]
+    }
+  ]
+}

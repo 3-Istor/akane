@@ -120,6 +120,9 @@ NEW_FLAGS = {"jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery":
 NEW_FLAGS = {**NEW_FLAGS, "kon_learns": True, "vigil": True, "survival": True}  # test_kon.py, test_vigil.py, test_survival.py
 NEW_FLAGS = {**NEW_FLAGS, "night_plan": True}  # test_night.py
 NEW_FLAGS = {**NEW_FLAGS, "kanji": True}  # test_kanji.py
+NEW_FLAGS = {**NEW_FLAGS, "writing": True}  # test_writing.py
+NEW_FLAGS = {**NEW_FLAGS, "twins": True}  # test_twins.py
+NEW_FLAGS = {**NEW_FLAGS, "speaking": True}  # test_scenes.py
 
 
 def test_me_has_default_flags_and_is_admin(client, db):

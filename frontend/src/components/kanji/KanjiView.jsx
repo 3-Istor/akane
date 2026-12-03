@@ -5,6 +5,12 @@ import { errorMessage } from '../../lib/errors.js'
 import { familyCount, uniqueKun } from '../../lib/kanji.js'
 import { track } from '../../lib/track.js'
 import Art from '../Art.jsx'
+import Icon from '../Icon.jsx'
+import ListenWord, { useWordIndex } from '../ListenWord.jsx'
+import { useAudioState } from '../SpeakerButton.jsx'
+import { playSequence, stop, wordUrl } from '../../lib/audio.js'
+import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
+import { sfx, sfxVerdict } from '../../lib/sfx.js'
 import Credits from './Credits.jsx'
 import StrokePlayer from './StrokePlayer.jsx'
 import TracePad from './TracePad.jsx'
@@ -25,8 +31,12 @@ function Kun({ value }) {
 function Guess({ guess, on, onAnswer }) {
   const t = useT()
   const [choice, setChoice] = useState(undefined) // undefined: not answered; null: "I don't know"
+  const answered = choice !== undefined
   const answer = (value) => {
+    if (answered) return
     setChoice(value)
+    if (value === null) sfx('tap')
+    else sfxVerdict(on.includes(value))
     onAnswer(value)
   }
   const ok = choice != null && on.includes(choice)
@@ -41,24 +51,37 @@ function Guess({ guess, on, onAnswer }) {
         <p className="kanji-guess__clue">
           {t('kanji.guess.clue', { known: guess.known.join('、'), family: guess.family })}
         </p>
-        {choice === undefined ? (
-          <div className="kanji-guess__choices" role="group" aria-labelledby="kanji-guess-title">
-            {guess.choices.map((c) => (
-              <button key={c} type="button" className="kanji-guess__choice" lang="ja" onClick={() => answer(c)}>
+        <div className="kanji-guess__choices" role="group" aria-labelledby="kanji-guess-title">
+          {guess.choices.map((c) => {
+            const state = choiceState({ answered, chosen: c === choice, right: on.includes(c) })
+            return (
+              <button
+                key={c}
+                type="button"
+                className={`kanji-guess__choice ${choiceClass(state)}`}
+                lang="ja"
+                aria-disabled={answered ? true : undefined}
+                onClick={() => answer(c)}
+              >
                 {c}
+                <ChoiceMark state={state} />
               </button>
-            ))}
+            )
+          })}
+          {!answered && (
             <button type="button" className="kanji-ctl kanji-ctl--quiet" onClick={() => answer(null)}>
               {t('kanji.guess.skip')}
             </button>
-          </div>
-        ) : (
+          )}
+        </div>
+        <ChoiceVerdict right={choice == null ? null : ok} answer={on.join('、')} className="kanji-guess__result">
+          {ok
+            ? t('kanji.guess.right', { reading: on.join('、') })
+            : t(familyRead ? 'kanji.guess.exception' : 'kanji.guess.answer', { reading: on.join('、') })}
+        </ChoiceVerdict>
+        {choice === null && (
           <p className="kanji-guess__result" role="status">
-            {ok
-              ? t('kanji.guess.right', { reading: on.join('、') })
-              : familyRead
-                ? t('kanji.guess.exception', { reading: on.join('、') })
-                : t('kanji.guess.answer', { reading: on.join('、') })}
+            {t('kanji.guess.answer', { reading: on.join('、') })}
           </p>
         )}
       </div>
@@ -185,6 +208,29 @@ function Family({ family, current, onOpen }) {
   )
 }
 
+// "Écouter les mots": the kanji's first words that have their audio (8 at most, the learner's own first), one after
+// the other (a bare reading has no audio). A second tap stops them.
+const LISTEN_ALL = 8
+function ListenAll({ words }) {
+  const t = useT()
+  const index = useWordIndex()
+  const state = useAudioState()
+  const urls = words.filter((w) => index?.has(w.slug)).slice(0, LISTEN_ALL).map((w) => wordUrl(w.slug))
+  if (urls.length === 0) return null
+  const playing = state.status === 'playing' && urls.includes(state.url)
+  return (
+    <button
+      type="button"
+      className={`kanji-listen${playing ? ' kanji-listen--playing' : ''}`}
+      aria-pressed={playing}
+      onClick={() => (playing ? stop() : playSequence(urls))}
+    >
+      <Icon name="speaker" size={18} />
+      <span>{t(playing ? 'kanji.listenStop' : 'kanji.listenWords', { n: urls.length })}</span>
+    </button>
+  )
+}
+
 // One kanji: big, in ink; its components; Akane's words that use it; its sound families; the stroke
 // order and the tracing pad. `onOpen(char)` opens another kanji (a component, a family member).
 // `compact` (Labo demo) leaves out the words.
@@ -255,6 +301,8 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
             )}
           </dl>
           <p className="kanji-hero__strokes">{t('kanji.strokes', { n: data.strokes.length })}</p>
+          {/* While Kon waits for a guess, the words heard would give the reading away. */}
+          {!compact && !guess && <ListenAll words={data.words} />}
         </div>
       </header>
 
@@ -296,6 +344,7 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
                 )}
                 <span className="kanji-word__meaning">{w.meaning}</span>
                 {w.status && <span className="kanji-word__status">{t(`kanji.status.${w.status}`)}</span>}
+                {!guess && <ListenWord slug={w.slug} word={w.jp} className="kanji-word__listen" />}
               </li>
             ))}
           </ul>

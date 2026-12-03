@@ -18,11 +18,12 @@ Ordre repris de la section 9 de `docs/superpowers/specs/2026-11-30-akane-design.
 - [x] v0.1.2 : coups d'œil (furigana au survol ou au premier toucher, traduction au clic), mots proposés en fin d'histoire, « Je reconnais » au placement
 - [x] v0.2 : cartes de lecture tapées (kana), pièges repérés à partir de deux erreurs identiques ou d'une confusion répétée (`docs/superpowers/specs/2026-12-01-v02-cartes-lecture.md`)
 - [x] v0.3 : l'univers (direction artistique v2 dans toute l'appli) : sanctuaire selon l'heure sur l'accueil, anecdotes de Kon, semaine en lanternes, omikuji du jour, Kon sur le chemin de la session, conteurs des histoires, compagnons à rencontrer (`docs/superpowers/specs/2026-12-01-v03-univers.md`)
-- [ ] v0.2.1 : exercices de choix entre deux mots confondus
+- [x] v0.2.1 : exercices de choix entre deux mots confondus, devenus les jumeaux (voir le Labo)
 - [x] v0.3.1 : audio VOICEVOX (四国めたん)
 - [x] v0.4.0 : interface en anglais, barre d'onglets
 - [x] v0.5.0 : Labo, mesure d'usage, erreur dorée, indice avant la réponse
 - [x] v0.6 : lire mieux, village, cap JLPT, dojo de l'oreille, Kon apprend aussi, veillée, expédition survie, kanji, boucle de nuit (code ; l'agent reste à activer dans le CMP)
+- [ ] polish (après v0.6.0, retours de Brian) : couleurs juste / faux partagées dans tous les QCM (`--ok`, `--ko`, `theme/choice.css`), petits sons Web Audio avec cloche pour couper (réglage `sound_effects`, migration `0017`), dans l'histoire un toucher sur un mot ouvre toujours sa glose, même pendant l'écoute, et chaque phrase a son bouton ▶
 
 ## Labo (v0.4)
 
@@ -52,6 +53,13 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Expédition survie, suite : l'histoire « la nuit de Kon dans la grotte » avec les mots du kit, variante Pokémon en kana, audio des mots du kit
 - [x] Le village (tranche 7) : voisins et activité, la place, la boîte à idées, 21 stickers maison (`docs/superpowers/specs/2026-12-02-village-place-design.md`)
 - [x] Boucle IA de nuit pour les seuls apprenants choisis par un admin, en test (`night_plan`) : agent CNP Claude Haiku à 00:20, trois outils MCP servis par le backend (`/mcp`, même port que l'API), plan validé par apprenant et par jour, carte « Kon a préparé ta séance » sur l'accueil, cases à cocher et estimation de tokens dans le tableau de bord (`docs/superpowers/specs/2026-12-02-boucle-de-nuit-design.md`, `docs/runbooks/boucle-de-nuit.md`, décision 0006)
+- [x] Les jumeaux, en test (`twins`) : groupes de mots qui se ressemblent (écrits à la main, par kanji, par kana, et nés des confusions de l'apprenant), mis en contraste une fois chaque mot connu seul, puis 3 à 6 questions entrelacées ; une manche par jour au plus dans la séance, entraînement depuis Progrès (`#/jumeaux`), calendrier à part de FSRS (1, 3, 7, 14, 30 jours), tables `twin_groups` et `twin_rounds` (migration 0018) (`docs/superpowers/specs/2026-12-03-jumeaux-design.md`)
+- [ ] Les jumeaux, suite : deux renards ou deux masques de kitsune dessinés par `tools/art/`, mesure du taux de confusions avant et après les manches
+- [x] Parler pour de vrai, en test (`speaking`) : 11 scènes de la vie au Japon (restaurant en trois temps, café, konbini, gare, chemin, se présenter, hôtel, vêtements, médecin ; `backend/content/scenes/scenes.json`), réponse construite en étiquettes ou en kana, corrigée dans le navigateur, « Répète à voix haute », ressenti par tâche sans FSRS (table `scene_practice`, migration 0020), et « Continuer avec Claude » : un lien qui ouvre le jeu de rôle dans le compte Claude de l'apprenant, sans IA appelée par l'appli (`docs/superpowers/specs/2026-12-03-parler-design.md`)
+- [ ] Parler pour de vrai, suite : audio des phrases entières des scènes (`tools/voice/`), mesurer les tâches « pas sorti » qui deviennent « facile » et les ouvertures de Claude
+- [x] Écouter partout : un 🔊 à côté de chaque mot (glose d'une histoire, page d'un kanji et « Écouter les mots », jumeaux, scènes, explications JLPT, dos des cartes de lecture), seulement si l'index `audio/words.json` liste le mot (`docs/superpowers/specs/2026-12-03-et-maintenant-design.md`)
+- [x] Et maintenant ? : après la séance du jour, une planche ema avec au plus trois suggestions (une utile, une fonctionnalité jamais essayée, une autre utile), « Pas aujourd'hui » gardé par le serveur, `GET /api/suggestions` (même note)
+- [ ] Et maintenant ?, suite : mesurer les suggestions montrées, touchées et écartées (événements `suggestion_*`) et retirer celles que Brian écarte toujours
 - [ ] Boucle de nuit, suite : activer l'IA du projet et créer l'agent dans le CMP (runbook), confirmer le client `azp` de l'agent, lire après deux semaines combien de plans sont suivis
 
 ## Tranche 2 : voix
@@ -82,6 +90,8 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [ ] Mnémonique écrite par Brian pour chaque kanji (recherche 6, idée 4)
 - [x] Tracé au doigt ou au stylet avec contrôle du sens et de la forme de chaque trait, ordre des traits animé, KanjiVG (idée 5)
 - [ ] Mesurer les devinettes de lecture (`kanji_guess`) après quelques semaines
+- [x] Écrire pour de vrai, en test au Labo (`#/ecrire`, interrupteur `writing`) : mots et phrases courtes des histoires écrits librement au stylet ou au doigt, reconnaissance KanjiCanvas caractère par caractère (ordre des traits libre), dictée, copier puis rappeler, écrire depuis le français, « Les kanji que je rate » (`docs/superpowers/specs/2026-12-03-ecrire-design.md`)
+- [ ] Mesurer `writing_done` après quelques semaines ; des modèles pour les petits kana et ー si les sosies gênent
 
 ## Tranche 6 : univers
 

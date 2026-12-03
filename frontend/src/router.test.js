@@ -57,6 +57,8 @@ describe('JLPT routes', () => {
   it('matches the vigil and the survival expedition', () => {
     expect(parsePath('#/veillee')).toEqual({ name: 'vigil', params: {} })
     expect(parsePath('#/survie')).toEqual({ name: 'survival', params: {} })
+    expect(parsePath('#/scenes')).toEqual({ name: 'scenes', params: {} })
+    expect(parsePath('#/scenes/gare')).toEqual({ name: 'scene', params: { slug: 'gare' } })
   })
 })
 
@@ -65,5 +67,20 @@ describe('kanji routes', () => {
     expect(parsePath('#/kanji')).toEqual({ name: 'kanjiList', params: {} })
     expect(parsePath('#/kanji/晴')).toEqual({ name: 'kanji', params: { char: '晴' } })
     expect(parsePath(`#/kanji/${encodeURIComponent('晴')}?from=progress`)).toEqual({ name: 'kanji', params: { char: '晴' } })
+  })
+})
+
+describe('writing routes', () => {
+  it('opens the hub, the dictation and the sentences, with their query', () => {
+    expect(parsePath('#/ecrire')).toEqual({ name: 'writing', params: {} })
+    expect(parsePath('#/ecrire/dictee?kanji=日,本')).toEqual({ name: 'writingDictation', params: {} })
+    expect(parsePath('#/ecrire/phrase?story=pluie&mode=french')).toEqual({ name: 'writingSentence', params: {} })
+  })
+})
+
+describe('twins routes', () => {
+  it('opens the list and one group, its "+" escaped', () => {
+    expect(parsePath('#/jumeaux')).toEqual({ name: 'twins', params: {} })
+    expect(parsePath('#/jumeaux/asagohan%2Bbangohan')).toEqual({ name: 'twin', params: { key: 'asagohan+bangohan' } })
   })
 })

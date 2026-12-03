@@ -1,0 +1,139 @@
+.twins-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.twins-screen__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.twins-screen__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  flex-shrink: 0;
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.twins-screen__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.twins-screen__title-jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.twins-screen__title-fr {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.twins-screen__intro,
+.twins-screen__waiting {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--on-indigo-muted);
+}
+
+.twins-screen__empty,
+.twins-screen__off {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.twins-screen__off p,
+.twins-screen__empty p {
+  margin: 0;
+}
+
+/* One row per group: a slip of paper */
+.twins-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.twins-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 6px 14px 6px 14px;
+  box-shadow: var(--shadow-small);
+}
+
+.twins-row:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.twins-row__jp {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.twins-row__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.twins-row__yours {
+  padding: 0 8px;
+  font-weight: 700;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border-radius: 999px;
+}
+
+.twins-row__due {
+  color: var(--ink-muted);
+}
+
+.twins-row__due--now {
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.twins-row__go {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.card .twins-row {
+  background: var(--warm-white);
+}

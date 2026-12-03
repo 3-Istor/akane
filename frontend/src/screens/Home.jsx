@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMe, getStats, startSession } from '../api.js'
-import { getNightPlan, getVigil } from '../api.js'
+import { dismissSuggestion, getNightPlan, getScenes, getSuggestions, getVigil } from '../api.js'
+import { SceneSuggestion } from './Scenes.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
+import NextSteps from '../components/NextSteps.jsx'
 import Omikuji from '../components/Omikuji.jsx'
 import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import Shrine from '../components/Shrine.jsx'
@@ -19,6 +21,8 @@ import { Lantern } from '../components/WeekDots.jsx'
 import Icon from '../components/Icon.jsx'
 import { loadProfile } from './Profile.jsx'
 import { NIGHT_FEATURE, blockLabel, planBlocks, showPlan } from '../lib/nightplan.js'
+import { hasSuggestion, withoutSuggestion } from '../lib/suggestions.js'
+import { loadIndex as loadDojoIndex } from '../lib/dojo.js'
 import './Home.css'
 import './Vigil.css'
 
@@ -182,6 +186,8 @@ export default function Home() {
   const [vigil, setVigil] = useState(null)
   const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
   const [night, setNight] = useState(null)
+  const [sceneHint, setSceneHint] = useState(null)
+  const [next, setNext] = useState(null) // Et maintenant ?: once the day's session is done
 
   const placementPending = me !== null && !me.placement_done
   const showInvite = placementPending && !later
@@ -250,6 +256,18 @@ export default function Home() {
     }
   }, [me?.ai_plan])
 
+  // Parler pour de vrai: a story read this week suggests its scene (only with the switch on).
+  useEffect(() => {
+    if (me?.flags?.speaking !== true) return
+    let ignore = false
+    getScenes()
+      .then((data) => !ignore && setSceneHint(data?.suggestion ?? null))
+      .catch(() => {}) // Without it, Home is as usual.
+    return () => {
+      ignore = true
+    }
+  }, [me?.flags?.speaking])
+
   // The vigil is asked for only once the day's session is done; the server says whether it is evening.
   useEffect(() => {
     if (!session?.completed_today) return
@@ -262,9 +280,29 @@ export default function Home() {
     }
   }, [session?.completed_today])
 
+  // Et maintenant ?: asked for only once the day's session is done. The dojo is suggested only when its voices
+  // exist, which only the browser can see.
+  useEffect(() => {
+    if (!session?.completed_today) return
+    let ignore = false
+    loadDojoIndex()
+      .then((index) => getSuggestions(Boolean(index)))
+      .then((data) => !ignore && setNext(data?.items ?? []))
+      .catch(() => {}) // Without them, Home is as usual.
+    return () => {
+      ignore = true
+    }
+  }, [session?.completed_today])
+
   const putOffVigil = () => {
     saveNotTonight(parisDay())
     setNotTonight(true)
+  }
+
+  const dismissNext = (item) => {
+    setNext((items) => withoutSuggestion(items, item.id))
+    if (item.id === 'vigil') putOffVigil()
+    dismissSuggestion(item.id).catch(() => {}) // at worst it comes back on the next visit
   }
 
   const retained = stats ? (stats.solid_meaning ?? stats.solid ?? 0) : 0
@@ -335,7 +373,9 @@ export default function Home() {
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 
-      {offerVigil(vigil, notTonight) && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+      {offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+
+      {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
 
       {session?.completed_today && <Omikuji />}
 
@@ -362,6 +402,8 @@ export default function Home() {
           {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
         </section>
       )}
+
+      {me?.flags?.speaking === true && !hasSuggestion(next, 'scene') && <SceneSuggestion suggestion={sceneHint} />}
 
       {me?.flags?.survival === true && (
         <a href="#/survie" className="home__survival">
