@@ -34,6 +34,8 @@
   "GET /api/survival": {"p95_ms": 100, "queries": 6},
   "GET /api/survival/log": {"p95_ms": 50, "queries": 5},
   "GET /api/night-plan": {"p95_ms": 50, "queries": 4},
+  "GET /api/carnet": {"p95_ms": 50, "queries": 4},
+  "GET /api/kon-extra#done": {"url": "/api/kon-extra", "session_done": true, "p95_ms": 50, "queries": 5},
   "GET /api/writing/sentences": {"p95_ms": 100, "queries": 7},
   "GET /api/writing/words": {"p95_ms": 100, "queries": 8},
   "GET /api/writing/misses": {"p95_ms": 50, "queries": 5},
