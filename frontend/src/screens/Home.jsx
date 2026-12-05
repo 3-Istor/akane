@@ -288,7 +288,7 @@ export default function Home() {
     loadDojoIndex()
       .then((index) => getSuggestions(Boolean(index)))
       .then((data) => !ignore && setNext(data?.items ?? []))
-      .catch(() => {}) // Without them, Home is as usual.
+      .catch(() => !ignore && setNext([])) // Without them, Home is as usual (and the cards waiting for them show).
     return () => {
       ignore = true
     }
@@ -304,6 +304,10 @@ export default function Home() {
     if (item.id === 'vigil') putOffVigil()
     dismissSuggestion(item.id).catch(() => {}) // at worst it comes back on the next visit
   }
+
+  // The vigil card and the scene hint step aside when the ema board carries them: once the session is done, wait for
+  // the board's answer before showing them, so a card never appears then vanishes under the learner's thumb.
+  const nextSettled = Boolean(session) && (!session.completed_today || next !== null)
 
   const retained = stats ? (stats.solid_meaning ?? stats.solid ?? 0) : 0
 
@@ -369,15 +373,17 @@ export default function Home() {
         </Button>
       )}
 
+      {/* The omikuji comes with the session, so it sits above every card that loads after it (the vigil, the
+          ema board): below them, it was pushed off screen while the learner reached for "Draw". */}
+      {!showInvite && session?.completed_today && <Omikuji />}
+
       {!showInvite && showPlan(night, session) && <NightPlanCard plan={night.plan} />}
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 
-      {offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+      {nextSettled && offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
 
       {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
-
-      {session?.completed_today && <Omikuji />}
 
       {stats && (
         <section className="card home__progress" aria-label={t('home.week')}>
@@ -403,7 +409,7 @@ export default function Home() {
         </section>
       )}
 
-      {me?.flags?.speaking === true && !hasSuggestion(next, 'scene') && <SceneSuggestion suggestion={sceneHint} />}
+      {me?.flags?.speaking === true && nextSettled && !hasSuggestion(next, 'scene') && <SceneSuggestion suggestion={sceneHint} />}
 
       {me?.flags?.survival === true && (
         <a href="#/survie" className="home__survival">

@@ -194,6 +194,9 @@ des autres sur ses idées et ses activités, et `messages.deleted_by` remis à v
 
 ## Écran (`#/bilan`, depuis Progrès et le Labo)
 
+L'entrée est la première carte de Progrès, juste sous le titre (retouche du 05/12/2026 : en bas des cartes, Brian ne
+la trouvait pas et croyait l'écran jamais fait).
+
 `frontend/src/screens/Bilan.jsx`, logique pure dans `frontend/src/lib/bilan.js`, graphiques en SVG simple
 (`components/bilan/Charts.jsx`) aux couleurs de l'appli (papier, indigo, vermillon). Quatre onglets :
 
