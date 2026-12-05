@@ -77,7 +77,7 @@ export function pendingToday(at = clock()) {
   return out
 }
 
-// Sends the whole seconds counted (the rest waits for the next batch). A failed batch is put back.
+// Sends the whole seconds counted (the rest waits for the next batch). A batch that could not get through is put back.
 export function flushTime({ keepalive = false } = {}) {
   tick()
   const entries = []
@@ -91,7 +91,11 @@ export function flushTime({ keepalive = false } = {}) {
   if (!entries.length) return Promise.resolve(null)
   return Promise.resolve()
     .then(() => send(entries, { keepalive }))
-    .catch(() => {
+    .catch((error) => {
+      // Offline, signed out or a server error: kept for the next batch. Refused (4xx): dropped, or it would come
+      // back forever.
+      const status = error?.status ?? 0
+      if (status !== 0 && status !== 401 && status < 500) return null
       for (const e of entries) {
         const key = `${e.day}|${e.activity}`
         pending.set(key, (pending.get(key) ?? 0) + e.seconds * 1000)

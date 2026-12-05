@@ -29,7 +29,7 @@ describe('the time meter', () => {
     _resetTimeMeter({
       now: () => now,
       sender: (entries, options) => {
-        if (fail) return Promise.reject(new Error('offline'))
+        if (fail) return Promise.reject(fail === true ? new Error('offline') : fail)
         sent.push({ entries, options })
         return Promise.resolve({})
       },
@@ -90,6 +90,26 @@ describe('the time meter', () => {
     fail = false
     await flushTime({ keepalive: true })
     expect(sent).toEqual([{ entries: [{ day: '2026-12-05', activity: 'kanji', seconds: 4 }], options: { keepalive: true } }])
+  })
+
+  it('drops a batch the server refused, so it never comes back', async () => {
+    setTimeRoute('kanji')
+    advance(4_000)
+    fail = Object.assign(new Error('refused'), { status: 422 })
+    await flushTime()
+    expect(pendingToday(now)).toEqual({})
+    fail = Object.assign(new Error('down'), { status: 503 })
+    advance(3_000)
+    await flushTime()
+    expect(pendingToday(now)).toEqual({ kanji: 3 })
+  })
+
+  it('counts nothing while the page is hidden', () => {
+    setTimeRoute('story')
+    vi.stubGlobal('document', { visibilityState: 'hidden' })
+    advance(10_000)
+    vi.unstubAllGlobals()
+    expect(pendingToday(now)).toEqual({})
   })
 })
 
