@@ -397,7 +397,9 @@ walking to the district tapped; lanterns retained since the last visit (`akane.m
 90 ms apart, the `lantern` sound once). Tapping a district zooms on it and opens its sheet (resident, counts, rings,
 the action, the word of the district, the curiosity, the words by state linking to Mon bilan). Small secrets kept on
 the device (`akane.map.found`): three taps on the camphor tree, Suzu at night, the market's tanuki once its first ring
-is retained. "Voir en liste" gives a table sortable by what to revive. Paused out of sight, still under reduced motion.
+is retained. "Voir en liste" gives a table sortable by what to revive. Paused out of sight and under a district's sheet,
+still under reduced motion; Kon and the residents are drawn still there (`ArtImg` `still`: an SVG image that loops
+repaints at every frame and cannot be paused, about half the main thread of a mid Android over the map).
 
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first

@@ -11,7 +11,8 @@ const TABS = ['R', 'A', 'L', 'f', 'E', 'U']
 const AVATARS = new Set(['tsuru', 'obaachan', 'saru', 'ken', 'kuma', 'kon', 'mike', 'shika', 'kero', 'yuki', 'gensan'])
 
 function Resident({ id }) {
-  if (AVATARS.has(id)) return <ArtImg name={id === 'kon' ? 'kon-a' : `avatar-${id}`} className="qsheet__avatar" />
+  // Still (ArtImg `still`): an avatar that blinks repaints the zoomed map under the sheet at every frame.
+  if (AVATARS.has(id)) return <ArtImg name={id === 'kon' ? 'kon-a' : `avatar-${id}`} className="qsheet__avatar" still />
   // Suzu, the shrine's bell, cracked since last autumn.
   return (
     <span className="qsheet__avatar qsheet__avatar--suzu" aria-hidden="true">

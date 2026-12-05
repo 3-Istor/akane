@@ -453,7 +453,7 @@ export default function QuartersMap({ full = false }) {
       {view === 'list' ? (
         <List districts={map.districts} onOpen={openDistrict} t={t} />
       ) : (
-        <div className="qmap" ref={frame} style={{ '--qs': scale }}>
+        <div className={`qmap${open ? ' is-covered' : ''}`} ref={frame} style={{ '--qs': scale }}>
           <div
             ref={stage}
             className={`qmap__stage qmap--${part} qmap--${time}${zoom ? ' is-zoomed' : ''}`}
@@ -501,7 +501,7 @@ export default function QuartersMap({ full = false }) {
               }}
             >
               <span className="qmap__kon-body">
-                <ArtImg name="kon-a" className="qmap__kon-art" />
+                <ArtImg name="kon-a" className="qmap__kon-art" still />
               </span>
               {konCall > 0 && (
                 <span key={konCall} lang="ja" className="qmap__kon-call" aria-hidden="true">

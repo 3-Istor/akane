@@ -195,6 +195,15 @@
   opacity: 0.38;
 }
 
+/* Under a district's sheet, the map's loops hold still (one-shot moves, Kon's hop or a spark, end as usual). */
+.qmap.is-covered .qmap__glow,
+.qmap.is-covered .qmap__flicker,
+.qmap.is-covered .qmap__mist:not(.is-lifting),
+.qmap.is-covered .qmap__particles span,
+.qmap.is-covered .qmap__secret--tanuki::after {
+  animation-play-state: paused;
+}
+
 /* The retained lanterns of a district breathe together (its own duration, set inline). */
 .qmap__glow {
   animation: q-breathe 4.5s ease-in-out infinite;
