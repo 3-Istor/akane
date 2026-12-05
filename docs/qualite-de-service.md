@@ -24,7 +24,14 @@ Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serv
 
 - **Données lourdes** (`tools/qos/seed.py`, graine fixe, dates relatives à maintenant) : l'utilisateur de
   `scripts/dev_server.py --seed` avec environ 3 mois d'usage, comme l'audit : 646 cartes, 15 529 révisions,
-  4 000 réponses tapées, 2 500 recherches, 25 000 événements, 69 jours de séance. Sur **PostgreSQL 16**.
+  4 000 réponses tapées, 2 500 recherches, 25 000 événements, 69 jours de séance. Sur **PostgreSQL 16**. Le seed
+  finit par `ANALYZE`, comme l'autovacuum le fait pour les tables de production : sans statistiques, le planificateur
+  d'une base fraîche (celle du CI) devine une ligne par table. Une requête doit pourtant rester rapide sans elles :
+  `GET /api/map` prenait 300 ms sur la base fraîche du CI (62 ms en local, base analysée) parce que l'agrégat des
+  sangsues joignait `review_logs` à lui-même et le planificateur, sans statistiques, imbriquait la jointure (tout le
+  journal de l'apprenant relu une fois par carte) ; réécrit en une seule passe avec une fonction de fenêtre, il ne dépend
+  plus des statistiques. Pour vérifier qu'un endpoint n'en dépend pas : une base neuve, les tables migrées
+  passées en `ALTER TABLE ... SET (autovacuum_enabled = false)`, puis le seed avec `QOS_ANALYZE=0`.
 - **Backend** : l'appli FastAPI dans le processus du test (`TestClient`, traces OpenTelemetry créées mais pas
   envoyées), 2 appels de chauffe puis 20 appels mesurés par endpoint (15 pour les variantes à froid). On garde le
   p95 (19e valeur sur 20 ; la plus lente sur 15) et le plus grand nombre d'instructions SQL d'un appel. « À froid »

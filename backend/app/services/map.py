@@ -127,19 +127,30 @@ class _FamilyProbe:
     pos: str
 
 
-def _leech_ids(db: Session, uid: int) -> set[int]:
-    """Mon bilan's leeches (bilan.is_leech) by one aggregate query: over the meaning and reading cards of each word,
-    the lapses and the "again" ratings past each card's first review (its presentation)."""
-    first = (select(ReviewLog.card_id, func.min(ReviewLog.reviewed_at).label("at"))
-             .where(ReviewLog.user_id == uid).group_by(ReviewLog.card_id).subquery())
-    lapses = func.sum(case((ReviewLog.state_before == REVIEW, 1), else_=0))
-    again = func.sum(case((ReviewLog.reviewed_at > first.c.at, 1), else_=0))
-    rows = db.execute(
-        select(Card.item_id, lapses, again)
-        .join(Card, Card.id == ReviewLog.card_id).join(first, first.c.card_id == ReviewLog.card_id)
-        .where(ReviewLog.user_id == uid, Card.user_id == uid, ReviewLog.rating == 1).group_by(Card.item_id)
-    ).all()
-    return {item_id for item_id, lp, a in rows if is_leech(lp or 0, a or 0)}
+def _leech_ids(db: Session, uid: int, item_of: dict[int, int]) -> set[int]:
+    """Mon bilan's leeches (bilan.is_leech): over the meaning and reading cards of each word (`item_of`: card id to
+    item id, the learner's cards), the lapses and the "again" ratings past each card's first review (its
+    presentation).
+
+    One pass over the learner's own review log, each card's first review found by a window function, summed per card
+    in SQL and per word here. No self-join and no join with cards: on tables never analysed (a fresh database, before
+    autovacuum) PostgreSQL guessed one row for the self-join and nested it, rescanning the learner's whole log once
+    per card (300 ms for 15,000 reviews); this plan has nothing to guess."""
+    logs = (select(ReviewLog.card_id, ReviewLog.rating, ReviewLog.state_before, ReviewLog.reviewed_at,
+                   func.min(ReviewLog.reviewed_at).over(partition_by=ReviewLog.card_id).label("first_at"))
+            .where(ReviewLog.user_id == uid).subquery())
+    again = (logs.c.rating == 1)
+    lapses = func.sum(case((again & (logs.c.state_before == REVIEW), 1), else_=0))
+    agains = func.sum(case((again & (logs.c.reviewed_at > logs.c.first_at), 1), else_=0))
+    per_item: dict[int, list[int]] = {}
+    for card_id, lp, a in db.execute(select(logs.c.card_id, lapses, agains).group_by(logs.c.card_id)).all():
+        item_id = item_of.get(card_id)
+        if item_id is None:
+            continue
+        t = per_item.setdefault(item_id, [0, 0])
+        t[0] += lp or 0
+        t[1] += a or 0
+    return {item_id for item_id, (lp, a) in per_item.items() if is_leech(lp, a)}
 
 
 def _confused_ids(db: Session, uid: int) -> set[int]:
@@ -159,7 +170,7 @@ def _confused_ids(db: Session, uid: int) -> set[int]:
     return out
 
 
-def _fragile_ids(db: Session, user: User, now: datetime) -> set[int]:
+def _fragile_ids(db: Session, user: User, now: datetime, item_of: dict[int, int]) -> set[int]:
     """Words that truly resist, by Mon bilan's codes (leech, confused, looked_up, golden in the last 14 days). The
     caller keeps only the words not retained."""
     uid = user.id
@@ -167,14 +178,15 @@ def _fragile_ids(db: Session, user: User, now: datetime) -> set[int]:
         AnswerLog.user_id == uid, AnswerLog.confident.is_(True), AnswerLog.verdict == kana.WRONG,
         AnswerLog.created_at >= now - timedelta(days=GOLDEN_DAYS)).distinct()))
     pressing = set(lookups.pressing_item_ids(db, user, now))
-    return _leech_ids(db, uid) | _confused_ids(db, uid) | golden | pressing
+    return _leech_ids(db, uid, item_of) | _confused_ids(db, uid) | golden | pressing
 
 
 def _apply_cards(db: Session, user: User, districts: list[District], now: datetime) -> None:
-    cards = {item_id: (stab, last, verified, due) for item_id, stab, last, verified, due in db.execute(
-        select(Card.item_id, Card.stability, Card.last_review, Card.verified, Card.due)
-        .where(Card.user_id == user.id, Card.kind == srs.MEANING)).all()}
-    fragile = _fragile_ids(db, user, now)
+    rows = db.execute(select(Card.id, Card.item_id, Card.kind, Card.stability, Card.last_review, Card.verified,
+                             Card.due).where(Card.user_id == user.id)).all()
+    cards = {item_id: (stab, last, verified, due)
+             for _id, item_id, kind, stab, last, verified, due in rows if kind == srs.MEANING}
+    fragile = _fragile_ids(db, user, now, {r[0]: r[1] for r in rows})
     today = days.today(now)
     for d in districts:
         for w in d.words:
