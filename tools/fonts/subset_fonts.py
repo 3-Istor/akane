@@ -1,0 +1,234 @@
+"""Build Akane's own web fonts: Shippori Mincho and Zen Kaku Gothic New (SIL OFL 1.1), cut down to the characters
+the app shows, as woff2 files served with the app instead of the Google Fonts stylesheet (about 200 kB of CSS and a
+few hundred slices).
+
+Offline tool, never run by the app nor by the image build (the frontend image has no Python): its output is
+committed. Needs fontTools and brotli, in a scratch virtualenv (not dependencies of the app):
+
+    python3 -m venv /tmp/fonts-venv && /tmp/fonts-venv/bin/pip install fonttools==4.61.1 brotli==1.2.0
+    /tmp/fonts-venv/bin/python -I tools/fonts/subset_fonts.py --src /tmp/akane-fonts   # downloads, then builds
+
+Each face (family and weight) becomes a few files: `latin` (Latin, punctuation, symbols: what French or English text
+draws), `kana` (CJK punctuation, kana, fullwidth forms) and `kanji1` to `kanji5` (the kanji of the content and the interface, the interface's and the most
+frequent first). Their @font-face rules carry the unicode-range of
+the characters each file really holds, so a screen downloads only what it draws, and text the app does not ship
+(a learner's message in the village with a rare kanji) falls back to the device's fonts.
+
+Rerun it when content brings new characters: `tools/fonts/test_fonts.py` (in `make check`) fails until then.
+Writes frontend/src/fonts/*.woff2, frontend/src/fonts/chars.json, frontend/src/theme/fonts.css and the licences
+(frontend/src/fonts/OFL-*.txt, frontend/public/fonts/OFL-*.txt).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "frontend" / "src" / "fonts"
+CSS = ROOT / "frontend" / "src" / "theme" / "fonts.css"
+CHARS = OUT_DIR / "chars.json"
+PUBLIC = ROOT / "frontend" / "public" / "fonts"
+
+# google/fonts at a fixed commit: the same files every run.
+COMMIT = "4662aa00aa3cbe69de11428b65ead922c2ab9683"
+BASE_URL = f"https://raw.githubusercontent.com/google/fonts/{COMMIT}/ofl/"
+FACES = [
+    # family, weight, file in google/fonts, sha256
+    ("Shippori Mincho", 500, "shipporimincho/ShipporiMincho-Medium.ttf",
+     "700e505afc4cded2338eba29478a041e04c1c2ea5114fbb3e0b04e76c302c5d8"),
+    ("Shippori Mincho", 700, "shipporimincho/ShipporiMincho-Bold.ttf",
+     "63bc4eddc74793f671c3ab827c5175e773ffbe569d0bf50ee65375ea9e3bc286"),
+    ("Shippori Mincho", 800, "shipporimincho/ShipporiMincho-ExtraBold.ttf",
+     "bdb787644b4b347e9a7efdd576f0d16ee4528cc9b5c86d23e06fa1a14ae0444c"),
+    ("Zen Kaku Gothic New", 400, "zenkakugothicnew/ZenKakuGothicNew-Regular.ttf",
+     "b840cd07a67d89cacca44249ae49aa99ee7640eb5ce623be8d8983d6aabac801"),
+    ("Zen Kaku Gothic New", 500, "zenkakugothicnew/ZenKakuGothicNew-Medium.ttf",
+     "651a3f7280b7f36262601ee76d8388a8dc4372dcc67aff025a608939a562b525"),
+    ("Zen Kaku Gothic New", 700, "zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
+     "0081cedabc4921982fcd061f845a005664ac7fb642af2dd34b4007bc63ccd235"),
+    ("Zen Kaku Gothic New", 900, "zenkakugothicnew/ZenKakuGothicNew-Black.ttf",
+     "795819a979184981842994d8f4eb9e14ce443d687bd5e731d6ca67ded8f92261"),
+]
+LICENCES = ["shipporimincho/OFL.txt", "zenkakugothicnew/OFL.txt"]
+
+# Sizes of the kanji slices (the last one takes the rest): a slice of 250 kanji of Shippori Mincho weighs ~45 kB.
+KANJI_SLICES = (250, 250, 300, 300)
+
+# Always in `base`, whatever the content says today: what a learner types or the interface may grow into.
+BASE_RANGES = [
+    (0x20, 0x7E),  # Basic Latin
+    (0xA0, 0xFF),  # Latin-1 (French)
+    (0x152, 0x153),  # Œ œ
+    (0x2010, 0x2027),  # dashes, quotes, bullets, ellipsis
+    (0x2030, 0x203A),  # per mille, primes, angle quotes
+    (0x20AC, 0x20AC),  # €
+    (0x2190, 0x2199),  # arrows
+    (0x3000, 0x303F),  # CJK punctuation
+    (0x3041, 0x309F),  # hiragana
+    (0x30A0, 0x30FF),  # katakana
+    (0xFF01, 0xFF5E),  # fullwidth forms
+]
+
+
+def is_kanji(cp: int) -> bool:
+    return (0x4E00 <= cp <= 0x9FFF or 0x3400 <= cp <= 0x4DBF or 0xF900 <= cp <= 0xFAFF
+            or 0x2E80 <= cp <= 0x2FDF or 0x20000 <= cp <= 0x2FA1F)
+
+
+def source_files(root: Path = ROOT) -> list[Path]:
+    """Every file whose text the app may show: the content, the interface (i18n and screens) and the server's
+    labels (cosmetics, achievements, stickers...). Tests and vendored code are left out."""
+    out = sorted((root / "backend" / "content").rglob("*.json"))
+    for p in sorted((root / "frontend" / "src").rglob("*")):
+        if p.suffix not in (".js", ".jsx", ".css") or "vendor" in p.parts or ".test." in p.name:
+            continue
+        out.append(p)
+    out += [p for p in sorted((root / "backend" / "app").rglob("*.py")) if not p.name.startswith("test_")]
+    return out
+
+
+def collect(root: Path = ROOT) -> tuple[set[int], set[int]]:
+    """(base, kanji) code points the fonts must hold."""
+    used: set[int] = set()
+    for p in source_files(root):
+        used |= {ord(c) for c in p.read_text(encoding="utf-8")}
+    base = {cp for lo, hi in BASE_RANGES for cp in range(lo, hi + 1)}
+    kanji = {cp for cp in used if is_kanji(cp)}
+    # Other non-ASCII characters the app uses (·, ★, ▶...); emoji and control marks stay with the device's fonts.
+    base |= {cp for cp in used if cp > 0x7F and not is_kanji(cp) and cp < 0x1F000 and chr(cp).isprintable()}
+    return base, kanji
+
+
+def kanji_slices(kanji: set[int], root: Path = ROOT) -> list[list[int]]:
+    """The kanji cut in slices, as Google Fonts does, so a screen fetches only the slices it draws: first the kanji
+    of the interface (hanko, labels: Home's own) with the most frequent ones of the content, then the others by
+    frequency. Deterministic: frequency, then code point."""
+    freq: dict[int, int] = {}
+    for p in sorted((root / "backend" / "content").rglob("*.json")):
+        for c in p.read_text(encoding="utf-8"):
+            if ord(c) in kanji:
+                freq[ord(c)] = freq.get(ord(c), 0) + 1
+    ui: set[int] = set()
+    for p in source_files(root):
+        if "frontend" in p.parts:
+            ui |= {ord(c) for c in p.read_text(encoding="utf-8") if ord(c) in kanji}
+    order = sorted(ui, key=lambda cp: (-freq.get(cp, 0), cp))
+    order += sorted(kanji - ui, key=lambda cp: (-freq.get(cp, 0), cp))
+    slices, start = [], 0
+    for size in KANJI_SLICES:
+        slices.append(order[start:start + size])
+        start += size
+    slices.append(order[start:])
+    return [s for s in slices if s]
+
+
+def ranges(cps) -> str:
+    """unicode-range of a set of code points: U+20-7E, U+A0..."""
+    out, run = [], []
+    for cp in sorted(cps):
+        if run and cp == run[-1] + 1:
+            run.append(cp)
+            continue
+        if run:
+            out.append(run)
+        run = [cp]
+    if run:
+        out.append(run)
+    return ", ".join(f"U+{r[0]:X}" if len(r) == 1 else f"U+{r[0]:X}-{r[-1]:X}" for r in out)
+
+
+def fetch(src: Path) -> None:
+    src.mkdir(parents=True, exist_ok=True)
+    for _, _, name, sha in FACES:
+        dest = src / name
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            print("download", name, file=sys.stderr)
+            with urllib.request.urlopen(BASE_URL + name) as r:
+                dest.write_bytes(r.read())
+        digest = hashlib.sha256(dest.read_bytes()).hexdigest()
+        if digest != sha:
+            raise SystemExit(f"{name}: sha256 {digest}, expected {sha}")
+    for name in LICENCES:
+        dest = src / name
+        if not dest.exists():
+            with urllib.request.urlopen(BASE_URL + name) as r:
+                dest.write_bytes(r.read())
+
+
+def slug(family: str) -> str:
+    return family.lower().replace(" ", "-")
+
+
+def build(src: Path) -> None:
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+
+    base, kanji = collect()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old in OUT_DIR.glob("*.woff2"):
+        old.unlink()
+    rules = []
+    for family, weight, name, _ in FACES:
+        cmap = set(TTFont(src / name)["cmap"].getBestCmap())
+        latin = {cp for cp in base if cp < 0x2E80}
+        parts = [("latin", latin), ("kana", base - latin)] + [(f"kanji{n}", set(sl)) for n, sl in enumerate(kanji_slices(kanji), start=1)]
+        for part, cps in parts:
+            held = cps & cmap
+            options = subset.Options()
+            options.flavor = "woff2"
+            options.layout_features = ["*"]  # kerning, proportional kana, vertical forms: as Google serves them
+            options.hinting = False
+            options.desubroutinize = True
+            options.name_IDs = ["*"]
+            options.notdef_outline = True
+            font = TTFont(src / name)
+            sub = subset.Subsetter(options)
+            sub.populate(unicodes=sorted(held))
+            sub.subset(font)
+            out = OUT_DIR / f"{slug(family)}-{weight}-{part}.woff2"
+            font.flavor = "woff2"
+            font.save(out)
+            rules.append((family, weight, out.name, ranges(held), out.stat().st_size))
+            print(f"{out.name}: {len(held)} glyphs, {out.stat().st_size / 1024:.0f} kB", file=sys.stderr)
+    css = [
+        "/* Built by tools/fonts/subset_fonts.py: never edit by hand. Shippori Mincho and Zen Kaku Gothic New, SIL Open",
+        "   Font License 1.1 (frontend/src/fonts/OFL-*.txt), cut down to the characters Akane shows; each file is",
+        "   fetched only when a character of its unicode-range is drawn. */",
+    ]
+    for family, weight, file, urange, _ in rules:
+        css += [
+            "@font-face {",
+            f"  font-family: '{family}';",
+            "  font-style: normal;",
+            f"  font-weight: {weight};",
+            "  font-display: swap;",
+            f"  src: url('../fonts/{file}') format('woff2');",
+            f"  unicode-range: {urange};",
+            "}",
+        ]
+    CSS.write_text("\n".join(css) + "\n", encoding="utf-8")
+    CHARS.write_text(json.dumps({"base": "".join(map(chr, sorted(base))), "kanji": "".join(map(chr, sorted(kanji)))},
+                                ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    # The licence goes with the fonts: in the sources, and served beside them (/fonts/OFL-*.txt).
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    for name in LICENCES:
+        text = (src / name).read_bytes()
+        (OUT_DIR / f"OFL-{name.split('/')[0]}.txt").write_bytes(text)
+        (PUBLIC / f"OFL-{name.split('/')[0]}.txt").write_bytes(text)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--src", type=Path, default=Path("/tmp/akane-fonts"), help="where the source fonts are kept")
+    args = parser.parse_args()
+    fetch(args.src)
+    build(args.src)
+
+
+if __name__ == "__main__":
+    main()

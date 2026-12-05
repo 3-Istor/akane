@@ -13,17 +13,9 @@
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- The Japanese fonts' stylesheet is about 200 kB on the wire (one rule per slice of glyphs): loaded as "print"
-         so it never holds back the first paint, then switched on by src/main.jsx once it is there. Until then, and
-         if Google Fonts cannot be reached, the device's fonts (theme/tokens.css) draw the text. -->
-    <link
-      id="webfonts"
-      rel="stylesheet"
-      media="print"
-      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
-    />
+    <!-- The fonts are served with the app (tools/fonts/subset_fonts.py, theme/fonts.css). The Latin of Shippori
+         Mincho's bold comes first: the session button and the shrine's greeting are drawn with it. -->
+    <link rel="preload" href="/src/fonts/shippori-mincho-700-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Home's data leaves now, while the app's code is still on its way: src/lib/home.js takes this request over
          (same query as homeQuery, same language as i18n). Opening another screen sends nothing here. -->
     <script>

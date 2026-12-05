@@ -9,7 +9,7 @@ install:
 
 check:
 	cd backend && $(PYTHON) -m pytest -q
-	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/kanji ../tools/voice
+	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/kanji ../tools/voice ../tools/fonts
 	cd frontend && npm run build
 
 migrate:

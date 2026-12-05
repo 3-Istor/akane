@@ -70,8 +70,15 @@ avec Claude.
 
 ## Polices
 
-- Shippori Mincho (titres et caractères japonais) et Zen Kaku Gothic New (texte courant).
-- Licence SIL Open Font License, servies par Google Fonts.
+- Shippori Mincho (titres et caractères japonais, © 2021 The Shippori Mincho Project Authors) et Zen Kaku Gothic
+  New (texte courant, © 2022 The Zen Kaku Gothic Project Authors), licence SIL Open Font License 1.1, sans nom
+  réservé.
+- Servies avec l'appli, plus par Google Fonts : `tools/fonts/subset_fonts.py` prend les fichiers de
+  `google/fonts` à un commit fixé (sha256 vérifiés), les réduit aux caractères qu'Akane affiche (contenu, interface,
+  libellés du serveur : environ 1 370 kanji, les kana, le latin) et écrit des woff2 par tranches
+  (`frontend/src/fonts/`, `frontend/src/theme/fonts.css`). La licence est jointe (`frontend/src/fonts/OFL-*.txt`,
+  servie aussi en `/fonts/OFL-*.txt`). `tools/fonts/test_fonts.py` échoue quand le contenu apporte un caractère
+  absent : relancer l'outil.
 
 ## Icône
 
