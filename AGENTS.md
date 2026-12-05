@@ -175,8 +175,9 @@ listen, a kanji page's words) at that speed with the pitch preserved, from the s
 file for it below ×1 (`slow/index.json`, `ratio`, made offline by `akane_voice.py build --slow`, `tools/voice/prompt-lent.md`),
 else stretched; `play` without a rate (ear dojo, JLPT) stays ×1. Each sentence ends with a small ⋯ that opens a row
 under it: "Écouter" (only that sentence), "Lire d'ici" (the story on from there), "Traduire" (its translation under it,
-toggled). `GET /api/stories/{slug}` gives `sentences` (`[{start, end, tr}]`, cut exactly as the audio files by
-`app/services/story_lines.py`, translation in the request's language, the whole line when its sentences do not pair).
+toggled). `GET /api/stories/{slug}` gives `sentences` (`[{start, end, tr, whole}]`, cut exactly as the audio files by
+`app/services/story_lines.py`, translation in the request's language, the whole line when its sentences do not pair,
+then `whole` is true and the reader says "Traduction de toute la ligne").
 At the end, each looked-up word has two choices, none taken by default: "Mot nouveau" (meaning card, as before) or
 "Je connais le mot, pas le kanji" (words with kanji only): `POST /api/stories/{slug}/finish` `kanji_slugs` gives only the
 reading card, spread three a day with the others, and a row in `ear_words` (migration `0023`, chained on `0022`); such a

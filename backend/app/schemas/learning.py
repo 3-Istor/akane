@@ -175,6 +175,7 @@ class StorySentence(BaseModel):
     start: int
     end: int
     tr: str | None = None  # in the request's language; None when the translation's lines do not match
+    whole: bool = False  # tr translates the whole line, which holds other sentences too
 
 
 class PretestQuestion(BaseModel):

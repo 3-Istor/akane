@@ -142,9 +142,9 @@ def test_story_carries_each_sentence_with_its_translation(client, as_user, db):
     setup_story(db)
     fr = client.get("/api/stories/s1").json()["sentences"]
     assert fr == [
-        {"start": 0, "end": 3, "tr": "Il pleut au parc d'Ueno."},
-        {"start": 5, "end": 6, "tr": "« Des sushis ! »"},
-        {"start": 7, "end": 7, "tr": "Délicieux."},
+        {"start": 0, "end": 3, "tr": "Il pleut au parc d'Ueno.", "whole": False},
+        {"start": 5, "end": 6, "tr": "« Des sushis ! »", "whole": False},
+        {"start": 7, "end": 7, "tr": "Délicieux.", "whole": False},
     ]
     en = client.get("/api/stories/s1", headers={"Accept-Language": "en"}).json()["sentences"]
     assert [s["tr"] for s in en] == ["It rains in Ueno Park.", "“Sushi!”", "Delicious."]
@@ -155,6 +155,15 @@ def test_unmatched_lines_give_no_translation_and_unmatched_sentences_the_whole_l
     assert [s["tr"] for s in translated_sentences(segments, "Une seule ligne.")] == [None, None, None]
     whole = translated_sentences(segments, "Il pleut, puis il fait beau.\nDu vent.")
     assert [s["tr"] for s in whole] == ["Il pleut, puis il fait beau.", "Il pleut, puis il fait beau.", "Du vent."]
+    assert [s["whole"] for s in whole] == [True, True, False]
+
+
+def test_translation_sentences_keep_closing_quotes_and_titles():
+    from app.services.story_lines import split_translation
+
+    assert split_translation("« Qu'il fait froid. J'ai faim. »") == ["« Qu'il fait froid.", "J'ai faim. »"]
+    assert split_translation("M. Gen ne dit rien. Mais il a souri.") == ["M. Gen ne dit rien.", "Mais il a souri."]
+    assert split_translation("He said, “Go!” Then he left.") == ["He said, “Go!”", "Then he left."]
 
 
 def test_sentences_are_cut_as_the_audio_files():

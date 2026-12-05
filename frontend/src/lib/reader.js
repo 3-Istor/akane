@@ -116,19 +116,19 @@ export function glossTab(at, count, shift) {
   return null
 }
 
-// The reader's sentences: [{start, end, tr, audio}], from the story's own list (GET /api/stories/{slug}
+// The reader's sentences: [{start, end, tr, whole, audio}] (whole: tr is the whole line's translation), from the story's own list (GET /api/stories/{slug}
 // `sentences`, cut as the audio files, with their translation), each matched to its audio file (index in
 // /audio/stories.json, -1 when it has none). Without the story's list, the audio's sentences, untranslated.
 export function readerLines(storyLines, audioLines) {
   const audio = Array.isArray(audioLines) ? audioLines : []
   if (!Array.isArray(storyLines) || storyLines.length === 0) {
-    return audio.map(([start, end], i) => ({ start, end, tr: null, audio: i }))
+    return audio.map(([start, end], i) => ({ start, end, tr: null, whole: false, audio: i }))
   }
   const sameLength = storyLines.length === audio.length
   return storyLines.map((line, i) => {
     let found = audio.findIndex(([start, end]) => start === line.start && end === line.end)
     if (found < 0 && sameLength) found = i
-    return { start: line.start, end: line.end, tr: line.tr ?? null, audio: found }
+    return { start: line.start, end: line.end, tr: line.tr ?? null, whole: Boolean(line.whole), audio: found }
   })
 }
 

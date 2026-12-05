@@ -204,15 +204,15 @@ describe('readerLines', () => {
   const story = [
     { start: 0, end: 4, tr: 'Il pleut.' },
     { start: 5, end: 9, tr: null },
-    { start: 11, end: 16, tr: 'Ken rentre.' },
+    { start: 11, end: 16, tr: 'Ken rentre. Il dort.', whole: true },
   ]
 
   it('matches each sentence to its audio file by its range', () => {
     const audio = [[0, 4, '01'], [11, 16, '03']]
     expect(readerLines(story, audio)).toEqual([
-      { start: 0, end: 4, tr: 'Il pleut.', audio: 0 },
-      { start: 5, end: 9, tr: null, audio: -1 },
-      { start: 11, end: 16, tr: 'Ken rentre.', audio: 1 },
+      { start: 0, end: 4, tr: 'Il pleut.', whole: false, audio: 0 },
+      { start: 5, end: 9, tr: null, whole: false, audio: -1 },
+      { start: 11, end: 16, tr: 'Ken rentre. Il dort.', whole: true, audio: 1 },
     ])
   })
 
@@ -222,7 +222,7 @@ describe('readerLines', () => {
   })
 
   it('takes the audio sentences, untranslated, when the story has no list', () => {
-    expect(readerLines([], [[0, 4, '01']])).toEqual([{ start: 0, end: 4, tr: null, audio: 0 }])
+    expect(readerLines([], [[0, 4, '01']])).toEqual([{ start: 0, end: 4, tr: null, whole: false, audio: 0 }])
     expect(readerLines(undefined, undefined)).toEqual([])
   })
 
