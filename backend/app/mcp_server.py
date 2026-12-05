@@ -132,7 +132,8 @@ def get_learner_digest(user_id: int, ctx: Context) -> str:
     """Aggregated stats of one chosen learner over 14 days: retention, due load, confusions, weak dojo contrasts,
     JLPT, stories, words close to retained, new word candidates, usage, last plan and whether it was followed;
     `bilan`: weak word families, leech ids, looked up but not retained [id, n], kanji_gap (sound known, kanji not
-    yet), cal sure/guess [n, ok], ms median time of right answers by card kind.
+    yet), slow and golden item ids, cal sure/guess [n, ok], ms median time of right answers by card kind;
+    `extra`: answers of Le petit plus de Kon over 3 days (practice FSRS never sees) {n, ok, items [id, n, ok]}, or null.
     Keys: r reading, k card kind (m meaning, r reading), s stability in days, n count, ok success rate."""
     _tool_caller(ctx)
     with open_db() as db:
@@ -154,7 +155,11 @@ def save_plan(
     model: Annotated[str | None, Field(max_length=60, pattern=MODEL, description="Your model id, if known")] = None,
 ) -> str:
     """Save the plan of one chosen learner for the day the digest names (one per learner and day: saving again
-    replaces it). Item ids and story slugs must come from that learner's digest. Pass prompt_version (and model)."""
+    replaces it). Item ids and story slugs must come from that learner's digest. Pass prompt_version (and model).
+    findings (1 to 3): a code of Mon bilan on item ids carrying that flag (leech, confused, looked_up,
+    sound_not_kanji, slow, golden) or weak_family with a family of bilan.weak; the server counts the evidence itself
+    and refuses the plan when an item lacks the flag. Claims: one short sentence each, no digit, no Japanese word
+    that is not one of the finding's items."""
     _tool_caller(ctx, write=True)
     with open_db() as db:
         try:

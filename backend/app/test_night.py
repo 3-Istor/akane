@@ -143,7 +143,7 @@ def test_me_says_whether_a_plan_is_prepared(client, db, world):
 
 def test_no_plan_when_not_chosen(client, db, world):
     sign_in(client, db, "u2")
-    assert client.get("/api/night-plan").json() == {"selected": False, "opted_out": False, "plan": None}
+    assert client.get("/api/night-plan").json() == {"selected": False, "opted_out": False, "plan": None, "extra_answers_today": None}
 
 
 def test_the_plan_of_the_day_with_blocks_and_focus(client, db, world):
@@ -179,7 +179,7 @@ def test_opting_out_hides_the_plan_and_stops_the_night(client, db, world):
     sign_in(client, db, "u2")
     client.patch("/api/me/settings", json={"flags": {"night_plan": False}})
     body = client.get("/api/night-plan").json()
-    assert body == {"selected": True, "opted_out": True, "plan": None}
+    assert body == {"selected": True, "opted_out": True, "plan": None, "extra_answers_today": None}
     assert night.list_learners(db, NIGHT)["learners"] == []
 
 

@@ -17,9 +17,9 @@ from app.models import (
     AnswerLog, Card, DayLog, EarTrial, Event, Item, JlptAttempt, JlptResponse, NightPlan, Profile, ReviewLog,
     Story, StoryRead, User,
 )
-from app.schemas.events import EventName
+from app.schemas.events import SERVER_EVENTS, EventName
 from app.schemas.night import FIXED_BLOCKS, PlanIn
-from app.services import bilan, days, events, kana, srs
+from app.services import bilan, days, events, findings, kana, srs
 from app.services.jlpt import weakest_section
 from app.services.language import FR, pick
 
@@ -39,7 +39,7 @@ ADMIN_DAYS = 30
 _TYPED_KANA = re.compile(r"^[ぁ-ゖァ-ヺー]{1,12}$")
 # Feature switches the agent may plan around.
 _PLAN_FLAGS = ("ear_dojo", "jlpt", "kon_learns", "story_quiz", "vigil")
-_EVENT_NAMES = set(EventName.__args__)
+_EVENT_NAMES = set(EventName.__args__) | set(SERVER_EVENTS)
 
 
 class NotSelected(Exception):
@@ -270,6 +270,29 @@ def _last_plan(db: Session, user: User, before: date) -> dict | None:
     return follow_up(db, plan) if plan else None
 
 
+EXTRA_DIGEST_DAYS = 3
+
+
+def extra_digest(db: Session, user: User, now: datetime) -> dict | None:
+    """Answers of Le petit plus de Kon over the last 3 days: {"n", "ok", "items": [[id, n, ok]]}, or None."""
+    rows = db.scalars(select(Event.props).where(
+        Event.user_id == user.id, Event.name == "kon_extra_answer",
+        Event.created_at >= now - timedelta(days=EXTRA_DIGEST_DAYS))).all()
+    per: dict[int, list[int]] = {}
+    for props in rows:
+        item = (props or {}).get("item")
+        if not isinstance(item, int):
+            continue
+        acc = per.setdefault(item, [0, 0])
+        acc[0] += 1
+        acc[1] += bool((props or {}).get("ok"))
+    if not per:
+        return None
+    top = sorted(per.items(), key=lambda kv: (-kv[1][0], kv[0]))[:8]
+    return {"n": sum(v[0] for v in per.values()), "ok": sum(v[1] for v in per.values()),
+            "items": [[i, n, ok] for i, (n, ok) in top]}
+
+
 def build_digest(db: Session, user: User, now: datetime) -> dict:
     since = now - timedelta(days=WINDOW_DAYS)
     day = plan_day(now)
@@ -293,6 +316,8 @@ def build_digest(db: Session, user: User, now: datetime) -> dict:
         # Mon bilan: weak families, leeches, words looked up but not retained, sound known but not the kanji,
         # sure vs guessing [n, ok], median time of right answers by card kind (numbers and item ids only).
         "bilan": bilan.digest_part(db, user, now),
+        # Le petit plus de Kon: practice FSRS never sees (no review, no card moved), so the night knows it happened.
+        "extra": extra_digest(db, user, now),
     }
 
 
@@ -329,6 +354,11 @@ def save_plan(db: Session, user_id: int, plan: PlanIn, now: datetime) -> dict:
     Raises NotSelected or PlanRejected."""
     user = _learner(db, user_id)
     _check_against_content(db, user, plan)
+    try:
+        # Le carnet de Kon: each finding checked against Mon bilan, its numbers computed here.
+        checked = findings.check(db, user, plan.findings, now)
+    except findings.FindingRejected as rejected:
+        raise PlanRejected(str(rejected))
     day = plan_day(now)
     fields = plan.model_dump()
     est = (CONTEXT_FACTOR * (estimate_tokens(compact(build_digest(db, user, now))) + estimate_tokens(compact(fields)))
@@ -343,6 +373,7 @@ def save_plan(db: Session, user_id: int, plan: PlanIn, now: datetime) -> dict:
     row.message_fr = fields["message_fr"]
     row.message_en = fields["message_en"]
     row.rationale = fields["rationale"]
+    row.findings = checked or None
     row.est_tokens = est
     row.updated_at = now
     try:
@@ -351,7 +382,7 @@ def save_plan(db: Session, user_id: int, plan: PlanIn, now: datetime) -> dict:
         db.rollback()
         row = db.scalar(select(NightPlan).where(NightPlan.user_id == user.id, NightPlan.day == day))
     return {"saved": True, "user_id": user.id, "day": day.isoformat(), "focus": len(row.focus_item_ids),
-            "blocks": row.blocks, "est_tokens": row.est_tokens}
+            "blocks": row.blocks, "findings": len(row.findings or []), "est_tokens": row.est_tokens}
 
 
 # ------------------------------------------------------------------ the app side
@@ -393,7 +424,12 @@ def status(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
         "message": pick(plan.message_fr, plan.message_en, lang),
         "blocks": blocks,
         "focus": [{"id": i, "jp": items[i].jp, "reading": items[i].reading} for i in ids if i in items],
+        "findings": len(plan.findings or []),
     }
+    if flags["kon_extra"]:
+        start = _start(days.today(now))
+        out["extra_answers_today"] = db.scalar(select(func.count(Event.id)).where(
+            Event.user_id == user.id, Event.name == "kon_extra_answer", Event.created_at >= start)) or 0
     return out
 
 

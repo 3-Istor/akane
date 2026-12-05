@@ -67,6 +67,7 @@ export default function AdminNightEval() {
                   <th scope="col">{t('admin.eval.others')}</th>
                   <th scope="col">{t('admin.eval.wrong')}</th>
                   <th scope="col">{t('admin.eval.story')}</th>
+                  <th scope="col">{t('admin.eval.disagree')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -87,6 +88,7 @@ export default function AdminNightEval() {
                     <td>
                       <Rate ok={v.story_read} n={v.story_planned} />
                     </td>
+                    <td>{v.findings ? `${v.disagree ?? 0}/${v.findings}` : t('admin.eval.none')}</td>
                   </tr>
                 ))}
               </tbody>

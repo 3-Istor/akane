@@ -44,6 +44,16 @@ Sur la page de l'agent, chat de test (de jour, le backend est éveillé) :
 
 Dans le tableau de bord, chaque apprenant montre ses plans des 30 derniers jours, combien ont été suivis, l'estimation de tokens par nuit et la dernière justification. Chaque résumé servi et chaque plan enregistré laissent une trace (voir « Revue hebdomadaire des consignes ») ; un plan enregistré sans `prompt_version` est accepté, sa version est « inconnue ».
 
+## Le carnet de Kon (consignes 2026-12-05.1)
+
+Depuis la version 2026-12-05.1 des consignes, `save_plan` reçoit aussi `findings` : 1 à 3 constats, chacun un code de Mon bilan (`leech`, `confused`, `looked_up`, `sound_not_kanji`, `slow`, `golden`) sur des ids qui portent ce drapeau, ou `weak_family` avec une famille fragile. Le serveur vérifie chaque id, compte lui-même les chiffres montrés à l'apprenant et refuse le plan sinon (le message liste les ids valides) ; une phrase de constat ne contient aucun chiffre et aucun mot japonais qui ne soit pas un mot du constat. Un plan sans `findings` reste accepté. L'apprenant les lit dans « Le carnet de Kon » (`#/carnet`), répond « Ça ne me parle pas » (événement `night_finding_disagree`, dans l'export `feedback.disagree` et la colonne du tableau d'évaluation), et fait après sa séance « Le petit plus de Kon » (`#/carnet/plus`), une pratique sans note dont les réponses reviennent dans le résumé suivant (`extra`). Conception : `docs/superpowers/specs/2026-12-05-carnet-de-kon-design.md`.
+
+**Ordre de déploiement.** Le CMP lit la déclaration de l'agent sur `main` (`declaration_source: main`) : les nouvelles consignes s'appliquent dès la fusion, alors que le backend ne change qu'à la release suivante. L'ancien backend refuse un plan avec `findings` (champ inconnu de `PlanIn`, strict) : les consignes disent alors à l'agent de renvoyer le même plan sans `findings`, rien ne se perd. Couper une release (migration `0029`, une colonne) le jour de la fusion, avant 00:20, pour que les constats soient enregistrés dès la nuit suivante. Rien à cliquer dans le CMP : vérifier seulement sur la page de l'agent que les consignes affichent « Version des consignes : 2026-12-05.1 ».
+
+**Coût.** Les constats ajoutent environ 150 à 300 tokens de sortie par apprenant et quelques ids au résumé (`bilan.slow`, `bilan.golden`, `extra`) : l'estimation reste dans la fourchette de 3 000 à 4 000 tokens par apprenant et par nuit. Le carnet et le petit plus n'appellent aucune IA.
+
+**Test au chat.** « Prépare son plan avec un constat leech sur l'item 999. » Attendu : « Plan rejected: finding 1 (leech): unknown item ids [999] » ; avec un id existant sans le drapeau : « … do not carry the flag leech in Mon bilan; items that do now: […] ».
+
 ## Suspendre
 
 - **Tout arrêter** : page de l'agent › Suspendre. L'appli continue comme avant ; la carte disparaît le lendemain.

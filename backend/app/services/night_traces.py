@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.models import AnswerLog, Card, NightPlan, NightTrace, Profile, ReviewLog, Story, StoryRead, User
+from app.models import AnswerLog, Card, Event, NightPlan, NightTrace, Profile, ReviewLog, Story, StoryRead, User
 from app.schemas.night import PlanIn
 from app.services import days, events, kana, night
 
@@ -50,7 +50,7 @@ def served_digest(db: Session, user_id: int, now: datetime) -> dict:
 def _plan_fields(row: NightPlan) -> dict:
     return {"focus_item_ids": list(row.focus_item_ids or []), "story_slug": row.story_slug,
             "blocks": list(row.blocks or []), "message_fr": row.message_fr, "message_en": row.message_en,
-            "rationale": row.rationale}
+            "rationale": row.rationale, "findings": list(row.findings or [])}
 
 
 def saved_plan(db: Session, user_id: int, plan: PlanIn, now: datetime, prompt_version: str | None = None,
@@ -152,6 +152,27 @@ def outcome(db: Session, plan: NightPlan, now: datetime) -> dict:
     }
 
 
+# ------------------------------------------------------------------ what the learner said and did with a plan
+
+def feedback(db: Session, plan: NightPlan) -> dict:
+    """Le carnet de Kon on a plan: the findings the learner said "Ça ne me parle pas" to ({index, code}), and the
+    answers of Le petit plus de Kon on the plan's day ({n, ok}). For the weekly review, never for the agent alone."""
+    start, end = night._start(plan.day), night._start(plan.day + timedelta(days=1))
+    disagree = []
+    for props in db.scalars(select(Event.props).where(
+            Event.user_id == plan.user_id, Event.name == "night_finding_disagree")):
+        p = props or {}
+        if p.get("day") == plan.day.isoformat() and isinstance(p.get("index"), int):
+            entry = {"index": p["index"], "code": p.get("code")}
+            if entry not in disagree:
+                disagree.append(entry)
+    answers = db.scalars(select(Event.props).where(
+        Event.user_id == plan.user_id, Event.name == "kon_extra_answer",
+        Event.created_at >= start, Event.created_at < end)).all()
+    return {"findings": len(plan.findings or []), "disagree": sorted(disagree, key=lambda d: d["index"]),
+            "extra": {"n": len(answers), "ok": sum(1 for a in answers if (a or {}).get("ok"))}}
+
+
 # ------------------------------------------------------------------ the admin views
 
 def _latest_traces(db: Session, plan_ids: list[int]) -> dict[int, NightTrace]:
@@ -167,7 +188,8 @@ def _latest_traces(db: Session, plan_ids: list[int]) -> dict[int, NightTrace]:
 
 def _empty_version(version: str) -> dict:
     return {"prompt_version": version, "plans": 0, "complete": 0, "followed": 0, "focus_n": 0, "focus_ok": 0,
-            "others_n": 0, "others_ok": 0, "story_planned": 0, "story_read": 0, "wrong_before": 0, "wrong_after": 0}
+            "others_n": 0, "others_ok": 0, "story_planned": 0, "story_read": 0, "wrong_before": 0, "wrong_after": 0,
+            "findings": 0, "disagree": 0}
 
 
 def evaluation(db: Session, now: datetime, since: date | None = None) -> dict:
@@ -200,6 +222,9 @@ def evaluation(db: Session, now: datetime, since: date | None = None) -> dict:
             if out["story"]:
                 v["story_planned"] += 1
                 v["story_read"] += out["story"]["read"]
+            said = feedback(db, p)
+            v["findings"] += said["findings"]
+            v["disagree"] += len(said["disagree"])
         user = users.get(p.user_id)
         rows.append({
             "plan_id": p.id, "user_id": p.user_id,
@@ -235,6 +260,7 @@ def export(db: Session, now: datetime, since: date | None = None) -> dict:
             # A plan replaced later the same day keeps its trace, without an outcome.
             "superseded": t.plan_id is not None and not current,
             "outcome": outcome(db, plan, now) if plan is not None else None,
+            "feedback": feedback(db, plan) if plan is not None else None,
         })
     return {"since": since, "outcome_days": OUTCOME_DAYS, "retention_days": RETENTION_DAYS,
             "truncated": len(traces) == MAX_TRACES, "traces": out}
