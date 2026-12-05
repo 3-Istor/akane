@@ -95,7 +95,7 @@ function VigilCard({ count, onLater }) {
 
 // La boucle de nuit (Labo): the session Kon prepared overnight from the learner's own stats, with its message and
 // up to four steps, each a link to a screen the app already has. Shown until the day's session is done.
-function NightPlanCard({ plan }) {
+function NightPlanCard({ plan, carnet }) {
   const t = useT()
   const seen = useRef(false)
   useEffect(() => {
@@ -143,6 +143,15 @@ function NightPlanCard({ plan }) {
             )
           })}
         </ol>
+      )}
+      {carnet && (
+        <a href="#/carnet" className="home__night-carnet" data-vt="carnet">
+          <span className="home__night-carnet-seal" lang="ja" aria-hidden="true">
+            帳
+          </span>
+          <span>{t('carnet.homeLink')}</span>
+          <Icon name="chevron-right" size={20} />
+        </a>
       )}
       <p className="home__night-note">
         {t('night.note')}{' '}
@@ -288,11 +297,25 @@ export default function Home() {
       {/* The omikuji comes with the session, right under its button, above the other cards. */}
       {!showInvite && session?.completed_today && <Omikuji />}
 
-      {!showInvite && showPlan(home?.night, session) && <NightPlanCard plan={home.night.plan} />}
+      {!showInvite && showPlan(home?.night, session) && <NightPlanCard plan={home.night.plan} carnet={me?.flags?.kon_notebook !== false} />}
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
 
       {home && offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
+
+      {/* Le petit plus de Kon: after the day's session, never instead, until a first answer today. */}
+      {session?.completed_today && me?.flags?.kon_extra !== false && home?.night?.plan && home.night.extra_answers_today === 0 && (
+        <a href="#/carnet/plus" className="home__survival home__extra" data-vt="kon-extra">
+          <span className="home__extra-seal" lang="ja" aria-hidden="true">
+            足
+          </span>
+          <span className="home__survival-text">
+            <strong>{t('extra.title')}</strong>
+            <span>{t('extra.home.sub')}</span>
+          </span>
+          <Icon name="chevron-right" size={20} />
+        </a>
+      )}
 
       {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
 

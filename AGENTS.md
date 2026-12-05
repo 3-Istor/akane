@@ -40,7 +40,25 @@ against the learner's other cards in the same window, wrong readings of the focu
 read. `GET /api/admin/night/eval?since=` (by version, with counts; shown in the Labo under the night section) and
 `GET /api/admin/night/traces?since=` (JSON export for an offline review), admins only. The agent never rewrites its
 instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff that goes through a pull request bumping
-the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
+the version. Le carnet de Kon (design `docs/superpowers/specs/2026-12-05-carnet-de-kon-design.md`, instructions
+2026-12-05.1): `PlanIn.findings`, 0 to 3 `{code, item_ids, family?, claim_fr, claim_en}` with `code` from a closed list
+(Mon bilan's tags `leech`, `confused`, `looked_up`, `sound_not_kanji`, `slow`, `golden`, or `weak_family` with a family
+Mon bilan marks weak); `app/services/findings.py` refuses the whole plan when an item lacks that flag now, and counts
+the numbers shown itself, stored with the plan (`night_plans.findings`, migration `0029` chained on `0028`); a claim is
+one short sentence with no digit and no Japanese but its own words; a plan without findings stays valid. The digest
+gains `bilan.slow`, `bilan.golden` and `extra`. `#/carnet` (`screens/Carnet.jsx`, under Moi, from Home's night card and
+Moi; switch `kon_notebook`; `GET /api/carnet`, 403 off): the findings inked one by one on a notebook page with their
+evidence and a link to each word in Mon bilan, why the session is built so (focus due, new or not due), yesterday's
+outcome, fixed lines of what Kon cannot know, 14 days and what keeps coming back, labelled as prepared by Kon (an AI,
+Claude). "Ça ne me parle pas": `POST /api/carnet/disagree`, server event `night_finding_disagree`, in the traces export
+(`feedback`), the eval table and the weekly review. Le petit plus de Kon (`#/carnet/plus`, an activity,
+`screens/KonExtra.jsx`; switch `kon_extra`, both respect `night_plan`): once the day's session is done (Home offers it
+until a first answer), 8 to 12 questions on the findings' words (reading, story sentence, meaning against look-alikes,
+the word heard) from `GET /api/kon-extra`, judged by `POST /api/kon-extra/answers` as server events
+`kon_extra_answer` (60 a day), never a review_logs row nor a card moved, counted in the next digest's `extra`; the end
+restates each word's real review day. Server events (`SERVER_EVENTS`) are refused from `POST /api/events`.
+`scripts/dev_server.py --night-plan` (with `--seed`) chooses the fixed user and saves yesterday's and today's plans with
+findings. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences, plus a slow variant of words and sentences in `audio/slow/`) is
 generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx (misread kanji are fixed by

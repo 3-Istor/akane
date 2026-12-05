@@ -10,6 +10,7 @@ EventName = Literal[
     "place_post", "village_react", "idea_post",
     "kon_lesson", "vigil_done", "vigil_wake", "survival_add", "expedition_log",
     "night_plan_seen", "night_plan_block", "night_plan_start",
+    "carnet_open", "kon_extra_start", "kon_extra_done",
     "kanji_open", "kanji_trace", "kanji_guess",
     "writing_open", "writing_done",
     "twins_open", "twins_round",
@@ -18,11 +19,15 @@ EventName = Literal[
     "bilan_open", "bilan_export",
     "monde_open", "monde_step",
 ]
+# Written by the server only (judged or checked there), never accepted from POST /api/events: Le carnet de Kon's
+# "Ça ne me parle pas" on a finding, and each answer of Le petit plus de Kon.
+SERVER_EVENTS = ("night_finding_disagree", "kon_extra_answer")
 # The test switches and their defaults.
 FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
     "kanji": True, "writing": True, "twins": True, "speaking": True, "monde": True,
+    "kon_notebook": True, "kon_extra": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

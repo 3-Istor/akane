@@ -308,6 +308,18 @@ export const deleteExpeditionLog = (id) => request('DELETE', `/survival/log/${en
 //     focus: [{id, jp, reading}]} | null}
 export const getNightPlan = () => request('GET', '/night-plan')
 
+// Le carnet de Kon (switch kon_notebook, 403 off). -> {selected, opted_out, today: {day, message, blocks, focus:
+//     [{id, slug, jp, reading, state}], findings: [{index, code, family, claim, items, family_evidence, disagreed}]}
+//     | null, yesterday, unknowns, history, recurring, extra: {answered_today} | null}
+export const getCarnet = () => request('GET', '/carnet')
+// "Ça ne me parle pas" on one finding. -> {day, index, disagreed}
+export const disagreeFinding = (day, index) => request('POST', '/carnet/disagree', { day, index: Number(index) })
+// Le petit plus de Kon (switch kon_extra, 403 off). -> {available, reason, items: [{key, form, item_id, prompt,
+//     choices: [{value, label}]}], words: [{id, slug, jp, reading, meaning, due}], answered_today}
+export const getKonExtra = () => request('GET', '/kon-extra')
+// -> {key, ok, verdict, right, right_label, reading}; never a review, never a card moved.
+export const answerKonExtra = (key, answer) => request('POST', '/kon-extra/answers', { key, answer: String(answer ?? '') })
+
 // Admins only (403 otherwise). -> {users: [{id, name, ai_plan, opted_out, plans, followed, avg_tokens,
 //     last_day, last_rationale}], total_tokens_per_night}
 export const getAdminNight = () => request('GET', '/admin/night')
