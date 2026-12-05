@@ -112,3 +112,4 @@ class BilanOut(BaseModel):
     tags: dict[str, int]
     words: int
     advice: list[dict]
+    time: dict | None = None

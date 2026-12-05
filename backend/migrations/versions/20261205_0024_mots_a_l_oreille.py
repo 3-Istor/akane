@@ -1,18 +1,18 @@
 """mots connus à l'oreille: words ticked "Je connais le mot, pas le kanji" at the end of a story
 
-Revision ID: 0023
-Revises: 0022
+Revision ID: 0024
+Revises: 0023
 Create Date: 2026-12-05
 
-Additive: one new table, which the previous release never reads. Chained onto 0022 (traces de la boucle de nuit).
+Additive: one new table, which the previous release never reads. Chained onto 0023 (temps passé).
 """
 from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "0023"
-down_revision: Union[str, Sequence[str], None] = "0022"
+revision: str = "0024"
+down_revision: Union[str, Sequence[str], None] = "0023"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

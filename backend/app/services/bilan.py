@@ -18,7 +18,7 @@ from app.models import (
     AnswerLog, Card, EarTrial, EarWord, Item, JlptResponse, LookupLog, ReviewLog, ScenePractice, Story, StoryAnswer,
     TwinRound, User, WritingChar,
 )
-from app.services import days, kana, lookups, srs
+from app.services import days, kana, lookups, srs, time_spent
 from app.services.language import FR, pick
 
 WINDOW_DAYS = 30
@@ -640,6 +640,7 @@ def bilan(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
         "tags": {t: sum(1 for r in rows if t in r["tags"]) for t in TAGS},
         "words": len(rows),
         "advice": advice(ov, fams, rows, cal),
+        "time": time_spent.summary(db, user, now),
     }
 
 
@@ -751,6 +752,9 @@ LEGEND = {
     "journal": "newest first: at, k card kind, rt rating 1-4, sb state before, sa stability after, iv interval "
                "given in days, el days since the previous review, ms duration, ty typed reading (kana only), "
                "v verdict, sure, first try before a hint, cw confused with",
+    "time": "active seconds measured by the app (page visible, a touch in the last minute or audio playing), per "
+            "Paris day over 30 days by activity, and per activity this week and last week; since: first day measured. "
+            "overview.per_day minutes are only the time on review cards (card shown to first rating)",
     "rates": "ok is a share 0-1; retention counts ratings 2-4 on cards in review state; target is "
              "desired_retention",
 }
@@ -777,6 +781,7 @@ def export(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
         "calibration": cal,
         "exercises": exercises(db, user, now),
         "advice": advice(ov, fams, rows, cal),
+        "time": time_spent.summary(db, user, now),
         "words": [{
             "slug": r["slug"], "jp": r["jp"], "r": r["reading"], "fr": r["meaning_fr"], "theme": r["theme"],
             "fam": r["family"], "m": _card_compact(r["meaning"]), "rd": _card_compact(r["reading_card"]),

@@ -55,6 +55,8 @@
 }
 
 .session__title-jp {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: var(--font-jp);
   font-size: 24px;
   font-weight: 700;

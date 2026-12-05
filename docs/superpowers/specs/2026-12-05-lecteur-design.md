@@ -22,7 +22,7 @@ Lecture/pause, arrêt et « reprendre au début », côte à côte, en boutons r
 ## 4. Mots cherchés, deux sortes
 
 - Pour chaque mot cherché : « Mot nouveau » ou « Je connais le mot, pas le kanji » (en anglais « New word » / « Known word, new kanji »), aucun choix par défaut ; une seconde touche retire le choix. Un mot sans kanji n'a que « Mot nouveau ».
-- « Mot nouveau » : la carte de sens, comme avant. « Je connais le mot, pas le kanji » : seulement la carte de lecture (forme écrite vers lecture), étalée avec les autres mots à trois par jour à partir de demain, et une ligne dans la table `ear_words` (migration `0023`, chaînée sur `0022`, additive).
+- « Mot nouveau » : la carte de sens, comme avant. « Je connais le mot, pas le kanji » : seulement la carte de lecture (forme écrite vers lecture), étalée avec les autres mots à trois par jour à partir de demain, et une ligne dans la table `ear_words` (migration `0024`, chaînée sur `0023`, additive).
 - Effets : un mot de `ear_words` ne vient jamais comme mot nouveau du jour (ni par la boucle de nuit) ; Mon bilan le marque `sound_not_kanji` (raison `by_ear`) jusqu'à ce que sa carte de lecture soit solide ; une page kanji le montre « connu à l'oreille ». La suppression d'un compte l'efface (`test_admin_delete.py`).
 - API : `POST /api/stories/{slug}/finish` accepte `kanji_slugs` (50 au plus) et répond `added_kanji` (inclus dans `added`). Un slug dans les deux listes compte comme mot nouveau.
 

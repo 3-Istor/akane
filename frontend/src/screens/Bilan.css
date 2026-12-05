@@ -694,3 +694,47 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+/* Temps passé: five groups, checked with the dataviz palette validator on the warm white card (#fffaf0) */
+.bchart__hit {
+  fill: transparent;
+}
+
+.bchart__seg--session,
+.bilan__key--t-session {
+  fill: #34508f;
+  background: #34508f;
+}
+
+.bchart__seg--story,
+.bilan__key--t-story {
+  fill: #c99a1e;
+  background: #c99a1e;
+}
+
+.bchart__seg--writing,
+.bilan__key--t-writing {
+  fill: #c63a22;
+  background: #c63a22;
+}
+
+.bchart__seg--practice,
+.bilan__key--t-practice {
+  fill: #0f9488;
+  background: #0f9488;
+}
+
+.bchart__seg--other,
+.bilan__key--t-other {
+  fill: #a39d8c;
+  background: #a39d8c;
+}
+
+.bilan__time-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.bilan__time-table tfoot th,
+.bilan__time-table tfoot td {
+  font-weight: 700;
+}

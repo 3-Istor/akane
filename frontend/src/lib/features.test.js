@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import en from '../i18n/en.js'
 import fr from '../i18n/fr.js'
-import { FEATURES, FLAG_FEATURES, featuresByStatus, sourcesOf, STATUSES, TEXT_FIELDS, textKey, withDojoAudio } from './features.js'
+import { FEATURES, FLAG_FEATURES, featuresByStatus, sourcesOf, STATUSES, TEXT_FIELDS, textKey, withDojoAudio, withMusic } from './features.js'
 
-const DEMOS = ['kana', 'audio', 'golden', 'hint', 'fade', 'quiz', 'mystery', 'kon', 'vigil', 'survival', 'kanji', 'dojo', 'writing', 'twins', 'speaking']
+const DEMOS = ['kana', 'audio', 'golden', 'hint', 'fade', 'quiz', 'mystery', 'kon', 'vigil', 'survival', 'kanji', 'dojo', 'writing', 'twins', 'speaking', 'music']
 
 describe('FEATURES', () => {
   it('have unique ids the event API accepts', () => {
@@ -98,5 +98,13 @@ describe('the twins fiche', () => {
       'https://escholarship.org/uc/item/85r106kk',
     ])
     expect(sourcesOf({ source: null })).toEqual([])
+  })
+})
+
+describe('withMusic', () => {
+  it('keeps the music coming until a track is listed, then puts it in place', () => {
+    expect(withMusic(FEATURES, false).find((x) => x.id === 'music').status).toBe('soon')
+    expect(withMusic(FEATURES, true).find((x) => x.id === 'music').status).toBe('live')
+    expect(FLAG_FEATURES).not.toContain('music')
   })
 })
