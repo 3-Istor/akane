@@ -68,6 +68,9 @@ def validate_districts(data, words: dict[str, str] | None = None, story_slugs: s
                 continue
             if words is not None and c["slug"] not in words:
                 errors.append(f"{label} curiosity {i}: unknown word {c['slug']}")
+            elif words is not None and words[c["slug"]] != d.get("theme"):
+                # The sheet shows the curiosity's word (reading, meaning, gloss) from the district's own words.
+                errors.append(f"{label} curiosity {i}: {c['slug']} is not a word of this district")
             for key in ("text_fr", "text_en"):
                 if not isinstance(c[key], str) or not c[key].strip() or len(c[key]) > MAX_TEXT:
                     errors.append(f"{label} curiosity {i}: {key} of 1 to {MAX_TEXT} characters")

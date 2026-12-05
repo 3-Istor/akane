@@ -461,6 +461,10 @@ def test_districts_validation_catches_unknown_words_and_em_dashes():
     data["districts"].pop()
     with pytest.raises(ContentError, match="no district"):
         content.validate_districts(data, words)
+    data = json.loads(content.QUARTIERS_FILE.read_text(encoding="utf-8"))
+    data["districts"][0]["curiosities"][0]["slug"] = data["districts"][1]["curiosities"][0]["slug"]
+    with pytest.raises(ContentError, match="not a word of this district"):
+        content.validate_districts(data, words)
 
 
 def test_fallback_tier():
