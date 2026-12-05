@@ -9,18 +9,53 @@
   height: 100%;
 }
 
-/* One-shot reactions: the moves play once, then the character rests. Breathing keeps looping. */
-.art--once [class$='-hop'],
-.art--once [class$='-sparkle'],
-.art--once [class$='-stamp'],
-.art--once [class$='-ink'],
-.art--once [class$='-tilt'] {
-  animation-iteration-count: 1 !important;
-  animation-fill-mode: forwards;
-}
-
 .art > img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* A living picture (Art.jsx, lib/artLayers.js): the inline still picture keeps the size and the place, and is
+   hidden once its pieces are ready; the pieces are still images painted once, and boxes the compositor moves. */
+.art__clip {
+  position: absolute;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.art--alive > svg {
+  visibility: hidden;
+}
+
+.art--alive > .art__clip {
+  visibility: visible;
+}
+
+.art__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.art__part,
+.art__move {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.art__move {
+  will-change: transform, opacity;
+}
+
+
+.art__piece {
+  position: absolute;
+  display: block;
+  max-width: none;
 }

@@ -80,7 +80,7 @@ export default function Villager({ id }) {
       {card && (
         <>
           <section className="villager__hero">
-            <Avatar size={160} {...card.avatar} label={publicName(card)} />
+            <Avatar size={160} live {...card.avatar} label={publicName(card)} />
             <h1 className="villager__name">{publicName(card)}</h1>
             <p className="villager__since">{t('village.since', { date: dayOf(card.since) })}</p>
             {card.me && (
@@ -123,7 +123,7 @@ export default function Villager({ id }) {
               {COMPANIONS.filter((c) => met.has(c.id)).map((c) => (
                 <li key={c.id} className="villager__friend">
                   <span className="villager__portrait" aria-hidden="true">
-                    <Art name={c.art} decorative />
+                    <Art name={c.art} decorative still />
                   </span>
                   <span lang="ja">{c.jp}</span>
                 </li>
