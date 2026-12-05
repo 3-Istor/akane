@@ -242,7 +242,7 @@ in the last 60 s, or the Japanese audio playing), per activity (`ROUTE_ACTIVITY`
 session, story, writing, dojo, twins, jlpt, scenes, kanji, vigil, survival, else other) and Paris day, and sends whole
 seconds every 30 s, on a change of activity and when the page is hidden (keepalive) to `POST /api/time`
 (`[{day, activity, seconds}]`, 40 entries at most). The server (`app/services/time_spent.py`) clamps: 900 s per entry
-and per batch, no more than the time since the learner's last accepted batch plus 60 s, today or yesterday in Paris
+and per batch, all batches together no more than the clock (a token bucket on `updated_at` with 60 s of slack spent once: two tabs, two devices or a replay never beat real time), today or yesterday in Paris
 only, and never more in a day than that day has had; an unknown activity is `other`. Table `time_spent` (unique per
 user, day, activity), migration `0023` chained on `0022` (rechain if another `0023` lands first). `GET /api/time/today`;
 `GET /api/bilan` and its export carry `time` (30 days by activity, this week and last week, first day measured).

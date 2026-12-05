@@ -2,8 +2,9 @@
 
 The app counts a second only while the page is visible and the learner touched it in the last minute or audio
 plays, and sends what it counted every ~30 s (POST /api/time). The server never trusts the numbers blindly:
-- an entry carries at most MAX_ENTRY seconds, a request at most what the clock allows since this learner's last
-  accepted batch (plus SLACK), and never more than MAX_BATCH;
+- an entry carries at most MAX_ENTRY seconds, a request never more than MAX_BATCH, and all requests together never
+  more than the clock: a token bucket (`updated_at`, the instant up to which time is spent) allows what elapsed since
+  then plus SLACK, spent once, so two tabs, two devices or a replayed batch cannot add up to more than real time;
 - only today and yesterday (Paris) are accepted: a batch sent just after midnight still lands on its day;
 - one day never holds more seconds, all activities together, than that day has had so far (one person does one
   thing at a time).
@@ -49,11 +50,14 @@ def record(db: Session, user: User, entries: list[dict], now: datetime) -> dict:
     """Adds the entries ({day, activity, seconds}) within the limits; returns what was kept and today's time."""
     today = days.today(now)
     accepted_days = {today, today - timedelta(days=1)}
+    # A token bucket on the clock: `updated_at` is the instant up to which this learner's time is spent. Each kept
+    # second moves it one second on, so the slack is spent once, not granted again with each request (many small
+    # batches, two tabs or two devices at once, a replayed batch never add up to more than the clock).
+    now_utc = now.astimezone(timezone.utc)
+    floor = now_utc - timedelta(seconds=MAX_BATCH)
     last = db.scalar(select(func.max(TimeSpent.updated_at)).where(TimeSpent.user_id == user.id))
-    allowance = MAX_BATCH
-    if last is not None:
-        elapsed = (now.astimezone(timezone.utc) - _as_utc(last)).total_seconds()
-        allowance = int(max(0, min(MAX_BATCH, elapsed + SLACK)))
+    spent_to = max(floor, _as_utc(last)) if last is not None else floor
+    allowance = int(max(0, min(MAX_BATCH, (now_utc - spent_to).total_seconds() + SLACK)))
 
     # Merge the entries per (day, activity) first.
     wanted: dict[tuple[date, str], int] = {}
@@ -70,6 +74,7 @@ def record(db: Session, user: User, entries: list[dict], now: datetime) -> dict:
     }
     used = {d: sum(r.seconds for (rd, _), r in rows.items() if rd == d) for d in accepted_days}
     kept = 0
+    touched: list[TimeSpent] = []
     for (d, activity), seconds in sorted(wanted.items(), key=lambda kv: (kv[0][0], ACTIVITIES.index(kv[0][1]))):
         room = min(allowance - kept, day_capacity(d, now) - used[d])
         add = max(0, min(seconds, room))
@@ -81,9 +86,12 @@ def record(db: Session, user: User, entries: list[dict], now: datetime) -> dict:
             db.add(row)
             rows[(d, activity)] = row
         row.seconds += add
-        row.updated_at = now
         used[d] += add
         kept += add
+        touched.append(row)
+    stamp = spent_to + timedelta(seconds=kept)
+    for row in touched:
+        row.updated_at = stamp
     if kept:
         try:
             db.commit()

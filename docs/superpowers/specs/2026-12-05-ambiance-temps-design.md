@@ -73,8 +73,10 @@ un cache d'une heure. Aucun fichier audio n'est dans le dépôt pour l'instant.
 - Table `time_spent` (user_id, day, activity, seconds, updated_at ; unique par apprenant, jour et activité),
   migration `0023` chaînée sur `0022`. Une autre branche peut aussi ajouter une `0023` : la seconde fusionnée
   devra être rechaînée (et renumérotée).
-- Les nombres du client sont bornés : 900 s au plus par entrée et par lot ; pas plus que le temps écoulé depuis le
-  dernier lot accepté de cet apprenant (plus 60 s de marge) ; seulement aujourd'hui et hier à Paris (un lot envoyé
+- Les nombres du client sont bornés : 900 s au plus par entrée et par lot ; tous lots confondus, pas plus que l'horloge
+  (un seau à jetons : `updated_at` marque l'instant jusqu'où le temps est déjà compté, chaque seconde gardée l'avance
+  d'une seconde, 60 s de marge dépensées une fois, si bien que deux onglets, deux appareils ou un lot rejoué ne
+  dépassent jamais le temps réel) ; seulement aujourd'hui et hier à Paris (un lot envoyé
   juste après minuit garde son jour) ; et jamais plus de secondes dans une journée, toutes activités confondues,
   que cette journée n'en a eu jusque-là (23 ou 25 h aux changements d'heure). Le surplus est ignoré sans erreur.
   Une activité inconnue (appli plus récente que le serveur) compte comme « le reste ».

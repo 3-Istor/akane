@@ -71,11 +71,22 @@ def test_clamped_per_entry_per_batch_and_by_the_clock(client, db):
     # 10 s later, the clock allows 10 s plus the slack, not more.
     clock["now"] = NOW + timedelta(seconds=10)
     assert post(client, ("2026-12-05", "story", 600)).json()["kept"] == 10 + time_spent.SLACK
-    # Several entries share the allowance.
+    # Several entries share the allowance, and the slack spent above is not granted again.
     clock["now"] = NOW + timedelta(seconds=40)
     kept = post(client, ("2026-12-05", "writing", 60), ("2026-12-05", "dojo", 60)).json()["kept"]
-    assert kept == 30 + time_spent.SLACK
-    assert sum(stored(db, brian).values()) == 900 + 70 + 90
+    assert kept == 30
+    assert sum(stored(db, brian).values()) == 900 + 70 + 30
+
+
+def test_many_batches_two_tabs_or_a_replay_never_beat_the_clock(client, db):
+    brian = sign_in(client, db)
+    post(client, ("2026-12-05", "session", 900))  # the first batch takes what an idle bucket holds
+    # Every 5 s for 10 minutes, two tabs (or a replayed batch) each claim 30 s.
+    for step in range(1, 121):
+        clock["now"] = NOW + timedelta(seconds=5 * step)
+        post(client, ("2026-12-05", "session", 30))
+        post(client, ("2026-12-05", "story", 30))
+    assert sum(stored(db, brian).values()) <= 900 + 600 + time_spent.SLACK
 
 
 def test_a_day_never_holds_more_than_it_has_had(client, db):
