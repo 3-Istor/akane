@@ -18,6 +18,9 @@ import Home from './screens/Home.jsx'
 // carries only what Home needs.
 const Admin = screen(() => import('./screens/Admin.jsx'))
 const Bilan = screen(() => import('./screens/Bilan.jsx'))
+// Le carnet de Kon and its petit plus: each in its own chunk.
+const Carnet = screen(() => import('./screens/Carnet.jsx'))
+const KonExtra = screen(() => import('./screens/KonExtra.jsx'))
 const Dojo = screen(() => import('./screens/Dojo.jsx'))
 const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
 const JlptDrill = screen(() => import('./screens/JlptDrill.jsx'))
@@ -86,6 +89,8 @@ export const ROUTE_SCREENS = {
   bilanView: Bilan,
   bilanWord: Bilan,
   monde: Monde,
+  carnet: Carnet,
+  konExtra: KonExtra,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -173,6 +178,8 @@ function Screen({ name, params }) {
   if (name === 'bilanView') return <Bilan key={params.view} view={PATH_VIEW[params.view]} />
   if (name === 'bilanWord') return <Bilan key={params.slug} view="word" slug={params.slug} />
   if (name === 'monde') return <Monde />
+  if (name === 'carnet') return <Carnet />
+  if (name === 'konExtra') return <KonExtra />
   return <NotFound />
 }
 

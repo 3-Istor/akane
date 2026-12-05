@@ -2,7 +2,7 @@
 import re
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.content.dojo import CONTRASTS
 from app.content.jlpt import SECTIONS
@@ -12,6 +12,16 @@ MAX_FOCUS = 8
 MAX_BLOCKS = 4
 MAX_MESSAGE = 280
 MAX_RATIONALE = 200
+MAX_FINDINGS = 3
+MAX_FINDING_ITEMS = 4
+MAX_CLAIM = 140
+
+# Le carnet de Kon: what a finding may say, a closed list. The item codes are the tags of Mon bilan
+# (app/services/bilan.py TAGS); `weak_family` is a family or theme Mon bilan marks weak.
+ITEM_CODES = ("leech", "confused", "looked_up", "sound_not_kanji", "slow", "golden")
+FAMILY_CODE = "weak_family"
+FINDING_CODES = ITEM_CODES + (FAMILY_CODE,)
+_DIGIT = re.compile(r"[0-9０-９]")
 
 FIXED_BLOCKS = ("focus_reviews", "kon_learns")
 BLOCK = re.compile(
@@ -48,6 +58,61 @@ def plain(text: str) -> str:
     return re.sub(r"(,\s*){2,}", ", ", text).strip(" ,")
 
 
+class FindingIn(BaseModel):
+    """One thing Kon noticed, as a code of Mon bilan on some of the learner's words (or a weak family). The server
+    checks that every item carries that flag and computes the numbers shown itself: the claims are one short
+    sentence of tone, with no number."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    code: str = Field(description="leech | confused | looked_up | sound_not_kanji | slow | golden | weak_family")
+    item_ids: list[int] = Field(default_factory=list, max_length=MAX_FINDING_ITEMS,
+                                description="1 to 4 item ids carrying that flag (weak_family: 0 to 4 of its words)")
+    family: str | None = Field(default=None, max_length=40, pattern=r"^[a-z0-9][a-z0-9_-]*$",
+                               description="weak_family only: the family id from bilan.weak (f)")
+    claim_fr: str = Field(min_length=1, max_length=MAX_CLAIM,
+                          description="One short sentence in French, tutoiement, no number, no word not in item_ids")
+    claim_en: str = Field(min_length=1, max_length=MAX_CLAIM, description="The same sentence in English")
+
+    @field_validator("code")
+    @classmethod
+    def _known_code(cls, value: str) -> str:
+        if value not in FINDING_CODES:
+            raise ValueError(f"unknown finding code {value[:40]!r}: one of {', '.join(FINDING_CODES)}")
+        return value
+
+    @field_validator("item_ids")
+    @classmethod
+    def _ids(cls, value: list[int]) -> list[int]:
+        if len(set(value)) != len(value):
+            raise ValueError("item_ids of a finding must not repeat")
+        if any(i <= 0 for i in value):
+            raise ValueError("item_ids are positive ids")
+        return value
+
+    @field_validator("claim_fr", "claim_en")
+    @classmethod
+    def _claim(cls, value: str) -> str:
+        cleaned = plain(value)
+        if not cleaned:
+            raise ValueError("the claim is empty once markup and links are removed")
+        if _DIGIT.search(cleaned):
+            raise ValueError("a claim carries no number: the app shows the numbers it computes itself")
+        return cleaned
+
+    @model_validator(mode="after")
+    def _shape(self) -> "FindingIn":
+        if self.code == FAMILY_CODE:
+            if not self.family:
+                raise ValueError("a weak_family finding names its family (bilan.weak f)")
+        else:
+            if self.family is not None:
+                raise ValueError("only a weak_family finding names a family")
+            if not self.item_ids:
+                raise ValueError(f"a {self.code} finding names 1 to {MAX_FINDING_ITEMS} item ids")
+        return self
+
+
 class PlanIn(BaseModel):
     """What save_plan accepts. Ids and slugs are checked against the content and the learner's cards by
     services/night.save_plan; the shapes are checked here."""
@@ -64,6 +129,9 @@ class PlanIn(BaseModel):
     message_fr: str = Field(min_length=1, max_length=MAX_MESSAGE, description="Kon's message in French, plain text")
     message_en: str = Field(min_length=1, max_length=MAX_MESSAGE, description="Kon's message in English, plain text")
     rationale: str = Field(default="", max_length=MAX_RATIONALE, description="One line for the admin")
+    findings: list[FindingIn] = Field(default_factory=list, max_length=MAX_FINDINGS,
+                                      description="1 to 3 things you noticed, each a code of Mon bilan on the "
+                                                  "learner's items; the learner sees them in Le carnet de Kon")
 
     @field_validator("focus_item_ids")
     @classmethod
@@ -82,6 +150,14 @@ class PlanIn(BaseModel):
                 raise ValueError(f"unknown block {block[:40]!r}")
         if len(set(value)) != len(value):
             raise ValueError("blocks must not repeat")
+        return value
+
+    @field_validator("findings")
+    @classmethod
+    def _distinct_findings(cls, value: list[FindingIn]) -> list[FindingIn]:
+        keys = [(f.code, f.family, tuple(sorted(f.item_ids))) for f in value]
+        if len(set(keys)) != len(keys):
+            raise ValueError("findings must not repeat")
         return value
 
     @field_validator("message_fr", "message_en", "rationale")
@@ -112,6 +188,7 @@ class NightPlanOut(BaseModel):
     message: str
     blocks: list[PlanBlock]
     focus: list[PlanFocus]
+    findings: int = 0  # how many things Kon noticed (shown in Le carnet de Kon)
 
 
 class NightPlanStatus(BaseModel):
@@ -120,6 +197,8 @@ class NightPlanStatus(BaseModel):
     selected: bool  # chosen by an admin
     opted_out: bool  # the learner switched the Labo flag night_plan off
     plan: NightPlanOut | None = None
+    # Le petit plus de Kon's answers today (None with kon_extra off): Home offers it once the session is done, until 1.
+    extra_answers_today: int | None = None
 
 
 class AdminNightUser(BaseModel):
@@ -184,6 +263,8 @@ class NightEvalVersion(BaseModel):
     story_read: int
     wrong_before: int
     wrong_after: int
+    findings: int = 0  # findings shown in the complete plans (Le carnet de Kon)
+    disagree: int = 0  # of those, "Ça ne me parle pas"
 
 
 class NightEvalPlan(PlanOutcome):
@@ -218,6 +299,7 @@ class NightTraceOut(BaseModel):
     plan: dict | None = None
     superseded: bool
     outcome: PlanOutcome | None = None
+    feedback: dict | None = None  # {findings, disagree: [{index, code}], extra: {n, ok}} (Le carnet de Kon)
 
 
 class NightTracesOut(BaseModel):

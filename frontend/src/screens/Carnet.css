@@ -1,0 +1,468 @@
+/* Le carnet de Kon: Kon above a page of his paper notebook (ruled lines, a vermilion margin, two binding holes), the
+   findings inked in one after the other on the first visit. transform and opacity only; a fade under reduced motion. */
+.carnet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.carnet__closed .link-action {
+  color: var(--ink);
+}
+
+.carnet__closed p {
+  margin: 0 0 var(--space-2);
+}
+
+.carnet__kon {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.carnet__kon-art {
+  flex-shrink: 0;
+  width: 88px;
+}
+
+.carnet__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: var(--shadow-small);
+  animation: var(--dur-medium) var(--ease-paper) both rise;
+}
+
+.carnet__message {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- the page */
+
+.carnet__page {
+  --rule: 28px;
+  --margin: 34px;
+  position: relative;
+  margin-right: 6px;
+  padding: var(--space-6) var(--space-4) var(--space-5) calc(var(--margin) + var(--space-3));
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px 18px 6px 18px;
+  box-shadow: var(--shadow-card);
+  background:
+    radial-gradient(circle at 50% 50%, var(--indigo) 0 5px, transparent 6px) 30% 10px / 24px 24px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--indigo) 0 5px, transparent 6px) 70% 10px / 24px 24px no-repeat,
+    linear-gradient(90deg, transparent var(--margin), rgba(198, 58, 34, 0.45) var(--margin),
+      rgba(198, 58, 34, 0.45) calc(var(--margin) + 2px), transparent calc(var(--margin) + 2px)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - 1px), rgba(29, 42, 74, 0.1) calc(var(--rule) - 1px) var(--rule)),
+    var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.carnet__page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px dotted rgba(29, 42, 74, 0.25);
+}
+
+.carnet__date {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vermilion);
+  text-transform: capitalize;
+}
+
+.carnet__byline {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.carnet__stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--vermilion);
+  border-radius: 5px;
+  color: var(--vermilion);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 15px;
+  transform: rotate(-6deg);
+}
+
+.carnet__section {
+  margin-top: var(--space-5);
+}
+
+.carnet__h {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+.carnet__p {
+  margin: var(--space-2) 0 0;
+  line-height: 1.5;
+}
+
+.carnet__small,
+.carnet__muted {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- the findings */
+
+.carnet__findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Inked one after the other: each rises and its ink settles, a beat apart. */
+.carnet__findings--ink > .carnet__finding {
+  animation: var(--dur-long) var(--ease-paper) both ink-in;
+  animation-delay: calc(240ms + var(--i, 0) * 260ms);
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--move-small)) rotate(-0.6deg);
+  }
+}
+
+.carnet__finding {
+  position: relative;
+}
+
+.carnet__code {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--vermilion);
+}
+
+.carnet__code-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: calc(-1 * (var(--space-3) + 22px + 6px));
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  font-size: 12px;
+}
+
+.carnet__family {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.carnet__claim {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--indigo);
+}
+
+.carnet__evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet__proof {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: 15px;
+}
+
+.carnet__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--outline);
+}
+
+.carnet__word:focus-visible,
+.carnet__chip:focus-visible,
+.carnet__disagree:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.carnet__word-jp {
+  font-family: var(--font-jp);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.carnet__word-reading {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.carnet__proof-line {
+  color: var(--ink-soft);
+}
+
+.carnet__disagree {
+  min-height: var(--touch-min);
+  margin-top: var(--space-1);
+  padding: 0 var(--space-2);
+  margin-left: calc(-1 * var(--space-2));
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.carnet__said {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------- why, yesterday, what Kon does not know */
+
+.carnet__chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.carnet__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--gold-light);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+}
+
+.carnet__blocks {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}
+
+.carnet__blocks li {
+  min-height: var(--touch-min);
+  display: list-item;
+  line-height: var(--touch-min);
+}
+
+.carnet__blocks a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.carnet__unknowns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet__unknowns li {
+  position: relative;
+  padding-left: 22px;
+  margin-top: var(--space-1);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.carnet__unknowns li::before {
+  content: '?';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ink-muted);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- what keeps coming back, 14 days */
+
+.carnet__recurring,
+.carnet__history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet__recurring li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.carnet__tally {
+  min-width: 34px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  color: var(--vermilion);
+  letter-spacing: 0.05em;
+}
+
+.carnet__recurring-text a {
+  color: var(--ink);
+}
+
+.carnet__history li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 14px;
+}
+
+.carnet__history-day {
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.carnet__history-mark {
+  padding: 0 6px;
+  border: 1.5px solid var(--ink-muted);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.carnet__history-mark--on {
+  border-color: var(--ok);
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+}
+
+.carnet__history-what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- the one action */
+
+.carnet__extra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--gold-light);
+}
+
+.carnet__extra-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid var(--vermilion);
+  border-radius: 8px;
+  color: var(--vermilion);
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 800;
+  transform: rotate(-5deg);
+}
+
+.carnet__extra-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.carnet__extra-text span {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.carnet__extra-done {
+  margin: 0;
+  color: var(--on-indigo-muted);
+  text-align: center;
+}
+
+.carnet__to-session {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carnet__bubble,
+  .carnet__findings--ink > .carnet__finding {
+    animation: 120ms linear both vt-fade-in;
+    animation-delay: 0ms;
+  }
+}

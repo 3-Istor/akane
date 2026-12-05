@@ -82,6 +82,71 @@ def session_done(now: datetime | None) -> None:
             db.commit()
 
 
+def night_plan(now: datetime | None) -> None:
+    """Le carnet de Kon: the fixed user chosen for the night loop, a word that resists and a confusion (with one wrong
+    reading given while sure), and the night plans of yesterday and today, with findings, saved through the same
+    checks as the agent's save_plan."""
+    from app.models import NightPlan, ReviewLog
+    from app.schemas.night import FindingIn, PlanIn
+    from app.services import days, night
+
+    now = now or datetime.now(timezone.utc)
+    today = days.today(now)
+    with SessionLocal() as db:
+        user = get_or_create_user(db, DEV_CLAIMS["sub"], DEV_CLAIMS["given_name"])
+        user.ai_plan = True
+        db.commit()
+        cards = db.scalars(select(Card).where(Card.user_id == user.id, Card.kind == srs.MEANING)
+                           .order_by(Card.id)).all()
+        if len(cards) < 30:
+            print("--night-plan needs --seed", file=sys.stderr)
+            return
+        leech, mixed, other, golden = cards[20], cards[22], cards[23], cards[25]
+        items = {i.id: i for i in db.scalars(select(Item).where(Item.id.in_([c.item_id for c in cards])))}
+        if not db.scalar(select(ReviewLog.id).where(ReviewLog.card_id == leech.id)):
+            for k in range(6):
+                at = now - timedelta(days=12 - k)
+                db.add(ReviewLog(user_id=user.id, card_id=leech.id, rating=3 if k == 0 else 1, reviewed_at=at,
+                                 stability_after=1.0, due_after=at + timedelta(days=1), state_before=2))
+            for k, sure in enumerate((None, True, None)):
+                db.add(AnswerLog(user_id=user.id, card_id=mixed.id, item_id=mixed.item_id, kind="reading",
+                                 typed=items[other.item_id].reading, normalized=items[other.item_id].reading,
+                                 verdict="wrong", confident=sure, confused_with_item_id=other.item_id,
+                                 created_at=now - timedelta(days=2, hours=k)))
+            db.add(AnswerLog(user_id=user.id, card_id=golden.id, item_id=golden.item_id, kind="reading",
+                             typed="ちがう", normalized="ちがう", verdict="wrong", confident=True,
+                             created_at=now - timedelta(days=1)))
+            db.commit()
+
+        def claim(fr: str, en: str, code: str, ids: list[int]) -> FindingIn:
+            return FindingIn(code=code, item_ids=ids, claim_fr=fr, claim_en=en)
+
+        jp = items[mixed.item_id].jp
+        for day, at in ((today - timedelta(days=1), now - timedelta(days=1)), (today, now)):
+            if db.scalar(select(NightPlan.id).where(NightPlan.user_id == user.id, NightPlan.day == day)):
+                continue
+            midnight = datetime.combine(day, datetime.min.time(), tzinfo=days.PARIS) + timedelta(minutes=20)
+            findings = [
+                claim("Ce mot résiste encore. Je l'ai mis en tête ce matin, avant tout le reste.",
+                      "This word still resists. I put it first this morning, before anything else.",
+                      "leech", [leech.item_id]),
+                claim(f"{jp} et son voisin se mélangent. Je te les montre côte à côte dans le petit plus.",
+                      f"{jp} and its neighbour get mixed up. The little extra shows them side by side.",
+                      "confused", [mixed.item_id]),
+            ]
+            if day == today:
+                findings.append(claim("Tu étais sûr·e de toi sur celui-ci : une relecture calme suffit.",
+                                      "You were sure on this one: a calm second look is enough.",
+                                      "golden", [golden.item_id]))
+            plan = PlanIn(
+                focus_item_ids=[leech.item_id, mixed.item_id, cards[0].item_id],
+                blocks=["focus_reviews", "kon_learns"],
+                message_fr="Bonjour ! Ce matin, on reprend d'abord les mots qui glissent, puis ta séance comme d'habitude.",
+                message_en="Good morning! First the words that slip, then your usual session.",
+                rationale="dev server", findings=findings)
+            night.save_plan(db, user.id, plan, midnight.astimezone(timezone.utc))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", action="store_true")
@@ -90,12 +155,16 @@ def main() -> None:
     parser.add_argument("--now", type=datetime.fromisoformat, default=None)
     # Today's session counted as done, so the world (#/monde) opens at once.
     parser.add_argument("--session-done", action="store_true")
+    # Le carnet de Kon: the fixed user chosen for the night loop, with yesterday's and today's plans and findings.
+    parser.add_argument("--night-plan", action="store_true")
     args = parser.parse_args()
     migrate()
     if args.seed:
         seed()
     if args.session_done:
         session_done(args.now)
+    if args.night_plan:
+        night_plan(args.now)
     app.dependency_overrides[current_claims] = lambda: DEV_CLAIMS
     if args.now is not None:
         from app.services.clock import get_now
