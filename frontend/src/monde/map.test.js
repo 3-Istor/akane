@@ -53,6 +53,10 @@ describe('findPath', () => {
     expect(found.path.length).toBeLessThan(30)
     // The bridge is the only way over the stream.
     expect(found.path.some(([x, y]) => y === 19 && (x === 7 || x === 8))).toBe(true)
+    // Beside Kon rather than over his feet, so the two figures never stack.
+    const beside = approach(shrine, [real.spawn.x, real.spawn.y], [[8, 7]], { side: 3 })
+    expect(beside.stand[1]).toBe(7)
+    expect(beside.path.length).toBeLessThanOrEqual(found.path.length + 3)
   })
 })
 

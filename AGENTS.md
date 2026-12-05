@@ -314,8 +314,10 @@ WebGL, the Canvas renderer when WebGL is missing (`#/monde?canvas=1` forces it),
 less), light of the device's hour as a tint plus lantern halos and morning mist, season particles (60 at most), wind on
 trees and reeds, tall props see-through when the avatar is behind them, the profile's avatar (`monde/avatar.js`: bandana
 written in, accessory on its anchor, a blink frame) hopping a tile at a time and turning like a card, Kon wagging and
-blinking; under reduced motion no hop, particles or sway, the camera jumps and a move is a short fade, and frames are drawn
-only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. Tap to walk (A* in
+blinking (one walks up beside an inhabitant, never over their feet, and they turn toward you; an avatar that is Kon
+himself has a vermilion ring at its feet; a visit saved next to an inhabitant starts again at the spawn); at rest
+(nothing walks, turns or glides) frames are capped at 30 a second (20 in economy mode); under reduced motion no hop,
+particles or sway, the camera jumps and a move is a short fade, and frames are drawn only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. Tap to walk (A* in
 `monde/map.js`, legs smoothed where clear), arrows/WASD/ZQSD and Enter, or "Aller à…" (a DOM list of Kon, named props and
 places). Everything read or answered is DOM over the canvas (`screens/Monde.jsx`, `components/monde/MondeLine.jsx`): Kon's
 lines with furigana, a gloss per word (its 🔊 only when the word has audio), the translation on demand, choices with the

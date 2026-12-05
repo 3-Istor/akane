@@ -178,7 +178,9 @@ export function nearestWalkable(grid, x, y, radius = 3) {
 
 // Where to stand to talk to someone or look at something on tile(s) `targets`: the free neighbour closest to
 // `from` by path length (south first on ties: one faces the thing). Returns {stand: [x, y], path} or null.
-export function approach(grid, from, targets) {
+// With `side` (an inhabitant), a tile beside them wins over one in front or behind when it costs at most `side`
+// more steps: two figures side by side face each other, while one just below stands over the other's feet.
+export function approach(grid, from, targets, { side = 0 } = {}) {
   const order = [
     [0, 1],
     [-1, 0],
@@ -191,10 +193,14 @@ export function approach(grid, from, targets) {
       const stand = [tx + dx, ty + dy]
       if (!isWalkable(grid, ...stand)) continue
       const path = findPath(grid, from, stand)
-      if (path && (!best || path.length < best.path.length)) best = { stand, path, face: [tx, ty] }
+      if (!path) continue
+      const cost = path.length + (dy !== 0 ? side : 0)
+      if (!best || cost < best.cost) best = { stand, path, face: [tx, ty], cost }
     }
   }
-  return best
+  if (!best) return null
+  const { cost, ...found } = best
+  return found
 }
 
 // The facing toward a tile: 'e' | 'w' | 'n' | 's'.

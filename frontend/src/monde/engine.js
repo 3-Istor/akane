@@ -11,12 +11,15 @@ import { SPEED, TURN_MS, clampCamera, follow, hop, light, makeFpsWatch, particle
 const BASE = '/monde/'
 const INK = 0x0f1830
 
-function canvasTexture(w, h, paint) {
+// Textures painted here are cached by PixiJS under their canvas: `made` keeps them so destroy() frees them.
+function canvasTexture(w, h, paint, made = null) {
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   paint(canvas.getContext('2d'), w, h)
-  return Texture.from(canvas)
+  const texture = Texture.from(canvas)
+  made?.push(texture)
+  return texture
 }
 
 const radial = (stops) => (ctx, w, h) => {
@@ -26,9 +29,9 @@ const radial = (stops) => (ctx, w, h) => {
   ctx.fillRect(0, 0, w, h)
 }
 
-function particleTexture(kind) {
-  if (kind === 'snow') return canvasTexture(16, 16, radial([[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(255,255,255,.95)'], [1, 'rgba(255,255,255,0)']]))
-  if (kind === 'firefly' || kind === 'mote') return canvasTexture(24, 24, radial([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,.8)'], [1, 'rgba(255,255,255,0)']]))
+function particleTexture(kind, made) {
+  if (kind === 'snow') return canvasTexture(16, 16, radial([[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(255,255,255,.95)'], [1, 'rgba(255,255,255,0)']]), made)
+  if (kind === 'firefly' || kind === 'mote') return canvasTexture(24, 24, radial([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,.8)'], [1, 'rgba(255,255,255,0)']]), made)
   if (kind === 'petal')
     return canvasTexture(16, 16, (ctx) => {
       ctx.fillStyle = '#ffffff'
@@ -38,7 +41,7 @@ function particleTexture(kind) {
       ctx.strokeStyle = 'rgba(15,24,48,.5)'
       ctx.lineWidth = 1
       ctx.stroke()
-    })
+    }, made)
   return canvasTexture(20, 20, (ctx) => {
     ctx.fillStyle = '#ffffff'
     ctx.strokeStyle = 'rgba(15,24,48,.7)'
@@ -52,7 +55,7 @@ function particleTexture(kind) {
     ctx.closePath()
     ctx.fill()
     ctx.stroke()
-  })
+  }, made)
 }
 
 const artFile = (art, meta, season) => `${BASE}${art}${meta?.seasonal ? `-${season}` : ''}.svg`
@@ -75,6 +78,7 @@ export async function createEngine(host, options) {
   const texRes = Math.min(3, Math.max(1, Math.ceil(res * zoom * 2) / 2))
 
   let destroyed = false
+  const made = [] // textures this engine painted or generated, freed by destroy()
   const app = new Application()
   await app.init({
     resizeTo: host,
@@ -138,6 +142,8 @@ export async function createEngine(host, options) {
   if (waterRows.length && !reduced) {
     const dash = new Graphics().roundRect(0, 0, 10, 2, 1).fill({ color: 0xffffff })
     const dashTex = app.renderer.generateTexture(dash)
+    dash.destroy()
+    made.push(dashTex)
     for (let i = 0; i < 14; i += 1) {
       const row = waterRows[i % waterRows.length]
       const s = new Sprite(dashTex)
@@ -156,8 +162,8 @@ export async function createEngine(host, options) {
     ctx.beginPath()
     ctx.ellipse(32, 12, 30, 10, 0, 0, Math.PI * 2)
     ctx.fill()
-  })
-  const haloTex = canvasTexture(128, 128, radial([[0, 'rgba(255,214,140,.95)'], [0.35, 'rgba(255,190,110,.4)'], [1, 'rgba(255,170,90,0)']]))
+  }, made)
+  const haloTex = canvasTexture(128, 128, radial([[0, 'rgba(255,214,140,.95)'], [0.35, 'rgba(255,190,110,.4)'], [1, 'rgba(255,170,90,0)']]), made)
 
   const swaying = []
   const occluders = []
@@ -251,8 +257,18 @@ export async function createEngine(host, options) {
   meShadow.width = 30
   meShadow.height = 9
   shadowLayer.addChild(meShadow)
+  // A learner whose avatar is Kon himself: a vermilion ring at the feet says which fox is "me".
+  const meRing = (start.avatar?.character ?? 'kon') === 'kon'
+    ? new Graphics().ellipse(0, 0, 15, 5.5).stroke({ width: 2, color: 0xc63a22, alpha: 0.9 })
+    : null
+  if (meRing) shadowLayer.addChild(meRing)
   actors.addChild(me)
-  const startTile = isWalkable(grid, start.x, start.y) ? [start.x, start.y] : (nearestWalkable(grid, start.x, start.y, 6) ?? [zone.spawn.x, zone.spawn.y])
+  // Back where one left, unless that is next to an inhabitant: then one comes up the path again (the spawn), so
+  // two figures never open the scene on top of each other.
+  const nextToSomeone = (x, y) => zone.npcs.some((n) => isNextTo([x, y], [n.x, n.y]))
+  const spawnTile = [zone.spawn.x, zone.spawn.y]
+  let startTile = isWalkable(grid, start.x, start.y) ? [start.x, start.y] : (nearestWalkable(grid, start.x, start.y, 6) ?? spawnTile)
+  if (nextToSomeone(...startTile)) startTile = spawnTile
   const pos = { x: startTile[0] * TILE + TILE / 2, y: startTile[1] * TILE + TILE / 2 }
   let tile = startTile
   let facing = start.facing ?? 's'
@@ -278,7 +294,7 @@ export async function createEngine(host, options) {
   // The light: halos (in the evening and at night), morning mist, the vignette.
   const mists = []
   if (lit.mist > 0) {
-    const mistTex = canvasTexture(256, 64, radial([[0, 'rgba(255,250,240,.9)'], [1, 'rgba(255,250,240,0)']]))
+    const mistTex = canvasTexture(256, 64, radial([[0, 'rgba(255,250,240,.9)'], [1, 'rgba(255,250,240,0)']]), made)
     for (let i = 0; i < 4; i += 1) {
       const m = new Sprite(mistTex)
       m.anchor.set(0.5)
@@ -290,7 +306,7 @@ export async function createEngine(host, options) {
       mists.push({ m, speed: (reduced ? 0 : 4 + rnd() * 5) * (i % 2 ? 1 : -1) })
     }
   }
-  const vignetteTex = canvasTexture(256, 256, radial([[0.45, 'rgba(15,24,48,0)'], [1, 'rgba(15,24,48,1)']]))
+  const vignetteTex = canvasTexture(256, 256, radial([[0.45, 'rgba(15,24,48,0)'], [1, 'rgba(15,24,48,1)']]), made)
   const vignette = new Sprite(vignetteTex)
   vignette.alpha = lit.vignette
   app.stage.addChild(vignette)
@@ -306,7 +322,7 @@ export async function createEngine(host, options) {
     if (zone.ambience?.particles === 'none') return
     const spec = particleSpec(season, daypart, { reduced, economy })
     if (!spec.count) return
-    const ptex = particleTexture(spec.kind)
+    const ptex = particleTexture(spec.kind, made)
     for (let i = 0; i < spec.count; i += 1) {
       const s = new Sprite(ptex)
       s.anchor.set(0.5)
@@ -377,11 +393,20 @@ export async function createEngine(host, options) {
     return true
   }
 
+  // An inhabitant one talks to turns toward the avatar (drawn facing west; scale -1 faces east).
+  function turnNpc(n) {
+    if (tile[0] !== n.x) n.c.scale.x = tile[0] > n.x ? -1 : 1
+  }
+
   function arrive() {
     marker.visible = false
     const then = pending
     pending = null
     if (then?.face) setFacing(facingToward(tile, then.face))
+    if (then?.target?.kind === 'npc') {
+      const n = npcs.find((x) => x.npc === then.target.npc)
+      if (n) turnNpc(n)
+    }
     callbacks.onMoveEnd?.({ x: tile[0], y: tile[1], facing })
     if (then) callbacks.onArrive?.(then.target)
     if (held && !then) step(...held)
@@ -403,7 +428,7 @@ export async function createEngine(host, options) {
   function goTo(target) {
     if (!inputOn) return false
     if (target.kind === 'npc') {
-      const found = approach(grid, tile, [[target.x, target.y]])
+      const found = approach(grid, tile, [[target.x, target.y]], { side: 3 })
       if (!found) return false
       return walk(found.path, { face: found.face, target })
     }
@@ -425,6 +450,8 @@ export async function createEngine(host, options) {
     const n = npcs.find((x) => isNextTo(tile, [x.x, x.y]))
     if (!n) return false
     setFacing(facingToward(tile, [n.x, n.y]))
+    turnNpc(n)
+    wake()
     callbacks.onArrive?.({ kind: 'npc', npc: n.npc, x: n.x, y: n.y, quest: n.quest })
     return true
   }
@@ -469,6 +496,7 @@ export async function createEngine(host, options) {
   // ---------------------------------------------------------------- frame
   const watch = makeFpsWatch()
   let time = 0
+  let restFor = 0
   let lastFrameAt = performance.now()
   const frameTimes = []
 
@@ -544,6 +572,10 @@ export async function createEngine(host, options) {
     me.scale.set(flip * h.sx, h.sy * breathe)
     me.zIndex = pos.y + TILE / 2
     meShadow.position.set(pos.x, pos.y + TILE / 2 - 2)
+    if (meRing) {
+      meRing.position.set(pos.x, pos.y + TILE / 2 - 2)
+      meRing.alpha = me.alpha
+    }
     const feet = pos.y + TILE / 2
     for (const o of occluders) {
       const behind = feet < o.y1 && feet - 44 < o.y1 && feet > o.y0 + 10 && pos.x + 14 > o.x0 && pos.x - 14 < o.x1
@@ -660,8 +692,16 @@ export async function createEngine(host, options) {
       }
     }
 
-    // Economy mode, watched only after the first seconds (textures are still being uploaded then).
-    if (time > 2500 && watch.frame(dt) && !economy) {
+    // At rest (nothing walks, turns, glides or reacts) only the slow ambience moves: 30 frames a second are
+    // enough for it (20 in economy mode), and half the work on a phone. Any movement lifts the cap at once.
+    const resting = !busy && !held && !moving
+    restFor = resting ? restFor + dt : 0
+    const cap = !reduced && restFor > 400 ? (economy ? 20 : 30) : 0
+    if (app.ticker.maxFPS !== cap) app.ticker.maxFPS = cap
+
+    // Economy mode, watched only after the first seconds (textures are still being uploaded then) and only while
+    // the frame rate is not capped on purpose.
+    if (cap === 0 && time > 2500 && watch.frame(dt) && !economy) {
       economy = true
       app.renderer.resize(app.screen.width, app.screen.height, 1)
       buildParticles()
@@ -682,6 +722,8 @@ export async function createEngine(host, options) {
   let awake = false
   function wake() {
     if (document.visibilityState === 'hidden' || destroyed) return
+    restFor = 0
+    app.ticker.maxFPS = 0
     if (!awake) {
       awake = true
       lastFrameAt = performance.now()
@@ -794,6 +836,8 @@ export async function createEngine(host, options) {
       Assets.unload(sources.map((s) => s.alias)).catch(() => {})
       playerOpen.destroy(true)
       playerClosed.destroy(true)
+      for (const texture of made) if (!texture.destroyed) texture.destroy(true)
+      made.length = 0
     },
   }
 }
