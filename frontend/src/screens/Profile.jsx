@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getAchievements, getMe, saveProfile, updateSettings } from '../api.js'
+import { getAchievements, getMe, saveProfile } from '../api.js'
 import Art, { ArtImg } from '../components/Art.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -7,14 +7,12 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Seal from '../components/Seal.jsx'
 import { backgroundScene, bandanaHex, groupAchievements, lockedChoices, profileBody, profileSaveError, sceneCrop, unlockedFirst } from '../lib/avatar.js'
-import { setLanguage, useLanguage, useT } from '../i18n/index.js'
+import { useT } from '../i18n/index.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { formatDay } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { loadProfile } from '../lib/profile.js'
 import { dayKey } from '../lib/universe.js'
-import { MusicPanel } from '../components/MusicControl.jsx'
-import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import './Profile.css'
 
 // The profile for the avatar; seals caught up from past progress come with it and are shown.
@@ -156,134 +154,8 @@ function Achievements({ list }) {
   )
 }
 
-const LANGUAGE_CHOICES = [
-  { value: null, label: 'profile.languageDevice' },
-  { value: 'fr', label: 'profile.languageFr', lang: 'fr' },
-  { value: 'en', label: 'profile.languageEn', lang: 'en' },
-]
-
-// "Langue / Language": applied at once, saved with the profile (null: the device's language).
-function LanguagePicker({ setting, onPick, busy }) {
-  const t = useT()
-  return (
-    <section className="card profile__language" aria-labelledby="language-title">
-      <h2 id="language-title" className="picker__title">
-        {t('profile.language')}
-      </h2>
-      <div className="language-choice" role="radiogroup" aria-labelledby="language-title">
-        {LANGUAGE_CHOICES.map((c) => (
-          <button
-            key={c.label}
-            type="button"
-            role="radio"
-            lang={c.lang}
-            aria-checked={setting === c.value}
-            className={`language-choice__btn${setting === c.value ? ' language-choice__btn--on' : ''}`}
-            onClick={() => onPick(c.value)}
-            disabled={busy}
-          >
-            {t(c.label)}
-          </button>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-// "Ma séance": the day's due cards served at most (about 15 minutes at 60); the others stay due for the next days.
-const DUE_CAPS = [30, 60, 100, 0]
-
-function SessionCapSetting() {
-  const t = useT()
-  const [cap, setCap] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  useEffect(() => {
-    let ignore = false
-    getMe()
-      .then((me) => !ignore && setCap(me?.session_due_cap ?? 60))
-      .catch(() => !ignore && setCap(60))
-    return () => {
-      ignore = true
-    }
-  }, [])
-  const pick = async (value) => {
-    if (value === cap || busy) return
-    const previous = cap
-    setCap(value)
-    setBusy(true)
-    try {
-      const me = await updateSettings({ session_due_cap: value })
-      setCap(me?.session_due_cap ?? value)
-      setError('')
-    } catch (e) {
-      setCap(previous)
-      setError(errorMessage(e))
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <section className="card profile__cap" aria-labelledby="cap-title">
-      <h2 id="cap-title" className="picker__title">
-        {t('profile.cap.title')}
-      </h2>
-      <div className="language-choice language-choice--four" role="radiogroup" aria-labelledby="cap-title" aria-describedby="cap-note">
-        {DUE_CAPS.map((value) => (
-          <button
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={cap === value}
-            className={`language-choice__btn${cap === value ? ' language-choice__btn--on' : ''}`}
-            onClick={() => pick(value)}
-            disabled={busy || cap === null}
-          >
-            {value ? t('profile.cap.n', { n: value }) : t('profile.cap.none')}
-          </button>
-        ))}
-      </div>
-      <p id="cap-note" className="profile__sound-note">
-        {t('profile.cap.note')}
-      </p>
-      {error && <p className="profile__status" role="alert">{error}</p>}
-    </section>
-  )
-}
-
-// "Sons": the soft sounds of the app, on by default; the same switch as the bell of the session.
-function SoundSetting() {
-  const t = useT()
-  const on = useSoundEnabled()
-  return (
-    <section className="card profile__sound" aria-labelledby="sound-title">
-      <h2 id="sound-title" className="picker__title">
-        {t('sfx.title')}
-      </h2>
-      <button
-        type="button"
-        className={`sound-switch${on ? ' sound-switch--on' : ''}`}
-        aria-pressed={on}
-        aria-describedby="sound-note"
-        onClick={() => toggleSound(!on)}
-      >
-        <span className="sound-switch__track" aria-hidden="true" />
-        <Icon name={on ? 'bell' : 'bell-off'} size={20} />
-        {t('sfx.switch')}
-      </button>
-      <p id="sound-note" className="profile__sound-note">
-        {t('sfx.note')}
-      </p>
-      <h3 className="picker__title profile__music-title">{t('music.title')}</h3>
-      <MusicPanel />
-    </section>
-  )
-}
-
 export default function Profile() {
   const t = useT()
-  const { setting: languageSetting } = useLanguage()
-  const [languageBusy, setLanguageBusy] = useState(false)
   const [profile, setProfile] = useState(null)
   const [achievements, setAchievements] = useState(null)
   const [draft, setDraft] = useState(null)
@@ -348,34 +220,13 @@ export default function Profile() {
     }
   }
 
-  // The language changes at once; the profile keeps the choice, and its labels come back in it.
-  const pickLanguage = async (value) => {
-    if (value === languageSetting || !profile) return
-    const previous = languageSetting
-    setLanguage(value)
-    setLanguageBusy(true)
-    try {
-      const saved = await saveProfile({ ...profileBody(draftOf(profile)), language: value })
-      setProfile(saved)
-      setBanner('')
-      loadAchievements()
-        .then(setAchievements)
-        .catch(() => {})
-    } catch (error) {
-      setLanguage(previous) // the server kept the old choice: stay consistent with it
-      setBanner(errorMessage(error))
-    } finally {
-      setLanguageBusy(false)
-    }
-  }
-
   const publicName = draft ? draft.nickname.trim() || profile.display_name : ''
   const hex = draft ? bandanaHex(draft.bandana, catalog?.bandanas) : undefined
 
   return (
     <main className="profile">
       <header className="profile__head">
-        <a href="#/village" className="profile__back" aria-label={t('village.card.back')}>
+        <a href="#/moi" className="profile__back" aria-label={t('me.back')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="profile__title">
@@ -499,9 +350,10 @@ export default function Profile() {
         </form>
       )}
 
-      {profile && <LanguagePicker setting={languageSetting} onPick={pickLanguage} busy={languageBusy} />}
-      {profile && <SessionCapSetting />}
-      {profile && <SoundSetting />}
+      {/* Language, session, sounds and music moved to Réglages (Moi › Réglages), with every other setting. */}
+      <a href="#/moi/reglages" className="link-action profile__settings">
+        {t('profile.toSettings')}
+      </a>
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
 
@@ -512,7 +364,7 @@ export default function Profile() {
           </span>
           <span>
             {t(nightPlan.on ? 'night.profileOn' : 'night.profileOff')}{' '}
-            <a href="#/labo">{t('night.profileLink')}</a>
+            <a href="#/moi/experiences">{t('night.profileLink')}</a>
           </span>
         </p>
       )}

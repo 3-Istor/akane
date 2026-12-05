@@ -1,0 +1,192 @@
+/* Réglages (Moi › Réglages): one card per group of settings, the same choices and switches everywhere */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+}
+
+.settings__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.settings__sub {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.settings__note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.settings__credit {
+  margin: 0;
+  font-size: 13px;
+  color: var(--on-indigo-muted);
+}
+
+.settings-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.settings-choice--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.settings-choice__btn {
+  min-height: var(--touch-min);
+  padding: 6px 4px;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: 2px solid #c9bc9f;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.settings-choice__btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.settings-choice__btn--on {
+  border: 3px solid var(--vermilion);
+  box-shadow: var(--shadow-small);
+}
+
+.settings-choice__btn:disabled {
+  cursor: progress;
+}
+
+.settings-choice__btn:focus-visible,
+.settings-switch__btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.settings-switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.settings-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-switch__btn--on {
+  color: var(--ink);
+}
+
+.settings-switch__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 10px;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+/* The knob slides with a soft spring (theme/tokens.css) */
+.settings-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform var(--dur-medium) var(--ease-spring);
+}
+
+.settings-switch__btn--on .settings-switch__track {
+  border-color: var(--outline);
+  background: var(--vermilion);
+}
+
+.settings-switch__btn--on .settings-switch__track::after {
+  background: var(--warm-white);
+  transform: translateX(14px);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stepper__label {
+  font-weight: 700;
+}
+
+.stepper__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepper__btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+  background: var(--warm-white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper__value {
+  min-width: 2.5ch;
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+
+.settings__card .speed {
+  align-self: flex-start;
+}

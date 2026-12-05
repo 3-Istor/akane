@@ -1,0 +1,145 @@
+// Motion helpers (docs/superpowers/specs/2026-12-05-mouvement.md, sections 4, 5 and 7): the kind of each navigation,
+// the View Transition that plays it (with a plain update where the browser has none), the tapped element that grows
+// into the next screen, an ink drop under a finger. transform and opacity only; prefers-reduced-motion turns every
+// move into a short fade (theme/motion.css).
+import { depthOf, tabIndex } from './tabs.js'
+
+export function reducedMotion(media = globalThis.matchMedia) {
+  try {
+    return Boolean(media?.('(prefers-reduced-motion: reduce)')?.matches)
+  } catch {
+    return false
+  }
+}
+
+// The kind of a move from one route name to another:
+// 'tab-right' / 'tab-left' between tabs, 'enter' deeper (an activity, a screen under a tab), 'back' up again,
+// 'fade' between two screens at the same depth, 'none' when the screen stays.
+export function navType(from, to, { traversal = false } = {}) {
+  if (!from || !to) return 'none'
+  const a = tabIndex(from)
+  const b = tabIndex(to)
+  if (a !== -1 && b !== -1 && a !== b) return b > a ? 'tab-right' : 'tab-left'
+  const da = depthOf(from)
+  const db = depthOf(to)
+  if (db > da) return traversal ? 'back' : 'enter'
+  if (db < da) return 'back'
+  if (from === to) return 'fade'
+  return traversal ? 'back' : 'fade'
+}
+
+export const canTransition = (doc = globalThis.document) => typeof doc?.startViewTransition === 'function'
+
+// ---------------------------------------------------------------- the tapped element
+
+// The last element tapped that could grow into the next screen: a link, a button or anything marked data-vt.
+let tapped = null
+const TAP_FRESH_MS = 1200
+
+export function vtKey(el) {
+  if (!el) return null
+  return el.dataset?.vt || el.getAttribute?.('href') || null
+}
+
+export function rememberTap(event, now = Date.now()) {
+  const el = event?.target?.closest?.('[data-vt], a[href^="#/"], .card, button')
+  if (!el) return
+  tapped = { el, key: vtKey(el), at: now }
+}
+
+// The tapped element if it was tapped just now and is still on screen, else null. Taken once.
+export function takeTapped(now = Date.now()) {
+  const t = tapped
+  tapped = null
+  if (!t || now - t.at > TAP_FRESH_MS || !t.el.isConnected) return null
+  return t
+}
+
+export function installTapMemory(doc = globalThis.document) {
+  if (!doc?.addEventListener) return
+  doc.addEventListener('pointerdown', (e) => rememberTap(e), { capture: true, passive: true })
+  doc.addEventListener('click', (e) => rememberTap(e), { capture: true, passive: true })
+}
+
+// An element whose box is mostly in the viewport: worth morphing into (a source scrolled away is not).
+export function onScreen(el, win = globalThis.window) {
+  const r = el?.getBoundingClientRect?.()
+  if (!r || r.width === 0 || r.height === 0) return false
+  return r.bottom > 0 && r.top < (win?.innerHeight ?? 0)
+}
+
+// Finds the element a key names: [data-vt="key"] or a link to it.
+export function findByKey(key, doc = globalThis.document) {
+  if (!key || !doc) return null
+  const quoted = key.replace(/["\\]/g, '\\$&')
+  return doc.querySelector(`[data-vt="${quoted}"]`) ?? doc.querySelector(`a[href="${quoted}"]`)
+}
+
+// ---------------------------------------------------------------- will-change, only while moving
+
+export function addWillChange(el, props = 'transform, opacity') {
+  if (!el?.style) return () => {}
+  el.style.willChange = props
+  return () => {
+    el.style.willChange = ''
+  }
+}
+
+// ---------------------------------------------------------------- the ink drop (FSRS buttons)
+
+// A drop of ink spreading from the point touched, 300 ms, then gone. Nothing under reduced motion.
+export function inkDrop(event, { reduced = reducedMotion() } = {}) {
+  const host = event?.currentTarget
+  if (reduced || !host?.getBoundingClientRect || typeof host.animate !== 'function') return null
+  const r = host.getBoundingClientRect()
+  const x = (event.clientX ?? r.left + r.width / 2) - r.left
+  const y = (event.clientY ?? r.top + r.height / 2) - r.top
+  const size = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) * 2
+  const drop = host.ownerDocument.createElement('span')
+  drop.className = 'ink-drop'
+  drop.setAttribute('aria-hidden', 'true')
+  Object.assign(drop.style, { width: `${size}px`, height: `${size}px`, left: `${x - size / 2}px`, top: `${y - size / 2}px` })
+  host.appendChild(drop)
+  const anim = drop.animate(
+    [
+      { transform: 'scale(0)', opacity: 0.45 },
+      { transform: 'scale(1)', opacity: 0 },
+    ],
+    { duration: 300, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+  )
+  const remove = () => drop.remove()
+  anim.onfinish = remove
+  anim.oncancel = remove
+  return anim
+}
+
+// ---------------------------------------------------------------- first visit of a screen
+
+// True the first time a screen asks during this visit of the app, false after: a list rises in once, not at every
+// return to its tab.
+const visited = new Set()
+export function firstVisit(name) {
+  if (visited.has(name)) return false
+  visited.add(name)
+  return true
+}
+
+// ---------------------------------------------------------------- pause what is out of sight
+
+// Adds .is-paused (theme/motion.css) to an animated element while it is off screen or the page is hidden.
+export function pauseOffscreen(el, win = globalThis.window) {
+  if (!el || !win) return () => {}
+  let visible = true
+  const apply = () => el.classList.toggle('is-paused', !visible || win.document?.visibilityState === 'hidden')
+  const io = typeof win.IntersectionObserver === 'function' ? new win.IntersectionObserver(([e]) => {
+    visible = e?.isIntersecting ?? true
+    apply()
+  }) : null
+  io?.observe(el)
+  win.document?.addEventListener('visibilitychange', apply)
+  return () => {
+    io?.disconnect()
+    win.document?.removeEventListener('visibilitychange', apply)
+    el.classList.remove('is-paused')
+  }
+}

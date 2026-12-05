@@ -4,10 +4,10 @@ Akane is a Japanese-learning web app for one French learner (Brian), phone first
 about 15 minutes: spaced-repetition reviews (FSRS), then a short original story with furigana.
 Progress is counted in "mots solides" (verified words with stability of 21 days or more; the UI calls them
 "mots retenus") and a forgiving weekly goal of 5 days out of 7. One definition everywhere (`app/services/retained.py`,
-used by Home, Progress, Mon bilan, the village and the Labo): a WORD is retained when its meaning card is solid;
+used by Home, Moi, Mon bilan, the village and the Labo): a WORD is retained when its meaning card is solid;
 reading cards are counted apart as "lectures retenues"; "en route" is meaning cards reviewed at least once and not
 solid yet. The day's session is capped at `users.session_due_cap` due cards (migration `0027` chained on `0026`;
-60 by default, 30, 60, 100 or 0 for no limit; profile "Ma séance", `GET/PATCH /api/me`): `POST /api/session/start`
+60 by default, 30, 60, 100 or 0 for no limit; Réglages "Ma séance", `GET/PATCH /api/me`): `POST /api/session/start`
 serves the night plan's focus, the vigil and the pressing words first as before, then the lowest estimated recall
 and the most overdue, up to what is left of the day's cap (cards reviewed today count, a card begun today always
 comes back, today's new words are outside the cap: the quota of new words is their limit); the others stay due for the next days, FSRS untouched. The UI is in French or English, per learner
@@ -57,8 +57,40 @@ replaces the card, scrolled into view and focused; on a later visit of the day i
 button, "中吉 · Belle chance · …", that opens it again, and "Replier" folds it back), and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
-The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
-the Profil tab (the profile, `#/profil`, is your card in the village and lights that tab). It has three parts: the
+Four tabs (`frontend/src/lib/tabs.js`, `components/TabBar.jsx`; design `docs/superpowers/specs/2026-12-05-rangement.md`):
+Aujourd'hui (Home, `#/`), Lire (`#/stories`, with the way to the scenes), Pratiquer (`#/pratiquer`: "Mes erreurs" first,
+then kanji, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
+`screens/Me.jsx`: retained words and the week, a slot for the future map of `2026-12-05-quartiers.md`, then Mon bilan,
+the profile, the village, Réglages, Expériences and, for admins, the dashboard; then retention, companions, lookups and
+14 days). `tabFor` gives each route its tab, or none on an activity (session, story, placement, dojo, JLPT test and
+drills, vigil, a scene), which hides the bar. Mes erreurs (`#/pratiquer/erreurs`, `screens/Mistakes.jsx`,
+`lib/mistakes.js`) gathers the traps, Mon bilan's words tagged `leech` or `confused`, Kon's notebook, the twins due and
+the kanji missed in writing, a few of each with the way to all, and "Réviser mes erreurs" runs each kind's own practice
+in turn (words: `POST /api/pitfalls/review-now` with `meaning: true`, 20 slugs at most, then the session; the notebook in
+place; the twins; a dictation of the missed kanji), what was launched kept for the Paris day in `sessionStorage`
+(`akane.mistakes.done`). Réglages (`#/moi/reglages`, `screens/Settings.jsx`) holds every setting: language (saved with the
+profile), the session cap and new words and readings per day, sounds and music, furigana in stories
+(`akane.furigana.v2`, `readFurigana` in `lib/reader.js`), auto listen, the voice's speed, "Je trace au"; the Labo's
+switches stay on their cards in Expériences. Old addresses keep working: `REDIRECTS` in `router.js` (`#/progress` to
+`#/moi`, `#/labo` to `#/moi/experiences`) replaces the hash in place. Every new screen gets a tab in `tabs.js` or is an
+activity on purpose (`TabBar.test.jsx` fails otherwise).
+
+Mouvement (design `docs/superpowers/specs/2026-12-05-mouvement.md`): duration and easing tokens in `theme/tokens.css`
+(`--dur-*`, `--ease-*`, `--move-*`), shared rules in `theme/motion.css`, helpers in `lib/motion.js`; transform and opacity
+only, and under `prefers-reduced-motion` only fades of 120 ms at most. The router (`router.js`) plays each move as a
+same-document View Transition, its kind (`navType`: `tab-right`, `tab-left`, `enter`, `back`, `fade`) in `html[data-nav]`:
+tabs slide 24 px while the bar stays and its vermilion mark slides along it; entering, the tapped card, link or button
+(`data-vt`, else its `href`) grows into the new screen (`view-transition-name: activity`) and shrinks back into it on the
+way back; a move waits for its screen's chunk 400 ms at most (`setRoutePreparer`); each tab keeps its scroll. Without
+View Transitions the screen simply changes. L'ouverture (`lib/opening.js`): `index.html` draws a closed shoji with the
+茜 hanko before any script (`#akane-splash`, never taking a tap); once the first screen is drawn under it, the panels
+slide apart on the first opening of the Paris day on Home (`akane.opened`, about 700 ms, a tap or key ends it), else the
+paper fades in 240 ms. Small things: lists rise in once per visit (`.stagger`, `firstVisit`), an ink drop under the
+FSRS buttons (`inkDrop`), a soft shake on a wrong choice, switches that spring, the shrine paused when out of sight
+(`pauseOffscreen`).
+
+The village (`#/village`, a part of Moi, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`; the
+profile, `#/profil`, is your card in the village; both light the Moi tab). It has three parts: the
 neighbours (avatars standing on an illustrated square, each learner's card, activity computed from achievements, stories
 read and sessions, never stored twice, with six fixed reactions), la place (`#/village/place`, one shared chat: plain
 text of 500 characters and/or one of 21 home-made stickers, polled every 4 s with `GET /api/place?after=&since=`,
@@ -69,7 +101,7 @@ words retained, seals and companions, never mistakes or detailed stats. API in `
 stickers listed in `backend/app/services/stickers.py` and `frontend/src/lib/village.js`, drawn by `tools/art/stickers.py`.
 Live at https://akane-akane.3istor.com, behind the company login.
 
-The fifth tab, Labo (`#/labo`, `frontend/src/screens/Labo.jsx`, catalogue in `frontend/src/lib/features.js`),
+Expériences, the Labo (`#/moi/experiences`, formerly the fifth tab `#/labo`, `frontend/src/screens/Labo.jsx`, catalogue in `frontend/src/lib/features.js`),
 shows every feature: what it is, why it works (one sentence and its source, or "no study behind this one"),
 where to find it, a demo that never touches the reviews, and a "Ça me plaît / Bof" vote. Features being tested
 have a per-learner switch stored in `users.flags` (`GET /api/me` `flags`, `PATCH /api/me/settings`; both on by
@@ -84,10 +116,10 @@ story, asked once per story whether answered or skipped, three questions after i
 on Home until the day's session is done, revealed in the story when its sentence is read). Off, the story is as before. Usage is measured in-house, with no third-party tracker: `frontend/src/lib/track.js` sends
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
-empty by default: nobody) may call; the Labo shows them a dashboard (each learner under their nickname, else their
+empty by default: nobody) may call; Moi › Tableau de bord (`#/moi/admin`, `screens/Admin.jsx`, linked from Moi and the Labo for admins only) shows them a dashboard (each learner under their nickname, else their
 account name cut at the "@": never an e-mail address; retained words and, apart, retained readings).
 
-Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
+Le cap JLPT (`#/jlpt`, entry from Pratiquer and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
 short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the
 standard error is under 0.40 or the report is settled, the range and status words unchanged by 1 to 3 more answers all
 right or all wrong, which ends most tests at 25 or 26; one answer per item and test, unique index of migration `0025`
@@ -128,7 +160,7 @@ expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /
 anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
 the evening vigil or the morning wake-up).
 
-Les kanji (`#/kanji` from Progress, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
+Les kanji (`#/kanji` from Pratiquer, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
 switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
 Akane's words: components with hand-written keywords (`backend/content/kanji/meanings.json`), short keywords in place
 of the KANJIDIC2 meanings that read oddly (`keywords.json`, applied at load), the words using it, the families that
@@ -138,7 +170,7 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
 `GET /api/kanji`, `GET /api/kanji/{char}`; no table.
 
-Écrire pour de vrai (`#/ecrire`, `#/ecrire/dictee?kanji=`, `#/ecrire/phrase?story=&mode=copy|french`, from Progress, the
+Écrire pour de vrai (`#/ecrire`, `#/ecrire/dictee?kanji=`, `#/ecrire/phrase?story=&mode=copy|french`, from Pratiquer, the
 kanji screens and a story's end; switch `writing`, on by default; design `docs/superpowers/specs/2026-12-03-ecrire-design.md`)
 lets the learner write words and short sentences freely, pen, finger or mouse, in a row of genkō yōshi squares
 (`frontend/src/components/writing/WritingPad.jsx`, logic in `frontend/src/lib/writing.js`; palm rejection as the tracing pad).
@@ -170,7 +202,7 @@ typed twice that is another word's), never shown to anyone else; computed from t
 (`app/services/twins.py`), keyed by their sorted slugs joined by `+`. A round: the contrast card (shared part dimmed,
 differing kanji in vermilion with its keyword, audio), then 3 to 6 interleaved questions (meaning, word, reading,
 sentence), judged by the server. At most one round a day in the session (after the cards and Kon's notebook, before the
-story), the learner's own groups first; practice on demand from Progress (`#/jumeaux`, `#/jumeaux/<key>`). No FSRS
+story), the learner's own groups first; practice on demand from Pratiquer and Mes erreurs (`#/jumeaux`, `#/jumeaux/<key>`). No FSRS
 card changes: each group has its own calendar of 1, 3, 7, 14, 30 days (a wrong answer: 1 day), tables `twin_groups`
 and `twin_rounds`, event `twins_round`. `GET /api/twins/today`, `GET /api/twins`, `GET /api/twins/{key}`,
 `POST /api/twins/rounds` (403 when the switch is off). Migration `0018` (chained on `0017`).
@@ -189,7 +221,7 @@ through a soft limiter, skipped while the Japanese audio of `lib/audio.js` plays
 hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
 interruption. A profile setting, not a Labo flag: column
 `users.sound_effects` (on by default, migration `0017` chained on `0016`), `sound_effects` in `GET /api/me` and
-`PATCH /api/me/settings`, cached on the device (`akane.sfx`); the switch is in the profile ("Sons") and a bell
+`PATCH /api/me/settings`, cached on the device (`akane.sfx`); the switch is in Réglages ("Sons et musique") and a bell
 (`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
 on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, under its sentence
 (above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
@@ -214,7 +246,7 @@ finished today opened from the list (or any plain link) shows its text with a li
 la fin"; its end screen comes back where it was left: while shown, the address carries `?fin=1` (replaced in place), so
 the browser's back from a screen opened at the end, a reload and the writing screen's link back land on it, with
 "Relire l'histoire".
-Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
+Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Pratiquer and Lire, the end of a linked story and Home when a linked story
 was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
 11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the
 content sync, read at runtime), 4 to 6 tasks each with 2 to 4 accepted polite answers as tokens `{t, r?, alt?}` and two
@@ -248,8 +280,8 @@ plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away tod
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
 
-Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from the first card
-of Progress, right under its title, and the Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
+Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from the first entry
+of Moi, right under the summary, and the Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
 learner's own analysis, computed from the existing tables (`app/services/bilan.py`, no table; plain rows, not ORM
 objects, and kept in memory per learner, language and hour until something it reads changes, a cache only; indexes
 `review_logs(user_id, reviewed_at)` and `(card_id)`, migration `0026` chained on `0025`, CONCURRENTLY on PostgreSQL): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
@@ -282,7 +314,7 @@ and out, pauses while the page is hidden, ducks to 12 % while the Japanese audio
 `subscribe`, as `lib/sfx.js`; `lib/audio.js` is not changed) and pauses on the listening screens (`LISTENING_ROUTES`:
 dojo, JLPT test, writing dictation). A round music note (`components/MusicControl.jsx`) beside the bell in the session
 and story headers opens a compact sheet (on/off, a track or shuffle, volume, the current track's credit and source,
-which must stay visible); the same panel is in the profile and the Labo demo. nginx serves `/music/` with real 404s.
+which must stay visible); the same panel is in Réglages and the Labo demo. nginx serves `/music/` with real 404s.
 
 Temps passé (same design note): `frontend/src/lib/timeMeter.js` counts active seconds only (page visible and a touch
 in the last 60 s, or the Japanese audio playing), per activity (`ROUTE_ACTIVITY`, the one place mapping routes:

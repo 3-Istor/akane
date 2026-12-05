@@ -73,6 +73,14 @@ const PATHS = {
       <path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6" />
     </>
   ),
+  // A calligraphy brush over its stroke: the Pratiquer tab.
+  brush: (
+    <>
+      <path d="M18.5 3.5l2 2-8.2 8.6-2.6-2.4z" />
+      <path d="M9.7 11.7c-2.2-.2-3.8 1.2-4 3.3-.1 1.4-.8 2.4-2.2 3 2.6 1.6 6.9 1.1 8.3-1.6.7-1.3.6-2.6-.5-3.4" />
+      <path d="M13.5 20.5h7" />
+    </>
+  ),
   // A round-bottomed flask with a bubble: the Labo.
   flask: (
     <>

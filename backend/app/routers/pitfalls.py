@@ -31,4 +31,4 @@ def review_now(
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    return ReviewNowOut(updated=service.review_now(db, user, body.item_slugs, now))
+    return ReviewNowOut(updated=service.review_now(db, user, body.item_slugs, now, meaning=body.meaning))

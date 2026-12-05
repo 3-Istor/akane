@@ -64,7 +64,7 @@ function Off() {
   return (
     <section className="card kanji-off">
       <p>{t('writing.off')}</p>
-      <a className="link-action" href="#/labo">
+      <a className="link-action" href="#/moi/experiences">
         {t('kanji.offLink')}
       </a>
     </section>
@@ -84,7 +84,7 @@ function Hub() {
   ]
   return (
     <main className="kanji-screen writing-screen">
-      <Header back="#/progress" label={t('writing.backProgress')} />
+      <Header back="#/pratiquer" label={t('writing.backProgress')} />
       <p className="kanji-screen__intro">{t('writing.intro')}</p>
       {!on ? (
         <Off />

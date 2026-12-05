@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsePath } from './router.js'
+import { parsePath, redirectedHash } from './router.js'
 
 describe('parsePath', () => {
   it('treats an empty hash as home', () => {
@@ -18,7 +18,12 @@ describe('parsePath', () => {
     expect(parsePath('#/village/idees?from=labo')).toEqual({ name: 'ideas', params: {} })
     expect(parsePath('#/village/12')).toEqual({ name: 'villager', params: { id: '12' } })
     expect(parsePath('#/village/abc').name).toBe('notFound')
-    expect(parsePath('#/labo')).toEqual({ name: 'labo', params: {} })
+    expect(parsePath('#/pratiquer')).toEqual({ name: 'practice', params: {} })
+    expect(parsePath('#/pratiquer/erreurs')).toEqual({ name: 'mistakes', params: {} })
+    expect(parsePath('#/moi')).toEqual({ name: 'me', params: {} })
+    expect(parsePath('#/moi/reglages')).toEqual({ name: 'settings', params: {} })
+    expect(parsePath('#/moi/experiences')).toEqual({ name: 'labo', params: {} })
+    expect(parsePath('#/moi/admin')).toEqual({ name: 'admin', params: {} })
     expect(parsePath('#/dojo')).toEqual({ name: 'dojo', params: {} })
     expect(parsePath('#/story/matin')).toEqual({ name: 'story', params: { slug: 'matin' } })
     expect(parsePath('#/story/%E8%8C%B6')).toEqual({ name: 'story', params: { slug: '茶' } })
@@ -30,7 +35,7 @@ describe('parsePath', () => {
   })
 
   it('ignores a query string', () => {
-    expect(parsePath('#/progress?from=home')).toEqual({ name: 'progress', params: {} })
+    expect(parsePath('#/moi?from=home')).toEqual({ name: 'me', params: {} })
     expect(parsePath('#/story/matin/?x=1')).toEqual({ name: 'story', params: { slug: 'matin' } })
     expect(parsePath('#/?x=1')).toEqual({ name: 'home', params: {} })
   })
@@ -43,6 +48,25 @@ describe('parsePath', () => {
   it('returns notFound for unknown paths', () => {
     expect(parsePath('#/nope')).toEqual({ name: 'notFound', params: {} })
     expect(parsePath('#/story/')).toEqual({ name: 'notFound', params: {} })
+  })
+})
+
+describe('addresses of the five-tab app', () => {
+  // Bookmarks, links in old messages and the home screen icon keep working: each lands on its new home.
+  it('open their new home', () => {
+    expect(parsePath('#/progress')).toEqual({ name: 'me', params: {} })
+    expect(parsePath('#/progress?from=home')).toEqual({ name: 'me', params: {} })
+    expect(parsePath('#/labo')).toEqual({ name: 'labo', params: {} })
+    expect(parsePath('#/labo/')).toEqual({ name: 'labo', params: {} })
+  })
+
+  it('are rewritten in place, with their query', () => {
+    expect(redirectedHash('#/progress')).toBe('#/moi')
+    expect(redirectedHash('#/progress?from=home')).toBe('#/moi?from=home')
+    expect(redirectedHash('#/labo')).toBe('#/moi/experiences')
+    expect(redirectedHash('#/moi')).toBeNull()
+    expect(redirectedHash('#/')).toBeNull()
+    expect(redirectedHash('')).toBeNull()
   })
 })
 

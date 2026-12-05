@@ -1,0 +1,271 @@
+/* Motion shared by every screen (docs/superpowers/specs/2026-12-05-mouvement.md): the View Transitions of the
+   router (router.js sets html[data-nav] to the kind of move while one plays), the shared keyframes, the stagger of a
+   list on its first visit and the ink drop of lib/motion.js. transform and opacity only; under reduced motion every
+   move becomes a fade of 120 ms at most. */
+
+/* ---------------------------------------------------------------- what stays, what morphs */
+
+.tabbar {
+  view-transition-name: tabbar;
+}
+
+.tabbar__mark {
+  view-transition-name: tab-mark;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-medium);
+  animation-timing-function: var(--ease-out);
+}
+
+/* The tab bar does not move between two tab screens; the vermilion mark slides along it (its group's own move). */
+::view-transition-old(tabbar),
+::view-transition-new(tabbar) {
+  animation: none;
+}
+
+/* ---------------------------------------------------------------- between tabs */
+
+html[data-nav='tab-right']::view-transition-old(root) {
+  animation: var(--dur-medium) var(--ease-out) both vt-out-left;
+}
+html[data-nav='tab-right']::view-transition-new(root) {
+  animation: var(--dur-medium) var(--ease-out) both vt-in-right;
+}
+html[data-nav='tab-left']::view-transition-old(root) {
+  animation: var(--dur-medium) var(--ease-out) both vt-out-right;
+}
+html[data-nav='tab-left']::view-transition-new(root) {
+  animation: var(--dur-medium) var(--ease-out) both vt-in-left;
+}
+
+/* The head (kanji and name) cross-fades in place rather than sliding with the page. */
+::view-transition-old(screen-title) {
+  animation: var(--dur-short) var(--ease-in) both vt-fade-out;
+}
+::view-transition-new(screen-title) {
+  animation: var(--dur-medium) var(--ease-out) both vt-fade-in;
+}
+::view-transition-group(screen-title) {
+  animation: none;
+}
+
+/* ---------------------------------------------------------------- into an activity, and out */
+
+/* What was there steps back; the tapped card grows into the new screen (the 'activity' group). */
+html[data-nav='enter']::view-transition-old(root) {
+  animation: var(--dur-long) var(--ease-out) both vt-recede;
+}
+html[data-nav='enter']::view-transition-new(root) {
+  animation: var(--dur-long) var(--ease-paper) both vt-rise;
+}
+html[data-nav='enter']::view-transition-group(activity) {
+  animation-duration: var(--dur-long);
+  animation-timing-function: var(--ease-paper);
+}
+/* Leaving a tab screen for an activity: the bar goes down off the screen; coming back, it comes up again. */
+html[data-nav='enter']::view-transition-old(tabbar) {
+  animation: var(--dur-medium) var(--ease-in) both vt-bar-down;
+}
+html[data-nav='back']::view-transition-new(tabbar) {
+  animation: var(--dur-medium) var(--ease-out) both vt-bar-up;
+}
+
+html[data-nav='back']::view-transition-old(root) {
+  animation: 220ms var(--ease-in) both vt-sink;
+}
+html[data-nav='back']::view-transition-new(root) {
+  animation: 220ms var(--ease-out) both vt-return;
+}
+html[data-nav='back']::view-transition-group(activity) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The two pictures of the morph keep their top and fill the moving box, never stretched. */
+::view-transition-image-pair(activity) {
+  overflow: hidden;
+}
+::view-transition-old(activity),
+::view-transition-new(activity) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+::view-transition-old(activity) {
+  animation: 140ms var(--ease-in) both vt-fade-out;
+}
+::view-transition-new(activity) {
+  animation: var(--dur-short) var(--ease-out) 60ms both vt-fade-in;
+}
+
+html[data-nav='fade']::view-transition-old(root) {
+  animation: var(--dur-short) var(--ease-in) both vt-fade-out;
+}
+html[data-nav='fade']::view-transition-new(root) {
+  animation: var(--dur-medium) var(--ease-out) both vt-fade-in;
+}
+
+/* ---------------------------------------------------------------- reduced motion: fades only, 120 ms */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+  }
+  ::view-transition-old(*),
+  html[data-nav]::view-transition-old(*) {
+    animation: 120ms linear both vt-fade-out !important;
+  }
+  ::view-transition-new(*),
+  html[data-nav]::view-transition-new(*) {
+    animation: 120ms linear both vt-fade-in !important;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--move-medium)));
+  }
+}
+@keyframes vt-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(var(--move-medium));
+  }
+}
+@keyframes vt-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--move-medium));
+  }
+}
+@keyframes vt-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--move-medium)));
+  }
+}
+@keyframes vt-recede {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--move-medium));
+  }
+}
+@keyframes vt-sink {
+  to {
+    opacity: 0;
+    transform: translateY(var(--move-small));
+  }
+}
+@keyframes vt-return {
+  from {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+}
+@keyframes vt-bar-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes vt-bar-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------------------------------------------------------------- shared pieces */
+
+/* A list appearing: its first 8 items rise one after the other, 30 ms apart (style="--i: n"), on the first visit of
+   the screen in this visit only (lib/motion.js firstVisit). */
+.stagger > * {
+  animation: var(--dur-medium) var(--ease-paper) both rise;
+  animation-delay: calc(min(var(--i, 0), 7) * 30ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--move-small));
+  }
+}
+
+@keyframes shake-soft {
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* The ink drop of the FSRS buttons (lib/motion.js inkDrop): a disc spreading from the finger. */
+.ink-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ink-drop {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+}
+
+/* A sheet or card coming up from below as it is inserted (@starting-style where supported, else it simply shows). */
+.sheet-rise {
+  transition:
+    opacity var(--dur-medium) var(--ease-paper),
+    transform var(--dur-medium) var(--ease-paper);
+}
+@starting-style {
+  .sheet-rise {
+    opacity: 0;
+    transform: translateY(var(--move-medium));
+  }
+}
+
+/* A screen entered without View Transitions (or the first one): a short rise, nothing more. */
+.screen-rise {
+  animation: var(--dur-medium) var(--ease-out) both rise;
+}
+
+/* Paused when out of sight (usePauseOffscreen) or when the page is hidden. */
+.is-paused,
+.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > *,
+  .screen-rise {
+    animation: 120ms linear both vt-fade-in;
+  }
+  .ink-drop {
+    display: none;
+  }
+}

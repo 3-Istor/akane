@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/index.js'
+import { pauseOffscreen } from '../lib/motion.js'
 import { daypart, FACTS, GREETINGS, nextFact, sceneName, season } from '../lib/universe.js'
 import Art from './Art.jsx'
 import './Shrine.css'
@@ -22,6 +23,11 @@ export default function Shrine({ name, corner }) {
   const [fact, setFact] = useState(null)
   const [calls, setCalls] = useState(0)
   const first = useRef(startFact())
+  const stage = useRef(null)
+
+  // The shrine's mist, shide and lanterns stop moving once scrolled away or while the page is hidden: nothing is
+  // repainted for no one (mouvement.md, section 7).
+  useEffect(() => pauseOffscreen(stage.current), [])
 
   // The light changes if the app stays open across an hour boundary.
   useEffect(() => {
@@ -39,7 +45,7 @@ export default function Shrine({ name, corner }) {
   }
 
   return (
-    <section className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label={t('shrine.label')}>
+    <section ref={stage} className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label={t('shrine.label')}>
       <button type="button" className="shrine__stage" onClick={tap} aria-label={t('shrine.tap')}>
         <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
         <span className="shrine__greeting">

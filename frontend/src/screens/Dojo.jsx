@@ -29,7 +29,7 @@ function Header() {
   const t = useT()
   return (
     <header className="dojo__head">
-      <a href="#/progress" className="dojo__back" aria-label={t('dojo.back')}>
+      <a href="#/pratiquer" className="dojo__back" aria-label={t('dojo.back')}>
         <Icon name="chevron-left" size={22} />
       </a>
       <div className="dojo__title">
@@ -291,7 +291,7 @@ export default function Dojo() {
       {!loading && catalogue && off && (
         <section className="card dojo-notice">
           <p>{t('dojo.off')}</p>
-          <a className="link-action" href="#/labo">
+          <a className="link-action" href="#/moi/experiences">
             {t('dojo.offLink')}
           </a>
         </section>

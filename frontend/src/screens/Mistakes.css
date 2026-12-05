@@ -1,0 +1,120 @@
+/* Mes erreurs (Pratiquer › Mes erreurs): the run of every kind of mistake, then each kind with a few of its words */
+.mistakes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mistakes__run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 132px;
+  border-left: 6px solid var(--vermilion);
+}
+
+.mistakes__run-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mistakes__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--ink-soft);
+}
+
+.mistakes__step--done {
+  list-style: none;
+  margin-left: -1.4em;
+  color: var(--ok-ink);
+}
+
+.mistakes__step--done .icon {
+  margin-right: 6px;
+}
+
+.mistakes__step--done span {
+  text-decoration: line-through;
+}
+
+.mistakes__all-done {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ok-ink);
+}
+
+.mistakes__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mistakes__part .link-action {
+  align-self: flex-start;
+}
+
+.mistakes__words {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.mistakes__word {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-small);
+  text-decoration: none;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.mistakes__word:active {
+  transform: translate(1px, 1px);
+}
+
+.mistakes__word:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mistakes__word-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mistakes__word-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.mistakes__kon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.mistakes__kon p {
+  margin: 0;
+}

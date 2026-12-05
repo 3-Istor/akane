@@ -49,7 +49,7 @@ export default function Scenes() {
   return (
     <main className="scenes">
       <header className="scene-head">
-        <a href="#/progress" className="scene-head__back" aria-label={t('scenes.backProgress')}>
+        <a href="#/pratiquer" className="scene-head__back" aria-label={t('scenes.backProgress')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <span className="scene-hanko" lang="ja" aria-hidden="true">
@@ -67,7 +67,7 @@ export default function Scenes() {
       {data && !data.on && (
         <section className="card scenes-off">
           <p>{t('scenes.off')}</p>
-          <a href="#/labo" className="link-action">
+          <a href="#/moi/experiences" className="link-action">
             {t('scenes.offLink')}
           </a>
         </section>

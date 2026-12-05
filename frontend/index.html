@@ -38,8 +38,26 @@
         }
       })()
     </script>
+    <!-- L'ouverture (src/lib/opening.js): a closed shoji drawn before any script, never taking a tap; it fades or
+         slides open over the first screen as soon as that screen is drawn. Under 1 KB, no font, no image. -->
+    <style>
+      #akane-splash{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+      #akane-splash .sp-dusk{position:absolute;inset:0;background:rgba(10,16,32,.55)}
+      #akane-splash .sp-l,#akane-splash .sp-r{position:absolute;top:0;bottom:0;width:50%;background-color:#f3ead8;
+        background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),rgba(74,52,30,.5) calc(25% - 2px) 25%),
+        repeating-linear-gradient(0deg,transparent 0 62px,rgba(74,52,30,.5) 62px 64px);will-change:transform}
+      #akane-splash .sp-l{left:0;border-right:5px solid #6b4a2b}
+      #akane-splash .sp-r{right:0;border-left:5px solid #6b4a2b}
+      #akane-splash .sp-mark{position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px}
+    </style>
   </head>
   <body>
+    <div id="akane-splash" aria-hidden="true">
+      <div class="sp-dusk"></div>
+      <div class="sp-l"></div>
+      <div class="sp-r"></div>
+      <svg class="sp-mark" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="12" fill="#c63a22" stroke="#0f1830" stroke-width="5"/><g fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24H80M37 14V33M63 14V33M21 44H79M42 44V64Q42 72 33 75M58 44V69Q58 73 64 73H71M27 56V88M27 56H73V88M27 85H73"/></g></svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

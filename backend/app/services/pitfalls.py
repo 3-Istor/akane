@@ -99,14 +99,16 @@ def pitfalls(db: Session, user: User, now: datetime, lang: str = FR) -> Pitfalls
     )
 
 
-def review_now(db: Session, user: User, item_slugs: list[str], now: datetime) -> int:
-    """Make the user's reading cards of these words due now; returns how many."""
+def review_now(db: Session, user: User, item_slugs: list[str], now: datetime, meaning: bool = False) -> int:
+    """Make the user's reading cards of these words due now (and their meaning cards with `meaning`, for Mes erreurs);
+    returns how many."""
     if not item_slugs:
         return 0
     item_ids = select(Item.id).where(Item.slug.in_(set(item_slugs)))
+    kinds = [srs.READING, srs.MEANING] if meaning else [srs.READING]
     result = db.execute(
         update(Card)
-        .where(Card.user_id == user.id, Card.kind == srs.READING, Card.item_id.in_(item_ids))
+        .where(Card.user_id == user.id, Card.kind.in_(kinds), Card.item_id.in_(item_ids))
         .values(due=now)
         .execution_options(synchronize_session=False)
     )
