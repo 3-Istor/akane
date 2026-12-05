@@ -1,0 +1,138 @@
+[
+ {
+  "id": "ringo-aka",
+  "word": "ringo",
+  "seg": [
+   {
+    "t": "あかい",
+    "g": "rouge",
+    "ge": "red",
+    "s": "akai"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "りんご",
+    "g": "pomme",
+    "ge": "apple",
+    "s": "ringo"
+   }
+  ],
+  "fr": "une pomme rouge",
+  "en": "a red apple",
+  "art": "ringo-aka",
+  "place": "table",
+  "stack": true
+ },
+ {
+  "id": "ringo-ao",
+  "word": "ringo",
+  "seg": [
+   {
+    "t": "あおい",
+    "g": "bleu, vert (des pommes, des feux)",
+    "ge": "blue, green (apples, traffic lights)",
+    "s": "aoi"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "りんご",
+    "g": "pomme",
+    "ge": "apple",
+    "s": "ringo"
+   }
+  ],
+  "fr": "une pomme verte (« bleue » en japonais)",
+  "en": "a green apple (\"blue\" in Japanese)",
+  "art": "ringo-ao",
+  "place": "table",
+  "stack": true
+ },
+ {
+  "id": "kago-ringo",
+  "word": "monde-kago",
+  "seg": [
+   {
+    "t": "かご",
+    "g": "panier",
+    "ge": "basket",
+    "s": "monde-kago"
+   },
+   {
+    "t": "の",
+    "g": "de",
+    "ge": "of"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "りんご",
+    "g": "pomme",
+    "ge": "apple",
+    "s": "ringo"
+   }
+  ],
+  "fr": "un panier de pommes",
+  "en": "a basket of apples",
+  "art": "kago-ringo",
+  "place": "floor"
+ },
+ {
+  "id": "noren",
+  "word": "monde-noren",
+  "seg": [
+   {
+    "t": "のれん",
+    "g": "noren, rideau de porte",
+    "ge": "noren, door curtain",
+    "s": "monde-noren"
+   }
+  ],
+  "fr": "un noren (le rideau de ta porte)",
+  "en": "a noren (your door curtain)",
+  "art": "noren",
+  "place": "wall",
+  "size": [
+   2,
+   1
+  ]
+ },
+ {
+  "id": "sakana",
+  "word": "sakana",
+  "seg": [
+   {
+    "t": "さかな",
+    "g": "poisson",
+    "ge": "fish",
+    "s": "sakana"
+   }
+  ],
+  "fr": "un poisson",
+  "en": "a fish",
+  "art": "sakana",
+  "place": "table",
+  "stack": true
+ },
+ {
+  "id": "yasai",
+  "word": "yasai",
+  "seg": [
+   {
+    "t": "やさい",
+    "g": "légume",
+    "ge": "vegetable",
+    "s": "yasai"
+   }
+  ],
+  "fr": "des légumes",
+  "en": "vegetables",
+  "art": "yasai",
+  "place": "table",
+  "stack": true
+ }
+]

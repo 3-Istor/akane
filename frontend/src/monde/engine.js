@@ -5,8 +5,9 @@
 // Design: docs/superpowers/specs/2026-12-05-monde.md, sections 4, 10 and 12.
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture, UPDATE_PRIORITY } from 'pixi.js'
 import { avatarCanvases } from './avatar.js'
+import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
-import { SPEED, TURN_MS, clampCamera, follow, hop, light, makeFpsWatch, particles as particleSpec, seeded, zoomFor } from './motion.js'
+import { SPEED, TURN_MS, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, seeded, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -98,8 +99,12 @@ export async function createEngine(host, options) {
   // ---------------------------------------------------------------- textures
   const propArts = [...new Set(zone.props.map((p) => p.art))]
   const npcArts = zone.npcs.map((n) => n.npc)
+  // The ground of a big zone (the village is 1280 x 1792 world px) is one texture: its resolution is capped so it
+  // stays under about 6 million pixels (24 MB of GPU memory) and 4096 px a side; on a phone with 4 GB or less, 3
+  // million pixels and 2048 px a side (12 MB, the texture size every mobile GPU takes), a little softer up close.
+  const groundRes = groundResolution(texRes, zoneW, zoneH)
   const sources = [
-    { alias: 'ground', src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: texRes } },
+    { alias: `ground:${zone.id}:${season}`, src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } },
     ...propArts.map((a) => ({ alias: `art:${a}`, src: artFile(a, art[a], season), data: { resolution: texRes } })),
   ]
   for (const id of npcArts) {
@@ -125,7 +130,7 @@ export async function createEngine(host, options) {
   world.addChild(groundLayer, shadowLayer, actors, glowLayer, fxLayer)
   app.stage.addChild(world)
 
-  const ground = new Sprite(tex('ground'))
+  const ground = new Sprite(tex(`ground:${zone.id}:${season}`))
   ground.width = zoneW
   ground.height = zoneH
   ground.tint = lit.scene
@@ -166,6 +171,7 @@ export async function createEngine(host, options) {
   const haloTex = canvasTexture(128, 128, radial([[0, 'rgba(255,214,140,.95)'], [0.35, 'rgba(255,190,110,.4)'], [1, 'rgba(255,170,90,0)']]), made)
 
   const swaying = []
+  const propMarks = new Map()
   const occluders = []
   const halos = []
   const propsById = new Map()
@@ -239,7 +245,83 @@ export async function createEngine(host, options) {
     c.addChild(body)
     if (n.facing === 'e') c.scale.x = -1
     actors.addChild(c)
+    for (const [lx, ly, r] of meta.lights ?? []) {
+      const dx = (n.facing === 'e' ? -1 : 1) * (lx - meta.anchor[0])
+      const h = new Sprite(haloTex)
+      h.anchor.set(0.5)
+      h.blendMode = 'add'
+      h.position.set(wx + dx, wy - meta.anchor[1] + ly)
+      h.width = h.height = r * 2
+      h.alpha = lit.halo
+      h.visible = lit.halo > 0
+      glowLayer.addChild(h)
+      halos.push({ h, phase: rnd() * 6, base: lit.halo })
+    }
     npcs.push({ ...n, c, body, tail, baseSY: body.scale.y, open: body.texture, blink: textures[`npc:${n.npc}:blink`] ?? null, nextBlink: 1500 + rnd() * 3000, react: null, mark: null, bubble: null })
+  }
+
+  // A few sparrows on the grass by day (birds.js): decoration, never under reduced motion.
+  const birds = []
+  if (!reduced && BIRD_DAYPARTS.includes(daypart)) {
+    const birdTex = canvasTexture(56, 44, (ctx) => {
+      ctx.scale(2, 2)
+      ctx.lineWidth = 1.4
+      ctx.strokeStyle = '#0f1830'
+      ctx.lineJoin = 'round'
+      ctx.fillStyle = '#7a5236' // tail
+      ctx.beginPath()
+      ctx.moveTo(19, 12)
+      ctx.lineTo(26, 9)
+      ctx.lineTo(25, 14)
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#b98a5e' // body
+      ctx.beginPath()
+      ctx.ellipse(14, 14, 8, 5.6, -0.15, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#8a5a3c' // wing
+      ctx.beginPath()
+      ctx.ellipse(16, 13, 5, 3, -0.3, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#f3ead8' // head, paper cheek
+      ctx.beginPath()
+      ctx.arc(8, 9, 4.6, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#7a4a2c' // chestnut cap
+      ctx.beginPath()
+      ctx.arc(8, 9, 4.6, Math.PI * 1.05, Math.PI * 1.95)
+      ctx.fill()
+      ctx.fillStyle = '#0f1830' // eye, cheek spot, beak
+      ctx.beginPath()
+      ctx.arc(6.6, 9, 0.9, 0, Math.PI * 2)
+      ctx.arc(9.6, 11, 0.9, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.beginPath()
+      ctx.moveTo(3.8, 9.2)
+      ctx.lineTo(1.6, 10)
+      ctx.lineTo(3.8, 10.8)
+      ctx.fill()
+      ctx.strokeStyle = '#c63a22' // legs
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(12, 19)
+      ctx.lineTo(12, 21.5)
+      ctx.moveTo(15, 19)
+      ctx.lineTo(15, 21.5)
+      ctx.stroke()
+    }, made)
+    for (const b of birdSpots(zone, grid, seeded(zone.id.length * 97 + 13))) {
+      const s = new Sprite(birdTex)
+      s.anchor.set(0.5, 21 / 22)
+      s.width = 18
+      s.height = 14
+      s.tint = lit.actors
+      actors.addChild(s)
+      birds.push({ b, s, sx: s.scale.x })
+    }
   }
 
   // The player.
@@ -284,6 +366,11 @@ export async function createEngine(host, options) {
   let held = null
   let inputOn = true
   let fade = null // reduced motion: {phase: 'out' | 'in', t, to}
+
+  // Where a `go` step leads: a ring of vermilion ink that breathes on the ground (none when the place is elsewhere).
+  const beacon = new Graphics().circle(0, 0, 13).stroke({ width: 2.5, color: 0xc63a22, alpha: 0.9 }).circle(0, 0, 20).stroke({ width: 1.5, color: 0xc63a22, alpha: 0.5 })
+  beacon.visible = false
+  shadowLayer.addChild(beacon)
 
   // The ink circle where one is going.
   const marker = new Graphics().circle(0, 0, 9).stroke({ width: 2, color: INK, alpha: 0.85 }).circle(0, 0, 3).fill({ color: 0xc63a22, alpha: 0.9 })
@@ -398,10 +485,19 @@ export async function createEngine(host, options) {
     if (tile[0] !== n.x) n.c.scale.x = tile[0] > n.x ? -1 : 1
   }
 
+  const exitAt = new Map((zone.exits ?? []).map((e) => [`${e.x},${e.y}`, e]))
+
   function arrive() {
     marker.visible = false
     const then = pending
     pending = null
+    const exit = exitAt.get(`${tile[0]},${tile[1]}`)
+    if (exit) {
+      held = null
+      callbacks.onMoveEnd?.({ x: tile[0], y: tile[1], facing })
+      callbacks.onExit?.(exit)
+      return
+    }
     if (then?.face) setFacing(facingToward(tile, then.face))
     if (then?.target?.kind === 'npc') {
       const n = npcs.find((x) => x.npc === then.target.npc)
@@ -448,7 +544,20 @@ export async function createEngine(host, options) {
   function interactNearby() {
     if (!inputOn) return false
     const n = npcs.find((x) => isNextTo(tile, [x.x, x.y]))
-    if (!n) return false
+    if (!n) {
+      // Next to a named prop (the stall, the sign): open it.
+      for (const { prop } of propsById.values()) {
+        if (!prop.name_jp) continue
+        const near = prop.solid.find((t) => isNextTo(tile, t))
+        if (near) {
+          setFacing(facingToward(tile, near))
+          wake()
+          callbacks.onArrive?.({ kind: 'prop', ...prop })
+          return true
+        }
+      }
+      return false
+    }
     setFacing(facingToward(tile, [n.x, n.y]))
     turnNpc(n)
     wake()
@@ -646,6 +755,15 @@ export async function createEngine(host, options) {
       }
     }
 
+    for (const { b, s, sx } of birds) {
+      if (birdStep(b, dt, { x: pos.x, y: pos.y + TILE / 2 }, Math.random)) busy = true
+      s.visible = b.state !== 'away'
+      s.position.set(b.x, b.y - b.lift)
+      s.zIndex = b.state === 'fly' ? 1e6 : b.y
+      s.scale.x = sx * -b.dir
+      s.rotation = b.dir * peckTilt(b)
+      s.alpha = b.alpha
+    }
     if (!reduced) {
       for (const s of swaying) s.s.rotation = s.amp * Math.sin((time / s.period) * Math.PI * 2 + s.phase)
       for (const w of shimmer) {
@@ -660,6 +778,11 @@ export async function createEngine(host, options) {
       }
       for (const h of halos) h.h.alpha = h.base * (0.86 + 0.1 * Math.sin(time / 300 + h.phase) + 0.04 * Math.sin(time / 71 + h.phase))
     }
+    if (beacon.visible) {
+      if (!reduced) beacon.scale.set(1 + 0.1 * Math.sin(time / 300))
+      busy = busy || !reduced
+    }
+    for (const m of propMarks.values()) m.position.y = m.baseY + (reduced ? 0 : Math.sin(time / 380) * 2.5)
     if (marker.visible) {
       markerT += dt
       marker.scale.set(reduced ? 1 : 1 + 0.12 * Math.sin(markerT / 160))
@@ -772,11 +895,37 @@ export async function createEngine(host, options) {
       wake()
     },
     tile: () => [...tile],
+    zoneId: zone.id,
     facing: () => facing,
     react(npcId, kind) {
       const n = npcs.find((x) => x.npc === npcId)
       if (!n) return
       n.react = { kind, t: 0, ms: kind === 'again' ? 900 : 700 }
+      wake()
+    },
+    // The ring where a `go` step leads ({x, y} of the zone), or none.
+    beacon(at) {
+      beacon.visible = Boolean(at)
+      if (at) beacon.position.set(at.x * TILE + TILE / 2, at.y * TILE + TILE / 2)
+      wake()
+    },
+    // The "!" over a prop that opens a step (the stall, the sign).
+    markProp(propId, on) {
+      const found = propsById.get(propId)
+      const had = propMarks.get(propId)
+      if (on && !had && found) {
+        const meta = art[found.prop.art]
+        const g = new Graphics().roundRect(-7, -11, 14, 20, 7).fill({ color: 0xfffaf0 }).stroke({ width: 1.6, color: INK })
+        g.rect(-1.5, -7, 3, 8).fill({ color: 0xc63a22 }).circle(0, 4.5, 1.8).fill({ color: 0xc63a22 })
+        const baseY = found.prop.y * TILE + TILE - (meta?.anchor?.[1] ?? 40) - 12
+        g.position.set(found.prop.x * TILE + TILE / 2, baseY)
+        g.baseY = baseY
+        fxLayer.addChild(g)
+        propMarks.set(propId, g)
+      } else if (!on && had) {
+        had.destroy()
+        propMarks.delete(propId)
+      }
       wake()
     },
     // The "!" over an inhabitant who has something to say.

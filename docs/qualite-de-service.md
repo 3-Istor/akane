@@ -74,7 +74,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 | Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
 |---|---|---|---|---|---|---|
-| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 12,3 Ko | 16 Ko |
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 20,5 Ko | 25 Ko |
 | Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
 | Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
 | Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
@@ -88,8 +88,10 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
 760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).
 
-**Le monde de jeu** (`#/monde`) : l'écran fait 12,3 Ko ; tout le monde (écran, `src/monde/`, PixiJS, chargés par
-morceaux : 12 fichiers) 188 Ko ; budget du groupe `monde` : 220 Ko. Le premier chargement ne doit contenir ni
+**Le monde de jeu** (`#/monde`) : l'écran fait 20,5 Ko depuis les quêtes (PR 2 : les étapes, le sac, les chaînes
+du monde gardées dans son morceau plutôt que dans le principal ; 12,3 Ko avant, budget relevé de 16 à 25 Ko pour
+cela) ; tout le monde (écran, `src/monde/`, PixiJS, chargés par morceaux) 196,5 Ko (188 avant ; les moineaux de `birds.js` comptent 1 Ko) ; budget du groupe
+`monde` : 220 Ko. Le chunk principal n'a pas bougé (140,2 Ko avant et après). Le premier chargement ne doit contenir ni
 `src/screens/Monde.jsx` ni PixiJS (`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit
 demander aucun des 12 fichiers du groupe, même pendant le préchargement des écrans suivants (test navigateur, qui lit
 la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
@@ -137,6 +139,7 @@ p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus g
 | `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 82 ms | 250 ms | 13 (17) |
 | `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 204 ms | 800 ms | 9 (12) |
 | `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | 5 et 7 ms | 50 et 100 ms | 2 (5) |
+| `GET /api/monde`, séance faite (`#done` : quêtes, mots connus, sac) | 7,8 ms | 9,1 ms | | 50 ms | 7 (10) |
 | `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 27 à 28 ms | 150 ms | 5 à 7 |
 | `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 21 à 23 ms | 150 ms | 8 à 16 |
 | `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 9 et 26 ms | 100 ms | 3 et 10 |

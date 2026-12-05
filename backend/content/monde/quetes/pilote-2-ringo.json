@@ -1,0 +1,130 @@
+{
+  "id": "pilote-2-ringo",
+  "kind": "main",
+  "starter": true,
+  "title_jp": "あかい りんご",
+  "title_fr": "Les pommes rouges",
+  "title_en": "Red apples",
+  "giver": "obaachan",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-1-aisatsu"]},
+  "words": ["akai", "aoi", "ringo", "mittsu", "kudasai*", "tetsudau", "chotto", "kyou", "hito", "takusan", "sumimasen", "itadakimasu", "hayai", "hai", "ii", "demo", "yoku", "miru"],
+  "new_words": ["monde-kago", "monde-midori"],
+  "steps": [
+    {
+      "id": "tasukete",
+      "type": "talk",
+      "npc": "obaachan",
+      "lines": [
+        {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "、"}, {"t": "たすけて", "g": "à l'aide ! (de たすける, aider)", "ge": "help! (from たすける, to help)"}, {"t": "！"}], "fr": "Oh là là, à l'aide !", "en": "Oh my, help!", "pose": "debordee"},
+        {"who": "obaachan", "seg": [{"t": "きょう", "g": "aujourd'hui", "ge": "today", "s": "kyou"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ひと", "g": "gens", "ge": "people", "s": "hito"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "たくさん", "g": "beaucoup", "ge": "a lot", "s": "takusan"}, {"t": "。"}], "fr": "Aujourd'hui, il y a plein de monde.", "en": "There are so many people today."},
+        {"who": "obaachan", "seg": [{"t": "ちょっと", "g": "un peu", "ge": "a little", "s": "chotto"}, {"t": " "}, {"t": "てつだって", "g": "aide-moi (de てつだう)", "ge": "help me (from てつだう)", "s": "tetsudau"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Aide-moi un peu, d'accord ?", "en": "Give me a hand, OK?"}
+      ]
+    },
+    {
+      "id": "rai",
+      "type": "talk",
+      "npc": "rai",
+      "lines": [
+        {"who": "rai", "seg": [{"t": "すみません", "g": "pardon, s'il vous plaît (pour appeler)", "ge": "excuse me (to call someone)", "s": "sumimasen"}, {"t": "！"}], "fr": "S'il vous plaît !", "en": "Excuse me!"},
+        {"who": "rai", "seg": [{"t": "あかい", "g": "rouge", "ge": "red", "s": "akai"}, {"t": " "}, {"t": "りんご", "g": "pomme", "ge": "apple", "s": "ringo"}, {"t": "を", "g": "particule de l'objet", "ge": "object particle"}, {"t": " "}, {"t": "みっつ", "g": "trois (objets)", "ge": "three (things)", "s": "mittsu"}, {"t": " "}, {"t": "ください", "g": "s'il vous plaît, donnez-moi", "ge": "please (give me)"}, {"t": "。"}], "fr": "Trois pommes rouges, s'il vous plaît.", "en": "Three red apples, please."},
+        {"who": "rai", "seg": [{"t": "はやく", "g": "vite (de はやい)", "ge": "quickly (from はやい)", "s": "hayai"}, {"t": "、"}, {"t": "はやく", "g": "vite (de はやい)", "ge": "quickly (from はやい)", "s": "hayai"}, {"t": "！"}], "fr": "Vite, vite !", "en": "Quick, quick!"}
+      ]
+    },
+    {
+      "id": "choisir",
+      "type": "pick",
+      "npc": "obaachan",
+      "prop": "etal-ringo",
+      "prompt": [
+        {"who": "rai", "seg": [{"t": "あかい", "g": "rouge", "ge": "red", "s": "akai"}, {"t": " "}, {"t": "りんご", "g": "pomme", "ge": "apple", "s": "ringo"}, {"t": "を", "g": "particule de l'objet", "ge": "object particle"}, {"t": " "}, {"t": "みっつ", "g": "trois (objets)", "ge": "three (things)", "s": "mittsu"}, {"t": " "}, {"t": "ください", "g": "s'il vous plaît, donnez-moi", "ge": "please (give me)"}, {"t": "。"}], "fr": "Trois pommes rouges, s'il vous plaît.", "en": "Three red apples, please."}
+      ],
+      "board": [{"obj": "ringo-aka", "n": 5}, {"obj": "ringo-ao", "n": 4}],
+      "want": {"obj": "ringo-aka", "count": 3},
+      "wrong": {
+        "obj": [
+          {"who": "rai", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "あかい", "g": "rouge", "ge": "red", "s": "akai"}, {"t": "の", "g": "celles (qui sont…)", "ge": "the ones (that are…)"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "いい", "g": "bien, je préfère", "ge": "good, I'd like", "s": "ii"}, {"t": " "}, {"t": "な", "g": "(souhait, familier)", "ge": "(wish, casual)"}, {"t": "。"}], "fr": "Hein ? Je voudrais des rouges.", "en": "Huh? I'd like red ones."}
+        ],
+        "count": [
+          {"who": "rai", "seg": [{"t": "みっつ", "g": "trois (objets)", "ge": "three (things)", "s": "mittsu"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "！"}], "fr": "Trois, hein !", "en": "Three, OK?"}
+        ]
+      },
+      "after": [
+        {"who": "obaachan", "seg": [{"t": "よいしょ", "g": "hop là (en soulevant)", "ge": "heave-ho (lifting)"}, {"t": "。"}, {"t": " "}, {"t": "はい", "g": "voilà", "ge": "here", "s": "hai"}, {"t": "。"}], "fr": "Hop là. Voilà.", "en": "Heave-ho. Here."}
+      ]
+    },
+    {
+      "id": "donner",
+      "type": "give",
+      "npc": "rai",
+      "obj": "ringo-aka",
+      "count": 3,
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "ライさん", "g": "Rai (さん, poli)", "ge": "Rai (さん, polite)"}, {"t": "に", "g": "à, vers", "ge": "to"}, {"t": " "}, {"t": "あげて", "g": "donne (de あげる, donner)", "ge": "give (from あげる, to give)"}, {"t": "！"}], "fr": "Donne-les à Rai !", "en": "Give them to Rai!"}
+      ],
+      "wrong": {
+        "obj": [
+          {"who": "rai", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "これ", "g": "ça", "ge": "this"}, {"t": "じゃ ない", "g": "ce n'est pas (négation simple)", "ge": "isn't (plain negative)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Hein ? Pas ça.", "en": "Huh? Not that."}
+        ],
+        "count": [
+          {"who": "rai", "seg": [{"t": "みっつ", "g": "trois (objets)", "ge": "three (things)", "s": "mittsu"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "！"}], "fr": "Trois, hein !", "en": "Three, OK?"}
+        ]
+      },
+      "after": [
+        {"who": "rai", "seg": [{"t": "ありがとう", "g": "merci (familier)", "ge": "thanks (casual)"}, {"t": "！"}, {"t": " "}, {"t": "いただきます", "g": "merci pour ce repas (avant de manger)", "ge": "thank you for the food (before eating)", "s": "itadakimasu"}, {"t": "！"}], "fr": "Merci ! Bon appétit à moi !", "en": "Thanks! Let's eat!"},
+        {"who": "rai", "seg": [{"t": "じゃあ", "g": "bon, alors", "ge": "well then"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "！"}], "fr": "Allez, salut !", "en": "See you!"}
+      ]
+    },
+    {
+      "id": "lecon",
+      "type": "choose",
+      "npc": "obaachan",
+      "prompt": [
+        {"who": "obaachan", "seg": [{"t": "ふふ", "g": "(petit rire)", "ge": "(soft laugh)"}, {"t": "。"}, {"t": " "}, {"t": "じゃあ", "g": "bon, alors", "ge": "well then"}, {"t": "、"}, {"t": "これ", "g": "ça (ce que je tiens)", "ge": "this (what I'm holding)"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "なにいろ", "g": "quelle couleur (なに + いろ)", "ge": "what colour (なに + いろ)"}, {"t": "？"}], "fr": "Hi hi. Bon, et ça, c'est de quelle couleur ?", "en": "Heh. So, what colour is this?"}
+      ],
+      "options": [
+        {
+          "id": "aoi",
+          "seg": [{"t": "あおい", "g": "bleu ; vert (pour les pommes, les feux)", "ge": "blue; green (apples, traffic lights)", "s": "aoi"}, {"t": "。"}],
+          "fr": "Bleue.",
+          "en": "Blue.",
+          "ok": true,
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "そう", "g": "c'est ça", "ge": "that's right"}, {"t": "！"}, {"t": " "}, {"t": "「"}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": "」"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "C'est ça ! Une « pomme bleue ».", "en": "That's right! A \"blue apple\"."},
+            {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "も", "g": "aussi", "ge": "also"}, {"t": " "}, {"t": "「"}, {"t": "あお", "g": "bleu (le nom de la couleur)", "ge": "blue (the colour's name)"}, {"t": "」"}, {"t": " "}, {"t": "だった", "g": "c'était (passé simple)", "ge": "was (plain past)"}, {"t": "の", "g": "(explication, douce)", "ge": "(soft explanation)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Autrefois, tu sais, le vert aussi, c'était « bleu ».", "en": "Long ago, you know, green was \"blue\" too."}
+          ]
+        },
+        {
+          "id": "midori",
+          "seg": [{"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "。"}],
+          "fr": "Verte.",
+          "en": "Green.",
+          "ok": true,
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "そう", "g": "c'est ça", "ge": "that's right"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "。"}, {"t": " "}, {"t": "でも", "g": "mais", "ge": "but", "s": "demo"}, {"t": "、"}, {"t": "にほん", "g": "le Japon", "ge": "Japan"}, {"t": "では", "g": "au, chez (では : dans ce lieu-là)", "ge": "in (では: in that place)"}, {"t": " "}, {"t": "「"}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": "」"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "C'est ça, verte. Mais au Japon, on dit « pomme bleue ».", "en": "That's right, green. But in Japan it's a \"blue apple\"."},
+            {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "も", "g": "aussi", "ge": "also"}, {"t": " "}, {"t": "「"}, {"t": "あお", "g": "bleu (le nom de la couleur)", "ge": "blue (the colour's name)"}, {"t": "」"}, {"t": " "}, {"t": "だった", "g": "c'était (passé simple)", "ge": "was (plain past)"}, {"t": "の", "g": "(explication, douce)", "ge": "(soft explanation)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Autrefois, tu sais, le vert aussi, c'était « bleu ».", "en": "Long ago, you know, green was \"blue\" too."}
+          ]
+        },
+        {
+          "id": "akai",
+          "seg": [{"t": "あかい", "g": "rouge", "ge": "red", "s": "akai"}, {"t": "。"}],
+          "fr": "Rouge.",
+          "en": "Red.",
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "。"}, {"t": " "}, {"t": "よく", "g": "bien", "ge": "well, carefully", "s": "yoku"}, {"t": " "}, {"t": "みて", "g": "regarde (de みる)", "ge": "look (from みる)", "s": "miru"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Oh là là. Regarde bien.", "en": "Oh my. Look carefully."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "type": "talk",
+      "npc": "obaachan",
+      "lines": [
+        {"who": "obaachan", "seg": [{"t": "ありがとう", "g": "merci (familier)", "ge": "thanks (casual)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}, {"t": " "}, {"t": "はい", "g": "tiens", "ge": "here", "s": "hai"}, {"t": "、"}, {"t": "これ", "g": "ceci", "ge": "this"}, {"t": "。"}], "fr": "Merci, hein. Tiens, c'est pour toi.", "en": "Thank you, dear. Here, this is for you."},
+        {"who": "obaachan", "seg": [{"t": "かご", "g": "panier (mot nouveau)", "ge": "basket (new word)", "s": "monde-kago"}, {"t": "と", "g": "et", "ge": "and"}, {"t": " "}, {"t": "りんご", "g": "pomme", "ge": "apple", "s": "ringo"}, {"t": "。"}, {"t": " "}, {"t": "たくさん", "g": "beaucoup", "ge": "a lot", "s": "takusan"}, {"t": " "}, {"t": "たべてね", "g": "mange (de たべる), d'accord ?", "ge": "eat up (from たべる), OK?"}, {"t": "。"}], "fr": "Un panier et des pommes. Mange bien, hein.", "en": "A basket and apples. Eat up, OK?", "pose": "joie"}
+      ]
+    }
+  ],
+  "rewards": [{"item": "kago-ringo"}, {"flag": "obaachan-amie"}]
+}

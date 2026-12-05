@@ -556,8 +556,10 @@ GROUND = {
     "eau": {"printemps": "#6f9fb4", "ete": "#5f97ae", "automne": "#6a92a6", "hiver": "#5a7f96"},
     "planches": {"printemps": "#a5764c", "ete": "#a5764c", "automne": "#9a6b44", "hiver": "#9a7458"},
     "bois": {"printemps": "#4a6a4a", "ete": "#3f6a42", "automne": "#5a5a3a", "hiver": "#3f5a4a"},
+    "terre": {"printemps": "#d2b68c", "ete": "#d0b388", "automne": "#c9aa80", "hiver": "#e9ecef"},
+    "rails": {"printemps": "#8f877a", "ete": "#8f877a", "automne": "#8a8274", "hiver": "#c9cdd2"},
 }
-WALK = {"herbe", "gravier", "paves", "marches", "planches"}
+WALK = {"herbe", "gravier", "paves", "marches", "planches", "terre"}
 
 
 class Grid:
@@ -624,8 +626,9 @@ def ground(zone, season):
     winter = season == "hiver"
     o = [f'<rect width="{W}" height="{H}" fill="{C["herbe"]}"/>']
     # grass: tufts, little flowers, fallen leaves or petals; snow: soft blue hollows
+    tufts = 3 if g.w * g.h <= 800 else 1  # a big zone keeps its file light: fewer tufts per tile
     for x, y in g.tiles("herbe"):
-        for _ in range(3):
+        for _ in range(tufts):
             px, py = x * T + rnd.uniform(4, 28), y * T + rnd.uniform(6, 28)
             if winter:
                 if rnd.random() < .5:
@@ -670,6 +673,23 @@ def ground(zone, season):
             o.append(path(f"M{x * T} {y * T} q3 8 0 16 q-2 8 0 16", SNOW, sw=.8))
         if winter and g.at(x + 1, y) != "paves":
             o.append(path(f"M{x * T + T} {y * T} q-3 8 0 16 q2 8 0 16", SNOW, sw=.8))
+    # beaten earth (the market, garden paths): pebbles and a few footprints of carts
+    o.append(region(g, "terre", C["terre"], r=8))
+    for x, y in g.tiles("terre"):
+        for _ in range(2):
+            px, py = x * T + rnd.uniform(4, 28), y * T + rnd.uniform(4, 28)
+            o.append(f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(rnd.uniform(1.2, 2.6))}" ry="1.2" fill="{"#a88a62" if not winter else "#cfd6dc"}"/>')
+    # the railway: ballast, sleepers, two steel rails
+    o.append(region(g, "rails", C["rails"], r=0))
+    for x, y in g.tiles("rails"):
+        X, Y = x * T, y * T
+        if g.at(x, y - 1) != "rails":
+            for k in range(2):
+                o.append(rect(X + 3 + k * 16, Y + 4, 10, 56, "#6b4a2e" if not winter else "#7d6a5a", sw=.9, rx=1.5))
+            o.append(path(f"M{X} {Y + 16} H{X + T}", sw=3.2, stroke="#5a5f6a"))
+            o.append(path(f"M{X} {Y + 15} H{X + T}", sw=1, stroke="#c9cdd2"))
+            o.append(path(f"M{X} {Y + 46} H{X + T}", sw=3.2, stroke="#5a5f6a"))
+            o.append(path(f"M{X} {Y + 45} H{X + T}", sw=1, stroke="#c9cdd2"))
     # stone steps: a lit tread and a dark riser per row
     o.append(region(g, "marches", C["marches"], r=4))
     for x, y in g.tiles("marches"):
@@ -719,14 +739,24 @@ def write(name, text):
 
 
 def main(only=None):
+    import facades
+    import objets
+    import pnj
+    import props
+
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "objets"), exist_ok=True)
     meta = {}
-    for art, (fn, w, h, anchor, seasonal, sway, lights) in PROPS.items():
+    if only and os.path.exists(META):
+        with open(META, encoding="utf-8") as fh:
+            meta = json.load(fh)
+    labels = {**LABELS, **props.LABELS, **facades.LABELS}
+    for art, (fn, w, h, anchor, seasonal, sway, lights) in {**PROPS, **props.PROPS, **facades.FACADES}.items():
         if only and art not in only:
             continue
         for season in (SEASONS if seasonal else (None,)):
             name = f"{art}-{season}.svg" if season else f"{art}.svg"
-            write(name, svg(fn(season), w, h, LABELS[art]))
+            write(name, svg(fn(season), w, h, labels[art]))
         meta[art] = {"w": w, "h": h, "anchor": list(anchor), "seasonal": seasonal, "sway": sway, "lights": lights}
     body, blink, tail = kon_parts()
     vb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="40" height="48" role="img" aria-label="Kon">'
@@ -735,17 +765,29 @@ def main(only=None):
     write("kon-tail.svg", vb + tail + "</svg>\n")
     meta["kon"] = {"w": 40, "h": 48, "anchor": [20, 46], "seasonal": False, "sway": 0, "lights": [],
                    "parts": {"tail": "kon-tail", "blink": "kon-blink", "pivot": [23, 44.4]}}
+    for npc in pnj.CAST:
+        if only and npc not in only:
+            continue
+        still, blink, lights = pnj.sprite(npc)
+        write(f"{npc}.svg", still)
+        write(f"{npc}-blink.svg", blink)
+        meta[npc] = {"w": 40, "h": 48, "anchor": [20, 46], "seasonal": False, "sway": 0, "lights": lights,
+                     "parts": {"blink": f"{npc}-blink"}}
+    for name, text in objets.drawings().items():
+        if only and name[:-4] not in only:
+            continue
+        write(os.path.join("objets", name), text)
     for name in sorted(os.listdir(ZONES)):
         if name.endswith(".json"):
             with open(os.path.join(ZONES, name), encoding="utf-8") as fh:
                 zone = json.load(fh)
             for season in SEASONS:
                 write(f"{zone['id']}-sol-{season}.svg", ground(zone, season))
-    if not only:
+    if True:  # with --only, the other arts keep their entries (read above)
         with open(META, "w", encoding="utf-8") as fh:
             fh.write("{\n" + ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in sorted(meta.items())) + "\n}\n")
-    sizes = sum(os.path.getsize(os.path.join(OUT, n)) for n in os.listdir(OUT))
-    print(f"{len(os.listdir(OUT))} files in frontend/public/monde, {sizes // 1024} KB")
+    files = [os.path.join(dp, n) for dp, _, ns in os.walk(OUT) for n in ns]
+    print(f"{len(files)} files in frontend/public/monde, {sum(os.path.getsize(p) for p in files) // 1024} KB")
 
 
 if __name__ == "__main__":

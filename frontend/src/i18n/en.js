@@ -1871,8 +1871,6 @@ export default {
   'monde.near': "You are next to {name}. Enter to talk.",
   'monde.arrived': "You are here: {name}.",
   'monde.canvas': "The shrine seen from above. \"Go to…\" lists the places and Kon.",
-  'monde.prologueEnd': "To be continued: the way to the village opens soon.",
-  'monde.villageSoon': "The way to the village opens soon.",
   'monde.homeLink': "Go down to the shrine",
   'monde.homeLinkSub': "Kon waits for you, with your avatar",
   'monde.glossClose': "Close the word",

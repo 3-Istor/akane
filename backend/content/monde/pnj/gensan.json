@@ -1,0 +1,17 @@
+{
+  "id": "gensan",
+  "name_jp": "げんさん",
+  "name_fr": "Gen-san",
+  "name_en": "Gen-san",
+  "art": "gensan",
+  "register": "bref",
+  "voice": {"speaker": "takehiro", "style": "ノーマル", "speed": 0.92, "pitch": -0.04},
+  "tics": ["うむ", "よし", "ちょっと まって", "てつだって", "いい しごとだ", "ふむ"],
+  "idle": [
+    {"when": {}, "line": {"who": "gensan", "seg": [{"t": "うむ", "g": "hm (oui, d'accord)", "ge": "hm (yes, all right)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."}},
+    {"when": {}, "line": {"who": "gensan", "seg": [{"t": "ふむ", "g": "hmm (il réfléchit)", "ge": "hmm (thinking)"}, {"t": "…"}], "fr": "Hmm...", "en": "Hmm..."}},
+    {"when": {}, "line": {"who": "gensan", "seg": [{"t": "ちょっと", "g": "un instant, un peu", "ge": "a moment, a little", "s": "chotto"}, {"t": " "}, {"t": "まって", "g": "attends (de まつ)", "ge": "wait (from まつ)", "s": "matsu"}, {"t": "。"}], "fr": "Attends un instant.", "en": "Wait a moment."}},
+    {"when": {}, "line": {"who": "gensan", "seg": [{"t": "いい", "g": "bon", "ge": "good", "s": "ii"}, {"t": " "}, {"t": "しごと", "g": "travail", "ge": "work", "s": "shigoto"}, {"t": "だ", "g": "c'est (simple)", "ge": "it is (plain)"}, {"t": "。"}], "fr": "Du bon travail.", "en": "Good work."}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "gensan", "seg": [{"t": "ちょうちん", "g": "lanterne en papier", "ge": "paper lantern", "s": "chouchin"}, {"t": "、"}, {"t": "きれい", "g": "joli", "ge": "pretty", "s": "kirei"}, {"t": "だ", "g": "c'est (simple)", "ge": "it is (plain)"}, {"t": "。"}], "fr": "Les lanternes, c'est joli.", "en": "The lanterns are pretty."}}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "monde",
+  "title_fr": "Les mots du village",
+  "title_en": "The village's words",
+  "groups": [
+    {"id": "village", "name_fr": "Le village", "name_en": "The village", "jp": "むら"}
+  ],
+  "words": [
+    {
+      "slug": "monde-suzu",
+      "jp": "鈴",
+      "reading": "すず",
+      "meaning_fr": "clochette ; grelot",
+      "meaning_en": "bell (small, round)",
+      "pos": "nom",
+      "example_jp": "神社の鈴が鳴りました。",
+      "example_fr": "La clochette du sanctuaire a tinté.",
+      "example_en": "The shrine's bell rang.",
+      "freq_rank": 20001,
+      "tags": [],
+      "group": "village"
+    },
+    {
+      "slug": "monde-noren",
+      "jp": "のれん",
+      "reading": "のれん",
+      "meaning_fr": "noren (rideau de tissu fendu à l'entrée d'une boutique ou d'une maison)",
+      "meaning_en": "noren (split cloth curtain hung at a doorway)",
+      "pos": "nom",
+      "example_jp": "店の前にのれんがあります。",
+      "example_fr": "Il y a un noren devant la boutique.",
+      "example_en": "There is a noren in front of the shop.",
+      "freq_rank": 20002,
+      "tags": [],
+      "group": "village"
+    },
+    {
+      "slug": "monde-kago",
+      "jp": "かご",
+      "reading": "かご",
+      "meaning_fr": "panier ; corbeille",
+      "meaning_en": "basket",
+      "pos": "nom",
+      "example_jp": "かごにりんごが三つあります。",
+      "example_fr": "Il y a trois pommes dans le panier.",
+      "example_en": "There are three apples in the basket.",
+      "freq_rank": 20003,
+      "tags": [],
+      "group": "village"
+    },
+    {
+      "slug": "monde-midori",
+      "jp": "緑",
+      "reading": "みどり",
+      "meaning_fr": "vert (la couleur)",
+      "meaning_en": "green (the colour)",
+      "pos": "nom",
+      "example_jp": "山は緑です。",
+      "example_fr": "La montagne est verte.",
+      "example_en": "The mountain is green.",
+      "freq_rank": 20004,
+      "tags": [],
+      "group": "village"
+    }
+  ]
+}

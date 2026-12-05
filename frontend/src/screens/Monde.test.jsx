@@ -42,3 +42,12 @@ describe('Kon in the world', () => {
     expect(list).toEqual(['a', 'b', 'c'])
   })
 })
+
+describe('lines in the world', () => {
+  it('never starts a line with punctuation', async () => {
+    const { keepPunctuation } = await import('../components/monde/MondeLine.jsx')
+    const out = keepPunctuation([{ t: 'して', g: 'fais' }, { t: '！' }, { t: ' ' }, { t: '漢字', r: 'かんじ' }, { t: '。' }])
+    expect(out.map((s) => s.t)).toEqual(['して！', ' ', '漢字', '。'])
+    expect(out[0].g).toBe('fais')
+  })
+})

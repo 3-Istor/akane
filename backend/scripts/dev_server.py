@@ -157,7 +157,14 @@ def main() -> None:
     parser.add_argument("--session-done", action="store_true")
     # Le carnet de Kon: the fixed user chosen for the night loop, with yesterday's and today's plans and findings.
     parser.add_argument("--night-plan", action="store_true")
+    # Le monde for an author: every quest open whatever its conditions, and #/monde?give=<object> puts an object in
+    # the bag (POST /api/monde/debug/items). See docs/monde/guide-auteur.md.
+    parser.add_argument("--monde-debug", action="store_true")
     args = parser.parse_args()
+    if args.monde_debug:
+        from app.services import monde as monde_service
+
+        monde_service.DEBUG = True
     migrate()
     if args.seed:
         seed()

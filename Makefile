@@ -1,4 +1,4 @@
-.PHONY: install check migrate migration qos qos-db qos-backend qos-browser
+.PHONY: install check monde-check migrate migration qos qos-db qos-backend qos-browser
 
 # Agents run each command in a fresh shell, so use the venv's python directly.
 PYTHON := $(if $(wildcard backend/.venv/bin/python),.venv/bin/python,python3)
@@ -11,6 +11,11 @@ check:
 	cd backend && $(PYTHON) -m pytest -q
 	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/kanji ../tools/voice ../tools/fonts ../tools/content
 	cd frontend && npm run build
+
+# Le monde: the checks of the content sync with the warnings and the count of lines (docs/monde/guide-auteur.md).
+# `make monde-check LINES=1` also lists every line, to have the Japanese reviewed.
+monde-check:
+	cd backend && $(PYTHON) -m app.content.monde_check $(if $(LINES),--lines,)
 
 migrate:
 	docker compose run --rm migrate

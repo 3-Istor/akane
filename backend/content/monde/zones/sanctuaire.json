@@ -72,16 +72,20 @@
     {"id": "buisson-5", "art": "buisson", "x": 13, "y": 27, "solid": true, "flip": true},
     {"id": "lanterne-3", "art": "lanterne", "x": 5, "y": 28, "solid": true},
     {"id": "lanterne-4", "art": "lanterne", "x": 10, "y": 28, "solid": true, "flip": true},
-    {"id": "panneau", "art": "panneau", "x": 9, "y": 28, "solid": true, "name_jp": "むら", "name_fr": "Le chemin du village", "name_en": "The way to the village"}
+    {"id": "panneau", "art": "panneau", "x": 9, "y": 28, "solid": true, "name_jp": "むら", "name_fr": "Le chemin du village (en bas)", "name_en": "The way down to the village"}
   ],
   "npcs": [
     {"npc": "kon", "x": 8, "y": 7, "facing": "s", "quest": "prologue"}
   ],
   "places": [
     {"id": "pont", "x": 7, "y": 20, "name_jp": "はし", "name_fr": "Le pont", "name_en": "The bridge"},
-    {"id": "arrivee", "x": 7, "y": 28, "name_jp": "みち", "name_fr": "Le bas du chemin", "name_en": "The foot of the path"}
+    {"id": "arrivee", "x": 7, "y": 28, "name_jp": "みち", "name_fr": "Le bas du chemin", "name_en": "The foot of the path"},
+    {"id": "suzu", "x": 7, "y": 5, "name_jp": "すず", "name_fr": "Devant Suzu", "name_en": "In front of Suzu"}
   ],
-  "exits": [],
+  "exits": [
+    {"x": 7, "y": 29, "to": {"zone": "village", "x": 19, "y": 3, "facing": "s"}},
+    {"x": 8, "y": 29, "to": {"zone": "village", "x": 20, "y": 3, "facing": "s"}}
+  ],
   "spawn": {"x": 7, "y": 28, "facing": "n"},
   "ambience": {"wind": 0.4, "particles": "season"}
 }
