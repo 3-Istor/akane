@@ -265,6 +265,8 @@ class JlptResponse(Base):
     __table_args__ = (
         Index("ix_jlpt_responses_user_id_created_at", "user_id", "created_at"),
         Index("ix_jlpt_responses_attempt_id", "attempt_id"),
+        # One answer per question of a test (a double tap is answered with the first); drills have no attempt.
+        Index("uq_jlpt_responses_attempt_id_item_id", "attempt_id", "item_id", unique=True),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

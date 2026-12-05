@@ -468,12 +468,42 @@ def test_temps_passe_migration_adds_time_spent_and_downgrades(tmp_path, monkeypa
     assert applied_revision(db_path) == head_revision()
 
 
+def test_jlpt_one_answer_per_item_migration_dedupes_and_downgrades(tmp_path, monkeypatch):
+    """0025: the double tap's duplicates go (the first answer stays), then the same answer twice is refused; drill
+    answers (no attempt) are untouched."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0024")
+    row = ("INSERT INTO jlpt_responses (user_id, attempt_id, mode, item_id, level, section, b, choice, correct, "
+           "created_at) VALUES (1, {attempt}, '{mode}', 'n5-v-01', 'N5', 'vocab', -2.0, {choice}, 1, '2026-12-05')")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+        c.execute("INSERT INTO jlpt_attempts (id, user_id, seed, avoid, started_at) VALUES (1, 1, 3, '[]', '2026-12-05')")
+        c.execute(row.format(attempt=1, mode="test", choice=1))
+        c.execute(row.format(attempt=1, mode="test", choice=2))
+        c.execute(row.format(attempt="NULL", mode="drill", choice=1))
+        c.execute(row.format(attempt="NULL", mode="drill", choice=1))
+    upgrade_to(db_path, monkeypatch, "0025")
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT choice FROM jlpt_responses WHERE attempt_id = 1").fetchall() == [(1,)]
+        assert c.execute("SELECT COUNT(*) FROM jlpt_responses WHERE attempt_id IS NULL").fetchone() == (2,)
+        with pytest.raises(sqlite3.IntegrityError):
+            c.execute(row.format(attempt=1, mode="test", choice=3))
+        c.execute(row.format(attempt="NULL", mode="drill", choice=1))
+    downgrade_to(db_path, monkeypatch, "0024")
+    with sqlite3.connect(db_path) as c:
+        c.execute(row.format(attempt=1, mode="test", choice=3))
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
-    0023 temps passé, 0024 mots connus à l'oreille)."""
+    0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0024"]
+    assert script.get_heads() == ["0025"]
+    assert script.get_revision("0025").down_revision == "0024"
     assert script.get_revision("0024").down_revision == "0023"
     assert script.get_revision("0023").down_revision == "0022"
     assert script.get_revision("0022").down_revision == "0021"

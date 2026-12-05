@@ -9,7 +9,7 @@ import { JlptEstimate, JlptQuestion } from '../components/Jlpt.jsx'
 import Segments from '../components/Segments.jsx'
 import { useT } from '../i18n/index.js'
 import { errorMessage } from '../lib/errors.js'
-import { SECTIONS } from '../lib/jlpt.js'
+import { oneAtATime, SECTIONS } from '../lib/jlpt.js'
 import { go } from '../router.js'
 import './Jlpt.css'
 
@@ -58,6 +58,7 @@ export default function JlptTest() {
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
   const top = useRef(null)
+  const gate = useRef(oneAtATime()).current // a double tap sends one answer
 
   useEffect(() => {
     let ignore = false
@@ -73,22 +74,24 @@ export default function JlptTest() {
     }
   }, [attempt])
 
-  const send = async (choice) => {
-    if (!test?.item || sending) return
-    setSending(true)
-    try {
-      const next = await answerJlptTest(test.id, test.item.id, choice)
-      setTest(next)
-      setSelected(null)
-      setBanner('')
-      top.current?.focus()
-    } catch (error) {
-      // The choice stays selected: the same button sends it again.
-      if (error?.status === 409) setAttempt((n) => n + 1)
-      setBanner(errorMessage(error))
-    } finally {
-      setSending(false)
-    }
+  const send = (choice) => {
+    if (!test?.item) return
+    gate.run(async () => {
+      setSending(true)
+      try {
+        const next = await answerJlptTest(test.id, test.item.id, choice)
+        setTest(next)
+        setSelected(null)
+        setBanner('')
+        top.current?.focus()
+      } catch (error) {
+        // The choice stays selected: the same button sends it again.
+        if (error?.status === 409) setAttempt((n) => n + 1)
+        setBanner(errorMessage(error))
+      } finally {
+        setSending(false)
+      }
+    })
   }
 
   const done = test && test.item === null && test.result

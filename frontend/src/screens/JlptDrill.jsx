@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addJlptWord, answerJlptDrill, getJlptDrill } from '../api.js'
 import { play, stop } from '../lib/audio.js'
-import { audioParam, listenStep, listeningUrl, loadListeningIndex } from '../lib/jlpt.js'
+import { audioParam, listenStep, listeningUrl, loadListeningIndex, oneAtATime } from '../lib/jlpt.js'
 import Art from '../components/Art.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -98,6 +98,7 @@ export default function JlptDrill({ section }) {
   const [verdict, setVerdict] = useState(null)
   const [added, setAdded] = useState(null)
   const [sending, setSending] = useState(false)
+  const gate = useRef(oneAtATime()).current // a double tap sends one answer
   const [banner, setBanner] = useState('')
   const [round, setRound] = useState(0)
   const [step, setStep] = useState(() => listenStep(null))
@@ -139,20 +140,22 @@ export default function JlptDrill({ section }) {
   const showQuestion = item && (!listening || step.heard)
   const sectionName = t(`jlpt.section.${section}`)
 
-  const check = async () => {
-    if (!item || selected === null || sending) return
-    setSending(true)
-    try {
-      const result = await answerJlptDrill(item.id, selected)
-      sfxVerdict(Boolean(result?.correct))
-      setVerdict(result)
-      setAdded(null)
-      setBanner('')
-    } catch (error) {
-      setBanner(errorMessage(error))
-    } finally {
-      setSending(false)
-    }
+  const check = () => {
+    if (!item || selected === null) return
+    gate.run(async () => {
+      setSending(true)
+      try {
+        const result = await answerJlptDrill(item.id, selected)
+        sfxVerdict(Boolean(result?.correct))
+        setVerdict(result)
+        setAdded(null)
+        setBanner('')
+      } catch (error) {
+        setBanner(errorMessage(error))
+      } finally {
+        setSending(false)
+      }
+    })
   }
 
   const add = async () => {

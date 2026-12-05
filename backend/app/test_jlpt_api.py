@@ -138,7 +138,8 @@ def test_right_answers_estimate_higher_than_wrong_ones(client):
 def test_a_finished_test_refuses_answers_and_shows_the_corrections(client):
     sign_in(client, "u1")
     attempt, asked, _ = run_test(client, lambda item: item["section"] != "grammar")
-    r = client.post(f"/api/jlpt/tests/{attempt}/answer", json={"item_id": asked[-1]["id"], "choice": 0})
+    unasked = next(i for i in bank_by_id() if i not in {a["id"] for a in asked})
+    r = client.post(f"/api/jlpt/tests/{attempt}/answer", json={"item_id": unasked, "choice": 0})
     assert r.status_code == 409
     data = client.get(f"/api/jlpt/tests/{attempt}").json()
     assert data["item"] is None
@@ -147,6 +148,65 @@ def test_a_finished_test_refuses_answers_and_shows_the_corrections(client):
     assert first["answer"] == bank_by_id()[first["item"]["id"]].answer
     assert first["explanation_fr"]
     assert client.get("/api/jlpt").json()["weakest"] == "grammar"
+
+
+def test_a_double_tap_records_one_answer_and_gets_the_same_next_question(client, db):
+    sign_in(client, "u1")
+    data = client.post("/api/jlpt/tests").json()
+    first = data["item"]
+    url = f"/api/jlpt/tests/{data['id']}/answer"
+    one = client.post(url, json={"item_id": first["id"], "choice": right(first)})
+    two = client.post(url, json={"item_id": first["id"], "choice": wrong(first)})
+    assert one.status_code == two.status_code == 200
+    assert one.json()["item"]["id"] == two.json()["item"]["id"]
+    assert two.json()["answered"] == 1
+    rows = db.query(JlptResponse).filter_by(attempt_id=data["id"]).all()
+    assert [(r.item_id, r.correct) for r in rows] == [(first["id"], True)]  # the first answer stands
+
+
+def test_the_last_answer_sent_twice_finishes_the_test_once(client, db):
+    sign_in(client, "u1")
+    attempt, asked, last = run_test(client)
+    again = client.post(f"/api/jlpt/tests/{attempt}/answer", json={"item_id": asked[-1]["id"], "choice": 0})
+    assert again.status_code == 200
+    assert again.json()["result"] == last["result"]
+    assert db.query(JlptResponse).filter_by(attempt_id=attempt).count() == len(asked)
+    assert db.query(Event).filter_by(name="jlpt_test").count() == 2  # start and done, once each
+
+
+def test_two_taps_racing_past_the_checks_still_record_one_answer(client, db, monkeypatch):
+    """Without the row lock (SQLite), both taps can pass the checks: the unique index stops the second one."""
+    from app.services import jlpt as service
+
+    sign_in(client, "u1")
+    data = client.post("/api/jlpt/tests").json()
+    first = data["item"]["id"]
+    url = f"/api/jlpt/tests/{data['id']}/answer"
+    after_one = client.post(url, json={"item_id": first, "choice": 0}).json()
+    # The second tap as it would have seen the test: question still pending, not yet answered.
+    monkeypatch.setattr(service, "_answered", lambda *args: False)
+    attempt = db.get(JlptAttempt, data["id"])
+    attempt.pending_item = first
+    db.commit()
+    r = client.post(url, json={"item_id": first, "choice": 1})
+    assert r.status_code == 200
+    assert r.json()["answered"] == 1
+    assert db.query(JlptResponse).filter_by(attempt_id=data["id"]).count() == 1
+    assert after_one["answered"] == 1
+
+
+def test_the_database_refuses_a_second_answer_to_the_same_item(client, db):
+    from sqlalchemy.exc import IntegrityError
+
+    sign_in(client, "u1")
+    data = client.post("/api/jlpt/tests").json()
+    client.post(f"/api/jlpt/tests/{data['id']}/answer", json={"item_id": data["item"]["id"], "choice": 0})
+    row = db.query(JlptResponse).filter_by(attempt_id=data["id"]).one()
+    db.add(JlptResponse(user_id=row.user_id, attempt_id=row.attempt_id, mode="test", item_id=row.item_id,
+                        level=row.level, section=row.section, b=row.b, choice=1, correct=False, created_at=NOW))
+    with pytest.raises(IntegrityError):
+        db.flush()
+    db.rollback()
 
 
 def test_explanations_follow_the_language(client):
