@@ -549,7 +549,8 @@ class WorldPlayer(Base):
     """Le monde (Labo flag `monde`): where the learner's avatar stands and how far the quests went. One row per
     learner, written on the first visit. `hidden`, `emote` and `seen_at` are for the presence of others (PR 4:
     `GET /api/monde/presence` reads zone and seen_at through their index); `progress` is private:
-    {"quests": {quest_id: {"steps": [done step ids], "tries": {step_id: n}}}}."""
+    {"quests": {quest_id: {"steps": [done step ids], "tries": {step_id: n}, "done_at": iso, "started_at": iso}},
+    "flags": [flags given by rewards], "memories": [stories, letters, secrets given by rewards]}."""
 
     __tablename__ = "world_players"
     __table_args__ = (Index("ix_world_players_zone_seen_at", "zone", "seen_at"),)
@@ -566,3 +567,23 @@ class WorldPlayer(Base):
     emote_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class WorldItem(Base):
+    """Le monde (PR 2): one object of a learner's inventory, an object of backend/content/monde/objets.json (each a
+    word). One row per object (three apples are three rows). `source` says where it came from (`quest:<id>`,
+    `pick:<quest>/<step>`, `debug`); `room`, `x`, `y`, `rot` stay empty until the house (PR 3) places it. Private:
+    never shown to anyone else."""
+
+    __tablename__ = "world_items"
+    __table_args__ = (Index("ix_world_items_user_item", "user_id", "item_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    item_id: Mapped[str] = mapped_column(String(40))
+    source: Mapped[str] = mapped_column(String(80))
+    acquired_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    room: Mapped[str | None] = mapped_column(String(40), default=None)
+    x: Mapped[int | None] = mapped_column(Integer, default=None)
+    y: Mapped[int | None] = mapped_column(Integer, default=None)
+    rot: Mapped[int | None] = mapped_column(Integer, default=None)

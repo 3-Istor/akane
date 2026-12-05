@@ -1,0 +1,24 @@
+{
+  "id": "ma-quete",
+  "kind": "side",
+  "starter": false,
+  "title_jp": "…",
+  "title_fr": "Le titre",
+  "title_en": "The title",
+  "giver": "obaachan",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": ["ringo", "oishii"],
+  "new_words": [],
+  "steps": [
+    {
+      "id": "bonjour",
+      "type": "talk",
+      "npc": "obaachan",
+      "lines": [
+        {"who": "obaachan", "seg": [{"t": "りんご", "g": "pomme", "ge": "apple", "s": "ringo"}, {"t": "、"}, {"t": "おいしい", "g": "délicieux", "ge": "tasty", "s": "oishii"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Les pommes sont délicieuses.", "en": "The apples are tasty."}
+      ]
+    }
+  ],
+  "rewards": [{"flag": "ma-quete"}]
+}

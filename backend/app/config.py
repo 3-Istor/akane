@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     db_password: str = "postgres"
     # Comma-separated user ids who can read the usage dashboard; empty: nobody.
     admin_user_ids: str = ""
+    # Le monde: the dev server's --monde-debug (every quest open, POST /api/monde/debug/items). Never deployed.
+    monde_debug: bool = False
     oidc_issuer: str = "https://auth.3istor.com/realms/akane"
     # La boucle de nuit: the MCP tools the platform's agent gateway calls, mounted at /mcp on the API's
     # port (the public nginx forwards only /api/*). Their callers carry tokens of the platform realm.

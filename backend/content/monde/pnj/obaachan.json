@@ -1,0 +1,19 @@
+{
+  "id": "obaachan",
+  "name_jp": "おばあちゃん",
+  "name_fr": "Obaachan",
+  "name_en": "Grandma",
+  "art": "obaachan",
+  "register": "familier",
+  "voice": {"speaker": "四国めたん", "style": "ノーマル", "speed": 0.85, "pitch": -0.06, "intonation": 0.9},
+  "tics": ["あらあら", "よいしょ", "たくさん たべてね", "むかしは ね", "いい こ いい こ", "おいしい？"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "obaachan", "seg": [{"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "good morning (casual)"}, {"t": "！"}], "fr": "Bonjour !", "en": "Morning!"}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "obaachan", "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "！"}], "fr": "Bonjour !", "en": "Hello!"}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "obaachan", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "！"}], "fr": "Bonsoir !", "en": "Good evening!"}},
+    {"when": {}, "line": {"who": "obaachan", "seg": [{"t": "よいしょ", "g": "hop là (en soulevant)", "ge": "heave-ho (lifting)"}, {"t": "…"}], "fr": "Hop là...", "en": "Heave-ho..."}},
+    {"when": {}, "line": {"who": "obaachan", "seg": [{"t": "たくさん", "g": "beaucoup", "ge": "a lot", "s": "takusan"}, {"t": " "}, {"t": "たべてね", "g": "mange (de たべる), d'accord ?", "ge": "eat up (from たべる), OK?"}, {"t": "。"}], "fr": "Mange bien, hein.", "en": "Eat up, OK?"}},
+    {"when": {}, "line": {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, n'est-ce pas (doux)", "ge": "right? (soft)"}, {"t": "…"}], "fr": "Autrefois, tu sais...", "en": "Long ago, you know..."}},
+    {"when": {}, "line": {"who": "obaachan", "seg": [{"t": "りんご", "g": "pomme", "ge": "apple", "s": "ringo"}, {"t": "、"}, {"t": "おいしい", "g": "délicieux", "ge": "tasty", "s": "oishii"}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Les pommes sont délicieuses.", "en": "The apples are tasty."}}
+  ]
+}

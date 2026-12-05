@@ -1,0 +1,49 @@
+[
+ {
+  "id": "carrefour",
+  "arrows": [
+   {
+    "id": "eki",
+    "dir": "e",
+    "seg": [
+     {
+      "t": "えき",
+      "g": "gare",
+      "ge": "station",
+      "s": "eki"
+     }
+    ],
+    "fr": "la gare",
+    "en": "the station"
+   },
+   {
+    "id": "jinja",
+    "dir": "n",
+    "seg": [
+     {
+      "t": "じんじゃ",
+      "g": "sanctuaire",
+      "ge": "shrine",
+      "s": "jinja"
+     }
+    ],
+    "fr": "le sanctuaire",
+    "en": "the shrine"
+   },
+   {
+    "id": "ichiba",
+    "dir": "w",
+    "seg": [
+     {
+      "t": "いちば",
+      "g": "marché",
+      "ge": "market",
+      "s": "ichiba"
+     }
+    ],
+    "fr": "le marché",
+    "en": "the market"
+   }
+  ]
+ }
+]

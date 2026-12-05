@@ -1,0 +1,280 @@
+{
+  "id": "pilote-1-aisatsu",
+  "kind": "main",
+  "starter": true,
+  "title_jp": "あいさつ",
+  "title_fr": "Les salutations",
+  "title_en": "Greetings",
+  "giver": "kon",
+  "zone": "village",
+  "requires": {"quests_done": ["prologue"]},
+  "words": [
+    "ohayougozaimasu",
+    "konnichiwa",
+    "konbanwa",
+    "sayounara",
+    "ima",
+    "nanji",
+    "hito",
+    "genki",
+    "mou",
+    "sukunai",
+    "doko",
+    "ichiba",
+    "eki",
+    "jinja",
+    "anata",
+    "ie",
+    "kaku",
+    "iku",
+    "boku",
+    "minna",
+    "kaeru-rentrer",
+    "san",
+    "douzo",
+    "sugoi*"
+  ],
+  "new_words": ["monde-noren"],
+  "steps": [
+    {
+      "id": "kon",
+      "type": "talk",
+      "npc": "kon",
+      "lines": [
+        {"who": "kon", "seg": [{"t": "むら", "g": "village", "ge": "village"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "ひと", "g": "gens, personnes", "ge": "people", "s": "hito"}, {"t": "に", "g": "à, vers", "ge": "to"}, {"t": " "}, {"t": "あいさつ", "g": "salutation", "ge": "greeting"}, {"t": " "}, {"t": "しよう", "g": "faisons (de する)", "ge": "let's do (from する)"}, {"t": "！"}], "fr": "Allons saluer les gens du village !", "en": "Let's greet the village folk!"},
+        {"who": "kon", "seg": [{"t": "さいしょ", "g": "d'abord, le premier", "ge": "first"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ツルさん", "g": "Mme Tsuru (さん, poli)", "ge": "Ms Tsuru (さん, polite)"}, {"t": "。"}, {"t": " "}, {"t": "あそこ", "g": "là-bas", "ge": "over there"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "！"}], "fr": "D'abord, Tsuru. Elle est là-bas !", "en": "First, Tsuru. She's over there!"}
+      ]
+    },
+    {
+      "id": "tsuru",
+      "type": "choose",
+      "npc": "tsuru",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "ツルさん", "g": "Mme Tsuru (さん, poli)", "ge": "Ms Tsuru (さん, polite)"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "。"}, {"t": " "}, {"t": "あいさつ", "g": "salutation", "ge": "greeting"}, {"t": " "}, {"t": "して", "g": "fais (de する), dis", "ge": "do (from する), say"}, {"t": "！"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "なんじ", "g": "quelle heure", "ge": "what time", "s": "nanji"}, {"t": " "}, {"t": "かな", "g": "je me demande", "ge": "I wonder"}, {"t": "？"}], "fr": "C'est Tsuru. Salue-la ! Quelle heure est-il, au fait ?", "en": "It's Tsuru. Say hello! What time is it, by the way?"}
+      ],
+      "options": [
+        {
+          "id": "ohayou",
+          "seg": [{"t": "おはようございます", "g": "bonjour (le matin, poli)", "ge": "good morning (polite)", "s": "ohayougozaimasu"}, {"t": "。"}],
+          "fr": "Bonjour (le matin).",
+          "en": "Good morning.",
+          "ok_if": {"daypart_in": ["matin"]},
+          "reply": [
+            {"who": "tsuru", "seg": [{"t": "おはようございます", "g": "bonjour (le matin, poli)", "ge": "good morning (polite)", "s": "ohayougozaimasu"}, {"t": "。"}], "fr": "Bonjour.", "en": "Good morning."},
+            {"who": "tsuru", "seg": [{"t": "ごていねいに", "g": "vous êtes bien poli·e (merci)", "ge": "how polite of you (thanks)"}, {"t": "。"}], "fr": "Que de politesse.", "en": "How polite of you."}
+          ],
+          "reply_ko": [
+            {"who": "tsuru", "seg": [{"t": "ふふ", "g": "(petit rire)", "ge": "(soft laugh)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがいます", "g": "ce n'est pas ça (poli, de ちがう)", "ge": "that's not it (polite, from ちがう)"}, {"t": "よ", "g": "(je vous le signale, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Hi hi. Ce n'est pas le moment pour ça.", "en": "Heh. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "konnichiwa",
+          "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "。"}],
+          "fr": "Bonjour (la journée).",
+          "en": "Hello.",
+          "ok_if": {"daypart_in": ["jour"]},
+          "reply": [
+            {"who": "tsuru", "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "。"}], "fr": "Bonjour.", "en": "Hello."},
+            {"who": "tsuru", "seg": [{"t": "ごていねいに", "g": "vous êtes bien poli·e (merci)", "ge": "how polite of you (thanks)"}, {"t": "。"}], "fr": "Que de politesse.", "en": "How polite of you."}
+          ],
+          "reply_ko": [
+            {"who": "tsuru", "seg": [{"t": "ふふ", "g": "(petit rire)", "ge": "(soft laugh)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがいます", "g": "ce n'est pas ça (poli, de ちがう)", "ge": "that's not it (polite, from ちがう)"}, {"t": "よ", "g": "(je vous le signale, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Hi hi. Ce n'est pas le moment pour ça.", "en": "Heh. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "konbanwa",
+          "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}],
+          "fr": "Bonsoir.",
+          "en": "Good evening.",
+          "ok_if": {"daypart_in": ["soir", "nuit"]},
+          "reply": [
+            {"who": "tsuru", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}], "fr": "Bonsoir.", "en": "Good evening."},
+            {"who": "tsuru", "seg": [{"t": "ごていねいに", "g": "vous êtes bien poli·e (merci)", "ge": "how polite of you (thanks)"}, {"t": "。"}], "fr": "Que de politesse.", "en": "How polite of you."}
+          ],
+          "reply_ko": [
+            {"who": "tsuru", "seg": [{"t": "ふふ", "g": "(petit rire)", "ge": "(soft laugh)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがいます", "g": "ce n'est pas ça (poli, de ちがう)", "ge": "that's not it (polite, from ちがう)"}, {"t": "よ", "g": "(je vous le signale, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Hi hi. Ce n'est pas le moment pour ça.", "en": "Heh. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "sayounara",
+          "seg": [{"t": "さようなら", "g": "au revoir", "ge": "goodbye", "s": "sayounara"}, {"t": "。"}],
+          "fr": "Au revoir.",
+          "en": "Goodbye.",
+          "ok": false,
+          "reply": [
+            {"who": "tsuru", "seg": [{"t": "あら", "g": "oh (surprise douce)", "ge": "oh (mild surprise)"}, {"t": "。"}, {"t": " "}, {"t": "もう", "g": "déjà", "ge": "already", "s": "mou"}, {"t": " "}, {"t": "さようなら", "g": "au revoir", "ge": "goodbye", "s": "sayounara"}, {"t": " "}, {"t": "ですか", "g": "est-ce que (question polie)", "ge": "(polite question)"}, {"t": "？"}], "fr": "Oh. Déjà au revoir ?", "en": "Oh. Goodbye already?"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panneau",
+      "type": "read",
+      "npc": "kon",
+      "prop": "fleches",
+      "sign": "carrefour",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "つぎ", "g": "ensuite, le suivant", "ge": "next"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "おばあちゃん", "g": "Obaachan, mamie", "ge": "Obaachan, granny"}, {"t": "。"}, {"t": " "}, {"t": "いちば", "g": "marché", "ge": "market", "s": "ichiba"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "どこ", "g": "où", "ge": "where", "s": "doko"}, {"t": "？"}], "fr": "Ensuite, Obaachan. Le marché, c'est où ?", "en": "Next, Obaachan. Where's the market?"}
+      ],
+      "answers": [
+        {
+          "id": "ichiba",
+          "ok": true,
+          "reply": [
+            {"who": "kon", "seg": [{"t": "こっち", "g": "par ici", "ge": "this way"}, {"t": " "}, {"t": "だね", "g": "c'est ça, hein (familier)", "ge": "that's it, right (casual)"}, {"t": "！"}, {"t": " "}, {"t": "いこう", "g": "allons-y (de いく)", "ge": "let's go (from いく)", "s": "iku"}, {"t": "！"}], "fr": "C'est par là ! Allons-y !", "en": "It's this way! Let's go!"}
+          ]
+        },
+        {
+          "id": "eki",
+          "reply": [
+            {"who": "kon", "seg": [{"t": "そっち", "g": "par là (près de toi)", "ge": "that way"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "えき", "g": "gare", "ge": "station", "s": "eki"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "。"}], "fr": "Par là, c'est la gare.", "en": "That way is the station."}
+          ]
+        },
+        {
+          "id": "jinja",
+          "reply": [
+            {"who": "kon", "seg": [{"t": "そっち", "g": "par là (près de toi)", "ge": "that way"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "じんじゃ", "g": "sanctuaire", "ge": "shrine", "s": "jinja"}, {"t": "。"}, {"t": " "}, {"t": "ぼく", "g": "moi (un garçon qui parle)", "ge": "I, me (a boy speaking)", "s": "boku"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "いえ", "g": "maison", "ge": "home", "s": "ie"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "。"}], "fr": "Par là, c'est le sanctuaire. Ma maison !", "en": "That way is the shrine. My home!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obaachan",
+      "type": "choose",
+      "npc": "obaachan",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "おばあちゃん", "g": "Obaachan, mamie", "ge": "Obaachan, granny"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "。"}, {"t": " "}, {"t": "あいさつ", "g": "salutation", "ge": "greeting"}, {"t": " "}, {"t": "して", "g": "fais (de する), dis", "ge": "do (from する), say"}, {"t": "！"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "なんじ", "g": "quelle heure", "ge": "what time", "s": "nanji"}, {"t": " "}, {"t": "かな", "g": "je me demande", "ge": "I wonder"}, {"t": "？"}], "fr": "C'est Obaachan. Salue-la ! Quelle heure est-il, au fait ?", "en": "It's Obaachan. Say hello! What time is it, by the way?"}
+      ],
+      "options": [
+        {
+          "id": "ohayou",
+          "seg": [{"t": "おはようございます", "g": "bonjour (le matin, poli)", "ge": "good morning (polite)", "s": "ohayougozaimasu"}, {"t": "。"}],
+          "fr": "Bonjour (le matin).",
+          "en": "Good morning.",
+          "ok_if": {"daypart_in": ["matin"]},
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "morning (casual)"}, {"t": "！"}], "fr": "Bonjour !", "en": "Morning!"},
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "、"}, {"t": "げんき", "g": "plein d'entrain", "ge": "lively", "s": "genki"}, {"t": "な", "g": "(relie un adjectif en な au nom)", "ge": "(links a な adjective to a noun)"}, {"t": " "}, {"t": "こ", "g": "enfant", "ge": "child"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "！"}], "fr": "Oh là là, quel enfant plein d'entrain !", "en": "My, what a lively one!"}
+          ],
+          "reply_ko": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Oh là là. Ce n'est pas le moment pour ça.", "en": "Oh my. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "konnichiwa",
+          "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "。"}],
+          "fr": "Bonjour (la journée).",
+          "en": "Hello.",
+          "ok_if": {"daypart_in": ["jour"]},
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "！"}], "fr": "Bonjour !", "en": "Hello!"},
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "、"}, {"t": "げんき", "g": "plein d'entrain", "ge": "lively", "s": "genki"}, {"t": "な", "g": "(relie un adjectif en な au nom)", "ge": "(links a な adjective to a noun)"}, {"t": " "}, {"t": "こ", "g": "enfant", "ge": "child"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "！"}], "fr": "Oh là là, quel enfant plein d'entrain !", "en": "My, what a lively one!"}
+          ],
+          "reply_ko": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Oh là là. Ce n'est pas le moment pour ça.", "en": "Oh my. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "konbanwa",
+          "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}],
+          "fr": "Bonsoir.",
+          "en": "Good evening.",
+          "ok_if": {"daypart_in": ["soir", "nuit"]},
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "！"}], "fr": "Bonsoir !", "en": "Good evening!"},
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "、"}, {"t": "げんき", "g": "plein d'entrain", "ge": "lively", "s": "genki"}, {"t": "な", "g": "(relie un adjectif en な au nom)", "ge": "(links a な adjective to a noun)"}, {"t": " "}, {"t": "こ", "g": "enfant", "ge": "child"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "！"}], "fr": "Oh là là, quel enfant plein d'entrain !", "en": "My, what a lively one!"}
+          ],
+          "reply_ko": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "。"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Oh là là. Ce n'est pas le moment pour ça.", "en": "Oh my. That's not for this time of day."}
+          ]
+        },
+        {
+          "id": "sayounara",
+          "seg": [{"t": "さようなら", "g": "au revoir", "ge": "goodbye", "s": "sayounara"}, {"t": "。"}],
+          "fr": "Au revoir.",
+          "en": "Goodbye.",
+          "ok": false,
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "、"}, {"t": "もう", "g": "déjà", "ge": "already", "s": "mou"}, {"t": " "}, {"t": "かえる", "g": "tu rentres (かえる, rentrer)", "ge": "you're going home (かえる, to go home)", "s": "kaeru-rentrer"}, {"t": "の", "g": "(question douce)", "ge": "(soft question)"}, {"t": "？"}], "fr": "Oh là là, tu rentres déjà ?", "en": "Oh my, going home already?"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gensan",
+      "type": "choose",
+      "npc": "gensan",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "げんさん", "g": "Gen-san (さん, poli)", "ge": "Gen-san (さん, polite)"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "。"}, {"t": " "}, {"t": "あいさつ", "g": "salutation", "ge": "greeting"}, {"t": " "}, {"t": "して", "g": "fais (de する), dis", "ge": "do (from する), say"}, {"t": "！"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "なんじ", "g": "quelle heure", "ge": "what time", "s": "nanji"}, {"t": " "}, {"t": "かな", "g": "je me demande", "ge": "I wonder"}, {"t": "？"}], "fr": "C'est Gen-san. Salue-le ! Quelle heure est-il, au fait ?", "en": "It's Gen-san. Say hello! What time is it, by the way?"}
+      ],
+      "options": [
+        {
+          "id": "ohayou",
+          "seg": [{"t": "おはようございます", "g": "bonjour (le matin, poli)", "ge": "good morning (polite)", "s": "ohayougozaimasu"}, {"t": "。"}],
+          "fr": "Bonjour (le matin).",
+          "en": "Good morning.",
+          "ok_if": {"daypart_in": ["matin"]},
+          "reply": [
+            {"who": "gensan", "seg": [{"t": "うむ", "g": "hm (oui, d'accord)", "ge": "hm (yes, all right)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."},
+            {"who": "kon", "seg": [{"t": "げんさん", "g": "Gen-san", "ge": "Gen-san"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ことば", "g": "mots, paroles", "ge": "words"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "すくない", "g": "peu nombreux", "ge": "few", "s": "sukunai"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Gen-san ne parle pas beaucoup, hein.", "en": "Gen-san doesn't say much, does he."}
+          ],
+          "reply_ko": [
+            {"who": "gensan", "seg": [{"t": "ふむ", "g": "hmm (il réfléchit)", "ge": "hmm (thinking)"}, {"t": "…"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": "。"}], "fr": "Hmm... Ce n'est pas le moment.", "en": "Hmm... Not at this hour."}
+          ]
+        },
+        {
+          "id": "konnichiwa",
+          "seg": [{"t": "こんにちは", "g": "bonjour (la journée)", "ge": "hello (daytime)", "s": "konnichiwa"}, {"t": "。"}],
+          "fr": "Bonjour (la journée).",
+          "en": "Hello.",
+          "ok_if": {"daypart_in": ["jour"]},
+          "reply": [
+            {"who": "gensan", "seg": [{"t": "うむ", "g": "hm (oui, d'accord)", "ge": "hm (yes, all right)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."},
+            {"who": "kon", "seg": [{"t": "げんさん", "g": "Gen-san", "ge": "Gen-san"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ことば", "g": "mots, paroles", "ge": "words"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "すくない", "g": "peu nombreux", "ge": "few", "s": "sukunai"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Gen-san ne parle pas beaucoup, hein.", "en": "Gen-san doesn't say much, does he."}
+          ],
+          "reply_ko": [
+            {"who": "gensan", "seg": [{"t": "ふむ", "g": "hmm (il réfléchit)", "ge": "hmm (thinking)"}, {"t": "…"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": "。"}], "fr": "Hmm... Ce n'est pas le moment.", "en": "Hmm... Not at this hour."}
+          ]
+        },
+        {
+          "id": "konbanwa",
+          "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}],
+          "fr": "Bonsoir.",
+          "en": "Good evening.",
+          "ok_if": {"daypart_in": ["soir", "nuit"]},
+          "reply": [
+            {"who": "gensan", "seg": [{"t": "うむ", "g": "hm (oui, d'accord)", "ge": "hm (yes, all right)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."},
+            {"who": "kon", "seg": [{"t": "げんさん", "g": "Gen-san", "ge": "Gen-san"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ことば", "g": "mots, paroles", "ge": "words"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "すくない", "g": "peu nombreux", "ge": "few", "s": "sukunai"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Gen-san ne parle pas beaucoup, hein.", "en": "Gen-san doesn't say much, does he."}
+          ],
+          "reply_ko": [
+            {"who": "gensan", "seg": [{"t": "ふむ", "g": "hmm (il réfléchit)", "ge": "hmm (thinking)"}, {"t": "…"}, {"t": " "}, {"t": "いま", "g": "maintenant", "ge": "now", "s": "ima"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": "。"}], "fr": "Hmm... Ce n'est pas le moment.", "en": "Hmm... Not at this hour."}
+          ]
+        },
+        {
+          "id": "sayounara",
+          "seg": [{"t": "さようなら", "g": "au revoir", "ge": "goodbye", "s": "sayounara"}, {"t": "。"}],
+          "fr": "Au revoir.",
+          "en": "Goodbye.",
+          "ok": false,
+          "reply": [
+            {"who": "gensan", "seg": [{"t": "ふむ", "g": "hmm (il réfléchit)", "ge": "hmm (thinking)"}, {"t": "？"}], "fr": "Hmm ?", "en": "Hmm?"},
+            {"who": "kon", "seg": [{"t": "さようなら", "g": "au revoir", "ge": "goodbye", "s": "sayounara"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "！"}], "fr": "Pas « au revoir » !", "en": "Not \"goodbye\"!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "type": "talk",
+      "npc": "tsuru",
+      "lines": [
+        {"who": "kon", "seg": [{"t": "みんな", "g": "tout le monde", "ge": "everyone", "s": "minna"}, {"t": "に", "g": "à, vers", "ge": "to"}, {"t": " "}, {"t": "あいさつ", "g": "salutation", "ge": "greeting"}, {"t": " "}, {"t": "した", "g": "(on) a fait (de する)", "ge": "did (from する)"}, {"t": "！"}, {"t": " "}, {"t": "すごい", "g": "génial, super", "ge": "amazing"}, {"t": " "}, {"t": "すごい", "g": "génial, super", "ge": "amazing"}, {"t": "！"}], "fr": "On a salué tout le monde ! Génial, génial !", "en": "We greeted everyone! Amazing, amazing!"},
+        {"who": "tsuru", "seg": [{"t": "{name}"}, {"t": "さん", "g": "M., Mme (poli)", "ge": "Mr, Ms (polite)", "s": "san"}, {"t": "。"}, {"t": " "}, {"t": "ようこそ", "g": "bienvenue", "ge": "welcome"}, {"t": "。"}], "fr": "{name}, bienvenue.", "en": "{name}, welcome."},
+        {"who": "tsuru", "seg": [{"t": "あなた", "g": "toi, vous", "ge": "you", "s": "anata"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "いえ", "g": "maison", "ge": "house", "s": "ie"}, {"t": "に", "g": "à, vers", "ge": "to"}, {"t": " "}, {"t": "なまえ", "g": "nom", "ge": "name"}, {"t": "を", "g": "particule de l'objet", "ge": "object particle"}, {"t": " "}, {"t": "かきました", "g": "j'ai écrit (de かく, écrire)", "ge": "I wrote (from かく, to write)", "s": "kaku"}, {"t": "。"}], "fr": "J'ai écrit ton nom sur ta maison.", "en": "I wrote your name on your house."},
+        {"who": "tsuru", "seg": [{"t": "カタカナ", "g": "katakana (l'écriture des noms étrangers)", "ge": "katakana (the script for foreign names)"}, {"t": "で", "g": "avec, en", "ge": "in, with"}, {"t": " "}, {"t": "ていねいに", "g": "avec soin", "ge": "carefully"}, {"t": "。"}], "fr": "En katakana, avec soin.", "en": "In katakana, carefully."},
+        {"who": "tsuru", "seg": [{"t": "これ", "g": "ceci", "ge": "this"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "のれん", "g": "noren, rideau de porte (mot nouveau)", "ge": "noren, door curtain (new word)", "s": "monde-noren"}, {"t": " "}, {"t": "です", "g": "c'est, je suis (poli)", "ge": "it is, I am (polite)"}, {"t": "。"}, {"t": " "}, {"t": "どうぞ", "g": "tenez, je vous en prie", "ge": "here you are", "s": "douzo"}, {"t": "。"}], "fr": "Voici un noren. Tenez.", "en": "This is a noren. Here you are."}
+      ]
+    }
+  ],
+  "rewards": [{"item": "noren"}, {"flag": "nom-ecrit"}]
+}

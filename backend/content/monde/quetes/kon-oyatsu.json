@@ -1,0 +1,112 @@
+{
+  "id": "kon-oyatsu",
+  "kind": "side",
+  "starter": false,
+  "title_jp": "コンの おやつ",
+  "title_fr": "Le goûter de Kon",
+  "title_en": "Kon's snack",
+  "giver": "kon",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": [
+    "onaka",
+    "ichiba",
+    "iku",
+    "sakana",
+    "ringo",
+    "yasai",
+    "hitotsu",
+    "kudasai*",
+    "onegaishimasu",
+    "suki",
+    "boku",
+    "hai",
+    "oishii",
+    "itadakimasu",
+    "mou",
+    "douzo",
+    "dore"
+  ],
+  "steps": [
+    {
+      "id": "faim",
+      "type": "talk",
+      "npc": "kon",
+      "lines": [
+        {"who": "kon", "seg": [{"t": "おなか", "g": "ventre", "ge": "tummy", "s": "onaka"}, {"t": " "}, {"t": "すいた", "g": "(j')ai faim : le ventre est vide (de すく)", "ge": "(I'm) hungry: the tummy is empty (from すく)"}, {"t": "…"}], "fr": "J'ai faim...", "en": "I'm hungry...", "pose": "triste"},
+        {"who": "kon", "seg": [{"t": "いちば", "g": "marché", "ge": "market", "s": "ichiba"}, {"t": "へ", "g": "vers (lire « e »)", "ge": "toward (read \"e\")"}, {"t": " "}, {"t": "いこう", "g": "allons-y (de いく)", "ge": "let's go (from いく)", "s": "iku"}, {"t": "！"}], "fr": "Allons au marché !", "en": "Let's go to the market!"}
+      ]
+    },
+    {
+      "id": "marche",
+      "type": "go",
+      "zone": "village",
+      "place": "ichiba",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "いちば", "g": "marché", "ge": "market", "s": "ichiba"}, {"t": "へ", "g": "vers (lire « e »)", "ge": "toward (read \"e\")"}, {"t": "！"}], "fr": "Au marché !", "en": "To the market!"}
+      ],
+      "after": [
+        {"who": "kon", "seg": [{"t": "しっ", "g": "chut !", "ge": "shh!"}, {"t": "！"}, {"t": " "}, {"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)", "s": "monde-suzu"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "こえ", "g": "voix", "ge": "voice"}, {"t": "！"}], "fr": "Chut ! La voix de Suzu !", "en": "Shh! Suzu's voice!"}
+      ]
+    },
+    {
+      "id": "ecouter",
+      "type": "listen",
+      "npc": "obaachan",
+      "word": "sakana",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)", "s": "monde-suzu"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "いってる", "g": "dit (de いう, dire)", "ge": "is saying (from いう, to say)"}, {"t": "。"}, {"t": " "}, {"t": "どれ", "g": "lequel", "ge": "which one", "s": "dore"}, {"t": "？"}], "fr": "Suzu dit un mot. Lequel ?", "en": "Suzu is saying something. Which one?"}
+      ],
+      "board": [{"obj": "ringo-aka", "n": 1}, {"obj": "sakana", "n": 1}, {"obj": "yasai", "n": 1}],
+      "want": {"obj": "sakana", "count": 1},
+      "wrong": {
+        "obj": [
+          {"who": "kon", "seg": [{"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}, {"t": " "}, {"t": "もう", "g": "encore", "ge": "once", "s": "mou"}, {"t": " "}, {"t": "いっかい", "g": "une fois (de plus)", "ge": "more time"}, {"t": "！"}], "fr": "Pas ça. Encore une fois !", "en": "Not that. Once more!"}
+        ]
+      },
+      "after": [
+        {"who": "kon", "seg": [{"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": "！"}, {"t": " "}, {"t": "ぼく", "g": "moi", "ge": "me", "s": "boku"}, {"t": "、"}, {"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": "が", "g": "particule du sujet", "ge": "subject particle"}, {"t": " "}, {"t": "すき", "g": "aimé (X が すき : aimer X)", "ge": "liked (X が すき: to like X)", "s": "suki"}, {"t": "！"}], "fr": "Du poisson ! J'adore le poisson !", "en": "Fish! I love fish!", "pose": "joie"}
+      ]
+    },
+    {
+      "id": "commander",
+      "type": "build",
+      "npc": "obaachan",
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": " "}, {"t": "ひとつ", "g": "un (objet)", "ge": "one (thing)", "s": "hitotsu"}, {"t": "！"}, {"t": " "}, {"t": "おばあちゃん", "g": "Obaachan, mamie", "ge": "Obaachan, granny"}, {"t": "に", "g": "à, vers", "ge": "to"}, {"t": " "}, {"t": "いって", "g": "dis (de いう)", "ge": "say (from いう)"}, {"t": "！"}], "fr": "Un poisson ! Demande à Obaachan !", "en": "One fish! Ask Obaachan!"}
+      ],
+      "build": [
+        [{"t": "さかな", "alt": ["魚"]}, {"t": "を"}, {"t": "ひとつ", "alt": ["一つ"]}, {"t": "ください"}, {"t": "。"}],
+        [{"t": "さかな", "alt": ["魚"]}, {"t": "を"}, {"t": "ひとつ", "alt": ["一つ"]}, {"t": "おねがいします", "alt": ["お願いします"]}, {"t": "。"}]
+      ],
+      "distractors": ["みっつ", "りんご"],
+      "wrong": [
+        {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "？"}, {"t": " "}, {"t": "もう", "g": "encore", "ge": "once", "s": "mou"}, {"t": " "}, {"t": "いっかい", "g": "une fois (de plus)", "ge": "more time"}, {"t": "。"}], "fr": "Oh là là ? Encore une fois.", "en": "Oh my? Once more."}
+      ],
+      "after": [
+        {"who": "obaachan", "seg": [{"t": "はい", "g": "voilà", "ge": "here", "s": "hai"}, {"t": "、"}, {"t": "どうぞ", "g": "tiens, je t'en prie", "ge": "here you are", "s": "douzo"}, {"t": "。"}], "fr": "Voilà, tiens.", "en": "Here you are."}
+      ],
+      "gives": [{"item": "sakana"}]
+    },
+    {
+      "id": "donner",
+      "type": "give",
+      "npc": "kon",
+      "obj": "sakana",
+      "count": 1,
+      "prompt": [
+        {"who": "kon", "seg": [{"t": "ちょうだい", "g": "donne-moi (familier)", "ge": "give it to me (casual)"}, {"t": "！"}], "fr": "Donne !", "en": "Give it here!"}
+      ],
+      "wrong": {
+        "obj": [
+          {"who": "kon", "seg": [{"t": "それ", "g": "ça (près de toi)", "ge": "that"}, {"t": "じゃ ない", "g": "ce n'est pas (négation simple)", "ge": "isn't (plain negative)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Pas ça.", "en": "Not that."}
+        ]
+      },
+      "after": [
+        {"who": "kon", "seg": [{"t": "いただきます", "g": "merci pour ce repas (avant de manger)", "ge": "thank you for the food (before eating)", "s": "itadakimasu"}, {"t": "！"}], "fr": "Bon appétit à moi !", "en": "Let's eat!", "pose": "joie"},
+        {"who": "kon", "seg": [{"t": "…"}, {"t": "おいしい", "g": "délicieux", "ge": "tasty", "s": "oishii"}, {"t": "！"}, {"t": " "}, {"t": "ありがとう", "g": "merci (familier)", "ge": "thanks (casual)"}, {"t": "！"}], "fr": "... C'est bon ! Merci !", "en": "... Tasty! Thanks!", "pose": "joie"}
+      ]
+    }
+  ],
+  "rewards": [{"flag": "kon-oyatsu"}]
+}

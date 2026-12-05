@@ -1,15 +1,18 @@
 {
   "id": "kon",
-  "name_jp": "コン", "name_fr": "Kon", "name_en": "Kon",
+  "name_jp": "コン",
+  "name_fr": "Kon",
+  "name_en": "Kon",
   "art": "kon",
   "register": "familier",
+  "voice": {"speaker": "ずんだもん", "style": "ノーマル", "speed": 1.0, "pitch": 0.03},
   "tics": ["コン！", "だいじょうぶ！", "いっしょに いこう", "もう いっかい！", "すごい すごい！", "あれ？"],
   "idle": [
     {"when": {"daypart_in": ["matin"]}, "line": {"who": "kon", "seg": [{"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "good morning (between friends)"}, {"t": "！"}], "fr": "Bonjour !", "en": "Good morning!"}},
     {"when": {"daypart_in": ["jour"]}, "line": {"who": "kon", "seg": [{"t": "こんにちは", "s": "konnichiwa", "g": "bonjour (la journée)", "ge": "hello (in the daytime)"}, {"t": "！"}], "fr": "Bonjour !", "en": "Hello!"}},
     {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "kon", "seg": [{"t": "こんばんは", "s": "konbanwa", "g": "bonsoir", "ge": "good evening"}, {"t": "！"}], "fr": "Bonsoir !", "en": "Good evening!"}},
     {"when": {}, "line": {"who": "kon", "seg": [{"t": "コン", "g": "le cri de Kon", "ge": "Kon's call"}, {"t": "！"}], "fr": "Kon !", "en": "Kon!"}},
-    {"when": {}, "line": {"who": "kon", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)"}, {"t": "…"}], "fr": "Suzu...", "en": "Suzu..."}},
+    {"when": {}, "line": {"who": "kon", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)", "s": "monde-suzu"}, {"t": "…"}], "fr": "Suzu...", "en": "Suzu..."}},
     {"when": {}, "line": {"who": "kon", "seg": [{"t": "いっしょに", "s": "isshoni", "g": "ensemble", "ge": "together"}, {"t": " "}, {"t": "いこう", "g": "allons-y", "ge": "let's go"}, {"t": "！"}], "fr": "Allons-y ensemble !", "en": "Let's go together!"}},
     {"when": {}, "line": {"who": "kon", "seg": [{"t": "また", "s": "mata", "g": "de nouveau", "ge": "again"}, {"t": " "}, {"t": "あした", "s": "ashita", "g": "demain", "ge": "tomorrow"}, {"t": "！"}], "fr": "À demain !", "en": "See you tomorrow!"}}
   ]

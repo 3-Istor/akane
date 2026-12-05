@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.monde import PositionIn, PositionOut, StepIn, StepOut
+from app.schemas.monde import DebugItemIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn
 from app.security import current_user
 from app.services import monde as service
 from app.services.clock import get_now
@@ -24,7 +24,7 @@ def _http(error: Exception) -> HTTPException:
     if isinstance(error, service.NotFound):
         return HTTPException(status_code=404, detail="Unknown quest or step")
     if isinstance(error, service.NotYet):
-        return HTTPException(status_code=409, detail="An earlier step comes first")
+        return HTTPException(status_code=409, detail=str(error) or "An earlier step comes first")
     if isinstance(error, service.TooSoon):
         return HTTPException(status_code=429, detail="Positions are saved at most once a second")
     if isinstance(error, service.Invalid):
@@ -36,9 +36,10 @@ ERRORS = (service.SwitchedOff, service.Locked, service.NotFound, service.NotYet,
 
 
 @router.get("")
-def get_state(user: User = Depends(current_user), db: Session = Depends(get_db), now: datetime = Depends(get_now)):
+def get_state(user: User = Depends(current_user), db: Session = Depends(get_db), now: datetime = Depends(get_now),
+              lang: str = Depends(get_lang)):
     try:
-        return service.state(db, user, now)
+        return service.state(db, user, now, lang)
     except ERRORS as e:
         raise _http(e)
 
@@ -66,5 +67,23 @@ def post_step(quest_id: str, step_id: str, body: StepIn, user: User = Depends(cu
               db: Session = Depends(get_db), now: datetime = Depends(get_now), lang: str = Depends(get_lang)):
     try:
         return service.answer_step(db, user, now, quest_id, step_id, body.answer, lang)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.post("/words")
+def post_words(body: WordsIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+               now: datetime = Depends(get_now)):
+    try:
+        return service.add_words(db, user, body.slugs, now)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.post("/debug/items")
+def post_debug_item(body: DebugItemIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+                    now: datetime = Depends(get_now)):
+    try:
+        return service.debug_give(db, user, now, body.item)
     except ERRORS as e:
         raise _http(e)

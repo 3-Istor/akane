@@ -1,0 +1,16 @@
+{
+  "id": "rai",
+  "name_jp": "ライ",
+  "name_fr": "Rai",
+  "name_en": "Rai",
+  "art": "rai",
+  "register": "familier",
+  "voice": {"speaker": "白上虎太郎", "style": "ふつう", "speed": 1.1, "pitch": 0.0},
+  "tics": ["おまたせ！", "いただきます！"],
+  "idle": [
+    {"when": {}, "line": {"who": "rai", "seg": [{"t": "おまたせ", "g": "désolé pour l'attente (familier)", "ge": "sorry to keep you waiting (casual)"}, {"t": "！"}], "fr": "Désolé pour l'attente !", "en": "Sorry to keep you waiting!"}},
+    {"when": {}, "line": {"who": "rai", "seg": [{"t": "べんとう", "g": "bentō, panier-repas", "ge": "bento, lunch box", "s": "bentou"}, {"t": "、"}, {"t": "いる", "g": "tu en veux ? (familier)", "ge": "want one? (casual)"}, {"t": "？"}], "fr": "Un bentō, ça te dit ?", "en": "Want a bento?"}},
+    {"when": {}, "line": {"who": "rai", "seg": [{"t": "いそがしい", "g": "occupé, débordé", "ge": "busy"}, {"t": "、"}, {"t": "いそがしい", "g": "occupé, débordé", "ge": "busy"}, {"t": "！"}], "fr": "Débordé, débordé !", "en": "Busy, busy!"}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "rai", "seg": [{"t": "ひる", "g": "midi", "ge": "noon", "s": "hiru"}, {"t": "ごはん", "g": "repas", "ge": "meal", "s": "gohan"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier)", "ge": "it's (casual)"}, {"t": "！"}], "fr": "C'est l'heure du déjeuner !", "en": "Lunch time!"}}
+  ]
+}
