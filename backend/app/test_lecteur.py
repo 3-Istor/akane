@@ -1,4 +1,6 @@
 """Le lecteur: words known by ear at the end of a story (a reading card only), and each sentence's translation."""
+
+import pytest
 from datetime import timedelta
 
 from app.models import Card, EarWord, Item, Story, StoryRead
@@ -172,6 +174,8 @@ def test_sentences_are_cut_as_the_audio_files():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[2]
+    if not (root / "tools" / "voice" / "akane_voice.py").exists():
+        pytest.skip("tools/voice absent (the CI backend job only gets backend/); make check runs it")
     sys.path.insert(0, str(root / "tools" / "voice"))
     try:
         import akane_voice
