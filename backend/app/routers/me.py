@@ -5,24 +5,13 @@ from app.database import get_db
 from app.models import User
 from app.schemas.learning import MeOut, SettingsIn
 from app.security import current_user
-from app.services import events
+from app.services import users
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
 
 def _me(user: User) -> MeOut:
-    return MeOut(
-        display_name=user.display_name,
-        new_per_day=user.new_per_day,
-        reading_per_day=user.reading_per_day,
-        placement_done=user.placement_done,
-        language=user.language,
-        is_admin=events.is_admin(user),
-        ai_plan=bool(user.ai_plan),
-        flags=events.flags_of(user),
-        sound_effects=user.sound_effects is not False,
-        session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
-    )
+    return users.me_out(user)
 
 
 @router.get("", response_model=MeOut)

@@ -206,3 +206,76 @@ def test_bilan_cache_follows_new_reviews(client, as_user, db):
     db.commit()
     assert client.get("/api/bilan").json()["overview"]["cards"] == 2
     assert bilan._cache  # something was kept
+
+
+# ---------------------------------------------------------------- GET /api/home
+
+
+def test_home_gathers_what_home_shows_in_one_answer(client, as_user, db):
+    u = setup_user(client, as_user, db, n_items=5, new_per_day=2)
+    w1 = db.query(Item).order_by(Item.freq_rank).first()
+    due_card(db, u, w1, stability=30.0, last_days=40, verified=True)
+    db.commit()
+
+    r = client.get("/api/home")
+
+    assert r.status_code == 200
+    assert r.headers["cache-control"] == "no-store"
+    body = r.json()
+    assert body["v"] == 1 and body["day"] == "2026-12-02"
+    assert body["me"] == client.get("/api/me").json()
+    assert body["profile"]["character"] and body["profile"]["bandana_hex"].startswith("#")
+    stats = client.get("/api/stats").json()
+    assert body["retained"] == {"words": stats["solid_meaning"], "readings": stats["solid_reading"],
+                                "words_on_way": stats["meaning_learning"]}
+    assert body["week"]["days"] == stats["week"]["days"]
+    # The session as the Session screen gets it: same cards, created once.
+    assert body["session"] == {"reviews": 1, "readings": 0, "fresh": 2, "story": None, "completed_today": False}
+    start = client.post("/api/session/start").json()
+    assert len(start["due"]) == 3 and start["new"] == []  # the two new words were introduced by Home, now due
+    assert db.query(Card).filter_by(user_id=u.id).count() == 3
+    # Before the session is done: no vigil, no "Et maintenant ?"; nobody chose a night plan.
+    assert body["vigil"] is None and body["next"] is None and body["night"] is None
+
+
+def test_home_waits_for_the_placement_test_unless_put_off(client, as_user, db):
+    u = setup_user(client, as_user, db, n_items=3, new_per_day=2)
+    u.placement_done = False
+    db.commit()
+
+    assert client.get("/api/home").json()["session"] is None
+    assert db.query(Card).filter_by(user_id=u.id).count() == 0
+
+    body = client.get("/api/home?placement_later=true").json()
+    assert body["session"]["fresh"] == 2
+
+
+def test_home_after_the_session_carries_the_vigil_and_next_steps(client, as_user, db):
+    from app.main import app
+    from app.services.clock import get_now
+
+    setup_user(client, as_user, db, n_items=3)
+    evening = NOW.replace(hour=19)  # 20:00 in Paris
+    app.dependency_overrides[get_now] = lambda: evening
+    client.post("/api/session/complete")
+
+    body = client.get("/api/home?dojo_audio=true").json()
+
+    assert body["session"]["completed_today"] is True
+    assert body["vigil"] == client.get("/api/vigil").json()
+    assert body["next"] == client.get("/api/suggestions?dojo_audio=true").json()["items"]
+
+
+def test_home_night_plan_and_scene_follow_their_switches(client, as_user, db):
+    u = setup_user(client, as_user, db)
+    u.ai_plan = True
+    db.commit()
+    body = client.get("/api/home").json()
+    assert body["night"] == client.get("/api/night-plan").json()
+
+    client.patch("/api/me/settings", json={"flags": {"speaking": False}})
+    assert client.get("/api/home").json()["scene"] is None
+
+
+def test_home_needs_a_user(client):
+    assert client.get("/api/home").status_code == 401

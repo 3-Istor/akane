@@ -3,6 +3,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import User
+from app.schemas.learning import MeOut
+from app.services import events
 
 
 def get_or_create_user(db: Session, sub: str, display_name: str) -> User:
@@ -60,3 +62,19 @@ def delete_user(db: Session, user_id: int) -> bool:
         db.rollback()
         raise
     return True
+
+
+def me_out(user: User) -> MeOut:
+    """GET /api/me, and the `me` of GET /api/home."""
+    return MeOut(
+        display_name=user.display_name,
+        new_per_day=user.new_per_day,
+        reading_per_day=user.reading_per_day,
+        placement_done=user.placement_done,
+        language=user.language,
+        is_admin=events.is_admin(user),
+        ai_plan=bool(user.ai_plan),
+        flags=events.flags_of(user),
+        sound_effects=user.sound_effects is not False,
+        session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
+    )
