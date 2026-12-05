@@ -89,6 +89,60 @@ jobs:
       - name: Build the frontend image
         run: docker build ./frontend
 
+  # Service levels (docs/qualite-de-service.md): latency and SQL statements per endpoint on PostgreSQL with three
+  # months of data, then Home in Chrome under fixed throttling. Size budgets fail `vite build` in every job.
+  qos:
+    runs-on: ${{ fromJSON(vars.CNP_CI_RUNS_ON || '["self-hosted","Linux","X64"]') }}
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: akane
+          POSTGRES_PASSWORD: akane
+          POSTGRES_DB: akane_qos
+        # A free host port, not 5432: two jobs on one self-hosted machine (or its own PostgreSQL) never collide.
+        ports:
+          - 5432
+        options: >-
+          --health-cmd "pg_isready -U akane" --health-interval 2s --health-timeout 5s --health-retries 20
+    env:
+      QOS_PYTHON: python
+      OTEL_TRACES_EXPORTER: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Set up Node 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Install dependencies
+        run: |
+          pip install -r backend/requirements.txt playwright==1.63.0
+          cd frontend && npm install --no-audit --no-fund
+          # The runner's Chrome is used when there is one; else Playwright's Chromium.
+          command -v google-chrome || python -m playwright install --with-deps chromium
+
+      # The job context is not readable in the job's env, only in a step's.
+      - name: Backend latency and SQL statements
+        env:
+          QOS_DB_PORT: ${{ job.services.postgres.ports['5432'] }}
+        run: make qos-backend PYTHON=python
+
+      - name: Home in the browser (and the size budgets of the build)
+        env:
+          QOS_DB_PORT: ${{ job.services.postgres.ports['5432'] }}
+        run: make qos-browser PYTHON=python
+
   docker-build-and-push:
     runs-on: ${{ fromJSON(vars.CNP_CI_RUNS_ON || '["self-hosted","Linux","X64"]') }}
     needs: [backend-test, frontend-build-check]

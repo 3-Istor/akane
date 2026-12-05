@@ -123,5 +123,6 @@ Prochaines étapes, dans l'ordre de la sélection :
 
 ## Hors tranche
 
+- [x] Qualité de service : un budget mesuré par fonctionnalité (latence des endpoints, rendu de l'Accueil, CLS, poids du build et des polices, monde chargé seulement sur `#/monde`), vérifié en CI par le job `qos` et par chaque `vite build` (`docs/qualite-de-service.md`)
 - [ ] Mode hors ligne, si l'usage le demande
 - [ ] Résumé quotidien des stats lisible par la session de nuit (à décider en tranche 3)

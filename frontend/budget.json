@@ -1,0 +1,67 @@
+{
+ "_doc": "Size budgets checked by vite.budget.js at each vite build; baselines and rules in docs/qualite-de-service.md. Bytes; JS and CSS gzip -9, fonts as woff2.",
+ "initial": {
+  "entryJsGzip": 153600,
+  "jsGzip": 153600,
+  "cssGzip": 18432,
+  "htmlGzip": 3072,
+  "preloadedFontBytes": 40960,
+  "totalBytes": 215040,
+  "files": 6
+ },
+ "fonts": {
+  "totalBytes": 2355200,
+  "largestFileBytes": 87040
+ },
+ "screens": {
+  "default": 40960,
+  "Admin": 20480,
+  "Bilan": 13312,
+  "Dojo": 21504,
+  "Ideas": 10240,
+  "Jlpt": 12288,
+  "JlptDrill": 14336,
+  "JlptTest": 12288,
+  "Kanji": 23552,
+  "Labo": 71680,
+  "Me": 9216,
+  "Mistakes": 27648,
+  "Monde": 16384,
+  "Pitfalls": 6144,
+  "Place": 10240,
+  "Placement": 5120,
+  "Practice": 16384,
+  "Profile": 8192,
+  "Scenes": 12288,
+  "Session": 53248,
+  "Settings": 25600,
+  "Stories": 5120,
+  "Story": 51200,
+  "Survival": 8192,
+  "Twins": 11264,
+  "Vigil": 7168,
+  "Village": 10240,
+  "Villager": 11264,
+  "Writing": 40960
+ },
+ "lazyChunks": {
+  "default": 40960,
+  "patterns": 778240,
+  "engine": 122880,
+  "en": 36864
+ },
+ "groups": {
+  "monde": {
+   "modules": [
+    "/src/monde/",
+    "/src/screens/Monde.jsx",
+    "/node_modules/pixi.js/"
+   ],
+   "gzip": 225280
+  }
+ },
+ "neverInFirstLoad": [
+  "/src/screens/Monde.jsx",
+  "/node_modules/pixi.js/"
+ ]
+}
