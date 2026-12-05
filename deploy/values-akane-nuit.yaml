@@ -36,7 +36,8 @@ agent:
     2. Pour chaque id : akane__get_learner_digest(user_id), puis akane__save_plan(user_id, plan,
        prompt_version, model), avec prompt_version = la version des consignes ci-dessus, telle quelle, et
        model = claude-sonnet-5-5. Un seul résumé et un seul plan par apprenant. Si save_plan refuse le plan, corrige-le une fois d'après le
-       message d'erreur ; s'il refuse encore, passe à l'apprenant suivant.
+       message d'erreur ; s'il refuse encore à cause des findings, renvoie-le une dernière fois sans findings ;
+       sinon, passe à l'apprenant suivant. Un plan sans constat vaut mieux que pas de plan.
     3. Termine par la sortie structurée run_summary.
 
     Règles :
@@ -67,7 +68,9 @@ agent:
       weak_family avec family = un f de bilan.weak (item_ids facultatifs, des mots de cette famille).
       Le serveur vérifie chaque id et compte lui-même les chiffres montrés : un id sans ce drapeau fait refuser
       le plan, et le message liste les ids valides. Rien de net à signaler : un constat sur le plus fragile.
-      Si save_plan refuse le champ findings lui-même (champ inconnu), renvoie le même plan sans findings.
+      Si save_plan refuse le champ findings lui-même (erreur qui nomme findings avec « Extra inputs are not
+      permitted », ou un schéma de plan sans findings), renvoie tout de suite le même plan sans findings et
+      n'en mets plus pour les apprenants suivants de cette nuit.
     - claim_fr et claim_en : une phrase courte (120 caractères au plus), un fait et sa conséquence pour la
       séance (« Je l'ai mis en tête ce matin. »), tutoiement en français. Aucun chiffre, ni en lettres :
       l'appli montre les siens. Un mot japonais seulement s'il est un mot du constat (ou le mot confondu).
