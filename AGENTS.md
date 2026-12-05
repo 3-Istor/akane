@@ -81,11 +81,12 @@ only, and under `prefers-reduced-motion` only fades of 120 ms at most. The route
 same-document View Transition, its kind (`navType`: `tab-right`, `tab-left`, `enter`, `back`, `fade`) in `html[data-nav]`:
 tabs slide 24 px while the bar stays and its vermilion mark slides along it; entering, the tapped card, link or button
 (`data-vt`, else its `href`) grows into the new screen (`view-transition-name: activity`) and shrinks back into it on the
-way back; a move waits for its screen's chunk 400 ms at most (`setRoutePreparer`); each tab keeps its scroll. Without
+way back; a move waits for its screen's chunk 400 ms at most (`setRoutePreparer`); each tab keeps its scroll; after a
+move the focus lands on the new screen's `h1` (`focusScreen`) unless the screen focused something of its own. Without
 View Transitions the screen simply changes. L'ouverture (`lib/opening.js`): `index.html` draws a closed shoji with the
 茜 hanko before any script (`#akane-splash`, never taking a tap); once the first screen is drawn under it, the panels
 slide apart on the first opening of the Paris day on Home (`akane.opened`, about 700 ms, a tap or key ends it), else the
-paper fades in 240 ms. Small things: lists rise in once per visit (`.stagger`, `firstVisit`), an ink drop under the
+paper fades in 240 ms; without JavaScript it is never drawn, and if the code never comes it fades by itself after 10 s. Small things: lists rise in once per visit (`.stagger`, `firstVisit`), an ink drop under the
 FSRS buttons (`inkDrop`), a soft shake on a wrong choice, switches that spring, the shrine paused when out of sight
 (`pauseOffscreen`).
 
