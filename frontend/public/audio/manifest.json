@@ -5,8 +5,10 @@
   "speaker_name": "四国めたん (ノーマル)",
   "speed": 0.95,
   "pause": null,
+  "pause_scale": null,
+  "slow": false,
   "created_at": "2026-12-02T09:59:20+00:00",
-  "updated_at": "2026-12-02T09:59:20+00:00",
+  "updated_at": "2026-12-05T13:56:49+00:00",
   "files": {
     "words/anata": {
       "key": "words/anata",
@@ -12751,6 +12753,102 @@
       "index": 19,
       "seg_start": 153,
       "seg_end": 162
+    },
+    "jlpt/n5-li-01": {
+      "key": "jlpt/n5-li-01",
+      "path": "jlpt/n5-li-01.m4a",
+      "text": "すみません、いま なんじですか。",
+      "sha256": "d9ba03fa3c30249730828133dfefd83f3eea2fc8c52584989fc4d1fd407f71e6",
+      "level": "N5",
+      "type": "immediate_response"
+    },
+    "jlpt/n5-li-02": {
+      "key": "jlpt/n5-li-02",
+      "path": "jlpt/n5-li-02.m4a",
+      "text": "いっしょに ひるごはんを たべませんか。",
+      "sha256": "557af6a9f516fc0fa8f7d98610ddc20f16c1bfb4373b1ede5fa58fb74847988a",
+      "level": "N5",
+      "type": "immediate_response"
+    },
+    "jlpt/n5-li-03": {
+      "key": "jlpt/n5-li-03",
+      "path": "jlpt/n5-li-03.m4a",
+      "text": "おさきに しつれいします。",
+      "sha256": "e779335acbd573ef7193d1785bb38f1c007e68739a9109e3914962addb6fe447",
+      "level": "N5",
+      "type": "immediate_response"
+    },
+    "jlpt/n5-li-04": {
+      "key": "jlpt/n5-li-04",
+      "path": "jlpt/n5-li-04.m4a",
+      "text": "あしたの えんそくの はなしです。あさ 8じに がっこうの まえに あつまって ください。おべんとうと のみものを もって きて ください。かさは いりません。",
+      "sha256": "4a9cfa5eb5d28c29049bf7785d36a4c6e4efe3484ea1bd07f6aa6126496ea8f1",
+      "level": "N5",
+      "type": "key_points"
+    },
+    "jlpt/n5-li-05": {
+      "key": "jlpt/n5-li-05",
+      "path": "jlpt/n5-li-05.m4a",
+      "text": "もしもし、たなかです。きょうは でんしゃが おくれて いますから、10ぷんぐらい おそく なります。さきに みせに はいって いて ください。",
+      "sha256": "6dc88b0cf5a7ec034f25f5989b16113151d6443a7eac4287c79028b9bd908943",
+      "level": "N5",
+      "type": "key_points"
+    },
+    "jlpt/n4-li-01": {
+      "key": "jlpt/n4-li-01",
+      "path": "jlpt/n4-li-01.m4a",
+      "text": "この 荷物、重そうですね。持ちましょうか。",
+      "sha256": "1d201eeef07ba6abcdca6e2a965f10c76c2b95fc305a364987cb9bc97cdfa6c6",
+      "level": "N4",
+      "type": "immediate_response"
+    },
+    "jlpt/n5-li-06": {
+      "key": "jlpt/n5-li-06",
+      "path": "jlpt/n5-li-06.m4a",
+      "text": "きょうは かようびです。スーパーの にくと さかなは、きょう だけ やすいです。やさいは あしたから やすく なります。",
+      "sha256": "5d343393921f3f8a51a217597bb4e853f784bdbc13732b0118bb20a73cc9fbcc",
+      "level": "N5",
+      "type": "key_points"
+    },
+    "jlpt/n4-li-02": {
+      "key": "jlpt/n4-li-02",
+      "path": "jlpt/n4-li-02.m4a",
+      "text": "明日の 会議、何時からでしたっけ。",
+      "sha256": "962ce3608ee54849e2f031a9e422e845e3618dfa6065754682f444fa57a022cb",
+      "level": "N4",
+      "type": "immediate_response"
+    },
+    "jlpt/n4-li-03": {
+      "key": "jlpt/n4-li-03",
+      "path": "jlpt/n4-li-03.m4a",
+      "text": "窓を 開けても いいですか。",
+      "sha256": "9a1000ca85e18ad2b9f23f2d665e253d2d6a8c254445d28e56f9f5bee1bf6ff3",
+      "level": "N4",
+      "type": "immediate_response"
+    },
+    "jlpt/n4-li-04": {
+      "key": "jlpt/n4-li-04",
+      "path": "jlpt/n4-li-04.m4a",
+      "text": "皆さん、図書館の 使い方に ついて 説明します。本は 一人 5冊まで、2週間 借りる ことが できます。辞書と 雑誌は 借りられません。図書館の 中で 読んで ください。",
+      "sha256": "2be0a8359ff6ee36e798d6f87d5733b1d7df6f36d7b046eedec08a7e972bb676",
+      "level": "N4",
+      "type": "key_points"
+    },
+    "jlpt/n4-li-05": {
+      "key": "jlpt/n4-li-05",
+      "path": "jlpt/n4-li-05.m4a",
+      "text": "山田です。明日の 映画ですが、私の 仕事が 終わらないので、6時からでは なく 8時からのに しませんか。チケットは 私が 買って おきます。",
+      "sha256": "63ac7c8122bc6526f41bebe2b46dca429a958bc4d7071baa6480c5ec90a3e9cf",
+      "level": "N4",
+      "type": "key_points"
+    },
+    "jlpt/n4-li-06": {
+      "key": "jlpt/n4-li-06",
+      "path": "jlpt/n4-li-06.m4a",
+      "text": "天気予報です。明日の 午前中は 晴れますが、午後から 雨が 降るでしょう。夜には 強い 風が 吹く ところも あります。",
+      "sha256": "6bf1057dad89659d8091d73c0d9b86477ac41292831509dae70fa06ccf88c854",
+      "level": "N4",
+      "type": "key_points"
     }
   }
 }

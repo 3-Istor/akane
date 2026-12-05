@@ -87,7 +87,8 @@ validated by `app/content/dojo.py`; pitch pairs carry a dictionary `accent`). `G
 stores a round of trials judged by the server (table `ear_trials`, 403 when the switch is off), `GET /api/dojo/progress` gives
 per-contrast accuracy this week, last week and overall. Its audio is several VOICEVOX voices made offline by
 `tools/voice/dojo_voices.py` into `frontend/public/audio/dojo/` (`index.json` lists voices and credits; every credit shown must
-stay visible); until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
+stay visible); a voice that blurs a pitch pair (contours less than 1.8 semitones apart, measured by `tools/voice/dojo_pitch_check.py`)
+is left out of that pair's words in `index.json` (`PITCH_UNCLEAR` in `dojo_voices.py`), its files kept; until `index.json` exists the dojo says the voices are coming, offers a one-voice demo that is never recorded,
 and its Labo fiche stays "soon". Migration `0013` (after `0012`).
 
 Three more Labo tests (flags on by default, design in `docs/superpowers/specs/2026-12-02-kon-veillee-survie-design.md`):

@@ -173,3 +173,17 @@ def test_index_command_rewrites_from_manifest(tmp_path):
 def test_repository_pairs_load():
     words = dv.load_words(dv.DEFAULT_PAIRS)
     assert len(words) >= 100 and all(w["reading"] for w in words)
+
+
+def test_pitch_pairs_keep_only_voices_that_tell_them_apart():
+    pairs = json.loads(dv.DEFAULT_PAIRS.read_text(encoding="utf-8"))
+    pitch = {tuple(p["words"]) for p in pairs["pairs"] if p["contrast"] == "pitch"}
+    ids = {v["id"] for v in dv.VOICES}
+    for pair, voices in dv.PITCH_UNCLEAR.items():
+        assert pair in pitch, pair
+        assert set(voices) <= ids
+        assert ids - set(voices), f"{pair} keeps at least one voice"
+    files = {f"{v}/{slug}": {"voice": v, "slug": slug} for v in ids for slug in ("hashi-pont", "hashi-baguettes", "obasan")}
+    index = dv.dojo_index({"files": files})
+    assert "akashi" not in index["words"]["hashi-pont"] and "metan" in index["words"]["hashi-baguettes"]
+    assert set(index["words"]["obasan"]) == ids
