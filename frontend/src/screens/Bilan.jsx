@@ -6,7 +6,7 @@ import { BILAN_EXPORT_URL, getBilan, getBilanExport, getBilanJournal, getBilanWo
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
-import { BarChart, LineChart, RateBar, StageBar } from '../components/bilan/Charts.jsx'
+import { BarChart, LineChart, RateBar, StackedBarChart, StageBar } from '../components/bilan/Charts.jsx'
 import { useT } from '../i18n/index.js'
 import {
   adviceText,
@@ -23,6 +23,10 @@ import {
   shortDay,
   stabilityText,
   STAGES,
+  TIME_GROUPS,
+  timeDay,
+  timeGroupOf,
+  timeWeeks,
   VIEW_PATH,
   VIEWS,
 } from '../lib/bilan.js'
@@ -179,6 +183,8 @@ function Overview({ b }) {
         </p>
       </Card>
 
+      <TimeCard time={b.time} />
+
       <Card title={t('bilan.chart.forecast')} id="bilan-forecast">
         <BarChart
           rows={(ov.forecast ?? []).map((d) => ({ ...d, label: shortDay(d.day) }))}
@@ -284,6 +290,78 @@ function Overview({ b }) {
 
       <ExportCard />
     </>
+  )
+}
+
+// Temps passé: active minutes per day by group of activities (30 days), and every activity this week and last week.
+function TimeCard({ time }) {
+  const t = useT()
+  if (!time) return null
+  const days = (time.days ?? []).map((d) => ({ ...timeDay(d), by: d.by, label: shortDay(d.day) }))
+  const weeks = timeWeeks(time)
+  const measured = days.some((d) => d.minutes > 0) || weeks.rows.length > 0
+  const groupName = (g) => t(`bilan.time.group.${g}`)
+  const activityName = (a) => t(`time.activity.${a}`)
+  return (
+    <Card title={t('bilan.time.title')} id="bilan-time">
+      {measured ? (
+        <>
+          <StackedBarChart
+            days={days}
+            label={t('bilan.time.chartLabel', { list: days.map((d) => d.minutes).join(', ') })}
+            title={(d) =>
+              t('bilan.time.dayTitle', {
+                day: formatDay(d.day),
+                min: d.minutes,
+                parts:
+                  Object.entries(d.by ?? {})
+                    .filter(([, s]) => s >= 30)
+                    .map(([a, s]) => `${activityName(a)} ${Math.round(s / 60)}`)
+                    .join(', ') || '-',
+              })
+            }
+          />
+          <ul className="bilan__stage-legend">
+            {TIME_GROUPS.map((g) => (
+              <li key={g}>
+                <span className={`bilan__key bilan__key--t-${g}`} /> {groupName(g)}
+              </li>
+            ))}
+          </ul>
+          <table className="bilan__table bilan__time-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('bilan.time.activity')}</th>
+                <th scope="col">{t('bilan.time.thisWeek')}</th>
+                <th scope="col">{t('bilan.time.lastWeek')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weeks.rows.map((r) => (
+                <tr key={r.activity}>
+                  <th scope="row">
+                    <span className={`bilan__key bilan__key--t-${timeGroupOf(r.activity)}`} /> {activityName(r.activity)}
+                  </th>
+                  <td>{t('bilan.time.minutes', { min: r.now })}</td>
+                  <td>{t('bilan.time.minutes', { min: r.before })}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">{t('bilan.time.total')}</th>
+                <td>{t('bilan.time.minutes', { min: weeks.total.now })}</td>
+                <td>{t('bilan.time.minutes', { min: weeks.total.before })}</td>
+              </tr>
+            </tfoot>
+          </table>
+          {time.since && <p className="bilan__note">{t('bilan.time.since', { day: formatDay(time.since) })}</p>}
+        </>
+      ) : (
+        <p className="bilan__note">{t('bilan.time.none')}</p>
+      )}
+      <p className="bilan__note">{t('bilan.time.note')}</p>
+    </Card>
   )
 }
 

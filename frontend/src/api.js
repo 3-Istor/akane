@@ -159,6 +159,11 @@ export const saveProfile = (body) => request('PUT', '/profile', body).then(adopt
 export const getAchievements = () => request('GET', '/achievements')
 
 // Usage events, 1 to 20 per call: [{name, feature?, props?}] -> 204. Sent by lib/track.js only.
+// Temps passé: [{day: 'YYYY-MM-DD' (Paris), activity, seconds}] -> {kept, today: {day, total, activities}}
+export const postTime = (entries, { keepalive = false } = {}) => request('POST', '/time', { entries }, { keepalive })
+// -> {day, total, activities: {session: seconds, ...}}
+export const getTimeToday = () => request('GET', '/time/today')
+
 export const postEvents = (events, { keepalive = false } = {}) => request('POST', '/events', { events }, { keepalive })
 
 // Admins only (403 otherwise). days 1..180 ->
