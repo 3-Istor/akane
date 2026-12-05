@@ -42,6 +42,6 @@ qos-backend:
 	cd backend && $(QOS_ENV) $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/qos/test_backend_latency.py
 
 qos-browser:
-	cd frontend && npm run build
+	cd frontend && BUDGET_JSON=$(CURDIR)/frontend/dist/budget-report.json npm run build
 	cd backend && $(QOS_ENV) QOS_REQUIRE_BROWSER=1 \
 		$(QOS_PYTHON) -m pytest -q -s -p no:cacheprovider ../tools/qos/test_browser_home.py

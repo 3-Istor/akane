@@ -43,7 +43,8 @@ Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serv
 ## Budgets
 
 Mesures locales du 5 décembre (machine à 2 cœurs partagée avec d'autres travaux, donc plutôt pessimistes) ;
-colonne CI : premier passage du job `qos` sur la pull request.
+colonne CI : le job `qos` sur la pull request (runner GitHub `ubuntu-latest`), nettement plus régulier : ses p95
+restent à moins de 2 fois sa médiane, contre jusqu'à 3 fois ici.
 
 ### Premier chargement et poids du build (`frontend/budget.json`)
 
@@ -52,12 +53,12 @@ de la place pour grandir un peu.
 
 | Mesure | Aujourd'hui | Budget |
 |---|---|---|
-| Chunk principal `index-*.js` (gzip) | 131,0 Ko | 150 Ko |
-| JS du premier chargement | 131,0 Ko | 150 Ko |
-| CSS du premier chargement | 13,7 Ko | 18 Ko |
-| `index.html` | 1,1 Ko | 2 Ko |
+| Chunk principal `index-*.js` (gzip) | 135,9 Ko | 150 Ko |
+| JS du premier chargement | 135,9 Ko | 150 Ko |
+| CSS du premier chargement | 14,8 Ko | 18 Ko |
+| `index.html` (avec le papier d'ouverture) | 1,9 Ko | 3 Ko |
 | Police préchargée (Shippori Mincho 700 latin) | 33,7 Ko | 40 Ko |
-| **Total du premier chargement** (HTML, JS, CSS, police préchargée) | **179,5 Ko**, 4 fichiers | **210 Ko**, 6 fichiers |
+| **Total du premier chargement** (HTML, JS, CSS, police préchargée) | **186,4 Ko**, 4 fichiers | **210 Ko**, 6 fichiers |
 | Toutes les polices livrées (49 fichiers) | 2 017 Ko | 2 300 Ko |
 | Plus gros fichier de police | 70,4 Ko | 85 Ko |
 
@@ -66,41 +67,40 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 | Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
 |---|---|---|---|---|---|---|
-| Labo | 59,1 Ko | 71 Ko | | Bilan | 9,1 Ko | 13 Ko |
-| Session | 42,9 Ko | 52 Ko | | Profile | 8,5 Ko | 12 Ko |
-| Story | 40,6 Ko | 49 Ko | | Scenes | 8,5 Ko | 12 Ko |
-| Writing | 32,3 Ko | 39 Ko | | JlptTest | 8,5 Ko | 12 Ko |
-| Progress | 20,4 Ko | 25 Ko | | Jlpt | 8,4 Ko | 12 Ko |
-| Kanji | 18,9 Ko | 23 Ko | | Villager | 7,9 Ko | 11 Ko |
-| Dojo | 16,9 Ko | 21 Ko | | Twins | 7,4 Ko | 11 Ko |
-| JlptDrill | 10,2 Ko | 14 Ko | | Place, Village, Ideas | 6,6 à 6,7 Ko | 10 Ko |
-| Survival | 4,9 Ko | 8 Ko | | Vigil | 3,2 Ko | 7 Ko |
-| Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,7 Ko | 5 Ko |
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 12,3 Ko | 16 Ko |
+| Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
+| Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
+| Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
+| Mistakes | 21,8 Ko | 27 Ko | | Jlpt, JlptTest, Scenes | 8,4 à 8,5 Ko | 12 Ko |
+| Settings | 20,2 Ko | 25 Ko | | Villager, Twins | 8,0 et 7,6 Ko | 11 Ko |
+| Kanji | 19,0 Ko | 23 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
+| Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 5,1 et 4,7 Ko | 9 et 8 Ko |
+| Admin | 16,5 Ko | 20 Ko | | Survival, Vigil | 4,9 et 3,2 Ko | 8 et 7 Ko |
+| Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,9 Ko | 5 Ko |
 
 Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
 760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).
 
-**Le monde de jeu** (`#/monde`, pull request « Monde : premiers pas », pas encore sur `main`) : mesuré sur sa
-branche, l'écran fait 11,8 Ko et tout le monde (écran, `src/monde/`, PixiJS, chargés par morceaux) 187 Ko ; budget
-du groupe `monde` : 220 Ko. Le premier chargement ne doit contenir ni `src/screens/Monde.jsx` ni PixiJS
-(`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit demander aucun de ses fichiers, même
-pendant le préchargement des écrans suivants (`never_on_home`, test navigateur). Avec ces budgets, la branche du
-monde passe telle quelle.
+**Le monde de jeu** (`#/monde`) : l'écran fait 12,3 Ko ; tout le monde (écran, `src/monde/`, PixiJS, chargés par
+morceaux : 12 fichiers) 188 Ko ; budget du groupe `monde` : 220 Ko. Le premier chargement ne doit contenir ni
+`src/screens/Monde.jsx` ni PixiJS (`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit
+demander aucun des 12 fichiers du groupe, même pendant le préchargement des écrans suivants (test navigateur, qui lit
+la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
 
 ### Accueil dans le navigateur (`tools/qos/browser-budget.json`)
 
-| Mesure (médiane de 5) | Fluidité, machine calme | Ici (4 passages) | Budget |
-|---|---|---|---|
-| Froid : premier rendu | | 300 à 448 ms | 1 000 ms |
-| Froid : Accueil prêt | 496 ms | 596 à 932 ms | 1 500 ms |
-| Froid : Accueil complet | | 679 à 953 ms | 2 000 ms |
-| Chaud : premier rendu | | 168 à 360 ms | 600 ms |
-| Chaud : Accueil prêt | 181 ms | 258 à 470 ms | 800 ms |
-| Chaud : Accueil complet | | 354 à 417 ms | 1 000 ms |
-| CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | 0,05 |
-| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 505 Ko | 650 Ko |
-| dont polices | 284 Ko (séance faite) | 181 Ko | 260 Ko |
-| Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | 50 ms |
+| Mesure (médiane de 5) | Fluidité, machine calme | Ici (6 passages) | CI | Budget |
+|---|---|---|---|---|
+| Froid : premier rendu | | 300 à 448 ms | CI_FCP_C | 1 000 ms |
+| Froid : Accueil prêt | 496 ms | 581 à 932 ms | CI_READY_C | 1 500 ms |
+| Froid : Accueil complet | | 679 à 953 ms | CI_COMP_C | 2 000 ms |
+| Chaud : premier rendu | | 168 à 360 ms | CI_FCP_W | 600 ms |
+| Chaud : Accueil prêt | 181 ms | 236 à 470 ms | CI_READY_W | 800 ms |
+| Chaud : Accueil complet | | 339 à 417 ms | CI_COMP_W | 1 000 ms |
+| CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | CI_CLS | 0,05 |
+| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | CI_BYTES | 650 Ko |
+| dont polices | 284 Ko (séance faite) | 181 Ko | CI_FONTS | 260 Ko |
+| Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | CI_FRAMES | 50 ms |
 | Appels `/api` de l'Accueil | 1 | `/api/home` seul | `/api/home` (plus `/api/events`, `/api/time`) |
 
 Variance vue ici : d'une visite à l'autre, « prêt à froid » va de 527 à 2 128 ms (la première visite d'un passage,
@@ -113,23 +113,25 @@ budgets laissent environ ×2 sur la plus mauvaise médiane vue ici : un retour d
 p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus grand nombre d'instructions d'un appel
 (attrape un N+1 : une requête par carte en ferait des centaines) ; budget = mesure + 25 %, au moins +3.
 
-| Endpoint | Médiane | p95 vus (4 passages) | Budget p95 | SQL (budget) |
-|---|---|---|---|---|
-| `GET /api/home` | 53 à 72 ms | 64 à 111 ms | 200 ms | 33 (42) |
-| `POST /api/session/start` | 25 à 39 ms | 28 à 49 ms | 150 ms | 14 (18) |
-| `GET /api/bilan`, à froid | 156 à 272 ms | 328 à 509 ms | 1 200 ms | 18 (23) |
-| `GET /api/bilan`, en cache | 17 à 21 ms | 21 à 29 ms | 100 ms | 10 (13) |
-| `GET /api/bilan/wordlist`, à froid | 168 à 210 ms | 368 à 592 ms | 1 200 ms | 10 (13) |
-| `GET /api/bilan/wordlist`, en cache | 9 à 12 ms | 14 à 17 ms | 50 ms | 2 (5) |
-| `GET /api/bilan/words`, à froid (337 Ko) | 173 à 250 ms | 406 à 537 ms | 1 200 ms | 10 (13) |
-| `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 250 ms | 13 (17) |
-| `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 800 ms | 9 (12) |
-| `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 150 ms | 5 à 7 |
-| `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 150 ms | 8 à 16 |
-| `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 100 ms | 3 et 10 |
-| `GET /api/kanji`, `/kanji/{char}` | 16 à 29 ms | 20 à 57 ms | 100 et 150 ms | 3 et 6 |
-| `GET /api/jlpt`, `/jlpt/drill` | 6 à 13 ms | 7 à 22 ms | 50 et 100 ms | 3 et 6 |
-| tous les autres GET | 2 à 30 ms | 2 à 44 ms | 50 à 150 ms | 1 à 13 |
+| Endpoint | Médiane ici | p95 vus ici (5 passages) | p95 CI | Budget p95 | SQL (budget) |
+|---|---|---|---|---|---|
+| `GET /api/home`, séance à faire | 37 à 72 ms | 45 à 111 ms | 45 ms | 200 ms | 33 (42) |
+| `GET /api/home`, séance faite | 78 ms | 132 ms | CI_HOMEDONE | 250 ms | 58 (73) |
+| `POST /api/session/start` | 25 à 39 ms | 28 à 49 ms | 22 ms | 150 ms | 14 (18) |
+| `GET /api/bilan`, à froid | 156 à 272 ms | 328 à 509 ms | 295 ms | 1 200 ms | 18 (23) |
+| `GET /api/bilan`, en cache | 17 à 21 ms | 21 à 29 ms | 17 ms | 100 ms | 10 (13) |
+| `GET /api/bilan/wordlist`, à froid | 168 à 210 ms | 368 à 592 ms | 314 ms | 1 200 ms | 10 (13) |
+| `GET /api/bilan/wordlist`, en cache | 9 à 12 ms | 14 à 17 ms | 11 ms | 50 ms | 2 (5) |
+| `GET /api/bilan/words`, à froid (337 Ko) | 173 à 250 ms | 406 à 537 ms | 297 ms | 1 200 ms | 10 (13) |
+| `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 82 ms | 250 ms | 13 (17) |
+| `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 204 ms | 800 ms | 9 (12) |
+| `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | CI_MONDE | 50 et 100 ms | 2 (5) |
+| `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 27 à 28 ms | 150 ms | 5 à 7 |
+| `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 21 à 23 ms | 150 ms | 8 à 16 |
+| `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 9 et 26 ms | 100 ms | 3 et 10 |
+| `GET /api/kanji`, `/kanji/{char}` | 16 à 29 ms | 20 à 57 ms | 12 ms | 100 et 150 ms | 3 et 6 |
+| `GET /api/jlpt`, `/jlpt/drill` | 6 à 13 ms | 7 à 22 ms | 5 et 12 ms | 50 et 100 ms | 3 et 6 |
+| tous les autres GET | 2 à 30 ms | 2 à 44 ms | 2 à 23 ms | 50 à 150 ms | 1 à 13 |
 
 Règle des budgets : 50 ms quand le p95 vu est sous 20 ms, 100 ms sous 40 ms, 150 ms au-delà ; les lents ont le leur
 (environ ×2 à ×2,5 du pire p95 vu). L'ancien Mon bilan (médiane 841 ms, p95 1 788 ms à l'audit) et l'ancienne liste

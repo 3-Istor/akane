@@ -181,11 +181,24 @@ def test_browser_home_render_within_budget(visits, kind):
     assert not fails, f"Home {kind} over budget (median of {len(runs)} visits): " + "; ".join(fails)
 
 
+def world_files():
+    """The world's chunks as the size budget found them (make qos-browser writes dist/budget-report.json), plus the
+    name patterns of browser-budget.json."""
+    report = DIST / "budget-report.json"
+    if not report.exists():
+        assert not os.environ.get("QOS_REQUIRE_BROWSER"), "build with BUDGET_JSON=frontend/dist/budget-report.json"
+        return list(BUDGET["never_on_home"])
+    files = json.loads(report.read_text(encoding="utf-8"))["groups"]["monde"]["fileNames"]
+    assert files, "no chunk of the world in the build: check the monde group of frontend/budget.json"
+    return ["/" + f for f in files] + list(BUDGET["never_on_home"])
+
+
 def test_browser_home_asks_one_endpoint_and_never_the_world(visits):
+    never = world_files()
     for kind, runs in visits.items():
         for r in runs:
             extra = set(r["api"]) - set(BUDGET["home_api"])
             assert not extra, f"Home {kind} asked {sorted(extra)} besides {BUDGET['home_api']} (a cascade is back?)"
             assert "/api/home" in r["api"], f"Home {kind} did not ask /api/home"
-            lazy = [u for u in r["urls"] if any(p in u for p in BUDGET["never_on_home"])]
+            lazy = [u for u in r["urls"] if any(p in u for p in never)]
             assert not lazy, f"Home {kind} loaded {lazy}: the game world must load only on #/monde"

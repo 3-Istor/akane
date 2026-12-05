@@ -7,7 +7,8 @@ import { gzipSync } from 'node:zlib'
 // that must stay lazy (the game world) slips into the first load. Sizes are gzip -9, as the Dockerfile serves them;
 // fonts are woff2 and counted as they are.
 //   BUDGET_REPORT=1 npx vite build   prints every measure next to its budget
-//   BUDGET_JSON=/tmp/b.json          also writes the measures as JSON
+//   BUDGET_JSON=/tmp/b.json          also writes the measures as JSON (make qos-browser: the world's files, which
+//                                    Home must never ask for)
 
 const gz = (data) => gzipSync(typeof data === 'string' ? Buffer.from(data) : data, { level: 9 }).length
 
@@ -57,7 +58,7 @@ export function measureBundle(bundle, html, groups = {}) {
   const groupSizes = {}
   for (const [name, patterns] of Object.entries(groups)) {
     const files = chunks.filter((c) => !initial.has(c.fileName) && idsOf(c).some((id) => patterns.some((p) => id.includes(p))))
-    groupSizes[name] = { gzip: sum(files.map((c) => c.fileName)), files: files.length }
+    groupSizes[name] = { gzip: sum(files.map((c) => c.fileName)), files: files.length, fileNames: files.map((c) => c.fileName) }
   }
   const fonts = Object.values(bundle).filter((a) => a.type === 'asset' && a.fileName.endsWith('.woff2'))
   return {

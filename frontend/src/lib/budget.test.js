@@ -48,6 +48,7 @@ describe('size budget', () => {
 
   it('sums a group over every lazy chunk holding one of its modules', () => {
     expect(m.groups.monde.files).toBe(2)
+    expect(m.groups.monde.fileNames.sort()).toEqual(['assets/Monde.js', 'assets/engine.js'])
     expect(m.fonts).toEqual({ totalBytes: 2000, largestFileBytes: 1200, files: 2 })
   })
 

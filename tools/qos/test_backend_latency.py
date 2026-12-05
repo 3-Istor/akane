@@ -4,6 +4,7 @@ import json
 import math
 import statistics
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -50,11 +51,46 @@ def test_backend_every_get_endpoint_has_a_budget(api):
     assert not {n for n in listed if n.startswith("GET ")} - paths, "endpoints gone: remove them from the budget"
 
 
+@contextmanager
+def session_done(done):
+    """With `done`, today's session counts as done while the endpoint is measured (Home's evening blocks, the
+    world): a DayLog for today, removed afterwards if it was not there."""
+    from sqlalchemy import delete, select
+
+    from app.database import SessionLocal
+    from app.models import DayLog, User
+    from app.services import days
+    from app.services.clock import get_now
+
+    added = None
+    if done:
+        with SessionLocal() as db:
+            uid = db.scalar(select(User.id).where(User.sub == "dev-brian"))
+            today = days.today(get_now())
+            if db.scalar(select(DayLog.id).where(DayLog.user_id == uid, DayLog.day == today)) is None:
+                row = DayLog(user_id=uid, day=today)
+                db.add(row)
+                db.commit()
+                added = row.id
+    try:
+        yield
+    finally:
+        if added is not None:
+            with SessionLocal() as db:
+                db.execute(delete(DayLog).where(DayLog.id == added))
+                db.commit()
+
+
 @pytest.mark.parametrize("name", list(ENDPOINTS))
 def test_backend_endpoint_within_budget(name, api, params, statements):
     spec = ENDPOINTS[name]
     if "skip" in spec:
         pytest.skip(spec["skip"])
+    with session_done(spec.get("session_done")):
+        measure(name, spec, api, params, statements)
+
+
+def measure(name, spec, api, params, statements):
     method = name.split()[0]
     url = spec.get("url", name.split()[1].split("#")[0]).format(**params)
     runs = spec.get("runs", BUDGET["runs"])

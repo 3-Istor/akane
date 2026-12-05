@@ -1,9 +1,10 @@
 {
- "_doc": "p95 latency (ms) over `runs` calls after `warmup`, and SQL statements per call, of each endpoint on the heavy dataset (tools/qos/seed.py) on PostgreSQL. Baselines and rules: docs/qualite-de-service.md. #cold: Mon bilan's cache emptied before each call.",
+ "_doc": "p95 latency (ms) over `runs` calls after `warmup`, and SQL statements per call, of each endpoint on the heavy dataset (tools/qos/seed.py) on PostgreSQL. Baselines and rules: docs/qualite-de-service.md. #cold: Mon bilan's cache emptied before each call; session_done: today's session counts as done while measured.",
  "runs": 20,
  "warmup": 2,
  "endpoints": {
   "GET /api/home": {"url": "/api/home?placement_later=false&dojo_audio=false", "p95_ms": 200, "queries": 42},
+  "GET /api/home#done": {"url": "/api/home?placement_later=false&dojo_audio=false", "session_done": true, "p95_ms": 250, "queries": 73},
   "POST /api/session/start": {"p95_ms": 150, "queries": 18},
   "GET /api/me": {"p95_ms": 50, "queries": 4},
   "GET /api/placement": {"p95_ms": 150, "queries": 5},
@@ -53,6 +54,8 @@
   "GET /api/bilan#cold": {"url": "/api/bilan", "cold": true, "runs": 15, "p95_ms": 1200, "queries": 23},
   "GET /api/bilan/wordlist#cold": {"url": "/api/bilan/wordlist", "cold": true, "runs": 15, "p95_ms": 1200, "queries": 13},
   "GET /api/bilan/words#cold": {"url": "/api/bilan/words", "cold": true, "runs": 15, "p95_ms": 1200, "queries": 13},
+  "GET /api/monde": {"p95_ms": 50, "queries": 5},
+  "GET /api/monde/content": {"session_done": true, "p95_ms": 100, "queries": 5},
   "GET /api/db/status": {"p95_ms": 50, "queries": 4}
  }
 }
