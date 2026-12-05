@@ -20,7 +20,6 @@ from datetime import datetime, timedelta
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.config import get_settings
 from app.content import monde as content
 from app.content.packs import pack_by_slug
 from app.models import Card, Item, Profile, User, WorldItem, WorldPlayer
@@ -34,6 +33,9 @@ FEATURE = "monde"
 PACK = "monde"
 POSITION_EVERY = timedelta(seconds=1)  # the app sends at most one position every 2 s; a little slack here
 SHOW_ANSWER_AFTER = 2  # wrong tries before the right answer is shown (lib/choice.js's rule)
+# The dev server's --monde-debug (scripts/dev_server.py sets it): every quest open, POST /api/monde/debug/items.
+# A module flag, never a setting: no environment variable or .env of a deployed pod can turn it on.
+DEBUG = False
 COVERAGE = 0.9  # share of a quest's words the learner must have met (a meaning card) for it to be offered
 MAIN_EVERY = timedelta(days=7)  # at most one quest of the main thread a week (the pilot's starters apart)
 WORDS_PER_DAY = 3
@@ -78,8 +80,10 @@ def _guard(db: Session, user: User, now: datetime) -> None:
         raise Locked()
 
 
-def _player(db: Session, user: User, now: datetime) -> WorldPlayer:
-    row = db.get(WorldPlayer, user.id)
+def _player(db: Session, user: User, now: datetime, lock: bool = False) -> WorldPlayer:
+    # `lock`: a step answered twice at once (a double tap, two tabs) is judged one after the other, so a gift or a
+    # reward is never granted twice (PostgreSQL's FOR UPDATE; SQLite writes one at a time anyway).
+    row = db.get(WorldPlayer, user.id, with_for_update=lock)
     if row is None:
         world = content.content()
         zone = world.zones["sanctuaire"]
@@ -219,7 +223,7 @@ def quest_status(ctx: Ctx, quest: content.Quest) -> dict:
         return {**out, "status": "done"}
     if steps or mine.get("started_at"):
         return {**out, "status": "active"}
-    if get_settings().monde_debug:
+    if DEBUG:
         return {**out, "status": "open"}
     if not ctx.holds(quest.requires):
         return {**out, "status": "hidden", "why": "requires"}
@@ -292,7 +296,7 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
         "inventory": _inventory_out(ctx),
         "flags": sorted(ctx.flags()),
         "words": _met_words(db, user, ctx, lang),
-        "debug": get_settings().monde_debug,
+        "debug": DEBUG,
     }
     db.commit()
     return out
@@ -418,8 +422,8 @@ def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
 # ---------------------------------------------------------------- actions
 
 def save_position(db: Session, user: User, now: datetime, zone_id: str, x: int, y: int, facing: str) -> dict:
-    """Where the avatar stopped. A walkable tile of the zone the learner is in, or of a zone one of its exits leads
-    to (the learner just took it); at most one move a second."""
+    """Where the avatar stopped. A walkable tile of the zone the learner is in, or the landing tile of one of its
+    exits (the learner just took it); at most one move a second."""
     _guard(db, user, now)
     world = content.content()
     row = _player(db, user, now)
@@ -429,8 +433,10 @@ def save_position(db: Session, user: User, now: datetime, zone_id: str, x: int, 
     if zone_id != row.zone:
         here = world.zones.get(row.zone)
         ctx = Ctx(db, user, row, now)
-        if here is None or not any(e.to.zone == zone_id and ctx.holds(e.requires) for e in here.exits):
-            raise Invalid("No way from here to that zone")
+        # Only onto the landing tile of an exit of the zone one is in: never anywhere in the other zone.
+        if here is None or not any(e.to.zone == zone_id and (e.to.x, e.to.y) == (x, y) and ctx.holds(e.requires)
+                                   for e in here.exits):
+            raise Invalid("No way from here to that tile of that zone")
     if not zone.walkable(x, y):
         raise Invalid("Not a walkable tile")
     # A move within a second of the last write is refused (the same tile again, a "still here", never is).
@@ -568,7 +574,7 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     step = quest.step(step_id) if quest else None
     if step is None:
         raise NotFound()
-    row = _player(db, user, now)
+    row = _player(db, user, now, lock=True)
     ctx = Ctx(db, user, row, now)
     status = quest_status(ctx, quest)
     if status["status"] == "hidden":
@@ -649,7 +655,7 @@ def add_words(db: Session, user: User, slugs: list[str], now: datetime) -> dict:
     pack = pack_by_slug(PACK)
     if pack is None:
         raise Invalid("No monde pack")
-    row = _player(db, user, now)
+    row = _player(db, user, now, lock=True)  # two taps at once never give a word two cards
     ctx = Ctx(db, user, row, now)
     met = {w for q in content.content().quests.values() if ctx.done(q) for w in q.new_words}
     order = {s: n for n, s in enumerate(pack.slugs())}
@@ -667,7 +673,7 @@ def add_words(db: Session, user: User, slugs: list[str], now: datetime) -> dict:
 
 def debug_give(db: Session, user: User, now: datetime, item_id: str) -> dict:
     """The dev server's `--monde-debug` only: an object in the inventory, to try a quest or the house."""
-    if not get_settings().monde_debug:
+    if not DEBUG:
         raise NotFound()
     _guard(db, user, now)
     if item_id not in content.content().items:

@@ -106,6 +106,12 @@
     {"id": "sugi-v4", "art": "sugi", "x": 3, "y": 45, "solid": false},
     {"id": "bambou-v3", "art": "bambou", "x": 31, "y": 36, "solid": false},
     {"id": "buisson-v5", "art": "buisson", "x": 22, "y": 44, "solid": true},
+    {"id": "lanterne-m1", "art": "lanterne", "x": 17, "y": 41, "solid": true},
+    {"id": "lanterne-m2", "art": "lanterne", "x": 22, "y": 41, "solid": true, "flip": true},
+    {"id": "toro-m1", "art": "toro", "x": 11, "y": 39, "solid": true},
+    {"id": "banc-riviere", "art": "banc", "x": 27.5, "y": 44, "solid": [[27, 44], [28, 44]]},
+    {"id": "buisson-m1", "art": "buisson", "x": 3, "y": 41, "solid": true},
+    {"id": "buisson-m2", "art": "buisson", "x": 25, "y": 36, "solid": true, "flip": true},
     {"id": "roseaux-v1", "art": "roseaux", "x": 16, "y": 46, "solid": true},
     {"id": "roseaux-v2", "art": "roseaux", "x": 24, "y": 46, "solid": true, "flip": true},
     {"id": "roseaux-v3", "art": "roseaux", "x": 8, "y": 50, "solid": true},
@@ -114,11 +120,11 @@
     {"id": "sugi-v5", "art": "sugi", "x": 25, "y": 52, "solid": false, "flip": true}
   ],
   "npcs": [
-    {"npc": "kon", "x": 22, "y": 8, "facing": "w"},
+    {"npc": "kon", "x": 22, "y": 6, "facing": "w"},
     {"npc": "tsuru", "x": 13, "y": 11, "facing": "e"},
     {"npc": "obaachan", "x": 6, "y": 25, "facing": "e"},
     {"npc": "rai", "x": 11, "y": 26, "facing": "w"},
-    {"npc": "gensan", "x": 23, "y": 22, "facing": "w"}
+    {"npc": "gensan", "x": 24, "y": 22, "facing": "w"}
   ],
   "places": [
     {"id": "escalier", "x": 19, "y": 5, "name_jp": "かいだん", "name_fr": "L'escalier du sanctuaire", "name_en": "The shrine's stairs"},

@@ -461,6 +461,31 @@ def is_punct(text: str) -> bool:
 
 # ---------------------------------------------------------------- checks
 
+TILE = 32  # frontend/src/monde/map.js
+TALL = 60  # a drawing this tall turns see-through over the avatar (engine.js), never over an inhabitant
+NPC_W, NPC_H = 40, 48  # an inhabitant's drawing (art.json)
+
+
+def _hidden_behind(zone: Zone, x: int, y: int, art: dict[str, dict]) -> str | None:
+    """A tall prop drawn over an inhabitant standing at (x, y): its feet above the prop's base and more than a third
+    of its body under the drawing. Inhabitants stand still, and only the avatar makes a prop see-through."""
+    cx, feet = x * TILE + TILE / 2, y * TILE + TILE
+    for p in zone.props:
+        meta = art.get(p.art)
+        if not meta or meta["h"] < TALL:
+            continue
+        wx, wy = p.x * TILE + TILE / 2, p.y * TILE + TILE
+        left = wx - (meta["w"] - meta["anchor"][0] if p.flip else meta["anchor"][0])
+        top = wy - meta["anchor"][1]
+        if not (feet < wy - 6 and feet > top + 10):
+            continue
+        overlap_x = max(0.0, min(cx + NPC_W / 2, left + meta["w"]) - max(cx - NPC_W / 2, left))
+        overlap_y = max(0.0, min(feet, wy) - max(feet - NPC_H, top))
+        if overlap_x * overlap_y > NPC_W * NPC_H / 3:
+            return p.id
+    return None
+
+
 def check_zone(zone: Zone, art: dict[str, dict], npcs: set[str], quests: set[str], signs: set[str] = frozenset(),
                items: set[str] = frozenset()) -> list[str]:
     where = f"monde zone [{zone.id}]"
@@ -505,6 +530,12 @@ def check_zone(zone: Zone, art: dict[str, dict], npcs: set[str], quests: set[str
             errors.append(f"{where}: {n.npc!r} does not stand on walkable ground")
         if n.quest is not None and n.quest not in quests:
             errors.append(f"{where}: {n.npc!r}: unknown quest {n.quest!r}")
+        solid = next((p.id for p in zone.props if (n.x, n.y) in p.solid_tiles()), None)
+        if solid:
+            errors.append(f"{where}: {n.npc!r} stands on the footprint of {solid!r}")
+        hider = _hidden_behind(zone, n.x, n.y, art)
+        if hider:
+            errors.append(f"{where}: {n.npc!r} at ({n.x}, {n.y}) is hidden behind {hider!r}: move one of them")
     if not zone.walkable(zone.spawn.x, zone.spawn.y):
         errors.append(f"{where}: the spawn ({zone.spawn.x}, {zone.spawn.y}) is not walkable")
     for pl in zone.places:

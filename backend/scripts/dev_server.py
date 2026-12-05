@@ -162,9 +162,9 @@ def main() -> None:
     parser.add_argument("--monde-debug", action="store_true")
     args = parser.parse_args()
     if args.monde_debug:
-        from app.config import get_settings
+        from app.services import monde as monde_service
 
-        get_settings().monde_debug = True
+        monde_service.DEBUG = True
     migrate()
     if args.seed:
         seed()

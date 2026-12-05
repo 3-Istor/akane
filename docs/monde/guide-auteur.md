@@ -95,7 +95,8 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
 - Lieu ou zone : `zones/<id>.json` (le sol en caractères de la `legend`, matériaux `herbe`, `gravier`, `paves`,
   `terre`, `marches`, `planches` où l'on marche, `eau`, `bois`, `rails` où l'on ne marche pas), le décor (`props`,
   dessins de `tools/art/monde/props.py` et `facades.py`), les sorties (`exits` : une case marchable et la case
-  d'arrivée dans l'autre zone, jamais sur une sortie de celle-ci).
+  d'arrivée dans l'autre zone, jamais sur une sortie de celle-ci). Un habitant ne se tient ni sur l'emprise d'un
+  décor, ni caché derrière un grand décor (arbre, maison, torii : le validateur le refuse, déplace l'un ou l'autre).
 
 ## Tester
 

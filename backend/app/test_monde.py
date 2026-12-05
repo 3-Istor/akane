@@ -71,7 +71,7 @@ def play(client, quest_id, until=None):
         if s.type == "go":
             zone = content.content().zones[s.zone]
             if s.zone == "village":
-                walk_to(client, "village", 19, 2)
+                walk_to(client, "village", 19, 3)
             place = zone.place(s.place) if s.place else zone.spawn
             walk_to(client, s.zone, place.x, place.y)
         response = step(client, quest_id, s.id, RIGHT.get(quest_id, {}).get(s.id))
@@ -192,7 +192,9 @@ def test_one_goes_down_to_the_village_by_the_path_and_back(client, db):
     user = me(client, db)
     session_done(db, user)
     client.get("/api/monde")
-    walk_to(client, "village", 19, 2)  # the shrine's exit leads there
+    later(2)
+    assert client.put("/api/monde/position", json={"zone": "village", "x": 19, "y": 16}).status_code == 422  # not a landing
+    walk_to(client, "village", 19, 3)  # the shrine's exit lands there
     assert client.get("/api/monde").json()["zone"] == "village"
     walk_to(client, "village", 19, 16)
     walk_to(client, "sanctuaire", 7, 27)
@@ -260,7 +262,7 @@ def test_go_is_right_once_the_player_is_in_the_zone(client, db):
     play(client, "prologue", until="descendre")
     away = step(client, "prologue", "descendre").json()
     assert away["ok"] is False and away["miss"] == "elsewhere"
-    walk_to(client, "village", 19, 2)
+    walk_to(client, "village", 19, 3)
     there = step(client, "prologue", "descendre").json()
     assert there["ok"] is True and there["next"] == "village"
 
@@ -477,11 +479,16 @@ def test_the_new_words_met_go_to_the_reviews_three_a_day_from_tomorrow(client, s
 
 
 def test_debug_items_only_on_the_dev_server(client, db, monkeypatch):
-    from app.config import get_settings
+    from app.config import Settings
+    from app.services import monde as monde_service
 
     session_done(db, me(client, db))
     assert client.post("/api/monde/debug/items", json={"item": "sakana"}).status_code == 404
-    monkeypatch.setattr(get_settings(), "monde_debug", True)
+    # No environment variable can turn it on in a deployed pod: it is not a setting.
+    monkeypatch.setenv("MONDE_DEBUG", "true")
+    assert not hasattr(Settings(), "monde_debug")
+    assert client.post("/api/monde/debug/items", json={"item": "sakana"}).status_code == 404
+    monkeypatch.setattr(monde_service, "DEBUG", True)
     assert client.post("/api/monde/debug/items", json={"item": "sakana"}).json()["inventory"] == [{"item": "sakana", "n": 1}]
     assert client.post("/api/monde/debug/items", json={"item": "nope"}).status_code == 422
     assert client.get("/api/monde").json()["quests"]["kon-oyatsu"]["status"] == "open"  # every quest open
@@ -553,6 +560,22 @@ def test_an_uneven_ground_is_refused(world_copy):
 ])
 def test_zone_checks(world_copy, change, message):
     rewrite_zone(world_copy, change)
+    with pytest.raises(ContentError, match=message):
+        content.load(world_copy)
+
+
+def _village_npc(name, x, y):
+    def change(z):
+        next(n for n in z["npcs"] if n["npc"] == name).update(x=x, y=y)
+    return change
+
+
+@pytest.mark.parametrize("change, message", [
+    (_village_npc("kon", 22, 8), "'kon' at \\(22, 8\\) is hidden behind 'kusunoki'"),  # behind the camphor tree
+    (_village_npc("gensan", 23, 22), "'gensan' stands on the footprint of 'lanterne-v2'"),
+])
+def test_an_inhabitant_is_never_hidden_by_a_prop(world_copy, change, message):
+    rewrite(world_copy, "zones/village.json", change)
     with pytest.raises(ContentError, match=message):
         content.load(world_copy)
 
