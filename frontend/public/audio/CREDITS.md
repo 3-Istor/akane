@@ -24,3 +24,11 @@ Ce crédit doit apparaître dans l'appli, à un endroit que l'on trouve en cherc
 Conditions de la voix : https://zunko.jp/con_ongen_kiyaku.html
 Page de la voix : https://voicevox.hiroshiba.jp/product/shikoku_metan/
 Conditions du logiciel VOICEVOX : https://voicevox.hiroshiba.jp/term/
+
+## Écoute du cap JLPT
+
+- Fichiers : `jlpt/<id>.m4a`, 12 items (N5 et N4), les phrases du script lues à la suite
+- Voix : 四国めたん, style ノーマル (identifiant 2), crédit **VOICEVOX:四国めたん**
+- Moteur : VOICEVOX Engine 0.26.2, `voicevox/voicevox_engine:nvidia-latest`, sur GPU
+- Vitesse : 0.95
+- Date de génération : 5 décembre 2026
