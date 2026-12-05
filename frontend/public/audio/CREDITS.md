@@ -46,3 +46,4 @@ Conditions du logiciel VOICEVOX : https://voicevox.hiroshiba.jp/term/
 - 33 fichiers normaux (dont 1 item JLPT) et 24 fichiers lents régénérés avec les lectures imposées de `tools/voice/readings.json` (texte affiché inchangé)
 - Voix : 四国めたん, style ノーマル (identifiant 2), crédit **VOICEVOX:四国めたん** ; moteur VOICEVOX Engine 0.26.2 sur GPU ; vitesses inchangées (0.95, lente 0.72)
 - Date de génération : 5 décembre 2026
+- Retouche d'intonation (みかんを とお, 10分, 七夕) : 7 fichiers normaux, dont l'item JLPT n5-li-05, et 2 lents, même voix, même moteur, le 5 décembre 2026
