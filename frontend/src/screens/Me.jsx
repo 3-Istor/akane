@@ -158,6 +158,8 @@ function Solid({ value, learning, hanko, labelKey, children }) {
 
 const ENTRIES = [
   { id: 'bilan', href: '#/bilan', hanko: '振', title: 'bilan.progressLink', sub: 'bilan.progressSub', accent: true },
+  // Le carnet de Kon: only for a learner Kon prepares sessions for, with the switch on.
+  { id: 'carnet', href: '#/carnet', hanko: '帳', title: 'carnet.title', sub: 'me.carnetSub', carnet: true },
   { id: 'profile', href: '#/profil', hanko: '名', title: 'home.profileLink', sub: 'progress.profileSub' },
   { id: 'village', href: '#/village', hanko: '村', title: 'village.title', sub: 'me.villageSub' },
   { id: 'settings', href: '#/moi/reglages', hanko: '設', title: 'settings.title', sub: 'me.settingsSub' },
@@ -204,7 +206,8 @@ export default function Me() {
   }, [attempt])
 
   const lookups = lookupSummary(stats)
-  const entries = ENTRIES.filter((e) => !e.admin || me?.is_admin === true)
+  const carnetOn = me?.ai_plan === true && me?.flags?.night_plan !== false && me?.flags?.kon_notebook !== false
+  const entries = ENTRIES.filter((e) => (!e.admin || me?.is_admin === true) && (!e.carnet || carnetOn))
 
   return (
     <main className="progress me">

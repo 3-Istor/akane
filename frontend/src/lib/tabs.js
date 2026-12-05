@@ -42,6 +42,7 @@ const TAB_OF = {
   bilanView: 'me',
   bilanWord: 'me',
   quartiers: 'me',
+  carnet: 'me',
 }
 
 export function tabFor(routeName) {

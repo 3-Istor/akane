@@ -54,6 +54,10 @@ const S = {
   retention: { label: 'Expertium, Retention', url: 'https://expertium.github.io/Retention.html' },
   // Le monde: intrinsic integration, the language as the game's mechanic (idees-recherche.md, ajout du 05/12/2026).
   habgood: { label: 'Habgood, 2007', url: 'https://eprints.nottingham.ac.uk/10385' },
+  // Le carnet de Kon: open learner models; the petit plus: Anki's preview mode (sources of
+  // docs/superpowers/specs/2026-12-05-carnet-de-kon-design.md, from the research note R2 of 05/12/2026).
+  olm: { label: 'Bull & Kay, 2013', url: 'https://research.birmingham.ac.uk/en/publications/open-learner-models-as-drivers-for-metacognitive-processes/' },
+  preview: { label: 'Anki, filtered decks', url: 'https://docs.ankiweb.net/filtered-decks.html' },
 }
 
 const f = (id, status, icon, { href = null, demo = null, source = null, flag = false } = {}) => ({
@@ -101,6 +105,9 @@ export const FEATURES = [
   f('speaking', 'test', '言', { href: '#/scenes', demo: 'speaking', source: S.swain }),
   // Le monde: open once the day's session is done (the fiche's link then leads there; before, its lock screen).
   f('monde', 'test', '里', { href: '#/monde', source: S.habgood }),
+  // Le carnet de Kon and its petit plus: both need la boucle de nuit (an admin's choice, the night_plan switch on).
+  f('kon_notebook', 'test', '帳', { href: '#/carnet', source: S.olm }),
+  f('kon_extra', 'test', '足', { href: '#/carnet/plus', source: S.preview }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),

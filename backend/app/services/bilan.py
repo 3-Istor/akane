@@ -957,6 +957,8 @@ def digest_part(db: Session, user: User, now: datetime) -> dict:
         "leech": [ids[r["slug"]] for r in rows if "leech" in r["tags"]][:6],
         "looked": [[ids[r["slug"]], r["lookups"]["story_recent"]] for r in rows if "looked_up" in r["tags"]][:6],
         "kanji_gap": [ids[r["slug"]] for r in rows if "sound_not_kanji" in r["tags"]][:6],
+        "slow": [ids[r["slug"]] for r in rows if "slow" in r["tags"]][:6],
+        "golden": [ids[r["slug"]] for r in rows if "golden" in r["tags"]][:6],
         "cal": {"sure": [cal["sure"]["n"], cal["sure"]["ok"]], "guess": [cal["guess"]["n"], cal["guess"]["ok"]]},
         "ms": {k[0]: round(v) if v else None for k, v in medians.items()},
     }

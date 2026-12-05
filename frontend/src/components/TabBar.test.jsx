@@ -9,7 +9,7 @@ describe('TabBar', () => {
   })
 
   it('lights Moi on the village, its parts, a card, the profile, Mon bilan, Réglages, Expériences and the dashboard', () => {
-    for (const route of ['village', 'place', 'ideas', 'villager', 'profile', 'bilan', 'bilanView', 'bilanWord', 'settings', 'labo', 'admin'])
+    for (const route of ['village', 'place', 'ideas', 'villager', 'profile', 'bilan', 'bilanView', 'bilanWord', 'carnet', 'settings', 'labo', 'admin'])
       expect([route, tabFor(route)]).toEqual([route, 'me'])
   })
 
@@ -23,7 +23,7 @@ describe('TabBar', () => {
   })
 
   it('knows every route: a tab or, on purpose, none', () => {
-    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'notFound']
+    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'konExtra', 'notFound']
     for (const route of ROUTE_NAMES) expect([route, tabFor(route) !== null || activities.includes(route)]).toEqual([route, true])
   })
 })

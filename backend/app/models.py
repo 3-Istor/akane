@@ -399,6 +399,10 @@ class NightPlan(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     # When the learner first started a session on the plan's day (followed or not, for the next night).
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    # Le carnet de Kon: what the agent noticed, as checked and counted by the server when the plan was saved
+    # ([{code, family, claim_fr, claim_en, items: [{id, slug, jp, reading, ...evidence}], family_evidence}]).
+    # None for a plan saved without findings (instructions before 2026-12-05.1).
+    findings: Mapped[list | None] = mapped_column(JSON, default=None)
 
 
 class NightTrace(Base):

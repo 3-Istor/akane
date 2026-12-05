@@ -1,0 +1,198 @@
+# Qualité de service : budgets mesurés et tests de régression (2026-12-05)
+
+Brian veut que l'appli reste aussi rapide qu'aujourd'hui : chaque fonctionnalité a un niveau de service chiffré
+(« se charge en moins de X ms »), vérifié à chaque pull request par le job `qos` de la CI. Un budget dépassé fait
+échouer la CI ; il ne se relève pas en silence.
+
+Point de départ : l'audit du 5 décembre et le travail « Fluidité »
+(`docs/superpowers/specs/2026-12-05-fluidite-design.md`). Les budgets ci-dessous gardent une marge sur les mesures
+de ce jour : assez large pour le bruit d'une machine de CI partagée, assez serrée pour attraper un retour en
+arrière (l'ancien Mon bilan, l'ancienne cascade de l'Accueil, un écran qui embarque une grosse dépendance).
+
+## Où sont les budgets
+
+| Quoi | Fichier des budgets | Vérifié par | Lancé par |
+|---|---|---|---|
+| Poids du build (premier chargement, écrans, chunks, polices, monde) | `frontend/budget.json` | `frontend/vite.budget.js` (greffon Vite) | chaque `vite build` : `make check`, l'image Docker, la CI |
+| Latence p95 et requêtes SQL par endpoint | `tools/qos/backend-budget.json` | `tools/qos/test_backend_latency.py` | `make qos-backend`, job `qos` |
+| Accueil dans Chrome (rendu, CLS, octets, images) | `tools/qos/browser-budget.json` | `tools/qos/test_browser_home.py` | `make qos-browser`, job `qos` |
+
+Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serve.py` (le build servi comme nginx),
+`tools/qos/conftest.py` (client, compteur SQL, tableau en fin de test).
+
+## Conditions de mesure
+
+- **Données lourdes** (`tools/qos/seed.py`, graine fixe, dates relatives à maintenant) : l'utilisateur de
+  `scripts/dev_server.py --seed` avec environ 3 mois d'usage, comme l'audit : 646 cartes, 15 529 révisions,
+  4 000 réponses tapées, 2 500 recherches, 25 000 événements, 69 jours de séance. Sur **PostgreSQL 16**.
+- **Backend** : l'appli FastAPI dans le processus du test (`TestClient`, traces OpenTelemetry créées mais pas
+  envoyées), 2 appels de chauffe puis 20 appels mesurés par endpoint (15 pour les variantes à froid). On garde le
+  p95 (19e valeur sur 20 ; la plus lente sur 15) et le plus grand nombre d'instructions SQL d'un appel. « À froid »
+  (`#cold`) : le cache de Mon bilan est vidé avant chaque appel, comme après une révision.
+- **Navigateur** : le build de production servi par `serve.py` (gzip -9 des fichiers comme le Dockerfile, en-têtes
+  de cache de `nginx.conf.template`, `/api` relayé), le backend de dev sur les données lourdes, Chrome piloté par
+  Playwright : 390×844, mobile, **CPU ×4, « Fast 4G »** (40 ms, 9 Mb/s descendant, 1,5 Mb/s montant). Une visite de
+  chauffe non comptée, puis 5 visites froides (contexte neuf) et 5 chaudes (seconde visite du même contexte, le cas
+  de tous les jours). Les budgets portent sur la **médiane** des 5 visites, sauf le CLS (le pire des 5).
+  - premier rendu : First Contentful Paint ;
+  - Accueil prêt : bouton de séance et carte de progression dans le DOM ;
+  - Accueil complet : dernier changement dans `<main>` (la réponse fraîche de `/api/home` en place) ;
+  - images : intervalles entre `requestAnimationFrame` pendant 2 s, Accueil immobile (animations du sanctuaire).
+- Ce qui n'est pas mesuré : le SSO, Cloudflare, le réveil des pods, un vrai téléphone (voir l'audit).
+
+## Budgets
+
+Mesures locales du 5 décembre (machine à 2 cœurs partagée avec d'autres travaux, donc plutôt pessimistes) ;
+colonne CI : le job `qos` sur la pull request (runner GitHub `ubuntu-latest`), nettement plus régulier : ses p95
+restent à moins de 2 fois sa médiane, contre jusqu'à 3 fois ici.
+
+### Premier chargement et poids du build (`frontend/budget.json`)
+
+Tailles gzip -9 (comme servies), polices en woff2 telles quelles. Déterministe : pas de marge pour le bruit, juste
+de la place pour grandir un peu.
+
+| Mesure | Aujourd'hui | Budget |
+|---|---|---|
+| Chunk principal `index-*.js` (gzip) | 135,9 Ko | 150 Ko |
+| JS du premier chargement | 135,9 Ko | 150 Ko |
+| CSS du premier chargement | 14,8 Ko | 18 Ko |
+| `index.html` (avec le papier d'ouverture) | 1,9 Ko | 3 Ko |
+| Police préchargée (Shippori Mincho 700 latin) | 33,7 Ko | 40 Ko |
+| **Total du premier chargement** (HTML, JS, CSS, police préchargée) | **186,4 Ko**, 4 fichiers | **210 Ko**, 6 fichiers |
+| Toutes les polices livrées (49 fichiers) | 2 017 Ko | 2 300 Ko |
+| Plus gros fichier de police | 70,4 Ko | 85 Ko |
+
+Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apporte pas (budget : +20 %, au moins
++3 Ko ; un écran nouveau a 40 Ko).
+
+| Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
+|---|---|---|---|---|---|---|
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 12,3 Ko | 16 Ko |
+| Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
+| Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
+| Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
+| Mistakes | 21,8 Ko | 27 Ko | | Jlpt, JlptTest, Scenes | 8,4 à 8,5 Ko | 12 Ko |
+| Settings | 20,2 Ko | 25 Ko | | Villager, Twins | 8,0 et 7,6 Ko | 11 Ko |
+| Kanji | 19,0 Ko | 23 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
+| Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 16,9 et 4,7 Ko | 20 et 8 Ko |
+| Admin | 16,5 Ko | 20 Ko | | Survival, Vigil | 4,9 et 3,2 Ko | 8 et 7 Ko |
+| Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,9 Ko | 5 Ko |
+
+Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
+760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).
+
+**Le monde de jeu** (`#/monde`) : l'écran fait 12,3 Ko ; tout le monde (écran, `src/monde/`, PixiJS, chargés par
+morceaux : 12 fichiers) 188 Ko ; budget du groupe `monde` : 220 Ko. Le premier chargement ne doit contenir ni
+`src/screens/Monde.jsx` ni PixiJS (`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit
+demander aucun des 12 fichiers du groupe, même pendant le préchargement des écrans suivants (test navigateur, qui lit
+la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
+
+### Accueil dans le navigateur (`tools/qos/browser-budget.json`)
+
+| Mesure (médiane de 5) | Fluidité, machine calme | Ici (6 passages) | CI | Budget |
+|---|---|---|---|---|
+| Froid : premier rendu | | 300 à 448 ms | 264 ms | 700 ms |
+| Froid : Accueil prêt | 496 ms | 581 à 932 ms | 534 ms | 1 000 ms |
+| Froid : Accueil complet | | 679 à 953 ms | 624 ms | 1 200 ms |
+| Chaud : premier rendu | | 168 à 360 ms | 144 ms | 400 ms |
+| Chaud : Accueil prêt | 181 ms | 236 à 470 ms | 166 ms | 450 ms |
+| Chaud : Accueil complet | | 339 à 417 ms | 221 ms | 600 ms |
+| CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | 0 | 0,05 |
+| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | 467 Ko | 650 Ko |
+| dont polices | 284 Ko (séance faite) | 181 Ko | 181 Ko | 260 Ko |
+| Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | 17 ms | 50 ms |
+| Appels `/api` de l'Accueil | 1 | `/api/home` seul | `/api/home` (plus `/api/events`, `/api/time`) |
+
+Variance : sur la CI, les 5 visites d'un passage sont à ±5 % de leur médiane (prêt à froid : 514 à 562 ms ; à
+chaud : 157 à 174 ms) ; d'un runner à l'autre (3 passages), la médiane de prêt va de 534 à 637 ms à froid et de 166
+à 206 ms à chaud. Ici, sur une machine chargée par d'autres travaux, une visite va de 527 à 2 128 ms (la
+première d'un passage, d'où la visite de chauffe) et la médiane d'un passage à l'autre varie de ±30 %. Les budgets
+visent la CI, qui fait foi : environ ×2 à ×2,7 sa mesure, juste au-dessus des pires médianes vues ici. Un retour de la
+cascade de l'Accueil (4 vagues : prêt à ≈1,3 s à froid, complet à 0,5 à 1,7 s à chaud dans l'audit) ou d'un décalage
+de mise en page (0,13 à 0,33) les dépasse. En local sur une machine très chargée, un budget de temps peut sauter :
+relancer, ou comparer avec le job de la CI.
+
+### Backend (`tools/qos/backend-budget.json`)
+
+p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus grand nombre d'instructions d'un appel
+(attrape un N+1 : une requête par carte en ferait des centaines) ; budget = mesure + 25 %, au moins +3.
+
+| Endpoint | Médiane ici | p95 vus ici (5 passages) | p95 CI | Budget p95 | SQL (budget) |
+|---|---|---|---|---|---|
+| `GET /api/home`, séance à faire | 37 à 72 ms | 45 à 111 ms | 45 ms | 200 ms | 33 (42) |
+| `GET /api/home`, séance faite | 78 ms | 132 ms | 100 ms | 250 ms | 58 (73) |
+| `POST /api/session/start` | 25 à 39 ms | 28 à 49 ms | 22 ms | 150 ms | 14 (18) |
+| `GET /api/bilan`, à froid | 156 à 272 ms | 328 à 509 ms | 295 ms | 1 200 ms | 18 (23) |
+| `GET /api/bilan`, en cache | 17 à 21 ms | 21 à 29 ms | 17 ms | 100 ms | 10 (13) |
+| `GET /api/bilan/wordlist`, à froid | 168 à 210 ms | 368 à 592 ms | 314 ms | 1 200 ms | 10 (13) |
+| `GET /api/bilan/wordlist`, en cache | 9 à 12 ms | 14 à 17 ms | 11 ms | 50 ms | 2 (5) |
+| `GET /api/bilan/words`, à froid (337 Ko) | 173 à 250 ms | 406 à 537 ms | 297 ms | 1 200 ms | 10 (13) |
+| `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 82 ms | 250 ms | 13 (17) |
+| `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 204 ms | 800 ms | 9 (12) |
+| `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | 5 et 7 ms | 50 et 100 ms | 2 (5) |
+| `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 27 à 28 ms | 150 ms | 5 à 7 |
+| `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 21 à 23 ms | 150 ms | 8 à 16 |
+| `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 9 et 26 ms | 100 ms | 3 et 10 |
+| `GET /api/kanji`, `/kanji/{char}` | 16 à 29 ms | 20 à 57 ms | 12 ms | 100 et 150 ms | 3 et 6 |
+| `GET /api/jlpt`, `/jlpt/drill` | 6 à 13 ms | 7 à 22 ms | 5 et 12 ms | 50 et 100 ms | 3 et 6 |
+| tous les autres GET | 2 à 30 ms | 2 à 44 ms | 2 à 23 ms | 50 à 150 ms | 1 à 13 |
+
+Règle des budgets : 50 ms quand le p95 vu est sous 20 ms, 100 ms sous 40 ms, 150 ms au-delà ; les lents ont le leur
+(environ ×2 à ×2,5 du pire p95 vu). L'ancien Mon bilan (médiane 841 ms, p95 1 788 ms à l'audit) et l'ancienne liste
+des mots (647 ms) dépassent leurs budgets. Le tableau complet s'affiche à la fin de chaque passage (section
+« service levels » de pytest, et `QOS_REPORT=fichier.json` pour le garder).
+
+`test_backend_every_get_endpoint_has_a_budget` échoue quand un GET de `/api` n'a pas sa ligne dans
+`backend-budget.json` (ou qu'une ligne nomme un endpoint disparu) : un nouvel endpoint arrive avec son budget. Seul
+`GET /api/jlpt/tests/{attempt_id}` est sauté (pas de test JLPT dans les données lourdes ; même travail que
+`GET /api/jlpt`).
+
+## Lancer les mesures
+
+```sh
+make qos-db                      # un PostgreSQL jetable dans Docker (port 54330), ou QOS_DB_HOST/PORT/USER/PASSWORD
+make qos-backend                 # ≈40 s : données lourdes (créées au premier passage), latence et SQL
+make qos-browser                 # ≈1 min 40 : build, puis l'Accueil dans Chrome (QOS_PYTHON : un Python avec Playwright)
+make qos                         # les deux
+cd frontend && BUDGET_REPORT=1 npx vite build   # chaque poids à côté de son budget
+```
+
+Les données lourdes sont datées du jour où elles sont créées et ne sont pas recréées ensuite : sur une base gardée
+plusieurs jours, les cartes deviennent dues l'une après l'autre et les mesures dérivent. Mesurer sur une base neuve
+(`docker stop akane-qos-db && make qos-db`), comme la CI.
+
+Un build qui échoue sur un poids le dit avec chaque mesure dépassée et son budget ; l'image Docker est construite par
+le même `vite build`, donc une release ne part pas avec un poids hors budget. Comme `package-lock.json` n'est pas
+versionné, une version mineure d'une dépendance peut faire bouger un poids sans changement de code : le message nomme
+le chunk, `BUDGET_REPORT=1` le détaille.
+
+Le job `qos` de `.github/workflows/ci.yml` fait la même chose sur un runner de la CI, avec un service PostgreSQL 16
+(sur un port libre de la machine, jamais 5432 fixe), sur chaque pull request et chaque push sur `main`, en parallèle des autres jobs (il ne bloque pas la construction des
+images ; environ 3 min : installation 30 s, backend 30 s, build et navigateur 1 min 40). Le Chrome du runner est utilisé s'il y en a un, sinon le Chromium de Playwright est installé. La vérification
+de la CMP (`cnp-verify.yml`) n'est pas touchée : elle vise un environnement derrière le SSO, où ces mesures n'ont pas
+leurs données lourdes. Pas d'environnement de staging nécessaire.
+
+## Quand un budget échoue
+
+1. **Relancer une fois** le job si c'est une mesure de temps qui dépasse de peu : une machine de CI partagée a des
+   à-coups. Deux échecs de suite, ou un dépassement net (×1,5 et plus), c'est une régression.
+2. **Lire le message** : il nomme l'endpoint, l'écran ou le chunk, la mesure et le budget ; le tableau de fin
+   (backend) et les lignes « Home cold/warm » (navigateur) donnent toutes les valeurs.
+3. **Chercher la cause** avant de toucher au budget :
+   - trop de requêtes SQL : un N+1 (une requête par carte, par mot) ; charger en une requête (`in_`, jointure) ;
+   - un endpoint lent : `QOS_REPORT`, puis profiler l'appel (cProfile sur `TestClient`, comme pour Mon bilan) ;
+     index manquant, objets ORM en masse, calcul refait à chaque appel ;
+   - un écran ou le premier chargement qui grossit : `BUDGET_REPORT=1 npx vite build` ; une dépendance importée
+     statiquement au lieu de `import()`, un écran importé par l'Accueil, des chaînes déplacées dans le chunk principal ;
+   - le monde dans le premier chargement ou demandé par l'Accueil : un import statique de `src/screens/Monde.jsx`,
+     de `src/monde/` ou de PixiJS depuis l'Accueil, ou `Monde` ajouté au préchargement (`AHEAD` dans `App.jsx`) ;
+   - l'Accueil qui demande d'autres `/api` : la cascade revient ; passer par `GET /api/home` ;
+   - un CLS : un bloc inséré au-dessus de ce qui est déjà affiché, une hauteur non réservée.
+4. **Relever un budget** seulement quand la hausse est voulue et vaut son coût (une fonctionnalité nouvelle et
+   utile), dans la même pull request : nouvelle mesure dans ce document, nouveau budget avec la même marge, et une
+   phrase qui dit pourquoi. Un budget n'est jamais relevé pour faire passer une CI rouge sans comprendre.
+5. **Baisser un budget** quand une optimisation gagne nettement, pour garder le gain.
+
+Relèvements faits :
+
+- 5 décembre 2026, écran `Me` de 9 à 20 Ko : la carte des quartiers du sanctuaire (PR #44) s'affiche en tête de l'onglet Moi, son code y est donc chargé (16,9 Ko mesurés).

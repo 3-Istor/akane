@@ -43,6 +43,9 @@ const ROUTES = [
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
   { name: 'monde', pattern: /^\/monde$/ },
   { name: 'quartiers', pattern: /^\/quartiers$/ },
+  // Le carnet de Kon (under Moi) and its petit plus (an activity, without the bar).
+  { name: 'carnet', pattern: /^\/carnet$/ },
+  { name: 'konExtra', pattern: /^\/carnet\/plus$/ },
 ]
 
 // Addresses of the five-tab app, kept working: each is replaced in place by its new home (no history entry).
