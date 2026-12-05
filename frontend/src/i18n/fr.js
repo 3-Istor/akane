@@ -105,6 +105,8 @@ export default {
   'omikuji.title': "L'omikuji du jour",
   'omikuji.text': "Un omikuji, c'est un papier de fortune tiré au sanctuaire. Séance faite : Kon t'en offre un.",
   'omikuji.draw': 'Tirer mon papier',
+  'omikuji.reopen': 'Revoir mon omikuji : {rank}, {line}',
+  'omikuji.fold': 'Replier',
   'omikuji.showReading': 'Voir la lecture',
   'omikuji.rank.daikichi': 'Grande chance',
   'omikuji.rank.chukichi': 'Belle chance',

@@ -104,6 +104,8 @@ export default {
   'omikuji.title': "Today's omikuji",
   'omikuji.text': 'An omikuji is a fortune slip drawn at the shrine. Session done: Kon offers you one.',
   'omikuji.draw': 'Draw my fortune',
+  'omikuji.reopen': 'Open my omikuji again: {rank}, {line}',
+  'omikuji.fold': 'Fold',
   'omikuji.showReading': 'Show the reading',
   'omikuji.rank.daikichi': 'Great luck',
   'omikuji.rank.chukichi': 'Good luck',

@@ -35,13 +35,34 @@ describe('Omikuji', () => {
     expect(html).not.toMatch(/>Draw</)
   })
 
-  it('shows the slip in place of the card once drawn today, ready to take the focus', () => {
+  it('folds a slip read earlier today into one line under the session button, a tap to open it again', () => {
     stubStorage(dayKey())
     const html = render()
-    expect(html).toContain('omikuji--open')
-    expect(html).toContain('tabindex="-1"')
+    expect(html).toContain('omikuji-line')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toMatch(/Revoir mon omikuji : [^"]+, [^"]+/)
     expect(html).not.toContain('omikuji--closed')
+    expect(html).not.toContain('omikuji__slip')
     expect(html).not.toContain('Tirer mon papier')
+  })
+
+  it('says the folded line in English too', () => {
+    stubStorage(dayKey())
+    setLanguage('en')
+    expect(render()).toContain('Open my omikuji again: ')
+  })
+
+  it('opens the slip at the draw, focused and scrolled into view (no smooth scroll with reduced motion), with a way to fold it', () => {
+    const source = readFileSync(new URL('./Omikuji.jsx', import.meta.url), 'utf8')
+    const draw = source.slice(source.indexOf('const draw = () => {'), source.indexOf('const reopen'))
+    expect(draw).toMatch(/setOpen\(true\)/)
+    expect(draw).toMatch(/setFocus\(\{ to: 'slip' \}\)/)
+    expect(source).toMatch(/prefers-reduced-motion: reduce/)
+    expect(source).toMatch(/behavior: still \? 'auto' : 'smooth'/)
+    expect(source).toMatch(/tabIndex=\{-1\}/)
+    // Folding gives the focus back to the line, so a keyboard or screen reader user is not lost.
+    expect(source.slice(source.indexOf('const fold = () => {'))).toMatch(/setFocus\(\{ to: 'line' \}\)/)
+    expect(source).toContain("t('omikuji.fold')")
   })
 
   it('offers a new draw on another day', () => {
