@@ -1,0 +1,53 @@
+/* Four small speed buttons in one rounded strip; the chosen one is filled. */
+.speed {
+  display: inline-flex;
+  align-items: stretch;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--warm-white);
+  flex-shrink: 0;
+}
+
+.speed__opt {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 5px;
+  border: 0;
+  border-left: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.speed__opt:first-child {
+  border-left: 0;
+}
+
+.speed__opt--on {
+  background: var(--ink);
+  color: var(--warm-white);
+}
+
+.speed__opt:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.speed--indigo {
+  border-color: var(--warm-white);
+  background: transparent;
+}
+
+.speed--indigo .speed__opt {
+  color: var(--warm-white);
+  border-left-color: color-mix(in srgb, var(--warm-white) 30%, transparent);
+}
+
+.speed--indigo .speed__opt--on {
+  background: var(--warm-white);
+  color: var(--indigo, #1f2a44);
+}

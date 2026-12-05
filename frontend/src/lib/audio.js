@@ -127,11 +127,120 @@ export function probe(url, fetcher = globalThis.fetch) {
   return probes.get(url)
 }
 
+// ---------------------------------------------------------------- speed
+// The learner's speed for the spoken audio (story sentences, words, examples), kept on the device. The ear dojo
+// and the JLPT listening call play() without a rate: always x1. The pitch is preserved (the voice stays the same).
+
+export const RATES = [0.75, 1, 1.25, 1.5]
+const RATE_KEY = 'akane.audio.rate'
+const rateListeners = new Set()
+
+function storedRate() {
+  try {
+    const value = Number(window.localStorage.getItem(RATE_KEY))
+    return RATES.includes(value) ? value : 1
+  } catch {
+    return 1
+  }
+}
+
+let rate = typeof window === 'undefined' ? 1 : storedRate()
+
+export const getRate = () => rate
+export function subscribeRate(listener) {
+  rateListeners.add(listener)
+  return () => rateListeners.delete(listener)
+}
+
+export function setRate(value) {
+  if (!RATES.includes(value)) return
+  rate = value
+  try {
+    window.localStorage.setItem(RATE_KEY, String(value))
+  } catch {
+    // Private mode: the choice lasts until the page is reloaded.
+  }
+  // The sound being heard changes speed at once.
+  if (element && current.spoken) applyRate(element, current.src === current.url ? value : snapRate(value / (slowIndex?.ratio || 1)))
+  rateListeners.forEach((listener) => listener())
+}
+
+// Close to x1 is x1; never below x0.5 or above x2 (browsers mute outside about 0.25 to 4).
+export function snapRate(value) {
+  if (!Number.isFinite(value) || value <= 0) return 1
+  const clamped = Math.min(2, Math.max(0.5, value))
+  return Math.abs(clamped - 1) < 0.06 ? 1 : Math.round(clamped * 100) / 100
+}
+
+// The slow variant (tools/voice akane_voice.py build --slow): /audio/slow/index.json lists its files and the ratio of
+// its speed to the normal files'. Said slower by the voice engine, it sounds natural, unlike stretching.
+let slowIndex = null
+let slowPromise = null
+
+export function loadSlowIndex(fetcher = globalThis.fetch) {
+  if (slowIndex) return Promise.resolve(slowIndex)
+  if (!slowPromise) {
+    slowPromise = Promise.resolve()
+      .then(() => fetcher(`${BASE}/slow/index.json`))
+      .then((response) => {
+        const type = response?.headers?.get?.('content-type') ?? ''
+        if (!response?.ok || type.includes('text/html')) throw new Error('slow/index.json missing')
+        return response.json()
+      })
+      .then((data) => {
+        const ratio = Number(data?.ratio)
+        if (!(ratio > 0 && ratio < 1)) throw new Error('slow/index.json without ratio')
+        const stories = {}
+        for (const [slug, names] of Object.entries(data?.stories ?? {})) {
+          if (Array.isArray(names)) stories[slug] = new Set(names)
+        }
+        slowIndex = { ratio, words: new Set(Array.isArray(data?.words) ? data.words : []), stories }
+        return slowIndex
+      })
+      .catch(() => null)
+  }
+  return slowPromise
+}
+
+export function resetSlowIndex() {
+  slowIndex = null
+  slowPromise = null
+}
+
+const WORD_RE = /^\/audio\/words\/([^/]+)\.m4a$/
+const SENTENCE_RE = /^\/audio\/stories\/([^/]+)\/([^/]+)\.m4a$/
+
+// What to play for `url` at `wanted` speed: below x1, the slow file when there is one (at the rate that makes up
+// the difference, x1 when close), else the normal file stretched. -> {src, rate}
+export function spokenSource(url, wanted, slow = slowIndex) {
+  if (wanted < 1 && slow?.ratio) {
+    const word = WORD_RE.exec(url ?? '')
+    const sentence = SENTENCE_RE.exec(url ?? '')
+    let src = null
+    if (word && slow.words.has(decodeURIComponent(word[1]))) src = `${BASE}/slow/words/${word[1]}.m4a`
+    if (sentence && slow.stories[decodeURIComponent(sentence[1])]?.has(decodeURIComponent(sentence[2]))) {
+      src = `${BASE}/slow/stories/${sentence[1]}/${sentence[2]}.m4a`
+    }
+    if (src) return { src, rate: snapRate(wanted / slow.ratio) }
+  }
+  return { src: url, rate: wanted }
+}
+
+function applyRate(audio, value) {
+  audio.defaultPlaybackRate = value
+  audio.playbackRate = value
+  // Keep the voice's pitch and timbre (older Safari and Firefox spell it their way).
+  audio.preservesPitch = true
+  audio.webkitPreservesPitch = true
+  audio.mozPreservesPitch = true
+}
+
 // ---------------------------------------------------------------- player
 
 let element = null
 let handlers = {}
 let snapshot = { url: null, status: 'idle' } // idle | playing | paused
+let current = { url: null, src: null, spoken: false } // the file really playing (the slow one, sometimes)
 const listeners = new Set()
 
 function emit(url, status) {
@@ -155,6 +264,12 @@ function player() {
   })
   element.addEventListener('error', () => {
     if (!snapshot.url) return
+    if (current.spoken && current.src !== current.url) {
+      // The slow file would not play: the normal one, stretched. Never a broken button.
+      const { onEnd, onError } = handlers
+      play(current.url, { onEnd, onError, rate, spoken: true })
+      return
+    }
     missing.add(snapshot.url)
     const { onError } = handlers
     finish()
@@ -165,11 +280,14 @@ function player() {
 
 // Plays url from the start, stopping whatever was playing (its onEnd is not called).
 // Call it from a user gesture (a tap, a key): browsers refuse audio before one.
-export function play(url, { onEnd, onError } = {}) {
+// rate: x1 unless given. spoken: the learner's speed applies (see playSpoken); `src` is then the file really played.
+export function play(url, { onEnd, onError, rate: playRate = 1, src = url, spoken = false } = {}) {
   const audio = player()
   handlers = { onEnd, onError }
+  current = { url, src, spoken }
   emit(url, 'playing')
-  audio.src = url
+  audio.src = src
+  applyRate(audio, playRate)
   const started = audio.play()
   started?.catch?.((error) => {
     if (snapshot.url !== url || error?.name === 'AbortError') return // replaced by another play or a stop
@@ -177,6 +295,12 @@ export function play(url, { onEnd, onError } = {}) {
     finish()
     failed?.(error)
   })
+}
+
+// Spoken audio (story sentences, words, examples) at the learner's speed, from the slow variant when there is one.
+export function playSpoken(url, options = {}) {
+  const { src, rate: playRate } = spokenSource(url, rate)
+  play(url, { ...options, src, rate: playRate, spoken: true })
 }
 
 // Plays urls one after the other (the example words of a kanji); a file that fails is skipped. Another sound

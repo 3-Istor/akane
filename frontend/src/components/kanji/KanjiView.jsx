@@ -8,7 +8,7 @@ import Art from '../Art.jsx'
 import Icon from '../Icon.jsx'
 import ListenWord, { useWordIndex } from '../ListenWord.jsx'
 import { useAudioState } from '../SpeakerButton.jsx'
-import { playSequence, stop, wordUrl } from '../../lib/audio.js'
+import { playSequence, playSpoken, stop, wordUrl } from '../../lib/audio.js'
 import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import { sfx, sfxVerdict } from '../../lib/sfx.js'
 import Credits from './Credits.jsx'
@@ -223,7 +223,7 @@ function ListenAll({ words }) {
       type="button"
       className={`kanji-listen${playing ? ' kanji-listen--playing' : ''}`}
       aria-pressed={playing}
-      onClick={() => (playing ? stop() : playSequence(urls))}
+      onClick={() => (playing ? stop() : playSequence(urls, { player: playSpoken }))}
     >
       <Icon name="speaker" size={18} />
       <span>{t(playing ? 'kanji.listenStop' : 'kanji.listenWords', { n: urls.length })}</span>

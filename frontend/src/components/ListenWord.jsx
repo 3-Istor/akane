@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { getWordIndex, loadWordIndex, subscribeWordIndex, wordUrl } from '../lib/audio.js'
+import { getWordIndex, loadSlowIndex, loadWordIndex, subscribeWordIndex, wordUrl } from '../lib/audio.js'
 import { useT } from '../i18n/index.js'
 import SpeakerButton from './SpeakerButton.jsx'
 
@@ -7,6 +7,7 @@ export function useWordIndex() {
   const index = useSyncExternalStore(subscribeWordIndex, getWordIndex, getWordIndex)
   useEffect(() => {
     if (!index) loadWordIndex()
+    loadSlowIndex() // the slow variant, for a speed below x1
   }, [index])
   return index
 }
