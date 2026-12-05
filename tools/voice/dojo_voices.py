@@ -91,11 +91,41 @@ def collect_jobs(words: list[dict], styles: dict[str, int], speed: float | None)
     return jobs
 
 
+# Pitch pairs a voice does not tell apart: measured on the generated files (dojo_pitch_check.py, 2026-12-05,
+# VOICEVOX 0.26.2): the two words' pitch contours differ by less than 1.8 semitones in that voice. A trial and its
+# replay stay in one voice that says every word of the pair, so dropping the voice from both words is enough.
+PITCH_UNCLEAR = {
+    ("hashi-pont", "hashi-baguettes"): ["takehiro", "akashi"],
+    ("ame-pluie", "ame-bonbon"): ["metan", "zundamon", "akashi"],
+    ("kaki", "kaki-huitre"): ["takehiro"],
+    ("kami-dieu", "kami-papier"): ["metan", "zundamon", "tsumugi", "takehiro", "akashi"],
+    ("sake-alcool", "sake-saumon"): ["takehiro"],
+    ("kiru-porter", "kiru-couper"): ["takehiro"],
+    ("kaeru-rentrer", "kaeru-changer"): ["takehiro", "kotarou"],
+    ("aki-automne", "aki-libre"): ["akashi"],
+    ("atsui-epais", "atsui-brulant"): ["takehiro", "kotarou", "akashi"],
+    ("ishi-pierre", "ishi-volonte"): ["metan", "zundamon", "tsumugi", "akashi"],
+}
+
+
+def unclear_voices() -> dict[str, set[str]]:
+    """Per word slug, the voices left out of the index because they blur its pitch pair."""
+    out: dict[str, set[str]] = {}
+    for pair, voices in PITCH_UNCLEAR.items():
+        for slug in pair:
+            out.setdefault(slug, set()).update(voices)
+    return out
+
+
 def dojo_index(manifest: dict) -> dict:
-    """The small file the app loads: the voices used and, per word, the voices it can be heard in."""
+    """The small file the app loads: the voices used and, per word, the voices it can be heard in (minus the voices
+    that blur its pitch pair, PITCH_UNCLEAR: their files stay, the app just never plays them)."""
     words: dict[str, list[str]] = {}
     used = []
+    unclear = unclear_voices()
     for entry in manifest.get("files", {}).values():
+        if entry["voice"] in unclear.get(entry["slug"], ()):
+            continue
         words.setdefault(entry["slug"], []).append(entry["voice"])
     for v in VOICES:  # catalogue order, only voices that have files
         if any(v["id"] in ids for ids in words.values()):
