@@ -10,6 +10,7 @@ import socket
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -78,16 +79,22 @@ def site():
     py = os.environ.get("QOS_BACKEND_PYTHON") or (
         str(BACKEND / ".venv/bin/python") if (BACKEND / ".venv/bin/python").exists() else sys.executable)
     env = dict(os.environ, OTEL_TRACES_EXPORTER="none")
-    subprocess.run([py, str(HERE / "seed.py")], cwd=BACKEND, env=env, check=True, capture_output=True)
+    seeded = subprocess.run([py, str(HERE / "seed.py")], cwd=BACKEND, env=env, capture_output=True, text=True)
+    assert seeded.returncode == 0, f"seed.py failed:\n{seeded.stdout[-2000:]}\n{seeded.stderr[-4000:]}"
     api_port, web_port = free_port(), free_port()
+    log = tempfile.TemporaryFile(mode="w+")  # the dev backend's output, shown if it never answers
     procs = [
         subprocess.Popen([py, "scripts/dev_server.py", "--port", str(api_port)], cwd=BACKEND, env=env,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
+                         stdout=log, stderr=subprocess.STDOUT),
         subprocess.Popen([sys.executable, str(HERE / "serve.py"), str(DIST), str(web_port),
                           f"http://127.0.0.1:{api_port}"]),
     ]
     try:
-        wait_for(f"http://127.0.0.1:{api_port}/health")
+        try:
+            wait_for(f"http://127.0.0.1:{api_port}/health")
+        except RuntimeError:
+            log.seek(0)
+            raise RuntimeError(f"the dev backend did not start:\n{log.read()[-4000:]}") from None
         base = f"http://127.0.0.1:{web_port}"
         wait_for(base + "/")
         yield base
@@ -95,6 +102,7 @@ def site():
         for p in procs:
             p.terminate()
             p.wait(10)
+        log.close()
 
 
 def visit(browser, base, warm):
