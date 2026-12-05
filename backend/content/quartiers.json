@@ -3,14 +3,14 @@
     {
       "id": "place", "theme": "01-personnes", "tag": "people-family",
       "name_jp": "広場", "name_reading": "ひろば", "name_fr": "La place", "name_en": "The square",
-      "resident": "tsuru", "line_jp": "おてがみ です", "line_fr": "Une lettre pour toi.", "line_en": "A letter for you.",
+      "resident": "tsuru", "line_jp": "おてがみです", "line_fr": "Une lettre pour toi.", "line_en": "A letter for you.",
       "story": "l-anniversaire-de-ken",
       "curiosities": [
         {"slug": "chichi", "text_fr": "On dit ちち pour son propre père, et おとうさん pour celui des autres ou pour l'appeler.", "text_en": "You say ちち for your own father, and おとうさん for someone else's, or to call him."},
         {"slug": "anata", "text_fr": "あなた existe, mais on l'évite : on appelle plutôt les gens par leur nom suivi de さん.", "text_en": "あなた exists, but people avoid it: they use the person's name followed by さん."},
         {"slug": "sensei", "text_fr": "せんせい ne sert pas qu'aux professeurs : on le dit aussi aux médecins, aux artistes et aux écrivains.", "text_en": "せんせい is not only for teachers: doctors, artists and writers are called せんせい too."},
         {"slug": "boku", "text_fr": "ぼく est un « je » plutôt masculin et familier ; わたし convient à tout le monde.", "text_en": "ぼく is a rather masculine, casual \"I\"; わたし suits everyone."},
-        {"slug": "kyoudai", "text_fr": "きょうだい veut dire frères et sœurs, même quand ce sont des sœurs : il s'écrit 兄弟, « grand frère, petit frère ».", "text_en": "きょうだい means siblings, even sisters: it is written 兄弟, \"older brother, younger brother\"."},
+        {"slug": "kyoudai", "text_fr": "きょうだい veut dire frères et sœurs, même s'il s'écrit 兄弟, « grand frère, petit frère » ; entre sœurs seulement, on dit plutôt しまい.", "text_en": "きょうだい means siblings, though it is written 兄弟, \"older brother, younger brother\"; for sisters only, people rather say しまい."},
         {"slug": "otona", "text_fr": "おとな, adulte : au Japon, on fête l'entrée dans l'âge adulte un lundi de janvier, le せいじんの ひ.", "text_en": "おとな, adult: in Japan, coming of age is celebrated on a Monday in January, せいじんの ひ."}
       ]
     },
@@ -35,7 +35,7 @@
       "story": "premiere-visite-au-sanctuaire",
       "curiosities": [
         {"slug": "getsuyoubi", "text_fr": "Les jours suivent les astres : 月 la lune, 火 le feu, 水 l'eau, 木 le bois, 金 l'or, 土 la terre, 日 le soleil.", "text_en": "The days follow the sky: 月 moon, 火 fire, 水 water, 木 wood, 金 gold, 土 earth, 日 sun."},
-        {"slug": "tsuitachi", "text_fr": "Le premier du mois se dit ついたち : un vieux mot pour la lune qui se lève, つきたち.", "text_en": "The first of the month is ついたち: an old word for the rising moon, つきたち."},
+        {"slug": "tsuitachi", "text_fr": "Le premier du mois se dit ついたち : de つきたち, « la lune qui commence », le jour où revenait la nouvelle lune.", "text_en": "The first of the month is ついたち: from つきたち, \"the moon begins\", the day the new moon came back."},
         {"slug": "shigatsu", "text_fr": "Avril se dit しがつ, jamais よんがつ ; juillet しちがつ, septembre くがつ.", "text_en": "April is しがつ, never よんがつ; July しちがつ, September くがつ."},
         {"slug": "kesa", "text_fr": "けさ, ce matin, s'écrit 今朝 : « maintenant » et « matin » ensemble.", "text_en": "けさ, this morning, is written 今朝: \"now\" and \"morning\" together."},
         {"slug": "hatsuka", "text_fr": "Le 20 du mois a son propre mot, はつか, comme les 20 ans, はたち.", "text_en": "The 20th of the month has its own word, はつか, as being 20 years old has はたち."},
@@ -99,7 +99,7 @@
     {
       "id": "ecole", "theme": "08-etudes-travail", "tag": "school-work",
       "name_jp": "寺子屋", "name_reading": "てらこや", "name_fr": "La petite école", "name_en": "The little school",
-      "resident": "mike", "line_jp": "しずかに ね", "line_fr": "Doucement, hein.", "line_en": "Quietly, now.",
+      "resident": "mike", "line_jp": "しずかにね", "line_fr": "Doucement, hein.", "line_en": "Quietly, now.",
       "story": "la-veille-de-l-examen",
       "curiosities": [
         {"slug": "kanji", "text_fr": "À l'école primaire, un élève japonais apprend 1 026 kanji.", "text_en": "In primary school, a Japanese pupil learns 1,026 kanji."},
@@ -116,9 +116,9 @@
       "story": "mille-torii-a-kyoto",
       "curiosities": [
         {"slug": "aoi", "text_fr": "あおい couvre le bleu et parfois le vert : le feu vert se dit あおしんごう.", "text_en": "あおい covers blue and sometimes green: a green light is あおしんごう."},
-        {"slug": "akai", "text_fr": "Le village teignait la soie à la garance, 茜 : c'est la teinte des torii, et le nom d'Akane.", "text_en": "The village once dyed silk with madder, 茜: the colour of the torii, and Akane's name."},
+        {"slug": "akai", "text_fr": "あかね, la garance, veut dire « racine rouge » : on en tirait un rouge profond. C'est le nom d'Akane.", "text_en": "あかね, madder, means \"red root\": it gave a deep red dye. It is Akane's name."},
         {"slug": "kirei", "text_fr": "きれい finit par い mais n'est pas un adjectif en い : on dit きれいな はな.", "text_en": "きれい ends in い but is not an い-adjective: you say きれいな はな."},
-        {"slug": "shizuka", "text_fr": "しずか, calme : à la bibliothèque, Mike le chuchote, しずかに ね.", "text_en": "しずか, quiet: at the library, Mike whispers it, しずかに ね."},
+        {"slug": "shizuka", "text_fr": "しずか, calme : à la bibliothèque, Mike le chuchote, しずかにね.", "text_en": "しずか, quiet: at the library, Mike whispers it, しずかにね."},
         {"slug": "natsukashii", "text_fr": "なつかしい n'a pas d'équivalent exact : la douceur d'un souvenir qui revient.", "text_en": "なつかしい has no exact match: the sweetness of a memory coming back."}
       ]
     },
