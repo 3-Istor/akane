@@ -29,7 +29,7 @@
     {"id": "suite", "type": "talk", "npc": "kon", "lines": [
       {"who": "kon", "seg": [{"t": "こっち", "g": "par ici", "ge": "this way"}, {"t": "、"}, {"t": "こっち", "g": "par ici", "ge": "this way"}, {"t": "！"}], "fr": "Par ici, par ici !", "en": "This way, this way!"},
       {"who": "kon", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)"}, {"t": "…"}], "fr": "Suzu...", "en": "Suzu..."},
-      {"who": "kon", "seg": [{"t": "また", "s": "mata", "g": "de nouveau", "ge": "again"}, {"t": " "}, {"t": "あとで", "g": "plus tard", "ge": "later"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "OK? (soft)"}, {"t": "。"}], "fr": "Je t'expliquerai plus tard.", "en": "I'll tell you later."}
+      {"who": "kon", "seg": [{"t": "また", "s": "mata", "g": "de nouveau", "ge": "again"}, {"t": " "}, {"t": "あとで", "g": "plus tard", "ge": "later"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "OK? (soft)"}, {"t": "。"}], "fr": "On en reparle plus tard.", "en": "More on that later."}
     ]}
   ]
 }
