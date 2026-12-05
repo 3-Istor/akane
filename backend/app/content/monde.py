@@ -102,7 +102,7 @@ class Idle(_Strict):
 
 
 class Voice(_Strict):
-    speaker: str
+    speaker: Literal["metan", "zundamon", "tsumugi", "takehiro", "kotarou", "akashi"]  # tools/voice/dojo_voices.py
     style: str = "ノーマル"
     speed: float = Field(default=1.0, ge=0.5, le=2.0)
     pitch: float = Field(default=0.0, ge=-0.15, le=0.15)
@@ -450,7 +450,7 @@ def spoken(line: Line) -> str:
 def audio_key(npc: str, voice: Voice | None, text: str) -> str:
     """The file of a line's audio: frontend/public/audio/monde/<npc>/<key>.m4a. Hash of the text and the voice, so
     a changed line or voice gets a new file and an unchanged one keeps its own."""
-    v = voice or Voice(speaker="?")
+    v = voice or Voice(speaker="metan")
     raw = f"{v.speaker}|{v.style}|{v.speed:.2f}|{v.pitch:.2f}|{v.intonation:.2f}|{text}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 

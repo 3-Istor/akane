@@ -101,7 +101,7 @@
       "id": "descendre",
       "type": "go",
       "zone": "village",
-      "place": "hiroba",
+      "place": "escalier",
       "prompt": [
         {"who": "kon", "seg": [{"t": "むら", "g": "village", "ge": "village"}, {"t": "へ", "g": "vers (lire « e »)", "ge": "toward (read \"e\")"}, {"t": " "}, {"t": "いこう", "g": "allons-y (de いく)", "ge": "let's go (from いく)", "s": "iku"}, {"t": "！"}], "fr": "Allons au village !", "en": "Let's go to the village!"}
       ]

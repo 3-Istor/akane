@@ -5,7 +5,7 @@
   "name_en": "Tsuru",
   "art": "tsuru",
   "register": "poli",
-  "voice": {"speaker": "四国めたん", "style": "ノーマル", "speed": 0.9, "pitch": -0.02},
+  "voice": {"speaker": "metan", "style": "ノーマル", "speed": 0.9, "pitch": -0.02},
   "tics": ["おてがみ です", "ていねいに かきましょう"],
   "idle": [
     {"when": {"daypart_in": ["matin"]}, "line": {"who": "tsuru", "seg": [{"t": "おはようございます", "g": "bonjour (le matin, poli)", "ge": "good morning (polite)", "s": "ohayougozaimasu"}, {"t": "。"}], "fr": "Bonjour.", "en": "Good morning."}},

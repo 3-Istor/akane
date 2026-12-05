@@ -1872,8 +1872,6 @@ export default {
   'monde.near': "Tu es près de {name}. Entrée pour lui parler.",
   'monde.arrived': "Tu es arrivé·e : {name}.",
   'monde.canvas': "Le sanctuaire vu d'en haut. « Aller à… » liste les lieux et Kon.",
-  'monde.prologueEnd': "À suivre : le chemin du village s'ouvre bientôt.",
-  'monde.villageSoon': "Le chemin du village s'ouvre bientôt.",
   'monde.homeLink': "Descendre au sanctuaire",
   'monde.homeLinkSub': "Kon t'attend, avec ton avatar",
   'monde.glossClose': "Fermer le mot",

@@ -98,8 +98,11 @@ export async function createEngine(host, options) {
   // ---------------------------------------------------------------- textures
   const propArts = [...new Set(zone.props.map((p) => p.art))]
   const npcArts = zone.npcs.map((n) => n.npc)
+  // The ground of a big zone (the village is 1280 x 1792 world px) is one texture: its resolution is capped so it
+  // stays under about 6 million pixels (24 MB) and 4096 px a side, what a mid Android takes without a hitch.
+  const groundRes = Math.max(1, Math.min(texRes, Math.sqrt(6e6 / (zoneW * zoneH)), 4096 / Math.max(zoneW, zoneH)))
   const sources = [
-    { alias: 'ground', src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: texRes } },
+    { alias: 'ground', src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } },
     ...propArts.map((a) => ({ alias: `art:${a}`, src: artFile(a, art[a], season), data: { resolution: texRes } })),
   ]
   for (const id of npcArts) {
@@ -166,6 +169,7 @@ export async function createEngine(host, options) {
   const haloTex = canvasTexture(128, 128, radial([[0, 'rgba(255,214,140,.95)'], [0.35, 'rgba(255,190,110,.4)'], [1, 'rgba(255,170,90,0)']]), made)
 
   const swaying = []
+  const propMarks = new Map()
   const occluders = []
   const halos = []
   const propsById = new Map()
@@ -239,6 +243,18 @@ export async function createEngine(host, options) {
     c.addChild(body)
     if (n.facing === 'e') c.scale.x = -1
     actors.addChild(c)
+    for (const [lx, ly, r] of meta.lights ?? []) {
+      const dx = (n.facing === 'e' ? -1 : 1) * (lx - meta.anchor[0])
+      const h = new Sprite(haloTex)
+      h.anchor.set(0.5)
+      h.blendMode = 'add'
+      h.position.set(wx + dx, wy - meta.anchor[1] + ly)
+      h.width = h.height = r * 2
+      h.alpha = lit.halo
+      h.visible = lit.halo > 0
+      glowLayer.addChild(h)
+      halos.push({ h, phase: rnd() * 6, base: lit.halo })
+    }
     npcs.push({ ...n, c, body, tail, baseSY: body.scale.y, open: body.texture, blink: textures[`npc:${n.npc}:blink`] ?? null, nextBlink: 1500 + rnd() * 3000, react: null, mark: null, bubble: null })
   }
 
@@ -284,6 +300,11 @@ export async function createEngine(host, options) {
   let held = null
   let inputOn = true
   let fade = null // reduced motion: {phase: 'out' | 'in', t, to}
+
+  // Where a `go` step leads: a ring of vermilion ink that breathes on the ground (none when the place is elsewhere).
+  const beacon = new Graphics().circle(0, 0, 13).stroke({ width: 2.5, color: 0xc63a22, alpha: 0.9 }).circle(0, 0, 20).stroke({ width: 1.5, color: 0xc63a22, alpha: 0.5 })
+  beacon.visible = false
+  shadowLayer.addChild(beacon)
 
   // The ink circle where one is going.
   const marker = new Graphics().circle(0, 0, 9).stroke({ width: 2, color: INK, alpha: 0.85 }).circle(0, 0, 3).fill({ color: 0xc63a22, alpha: 0.9 })
@@ -398,10 +419,19 @@ export async function createEngine(host, options) {
     if (tile[0] !== n.x) n.c.scale.x = tile[0] > n.x ? -1 : 1
   }
 
+  const exitAt = new Map((zone.exits ?? []).map((e) => [`${e.x},${e.y}`, e]))
+
   function arrive() {
     marker.visible = false
     const then = pending
     pending = null
+    const exit = exitAt.get(`${tile[0]},${tile[1]}`)
+    if (exit) {
+      held = null
+      callbacks.onMoveEnd?.({ x: tile[0], y: tile[1], facing })
+      callbacks.onExit?.(exit)
+      return
+    }
     if (then?.face) setFacing(facingToward(tile, then.face))
     if (then?.target?.kind === 'npc') {
       const n = npcs.find((x) => x.npc === then.target.npc)
@@ -448,7 +478,20 @@ export async function createEngine(host, options) {
   function interactNearby() {
     if (!inputOn) return false
     const n = npcs.find((x) => isNextTo(tile, [x.x, x.y]))
-    if (!n) return false
+    if (!n) {
+      // Next to a named prop (the stall, the sign): open it.
+      for (const { prop } of propsById.values()) {
+        if (!prop.name_jp) continue
+        const near = prop.solid.find((t) => isNextTo(tile, t))
+        if (near) {
+          setFacing(facingToward(tile, near))
+          wake()
+          callbacks.onArrive?.({ kind: 'prop', ...prop })
+          return true
+        }
+      }
+      return false
+    }
     setFacing(facingToward(tile, [n.x, n.y]))
     turnNpc(n)
     wake()
@@ -660,6 +703,11 @@ export async function createEngine(host, options) {
       }
       for (const h of halos) h.h.alpha = h.base * (0.86 + 0.1 * Math.sin(time / 300 + h.phase) + 0.04 * Math.sin(time / 71 + h.phase))
     }
+    if (beacon.visible) {
+      if (!reduced) beacon.scale.set(1 + 0.1 * Math.sin(time / 300))
+      busy = busy || !reduced
+    }
+    for (const m of propMarks.values()) m.position.y = m.baseY + (reduced ? 0 : Math.sin(time / 380) * 2.5)
     if (marker.visible) {
       markerT += dt
       marker.scale.set(reduced ? 1 : 1 + 0.12 * Math.sin(markerT / 160))
@@ -772,11 +820,37 @@ export async function createEngine(host, options) {
       wake()
     },
     tile: () => [...tile],
+    zoneId: zone.id,
     facing: () => facing,
     react(npcId, kind) {
       const n = npcs.find((x) => x.npc === npcId)
       if (!n) return
       n.react = { kind, t: 0, ms: kind === 'again' ? 900 : 700 }
+      wake()
+    },
+    // The ring where a `go` step leads ({x, y} of the zone), or none.
+    beacon(at) {
+      beacon.visible = Boolean(at)
+      if (at) beacon.position.set(at.x * TILE + TILE / 2, at.y * TILE + TILE / 2)
+      wake()
+    },
+    // The "!" over a prop that opens a step (the stall, the sign).
+    markProp(propId, on) {
+      const found = propsById.get(propId)
+      const had = propMarks.get(propId)
+      if (on && !had && found) {
+        const meta = art[found.prop.art]
+        const g = new Graphics().roundRect(-7, -11, 14, 20, 7).fill({ color: 0xfffaf0 }).stroke({ width: 1.6, color: INK })
+        g.rect(-1.5, -7, 3, 8).fill({ color: 0xc63a22 }).circle(0, 4.5, 1.8).fill({ color: 0xc63a22 })
+        const baseY = found.prop.y * TILE + TILE - (meta?.anchor?.[1] ?? 40) - 12
+        g.position.set(found.prop.x * TILE + TILE / 2, baseY)
+        g.baseY = baseY
+        fxLayer.addChild(g)
+        propMarks.set(propId, g)
+      } else if (!on && had) {
+        had.destroy()
+        propMarks.delete(propId)
+      }
       wake()
     },
     // The "!" over an inhabitant who has something to say.

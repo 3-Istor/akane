@@ -1,7 +1,8 @@
-// Le monde (#/monde, Labo flag `monde`): the shrine in paper cut-outs, open once the day's session is done.
-// The canvas (monde/engine.js, PixiJS in its own chunk) draws and walks; everything one reads or answers is here,
-// in the DOM over it: Kon's lines with furigana and glosses, the choices (judged by the server), "Aller à…",
-// the lock and the switch. Design: docs/superpowers/specs/2026-12-05-monde.md.
+// Le monde (#/monde, Labo flag `monde`): the shrine and the village in paper cut-outs, open once the day's session
+// is done. The canvas (monde/engine.js, PixiJS in its own chunk) draws and walks; everything one reads or answers is
+// here, in the DOM over it: the inhabitants' lines with furigana and glosses, the steps of their quests (choose,
+// read a sign, pick from a stall, give from the bag, listen to Suzu, build a sentence, go somewhere), all judged by
+// the server, the bag, "Aller à…", the lock and the switch. Design: docs/superpowers/specs/2026-12-05-monde.md.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError } from '../api.js'
 import Art from '../components/Art.jsx'
@@ -10,28 +11,23 @@ import { ChoiceMark, ChoiceVerdict, choiceClass } from '../components/Choice.jsx
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import MondeLine, { lineText, segsWithName, withName } from '../components/monde/MondeLine.jsx'
-import { useT } from '../i18n/index.js'
+import { Bag, BuildBody, EndBody, GiveBody, Lines, ListenBody, PickBody, ReadBody } from '../components/monde/Steps.jsx'
+import { useMondeT as useT } from '../monde/strings.js'
 import { sfx } from '../lib/sfx.js'
 import { daypart as daypartOf, season as seasonOf } from '../lib/universe.js'
-import { getMonde, getMondeContent, postStep, putPosition } from '../monde/api.js'
+import { debugItem, getMonde, getMondeContent, loadVoiceIndex, postStep, postWords, putPosition } from '../monde/api.js'
 import { keyStep } from '../monde/map.js'
+import { arrived, goTarget, idleLine, marks, opensAtOnce, soonFor, stepForTarget } from '../monde/quest.js'
 import { go } from '../router.js'
 import './Monde.css'
+
+export { idleLine }
 
 const SAVE_EVERY_MS = 2000
 
 const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-const forceCanvas = () => /[?&]canvas=1/.test(globalThis.location?.hash ?? '')
-
-// Kon's line for this moment: the greeting of the hour the first time, then his other little lines in turn.
-export function idleLine(npc, daypart, count) {
-  const idle = npc?.idle ?? []
-  const greeting = idle.find((i) => i.when?.daypart_in?.includes(daypart))
-  const others = idle.filter((i) => !i.when?.daypart_in && !i.when?.season_in)
-  if (count === 0 && greeting) return greeting.line
-  if (!others.length) return greeting?.line ?? null
-  return others[(count - (greeting ? 1 : 0) + others.length) % others.length].line
-}
+const hashParam = (name) => new RegExp(`[?&]${name}=([^&]*)`).exec(globalThis.location?.hash ?? '')?.[1] ?? null
+const forceCanvas = () => hashParam('canvas') === '1'
 
 // The options of a choice in a fresh order each time it opens: the content lists the right one first.
 export function shuffled(list, random = Math.random) {
@@ -50,6 +46,9 @@ export function optionState(id, { right, tried, revealed }) {
   if (revealed === id) return 'answer'
   return null
 }
+
+// A judged step as the sheet keeps it: the tries, the right answer once found, the reply of the last answer.
+const judged = (kind, quest, step, extra = {}) => ({ kind, npc: step.npc, quest, step, tried: 0, wrong: [], right: null, revealed: null, reply: null, busy: false, ...extra })
 
 function Locked({ t }) {
   return (
@@ -82,7 +81,7 @@ function Off({ t }) {
   )
 }
 
-function GoTo({ t, targets, onPick, onClose }) {
+function GoTo({ t, targets, onPick, onClose, credits }) {
   const first = useRef(null)
   useEffect(() => first.current?.focus(), [])
   return (
@@ -103,11 +102,25 @@ function GoTo({ t, targets, onPick, onClose }) {
                 {target.name_jp}
               </span>
               <span>{target.name_fr}</span>
+              {target.mark && <span className="monde-goto__mark" aria-label={t('monde.waiting')}>!</span>}
             </button>
           </li>
         ))}
       </ul>
+      {credits?.length > 0 && <p className="monde-goto__credits">{t('monde.credits', { voices: credits.join(', VOICEVOX:') })}</p>}
     </div>
+  )
+}
+
+// A little cloth bag, for the header's button (drawn here: Icon.jsx lives in the main chunk).
+function BagGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M5 10c0-3 3-4 7-4s7 1 7 4l-1 9c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="#6f9a4a" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9 6c0-2 1-3 3-3s3 1 3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="10" cy="13" r="1.2" fill="#d9e8c4" />
+      <circle cx="14.5" cy="15.5" r="1.2" fill="#d9e8c4" />
+    </svg>
   )
 }
 
@@ -118,23 +131,27 @@ export default function Monde() {
   const [content, setContent] = useState(null)
   const [dialog, setDialog] = useState(null)
   const [goToOpen, setGoToOpen] = useState(false)
+  const [bagOpen, setBagOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState('proche')
   const [said, setSaid] = useState('')
   const [hint, setHint] = useState(false)
   const [showTr, setShowTr] = useState(false)
   const [engineReady, setEngineReady] = useState(false)
   const [opening, setOpening] = useState(true)
+  const [voices, setVoices] = useState(null)
+  const [busyWords, setBusyWords] = useState(false)
   const hostRef = useRef(null)
   const hintRef = useRef(null)
   const mainRef = useRef(null)
   const sheetRef = useRef(null)
   const engineRef = useRef(null)
-  const talks = useRef(0)
+  const talks = useRef({})
   const saver = useRef({ last: 0, timer: null, pending: null })
+  const posting = useRef(false)
   const [daypart] = useState(() => daypartOf())
   const [season] = useState(() => seasonOf())
 
-  // The state (or the lock), then the zone.
+  // The state (or the lock), then the content; the voices' index on the side (absent: no ▶ anywhere).
   useEffect(() => {
     let ignore = false
     getMonde()
@@ -150,6 +167,8 @@ export default function Monde() {
           setContent(c)
           setHint(data.quests?.prologue?.step === 'bonjour')
           setPhase('ready')
+          const give = hashParam('give')
+          if (give && data.debug) debugItem(give).then((r) => setState((s) => ({ ...s, inventory: r.inventory }))).catch(() => {})
         })
       })
       .catch((error) => {
@@ -158,13 +177,23 @@ export default function Monde() {
         else if (error instanceof ApiError && error.status === 409) setPhase('locked')
         else setPhase('error')
       })
+    loadVoiceIndex().then((index) => !ignore && setVoices(index))
     return () => {
       ignore = true
     }
   }, [])
 
-  const zone = content && state ? content.zones[state.zone] : null
+  const zoneId = state?.zone
+  const zone = content && zoneId ? content.zones[zoneId] : null
   const playerName = state?.player?.name ?? ''
+  const items = content?.items ?? {}
+  const go_ = state && content ? goTarget(state, content) : null
+
+  const refresh = useCallback(() => {
+    getMonde()
+      .then((data) => !data.locked && setState((s) => ({ ...data, zone: s.zone, player: { ...data.player, x: s.player.x, y: s.player.y } })))
+      .catch(() => {})
+  }, [])
 
   const savePosition = useCallback(
     (p) => {
@@ -176,43 +205,127 @@ export default function Monde() {
         const { x, y, facing } = s.pending
         s.pending = null
         s.last = Date.now()
-        putPosition(state.zone, x, y, facing).catch(() => {}) // at worst one starts a few steps back next time
+        putPosition(zoneId, x, y, facing).catch(() => {}) // at worst one starts a few steps back next time
       }
       const wait = SAVE_EVERY_MS - (Date.now() - s.last)
       if (wait <= 0) send()
       else if (!s.timer) s.timer = setTimeout(send, wait)
     },
-    [state?.zone],
+    [zoneId],
   )
 
-  // ---------------------------------------------------------------- conversations
+  // ---------------------------------------------------------------- steps
   const openStep = useCallback(
     (questId, stepId) => {
       const quest = content.quests[questId]
       const step = quest?.steps.find((s) => s.id === stepId)
-      if (!step) return
-      if (step.type === 'talk') setDialog({ kind: 'talk', npc: step.npc, quest: questId, step, i: 0 })
-      else setDialog({ kind: 'choose', npc: step.npc, quest: questId, step, options: shuffled(step.options), tried: [], right: null, revealed: null, reply: null, busy: false })
+      if (!step || step.type === 'go') return
+      if (step.type === 'talk') setDialog({ kind: 'talk', npc: step.npc, quest, step, i: 0 })
+      else if (step.type === 'choose') setDialog(judged('choose', quest, step, { options: shuffled(step.options) }))
+      else if (step.type === 'read') setDialog(judged('read', quest, step))
+      else if (step.type === 'pick') setDialog(judged('pick', quest, step, { chosen: [] }))
+      else if (step.type === 'give') setDialog(judged('give', quest, step, { counts: {} }))
+      else if (step.type === 'listen') setDialog(judged('listen', quest, step))
+      else if (step.type === 'build') setDialog(judged('build', quest, step, { chosen: [] }))
     },
     [content],
   )
 
+  // The server's answer to a step: the quest's progress, the bag and the flags as they are now.
+  const apply = (questId, res) => {
+    setState((s) => ({
+      ...s,
+      quests: { ...s.quests, [questId]: { ...s.quests[questId], step: res.next, done: res.done, status: res.done ? 'done' : 'active' } },
+      inventory: res.inventory ?? s.inventory,
+      flags: res.flags ?? s.flags,
+    }))
+    if (res.done) refresh() // the next quests may open now
+  }
+
+  // After a right step: the quest's end, the next step at once when its speaker is right here, or nothing (walk).
+  const continueQuest = (d, res) => {
+    const quest = d.quest
+    if (res.done) {
+      sfx('done')
+      setDialog({ kind: 'end', npc: d.npc ?? quest.giver, quest, rewards: res.rewards, offer: res.offer, added: 0, busy: false })
+      return
+    }
+    const next = quest.steps.find((s) => s.id === res.next)
+    const tile = engineRef.current?.tile() ?? [state.player.x, state.player.y]
+    if (next && opensAtOnce(next, d.step, zone, tile)) openStep(quest.id, next.id)
+    else setDialog(null)
+  }
+
+  const fail = () => {
+    setDialog((d) => (d ? { ...d, busy: false } : d))
+    setSaid(t('monde.error'))
+  }
+
+  const nextTalk = async () => {
+    const d = dialog
+    const lines = d.step.lines ?? d.step.after ?? []
+    if (d.i < lines.length - 1) {
+      setDialog({ ...d, i: d.i + 1 })
+      return
+    }
+    if (d.kind === 'after') {
+      continueQuest(d, d.res)
+      return
+    }
+    try {
+      const res = await postStep(d.quest.id, d.step.id)
+      apply(d.quest.id, res)
+      continueQuest(d, res)
+    } catch {
+      fail()
+    }
+  }
+
+  const SOUND = { pick: 'ok', give: 'ok' }
+  const answer = async (value) => {
+    const d = dialog
+    if (!d || d.busy || d.right) return
+    setDialog({ ...d, busy: true })
+    try {
+      const res = await postStep(d.quest.id, d.step.id, value)
+      if (res.ok) {
+        sfx(SOUND[d.kind] ?? 'ok')
+        if (d.npc) engineRef.current?.react(d.npc, 'happy')
+        apply(d.quest.id, res)
+        setDialog({ ...d, busy: false, right: typeof value === 'object' ? 'ok' : value, reply: res.reply, revealed: null, res })
+      } else {
+        sfx('ko')
+        if (d.npc) engineRef.current?.react(d.npc, 'again')
+        setDialog({ ...d, busy: false, tried: d.tried + 1, wrong: typeof value === 'string' ? [...d.wrong, value] : d.wrong, reply: res.reply, revealed: res.answer })
+      }
+    } catch {
+      fail()
+    }
+  }
+
+  const afterRight = () => continueQuest(dialog, dialog.res)
+
+  // The step (or the idle line) a touched inhabitant or prop opens.
   const talkTo = useCallback(
     (target) => {
       setHint(false)
-      if (target.kind === 'npc') {
-        const progress = target.quest ? state?.quests?.[target.quest] : null
-        if (progress && !progress.done && progress.step) {
-          openStep(target.quest, progress.step)
+      if (target.kind === 'npc' || target.kind === 'prop') {
+        const found = stepForTarget(state, content, target)
+        if (found) {
+          openStep(found.quest.id, found.step.id)
           return
         }
-        const line = idleLine(content.npcs[target.npc], daypart, talks.current)
-        talks.current += 1
-        if (line) setDialog({ kind: 'idle', npc: target.npc, line })
+      }
+      if (target.kind === 'npc') {
+        const soon = soonFor(state, content, target.npc)
+        const count = talks.current[target.npc] ?? 0
+        const line = idleLine(content.npcs[target.npc], daypart, count)
+        talks.current[target.npc] = count + 1
+        if (line) setDialog({ kind: 'idle', npc: target.npc, line, soon: soon && count > 0 ? content.vocab?.[soon.word]?.jp ?? null : null })
         return
       }
       if (target.kind === 'prop') {
-        setDialog({ kind: 'place', name_jp: target.name_jp, name_fr: target.name_fr, note: target.art === 'panneau' ? t('monde.villageSoon') : null })
+        setDialog({ kind: 'place', name_jp: target.name_jp, name_fr: target.name_fr })
         return
       }
       if (target.name_fr) setSaid(t('monde.arrived', { name: target.name_fr }))
@@ -220,54 +333,62 @@ export default function Monde() {
     [content, daypart, openStep, state, t],
   )
 
-  const finishStep = (res, questId) => {
-    setState((s) => ({ ...s, quests: { ...s.quests, [questId]: { ...s.quests[questId], step: res.next, done: res.done } } }))
-    if (res.done) engineRef.current?.mark('kon', false)
-  }
-
-  const nextTalk = async () => {
-    const d = dialog
-    if (d.i < d.step.lines.length - 1) {
-      setDialog({ ...d, i: d.i + 1 })
-      return
-    }
-    try {
-      const res = await postStep(d.quest, d.step.id)
-      finishStep(res, d.quest)
-      if (res.next) openStep(d.quest, res.next)
-      else setDialog({ kind: 'end', npc: d.npc, text: t('monde.prologueEnd') })
-    } catch {
-      setDialog(null)
-      setSaid(t('monde.error'))
-    }
-  }
-
-  const choose = async (optionId) => {
-    const d = dialog
-    if (d.busy || d.right) return
-    setDialog({ ...d, busy: true })
-    try {
-      const res = await postStep(d.quest, d.step.id, optionId)
-      if (res.ok) {
+  // A `go` step: posted on arrival (in its zone, near its place), then what is said there.
+  const checkGo = useCallback(
+    async (zoneNow, tile) => {
+      const target = goTarget(state, content)
+      if (!target || posting.current || !arrived(target, zoneNow, tile)) return
+      posting.current = true
+      try {
+        const res = await postStep(target.quest.id, target.step.id)
+        if (!res.ok) return
         sfx('ok')
-        engineRef.current?.react(d.npc, 'happy')
-        finishStep(res, d.quest)
-        setDialog({ ...d, busy: false, right: optionId, reply: res.reply, next: res.next, done: res.done })
-      } else {
-        sfx('ko')
-        engineRef.current?.react(d.npc, 'again')
-        setDialog({ ...d, busy: false, tried: [...d.tried, optionId], revealed: res.answer, reply: res.reply })
+        apply(target.quest.id, res)
+        if (res.reply?.length) setDialog({ kind: 'after', npc: res.reply[0].who, quest: target.quest, step: { ...target.step, after: res.reply }, i: 0, res })
+        else continueQuest({ quest: target.quest, step: target.step }, res)
+      } catch {
+        setSaid(t('monde.error'))
+      } finally {
+        posting.current = false
       }
-    } catch {
-      setDialog({ ...d, busy: false })
-      setSaid(t('monde.error'))
-    }
-  }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state, content, zone],
+  )
 
-  const afterChoice = () => {
-    const d = dialog
-    if (d.next) openStep(d.quest, d.next)
-    else setDialog(d.done ? { kind: 'end', npc: d.npc, text: t('monde.prologueEnd') } : null)
+  // Taking an exit: the position in the next zone is saved at once, then the zone changes (a new engine).
+  const takeExit = useCallback(
+    async (exit) => {
+      clearTimeout(saver.current.timer)
+      saver.current.pending = null
+      setDialog(null)
+      try {
+        await putPosition(exit.to.zone, exit.to.x, exit.to.y, exit.to.facing ?? 's')
+      } catch {
+        setSaid(t('monde.error'))
+        return
+      }
+      sfx('flip')
+      setEngineReady(false)
+      setOpening(true)
+      setState((s) => ({ ...s, zone: exit.to.zone, player: { ...s.player, x: exit.to.x, y: exit.to.y, facing: exit.to.facing ?? 's' } }))
+    },
+    [t],
+  )
+
+  const addWords = async (slugs) => {
+    setBusyWords(true)
+    setDialog((d) => (d?.kind === 'end' ? { ...d, busy: true } : d))
+    try {
+      const res = await postWords(slugs)
+      setState((s) => ({ ...s, words: res.words }))
+      setDialog((d) => (d?.kind === 'end' ? { ...d, busy: false, added: res.added || slugs.length } : d))
+      sfx('seal')
+    } catch {
+      fail()
+    } finally {
+      setBusyWords(false)
+    }
   }
 
   // ---------------------------------------------------------------- the engine
@@ -276,11 +397,16 @@ export default function Monde() {
   talkRef.current = talkTo
   const saveRef = useRef(savePosition)
   saveRef.current = savePosition
+  const goRef = useRef(checkGo)
+  goRef.current = checkGo
+  const exitRef = useRef(takeExit)
+  exitRef.current = takeExit
   useEffect(() => {
     if (phase !== 'ready' || !zone || !hostRef.current) return undefined
     let engine = null
     let cancelled = false
     const reduced = reducedMotion()
+    const here = zone.id
     import('../monde/engine.js')
       .then(({ createEngine }) =>
         createEngine(hostRef.current, {
@@ -294,7 +420,11 @@ export default function Monde() {
           callbacks: {
             onArrive: (target) => talkRef.current(target),
             onMoveStart: () => setHint(false),
-            onMoveEnd: (p) => saveRef.current(p),
+            onMoveEnd: (p) => {
+              saveRef.current(p)
+              goRef.current(here, [p.x, p.y])
+            },
+            onExit: (exit) => exitRef.current(exit),
           },
         }),
       )
@@ -308,16 +438,16 @@ export default function Monde() {
         setEngineReady(true)
         if (mainRef.current) mainRef.current.dataset.renderer = made.renderer
         const kon = content.npcs.kon
-        const prologue = state.quests?.prologue
-        if (prologue && !prologue.done) made.mark('kon', true)
-        const greet = idleLine(kon, daypart, 0)
-        if (greet) {
+        const greet = zone.npcs.some((n) => n.npc === 'kon') ? idleLine(kon, daypart, 0) : null
+        if (greet && !talks.current.greeted) {
+          talks.current.greeted = true
           const text = lineText(greet)
           window.setTimeout(() => {
             made.say('kon', text)
             setSaid(`${kon.name_fr} : ${text} (${greet.fr})`)
           }, reduced ? 0 : 900)
         }
+        goRef.current(here, made.tile()) // a `go` step whose place is where one arrives
       })
       .catch(() => !cancelled && setPhase('error'))
     return () => {
@@ -326,13 +456,26 @@ export default function Monde() {
       engineRef.current = null
       clearTimeout(saver.current.timer)
     }
-    // The engine is made once per visit.
+    // The engine is made once per zone.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, zone])
 
+  // The "!" over whoever has something to ask, and the ring where a `go` step leads (or the way out toward it).
+  useEffect(() => {
+    const engine = engineRef.current
+    if (!engine || !zone || !state || !content) return
+    const m = marks(state, content, zone)
+    for (const n of zone.npcs) engine.mark(n.npc, m.npcs.has(n.npc))
+    for (const p of zone.props) if (p.name_jp) engine.markProp(p.id, m.props.has(p.id))
+    const target = goTarget(state, content)
+    if (!target) engine.beacon(null)
+    else if (target.zone === zone.id) engine.beacon(target.at ?? null)
+    else engine.beacon(zone.exits.find((e) => e.to.zone === target.zone) ?? null)
+  }, [state, content, zone, engineReady])
+
   // While a sheet is open the canvas takes no taps and keeps the avatar above the sheet.
   // The first hint, too, keeps the avatar above it (at the foot of the path it would stand under the card).
-  const sheetOpen = Boolean(dialog) || goToOpen
+  const sheetOpen = Boolean(dialog) || goToOpen || bagOpen
   const hintShown = hint && engineReady && !sheetOpen
   useEffect(() => {
     const engine = engineRef.current
@@ -379,9 +522,10 @@ export default function Monde() {
     const onKey = (e) => {
       const engine = engineRef.current
       if (!engine) return
-      if (e.key === 'Escape' && (dialog || goToOpen)) {
+      if (e.key === 'Escape' && sheetOpen) {
         setDialog(null)
         setGoToOpen(false)
+        setBagOpen(false)
         return
       }
       if (sheetOpen || inField(document.activeElement) || e.altKey || e.ctrlKey || e.metaKey) return
@@ -411,7 +555,7 @@ export default function Monde() {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('keyup', onUp)
     }
-  }, [engineReady, sheetOpen, dialog, goToOpen])
+  }, [engineReady, sheetOpen])
 
   // ---------------------------------------------------------------- render
   if (phase === 'off') return <Off t={t} />
@@ -427,15 +571,28 @@ export default function Monde() {
       </main>
     )
 
+  const m = zone && state && content ? marks(state, content, zone) : { npcs: new Set(), props: new Set() }
   const targets = zone
     ? [
-        ...zone.npcs.map((n) => ({ key: `npc-${n.npc}`, kind: 'npc', npc: n.npc, x: n.x, y: n.y, quest: n.quest, name_jp: content.npcs[n.npc]?.name_jp, name_fr: content.npcs[n.npc]?.name_fr })),
-        ...zone.props.filter((p) => p.name_jp).map((p) => ({ key: `prop-${p.id}`, kind: 'prop', ...p })),
+        ...zone.npcs.map((n) => ({ key: `npc-${n.npc}`, kind: 'npc', npc: n.npc, x: n.x, y: n.y, name_jp: content.npcs[n.npc]?.name_jp, name_fr: content.npcs[n.npc]?.name_fr, mark: m.npcs.has(n.npc) })),
+        ...zone.props.filter((p) => p.name_jp).map((p) => ({ key: `prop-${p.id}`, kind: 'prop', ...p, mark: m.props.has(p.id) })),
         ...zone.places.map((p) => ({ key: `place-${p.id}`, kind: 'place', ...p })),
-      ]
+        ...[...new Map(zone.exits.map((e) => [e.to.zone, e])).values()].map((e) => ({
+          key: `exit-${e.to.zone}`,
+          kind: 'exit',
+          x: e.x,
+          y: e.y,
+          name_jp: content.zones[e.to.zone]?.name_jp,
+          name_fr: t('monde.toward', { name: content.zones[e.to.zone]?.name_fr ?? '' }),
+        })),
+      ].sort((a, b) => Number(Boolean(b.mark)) - Number(Boolean(a.mark)))
     : []
 
-  const npcName = (id) => content?.npcs[id]?.name_jp
+  const npcOf = (id) => content?.npcs[id]
+  const talkLine = dialog?.kind === 'talk' || dialog?.kind === 'after' ? (dialog.step.lines ?? dialog.step.after)[dialog.i] : null
+  const speaker = talkLine?.who ?? dialog?.step?.prompt?.[0]?.who ?? dialog?.npc
+  const inventory = state?.inventory ?? []
+  const waitingWords = (state?.words ?? []).filter((w) => !w.in_reviews).length
   return (
     <main ref={mainRef} className={`monde monde--${daypart} monde--${season}`} aria-busy={!engineReady}>
       <div ref={hostRef} className="monde__canvas" tabIndex={-1} role="img" aria-label={t('monde.canvas')} />
@@ -475,10 +632,40 @@ export default function Monde() {
             {zoomLevel === 'proche' ? '－' : '＋'}
           </span>
         </button>
+        <button type="button" className="monde__btn monde__bag" aria-label={t('monde.bagOpen', { n: inventory.reduce((a, i) => a + i.n, 0) })} onClick={() => setBagOpen(true)} disabled={!engineReady}>
+          <BagGlyph />
+          {(inventory.length > 0 || waitingWords > 0) && <span className="monde__bag-dot" aria-hidden="true" />}
+        </button>
         <button type="button" className="monde__btn monde__btn--text" onClick={() => setGoToOpen(true)} disabled={!engineReady}>
           {t('monde.goTo')}
         </button>
       </header>
+
+      {go_ && engineReady && !sheetOpen && (
+        <div className="monde-quest" role="status">
+          {go_.step.prompt?.[0] && <Kana segments={segsWithName(go_.step.prompt[0].seg, playerName)} className="monde-quest__jp" />}
+          <span className="monde-quest__fr">
+            {go_.zone === zoneId
+              ? t('monde.goHere', { name: go_.at?.name_fr ?? go_.zoneName?.name_fr ?? '' })
+              : t('monde.goThere', { name: go_.zoneName?.name_fr ?? '' })}
+          </span>
+          <button
+            type="button"
+            className="monde-quest__go"
+            onClick={() => {
+              const engine = engineRef.current
+              if (!engine) return
+              if (go_.zone === zoneId) engine.goTo({ kind: 'place', ...(go_.at ?? zone.spawn) })
+              else {
+                const exit = zone.exits.find((e) => e.to.zone === go_.zone)
+                if (exit) engine.goTo({ kind: 'tile', x: exit.x, y: exit.y })
+              }
+            }}
+          >
+            {t('monde.goButton')}
+          </button>
+        </div>
+      )}
 
       {hintShown && (
         <p ref={hintRef} className="monde__hint">
@@ -496,26 +683,33 @@ export default function Monde() {
           <GoTo
             t={t}
             targets={targets}
+            credits={voices?.credits}
             onClose={() => setGoToOpen(false)}
             onPick={(target) => {
               setGoToOpen(false)
               engineRef.current?.setInput(true)
-              engineRef.current?.goTo(target)
+              engineRef.current?.goTo(target.kind === 'exit' ? { kind: 'tile', x: target.x, y: target.y } : target)
             }}
           />
         </div>
       )}
 
+      {bagOpen && (
+        <div ref={sheetRef}>
+          <Bag inventory={inventory} items={items} words={state?.words} busy={busyWords} onAddWords={addWords} onClose={() => setBagOpen(false)} />
+        </div>
+      )}
+
       {dialog && (
-        <section ref={sheetRef} className="monde-sheet" aria-labelledby="monde-speaker">
+        <section ref={sheetRef} className={`monde-sheet monde-sheet--${dialog.kind}`} aria-labelledby="monde-speaker">
           <div className="monde-sheet__head">
             <h2 id="monde-speaker" className="monde-sheet__title">
               {dialog.kind === 'place' ? (
                 <span lang="ja">{dialog.name_jp}</span>
               ) : (
                 <>
-                  <span lang="ja">{npcName(dialog.npc)}</span>
-                  <span className="monde-sheet__who">{content.npcs[dialog.npc]?.name_fr}</span>
+                  <span lang="ja">{npcOf(speaker)?.name_jp}</span>
+                  <span className="monde-sheet__who">{npcOf(speaker)?.name_fr}</span>
                 </>
               )}
             </h2>
@@ -530,9 +724,9 @@ export default function Monde() {
             </button>
           </div>
 
-          {dialog.kind === 'talk' && (
+          {(dialog.kind === 'talk' || dialog.kind === 'after') && (
             <>
-              <MondeLine key={`${dialog.step.id}-${dialog.i}`} id={`l-${dialog.step.id}-${dialog.i}`} line={dialog.step.lines[dialog.i]} name={playerName} showTr={showTr} />
+              <MondeLine key={`${dialog.step.id}-${dialog.i}`} id={`l-${dialog.step.id}-${dialog.i}`} line={talkLine} name={playerName} showTr={showTr} audioIndex={voices} />
               <div className="monde-sheet__actions">
                 <Button variant="primary" onClick={nextTalk} autoFocus>
                   {t('monde.next')}
@@ -543,7 +737,8 @@ export default function Monde() {
 
           {dialog.kind === 'idle' && (
             <>
-              <MondeLine id="l-idle" line={dialog.line} name={playerName} showTr={showTr} />
+              <MondeLine id="l-idle" line={dialog.line} name={playerName} showTr={showTr} audioIndex={voices} />
+              {dialog.soon && <p className="monde-sheet__note monde-sheet__note--soft">{t('monde.soon', { word: dialog.soon })}</p>}
               <div className="monde-sheet__actions">
                 <Button variant="paper" onClick={() => setDialog(null)} autoFocus>
                   {t('monde.done')}
@@ -554,15 +749,11 @@ export default function Monde() {
 
           {dialog.kind === 'choose' && (
             <>
-              {dialog.step.prompt.map((line, i) => (
-                <MondeLine key={i} id={`p-${dialog.step.id}-${i}`} line={line} name={playerName} showTr={showTr} />
-              ))}
-              {/* Kon's answer to what you said, right under his question. */}
+              <Lines lines={dialog.step.prompt} name={playerName} showTr={showTr} prefix={`p-${dialog.step.id}`} audioIndex={voices} />
+              {/* The answer to what you said, right under the question. */}
               {dialog.reply && (
                 <div className="monde-reply">
-                  {dialog.reply.map((line, i) => (
-                    <MondeLine key={`${dialog.tried.length}-${i}`} id={`r-${i}`} line={line} name={playerName} showTr={showTr} />
-                  ))}
+                  <Lines lines={dialog.reply} name={playerName} showTr={showTr} prefix={`r-${dialog.tried}`} audioIndex={voices} />
                 </div>
               )}
               <p className="monde-sheet__ask" id="monde-ask">
@@ -570,15 +761,15 @@ export default function Monde() {
               </p>
               <ul className="monde-choices" aria-labelledby="monde-ask">
                 {dialog.options.map((o, i) => {
-                  const st = optionState(o.id, dialog)
+                  const st = optionState(o.id, { right: dialog.right, tried: dialog.wrong, revealed: dialog.revealed })
                   return (
                     <li key={o.id}>
                       <button
                         type="button"
                         className={`${choiceClass(st)} monde-choice`}
-                        onClick={() => choose(o.id)}
+                        onClick={() => answer(o.id)}
                         autoFocus={i === 0}
-                        disabled={dialog.busy || Boolean(dialog.right) || dialog.tried.includes(o.id)}
+                        disabled={dialog.busy || Boolean(dialog.right) || dialog.wrong.includes(o.id)}
                       >
                         <Kana segments={segsWithName(o.seg, playerName)} className="monde-choice__jp" />
                         {showTr && <span className="monde-choice__tr">{withName(o.fr, playerName)}</span>}
@@ -588,17 +779,17 @@ export default function Monde() {
                   )
                 })}
               </ul>
-              {/* "Juste", or the right answer once shown after two misses; after one miss, only Kon's tilt. */}
+              {/* "Juste", or the right answer once shown after two misses; after one miss, only the tilt. */}
               {dialog.right || dialog.revealed ? (
                 <ChoiceVerdict right={Boolean(dialog.right)} answer={lineText(dialog.step.options.find((o) => o.id === dialog.revealed), playerName)} />
               ) : (
                 <p className="monde-sheet__again" role="status">
-                  {dialog.tried.length > 0 ? t('monde.again') : ''}
+                  {dialog.tried > 0 ? t('monde.again') : ''}
                 </p>
               )}
               {dialog.right && (
                 <div className="monde-sheet__actions">
-                  <Button variant="primary" onClick={afterChoice} autoFocus>
+                  <Button variant="primary" onClick={afterRight} autoFocus>
                     {t('monde.next')}
                   </Button>
                 </div>
@@ -606,21 +797,61 @@ export default function Monde() {
             </>
           )}
 
-          {dialog.kind === 'end' && (
-            <>
-              <p className="monde-sheet__note">{dialog.text}</p>
-              <div className="monde-sheet__actions">
-                <Button variant="paper" onClick={() => setDialog(null)} autoFocus>
-                  {t('monde.done')}
-                </Button>
-              </div>
-            </>
+          {dialog.kind === 'read' && content.signs[dialog.step.sign] && (
+            <ReadBody d={dialog} sign={content.signs[dialog.step.sign]} name={playerName} showTr={showTr} onAnswer={answer} onNext={afterRight} audioIndex={voices} />
           )}
+          {dialog.kind === 'pick' && (
+            <PickBody
+              d={dialog}
+              items={items}
+              name={playerName}
+              showTr={showTr}
+              audioIndex={voices}
+              onToggle={(key) => {
+                sfx('tap')
+                setDialog((d) => ({ ...d, chosen: d.chosen.includes(key) ? d.chosen.filter((k) => k !== key) : [...d.chosen, key] }))
+              }}
+              onAnswer={answer}
+              onNext={afterRight}
+            />
+          )}
+          {dialog.kind === 'give' && (
+            <GiveBody
+              d={dialog}
+              items={items}
+              inventory={inventory}
+              name={playerName}
+              showTr={showTr}
+              audioIndex={voices}
+              onCount={(item, n) => setDialog((d) => ({ ...d, counts: { ...d.counts, [item]: n } }))}
+              onAnswer={(counts) => answer(Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)))}
+              onNext={afterRight}
+            />
+          )}
+          {dialog.kind === 'listen' && (
+            <ListenBody d={dialog} items={items} word={content.vocab?.[dialog.step.word]?.reading ?? ''} name={playerName} showTr={showTr} onAnswer={answer} onNext={afterRight} audioIndex={voices} />
+          )}
+          {dialog.kind === 'build' && (
+            <BuildBody
+              d={dialog}
+              name={playerName}
+              showTr={showTr}
+              audioIndex={voices}
+              onTile={(i) => {
+                sfx('tap')
+                setDialog((d) => ({ ...d, chosen: [...d.chosen, i] }))
+              }}
+              onUndo={() => setDialog((d) => ({ ...d, chosen: d.chosen.slice(0, -1) }))}
+              onAnswer={answer}
+              onNext={afterRight}
+            />
+          )}
+
+          {dialog.kind === 'end' && <EndBody d={dialog} items={items} onAddWords={addWords} onClose={() => setDialog(null)} />}
 
           {dialog.kind === 'place' && (
             <>
               <p className="monde-sheet__note">{dialog.name_fr}</p>
-              {dialog.note && <p className="monde-sheet__note monde-sheet__note--soft">{dialog.note}</p>}
               <div className="monde-sheet__actions">
                 <Button variant="paper" onClick={() => setDialog(null)} autoFocus>
                   {t('monde.done')}

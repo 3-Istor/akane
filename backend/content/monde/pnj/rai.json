@@ -5,7 +5,7 @@
   "name_en": "Rai",
   "art": "rai",
   "register": "familier",
-  "voice": {"speaker": "白上虎太郎", "style": "ふつう", "speed": 1.1, "pitch": 0.0},
+  "voice": {"speaker": "kotarou", "style": "ふつう", "speed": 1.1, "pitch": 0.0},
   "tics": ["おまたせ！", "いただきます！"],
   "idle": [
     {"when": {}, "line": {"who": "rai", "seg": [{"t": "おまたせ", "g": "désolé pour l'attente (familier)", "ge": "sorry to keep you waiting (casual)"}, {"t": "！"}], "fr": "Désolé pour l'attente !", "en": "Sorry to keep you waiting!"}},

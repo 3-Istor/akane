@@ -389,18 +389,14 @@ def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
     drawings' metadata. The same for every learner (no name in it: `{name}` is filled in by the browser)."""
     _guard(db, user, now)
     world = content.content()
-    words = {}
-    listen = {s.word for q in world.quests.values() for s in q.steps if s.type == "listen"}
-    if listen:
-        words = {i.slug: i.reading for i in db.scalars(select(Item).where(Item.slug.in_(listen)))}
+    # The words the screen names by slug: Suzu's word of a `listen` (written out when it has no audio: never a
+    # broken button) and the quests' words (Kon's "when you know りんご").
+    wanted = {s.word for q in world.quests.values() for s in q.steps if s.type == "listen"}
+    wanted |= {w for q in world.quests.values() for w in q.known_words()}
+    vocab = {i.slug: {"jp": i.jp, "reading": i.reading} for i in db.scalars(select(Item).where(Item.slug.in_(wanted)))}
     quests = {}
     for q in world.quests.values():
-        steps = []
-        for s in q.steps:
-            out = _step(s, lang)
-            if s.type == "listen":
-                out["reading"] = words.get(s.word)  # written out when the word has no audio: never a broken button
-            steps.append(out)
+        steps = [_step(s, lang) for s in q.steps]
         quests[q.id] = {"id": q.id, "kind": q.kind, "title_jp": q.title_jp, "title_fr": pick(q.title_fr, q.title_en, lang),
                         "giver": q.giver, "zone": q.zone, "steps": steps}
     return {
@@ -415,6 +411,7 @@ def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
                                                   "fr": pick(a.fr, a.en, lang)} for a in s.arrows]}
                   for s in world.signs.values()},
         "quests": quests,
+        "vocab": vocab,
     }
 
 

@@ -57,6 +57,7 @@
   "GET /api/bilan/wordlist#cold": {"url": "/api/bilan/wordlist", "cold": true, "runs": 15, "p95_ms": 1200, "queries": 13},
   "GET /api/bilan/words#cold": {"url": "/api/bilan/words", "cold": true, "runs": 15, "p95_ms": 1200, "queries": 13},
   "GET /api/monde": {"p95_ms": 50, "queries": 5},
+  "GET /api/monde#done": {"url": "/api/monde", "session_done": true, "p95_ms": 50, "queries": 10},
   "GET /api/monde/content": {"session_done": true, "p95_ms": 100, "queries": 5},
   "GET /api/db/status": {"p95_ms": 50, "queries": 4}
  }

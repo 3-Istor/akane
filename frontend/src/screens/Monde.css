@@ -503,3 +503,545 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------- PR 2: quests, objects, the bag */
+
+.monde__bag {
+  position: relative;
+  padding: 0 8px;
+}
+
+.monde__bag-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--outline);
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.monde-goto__mark {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--warm-white);
+  color: var(--vermilion);
+  font-weight: 900;
+}
+
+.monde-goto__credits {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* The quest's way: what to do, where, and a button that walks there. */
+.monde-quest {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 420px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  padding: 6px 8px 6px 14px;
+  border: var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--warm-white) 94%, transparent);
+  box-shadow: var(--shadow-small);
+  animation: monde-rise-center 260ms var(--ease-paper, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.monde-quest__jp {
+  grid-column: 1;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.monde-quest__fr {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.monde-quest__go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  font: 700 15px var(--font-body);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.monde-line--voiced {
+  padding-right: 44px;
+}
+
+.monde-line__voice {
+  position: absolute;
+  top: 8px;
+  right: 0;
+}
+
+.monde-sheet__actions--split {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.monde-obj {
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* The sign at the crossroads: a post and its wooden arrows, each a choice. */
+.monde-sign {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 4px 0 4px 18px;
+}
+
+.monde-sign__post {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: -6px;
+  width: 10px;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b07c50 0 60%, #8a5f3c 60%);
+}
+
+.monde-sign__arrow {
+  position: relative;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 16px 2px 12px;
+  border: var(--border);
+  border-radius: 8px;
+  background: #e9d3a4;
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+.monde-sign__arrow--w {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  padding: 2px 12px 2px 20px;
+}
+
+.monde-sign__arrow--n {
+  clip-path: none;
+  border-radius: 14px 14px 8px 8px;
+}
+
+.monde-sign__glyph {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--vermilion);
+}
+
+.monde-sign__jp {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+.monde-sign__tr {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.monde-sign__arrow .choice__mark {
+  margin-left: auto;
+}
+
+/* The stall: crates of objects to take one by one, and what is in your hands. */
+.monde-stall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monde-stall__crate {
+  flex: 1 1 140px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px;
+  border: var(--border);
+  border-radius: 10px;
+  background: repeating-linear-gradient(0deg, #d9b98a 0 14px, #cfae7d 14px 16px);
+  box-shadow: var(--shadow-small);
+}
+
+.monde-stall__unit {
+  width: 46px;
+  height: 46px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast, 120ms) var(--ease-paper, ease-out), opacity var(--dur-fast, 120ms);
+}
+
+.monde-stall__unit.is-taken {
+  opacity: 0.28;
+  transform: translateY(-4px) scale(0.92);
+}
+
+.monde-stall__unit.is-answer {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.monde-stall__unit:focus-visible {
+  outline: 3px solid var(--indigo);
+}
+
+.monde-basket {
+  min-height: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.monde-basket__label {
+  font-weight: 700;
+}
+
+.monde-basket__empty {
+  color: var(--ink-muted);
+}
+
+.monde-basket__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  animation: monde-rise 160ms ease-out both;
+}
+
+/* Giving from the bag. */
+.monde-give {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-give__row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  grid-template-areas: 'icon name stepper' 'icon have stepper';
+  align-items: center;
+  gap: 0 10px;
+  padding: 4px 8px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.monde-give__row.is-chosen {
+  background: color-mix(in srgb, var(--paper) 60%, #ffe2a8);
+}
+
+.monde-give__row .monde-obj {
+  grid-area: icon;
+}
+
+.monde-give__jp {
+  grid-area: name;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.monde-give__have {
+  grid-area: have;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.monde-give__stepper {
+  grid-area: stepper;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monde-give__stepper button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--warm-white);
+  font: 800 20px var(--font-body);
+  cursor: pointer;
+}
+
+.monde-give__stepper button:disabled {
+  opacity: 0.4;
+}
+
+.monde-give__n {
+  min-width: 1.4em;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* Suzu's word and the objects to touch. */
+.monde-suzu {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 4px;
+}
+
+.monde-suzu__written {
+  margin: 0;
+  font-size: 15px;
+}
+
+.monde-suzu__written [lang='ja'] {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+.monde-board {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-board__obj {
+  min-width: 84px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+
+.monde-board__jp {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* A sentence from tiles. */
+.monde-build__line {
+  min-height: 52px;
+  margin: 4px 0 8px;
+  padding: 8px 12px;
+  border: 2px dashed var(--outline);
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.monde-build__line.is-right {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.monde-build__placeholder {
+  font: 500 14px var(--font-body);
+  color: var(--ink-muted);
+}
+
+.monde-build__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monde-build__tile {
+  min-height: var(--touch-min);
+  padding: 2px 14px;
+  border: var(--border);
+  border-radius: 10px;
+  background: #f6ecd2;
+  box-shadow: var(--shadow-small);
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.monde-build__tile:disabled {
+  opacity: 0.3;
+  box-shadow: none;
+}
+
+/* The end of a quest: the gifts, the new words. */
+.monde-end__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.monde-end__title [lang='ja'] {
+  font-family: var(--font-jp);
+  font-size: 19px;
+  color: var(--vermilion);
+}
+
+.monde-gifts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-gifts__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: radial-gradient(circle at 30px 50%, #fff3cf, var(--paper) 70%);
+}
+
+.monde-gifts__icon {
+  animation: monde-gift 700ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+.monde-gifts__jp {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+.monde-gifts__fr {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.monde-offer {
+  margin-top: 10px;
+  padding: 8px 12px 10px;
+  border-left: 4px solid var(--indigo);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.monde-offer__word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 2px 0;
+}
+
+.monde-offer__jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.monde-offer__reading {
+  color: var(--ink-muted);
+}
+
+.monde-offer__meaning {
+  font-size: 14px;
+}
+
+/* The bag. */
+.monde-bag__list {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-bag__item {
+  display: grid;
+  grid-template-columns: 52px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.monde-bag__name .monde-line__jp {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.monde-bag__name .monde-line__tr {
+  margin: 0;
+  font-size: 13px;
+}
+
+.monde-bag__n {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+@keyframes monde-gift {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monde-quest,
+  .monde-gifts__icon,
+  .monde-basket__item {
+    animation: none;
+  }
+
+  .monde-stall__unit {
+    transition: none;
+  }
+}

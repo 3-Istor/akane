@@ -556,7 +556,7 @@ GROUND = {
     "eau": {"printemps": "#6f9fb4", "ete": "#5f97ae", "automne": "#6a92a6", "hiver": "#5a7f96"},
     "planches": {"printemps": "#a5764c", "ete": "#a5764c", "automne": "#9a6b44", "hiver": "#9a7458"},
     "bois": {"printemps": "#4a6a4a", "ete": "#3f6a42", "automne": "#5a5a3a", "hiver": "#3f5a4a"},
-    "terre": {"printemps": "#c9a77a", "ete": "#c7a473", "automne": "#bf9b6c", "hiver": "#e9ecef"},
+    "terre": {"printemps": "#d2b68c", "ete": "#d0b388", "automne": "#c9aa80", "hiver": "#e9ecef"},
     "rails": {"printemps": "#8f877a", "ete": "#8f877a", "automne": "#8a8274", "hiver": "#c9cdd2"},
 }
 WALK = {"herbe", "gravier", "paves", "marches", "planches", "terre"}

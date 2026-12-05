@@ -83,8 +83,8 @@
     {"id": "suzu", "x": 7, "y": 5, "name_jp": "すず", "name_fr": "Devant Suzu", "name_en": "In front of Suzu"}
   ],
   "exits": [
-    {"x": 7, "y": 29, "to": {"zone": "village", "x": 19, "y": 2, "facing": "s"}},
-    {"x": 8, "y": 29, "to": {"zone": "village", "x": 20, "y": 2, "facing": "s"}}
+    {"x": 7, "y": 29, "to": {"zone": "village", "x": 19, "y": 3, "facing": "s"}},
+    {"x": 8, "y": 29, "to": {"zone": "village", "x": 20, "y": 3, "facing": "s"}}
   ],
   "spawn": {"x": 7, "y": 28, "facing": "n"},
   "ambience": {"wind": 0.4, "particles": "season"}

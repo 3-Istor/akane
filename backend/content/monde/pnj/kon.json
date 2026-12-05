@@ -5,7 +5,7 @@
   "name_en": "Kon",
   "art": "kon",
   "register": "familier",
-  "voice": {"speaker": "ずんだもん", "style": "ノーマル", "speed": 1.0, "pitch": 0.03},
+  "voice": {"speaker": "zundamon", "style": "ノーマル", "speed": 1.0, "pitch": 0.03},
   "tics": ["コン！", "だいじょうぶ！", "いっしょに いこう", "もう いっかい！", "すごい すごい！", "あれ？"],
   "idle": [
     {"when": {"daypart_in": ["matin"]}, "line": {"who": "kon", "seg": [{"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "good morning (between friends)"}, {"t": "！"}], "fr": "Bonjour !", "en": "Good morning!"}},

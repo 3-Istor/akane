@@ -630,8 +630,8 @@ def test_a_model_quest_is_never_loaded(world_copy):
 
 
 def test_audio_keys_change_with_the_text_and_the_voice():
-    voice = content.Voice(speaker="ずんだもん", pitch=0.03)
+    voice = content.Voice(speaker="zundamon", pitch=0.03)
     a = content.audio_key("kon", voice, "コン！")
     assert a == content.audio_key("kon", voice, "コン！") and len(a) == 12
     assert a != content.audio_key("kon", voice, "コン？")
-    assert a != content.audio_key("kon", content.Voice(speaker="ずんだもん"), "コン！")
+    assert a != content.audio_key("kon", content.Voice(speaker="zundamon"), "コン！")

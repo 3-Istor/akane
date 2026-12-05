@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Le monde's voices: every line of the inhabitants (backend/content/monde/pnj/ and quetes/) said by its speaker's
+VOICEVOX voice (a voice id of dojo_voices.py), with the speaker's speed, pitch and intonation (pnj/<id>.json `voice`, bible-lore.md section 4).
+
+Dev tool, standard library only, run on the workstation with a local VOICEVOX engine, like akane_voice.py:
+
+    python3 tools/voice/monde_voices.py lines [--quest ID] [--npc ID]     # what would be said, with each file key
+    python3 tools/voice/monde_voices.py build [--quest ID] [--npc ID] [--engine URL] [--dry-run]
+    python3 tools/voice/monde_voices.py index                             # rewrite index.json from the files
+
+Output (frontend/public/audio/monde/):
+    <npc>/<key>.m4a   one file per line; key = hash of the voice settings and the text (`audio_key`, the same in
+                      backend/app/content/monde.py): a changed line or voice gets a new file, the old one stays
+                      until `index` is rerun (it lists only the keys the content still has)
+    index.json        {version, lines: ["<npc>/<key>", ...], credits: ["ずんだもん", ...]}: the app shows a ▶ only
+                      for the lines listed, and the credits in "Aller à…" (they must stay visible)
+A line naming the player ({name}) is never voiced: no voice can know a name in advance. After a build, rerun
+tools/voice/make_index.py so audio/versions.json knows the new files.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import akane_voice as av  # noqa: E402
+from dojo_voices import VOICES  # noqa: E402  the six voices, their engine names and credits
+
+BY_ID = {v["id"]: v for v in VOICES}
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTENT = ROOT / "backend" / "content" / "monde"
+OUT = ROOT / "frontend" / "public" / "audio" / "monde"
+INDEX_VERSION = 1
+NAME = "{name}"
+
+
+def spoken(line: dict) -> str:
+    """The text said for a line (app/content/monde.py `spoken`): segments without spaces; "" with the name."""
+    text = "".join(s["t"] for s in line["seg"])
+    if NAME in text:
+        return ""
+    return text.replace(" ", "").replace("　", "")
+
+
+def audio_key(voice: dict | None, text: str) -> str:
+    """The same as app/content/monde.py `audio_key`."""
+    v = {"speaker": "metan", "style": "ノーマル", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, **(voice or {})}
+    raw = f"{v['speaker']}|{v['style']}|{v['speed']:.2f}|{v['pitch']:.2f}|{v['intonation']:.2f}|{text}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _step_lines(step: dict) -> list[dict]:
+    out = list(step.get("lines") or []) + list(step.get("prompt") or []) + list(step.get("after") or [])
+    for o in step.get("options") or []:
+        out += list(o.get("reply") or []) + list(o.get("reply_ko") or [])
+    for a in step.get("answers") or []:
+        out += list(a.get("reply") or [])
+    wrong = step.get("wrong")
+    if isinstance(wrong, dict):
+        out += list(wrong.get("obj") or []) + list(wrong.get("count") or [])
+    elif isinstance(wrong, list):
+        out += wrong
+    return out
+
+
+def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None = None) -> list[dict]:
+    """[{npc, key, text, voice, where}] for every line one can voice, once per (npc, key)."""
+    npcs = {p.stem: _read(p) for p in sorted((content / "pnj").glob("*.json"))}
+    found: list[tuple[str, dict]] = []
+    if quest is None:
+        for nid, data in npcs.items():
+            found += [(f"pnj/{nid}", i["line"]) for i in data.get("idle", [])]
+    for path in sorted((content / "quetes").glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        q = _read(path)
+        if quest and q["id"] != quest:
+            continue
+        for step in q["steps"]:
+            found += [(f"{q['id']}/{step['id']}", line) for line in _step_lines(step)]
+    out, seen = [], set()
+    for where, line in found:
+        who = line["who"]
+        if npc and who != npc:
+            continue
+        text = spoken(line)
+        if not text or who not in npcs:
+            continue
+        voice = npcs[who].get("voice")
+        key = audio_key(voice, text)
+        if (who, key) in seen:
+            continue
+        seen.add((who, key))
+        out.append({"npc": who, "key": key, "text": text, "voice": voice, "where": where})
+    return out
+
+
+def index_of(out: Path, jobs: list[dict]) -> dict:
+    """What the app loads: the lines whose file is there (and still in the content), and the voices' credits."""
+    lines = sorted(f"{j['npc']}/{j['key']}" for j in jobs if (out / j["npc"] / f"{j['key']}.m4a").is_file())
+    voiced = {j["npc"] for j in jobs if f"{j['npc']}/{j['key']}" in lines}
+    credits = sorted({BY_ID[j["voice"]["speaker"]]["credit"].removeprefix("VOICEVOX:")
+                      for j in jobs if j["npc"] in voiced and j.get("voice")})
+    return {"version": INDEX_VERSION, "lines": lines, "credits": credits}
+
+
+def write_index(out: Path, jobs: list[dict]) -> dict:
+    index = index_of(out, jobs)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return index
+
+
+def style_id(speakers: list[dict], voice: dict) -> int:
+    """The engine's style id of a voice: `speaker` is a voice id of dojo_voices.VOICES (metan, zundamon, ...)."""
+    name = BY_ID[voice["speaker"]]["speaker"]
+    for sp in speakers:
+        if sp.get("name") == name:
+            for st in sp.get("styles", []):
+                if st.get("name") == voice.get("style", "ノーマル"):
+                    return st["id"]
+    raise LookupError(f"{name} ({voice.get('style')}) is not in this engine")
+
+
+def synthesize(engine: str, style: int, text: str, voice: dict) -> bytes:
+    base = engine.rstrip("/")
+    query = json.loads(av.http("POST", base + "/audio_query", params={"text": text, "speaker": style}))
+    query["speedScale"] = float(voice.get("speed", 1.0))
+    query["pitchScale"] = float(voice.get("pitch", 0.0))
+    query["intonationScale"] = float(voice.get("intonation", 1.0))
+    return av.http("POST", base + "/synthesis", params={"speaker": style}, body=json.dumps(query).encode("utf-8"),
+                   headers={"Content-Type": "application/json"})
+
+
+def cmd_lines(args) -> int:
+    for j in collect(quest=args.quest, npc=args.npc):
+        print(f"{j['npc']}/{j['key']}\t{j['where']}\t{j['text']}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    jobs = collect(quest=args.quest, npc=args.npc)
+    todo = [j for j in jobs if not (OUT / j["npc"] / f"{j['key']}.m4a").is_file()]
+    print(f"{len(jobs)} lines, {len(todo)} to make")
+    if args.dry_run:
+        for j in todo:
+            print(f"  {j['npc']}/{j['key']}  {j['text']}")
+        return 0
+    speakers = av.list_speakers(args.engine)
+    failed = 0
+    for n, j in enumerate(todo, 1):
+        try:
+            wav = synthesize(args.engine, style_id(speakers, j["voice"] or {}), j["text"], j["voice"] or {})
+            av.encode_audio(wav, OUT / j["npc"] / j["key"])
+        except Exception as e:  # one line failing never stops the others
+            failed += 1
+            print(f"  failed {j['npc']}/{j['key']}: {e}")
+        if n % 10 == 0:
+            print(f"[{n}/{len(todo)}] failed={failed}")
+    index = write_index(OUT, collect())
+    print(f"index.json: {len(index['lines'])} lines, credits {', '.join(index['credits'])}")
+    return 1 if failed else 0
+
+
+def cmd_index(args) -> int:
+    index = write_index(OUT, collect())
+    print(f"index.json: {len(index['lines'])} lines")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name in ("lines", "build"):
+        sp = sub.add_parser(name)
+        sp.add_argument("--quest")
+        sp.add_argument("--npc")
+        if name == "build":
+            sp.add_argument("--engine", default=av.DEFAULT_ENGINE)
+            sp.add_argument("--dry-run", action="store_true")
+    sub.add_parser("index")
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    return {"lines": cmd_lines, "build": cmd_build, "index": cmd_index}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

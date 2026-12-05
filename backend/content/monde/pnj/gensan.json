@@ -5,7 +5,7 @@
   "name_en": "Gen-san",
   "art": "gensan",
   "register": "bref",
-  "voice": {"speaker": "玄野武宏", "style": "ノーマル", "speed": 0.92, "pitch": -0.04},
+  "voice": {"speaker": "takehiro", "style": "ノーマル", "speed": 0.92, "pitch": -0.04},
   "tics": ["うむ", "よし", "ちょっと まって", "てつだって", "いい しごとだ", "ふむ"],
   "idle": [
     {"when": {}, "line": {"who": "gensan", "seg": [{"t": "うむ", "g": "hm (oui, d'accord)", "ge": "hm (yes, all right)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."}},
