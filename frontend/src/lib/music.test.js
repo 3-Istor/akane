@@ -6,6 +6,7 @@ import { play, stop } from './audio.js'
 import {
   _internals,
   _resetMusic,
+  armMusic,
   DEFAULTS,
   dbToGain,
   getMusicState,
@@ -209,5 +210,25 @@ describe('the player', () => {
     setMusicOn(false)
     vi.advanceTimersByTime(1000)
     expect(_internals.decks.every((d) => d.el.paused)).toBe(true)
+  })
+
+  it('left on last time, waits for the end of a touch (iOS ignores pointerdown) to start', async () => {
+    const handlers = {}
+    vi.stubGlobal('document', {
+      visibilityState: 'visible',
+      addEventListener: (type, fn) => {
+        handlers[type] = fn
+      },
+      removeEventListener: (type) => {
+        delete handlers[type]
+      },
+    })
+    _resetMusic({ on: true, track: 'shuffle', volume: 0.4 })
+    await armMusic(manifest)
+    expect(getMusicState().status).toBe('waiting')
+    expect(handlers.pointerdown).toBeUndefined()
+    handlers.touchend()
+    expect(getMusicState().status).toBe('playing')
+    expect(handlers.click).toBeUndefined() // one tap is enough: the others are let go
   })
 })

@@ -355,7 +355,7 @@ function resumeSoftly() {
     return
   }
   status = 'playing'
-  ctx?.resume?.()?.catch?.(() => {})
+  wake()
   const deck = decks[active]
   if (!deck.track && current) startDeck(deck, current, FADE_IN_S)
   else deck.el.play()?.catch?.(() => waitForTap())
@@ -364,6 +364,21 @@ function resumeSoftly() {
   applyElementVolumes()
   emit()
 }
+
+// Wakes the Web Audio graph. Outside a tap (the page shown again, after a call or the lock screen) iOS can leave it
+// suspended or interrupted: the elements would play into silence, so the next tap wakes it.
+function wake() {
+  if (!ctx) return
+  const resumed = ctx.state === 'running' ? null : ctx.resume?.()
+  Promise.resolve(resumed)
+    .catch(() => {})
+    .then(() => {
+      if (ctx && typeof ctx.state === 'string' && ctx.state !== 'running' && status === 'playing') waitForTap()
+    })
+}
+
+// Events that let a page start audio: on iOS a touch counts at its end (touchend, click), never at pointerdown.
+const GESTURES = ['touchend', 'click', 'keydown']
 
 // iOS refused to start: the next tap anywhere starts it.
 function waitForTap() {
@@ -375,7 +390,7 @@ function waitForTap() {
   }
   const go = () => {
     gestureArmed = false
-    ;['pointerdown', 'keydown'].forEach((e) => document.removeEventListener(e, go, true))
+    GESTURES.forEach((e) => document.removeEventListener(e, go, true))
     if (!settings.on) return
     if (status === 'waiting' || status === 'paused') {
       status = 'paused'
@@ -383,13 +398,13 @@ function waitForTap() {
       else resumeSoftly()
     }
   }
-  ;['pointerdown', 'keydown'].forEach((e) => document.addEventListener(e, go, true))
+  GESTURES.forEach((e) => document.addEventListener(e, go, true))
 }
 
 // Starts the music: call it from a tap. Nothing happens without a track.
 function start() {
   if (!tracks?.length || !ensureGraph()) return
-  ctx?.resume?.()?.catch?.(() => {})
+  wake()
   if (silenced()) {
     status = 'paused'
     current = current ?? nextTrack(tracks, settings.track)
