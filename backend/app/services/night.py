@@ -12,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.content.dojo import CONTRASTS
-from app.content.jlpt import SECTIONS
+from app.content.jlpt import LISTENING, LISTENING_DB, SECTIONS
 from app.models import (
     AnswerLog, Card, DayLog, EarTrial, Event, Item, JlptAttempt, JlptResponse, NightPlan, Profile, ReviewLog,
     Story, StoryRead, User,
@@ -177,8 +177,10 @@ def _jlpt(db: Session, user: User, since: datetime) -> dict | None:
         .where(JlptResponse.user_id == user.id, JlptResponse.mode == "drill", JlptResponse.created_at >= since)
         .group_by(JlptResponse.section)
     ):
-        if section in SECTIONS:
-            drills[section] = {"n": n, "ok": _rate(n, int(ok or 0))}
+        # Listening drills are stored as section "listen" (a column of 8): named "listening" as everywhere else.
+        name = LISTENING if section == LISTENING_DB else section
+        if name in SECTIONS or name == LISTENING:
+            drills[name] = {"n": n, "ok": _rate(n, int(ok or 0))}
     if last is None and not drills:
         return None
     return {"weakest": weakest_section(last.result if last else None),

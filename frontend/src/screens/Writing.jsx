@@ -13,6 +13,7 @@ import '../components/kanji/Kanji.css'
 import '../components/writing/Writing.css'
 import { useT } from '../i18n/index.js'
 import { wordUrl } from '../lib/audio.js'
+import { storyHash } from '../lib/endstate.js'
 import { errorMessage } from '../lib/errors.js'
 import { formatInterval } from '../lib/format.js'
 import { RATINGS, ratingLabel } from '../lib/review.js'
@@ -573,7 +574,7 @@ function Sentence() {
   const other = mode === 'copy' ? 'french' : 'copy'
   return (
     <main className="kanji-screen writing-screen">
-      <Header back={story ? `#/story/${encodeURIComponent(story)}` : '#/ecrire'} label={t(story ? 'writing.backStory' : 'writing.backHub')} />
+      <Header back={story ? storyHash(story, { end: true }) : '#/ecrire'} label={t(story ? 'writing.backStory' : 'writing.backHub')} />
       <Banner>{banner}</Banner>
       {!on && <Off />}
       {on && list && !list.length && (

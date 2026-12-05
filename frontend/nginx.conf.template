@@ -29,8 +29,9 @@ server {
         add_header Cache-Control "public, max-age=31536000, immutable";
     }
 
-    # Japanese audio (tools/voice): regenerated rarely, under the same names. A missing file is a
-    # real 404, never the SPA page, so the app can hide its button.
+    # Japanese audio (tools/voice): regenerated rarely, under the same names, so the app asks for each file with
+    # ?v=<hash of its content> from versions.json (try_files ignores it): a changed file is a new url. A missing file
+    # is a real 404, never the SPA page, so the app can hide its button.
     location /audio/ {
         add_header Cache-Control "public, max-age=604800";
         try_files $uri =404;
@@ -58,6 +59,19 @@ server {
     # answer.
     location ~ ^/audio/(slow/)?manifest\.json$ {
         return 404;
+    }
+
+    # The version of every audio file (tools/voice/make_index.py): revalidated at each visit (a 304 when unchanged),
+    # so a regenerated file is heard at once.
+    location = /audio/versions.json {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    # Files of the slow variant (akane_voice.py build --slow), rewritten with each regeneration.
+    location = /audio/slow/index.json {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
     }
 
     # Voices of the ear dojo (tools/voice/dojo_voices.py): its arrival switches the dojo on.

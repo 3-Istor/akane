@@ -16,7 +16,7 @@ import { useAudioState } from '../components/SpeakerButton.jsx'
 import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
 import { loadSlowIndex, pause, playSpoken, resume, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
 import SpeedControl from '../components/SpeedControl.jsx'
-import { readStoryEnd, saveStoryEnd } from '../lib/endstate.js'
+import { markStoryEnd, readStoryEnd, saveStoryEnd, wantsStoryEnd } from '../lib/endstate.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
@@ -337,6 +337,20 @@ export function LineActions({ n, audio, tr, translated, onListen, onFromHere, on
   )
 }
 
+// A story finished today, opened again on its text (from the list, or "Relire l'histoire"): one line on top that
+// says so, with the way to its end screen as it was left.
+export function FinishedToday({ onSeeEnd }) {
+  const t = useT()
+  return (
+    <p className="story__finished-today">
+      <span>{t('story.finishedToday')}</span>
+      <button type="button" className="link-action" onClick={onSeeEnd}>
+        {t('story.seeEnd')}
+      </button>
+    </p>
+  )
+}
+
 function Translation({ text }) {
   return (
     <div className="story__translation" id="story-translation">
@@ -380,6 +394,7 @@ export default function Story({ slug }) {
   const audio = useAudioState()
   const [mysteryFound, setMysteryFound] = useState(false)
   const [quizChoices, setQuizChoices] = useState(null) // the quiz's answers, once done
+  const [endKept, setEndKept] = useState(false) // finished today in this tab: its end screen can be shown again
   const [flash, setFlash] = useState(null) // [start, end] of a sentence pointed to by the quiz
 
   const textRef = useRef(null)
@@ -532,8 +547,10 @@ export default function Story({ slug }) {
         setBanner('')
         setMysteryFound(false)
         setFlash(null)
-        // Finished today in this tab (then the writing screen, and back): its end comes back as it was.
+        // Finished today in this tab: its end comes back as it was where the learner left it (back from the writing
+        // screen, a reload: the address says so); opened from the list, the text, to reread, with a way to the end.
         const saved = readStoryEnd(slug)
+        setEndKept(Boolean(saved))
         if (saved) {
           setAdded(saved.added)
           setAddedKanji(saved.addedKanji)
@@ -541,7 +558,7 @@ export default function Story({ slug }) {
           setChoices(new Map(saved.picks.map((p) => [p.slug, p.kind])))
           setLooked(new Set(saved.looked))
           setQuizChoices(saved.quizChoices)
-          setPhase(saved.phase)
+          setPhase(wantsStoryEnd(window.location.hash) ? saved.phase : 'reading')
           return
         }
         setQuizChoices(null)
@@ -711,7 +728,10 @@ export default function Story({ slug }) {
 
   useEffect(() => {
     if (phase === 'finished') doneRef.current?.focus()
-  }, [phase])
+    // The address follows the face shown (see lib/endstate.js): the end where it was left, the text otherwise.
+    if (phase === 'quiz' || phase === 'finished') markStoryEnd(slug, true)
+    else if (phase === 'reading' || phase === 'pretest') markStoryEnd(slug, false)
+  }, [phase, slug])
 
   const toggleFurigana = () => {
     setFurigana((on) => {
@@ -757,6 +777,7 @@ export default function Story({ slug }) {
         quizChoices: null,
       }
       saveStoryEnd(slug, end)
+      setEndKept(true)
       setAdded(end.added)
       setAddedKanji(end.addedKanji)
       setPicks(end.picks)
@@ -887,6 +908,20 @@ export default function Story({ slug }) {
     window.scrollTo(0, 0)
   }
 
+  // Back to the end screen of a story finished today, as it was left.
+  const seeEnd = () => {
+    const saved = readStoryEnd(slug)
+    if (!saved) {
+      setEndKept(false)
+      return
+    }
+    stopListening()
+    setGloss(null)
+    setOpenLine(-1)
+    setPhase(saved.phase)
+    window.scrollTo(0, 0)
+  }
+
   const flashTimer = useRef(null)
   useEffect(() => () => clearTimeout(flashTimer.current), [])
   const showSentence = (seg) => {
@@ -980,6 +1015,8 @@ export default function Story({ slug }) {
             </h1>
             <p className="story__title-fr">{story.title_fr}</p>
           </div>
+
+          {endKept && phase === 'reading' && <FinishedToday onSeeEnd={seeEnd} />}
 
           {mystery && phase === 'reading' && <MysteryBand mystery={mystery} found={mysteryFound} />}
 

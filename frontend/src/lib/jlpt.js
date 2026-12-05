@@ -194,3 +194,24 @@ export function listenStep(state, event) {
   if (event === 'error') return { ...s, playing: false, failed: true, heard: true }
   return s
 }
+
+// One answer at a time: a double tap fires the handler twice before React has re-rendered the disabled button, so
+// the `sending` state alone lets the second through. run(fn) runs fn only when no earlier run is still on its way
+// (-> its promise), else returns null and does nothing. The server is idempotent too (one answer per item and test).
+export function oneAtATime() {
+  let busy = false
+  return {
+    run(fn) {
+      if (busy) return null
+      busy = true
+      return Promise.resolve()
+        .then(fn)
+        .finally(() => {
+          busy = false
+        })
+    },
+    get busy() {
+      return busy
+    },
+  }
+}

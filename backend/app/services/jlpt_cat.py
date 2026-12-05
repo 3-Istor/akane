@@ -18,6 +18,12 @@ TOP_K = 5  # "randomesque" exposure control: pick among the 5 most informative i
 MIN_ITEMS = 25
 MAX_ITEMS = 30
 SE_STOP = 0.40
+# Past MIN_ITEMS the test also stops once what it reports is settled: the range and every status word would stay the
+# same even if the next SETTLED_LOOKAHEAD answers were all right, or all wrong. SE_STOP alone sits at Rasch's bound
+# (an item gives at most 0.25 of information, so 25 items on target give SE >= 0.387) and a learner below the bank's
+# easiest items (b = -2.5) never reaches it: about every test ran to 30. Simulated (test_jlpt_cat.py), the reports
+# agree with those of a 30-item test as often as before (about 92 %), most tests end at 25 or 26.
+SETTLED_LOOKAHEAD = 3
 SHARES = {"vocab": 0.40, "grammar": 0.35, "reading": 0.25}
 MIN_SECTION_ITEMS = 4
 
@@ -155,13 +161,31 @@ class TestState:
         self.items.append((item.id, item.section, item.b, bool(correct)))
 
 
+def reported(pairs) -> tuple:
+    """What the result screen says: the range's two ends and the status word of each level."""
+    s = summarize(pairs)
+    return s["low"], s["high"], s["beyond"], tuple(v["status"] for v in s["levels"].values())
+
+
+def settled(pairs, lookahead: int = SETTLED_LOOKAHEAD) -> bool:
+    """True when 1 to `lookahead` more answers, all right or all wrong, on items at the current estimate (the ones
+    the test would ask) would leave the report unchanged."""
+    pairs = list(pairs)
+    theta = eap(pairs)[0]
+    now = reported(pairs)
+    return all(
+        reported(pairs + [(theta, correct)] * k) == now for correct in (True, False) for k in range(1, lookahead + 1)
+    )
+
+
 def should_stop(responses) -> bool:
     n = len(responses)
     if n >= MAX_ITEMS:
         return True
     if n < MIN_ITEMS:
         return False
-    return eap([(b, c) for _, b, c in responses])[1] < SE_STOP
+    pairs = [(b, c) for _, b, c in responses]
+    return eap(pairs)[1] < SE_STOP or settled(pairs)
 
 
 def next_section(responses) -> str:

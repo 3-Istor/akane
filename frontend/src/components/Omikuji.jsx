@@ -9,6 +9,8 @@ import './Omikuji.css'
 // Once drawn, the slip takes the card's place, is scrolled into view and gets the focus, so the draw is seen
 // even when the card sat at the bottom of the screen. On Home it sits right under the session button, above
 // every card that loads later (see Home.jsx): placed below them, it jumped off screen under the learner's thumb.
+// Once read (drawn and shown, or any later visit of the same day) it folds into one quiet line ("大吉 · ..."), a tap
+// opens it again and "Replier" folds it back: the slip does not push the rest of Home down all day.
 const KEY = 'akane.omikuji'
 
 function readDrawn(today) {
@@ -32,23 +34,42 @@ export default function Omikuji() {
   const today = dayKey()
   const [drawn, setDrawn] = useState(() => readDrawn(today))
   const [fresh, setFresh] = useState(false)
+  // Drawn on an earlier visit today: folded. Drawn now: open, until folded.
+  const [open, setOpen] = useState(false)
+  // What gets the focus after a change: the slip (drawn, reopened) or the folded line (folded by the learner).
+  const [focus, setFocus] = useState(null)
   const [showReading, setShowReading] = useState(false)
   const { fortune, item } = omikujiFor(today)
   const slipRef = useRef(null)
+  const lineRef = useRef(null)
 
   useEffect(() => {
-    const slip = slipRef.current
-    if (!fresh || !slip) return
+    if (!focus) return
+    const target = focus.to === 'slip' ? slipRef.current : lineRef.current
+    if (!target) return
     const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-    slip.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
-    slip.focus?.({ preventScroll: true })
-  }, [fresh])
+    if (focus.to === 'slip') target.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
+    target.focus?.({ preventScroll: true })
+  }, [focus])
 
   const draw = () => {
     sfx('omikuji')
     saveDrawn(today)
     setDrawn(true)
     setFresh(true)
+    setOpen(true)
+    setFocus({ to: 'slip' })
+  }
+
+  const reopen = () => {
+    setOpen(true)
+    setFocus({ to: 'slip' })
+  }
+
+  const fold = () => {
+    setOpen(false)
+    setFresh(false)
+    setFocus({ to: 'line' })
   }
 
   if (!drawn) {
@@ -70,6 +91,30 @@ export default function Omikuji() {
     )
   }
 
+  const rank = t(`omikuji.rank.${fortune.rankKey}`)
+  if (!open) {
+    return (
+      <button
+        ref={lineRef}
+        type="button"
+        className="omikuji-line"
+        aria-expanded="false"
+        aria-label={t('omikuji.reopen', { rank, line: t(fortune.key) })}
+        onClick={reopen}
+      >
+        <span lang="ja" className="omikuji-line__rank">
+          {fortune.rank}
+        </span>
+        <span className="omikuji-line__text">
+          {rank} · {t(fortune.key)}
+        </span>
+        <span className="omikuji-line__more" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+    )
+  }
+
   return (
     <section
       ref={slipRef}
@@ -82,7 +127,7 @@ export default function Omikuji() {
           <span lang="ja" className="omikuji__rank-jp">
             {fortune.rank}
           </span>
-          <span className="omikuji__rank-fr">{t(`omikuji.rank.${fortune.rankKey}`)}</span>
+          <span className="omikuji__rank-fr">{rank}</span>
         </p>
         <div className="omikuji__body">
           <p lang="ja" className="omikuji__jp">
@@ -109,6 +154,9 @@ export default function Omikuji() {
             )}{' '}
             · {t(item.key)}
           </p>
+          <button type="button" className="omikuji__fold" aria-expanded="true" onClick={fold}>
+            {t('omikuji.fold')}
+          </button>
         </div>
       </div>
     </section>

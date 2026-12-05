@@ -128,3 +128,41 @@ def test_shipped_jlpt_index_matches_the_shipped_audio_and_readings():
     overrides = akane_voice.load_readings(akane_voice.DEFAULT_READINGS)
     shipped = json.loads((audio / "jlpt" / "index.json").read_text(encoding="utf-8"))
     assert shipped == mi.jlpt_index(manifest, audio, overrides)
+
+
+def test_versions_hash_each_file_by_content_nested_by_folder(tmp_path):
+    (tmp_path / "words").mkdir()
+    (tmp_path / "stories" / "b").mkdir(parents=True)
+    (tmp_path / "dojo" / "metan").mkdir(parents=True)
+    (tmp_path / "words" / "ame.m4a").write_bytes(b"rain")
+    (tmp_path / "stories" / "b" / "01.m4a").write_bytes(b"one")
+    (tmp_path / "dojo" / "metan" / "hashi.m4a").write_bytes(b"rain")
+    (tmp_path / "words" / "notes.txt").write_text("not audio")
+    versions = mi.versions_index(tmp_path)
+    assert versions == {
+        "dojo": {"metan": {"hashi": versions["words"]["ame"]}},
+        "stories": {"b": {"01": mi.file_version(tmp_path / "stories" / "b" / "01.m4a")}},
+        "words": {"ame": versions["words"]["ame"]},
+    }
+    assert len(versions["words"]["ame"]) == mi.VERSION_LEN
+
+
+def test_a_regenerated_file_gets_a_new_version_the_others_keep_theirs(tmp_path):
+    (tmp_path / "words").mkdir()
+    (tmp_path / "words" / "ame.m4a").write_bytes(b"ame said wrong")
+    (tmp_path / "words" / "kasa.m4a").write_bytes(b"kasa")
+    before = mi.versions_index(tmp_path)
+    (tmp_path / "words" / "ame.m4a").write_bytes(b"ame said right")
+    after = mi.versions_index(tmp_path)
+    assert after["words"]["ame"] != before["words"]["ame"]
+    assert after["words"]["kasa"] == before["words"]["kasa"]
+
+
+def test_write_index_also_writes_versions(tmp_path):
+    (tmp_path / "manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    (tmp_path / "words").mkdir()
+    (tmp_path / "words" / "ame.m4a").write_bytes(b"rain")
+    assert mi.main(["--audio", str(tmp_path)]) == 0
+    data = json.loads((tmp_path / "versions.json").read_text(encoding="utf-8"))
+    assert data == {"words": {"ame": mi.file_version(tmp_path / "words" / "ame.m4a")}}
+    assert not (tmp_path / "versions.json.tmp").exists()

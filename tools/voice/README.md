@@ -70,10 +70,10 @@ L'app ne charge pas `manifest.json` (environ 400 Ko). Elle trouve les mots et le
 Après une régénération :
 
 1. Copier le dossier produit dans `frontend/public/audio/` (en gardant `CREDITS.md`, à mettre à jour si la voix change).
-2. Réécrire les index (histoires, mots, écoute JLPT, variante lente) : `python3 tools/voice/make_index.py` (lit `frontend/public/audio/manifest.json`, option `--audio DIR`).
+2. Réécrire les index (histoires, mots, écoute JLPT, variante lente, versions) : `python3 tools/voice/make_index.py` (lit `frontend/public/audio/manifest.json`, option `--audio DIR`).
 3. Ouvrir une PR avec les fichiers changés.
 
-Les noms de fichiers ne changent pas d'une génération à l'autre : un navigateur peut garder l'ancien son jusqu'à une semaine.
+Les noms de fichiers ne changent pas d'une génération à l'autre, et nginx les garde une semaine en cache. `make_index.py` écrit donc aussi `frontend/public/audio/versions.json` : pour chaque `.m4a` (mots, exemples, histoires, `slow/`, `jlpt/`, `dojo/`), les 8 premiers caractères du sha256 de son contenu, rangés par dossier (`{"words": {"ame": "1a2b3c4d"}, ...}`). L'appli joue `/audio/<chemin>.m4a?v=<hash>` : un son régénéré change d'adresse et arrive tout de suite, les autres restent en cache. `versions.json` est revalidé à chaque visite (`no-cache`). À relancer après toute copie de son, dojo compris : `frontend/src/lib/audio.versions.test.js` échoue si un fichier n'a pas la bonne version.
 
 ## Dojo de l'oreille (plusieurs voix)
 

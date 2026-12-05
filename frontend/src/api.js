@@ -10,6 +10,23 @@ export class ApiError extends Error {
   }
 }
 
+// One fetch and its raw answer -> {res, text}; a network failure is ApiError(0, 'offline').
+async function send(path, init) {
+  let res
+  try {
+    res = await fetch(`/api${path}`, init)
+  } catch {
+    throw new ApiError(0, 'offline')
+  }
+  if (res.type === 'opaqueredirect') throw new ApiError(401, 'session')
+  return { res, text: await res.text() }
+}
+
+// GETs of the same path (and language) made while one is on its way share it: App and Home, two cards of one screen,
+// React's StrictMode remount in development. Each caller parses its own copy, so none can change another's data. A
+// write (any other method) ends the sharing: a GET asked after it gets its own request.
+const getsInFlight = new Map()
+
 async function request(method, path, body, { keepalive = false } = {}) {
   // redirect: 'manual' so an expired SSO session (redirect to the login page)
   // surfaces as an opaque redirect instead of a CORS failure that looks offline.
@@ -26,15 +43,25 @@ async function request(method, path, body, { keepalive = false } = {}) {
     init.headers['Content-Type'] = 'application/json'
     init.body = JSON.stringify(body)
   }
-  let res
-  try {
-    res = await fetch(`/api${path}`, init)
-  } catch {
-    throw new ApiError(0, 'offline')
+  let sent
+  if (method === 'GET' && body === undefined) {
+    const key = `${getLanguage()} ${path}`
+    sent = getsInFlight.get(key)
+    if (!sent) {
+      const mine = send(path, init).finally(() => {
+        if (getsInFlight.get(key) === mine) getsInFlight.delete(key)
+      })
+      sent = mine
+      getsInFlight.set(key, sent)
+    }
+  } else {
+    // A write may change what a GET on its way answers: a GET asked from now on, or once the write is answered,
+    // never joins one sent before it.
+    getsInFlight.clear()
+    sent = send(path, init).finally(() => getsInFlight.clear())
   }
-  if (res.type === 'opaqueredirect') throw new ApiError(401, 'session')
+  const { res, text } = await sent
   let data = null
-  const text = await res.text()
   if (text) {
     try {
       data = JSON.parse(text)
@@ -53,19 +80,8 @@ async function request(method, path, body, { keepalive = false } = {}) {
 //     is_admin: bool, flags: {golden: bool, hint: bool}, sound_effects: bool} (is_admin, flags and
 //     sound_effects missing on an older backend)
 // The profile's language and sound setting are applied at once (null language: the device's).
-// Calls made while one is on its way share it (App and Home both ask at start): one request, not two.
-let meInFlight = null
-export function getMe() {
-  if (!meInFlight) {
-    meInFlight = request('GET', '/me')
-      .then(adoptServerLanguage)
-      .then(adoptServerSound)
-      .finally(() => {
-        meInFlight = null
-      })
-  }
-  return meInFlight
-}
+// Calls made while one is on its way share it (App and Home both ask at start): one request, not two (see request).
+export const getMe = () => request('GET', '/me').then(adoptServerLanguage).then(adoptServerSound)
 
 // {new_per_day?: 0..30, reading_per_day?: 0..20, flags?: {golden?: bool, hint?: bool}, sound_effects?: bool} (a bare number is
 // new_per_day; flags are merged with the stored ones) -> same shape as getMe

@@ -76,9 +76,61 @@ def test_stop_rule_needs_the_minimum_and_stops_at_the_maximum():
     assert not cat.should_stop(precise)
     full = [("vocab", -1.0, i % 2 == 0) for i in range(cat.MAX_ITEMS)]
     assert cat.should_stop(full)
-    # At the minimum, it stops only once the standard error is small enough.
+    # At the minimum, it stops once the standard error is small enough or the report is settled.
     at_min = [("vocab", -1.0, i % 2 == 0) for i in range(cat.MIN_ITEMS)]
-    assert cat.should_stop(at_min) == (cat.eap([(b, c) for _, b, c in at_min])[1] < cat.SE_STOP)
+    pairs = [(b, c) for _, b, c in at_min]
+    assert cat.should_stop(at_min) == (cat.eap(pairs)[1] < cat.SE_STOP or cat.settled(pairs))
+
+
+def test_settled_means_the_next_answers_would_not_change_the_report():
+    # Everything right on N5 items, nothing right on N3 ones: "N5 solid, N3 not yet" whatever comes next.
+    clear = [(-2.0, True)] * 13 + [(0.7, False)] * 12
+    assert cat.settled(clear)
+    # 9 right out of 25 on N4 items: the range starts just at N5, one more wrong answer moves it down.
+    edge = [(-0.7, True)] * 9 + [(-0.7, False)] * 16
+    assert not cat.settled(edge)
+    theta = cat.eap(edge)[0]
+    assert any(cat.reported(edge + [(theta, c)] * k) != cat.reported(edge) for c in (True, False) for k in (1, 2, 3))
+
+
+def _simulate(bank, theta, seed, guess=False):
+    """A full 30-item test of a simulated learner (the items asked do not depend on the stop rule)."""
+    rng = random.Random(seed)
+    state = cat.TestState(seed=seed)
+    while len(state.items) < cat.MAX_ITEMS:
+        item = cat.next_item(bank, state)
+        p = cat.p_correct(theta, item.b)
+        if guess and rng.random() < 0.7:  # a guess among four choices rather than "Je ne sais pas"
+            p = 0.25 + 0.75 * p
+        state.record(item, rng.random() < p)
+    return state.responses
+
+
+def test_simulated_tests_mostly_end_at_25_and_report_what_30_items_would():
+    """The real bank, learners from below N5 to N3, with and without guessing: the typical length and how often the
+    report at the stop is the one 30 items would give. The old rule (SE < 0.40 only) gave a mean of about 28, 30 items
+    for more than a quarter of the tests and nearly all those of a beginner below the bank, for the same agreement."""
+    from app.content.jlpt import bank
+
+    real = bank()
+    lengths, beginners, same = [], [], 0
+    for guess in (False, True):
+        for theta in (-3.5, -2.5, -1.5, -0.7, 0.0, 0.7, 1.5):
+            for seed in range(8):
+                responses = _simulate(real, theta, seed * 31 + int(theta * 10) + 1000 * guess, guess)
+                n = next(k for k in range(cat.MIN_ITEMS, cat.MAX_ITEMS + 1) if cat.should_stop(responses[:k]))
+                lengths.append(n)
+                if theta == -3.5:
+                    beginners.append(n)
+                pairs = [(b, c) for _, b, c in responses]
+                same += cat.reported(pairs[:n]) == cat.reported(pairs)
+    mean = sum(lengths) / len(lengths)
+    counts = Counter(lengths)
+    assert mean <= 26.5, (mean, counts)
+    assert counts[cat.MIN_ITEMS] >= 0.5 * len(lengths), counts
+    assert counts[cat.MAX_ITEMS] <= 0.1 * len(lengths), counts
+    assert sum(beginners) / len(beginners) <= 27, beginners
+    assert same >= 0.85 * len(lengths), same / len(lengths)
 
 
 def test_the_first_item_is_an_easy_one():

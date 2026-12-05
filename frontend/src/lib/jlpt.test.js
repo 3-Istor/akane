@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   audioParam,
   bandPercent,
+  oneAtATime,
   DRILL_SECTIONS,
   listenStep,
   listeningUrl,
@@ -181,5 +182,30 @@ describe('listening drills', () => {
     for (const id of index) {
       expect(() => readFileSync(new URL(`../../public/audio/jlpt/${id}.m4a`, import.meta.url))).not.toThrow()
     }
+  })
+})
+
+describe('oneAtATime', () => {
+  // A double tap on "Valider": both taps land before React disables the button.
+  it('sends one answer for a double tap, and the next one once it is back', async () => {
+    const gate = oneAtATime()
+    let release
+    const send = vi.fn(() => new Promise((resolve) => (release = resolve)))
+    const first = gate.run(send)
+    expect(gate.run(send)).toBeNull()
+    expect(gate.busy).toBe(true)
+    await Promise.resolve()
+    expect(send).toHaveBeenCalledTimes(1)
+    release()
+    await first
+    expect(gate.busy).toBe(false)
+    await gate.run(async () => {})
+    expect(gate.busy).toBe(false)
+  })
+
+  it('opens again after a failure', async () => {
+    const gate = oneAtATime()
+    await expect(gate.run(async () => Promise.reject(new Error('offline')))).rejects.toThrow('offline')
+    expect(gate.busy).toBe(false)
   })
 })

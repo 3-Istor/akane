@@ -164,6 +164,52 @@
   font-size: 13px;
 }
 
+.omikuji__fold {
+  align-self: flex-end;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Read once: one quiet line under the session button (on the indigo sky), a tap opens the slip again. */
+.omikuji-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--on-indigo-muted);
+  font-size: 14px;
+  text-align: left;
+}
+
+.omikuji-line__rank {
+  flex-shrink: 0;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.omikuji-line__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.omikuji-line__more {
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .omikuji__box,
   .omikuji--fresh .omikuji__slip {

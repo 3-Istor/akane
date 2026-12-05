@@ -179,7 +179,15 @@ def get_test(db: Session, user: User, attempt_id: int, lang: str = FR) -> dict:
 def answer_test(
     db: Session, user: User, attempt_id: int, item_id: str, choice: int | None, now: datetime, lang: str = FR
 ) -> dict:
-    attempt = _own_attempt(db, user, attempt_id)
+    """Record the answer to the current question and move on. Idempotent: an item of this test already answered (a
+    double tap, a retry after a lost response) is answered with the test as it stands, the first answer kept."""
+    # The test's row is locked (PostgreSQL) so two taps are handled one after the other; the unique index on
+    # (attempt_id, item_id) backs it up.
+    attempt = db.scalars(select(JlptAttempt).where(JlptAttempt.id == attempt_id).with_for_update()).first()
+    if attempt is None or attempt.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Test not found")
+    if _answered(db, attempt, item_id):
+        return test_out(db, attempt, lang)
     if attempt.finished_at is not None:
         raise HTTPException(status_code=409, detail="This test is finished")
     if item_id != attempt.pending_item:
@@ -193,7 +201,12 @@ def answer_test(
             section=item.section, b=item.b, choice=choice, correct=choice == item.answer, created_at=now,
         )
     )
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        # The other tap got there first (without the row lock, as on SQLite): its answer stands.
+        db.rollback()
+        return test_out(db, _own_attempt(db, user, attempt_id), lang)
     responses = _responses(db, attempt)
     state = _state(attempt, responses)
     following = None if cat.should_stop(state.responses) else cat.next_item(bank(), state)
@@ -209,6 +222,12 @@ def answer_test(
         attempt.pending_item = following.id
     db.commit()
     return test_out(db, attempt, lang)
+
+
+def _answered(db: Session, attempt: JlptAttempt, item_id: str) -> bool:
+    return db.scalar(
+        select(JlptResponse.id).where(JlptResponse.attempt_id == attempt.id, JlptResponse.item_id == item_id).limit(1)
+    ) is not None
 
 
 # ------------------------------------------------------------------ overview

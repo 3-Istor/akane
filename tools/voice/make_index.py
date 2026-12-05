@@ -9,12 +9,17 @@ Word and example audio are found by convention (/audio/words/<slug>.m4a, /audio/
 words.json lists the word slugs that have their audio, so a "listen" button is drawn only when the file exists.
 jlpt/index.json lists the JLPT listening items the app may offer: their file is there and was said with the
 reading readings.json now asks for (an item waiting for a corrected reading stays out until it is regenerated).
+versions.json gives every .m4a under the audio folder (words, examples, stories, slow, jlpt, dojo) a short hash of its
+content, nested by folder: {"words": {"ame": "1a2b3c4d"}, "stories": {"<slug>": {"01": ...}}, "dojo": {"metan": ...}}.
+The app asks for /audio/<path>.m4a?v=<hash>: a regenerated file (same name, new sound) is fetched at once, an unchanged
+one stays in the phone's cache. Run this script after any audio is copied in, dojo voices included.
 
 Usage: python3 tools/voice/make_index.py [--audio frontend/public/audio]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -83,6 +88,34 @@ def slow_index(manifest: dict, slow_dir: Path, normal_speed: float) -> dict:
     }
 
 
+VERSION_LEN = 8  # hex digits of the content's sha256: a new sound gets a new url, an old one keeps its cache
+
+
+def file_version(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:VERSION_LEN]
+
+
+def versions_index(audio_dir: Path) -> dict:
+    """{folder: {... {name without .m4a: hash}}} for every .m4a under audio_dir, sorted, nested like the paths."""
+    out: dict = {}
+    for path in sorted(audio_dir.rglob("*.m4a")):
+        parts = path.relative_to(audio_dir).with_suffix("").parts
+        node = out
+        for part in parts[:-1]:
+            node = node.setdefault(part, {})
+            if not isinstance(node, dict):  # a file and a folder of the same name: the folder is skipped
+                break
+        else:
+            node[parts[-1]] = file_version(path)
+    return out
+
+
+def write_versions(audio_dir: Path) -> Path:
+    out = audio_dir / "versions.json"
+    _write_json(out, versions_index(audio_dir))
+    return out
+
+
 def write_slow_index(slow_dir: Path, normal_speed: float) -> Path:
     manifest = json.loads((slow_dir / "manifest.json").read_text(encoding="utf-8"))
     out = slow_dir / "index.json"
@@ -112,6 +145,8 @@ def write_index(audio_dir: Path) -> Path:
     # The slow variant (akane_voice.py build --slow), when it was copied in: slow/index.json.
     if (audio_dir / "slow" / "manifest.json").is_file():
         write_slow_index(audio_dir / "slow", float(manifest.get("speed") or 0.95))
+    # Last: the version of every file there, whatever wrote it (this script, --slow, dojo_voices.py).
+    write_versions(audio_dir)
     return out
 
 
@@ -124,7 +159,7 @@ def main(argv=None) -> int:
     except (FileNotFoundError, json.JSONDecodeError, KeyError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
-    print(f"wrote {out} and {out.with_name('words.json')}")
+    print(f"wrote {out}, {out.with_name('words.json')} and {out.with_name('versions.json')}")
     return 0
 
 
