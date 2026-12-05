@@ -26,6 +26,21 @@ describe("l'ouverture", () => {
     expect(store.get('akane.opened')).toBe('2026-12-05')
   })
 
+  it('never brings back a splash its own safety net already faded', () => {
+    let removed = false
+    let animated = false
+    const splash = { remove: () => (removed = true), animate: () => (animated = true) }
+    const win = {
+      document: { getElementById: () => splash, visibilityState: 'visible' },
+      getComputedStyle: () => ({ visibility: 'hidden' }),
+      localStorage: { getItem: () => null, setItem: () => {} },
+      matchMedia: () => ({ matches: false }),
+      requestAnimationFrame: () => {},
+    }
+    runOpening({ route: 'home', win, now: new Date('2026-12-05T08:00:00Z') })
+    expect([removed, animated]).toEqual([true, false])
+  })
+
   it('does nothing without a splash', () => {
     expect(() => runOpening({ route: 'home', win: { document: { getElementById: () => null } } })).not.toThrow()
   })

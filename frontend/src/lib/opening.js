@@ -42,7 +42,9 @@ export function runOpening({ route, win = globalThis.window, now = new Date() } 
   const reduced = reducedMotion(win.matchMedia?.bind(win))
   const today = parisDay(now)
   const kind = openingKind({ route, stored: readOpened(storage), today, reduced })
-  if (typeof splash.animate !== 'function' || doc.visibilityState === 'hidden') {
+  // Already faded by its own safety net (index.html, 10 s: the code came very late): never shown again.
+  const gone = win.getComputedStyle?.(splash)?.visibility === 'hidden'
+  if (gone || typeof splash.animate !== 'function' || doc.visibilityState === 'hidden') {
     splash.remove()
     if (kind === 'curtain') saveOpened(today, storage)
     return

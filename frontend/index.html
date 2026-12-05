@@ -41,7 +41,8 @@
     <!-- L'ouverture (src/lib/opening.js): a closed shoji drawn before any script, never taking a tap; it fades or
          slides open over the first screen as soon as that screen is drawn. Under 1 KB, no font, no image. -->
     <style>
-      #akane-splash{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+      #akane-splash{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;animation:akane-splash-gone .3s 10s both}
+      @keyframes akane-splash-gone{to{opacity:0;visibility:hidden}}
       #akane-splash .sp-dusk{position:absolute;inset:0;background:rgba(10,16,32,.55)}
       #akane-splash .sp-l,#akane-splash .sp-r{position:absolute;top:0;bottom:0;width:50%;background-color:#f3ead8;
         background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),rgba(74,52,30,.5) calc(25% - 2px) 25%),
@@ -50,6 +51,9 @@
       #akane-splash .sp-r{right:0;border-left:5px solid #6b4a2b}
       #akane-splash .sp-mark{position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px}
     </style>
+    <!-- Without scripts, or when the app's code never comes, the paper never stays over the page: hidden at once
+         without JavaScript, faded after 10 s otherwise (opening.js removes it long before). -->
+    <noscript><style>#akane-splash{display:none}</style></noscript>
   </head>
   <body>
     <div id="akane-splash" aria-hidden="true">
