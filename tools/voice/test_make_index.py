@@ -76,3 +76,26 @@ def test_shipped_words_json_matches_the_shipped_audio():
     assert index == files
     manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
     assert index == [s for s in mi.word_index(manifest) if s in set(files)]
+
+
+def test_write_index_also_writes_the_slow_index_when_the_slow_variant_is_there(tmp_path):
+    audio = tmp_path / "audio"
+    (audio / "words").mkdir(parents=True)
+    (audio / "manifest.json").write_text(json.dumps({"speed": 0.95, "files": {}}), encoding="utf-8")
+    mi.write_index(audio)
+    assert not (audio / "slow" / "index.json").exists()
+    slow = audio / "slow"
+    (slow / "words").mkdir(parents=True)
+    (slow / "stories" / "b").mkdir(parents=True)
+    for rel in ("words/ame.m4a", "stories/b/01.m4a", "stories/b/02.m4a"):
+        (slow / rel).write_bytes(b"x")
+    files = {
+        "words/ame": {"path": "words/ame.m4a"},
+        "words/gone": {"path": "words/gone.m4a"},
+        "stories/b/02": {"path": "stories/b/02.m4a", "story": "b", "index": 2},
+        "stories/b/01": {"path": "stories/b/01.m4a", "story": "b", "index": 1},
+    }
+    (slow / "manifest.json").write_text(json.dumps({"speed": 0.76, "files": files}), encoding="utf-8")
+    mi.write_index(audio)
+    index = json.loads((slow / "index.json").read_text(encoding="utf-8"))
+    assert index == {"ratio": 0.8, "words": ["ame"], "stories": {"b": ["01", "02"]}}

@@ -13,6 +13,7 @@ import { formatDay } from '../lib/stats.js'
 import { announceUnlocked } from '../lib/unlocked.js'
 import { loadProfile } from '../lib/profile.js'
 import { dayKey } from '../lib/universe.js'
+import { MusicPanel } from '../components/MusicControl.jsx'
 import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import './Profile.css'
 
@@ -212,6 +213,8 @@ function SoundSetting() {
       <p id="sound-note" className="profile__sound-note">
         {t('sfx.note')}
       </p>
+      <h3 className="picker__title profile__music-title">{t('music.title')}</h3>
+      <MusicPanel />
     </section>
   )
 }

@@ -161,12 +161,21 @@ class StoryFull(StoryListItem):
     word_slugs: list[str]
     # Dictionary form of every word linked from a segment (`s`), keyed by slug.
     words: dict[str, StoryWord] = {}
+    # The reader's sentences, cut as the audio files (sentence n is file n): segment range and translation.
+    sentences: list["StorySentence"] = []
     # Lire mieux (each empty or None when its switch is off): words whose furigana fade, by slug;
     # guesses before reading; the quiz after it; the mystery of the day.
     fade: dict[str, Literal["pale", "gone"]] = {}
     pretest: list["PretestQuestion"] = []
     quiz: list["QuizOut"] | None = None
     mystery: "MysteryOut | None" = None
+
+
+class StorySentence(BaseModel):
+    start: int
+    end: int
+    tr: str | None = None  # in the request's language; None when the translation's lines do not match
+    whole: bool = False  # tr translates the whole line, which holds other sentences too
 
 
 class PretestQuestion(BaseModel):
@@ -212,10 +221,13 @@ class StoryAnswersOut(BaseModel):
 class FinishIn(BaseModel):
     add_words: bool = False
     word_slugs: list[str] | None = Field(default=None, max_length=50)
+    # Words known by ear whose kanji are new: only their reading card ("Je connais le mot, pas le kanji").
+    kanji_slugs: list[str] | None = Field(default=None, max_length=50)
 
 
 class FinishOut(BaseModel):
     added: int
+    added_kanji: int = 0  # of `added`, the words known by ear (a reading card only)
     unlocked: list[AchievementBrief] = []
 
 

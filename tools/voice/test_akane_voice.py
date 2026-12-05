@@ -140,3 +140,54 @@ def test_repository_jlpt_scripts_are_collected():
     jobs = av.collect_jobs(av.DEFAULT_CONTENT, "jlpt")
     assert len(jobs) >= 10
     assert all(j["rel"].startswith("jlpt/") and j["text"] for j in jobs)
+
+
+def test_pause_scale_only_on_engines_that_have_it():
+    assert av.tweak_query({"speedScale": 1.0}, 0.72, 0.3, 1.4) == {"speedScale": 0.72, "postPhonemeLength": 0.3}
+    q = av.tweak_query({"speedScale": 1.0, "pauseLengthScale": 1.0}, 0.72, None, 1.4)
+    assert q["pauseLengthScale"] == 1.4
+    assert av.item_hash("a", 1, 0.72, 0.3) != av.item_hash("a", 1, 0.72, 0.3, 1.4)
+
+
+def test_slow_build_writes_words_and_stories_into_slow_with_an_index(tmp_path, monkeypatch):
+    fake = FakeEngine()
+    monkeypatch.setattr(av, "http", fake)
+
+    def fake_encode(wav, dest_noext):  # as with ffmpeg: .m4a files
+        dest = dest_noext.with_suffix(".m4a")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(wav)
+        return dest
+
+    monkeypatch.setattr(av, "encode_audio", fake_encode)
+    out = tmp_path / "out"
+    av.write_manifest(out / "manifest.json", {"speed": 0.9, "files": {}})  # the normal files, said at 0.9
+    assert run_build(tmp_path, "--slow") == 0
+    slow = out / "slow"
+    m = av.load_manifest(slow / "manifest.json")
+    assert m["slow"] is True and m["speed"] == av.SLOW_SPEED and m["pause"] == av.SLOW_PAUSE
+    # Words and story sentences only: no examples, no JLPT.
+    assert sorted(m["files"]) == ["stories/s1/01", "stories/s1/02", "stories/s1/03", "stories/s1/04", "stories/s1/05",
+                                  "words/kasa", "words/taberu"]
+    assert (slow / "words" / "kasa.m4a").is_file() and (slow / "stories" / "s1" / "02.m4a").is_file()
+    synth = [json.loads(c[3]) for c in fake.calls if c[1].endswith("/synthesis")]
+    assert {q["speedScale"] for q in synth} == {av.SLOW_SPEED}
+    assert {q["postPhonemeLength"] for q in synth} == {av.SLOW_PAUSE}
+    index = json.loads((slow / "index.json").read_text(encoding="utf-8"))
+    assert index == {"ratio": round(av.SLOW_SPEED / 0.9, 3), "words": ["kasa", "taberu"],
+                     "stories": {"s1": ["01", "02", "03", "04", "05"]}}
+    # The normal manifest is left alone.
+    assert av.load_manifest(out / "manifest.json") == {"speed": 0.9, "files": {}}
+
+
+def test_slow_build_keeps_an_explicit_speed_and_refuses_other_kinds(tmp_path, monkeypatch):
+    fake = FakeEngine()
+    monkeypatch.setattr(av, "http", fake)
+    monkeypatch.setattr(av.shutil, "which", lambda n: None)
+    assert run_build(tmp_path, "--slow", "--only", "words", "--speed", "0.8") == 0
+    m = av.load_manifest(tmp_path / "out" / "slow" / "manifest.json")
+    assert m["speed"] == 0.8 and sorted(m["files"]) == ["words/kasa", "words/taberu"]
+    # .wav files without ffmpeg: the app only plays .m4a, so the index lists none.
+    index = json.loads((tmp_path / "out" / "slow" / "index.json").read_text(encoding="utf-8"))
+    assert index["words"] == [] and index["ratio"] == round(0.8 / av.DEFAULT_SPEED, 3)
+    assert run_build(tmp_path, "--slow", "--only", "examples") == 1

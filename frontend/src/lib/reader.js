@@ -1,6 +1,6 @@
 import { sentenceRange } from './lire.js'
 
-// Pure helpers for the story reader: word gestures, sentence play buttons, lookup dedupe, looked-up words.
+// Pure helpers for the story reader: word gestures, sentence controls, lookup dedupe, looked-up words.
 
 export const IDLE = Object.freeze({ reading: -1, gloss: -1 })
 
@@ -35,7 +35,7 @@ export function wordClick({ current, apply }) {
   }
 }
 
-// Where each sentence's small play button goes: {segmentIndex: sentenceIndex}, after the sentence's
+// Where each sentence's small control goes: {segmentIndex: sentenceIndex}, after the sentence's
 // last segment that is not a bare line break (and never past the text). sentences: [[start, end, name]].
 export function sentencePlayButtons(sentences, segments) {
   const out = {}
@@ -114,4 +114,56 @@ export function glossTab(at, count, shift) {
   if (shift && at === 0) return 'anchor'
   if (!shift && at === count - 1) return 'after'
   return null
+}
+
+// The reader's sentences: [{start, end, tr, whole, audio}] (whole: tr is the whole line's translation), from the story's own list (GET /api/stories/{slug}
+// `sentences`, cut as the audio files, with their translation), each matched to its audio file (index in
+// /audio/stories.json, -1 when it has none). Without the story's list, the audio's sentences, untranslated.
+export function readerLines(storyLines, audioLines) {
+  const audio = Array.isArray(audioLines) ? audioLines : []
+  if (!Array.isArray(storyLines) || storyLines.length === 0) {
+    return audio.map(([start, end], i) => ({ start, end, tr: null, whole: false, audio: i }))
+  }
+  const sameLength = storyLines.length === audio.length
+  return storyLines.map((line, i) => {
+    let found = audio.findIndex(([start, end]) => start === line.start && end === line.end)
+    if (found < 0 && sameLength) found = i
+    return { start: line.start, end: line.end, tr: line.tr ?? null, whole: Boolean(line.whole), audio: found }
+  })
+}
+
+// The line whose audio is file `audioIndex`, or -1.
+export function lineOfAudio(lines, audioIndex) {
+  if (!Array.isArray(lines) || audioIndex < 0) return -1
+  return lines.findIndex((line) => line.audio === audioIndex)
+}
+
+const KANJI = /[㐀-䶿一-鿿々]/
+
+// A looked-up word can be "known by ear, the kanji to learn" only when it is written with kanji.
+export const hasKanji = (text) => KANJI.test(String(text ?? ''))
+
+// The end-of-story choice for each looked-up word: 'new' (a new word: its meaning card), 'kanji' (known by ear:
+// its reading card only) or nothing (not added). choices: Map slug -> 'new' | 'kanji'.
+// -> {wordSlugs, kanjiSlugs, picks: [{slug, jp, reading, gloss, kind}]}, in the list's order.
+export function pickedWords(words, choices) {
+  const picks = []
+  for (const word of words ?? []) {
+    let kind = choices?.get?.(word.slug)
+    if (kind === 'kanji' && !hasKanji(word.jp)) kind = 'new'
+    if (kind === 'new' || kind === 'kanji') picks.push({ ...word, kind })
+  }
+  return {
+    wordSlugs: picks.filter((p) => p.kind === 'new').map((p) => p.slug),
+    kanjiSlugs: picks.filter((p) => p.kind === 'kanji').map((p) => p.slug),
+    picks,
+  }
+}
+
+// One tap on a choice picks it; a tap on the one already picked takes it back (the word is not added).
+export function toggleChoice(choices, slug, kind) {
+  const next = new Map(choices)
+  if (next.get(slug) === kind) next.delete(slug)
+  else next.set(slug, kind)
+  return next
 }

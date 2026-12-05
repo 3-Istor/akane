@@ -10,9 +10,9 @@ NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)  # Wednesday
 
 
 def learned(r):
-    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    """Response body without the achievements it unlocked (tested in test_profile.py), nor a zero `added_kanji`."""
     body = r.json() if hasattr(r, "json") else r
-    return {k: v for k, v in body.items() if k != "unlocked"}
+    return {k: v for k, v in body.items() if k != "unlocked" and not (k == "added_kanji" and v == 0)}
 
 
 @pytest.fixture(autouse=True)
@@ -115,7 +115,7 @@ def test_stories_list_and_detail(client, as_user, db):
     assert client.get("/api/stories/s1").json() == {
         "slug": "s1", "title_jp": "話", "title_fr": "Histoire", "theme": "t", "level": 2,
         "segments": [{"jp": "a"}], "translation_fr": "tr", "word_slugs": ["w1", "w2"], "read": True, "words": {},
-        "fade": {}, "pretest": [], "quiz": None, "mystery": None,
+        "fade": {}, "pretest": [], "quiz": None, "mystery": None, "sentences": [],
     }
 
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { getSnapshot, isMissing, play, probe, stop, subscribe } from '../lib/audio.js'
+import { getSnapshot, isMissing, playSpoken, probe, stop, subscribe } from '../lib/audio.js'
 import { t } from '../i18n/index.js'
 import Icon from './Icon.jsx'
 import './SpeakerButton.css'
@@ -8,7 +8,8 @@ export function useAudioState() {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }
 
-// Round outline button that plays `url`; vermilion while it plays, a second tap stops it.
+// Round outline button that plays `url` at the learner's speed (lib/audio.js playSpoken); vermilion while it
+// plays, a second tap stops it.
 // Hidden when the file turns out to be missing (HEAD probe, or an error while playing).
 export default function SpeakerButton({ url, label = t('common.listen'), size = 'md', className = '' }) {
   const state = useAudioState()
@@ -30,7 +31,7 @@ export default function SpeakerButton({ url, label = t('common.listen'), size = 
   const onClick = (event) => {
     event.stopPropagation()
     if (playing) stop()
-    else play(url, { onError: () => setAbsent(isMissing(url)) })
+    else playSpoken(url, { onError: () => setAbsent(isMissing(url)) })
   }
   return (
     <button

@@ -55,6 +55,8 @@
 }
 
 .session__title-jp {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: var(--font-jp);
   font-size: 24px;
   font-weight: 700;
@@ -249,4 +251,9 @@
   font-size: 15px;
   line-height: 1.45;
   color: var(--on-indigo-muted);
+}
+
+/* The voice's speed, under "Écoute automatique": the same choice as in the stories */
+.session__speed {
+  align-self: flex-start;
 }

@@ -170,3 +170,8 @@
     animation: none;
   }
 }
+
+/* The slip gets the focus once drawn (for a screen reader); no ring after a tap. */
+.omikuji--open:focus:not(:focus-visible) {
+  outline: none;
+}

@@ -40,7 +40,7 @@ def finish(
     now: datetime = Depends(get_now),
     lang: str = Depends(get_lang),
 ):
-    out = service.finish_story(db, user, slug, body.add_words, now, body.word_slugs, lang)
+    out = service.finish_story(db, user, slug, body.add_words, now, body.word_slugs, lang, body.kanji_slugs)
     if out is None:
         raise HTTPException(status_code=404, detail="Story not found")
     return out

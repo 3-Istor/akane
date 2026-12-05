@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.content import kanji as content
-from app.models import Card, Item, User
+from app.models import Card, EarWord, Item, User
 from app.schemas.kanji import KanjiBrief, KanjiListOut, KanjiOut
 from app.services import srs
 from app.services.events import flags_of
@@ -102,6 +102,10 @@ def get_kanji(db: Session, user: User, ch: str, lang: str) -> KanjiOut | None:
         return None
     met = met_kanji(db, user)
     status = word_status(db, user)
+    # Known by ear, the kanji still to learn (ticked at the end of a story), until its reading card is solid.
+    for item_id in db.scalars(select(EarWord.item_id).where(EarWord.user_id == user.id)):
+        if status.get(item_id) == "learning":
+            status[item_id] = "ear"
     items = db.execute(
         select(Item).where(Item.jp.contains(ch), Item.kind == "word").order_by(Item.freq_rank)
     ).scalars().all()

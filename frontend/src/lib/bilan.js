@@ -170,3 +170,30 @@ export function dateTime(iso, lang) {
 export function kanjiOf(jp) {
   return [...new Set([...(jp ?? '')].filter((c) => /[一-鿿㐀-䶿]/.test(c)))]
 }
+
+// Temps passé: the chart stacks five groups (more colours would not read); the table lists every activity.
+export const TIME_GROUPS = ['session', 'story', 'writing', 'practice', 'other']
+const GROUP_OF = { session: 'session', story: 'story', writing: 'writing', other: 'other' }
+export const timeGroupOf = (activity) => GROUP_OF[activity] ?? 'practice'
+
+// {day, total, by: {activity: seconds}} -> {day, minutes, segments: [{key, minutes}]} in TIME_GROUPS order.
+export function timeDay(row) {
+  const groups = Object.fromEntries(TIME_GROUPS.map((g) => [g, 0]))
+  for (const [activity, s] of Object.entries(row?.by ?? {})) groups[timeGroupOf(activity)] += Number(s) || 0
+  return {
+    day: row?.day ?? '',
+    minutes: Math.round((Number(row?.total) || 0) / 60),
+    segments: TIME_GROUPS.map((key) => ({ key, minutes: groups[key] / 60 })),
+  }
+}
+
+// Per activity this week and last week (minutes), only those with time in one or the other, and the totals.
+export function timeWeeks(time) {
+  const activities = Array.isArray(time?.activities) ? time.activities : []
+  const min = (s) => Math.round((Number(s) || 0) / 60)
+  const rows = activities
+    .map((a) => ({ activity: a, now: min(time.this_week?.[a]), before: min(time.last_week?.[a]) }))
+    .filter((r) => r.now > 0 || r.before > 0)
+  const sum = (week) => min(activities.reduce((s, a) => s + (Number(week?.[a]) || 0), 0))
+  return { rows, total: { now: sum(time?.this_week), before: sum(time?.last_week) } }
+}

@@ -54,6 +54,18 @@ server {
         try_files $uri =404;
     }
 
+    # Background music (frontend/public/music/README.md): files under stable names, a missing one is a real 404.
+    location /music/ {
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    # The list of tracks: adding a track rewrites it.
+    location = /music/index.json {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
     # The SPA shell must be revalidated so a deploy reaches the phone; the
     # fallback below redirects internally here, so every route gets the header.
     location = /index.html {

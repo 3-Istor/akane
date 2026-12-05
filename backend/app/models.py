@@ -500,3 +500,33 @@ class ScenePractice(Base):
     mode: Mapped[str] = mapped_column(String(8))  # "tiles" or "typing"
     tries: Mapped[int] = mapped_column(Integer, default=1)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class EarWord(Base):
+    """A word the learner says they know by ear but not in writing (ticked "Je connais le mot, pas le kanji" at the
+    end of a story): it gets only its reading card, never a meaning card as a daily new word, and Mon bilan tags it
+    `sound_not_kanji` until that reading card is solid. Private to the learner."""
+
+    __tablename__ = "ear_words"
+    __table_args__ = (UniqueConstraint("user_id", "item_id", name="uq_ear_words_user_id_item_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    item_id: Mapped[int] = mapped_column(ForeignKey("items.id"))
+    story_id: Mapped[int | None] = mapped_column(ForeignKey("stories.id"), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class TimeSpent(Base):
+    """Active time on one activity on one Paris day, measured by the app (page visible, a touch in the last minute
+    or audio playing) and sent in small batches (POST /api/time). Only the learner sees it (Mon bilan)."""
+
+    __tablename__ = "time_spent"
+    __table_args__ = (UniqueConstraint("user_id", "day", "activity", name="uq_time_spent_user_id_day_activity"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    activity: Mapped[str] = mapped_column(String(20))
+    seconds: Mapped[int] = mapped_column(Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

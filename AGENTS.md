@@ -35,10 +35,12 @@ read. `GET /api/admin/night/eval?since=` (by version, with counts; shown in the 
 instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff that goes through a pull request bumping
 the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
-四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
-`frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
+四国めたん, for words, examples and story sentences, plus a slow variant of words and sentences in `audio/slow/`) is
+generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
-is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
+is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
+the session button, above every card that loads later, so it never jumps away under the thumb; once drawn the slip
+replaces the card, scrolled into view), and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
@@ -158,7 +160,7 @@ marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/
 new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
 no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
 end, `seal` when a seal falls; on Home `omikuji` at the draw, `ema` when a tag of "Et maintenant ?" is opened,
-`lantern` once a day when today's lantern is lit, only if a tap already woke the audio), peaking at about -10.5 dBFS
+`lantern` once a day when today's lantern is lit, a short low glow with no bell, only if a tap already woke the audio), peaking at about -10.5 dBFS
 through a soft limiter, skipped while the Japanese audio of `lib/audio.js` plays (and
 hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
 interruption. A profile setting, not a Labo flag: column
@@ -167,8 +169,24 @@ interruption. A profile setting, not a Labo flag: column
 (`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
 on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, under its sentence
 (above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
-the audio (`wordClick` in `frontend/src/lib/reader.js`); each sentence has a small ▶ ("Écouter la phrase n") to hear
-just that sentence (while the whole story plays, it goes on from there), placed by `sentencePlayButtons`.
+the audio (`wordClick` in `frontend/src/lib/reader.js`). Le lecteur (design `docs/superpowers/specs/2026-12-05-lecteur-design.md`):
+the player groups play/pause, stop and start again as icon buttons with the voice's speed (×0.75, ×1, ×1.25, ×1.5,
+`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, also under "Écoute automatique" in the session);
+`playSpoken` in `lib/audio.js` plays story sentences, words and examples (`SpeakerButton`, `ListenWord`, the session's auto
+listen, a kanji page's words) at that speed with the pitch preserved, from the slow variant `/audio/slow/` when there is a
+file for it below ×1 (`slow/index.json`, `ratio`, made offline by `akane_voice.py build --slow`, `tools/voice/prompt-lent.md`),
+else stretched; `play` without a rate (ear dojo, JLPT) stays ×1. Each sentence ends with a small ⋯ that opens a row
+under it: "Écouter" (only that sentence), "Lire d'ici" (the story on from there), "Traduire" (its translation under it,
+toggled). `GET /api/stories/{slug}` gives `sentences` (`[{start, end, tr, whole}]`, cut exactly as the audio files by
+`app/services/story_lines.py`, translation in the request's language, the whole line when its sentences do not pair,
+then `whole` is true and the reader says "Traduction de toute la ligne").
+At the end, each looked-up word has two choices, none taken by default: "Mot nouveau" (meaning card, as before) or
+"Je connais le mot, pas le kanji" (words with kanji only): `POST /api/stories/{slug}/finish` `kanji_slugs` gives only the
+reading card, spread three a day with the others, and a row in `ear_words` (migration `0024`, chained on `0023`); such a
+word never comes as a daily new word, Mon bilan tags it `sound_not_kanji` (reason `by_ear`) until its reading card is
+solid, and a kanji page shows it as `ear`. The end of a story finished today (phase, words chosen, counts, quiz answers)
+and the end of the day's session (the week) are kept in `sessionStorage` for the Paris day (`lib/endstate.js`): coming
+back shows them again, with "Relire l'histoire".
 Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
 was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
 11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the
@@ -203,8 +221,8 @@ plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away tod
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
 
-Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from Progress and the
-Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
+Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from the first card
+of Progress, right under its title, and the Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
 learner's own analysis, computed at each request from the existing tables (`app/services/bilan.py`, no table, no
 migration): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
 cards), reviews, "again" and minutes per day, cards due over 14 days, stages by stability, the FSRS-6 forgetting curve
@@ -222,6 +240,33 @@ the vigil, never a card not due) and among new words within the quota (`lookups.
 `bilan_open`, `bilan_export`. Admins delete an account and every row it owns with `DELETE /api/admin/users/{id}`
 (`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`, `writing_cards`
 included; one transaction; `test_admin_delete.py` fails when a new user table has no row in its test).
+
+La musique de fond (design `docs/superpowers/specs/2026-12-05-ambiance-temps-design.md`): freely licensed tracks
+Brian adds himself in `frontend/public/music/` beside `index.json` (`{tracks: [{id, title, artist, licence, source,
+file, credit, gain_db?}]}`, how-to in French in `frontend/public/music/README.md`; `validateManifest` in
+`frontend/src/lib/music.js` leaves out a wrong entry, `lib/music.test.js` validates the real manifest and its files).
+Until a track is listed the panel says the music is coming and the Labo fiche `music` stays "soon" (`withMusic`),
+then "live". The player lives above the screens (module state, wired in `App.jsx`), its own Web Audio chain (two
+decks crossfading 3 s so tracks chain or loop without a gap, gains since iOS ignores `audio.volume`), off by default,
+choices on the device (`akane.music`), started only by a tap (the first tap of a visit when it was left on), fades in
+and out, pauses while the page is hidden, ducks to 12 % while the Japanese audio of `lib/audio.js` plays (its existing
+`subscribe`, as `lib/sfx.js`; `lib/audio.js` is not changed) and pauses on the listening screens (`LISTENING_ROUTES`:
+dojo, JLPT test, writing dictation). A round music note (`components/MusicControl.jsx`) beside the bell in the session
+and story headers opens a compact sheet (on/off, a track or shuffle, volume, the current track's credit and source,
+which must stay visible); the same panel is in the profile and the Labo demo. nginx serves `/music/` with real 404s.
+
+Temps passé (same design note): `frontend/src/lib/timeMeter.js` counts active seconds only (page visible and a touch
+in the last 60 s, or the Japanese audio playing), per activity (`ROUTE_ACTIVITY`, the one place mapping routes:
+session, story, writing, dojo, twins, jlpt, scenes, kanji, vigil, survival, else other) and Paris day, and sends whole
+seconds every 30 s, on a change of activity and when the page is hidden (keepalive) to `POST /api/time`
+(`[{day, activity, seconds}]`, 40 entries at most). The server (`app/services/time_spent.py`) clamps: 900 s per entry
+and per batch, all batches together no more than the clock (a token bucket on `updated_at` with 60 s of slack spent once: two tabs, two devices or a replay never beat real time), today or yesterday in Paris
+only, and never more in a day than that day has had; an unknown activity is `other`. Table `time_spent` (unique per
+user, day, activity), migration `0023` chained on `0022`. `GET /api/time/today`;
+`GET /api/bilan` and its export carry `time` (30 days by activity, this week and last week, first day measured).
+Shown only in Mon bilan ("Temps passé": stacked bars of five groups and a table per activity) and as one quiet line
+at the session's end and a story's end ("Aujourd'hui : 24 min, dont séance 11, histoire 9", `components/TodayTime.jsx`),
+never on Home, never as a score. The review minutes of Mon bilan (from `duration_ms`) stay as they are: time on cards only.
 
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first

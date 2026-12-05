@@ -101,6 +101,9 @@ Prochaines étapes, dans l'ordre de la sélection :
 - [x] Saisons du sanctuaire et cuisine de la grand-mère pour les histoires de cuisine (v0.3)
 - [ ] Autres décors (atelier d'Edo, salon de thé, rue de Tokyo) pour les histoires et les jours à thème
 - [ ] Petite histoire qui avance avec la progression
+- [x] Musique de fond au choix, éteinte par défaut, baissée sous les voix japonaises et en pause sur les écrans d'écoute (`docs/superpowers/specs/2026-12-05-ambiance-temps-design.md`)
+- [ ] Installer les premiers morceaux libres dans `frontend/public/music/` (mode d'emploi : `README.md` du dossier)
+- [x] Temps passé par activité et par jour, en temps actif, dans Mon bilan et en une ligne en fin de séance et d'histoire
 
 ## Tranche 7 : amis
 

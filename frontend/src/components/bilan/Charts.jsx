@@ -109,3 +109,51 @@ export function RateBar({ ratio, warn = false }) {
     </span>
   )
 }
+
+// Stacked bars, one per day: `days` from timeDay ({minutes, segments: [{key, minutes}]}), a 2px paper gap between
+// segments, the biggest day's total above it.
+export function StackedBarChart({ days, label, title, height = 150, every = 7 }) {
+  const top = 16
+  const bottom = 20
+  const plot = height - top - bottom
+  const base = top + plot
+  const max = days.reduce((m, d) => Math.max(m, d.segments.reduce((s, x) => s + x.minutes, 0)), 0)
+  const slot = days.length ? W / days.length : W
+  const barW = Math.max(3, Math.min(18, slot * 0.7))
+  const peak = days.reduce((best, d, i) => (d.minutes > (days[best]?.minutes ?? 0) ? i : best), -1)
+  return (
+    <svg className="bchart" viewBox={`0 0 ${W} ${height}`} role="img" aria-label={label}>
+      <line className="bchart__base" x1="0" x2={W} y1={base + 1} y2={base + 1} />
+      {days.map((d, i) => {
+        const x = i * slot + (slot - barW) / 2
+        let y = base
+        const total = d.segments.reduce((s, seg) => s + seg.minutes, 0)
+        return (
+          <g key={d.day}>
+            <title>{title(d)}</title>
+            {/* A hit area as tall as the plot, so a hover or a tap finds the day even when its bar is small. */}
+            <rect className="bchart__hit" x={i * slot} y={top} width={slot} height={plot} />
+            {max > 0 &&
+              d.segments.map((seg) => {
+                if (seg.minutes <= 0) return null
+                const h = Math.max(2, (seg.minutes / max) * plot)
+                y -= h
+                const rect = <rect key={seg.key} className={`bchart__seg bchart__seg--${seg.key}`} x={x} y={y} width={barW} height={Math.max(1, h - 2)} rx="2" />
+                return rect
+              })}
+            {i === peak && total > 0 && (
+              <text className="bchart__value" x={x + barW / 2} y={base - (total / max) * plot - 4} textAnchor="middle">
+                {d.minutes}
+              </text>
+            )}
+            {(days.length - 1 - i) % every === 0 && d.label && (
+              <text className="bchart__label" x={x + barW / 2} y={height - 5} textAnchor="middle">
+                {d.label}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}

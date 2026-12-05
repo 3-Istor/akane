@@ -10,9 +10,9 @@ YESTERDAY = NOW - timedelta(days=1)
 
 
 def learned(r):
-    """Response body without the achievements it unlocked (tested in test_profile.py)."""
+    """Response body without the achievements it unlocked (tested in test_profile.py), nor a zero `added_kanji`."""
     body = r.json() if hasattr(r, "json") else r
-    return {k: v for k, v in body.items() if k != "unlocked"}
+    return {k: v for k, v in body.items() if k != "unlocked" and not (k == "added_kanji" and v == 0)}
 
 
 @pytest.fixture(autouse=True)

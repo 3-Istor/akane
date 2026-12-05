@@ -6,6 +6,8 @@ import { getMe } from './api.js'
 import { useT } from './i18n/index.js'
 import { PATH_VIEW } from './lib/bilan.js'
 import { screen } from './lib/chunks.js'
+import { armMusic, setMusicRoute } from './lib/music.js'
+import { setTimeRoute, startTimeMeter } from './lib/timeMeter.js'
 import { track } from './lib/track.js'
 import { parsePath, useRoute } from './router.js'
 import Home from './screens/Home.jsx'
@@ -164,7 +166,16 @@ export default function App() {
   // Usage measure: one screen_view per screen shown (sent in batches, never in the way).
   useEffect(() => {
     track('screen_view', { props: { screen: name } })
+    // Temps passé: the active time goes to this screen's activity; the music hushes on listening screens.
+    setTimeRoute(name)
+    setMusicRoute(name)
   }, [name])
+  // Started once, above the screens: the time meter, and the music left on last time (it waits for a first tap).
+  useEffect(() => {
+    startTimeMeter(name)
+    armMusic()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const tab = tabFor(name)
   // The seals toast lives above the screens, so it survives a navigation (placement -> home).
   return (

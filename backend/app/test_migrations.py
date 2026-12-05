@@ -444,11 +444,38 @@ def test_traces_de_nuit_migration_adds_night_traces_and_downgrades(tmp_path, mon
     assert applied_revision(db_path) == head_revision()
 
 
+def test_temps_passe_migration_adds_time_spent_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0022) never reads the new table."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0022")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0023")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(time_spent)")}
+        assert {"user_id", "day", "activity", "seconds", "updated_at"} <= cols
+        c.execute("INSERT INTO time_spent (user_id, day, activity, seconds, updated_at) "
+                  "VALUES (1, '2026-12-05', 'session', 30, '2026-12-05')")
+        with pytest.raises(sqlite3.IntegrityError):
+            c.execute("INSERT INTO time_spent (user_id, day, activity, seconds, updated_at) "
+                      "VALUES (1, '2026-12-05', 'session', 30, '2026-12-05')")
+    downgrade_to(db_path, monkeypatch, "0022")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "time_spent" not in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
-    0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit)."""
+    0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
+    0023 temps passé, 0024 mots connus à l'oreille)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0022"]
+    assert script.get_heads() == ["0024"]
+    assert script.get_revision("0024").down_revision == "0023"
+    assert script.get_revision("0023").down_revision == "0022"
     assert script.get_revision("0022").down_revision == "0021"
     assert script.get_revision("0021").down_revision == "0020"
     assert script.get_revision("0020").down_revision == "0019"

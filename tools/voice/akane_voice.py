@@ -25,6 +25,12 @@ from pathlib import Path
 
 DEFAULT_ENGINE = "http://127.0.0.1:50021"
 DEFAULT_SPEED = 0.95
+# The slow variant (build --slow): said slower by the engine itself, which sounds natural, unlike stretching
+# the normal file in the browser; a little more silence after each file and between phrases.
+SLOW_SPEED = 0.72
+SLOW_PAUSE = 0.3
+SLOW_PAUSE_SCALE = 1.4
+SLOW_DIR = "slow"
 DEFAULT_CONTENT = Path(__file__).resolve().parents[2] / "backend" / "content"
 TERMINATORS = "。！？"
 CLOSERS = "」』）)”’"
@@ -87,12 +93,16 @@ def speaker_name_for_style(speakers: list[dict], style_id: int) -> str | None:
 
 # ------------------------------------------------------------ synthesis
 
-def tweak_query(query: dict, speed: float | None, pause: float | None) -> dict:
-    """Apply learner-friendly settings to an audio_query result."""
+def tweak_query(query: dict, speed: float | None, pause: float | None,
+                pause_scale: float | None = None) -> dict:
+    """Apply learner-friendly settings to an audio_query result. pause_scale lengthens the pauses between phrases
+    (pauseLengthScale), only on engines whose query has that field."""
     if speed is not None:
         query["speedScale"] = speed
     if pause is not None:
         query["postPhonemeLength"] = pause
+    if pause_scale is not None and "pauseLengthScale" in query:
+        query["pauseLengthScale"] = pause_scale
     return query
 
 
@@ -125,7 +135,8 @@ def accent_kana(reading: str, accent: int) -> str:
 
 
 def synthesize_wav(engine: str, style: int, text: str,
-                   speed: float | None, pause: float | None, accent: int | None = None) -> bytes:
+                   speed: float | None, pause: float | None, accent: int | None = None,
+                   pause_scale: float | None = None) -> bytes:
     """With accent (a dictionary number), text is kana and is said with that pitch accent."""
     base = engine.rstrip("/")
     raw = http("POST", base + "/audio_query", params={"text": text, "speaker": style})
@@ -134,7 +145,7 @@ def synthesize_wav(engine: str, style: int, text: str,
         phrases = http("POST", base + "/accent_phrases",
                        params={"text": accent_kana(text, accent), "speaker": style, "is_kana": "true"})
         query["accent_phrases"] = json.loads(phrases)
-    query = tweak_query(query, speed, pause)
+    query = tweak_query(query, speed, pause, pause_scale)
     return http("POST", base + "/synthesis", params={"speaker": style},
                 body=json.dumps(query).encode("utf-8"),
                 headers={"Content-Type": "application/json"})
@@ -172,10 +183,13 @@ def encode_audio(wav: bytes, dest_noext: Path) -> Path:
 
 # -------------------------------------------------------------- content
 
-def item_hash(text: str, style: int, speed: float | None, pause: float | None = None) -> str:
+def item_hash(text: str, style: int, speed: float | None, pause: float | None = None,
+              pause_scale: float | None = None) -> str:
     s = f"{text}\x00{style}\x00{speed}"
     if pause is not None:
         s += f"\x00{pause}"
+    if pause_scale is not None:
+        s += f"\x00scale{pause_scale}"
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
@@ -283,6 +297,12 @@ def write_manifest(path: Path, manifest: dict) -> None:
     os.replace(tmp, path)
 
 
+def normal_speed(out: Path) -> float:
+    """The speed of the normal files next to the slow ones (their manifest), else the default."""
+    speed = load_manifest(out / "manifest.json").get("speed")
+    return float(speed) if speed else DEFAULT_SPEED
+
+
 def is_up_to_date(entry: dict | None, digest: str, out: Path) -> bool:
     return bool(entry) and entry.get("sha256") == digest and (out / entry["path"]).is_file()
 
@@ -318,8 +338,20 @@ def fmt_eta(seconds: float) -> str:
     return f"{h}h{r // 60:02d}m" if h else f"{r // 60}m{r % 60:02d}s"
 
 
+def resolve_build(args) -> tuple[Path, float, float | None, float | None]:
+    """(output folder, speed, pause, pause_scale) of a build; --slow writes into <out>/slow with slower defaults."""
+    if args.slow:
+        if args.only not in (None, "words", "stories"):
+            raise RuntimeError("--slow builds only words and stories")
+        speed = args.speed if args.speed is not None else SLOW_SPEED
+        pause = args.pause if args.pause is not None else SLOW_PAUSE
+        return Path(args.out) / SLOW_DIR, speed, pause, SLOW_PAUSE_SCALE
+    return Path(args.out), args.speed if args.speed is not None else DEFAULT_SPEED, args.pause, None
+
+
 def cmd_build(args) -> int:
-    out = Path(args.out)
+    out, speed, pause, pause_scale = resolve_build(args)
+    args.speed, args.pause = speed, pause
     content = Path(args.content)
     manifest_path = out / "manifest.json"
     old = load_manifest(manifest_path)
@@ -337,18 +369,23 @@ def cmd_build(args) -> int:
         "speaker_name": speaker_name_for_style(speakers, args.style),
         "speed": args.speed,
         "pause": args.pause,
+        "pause_scale": pause_scale,
+        "slow": bool(args.slow),
         "created_at": old.get("created_at") if old_files else None,
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "files": dict(old_files),
     }
     manifest["created_at"] = manifest["created_at"] or manifest["updated_at"]
 
-    jobs = collect_jobs(content, args.only)
+    if args.slow and args.only is None:
+        jobs = collect_jobs(content, "words") + collect_jobs(content, "stories")
+    else:
+        jobs = collect_jobs(content, args.only)
     if args.limit:
         jobs = jobs[:args.limit]
     todo, skipped = [], 0
     for j in jobs:
-        j["sha256"] = item_hash(j["text"], args.style, args.speed, args.pause)
+        j["sha256"] = item_hash(j["text"], args.style, args.speed, args.pause, pause_scale)
         if is_up_to_date(manifest["files"].get(j["key"]), j["sha256"], out):
             skipped += 1
         else:
@@ -356,7 +393,7 @@ def cmd_build(args) -> int:
     print(f"{len(jobs)} items, {skipped} up to date, {len(todo)} to generate")
 
     def work(j):
-        wav = synthesize_wav(args.engine, args.style, j["text"], args.speed, args.pause)
+        wav = synthesize_wav(args.engine, args.style, j["text"], args.speed, args.pause, pause_scale=pause_scale)
         return j, encode_audio(wav, out / j["rel"])
 
     done = failed = 0
@@ -382,6 +419,11 @@ def cmd_build(args) -> int:
                     write_manifest(manifest_path, manifest)
     finally:
         write_manifest(manifest_path, manifest)
+    if args.slow:
+        import make_index  # same folder
+
+        index = make_index.write_slow_index(out, normal_speed(out.parent))
+        print(f"wrote {index}")
     print(f"done: generated={done - failed} skipped={skipped} failed={failed}")
     return 1 if failed else 0
 
@@ -413,8 +455,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--only", choices=["words", "examples", "stories", "jlpt"])
     sp.add_argument("--limit", type=int, default=0)
     sp.add_argument("--workers", type=int, default=2)
-    sp.add_argument("--speed", type=float, default=DEFAULT_SPEED)
-    sp.add_argument("--pause", type=float, default=None, help="postPhonemeLength (seconds)")
+    sp.add_argument("--speed", type=float, default=None,
+                    help=f"speedScale (default {DEFAULT_SPEED}, {SLOW_SPEED} with --slow)")
+    sp.add_argument("--pause", type=float, default=None,
+                    help=f"postPhonemeLength in seconds (default: the engine's, {SLOW_PAUSE} with --slow)")
+    sp.add_argument("--slow", action="store_true",
+                    help="slow variant of the words and story sentences, into OUT/slow, with slow/index.json")
     sp.add_argument("--content", default=str(DEFAULT_CONTENT))
     sp.set_defaults(func=cmd_build)
     return p

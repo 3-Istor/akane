@@ -189,6 +189,30 @@ describe('sfx', () => {
     for (const name of ['omikuji', 'ema', 'lantern', 'flip']) expect(SOUNDS).toContain(name)
   })
 
+  it('lights the lantern with a short, low glow: no bright bell, over in about half a second', () => {
+    const { Ctx } = fakeContext()
+    const freqs = []
+    const stops = []
+    class Recording extends Ctx {
+      createOscillator() {
+        const osc = super.createOscillator()
+        osc.frequency = { ...osc.frequency, setValueAtTime: (v) => freqs.push(v) }
+        osc.stop = (at) => stops.push(at)
+        return osc
+      }
+      createBufferSource() {
+        const src = super.createBufferSource()
+        src.stop = (at) => stops.push(at)
+        return src
+      }
+    }
+    vi.stubGlobal('AudioContext', Recording)
+    expect(sfx('lantern')).toBe(true)
+    expect(freqs.length).toBeGreaterThan(0)
+    expect(Math.max(...freqs)).toBeLessThan(1000)
+    expect(Math.max(...stops)).toBeLessThanOrEqual(0.6)
+  })
+
   it('stays silent on Home too when switched off', () => {
     const { Ctx, made } = fakeContext()
     vi.stubGlobal('AudioContext', Ctx)

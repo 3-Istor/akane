@@ -17,6 +17,10 @@ import {
   reasonText,
   seconds,
   stageSegments,
+  TIME_GROUPS,
+  timeDay,
+  timeGroupOf,
+  timeWeeks,
 } from './bilan.js'
 
 const rows = [
@@ -87,5 +91,32 @@ describe('bilan helpers', () => {
     expect(parsePath('#/bilan')).toEqual({ name: 'bilan', params: {} })
     expect(parsePath('#/bilan/mots?f=leech')).toEqual({ name: 'bilanView', params: { view: 'mots' } })
     expect(parsePath('#/bilan/mot/onnanohito')).toEqual({ name: 'bilanWord', params: { slug: 'onnanohito' } })
+  })
+})
+
+describe('temps passé', () => {
+  it('stacks a day in five groups, the small exercises together', () => {
+    const d = timeDay({ day: '2026-12-05', total: 1500, by: { session: 600, story: 300, dojo: 240, kanji: 120, other: 240 } })
+    expect(d.minutes).toBe(25)
+    expect(d.segments.map((s) => s.key)).toEqual(TIME_GROUPS)
+    expect(Object.fromEntries(d.segments.map((s) => [s.key, s.minutes]))).toEqual({ session: 10, story: 5, writing: 0, practice: 6, other: 4 })
+    expect(timeGroupOf('vigil')).toBe('practice')
+  })
+
+  it('lists the activities of this week and last week, with totals', () => {
+    const time = {
+      activities: ['session', 'story', 'writing', 'other'],
+      this_week: { session: 1200, story: 0, writing: 0, other: 30 },
+      last_week: { session: 600, story: 300, writing: 0, other: 0 },
+    }
+    expect(timeWeeks(time)).toEqual({
+      rows: [
+        { activity: 'session', now: 20, before: 10 },
+        { activity: 'story', now: 0, before: 5 },
+        { activity: 'other', now: 1, before: 0 },
+      ],
+      total: { now: 21, before: 15 },
+    })
+    expect(timeWeeks(null)).toEqual({ rows: [], total: { now: 0, before: 0 } })
   })
 })

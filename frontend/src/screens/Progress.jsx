@@ -322,6 +322,18 @@ export default function Progress() {
         </div>
       </header>
 
+      {/* Mon bilan first: at the bottom of the cards, it was never seen on a phone. Shown before the stats load. */}
+      <a href="#/bilan" className="card progress__bilan">
+        <span className="progress__bilan-hanko" lang="ja" aria-hidden="true">
+          振
+        </span>
+        <span className="progress__bilan-text">
+          <strong>{t('bilan.progressLink')}</strong>
+          <span>{t('bilan.progressSub')}</span>
+        </span>
+        <Icon name="chevron-right" size={22} />
+      </a>
+
       <Banner
         action={
           banner === sessionExpired() ? (
@@ -372,11 +384,6 @@ export default function Progress() {
               <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />
             </section>
           )}
-
-          <a href="#/bilan" className="btn btn--paper btn--md btn--block progress__bilan">
-            <span>{t('bilan.progressLink')}</span>
-            <span className="btn__sub">{t('bilan.progressSub')}</span>
-          </a>
 
           {pitfalls > 0 && (
             <a href="#/pieges" className="btn btn--paper btn--md btn--block progress__pitfalls">

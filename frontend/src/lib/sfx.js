@@ -256,11 +256,11 @@ Object.assign(RECIPES, {
     tok(c, at, 300, PEAK * 0.65)
     tok(c, at + 0.075, 410, PEAK * 0.45)
   },
-  // The day's lantern lights: a warm glow that swells and fades (a fifth, low-passed), and one far bell.
+  // The day's lantern lights: a short, warm glow (a low fifth, low-passed), nothing bright. It used to end
+  // with a bell at 1568 Hz (and its partial near 4.3 kHz) ringing past 1.2 s: heard sharp on Home after a story.
   lantern: (c, at) => {
-    tone(c, at, { freq: 392, type: 'triangle', peak: PEAK * 0.5, attack: 0.28, decay: 1.1, filter: 1400 })
-    tone(c, at + 0.05, { freq: 587.33, type: 'sine', peak: PEAK * 0.32, attack: 0.3, decay: 1.0 })
-    bell(c, at + 0.34, 1567.98, PEAK * 0.3, 0.9)
+    tone(c, at, { freq: 392, type: 'triangle', peak: PEAK * 0.4, attack: 0.08, decay: 0.42, filter: 900 })
+    tone(c, at + 0.03, { freq: 587.33, type: 'sine', peak: PEAK * 0.2, attack: 0.08, decay: 0.36 })
   },
 })
 

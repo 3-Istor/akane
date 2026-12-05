@@ -4,11 +4,16 @@ import {
   activateWord,
   firstLookup,
   glossTab,
+  hasKanji,
   IDLE,
+  lineOfAudio,
   lookedUpWords,
   lookupBody,
+  pickedWords,
+  readerLines,
   sentencePlayButtons,
   tapOutside,
+  toggleChoice,
   wordClick,
 } from './reader.js'
 import { glossSentence } from './reader.js'
@@ -192,5 +197,73 @@ describe('glossSentence', () => {
   it('is null outside the text', () => {
     expect(glossSentence(-1, null, segments)).toBeNull()
     expect(glossSentence(10, null, segments)).toBeNull()
+  })
+})
+
+describe('readerLines', () => {
+  const story = [
+    { start: 0, end: 4, tr: 'Il pleut.' },
+    { start: 5, end: 9, tr: null },
+    { start: 11, end: 16, tr: 'Ken rentre. Il dort.', whole: true },
+  ]
+
+  it('matches each sentence to its audio file by its range', () => {
+    const audio = [[0, 4, '01'], [11, 16, '03']]
+    expect(readerLines(story, audio)).toEqual([
+      { start: 0, end: 4, tr: 'Il pleut.', whole: false, audio: 0 },
+      { start: 5, end: 9, tr: null, whole: false, audio: -1 },
+      { start: 11, end: 16, tr: 'Ken rentre. Il dort.', whole: true, audio: 1 },
+    ])
+  })
+
+  it('falls back on the order when the lists have the same length, and works without audio', () => {
+    expect(readerLines(story, [[0, 3, '01'], [5, 9, '02'], [10, 16, '03']]).map((l) => l.audio)).toEqual([0, 1, 2])
+    expect(readerLines(story, null).map((l) => l.audio)).toEqual([-1, -1, -1])
+  })
+
+  it('takes the audio sentences, untranslated, when the story has no list', () => {
+    expect(readerLines([], [[0, 4, '01']])).toEqual([{ start: 0, end: 4, tr: null, whole: false, audio: 0 }])
+    expect(readerLines(undefined, undefined)).toEqual([])
+  })
+
+  it('finds the line of an audio file', () => {
+    const lines = readerLines(story, [[0, 4, '01'], [11, 16, '03']])
+    expect(lineOfAudio(lines, 1)).toBe(2)
+    expect(lineOfAudio(lines, -1)).toBe(-1)
+  })
+})
+
+describe('looked-up words: new word or known by ear', () => {
+  const words = [
+    { slug: 'ueno', jp: '上野公園', reading: 'うえのこうえん', gloss: 'parc' },
+    { slug: 'sushi', jp: 'すし', reading: 'すし', gloss: 'sushi' },
+    { slug: 'ame', jp: '雨', reading: 'あめ', gloss: 'pluie' },
+  ]
+
+  it('adds nothing by default', () => {
+    expect(pickedWords(words, new Map())).toEqual({ wordSlugs: [], kanjiSlugs: [], picks: [] })
+  })
+
+  it('sends new words and words known by ear apart, in the list order', () => {
+    const choices = new Map([['ame', 'new'], ['ueno', 'kanji']])
+    const out = pickedWords(words, choices)
+    expect(out.wordSlugs).toEqual(['ame'])
+    expect(out.kanjiSlugs).toEqual(['ueno'])
+    expect(out.picks.map((p) => [p.slug, p.kind])).toEqual([['ueno', 'kanji'], ['ame', 'new']])
+  })
+
+  it('makes a word without kanji a new word', () => {
+    expect(hasKanji('すし')).toBe(false)
+    expect(hasKanji('上野公園')).toBe(true)
+    expect(pickedWords(words, new Map([['sushi', 'kanji']])).wordSlugs).toEqual(['sushi'])
+  })
+
+  it('switches between the two choices, and a second tap takes the choice back', () => {
+    let choices = toggleChoice(new Map(), 'ueno', 'new')
+    expect(choices.get('ueno')).toBe('new')
+    choices = toggleChoice(choices, 'ueno', 'kanji')
+    expect(choices.get('ueno')).toBe('kanji')
+    choices = toggleChoice(choices, 'ueno', 'kanji')
+    expect(choices.has('ueno')).toBe(false)
   })
 })

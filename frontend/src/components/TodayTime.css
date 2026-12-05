@@ -1,0 +1,7 @@
+/* "Aujourd'hui : 24 min, dont séance 11, histoire 9": one quiet line */
+.today-time {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.85;
+}

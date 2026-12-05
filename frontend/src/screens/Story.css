@@ -282,21 +282,118 @@ body.paper-ground {
   color: var(--ink-soft);
 }
 
-.story__word {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--touch-min);
-  padding: var(--space-1) 0;
-  cursor: pointer;
+.story__words-help {
+  margin: 0 0 var(--space-2);
+  font-size: 14px;
+  color: var(--ink-muted);
 }
 
-.story__word input {
-  width: 24px;
-  height: 24px;
-  margin: 0;
+/* One looked-up word: the word, then its two choices side by side */
+.story__word {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1.5px dashed color-mix(in srgb, var(--ink-muted) 45%, transparent);
+}
+
+.story__choices {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.story__choice {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 6px var(--space-2);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.story__choice-box {
+  display: inline-grid;
+  place-items: center;
   flex-shrink: 0;
-  accent-color: var(--vermilion);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--warm-white);
+  color: var(--warm-white);
+}
+
+.story__choice--on {
+  border-color: var(--vermilion);
+  background: color-mix(in srgb, var(--vermilion) 10%, var(--warm-white));
+}
+
+.story__choice--on .story__choice-box {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.story__choice:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* The end: what was chosen */
+.story__picked-title {
+  margin: 0 0 var(--space-1);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.story__picked ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story__picked li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--space-2);
+}
+
+.story__picked-jp {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.story__picked-reading {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.story__picked-kind {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink-soft);
+}
+
+.story__picked-kind--kanji {
+  background: color-mix(in srgb, var(--vermilion) 14%, transparent);
+  color: var(--vermilion-ink, var(--ink));
 }
 
 .story__word-text {
@@ -404,75 +501,87 @@ body.paper-ground {
   background: #f3ead8;
 }
 
-/* Listening to the story */
-.story__listen {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: var(--space-2);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-4) 0 var(--space-3);
-  border: var(--border);
-  border-radius: var(--radius-button);
-  background: var(--warm-white);
-  box-shadow: var(--shadow-small);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+/* The story's player: play or pause, stop, start again, then the speed. Sticky while the story is heard. */
+.story__player {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.story__listen:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-
-.story__listen--on {
-  background: var(--vermilion);
-  color: var(--warm-white);
-}
-
-/* Stays at the top of the screen while the story is read aloud */
-.story__listenbar {
+.story__player--on {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 6;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
   margin: 0 calc(-1 * var(--space-2));
   padding: var(--space-2);
   background: var(--paper);
   border-bottom: 2px dashed var(--ink-muted);
 }
 
+.story__transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.story__ctl {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--warm-white);
+  color: var(--ink);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.story__ctl--main {
+  background: var(--vermilion);
+  border-color: var(--ink);
+  color: var(--warm-white);
+  box-shadow: var(--shadow-small);
+}
+
+.story__ctl:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.story__ctl:disabled {
+  opacity: 0.35;
+}
+
+.story__ctl:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.story__ctl-fill {
+  fill: currentColor;
+}
+
+.story__speed {
+  margin-left: auto;
+}
+
 .story__listen-count {
-  flex: 1;
-  font-size: 14px;
+  margin: 0;
+  font-size: 13px;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.story__listen-stop {
-  min-height: var(--touch-min);
-  padding: 0 var(--space-2);
-  border: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Each sentence's small play button, in the line after its last word: discreet, round, vermilion */
+/* Each sentence's small control (its actions), in the line after its last word: discreet, round, vermilion */
 .story__say {
   position: relative;
   display: inline-grid;
   place-items: center;
   width: 26px;
   height: 26px;
-  margin: 0 2px 0 4px;
+  margin: 0 6px;
   padding: 0;
   vertical-align: 0.15em;
   border: 1.5px solid color-mix(in srgb, var(--vermilion) 55%, transparent);
@@ -485,11 +594,12 @@ body.paper-ground {
   transition: opacity var(--transition-fast), background var(--transition-fast);
 }
 
-/* A hit area of 44 px around the small circle, without moving the text */
+/* A hit area of 44 px high around the small circle, without moving the text; no wider than its margins, so a tap on
+   the word just before or after it still opens that word's gloss */
 .story__say::after {
   content: '';
   position: absolute;
-  inset: -9px;
+  inset: -9px -6px;
 }
 
 .story__say:hover,
@@ -509,9 +619,71 @@ body.paper-ground {
   color: var(--warm-white);
 }
 
-.story__say-icon {
-  fill: currentColor;
-  margin-left: 2px;
+.story__say--open {
+  opacity: 1;
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vermilion) 25%, transparent);
+}
+
+/* A sentence's actions, a compact row under it; and its translation, when asked */
+.story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+  font-family: var(--font-body);
+  line-height: 1.2;
+}
+
+.story__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--warm-white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.story__action--on {
+  background: var(--ink);
+  color: var(--warm-white);
+}
+
+.story__action:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.story__line-tr {
+  display: block;
+  margin: 4px 0 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--vermilion);
+  background: color-mix(in srgb, var(--warm-white) 80%, transparent);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* A sentence that shares its line's translation: said before the text */
+.story__line-tr-note {
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Under the looked-up words: the ones left without a choice are not added */
+.story__unchosen {
+  margin: var(--space-2) 0;
+  font-size: 14px;
+  color: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
