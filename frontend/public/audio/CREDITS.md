@@ -40,3 +40,9 @@ Conditions du logiciel VOICEVOX : https://voicevox.hiroshiba.jp/term/
 - Moteur : VOICEVOX Engine 0.26.2, `voicevox/voicevox_engine:nvidia-latest`, sur GPU
 - Vitesse : 0.72 (ratio 0.758 par rapport aux fichiers normaux), pauses entre groupes ×1.4, silence final 0.3 s
 - Date de génération : 5 décembre 2026
+
+## Lectures corrigées
+
+- 33 fichiers normaux (dont 1 item JLPT) et 24 fichiers lents régénérés avec les lectures imposées de `tools/voice/readings.json` (texte affiché inchangé)
+- Voix : 四国めたん, style ノーマル (identifiant 2), crédit **VOICEVOX:四国めたん** ; moteur VOICEVOX Engine 0.26.2 sur GPU ; vitesses inchangées (0.95, lente 0.72)
+- Date de génération : 5 décembre 2026
