@@ -29,7 +29,8 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
 8. Licences : ouvre la page officielle de chaque voix (liens dans `CREDITS.md` et dans `VOICES` de `dojo_voices.py`) et ses conditions. Vérifie pour chacune : usage commercial avec crédit autorisé, crédit exact exigé (`VOICEVOX:<nom>`), restrictions particulières. Si un lien de conditions a changé, corrige-le dans `VOICES` puis relance `python3 tools/voice/dojo_voices.py index`. Si une voix n'autorise pas cet usage, retire-la (`build --voices ...` avec les cinq autres, après avoir supprimé son dossier et ses entrées du manifeste) et dis-le à Brian.
 9. Apporter l'audio au dépôt :
    - Crée une branche `audio-dojo` depuis la branche de départ (`main` ou `dojo`, voir plus haut).
-   - Ajoute seulement `frontend/public/audio/dojo/` (fichiers audio, `manifest.json`, `index.json`, `CREDITS.md`), et les éventuelles corrections de liens de l'étape 8 dans `tools/voice/dojo_voices.py`.
+   - Lance `python3 tools/voice/make_index.py` (il réécrit `frontend/public/audio/versions.json`, la version de chaque fichier).
+   - Ajoute seulement `frontend/public/audio/dojo/` (fichiers audio, `manifest.json`, `index.json`, `CREDITS.md`), `frontend/public/audio/versions.json`, et les éventuelles corrections de liens de l'étape 8 dans `tools/voice/dojo_voices.py`.
    - Commit avec un message clair. Pousse la branche et ouvre une pull request vers la branche de départ intitulée « Audio : six voix VOICEVOX pour le dojo de l'oreille ». Mets dans la description les chiffres de l'étape 7, les six crédits et le résultat de l'écoute de l'étape 5.
    - Ne modifie AUCUN autre fichier du dépôt. L'écran du dojo détecte `index.json` tout seul et passe de « les voix arrivent » au vrai entraînement.
 10. Arrêter le moteur : `docker stop voicevox`.

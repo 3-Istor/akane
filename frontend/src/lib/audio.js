@@ -9,6 +9,56 @@ export const wordUrl = (slug) => `${BASE}/words/${encodeURIComponent(slug)}.m4a`
 export const exampleUrl = (slug) => `${BASE}/examples/${encodeURIComponent(slug)}.m4a`
 export const sentenceUrl = (storySlug, name) => `${BASE}/stories/${encodeURIComponent(storySlug)}/${encodeURIComponent(name)}.m4a`
 
+// ---------------------------------------------------------------- versions
+// nginx keeps /audio/ files a week in the phone's cache, and a regenerated file (a misreading fixed) keeps its name.
+// /audio/versions.json (tools/voice/make_index.py) gives each file a short hash of its content, nested by folder:
+// {"words": {"ame": "1a2b3c4d"}, "stories": {"<slug>": {"01": ...}}, "slow": {...}, "jlpt": {...}, "dojo": {...}}.
+// Every file is played as /audio/<path>.m4a?v=<hash>: a changed file is a new url, fetched at once; an unchanged one
+// stays cached. Loaded once a visit, revalidated (no-cache); until then, or for a file it does not list, the plain url.
+let versions = null
+let versionsPromise = null
+
+export function loadAudioVersions(fetcher = globalThis.fetch) {
+  if (versions) return Promise.resolve(versions)
+  if (!versionsPromise) {
+    versionsPromise = Promise.resolve()
+      .then(() => fetcher(`${BASE}/versions.json`, { cache: 'no-cache' }))
+      .then((response) => {
+        const type = response?.headers?.get?.('content-type') ?? ''
+        if (!response?.ok || type.includes('text/html')) throw new Error('versions.json missing')
+        return response.json()
+      })
+      .then((data) => {
+        versions = data && typeof data === 'object' && !Array.isArray(data) ? data : {}
+        return versions
+      })
+      .catch(() => null)
+      .finally(() => {
+        versionsPromise = null
+      })
+  }
+  return versionsPromise
+}
+
+export function resetAudioVersions() {
+  versions = null
+  versionsPromise = null
+}
+
+// '/audio/words/ame.m4a' -> '/audio/words/ame.m4a?v=1a2b3c4d' when versions.json knows the file; else the url as is.
+export function versioned(url, index = versions) {
+  if (!index || typeof url !== 'string' || !url.startsWith(`${BASE}/`) || !url.endsWith('.m4a') || url.includes('?')) return url
+  let node = index
+  try {
+    for (const part of url.slice(BASE.length + 1, -'.m4a'.length).split('/')) {
+      node = node?.[decodeURIComponent(part)]
+    }
+  } catch {
+    return url // a malformed escape
+  }
+  return typeof node === 'string' && /^[0-9a-f]{4,16}$/.test(node) ? `${url}?v=${node}` : url
+}
+
 // Index of the sentence that covers segment `index`; a segment between two sentences (a line break)
 // belongs to the next one. -1 past the last sentence or for a bad index.
 export function sentenceForSegment(sentences, index) {
@@ -286,7 +336,7 @@ export function play(url, { onEnd, onError, rate: playRate = 1, src = url, spoke
   handlers = { onEnd, onError }
   current = { url, src, spoken }
   emit(url, 'playing')
-  audio.src = src
+  audio.src = versioned(src)
   applyRate(audio, playRate)
   const started = audio.play()
   started?.catch?.((error) => {

@@ -3,6 +3,7 @@ import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
 import { Suspense, useEffect } from 'react'
 import { getMe } from './api.js'
+import { loadAudioVersions } from './lib/audio.js'
 import { useT } from './i18n/index.js'
 import { PATH_VIEW } from './lib/bilan.js'
 import { screen } from './lib/chunks.js'
@@ -164,6 +165,8 @@ export default function App() {
   useEffect(() => {
     getMe().catch(() => {})
     prefetchScreens()
+    // The version of each Japanese audio file, so a regenerated one is never replayed from an old cache.
+    loadAudioVersions()
   }, [])
   // Usage measure: one screen_view per screen shown (sent in batches, never in the way).
   useEffect(() => {
