@@ -35,8 +35,8 @@ read. `GET /api/admin/night/eval?since=` (by version, with counts; shown in the 
 instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff that goes through a pull request bumping
 the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
-四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
-`frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
+四国めたん, for words, examples and story sentences, plus a slow variant of words and sentences in `audio/slow/`) is
+generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
@@ -167,8 +167,23 @@ interruption. A profile setting, not a Labo flag: column
 (`components/SoundToggle.jsx`) in the session and story headers mutes them at once. In a story, a tap, a click or Enter
 on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while the story is heard, under its sentence
 (above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
-the audio (`wordClick` in `frontend/src/lib/reader.js`); each sentence has a small ▶ ("Écouter la phrase n") to hear
-just that sentence (while the whole story plays, it goes on from there), placed by `sentencePlayButtons`.
+the audio (`wordClick` in `frontend/src/lib/reader.js`). Le lecteur (design `docs/superpowers/specs/2026-12-05-lecteur-design.md`):
+the player groups play/pause, stop and start again as icon buttons with the voice's speed (×0.75, ×1, ×1.25, ×1.5,
+`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, also under "Écoute automatique" in the session);
+`playSpoken` in `lib/audio.js` plays story sentences, words and examples (`SpeakerButton`, `ListenWord`, the session's auto
+listen, a kanji page's words) at that speed with the pitch preserved, from the slow variant `/audio/slow/` when there is a
+file for it below ×1 (`slow/index.json`, `ratio`, made offline by `akane_voice.py build --slow`, `tools/voice/prompt-lent.md`),
+else stretched; `play` without a rate (ear dojo, JLPT) stays ×1. Each sentence ends with a small ⋯ that opens a row
+under it: "Écouter" (only that sentence), "Lire d'ici" (the story on from there), "Traduire" (its translation under it,
+toggled). `GET /api/stories/{slug}` gives `sentences` (`[{start, end, tr}]`, cut exactly as the audio files by
+`app/services/story_lines.py`, translation in the request's language, the whole line when its sentences do not pair).
+At the end, each looked-up word has two choices, none taken by default: "Mot nouveau" (meaning card, as before) or
+"Je connais le mot, pas le kanji" (words with kanji only): `POST /api/stories/{slug}/finish` `kanji_slugs` gives only the
+reading card, spread three a day with the others, and a row in `ear_words` (migration `0023`, chained on `0022`); such a
+word never comes as a daily new word, Mon bilan tags it `sound_not_kanji` (reason `by_ear`) until its reading card is
+solid, and a kanji page shows it as `ear`. The end of a story finished today (phase, words chosen, counts, quiz answers)
+and the end of the day's session (the week) are kept in `sessionStorage` for the Paris day (`lib/endstate.js`): coming
+back shows them again, with "Relire l'histoire".
 Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
 was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
 11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the

@@ -26,6 +26,12 @@ Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoir
 
 Reprise : relancer la même commande. Les fichiers dont le hash (texte + style + vitesse) n'a pas changé sont ignorés, le manifeste est réécrit de façon atomique. Les erreurs sont listées et comptées, le run continue, le code de sortie est 1 s'il y en a eu.
 
+## Variante lente
+
+`build --slow` fait dire les mots et les phrases d'histoires plus lentement par le moteur lui-même (`speedScale` 0.72 par défaut, silence final 0.3 s, `pauseLengthScale` 1.4 quand le moteur connaît ce champ), ce qui sonne naturel, au contraire d'un fichier normal étiré par le navigateur. Sortie dans `<out>/slow/` (`words/<slug>.m4a`, `stories/<histoire>/NN.m4a`, `manifest.json`) et `slow/index.json` : `{ "ratio": 0.758, "words": [...], "stories": { "<histoire>": ["01", ...] } }`, seulement les `.m4a` présents. `ratio` est la vitesse lente divisée par celle des fichiers normaux (lue dans `<out>/manifest.json`). `--speed` et `--pause` gardent la main ; `--only` accepte `words` ou `stories`.
+
+Dans l'appli, à ×0,75 (choix de vitesse du lecteur, `akane.audio.rate` sur l'appareil), un son qui a son fichier lent le joue à la vitesse `0,75 / ratio` (×1 quand c'est proche) ; sinon le fichier normal est étiré, hauteur de voix préservée. `make_index.py` réécrit aussi `slow/index.json` quand `slow/manifest.json` est là. Mode d'emploi pour la workstation : `tools/voice/prompt-lent.md`.
+
 ## Sortie
 
 ```
