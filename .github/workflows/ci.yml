@@ -102,12 +102,12 @@ jobs:
           POSTGRES_USER: akane
           POSTGRES_PASSWORD: akane
           POSTGRES_DB: akane_qos
+        # A free host port, not 5432: two jobs on one self-hosted machine (or its own PostgreSQL) never collide.
         ports:
-          - 5432:5432
+          - 5432
         options: >-
           --health-cmd "pg_isready -U akane" --health-interval 2s --health-timeout 5s --health-retries 20
     env:
-      QOS_DB_PORT: "5432"
       QOS_PYTHON: python
       OTEL_TRACES_EXPORTER: none
     steps:
@@ -117,6 +117,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
 
       - name: Set up Node 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -130,10 +132,15 @@ jobs:
           # The runner's Chrome is used when there is one; else Playwright's Chromium.
           command -v google-chrome || python -m playwright install --with-deps chromium
 
+      # The job context is not readable in the job's env, only in a step's.
       - name: Backend latency and SQL statements
+        env:
+          QOS_DB_PORT: ${{ job.services.postgres.ports['5432'] }}
         run: make qos-backend PYTHON=python
 
       - name: Home in the browser (and the size budgets of the build)
+        env:
+          QOS_DB_PORT: ${{ job.services.postgres.ports['5432'] }}
         run: make qos-browser PYTHON=python
 
   docker-build-and-push:
