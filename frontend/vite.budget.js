@@ -137,7 +137,12 @@ export default function sizeBudget(budgetFile = new URL('./budget.json', import.
       }
       const fails = checkBudget(m, budget)
       if (fails.length) {
-        throw new Error(`Size budget exceeded (frontend/budget.json, docs/qualite-de-service.md):\n  ${fails.join('\n  ')}`)
+        throw new Error(
+          `Size budget exceeded:\n  ${fails.join('\n  ')}\n` +
+            'Find the cause first (BUDGET_REPORT=1 npx vite build lists every measure next to its budget). ' +
+            'Raise a budget only on purpose: edit frontend/budget.json and the measure in docs/qualite-de-service.md ' +
+            '("Quand un budget échoue") in the same pull request, saying why.',
+        )
       }
       console.log(
         `size budget ok: first load ${kb(m.initial.totalBytes)} (main chunk ${kb(m.initial.entryJsGzip)} gzip), ` +
