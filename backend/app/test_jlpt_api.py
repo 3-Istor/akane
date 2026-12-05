@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from app.content.jlpt import bank_by_id
+from app.content.jlpt import bank_by_id, listening_by_id
 from app.models import Card, Event, Item, JlptAttempt, JlptResponse
 from app.services import jlpt_cat as cat
 
@@ -325,3 +325,57 @@ def test_the_jlpt_switch_is_a_labo_flag_on_by_default(client):
     assert client.get("/api/me").json()["flags"]["jlpt"] is True
     r = client.patch("/api/me/settings", json={"flags": {"jlpt": False}})
     assert r.status_code == 200 and r.json()["flags"]["jlpt"] is False
+
+
+# ------------------------------------------------------------------ listening (drills only)
+
+def listening_right(item):
+    return listening_by_id()[item["id"]].answer
+
+
+def test_a_listening_drill_offers_only_items_with_audio_and_never_the_script(client):
+    sign_in(client, "u1")
+    data = client.get("/api/jlpt/drill?section=listening").json()
+    assert data["section"] == "listening"
+    assert len(data["items"]) == 8
+    assert all(i["section"] == "listening" and i["id"] in listening_by_id() for i in data["items"])
+    text = str(data)
+    assert "script" not in text and "explanation" not in text and "'ok'" not in text
+    # Every script line stays out of what the browser gets before answering.
+    for i in data["items"]:
+        assert not any(line in text for line in listening_by_id()[i["id"]].script)
+    # The app names the items whose audio it found: the others never come.
+    have = client.get("/api/jlpt/drill?section=listening&audio=n5-li-01,n4-li-02,unknown").json()["items"]
+    assert sorted(i["id"] for i in have) == ["n4-li-02", "n5-li-01"]
+    assert client.get("/api/jlpt/drill?section=listening&audio=").json()["items"] == []
+
+
+def test_a_listening_answer_is_corrected_with_its_script_and_kept_as_a_drill(client, db):
+    sign_in(client, "u1")
+    item = next(i for i in client.get("/api/jlpt/drill?section=listening&audio=n5-li-05").json()["items"])
+    script = listening_by_id()[item["id"]]
+    r = client.post("/api/jlpt/drill/answer", json={"item_id": item["id"], "choice": listening_right(item)},
+                    headers={"Accept-Language": "en"})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["correct"] is True and data["answer"] == script.answer
+    assert data["script"] == script.script and data["explanation_fr"] == script.explanation_en
+    assert data["word"] is None and data["can_add"] is False
+    row = db.query(JlptResponse).one()
+    assert row.mode == "drill" and row.section == "listen" and row.level == script.level
+    # Three options: a fourth is refused, not counted.
+    three = next(i for i in listening_by_id().values() if len(i.options) == 3)
+    assert client.post("/api/jlpt/drill/answer", json={"item_id": three.id, "choice": 3}).status_code == 422
+    assert db.query(JlptResponse).count() == 1
+    # Mon bilan names the section as the app does.
+    drills = client.get("/api/bilan").json()["exercises"]["jlpt_drills"]
+    assert drills == [{"id": "listening", "n": 1, "ok": drills[0]["ok"]}]
+
+
+def test_listening_never_enters_the_test_nor_its_estimate(client):
+    sign_in(client, "u1")
+    _, asked, data = run_test(client)
+    assert all(i["section"] != "listening" for i in asked)
+    assert data["result"]["sections"]["listening"] is None
+    client.get("/api/jlpt/drill?section=listening")
+    assert client.get("/api/jlpt").json()["last"]["overall"] == data["result"]["overall"]

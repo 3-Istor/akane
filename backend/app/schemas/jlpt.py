@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Section = Literal["vocab", "grammar", "reading"]
+DrillSection = Literal["vocab", "grammar", "reading", "listening"]  # listening: drills only, never in the test
 
 
 class JlptItemOut(BaseModel):
@@ -41,7 +42,7 @@ class Estimate(BaseModel):
 
 class TestResult(BaseModel):
     overall: Estimate
-    # vocab, grammar, reading: None with fewer than 4 answers; listening: always None for now.
+    # vocab, grammar, reading: None with fewer than 4 answers; listening: always None (drilled, never tested).
     sections: dict[str, Estimate | None]
 
 
@@ -92,7 +93,7 @@ class OverviewOut(BaseModel):
 
 
 class DrillOut(BaseModel):
-    section: Section
+    section: DrillSection
     items: list[JlptItemOut]
 
 
@@ -104,6 +105,7 @@ class WordBrief(BaseModel):
 
 
 class DrillAnswerOut(BaseModel):
+    script: list[str] | None = None  # listening: what was said, shown once answered
     correct: bool
     answer: int
     explanation_fr: str

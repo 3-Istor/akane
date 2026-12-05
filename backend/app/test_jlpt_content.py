@@ -177,7 +177,7 @@ def test_the_correct_answer_is_not_always_in_the_same_place(bank):
     assert max(places.values()) < 0.4 * len(bank)
 
 
-def test_listening_scripts_are_valid_and_wait_for_audio():
+def test_listening_scripts_are_valid():
     scripts = load_listening(LISTENING_DIR)
     assert len(scripts) >= 10
     assert {s.level for s in scripts} == {"N5", "N4"}
