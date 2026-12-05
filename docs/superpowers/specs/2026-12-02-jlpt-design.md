@@ -12,9 +12,18 @@ Un écran `#/jlpt` (entrée depuis Progrès et depuis la fiche du Labo) avec :
 3. un entraînement par section, sur la section la plus fragile par défaut, avec l'explication après chaque réponse ;
 4. les prochaines sessions en France et le plan d'étude en mots simples.
 
-L'écoute est marquée « bientôt » : les audios actuels (mots, exemples, phrases d'histoires) ne sont pas au format
-de l'examen. Les scripts d'écoute sont écrits (`backend/content/jlpt/listening/`), la génération est décrite dans
-`tools/voice/prompt-jlpt.md` (`akane_voice.py build --only jlpt`).
+L'écoute se travaille à l'entraînement seulement (2026-12-05). Les scripts (`backend/content/jlpt/listening/`) ont
+leur audio (`frontend/public/audio/jlpt/<id>.m4a`, `tools/voice/prompt-jlpt.md`). Elle n'entre ni dans le test ni dans
+sa fourchette : 12 items, N5 et N4 seulement, sans difficulté posée, une part d'écoute de 4 réponses au moins
+épuiserait la banque à chaque test et ferait revenir les mêmes items au suivant. Elle y entrera avec une banque
+d'au moins une trentaine d'items sur trois niveaux, chacun avec son `b`.
+
+**Entraînement d'écoute.** L'item est joué à ×1 (conditions d'examen, la vitesse choisie pour les histoires ne compte
+pas), autant de fois que voulu ; la question et les choix viennent après une première écoute complète (ou si le son
+ne part pas, pour ne jamais bloquer). Les choix sont écrits, alors qu'à l'examen ceux des réponses immédiates sont
+entendus : un compromis assumé pour un téléphone. Après la réponse : la correction, l'explication et le script.
+L'appli n'offre que les items listés dans `audio/jlpt/index.json` (fichier présent et dit avec la lecture voulue par
+`tools/voice/readings.json`), pour qu'aucun bouton ne soit cassé ; un item mal lu attend sa régénération.
 
 ## Mes choix
 

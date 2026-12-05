@@ -36,7 +36,10 @@ instructions: a weekly review (`tools/night/review-prompt.md`) proposes a diff t
 the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 `docs/runbooks/boucle-de-nuit.md`. Migration `0016` (chained on `0014`; rechain if `0015` lands first; `0017` follows it). Japanese audio (one VOICEVOX voice,
 四国めたん, for words, examples and story sentences, plus a slow variant of words and sentences in `audio/slow/`) is
-generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
+generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx (misread kanji are fixed by
+`tools/voice/readings.json`, exact fragments and the kana the engine says instead, never the displayed text; a rerun
+regenerates only the files they change, `akane_voice.py readings` and `build --dry-run` list them,
+`tools/voice/prompt-corrections.md` reruns them on the workstation); the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
 the session button, above every card that loads later, so it never jumps away under the thumb; once drawn the slip
@@ -78,8 +81,14 @@ short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.
 `backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
 sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
 and `jlpt_responses` and a retest is suggested after two weeks. Drills by section explain each answer; a missed word of
-Akane's vocabulary can join the reviews. Listening scripts wait for audio (`tools/voice/prompt-jlpt.md`,
-`akane_voice.py build --only jlpt`). Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
+Akane's vocabulary can join the reviews. Listening (`backend/content/jlpt/listening/`, audio
+`frontend/public/audio/jlpt/<id>.m4a` made by `akane_voice.py build --only jlpt`, `tools/voice/prompt-jlpt.md`) is
+drilled only, never in the test nor its range (12 items, N5 and N4, no seeded difficulty): `#/jlpt/drill/listening`
+(route `jlptListening`, music paused) plays the item at x1, as often as wanted, then shows the question and choices,
+and the script with the explanation once answered. `GET /api/jlpt/drill?section=listening&audio=<ids>` serves only
+the ids of `audio/jlpt/index.json` (written by `make_index.py`: file there and said with the reading `readings.json`
+asks for), never the script before `POST /api/jlpt/drill/answer`, which returns it; answers stored as section `listen`
+(column of 8). An empty index keeps listening "soon". Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
 
 The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
 trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
