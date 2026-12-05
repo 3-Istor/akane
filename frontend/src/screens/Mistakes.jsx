@@ -90,6 +90,12 @@ export default function Mistakes() {
         await reviewPitfallsNow(s.slugs, { meaning: true })
         go('/session')
       } catch (error) {
+        // Nothing came back: the step is not done, the button offers it again.
+        setDone((d) => {
+          const next = d.filter((id) => id !== s.id)
+          saveDone(parisDay(), next)
+          return next
+        })
         setBanner(errorMessage(error))
         setBusy(false)
       }

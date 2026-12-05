@@ -242,6 +242,17 @@ export default function Me() {
               <Solid value={stats.solid_reading ?? 0} learning={stats.reading_learning} hanko="読" labelKey="readings.retained" />
             </div>
             <HelpText id="progress-retained-help" open={help} />
+            {/* Kept from the former Progrès: the cards in learning and every review so far. */}
+            <dl className="progress__figures">
+              <div>
+                <dt>{t('progress.learning')}</dt>
+                <dd>{stats.learning}</dd>
+              </div>
+              <div>
+                <dt>{t('progress.totalReviews')}</dt>
+                <dd>{stats.total_reviews}</dd>
+              </div>
+            </dl>
             {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
           </>
         ) : (

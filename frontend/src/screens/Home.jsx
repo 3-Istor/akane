@@ -146,7 +146,7 @@ function NightPlanCard({ plan }) {
       )}
       <p className="home__night-note">
         {t('night.note')}{' '}
-        <a href="#/labo" className="home__night-labo">
+        <a href="#/moi/experiences" className="home__night-labo">
           {t('night.noteLink')}
         </a>
       </p>
