@@ -38,7 +38,9 @@ the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 四国めたん, for words, examples and story sentences) is generated offline by `tools/voice/` into
 `frontend/public/audio/` and served by nginx; the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
-is done, and companions met through the stories. Each learner has a profile (avatar among 12 characters,
+is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
+the session button, above every card that loads later, so it never jumps away under the thumb; once drawn the slip
+replaces the card, scrolled into view), and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
@@ -158,7 +160,7 @@ marks and verdict in `frontend/src/components/Choice.jsx`, colours in `frontend/
 new exercises use them, never colour alone. Soft sounds (`frontend/src/lib/sfx.js`): synthesized with the Web Audio API,
 no file and no service (`tap`, `ok`, `ko`, `again`/`hard`/`good`/`easy` for the FSRS buttons, `flip`, `done` at session
 end, `seal` when a seal falls; on Home `omikuji` at the draw, `ema` when a tag of "Et maintenant ?" is opened,
-`lantern` once a day when today's lantern is lit, only if a tap already woke the audio), peaking at about -10.5 dBFS
+`lantern` once a day when today's lantern is lit, a short low glow with no bell, only if a tap already woke the audio), peaking at about -10.5 dBFS
 through a soft limiter, skipped while the Japanese audio of `lib/audio.js` plays (and
 hushed when it starts), one shared AudioContext woken by the first tap or key of a visit (iOS) and again after an
 interruption. A profile setting, not a Labo flag: column
@@ -203,8 +205,8 @@ plan keeps its own card. `POST /api/suggestions/{id}/dismiss` keeps one away tod
 neither clicked nor dismissed is not shown today; one clicked today is done for today. Events `suggestion_shown`,
 `suggestion_click` (from the app), `suggestion_dismiss` (from the server), `feature` = `suggestions`. No table, no migration.
 
-Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from Progress and the
-Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
+Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from the first card
+of Progress, right under its title, and the Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
 learner's own analysis, computed at each request from the existing tables (`app/services/bilan.py`, no table, no
 migration): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
 cards), reviews, "again" and minutes per day, cards due over 14 days, stages by stability, the FSRS-6 forgetting curve

@@ -102,8 +102,8 @@ export default {
 
   // Omikuji
   'omikuji.title': "Today's omikuji",
-  'omikuji.text': 'Session done: Kon offers you a fortune slip at the shrine.',
-  'omikuji.draw': 'Draw',
+  'omikuji.text': 'An omikuji is a fortune slip drawn at the shrine. Session done: Kon offers you one.',
+  'omikuji.draw': 'Draw my fortune',
   'omikuji.showReading': 'Show the reading',
   'omikuji.rank.daikichi': 'Great luck',
   'omikuji.rank.chukichi': 'Good luck',
@@ -1454,7 +1454,7 @@ export default {
   'bilan.loading': 'Putting your review together…',
   'bilan.empty': 'No reviews yet: this page fills up from your first session.',
   'bilan.progressLink': 'My review',
-  'bilan.progressSub': 'Curves, word families, words that resist',
+  'bilan.progressSub': 'Your detailed stats: curves, word families, words that resist',
   'bilan.todo.title': 'What to do',
   'bilan.todo.none': 'Nothing is stuck for now. Keep going, the picture sharpens with every session.',
   'bilan.overview.figures': 'In numbers',
@@ -1674,5 +1674,5 @@ export default {
   'lab.bilan.name': 'My review',
   'lab.bilan.what': 'Your learning in curves and lists: true retention against the target, words retained per week, the load ahead, fragile families (days, counters…), words that resist, get mixed up, get looked up, and sound known without the kanji. Each time with one sentence on what to do, and an export to talk it over with an AI.',
   'lab.bilan.why': 'Comparing true retention with the target retention tells whether the pace suits you; words of one set (the seven days) get in each other\'s way, and spacing reduces those mix-ups.',
-  'lab.bilan.where': 'Progress tab, then "My review".',
+  'lab.bilan.where': 'Progress tab, first card at the top: "My review".',
 }

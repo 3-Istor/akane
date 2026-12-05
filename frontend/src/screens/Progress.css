@@ -414,3 +414,50 @@
 .progress__twins-all {
   align-self: flex-start;
 }
+
+/* Mon bilan: the first thing under the title, a paper card with its own hanko */
+.progress__bilan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border-left: 6px solid var(--vermilion);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.progress__bilan:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.progress__bilan-hanko {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border: var(--border);
+  border-radius: 8px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.progress__bilan-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.progress__bilan-text strong {
+  font-size: 18px;
+  color: var(--ink);
+}

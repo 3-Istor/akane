@@ -369,6 +369,10 @@ export default function Home() {
         </Button>
       )}
 
+      {/* The omikuji comes with the session, so it sits above every card that loads after it (the vigil, the
+          ema board): below them, it was pushed off screen while the learner reached for "Draw". */}
+      {!showInvite && session?.completed_today && <Omikuji />}
+
       {!showInvite && showPlan(night, session) && <NightPlanCard plan={night.plan} />}
 
       {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
@@ -376,8 +380,6 @@ export default function Home() {
       {offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
 
       {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
-
-      {session?.completed_today && <Omikuji />}
 
       {stats && (
         <section className="card home__progress" aria-label={t('home.week')}>

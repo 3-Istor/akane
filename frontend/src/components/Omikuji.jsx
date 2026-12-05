@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/index.js'
 import { dayKey, omikujiFor } from '../lib/universe.js'
 import { sfx } from '../lib/sfx.js'
@@ -6,6 +6,9 @@ import './Omikuji.css'
 
 // The daily omikuji, a fortune slip drawn at the shrine once the session is done.
 // The draw is the same all day; whether it was opened is remembered on this device only.
+// Once drawn, the slip takes the card's place, is scrolled into view and gets the focus, so the draw is seen
+// even when the card sat at the bottom of the screen. On Home it sits right under the session button, above
+// every card that loads later (see Home.jsx): placed below them, it jumped off screen under the learner's thumb.
 const KEY = 'akane.omikuji'
 
 function readDrawn(today) {
@@ -31,6 +34,15 @@ export default function Omikuji() {
   const [fresh, setFresh] = useState(false)
   const [showReading, setShowReading] = useState(false)
   const { fortune, item } = omikujiFor(today)
+  const slipRef = useRef(null)
+
+  useEffect(() => {
+    const slip = slipRef.current
+    if (!fresh || !slip) return
+    const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    slip.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
+    slip.focus?.({ preventScroll: true })
+  }, [fresh])
 
   const draw = () => {
     sfx('omikuji')
@@ -59,7 +71,12 @@ export default function Omikuji() {
   }
 
   return (
-    <section className={`omikuji omikuji--open${fresh ? ' omikuji--fresh' : ''}`} aria-labelledby="omikuji-rank">
+    <section
+      ref={slipRef}
+      tabIndex={-1}
+      className={`omikuji omikuji--open${fresh ? ' omikuji--fresh' : ''}`}
+      aria-labelledby="omikuji-rank"
+    >
       <div className="omikuji__slip">
         <p className="omikuji__rank" id="omikuji-rank">
           <span lang="ja" className="omikuji__rank-jp">

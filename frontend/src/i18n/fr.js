@@ -103,8 +103,8 @@ export default {
 
   // Omikuji
   'omikuji.title': "L'omikuji du jour",
-  'omikuji.text': "Séance faite : Kon t'offre un tirage au sanctuaire.",
-  'omikuji.draw': 'Tirer',
+  'omikuji.text': "Un omikuji, c'est un papier de fortune tiré au sanctuaire. Séance faite : Kon t'en offre un.",
+  'omikuji.draw': 'Tirer mon papier',
   'omikuji.showReading': 'Voir la lecture',
   'omikuji.rank.daikichi': 'Grande chance',
   'omikuji.rank.chukichi': 'Belle chance',
@@ -1455,7 +1455,7 @@ export default {
   'bilan.loading': 'On fait le bilan…',
   'bilan.empty': "Pas encore de révision : le bilan se remplira dès ta première séance.",
   'bilan.progressLink': 'Mon bilan',
-  'bilan.progressSub': 'Courbes, familles de mots, mots qui résistent',
+  'bilan.progressSub': 'Tes stats en détail : courbes, familles de mots, mots qui résistent',
   'bilan.todo.title': 'À faire',
   'bilan.todo.none': "Rien qui coince pour l'instant. Continue comme ça, le bilan se précise à chaque séance.",
   'bilan.overview.figures': 'En chiffres',
@@ -1675,5 +1675,5 @@ export default {
   'lab.bilan.name': 'Mon bilan',
   'lab.bilan.what': "Ton apprentissage en courbes et en listes : rétention réelle face à la cible, mots retenus par semaine, charge à venir, familles fragiles (jours, compteurs…), mots qui résistent, confondus, cherchés, et le son su sans le kanji. Avec, à chaque fois, une phrase pour agir, et un export pour en parler avec une IA.",
   'lab.bilan.why': "Comparer la rétention réelle à la rétention visée dit si le rythme te va ; les mots d'un même ensemble (les sept jours) se gênent, et l'espacement réduit ces confusions.",
-  'lab.bilan.where': 'Onglet Progrès, puis « Mon bilan ».',
+  'lab.bilan.where': 'Onglet Progrès, première carte en haut : « Mon bilan ».',
 }
