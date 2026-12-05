@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.bilan import BilanOut, JournalOut, WordDetailOut, WordRow
+from app.schemas.bilan import BilanOut, JournalOut, WordDetailOut, WordPage, WordRow
 from app.security import current_user
 from app.services import bilan as service
 from app.services.clock import get_now
@@ -27,6 +27,20 @@ def get_bilan(user: User = Depends(current_user), db: Session = Depends(get_db),
 def get_words(user: User = Depends(current_user), db: Session = Depends(get_db), now: datetime = Depends(get_now),
               lang: str = Depends(get_lang)):
     return service.words(db, user, now, lang)
+
+
+@router.get("/wordlist", response_model=WordPage)
+def get_word_page(
+    filter: str = Query("all", pattern="^(" + "|".join(service.WORD_FILTERS) + ")$"),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(service.WORDS_PAGE, ge=1, le=service.WORDS_PAGE_MAX),
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+    lang: str = Depends(get_lang),
+):
+    """One page of the words, most trouble first, with the count of each filter."""
+    return service.words_page(db, user, now, lang, filter, offset, limit)
 
 
 @router.get("/words/{slug}", response_model=WordDetailOut)

@@ -30,6 +30,8 @@ class User(Base):
     ai_plan: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
     # The soft sound effects of the app (taps, right/wrong, ratings), on by default; a profile setting.
     sound_effects: Mapped[bool] = mapped_column(default=True, server_default=sa_true())
+    # The day's due cards served at most (about 15 minutes); 0: no limit. The rest stays due for the next days.
+    session_due_cap: Mapped[int] = mapped_column(Integer, default=60, server_default="60")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -75,6 +77,11 @@ class Card(Base):
 
 class ReviewLog(Base):
     __tablename__ = "review_logs"
+    # Every statistic reads a learner's log by time (Mon bilan, stats, the session cap) or one card's log.
+    __table_args__ = (
+        Index("ix_review_logs_user_id_reviewed_at", "user_id", "reviewed_at"),
+        Index("ix_review_logs_card_id", "card_id"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
