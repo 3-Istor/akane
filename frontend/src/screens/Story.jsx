@@ -8,7 +8,9 @@ import { getLanguage, t, useT } from '../i18n/index.js'
 import { companionForTheme, storyScene, themeLabel } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
+import MusicControl from '../components/MusicControl.jsx'
 import SoundToggle from '../components/SoundToggle.jsx'
+import TodayTime from '../components/TodayTime.jsx'
 import { FadeHint, MysteryBand, MysteryNote, MysteryRecap, PretestCard, QuizCard, QuizResult } from '../components/story/Lire.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
 import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
@@ -667,6 +669,7 @@ export default function Story({ slug }) {
             Furigana
           </button>
         )}
+        {phase === 'reading' && <MusicControl tone="paper" />}
         {phase === 'reading' && <SoundToggle tone="paper" />}
       </header>
 
@@ -835,6 +838,7 @@ export default function Story({ slug }) {
                 </a>
               )}
               <StorySceneLink storySlug={story.slug} />
+              <TodayTime className="story__today" />
               <Button variant="primary" block onClick={() => go('/')}>
                 {t('common.backHome')}
               </Button>

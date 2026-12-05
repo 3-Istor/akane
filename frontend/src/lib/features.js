@@ -99,6 +99,8 @@ export const FEATURES = [
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),
   f('night_ai', 'soon', '夢', { source: S.bastani }),
+  // La musique de fond: 'soon' until /music/index.json lists a track, then in place (withMusic). No study behind it.
+  f('music', 'soon', '楽', { demo: 'music' }),
 ]
 
 // Features being tested carry a per-learner switch (users.flags), on by default.
@@ -107,6 +109,11 @@ export const FLAG_FEATURES = FEATURES.filter((x) => x.status === 'test' || x.fla
 // The catalogue as the Labo shows it: the ear dojo moves to 'test' once its voices are there.
 export function withDojoAudio(list = FEATURES, ready = false) {
   return list.map((x) => (x.id === 'ear_dojo' ? { ...x, status: ready ? 'test' : 'soon' } : x))
+}
+
+// The background music is in place once /music/index.json lists a track (lib/music.js); until then it is coming.
+export function withMusic(list = FEATURES, ready = false) {
+  return list.map((x) => (x.id === 'music' ? { ...x, status: ready ? 'live' : 'soon' } : x))
 }
 
 export const TEXT_FIELDS = ['name', 'what', 'why', 'where']

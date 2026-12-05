@@ -16,6 +16,7 @@ import HintDemo from '../components/labo/HintDemo.jsx'
 import KanjiDemo from '../components/labo/KanjiDemo.jsx'
 import KanaDemo from '../components/labo/KanaDemo.jsx'
 import KonDemo from '../components/labo/KonDemo.jsx'
+import MusicDemo from '../components/labo/MusicDemo.jsx'
 import MysteryDemo from '../components/labo/MysteryDemo.jsx'
 import QuizDemo from '../components/labo/QuizDemo.jsx'
 import SpeakingDemo from '../components/labo/SpeakingDemo.jsx'
@@ -24,7 +25,8 @@ import TwinsDemo from '../components/labo/TwinsDemo.jsx'
 import VigilDemo from '../components/labo/VigilDemo.jsx'
 import WritingDemo from '../components/labo/WritingDemo.jsx'
 import { has, useT } from '../i18n/index.js'
-import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio } from '../lib/features.js'
+import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio, withMusic } from '../lib/features.js'
+import { loadTracks } from '../lib/music.js'
 import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
 import { track } from '../lib/track.js'
@@ -48,6 +50,7 @@ const DEMOS = {
   kanji: KanjiDemo,
   writing: WritingDemo,
   speaking: SpeakingDemo,
+  music: MusicDemo,
 }
 const GROUP_JP = { live: '在', test: '試', soon: '芽' }
 // Kon on the shrine steps, framed wide.
@@ -234,6 +237,8 @@ export default function Labo() {
   const [votes, setVotes] = useState(readVotes)
   // The ear dojo is tested once its voices exist (/audio/dojo/index.json); until then it stays "soon".
   const [dojoReady, setDojoReady] = useState(false)
+  // The background music is in place once /music/index.json lists a track.
+  const [musicReady, setMusicReady] = useState(false)
   const tried = useRef(new Set())
   const opened = useRef(new Set())
 
@@ -248,6 +253,7 @@ export default function Labo() {
       })
       .catch(() => {}) // Without /api/me the switches stay on and there is no admin section.
     loadIndex().then((index) => !ignore && setDojoReady(index !== null))
+    loadTracks().then((list) => !ignore && setMusicReady(list.length > 0))
     return () => {
       ignore = true
     }
@@ -288,7 +294,7 @@ export default function Labo() {
     }
   }
 
-  const groups = featuresByStatus(withDojoAudio(undefined, dojoReady))
+  const groups = featuresByStatus(withMusic(withDojoAudio(undefined, dojoReady), musicReady))
   return (
     <main className="labo">
       <Hero counts={groups.map((g) => ({ status: g.status, n: g.items.length }))} />

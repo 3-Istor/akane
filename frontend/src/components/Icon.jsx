@@ -86,6 +86,22 @@ const PATHS = {
       <path d="M4 4l16 16" />
     </>
   ),
+  // Two quavers for the background music; with a stroke across when it is off.
+  music: (
+    <>
+      <path d="M9 17.5V6l10-2v11.5" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="16.5" cy="15.5" r="2.5" />
+    </>
+  ),
+  'music-off': (
+    <>
+      <path d="M9 17.5V6l10-2v11.5" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="16.5" cy="15.5" r="2.5" />
+      <path d="M4 4l16 16" />
+    </>
+  ),
   home: (
     <>
       <path d="M4 11l8-7 8 7" />

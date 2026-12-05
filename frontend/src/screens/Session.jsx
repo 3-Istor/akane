@@ -12,7 +12,9 @@ import Art from '../components/Art.jsx'
 import KonTrail from '../components/KonTrail.jsx'
 import Omikuji from '../components/Omikuji.jsx'
 import KonNotebook from '../components/KonNotebook.jsx'
+import MusicControl from '../components/MusicControl.jsx'
 import SoundToggle from '../components/SoundToggle.jsx'
+import TodayTime from '../components/TodayTime.jsx'
 import { RATE_SOUNDS, sfx } from '../lib/sfx.js'
 import WordFlip from '../components/WordFlip.jsx'
 import { isKonMistake } from '../lib/kon.js'
@@ -455,6 +457,7 @@ export default function Session() {
             {index + 1} / {total}
           </span>
         )}
+        <MusicControl tone="indigo" />
         <SoundToggle tone="indigo" />
       </header>
 
@@ -615,6 +618,7 @@ export default function Session() {
             <WeekDots days={week.days} done={week.done} goal={week.goal} />
           </section>
           <Omikuji />
+          <TodayTime className="session__today" />
           <Button variant="paper" block onClick={() => go('/')}>
             {t('common.backHome')}
           </Button>
