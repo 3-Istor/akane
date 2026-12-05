@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/index.js'
+import { liftLoops } from '../lib/motion.js'
 import { dayKey, omikujiFor } from '../lib/universe.js'
 import { sfx } from '../lib/sfx.js'
 import './Omikuji.css'
@@ -42,6 +43,9 @@ export default function Omikuji() {
   const { fortune, item } = omikujiFor(today)
   const slipRef = useRef(null)
   const lineRef = useRef(null)
+  // The closed box's shake as a Web Animation: no main-thread frame each time it comes round on Home (motion.js).
+  const boxRef = useRef(null)
+  useEffect(() => liftLoops(boxRef.current), [drawn])
 
   useEffect(() => {
     if (!focus) return
@@ -75,7 +79,7 @@ export default function Omikuji() {
   if (!drawn) {
     return (
       <section className="card omikuji omikuji--closed" aria-labelledby="omikuji-title">
-        <span className="omikuji__box" aria-hidden="true">
+        <span ref={boxRef} className="omikuji__box" aria-hidden="true">
           <span lang="ja">御神籤</span>
         </span>
         <div className="omikuji__invite">

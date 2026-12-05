@@ -113,7 +113,7 @@ picture once per visit (`lib/artLayers.js`) into still images painted once and o
 replaying the picture's own keyframes with `element.animate()` (transform and opacity, the compositor alone), paused out
 of sight and while the page is hidden, still under reduced motion; `still` draws it once (lists and repeated pictures:
 companions, avatars but the profile's and a neighbour's big one, `live`, stickers, the list's tellers); `ArtImg` is
-always still. Endless CSS loops in a component go through `liftLoops` (`lib/motion.js`: the week's lanterns, the map of
+always still. Endless CSS loops in a component go through `liftLoops` (`lib/motion.js`: each paper lantern wherever it hangs, the omikuji box, the map of
 the districts). The browser test of Home keeps the main thread at rest under 500 ms per 3 s (`busy_ms`).
 
 The village (`#/village`, a part of Moi, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`; the
@@ -447,7 +447,7 @@ An expired SSO (redirect, 401, HTML) reloads the page once. The fonts are served
 Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships plus the 2,136 jōyō kanji
 (`tools/fonts/joyo.txt`, from KANJIDIC2) by `tools/fonts/subset_fonts.py` (output committed: `frontend/src/fonts/*.woff2`
 in slices latin, kana, kanji1-5 for the app's kanji with their `unicode-range`, kanji6-9 for the other jōyō kanji, each
-declaring one span and listed first so the app's slices are always tried before them; `theme/fonts.css`, licences
+declaring one span inside the CJK block (𠮟 apart) and listed first so the app's slices are always tried before them; `theme/fonts.css`, licences
 `OFL-*.txt` also served at `/fonts/`), `font-display: swap`, Shippori Mincho 700 latin preloaded. Any jōyō kanji can be
 written: never write around one in kana. Zen Kaku Gothic New lacks the four 2010 forms 剝塡頰𠮟 (`FACE_GAPS`), and holds
 剥填頬叱. `tools/fonts/test_fonts.py` fails when content brings a character the fonts lack or a jōyō kanji is missing:

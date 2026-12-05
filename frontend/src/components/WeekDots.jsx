@@ -7,10 +7,14 @@ import { dayInitials, dayNames, lanternChimeDue, markLanternHeard, weekdayIndex 
 
 // A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise. The glow is
 // its own little picture behind the lantern so its breathing is an opacity the compositor plays: inside the lantern's
-// SVG it would repaint the page at every frame.
+// SVG it would repaint the page at every frame. Its sway and glow run as Web Animations wherever it hangs (the week,
+// the Labo, the JLPT path, the vigil): no main-thread frame each time one comes round (motion.js, liftLoops). Lifted
+// again when `lit` changes, as the sway comes with the day's class.
 export function Lantern({ lit }) {
+  const box = useRef(null)
+  useEffect(() => liftLoops(box.current), [lit])
   return (
-    <span className="lantern" aria-hidden="true">
+    <span ref={box} className="lantern" aria-hidden="true">
       {lit && (
         <svg className="lantern__halo" viewBox="0 0 40 56" focusable="false">
           <ellipse className="lantern__glow" cx="20" cy="30" rx="19" ry="22" />
@@ -47,11 +51,8 @@ export default function WeekDots({ days = [], done = 0, goal = 5, chime = false 
     if (lanternChimeDue(days, today, key) && sfx('lantern', { gesture: false })) markLanternHeard(key)
   }, [chime, lit])
   const reached = done >= goal
-  // The lanterns' sway and glow as Web Animations: no main-thread frame each time one comes round (motion.js).
-  const box = useRef(null)
-  useEffect(() => liftLoops(box.current), [])
   return (
-    <div ref={box} className={`week${reached ? ' week--reached' : ''}`}>
+    <div className={`week${reached ? ' week--reached' : ''}`}>
       <ol className="week__days">
         {dayInitials().map((initial, i) => {
           const isDone = Boolean(days[i])

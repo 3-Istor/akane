@@ -230,7 +230,7 @@ Ce qui est fait :
   est toujours immobile. Vivants : le sanctuaire de l'Accueil avec Kon, le conteur du jour (séance, histoire), la
   scène de l'histoire et celle du village, Kon seul sur un écran (réactions comprises, `once`), le grand avatar du
   profil et d'un voisin (`live`).
-- `liftLoops` (`lib/motion.js`) : les boucles CSS déjà composées (lanternes de la semaine, carte des quartiers :
+- `liftLoops` (`lib/motion.js`) : les boucles CSS déjà composées (chaque lanterne de papier, où qu'elle pende, boîte de l'omikuji, carte des quartiers :
   souffle, scintillement, brume, particules) sont remplacées par la même animation Web (mêmes images clés, même
   moment) ; les classes de pause (`is-paused`, `is-covered`) et l'onglet caché les figent comme avant.
 - La lueur d'une lanterne de la semaine est un petit SVG à part derrière elle, animé en `opacity`.
