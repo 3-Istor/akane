@@ -11,6 +11,7 @@
   gap: var(--space-3);
   min-height: 132px;
   border-left: 6px solid var(--vermilion);
+  padding-left: calc(var(--space-5) - 4px);
 }
 
 .mistakes__run-title {
@@ -57,6 +58,8 @@
 
 .mistakes__part .link-action {
   align-self: flex-start;
+  /* The text lines up with the section title; the padding still widens the tap target. */
+  margin-left: calc(-1 * var(--space-2));
 }
 
 .mistakes__words {
@@ -73,6 +76,7 @@
   align-items: center;
   gap: var(--space-3);
   min-height: 52px;
+  margin-right: 6px; /* as a .card: its shadow stays inside the column, the right edges line up */
   padding: var(--space-2) var(--space-3);
   background: var(--paper);
   color: var(--ink);

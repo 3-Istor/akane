@@ -190,3 +190,9 @@
 .settings__card .speed {
   align-self: flex-start;
 }
+
+/* The voice's speed has room here: each choice a full tap target. */
+.settings .speed__opt {
+  min-width: 52px;
+  min-height: 44px;
+}

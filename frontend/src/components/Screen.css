@@ -82,6 +82,8 @@
 
 .entry--accent {
   border-left: 6px solid var(--vermilion);
+  /* The thicker edge eats into the padding, so the hanko stays in line with the rows below. */
+  padding-left: calc(var(--space-4) - 4px);
 }
 
 .entry:focus-visible {

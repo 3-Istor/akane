@@ -8,6 +8,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--touch-min); /* the same head as the other tabs (Screen.css): the title does not hop between them */
 }
 
 .stories__title {
@@ -21,13 +22,13 @@
 
 .stories__title-jp {
   font-family: var(--font-jp);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
 }
 
 .stories__title-fr {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--on-indigo-muted);
 }
