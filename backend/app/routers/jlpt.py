@@ -11,8 +11,8 @@ from app.schemas.jlpt import (
     AnswerIn,
     DrillAnswerOut,
     DrillOut,
+    DrillSection,
     OverviewOut,
-    Section,
     TestOut,
 )
 from app.security import current_user
@@ -59,12 +59,15 @@ def answer_test(
 
 @router.get("/drill", response_model=DrillOut)
 def get_drill(
-    section: Section | None = Query(default=None),
+    section: DrillSection | None = Query(default=None),
+    audio: str | None = Query(default=None, max_length=2000),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
     now: datetime = Depends(get_now),
 ):
-    return service.drill(db, user, section, now)
+    """audio (listening only): comma-separated ids of the items whose audio the app found; others are left out."""
+    have = {a for a in audio.split(",") if a} if audio is not None else None
+    return service.drill(db, user, section, now, have)
 
 
 @router.post("/drill/answer", response_model=DrillAnswerOut)

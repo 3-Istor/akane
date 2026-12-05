@@ -12,7 +12,18 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.content.jlpt import LEVELS, SECTIONS, JlptItem, bank, bank_by_id
+from app.content.jlpt import (
+    LEVELS,
+    LISTENING,
+    LISTENING_DB,
+    SECTIONS,
+    JlptItem,
+    ListeningScript,
+    bank,
+    bank_by_id,
+    listening,
+    listening_by_id,
+)
 from app.models import Card, Item, JlptAttempt, JlptResponse, User
 from app.services import jlpt_cat as cat
 from app.services import srs
@@ -33,7 +44,17 @@ def _aware(dt: datetime | None) -> datetime | None:
     return dt
 
 
-def item_out(item: JlptItem) -> dict:
+def item_out(item: JlptItem | ListeningScript) -> dict:
+    if isinstance(item, ListeningScript):
+        # The script is never sent before the answer: the learner hears it (/audio/jlpt/<id>.m4a).
+        return {
+            "id": item.id,
+            "level": item.level,
+            "section": LISTENING,
+            "type": item.type,
+            "question": item.question,
+            "options": [o.t for o in item.options],
+        }
     return {
         "id": item.id,
         "level": item.level,
@@ -47,7 +68,7 @@ def item_out(item: JlptItem) -> dict:
     }
 
 
-def _explanation(item: JlptItem, lang: str) -> str:
+def _explanation(item: JlptItem | ListeningScript, lang: str) -> str:
     return pick(item.explanation_fr, item.explanation_en, lang)
 
 
@@ -227,7 +248,8 @@ def _section_theta(db: Session, user: User, section: str) -> float:
     return est["theta"]
 
 
-def drill(db: Session, user: User, section: str | None, now: datetime) -> dict:
+def drill(db: Session, user: User, section: str | None, now: datetime, audio: set[str] | None = None) -> dict:
+    """audio: for listening, the item ids whose audio the app has (its jlpt index); None: every item."""
     if section is None:
         done = _finished(db, user)
         section = weakest_section(done[-1].result if done else None) or "vocab"
@@ -249,7 +271,10 @@ def drill(db: Session, user: User, section: str | None, now: datetime) -> dict:
             )
         )
     )
-    pool = [i for i in bank() if i.section == section and i.id not in waiting]
+    if section == LISTENING:
+        pool = [i for i in listening() if audio is None or i.id in audio]
+    else:
+        pool = [i for i in bank() if i.section == section and i.id not in waiting]
     fresh = [i for i in pool if i.id not in recent]
     rng = random.Random()
     # Closest to the target first, a little shuffled so that two drills differ.
@@ -277,7 +302,7 @@ def _has_meaning_card(db: Session, user: User, word: Item) -> bool:
 
 
 def drill_answer(db: Session, user: User, item_id: str, choice: int | None, now: datetime, lang: str = FR) -> dict:
-    item = bank_by_id().get(item_id)
+    item = bank_by_id().get(item_id) or listening_by_id().get(item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Unknown item")
     # A drill answer reveals the key: never for the question a test of this learner is waiting on.
@@ -290,16 +315,20 @@ def drill_answer(db: Session, user: User, item_id: str, choice: int | None, now:
     )
     if pending is not None:
         raise HTTPException(status_code=409, detail="This question is waiting in your test")
+    if choice is not None and choice >= len(item.options):
+        raise HTTPException(status_code=422, detail="No such option")
     correct = choice == item.answer
+    heard = isinstance(item, ListeningScript)
     db.add(
         JlptResponse(
             user_id=user.id, attempt_id=None, mode="drill", item_id=item.id, level=item.level,
-            section=item.section, b=item.b, choice=choice, correct=correct, created_at=now,
+            section=LISTENING_DB if heard else item.section, b=item.b, choice=choice, correct=correct, created_at=now,
         )
     )
     db.commit()
-    word = _word(db, item)
+    word = None if heard else _word(db, item)
     return {
+        "script": list(item.script) if heard else None,
         "correct": correct,
         "answer": item.answer,
         "explanation_fr": _explanation(item, lang),

@@ -8,7 +8,15 @@ import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
 import { useT } from '../i18n/index.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
-import { OFFICIAL_LINKS, parisDay, retestDue, SECTION_SEAL, SECTIONS, sessionsFrom } from '../lib/jlpt.js'
+import {
+  loadListeningIndex,
+  OFFICIAL_LINKS,
+  parisDay,
+  retestDue,
+  SECTION_SEAL,
+  SECTIONS,
+  sessionsFrom,
+} from '../lib/jlpt.js'
 import { formatDay } from '../lib/stats.js'
 import { go } from '../router.js'
 import './Jlpt.css'
@@ -64,6 +72,15 @@ function History({ history }) {
 
 function Training({ weakest }) {
   const t = useT()
+  // Listening is offered once the app has the audio of at least one item (never a broken button).
+  const [listenable, setListenable] = useState(false)
+  useEffect(() => {
+    let ignore = false
+    loadListeningIndex().then((ids) => !ignore && setListenable(ids.length > 0))
+    return () => {
+      ignore = true
+    }
+  }, [])
   return (
     <section className="card jlpt-card" aria-labelledby="jlpt-train">
       <h2 id="jlpt-train" className="jlpt-card__title">
@@ -84,13 +101,24 @@ function Training({ weakest }) {
           </li>
         ))}
         <li>
-          <span className="jlpt-train__go jlpt-train__go--off" aria-disabled="true">
-            <Seal kanji={SECTION_SEAL.listening} size="sm" locked />
-            <span className="jlpt-train__text">
-              <span className="jlpt-train__name">{t('jlpt.section.listening')}</span>
-              <span className="jlpt-train__weak">{t('jlpt.soon')}</span>
+          {listenable ? (
+            <a href="#/jlpt/drill/listening" className="jlpt-train__go">
+              <Seal kanji={SECTION_SEAL.listening} size="sm" />
+              <span className="jlpt-train__text">
+                <span className="jlpt-train__name">{t('jlpt.section.listening')}</span>
+                <span className="jlpt-train__weak jlpt-train__weak--quiet">{t('jlpt.listenTrainNote')}</span>
+              </span>
+              <Icon name="chevron-right" size={20} />
+            </a>
+          ) : (
+            <span className="jlpt-train__go jlpt-train__go--off" aria-disabled="true">
+              <Seal kanji={SECTION_SEAL.listening} size="sm" locked />
+              <span className="jlpt-train__text">
+                <span className="jlpt-train__name">{t('jlpt.section.listening')}</span>
+                <span className="jlpt-train__weak">{t('jlpt.soon')}</span>
+              </span>
             </span>
-          </span>
+          )}
         </li>
       </ul>
     </section>

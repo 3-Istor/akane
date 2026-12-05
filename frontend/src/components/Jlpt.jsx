@@ -109,7 +109,7 @@ function SectionRow({ section, estimate }) {
   const t = useT()
   const listening = section === 'listening'
   let text
-  if (listening) text = t('jlpt.soon')
+  if (listening) text = t('jlpt.listeningUntested')
   else if (!estimate) text = t('jlpt.tooFew')
   else text = summaryText(t, estimate)
   return (
@@ -118,7 +118,7 @@ function SectionRow({ section, estimate }) {
       <span className="jlpt-section__text">
         <span className="jlpt-section__name">{t(`jlpt.section.${section}`)}</span>
         <span className="jlpt-section__status">{text}</span>
-        {listening && <span className="jlpt-section__note">{t('jlpt.listeningSoon')}</span>}
+        {listening && <span className="jlpt-section__note">{t('jlpt.listeningDrillOnly')}</span>}
       </span>
     </li>
   )
@@ -166,13 +166,14 @@ function Stem({ item }) {
 }
 
 // One question. selected: the chosen index or null; reveal: {answer, choice} once corrected.
-export function JlptQuestion({ item, selected, onSelect, reveal = null, disabled = false, headingId }) {
+// heard: a listening item, whose instruction the listening panel above already gives: only its question here.
+export function JlptQuestion({ item, selected, onSelect, reveal = null, disabled = false, headingId, heard = false }) {
   const t = useT()
   return (
     <>
       <section className="card jq" aria-labelledby={headingId}>
         <p className="jq__ask" id={headingId}>
-          {t(`jlpt.ask.${item.type}`)}
+          {heard ? t('jlpt.listen.choose') : t(`jlpt.ask.${item.type}`)}
         </p>
         {item.passage && (
           <div className="jq__passage" lang="ja">

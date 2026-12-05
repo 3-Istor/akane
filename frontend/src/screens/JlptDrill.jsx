@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addJlptWord, answerJlptDrill, getJlptDrill } from '../api.js'
+import { play, stop } from '../lib/audio.js'
+import { audioParam, listenStep, listeningUrl, loadListeningIndex } from '../lib/jlpt.js'
 import Art from '../components/Art.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -7,6 +9,7 @@ import { ChoiceVerdict } from '../components/Choice.jsx'
 import { sfxVerdict } from '../lib/sfx.js'
 import Icon from '../components/Icon.jsx'
 import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
+import { useAudioState } from '../components/SpeakerButton.jsx'
 import { JlptQuestion } from '../components/Jlpt.jsx'
 import Segments from '../components/Segments.jsx'
 import { useT } from '../i18n/index.js'
@@ -24,6 +27,16 @@ function Feedback({ item, verdict, onAdd, added }) {
     <section className={`card jlpt-feedback${verdict.correct ? ' jlpt-feedback--right' : ''}`} aria-live="polite">
       <ChoiceVerdict right={verdict.correct} answer={item.options[verdict.answer]} live={false} className="jlpt-feedback__verdict" />
       <p className="jlpt-feedback__why">{verdict.explanation_fr}</p>
+      {Array.isArray(verdict.script) && verdict.script.length > 0 && (
+        <div className="jlpt-feedback__script">
+          <p className="jlpt-feedback__script-title">{t('jlpt.listen.script')}</p>
+          <div lang="ja">
+            {verdict.script.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        </div>
+      )}
       {word && index?.has(word.slug) && (
         <p className="jlpt-feedback__word">
           <span lang="ja">{wordText}</span>
@@ -47,6 +60,36 @@ function Feedback({ item, verdict, onAdd, added }) {
   )
 }
 
+// A listening item: hear it (x1, as at the exam), as often as wanted; the choices come once it was heard once.
+function ListenPanel({ item, step, onStep }) {
+  const t = useT()
+  const audio = useAudioState()
+  const url = listeningUrl(item.id)
+  const playing = audio.url === url && audio.status === 'playing'
+  const listen = () => {
+    if (playing) {
+      stop()
+      onStep('stop')
+      return
+    }
+    onStep('play')
+    play(url, { onEnd: () => onStep('end'), onError: () => onStep('error') })
+  }
+  return (
+    <section className="card jlpt-listen" aria-labelledby="jlpt-listen-ask">
+      <p className="jq__ask" id="jlpt-listen-ask">
+        {t(`jlpt.ask.${item.type}`)}
+      </p>
+      <Button variant={step.heard ? 'paper' : 'primary'} block onClick={listen} aria-pressed={playing}>
+        <Icon name="speaker" size={20} /> {t(playing ? 'jlpt.listen.stop' : step.heard ? 'jlpt.listen.again' : 'jlpt.listen.play')}
+      </Button>
+      <p className="jlpt-listen__note" role="status">
+        {step.failed ? t('jlpt.listen.failed') : step.heard ? t('jlpt.listen.replay') : t('jlpt.listen.first')}
+      </p>
+    </section>
+  )
+}
+
 export default function JlptDrill({ section }) {
   const t = useT()
   const [drill, setDrill] = useState(null)
@@ -57,7 +100,12 @@ export default function JlptDrill({ section }) {
   const [sending, setSending] = useState(false)
   const [banner, setBanner] = useState('')
   const [round, setRound] = useState(0)
+  const [step, setStep] = useState(() => listenStep(null))
   const top = useRef(null)
+  const listening = section === 'listening'
+
+  // Leaving the screen or the question stops the item's audio.
+  useEffect(() => () => listening && stop(), [listening, index])
 
   useEffect(() => {
     let ignore = false
@@ -65,7 +113,14 @@ export default function JlptDrill({ section }) {
     setIndex(0)
     setSelected(null)
     setVerdict(null)
-    getJlptDrill(section)
+    setStep(listenStep(null))
+    // Listening: only the items whose audio the app has (an empty index: none, the screen says they are coming).
+    const load = listening
+      ? loadListeningIndex().then((ids) =>
+          ids.length ? getJlptDrill(section, audioParam(ids)) : { section, items: [] },
+        )
+      : getJlptDrill(section)
+    load
       .then((data) => {
         if (ignore) return
         setDrill(data)
@@ -75,11 +130,13 @@ export default function JlptDrill({ section }) {
     return () => {
       ignore = true
     }
-  }, [section, round])
+  }, [section, round, listening])
 
   const items = drill?.items ?? []
   const item = items[index]
-  const finished = drill !== null && index >= items.length
+  const soon = listening && drill !== null && items.length === 0
+  const finished = drill !== null && !soon && index >= items.length
+  const showQuestion = item && (!listening || step.heard)
   const sectionName = t(`jlpt.section.${section}`)
 
   const check = async () => {
@@ -112,6 +169,7 @@ export default function JlptDrill({ section }) {
     setSelected(null)
     setVerdict(null)
     setAdded(null)
+    setStep(listenStep(null))
     top.current?.focus()
   }
 
@@ -147,7 +205,9 @@ export default function JlptDrill({ section }) {
 
       {drill === null && !banner && <p className="muted">{t('jlpt.drill.loading')}</p>}
 
-      {item && (
+      {item && listening && <ListenPanel key={item.id} item={item} step={step} onStep={(e) => setStep((st) => listenStep(st, e))} />}
+
+      {showQuestion && (
         <>
           <JlptQuestion
             key={item.id}
@@ -157,6 +217,7 @@ export default function JlptDrill({ section }) {
             reveal={verdict ? { answer: verdict.answer, choice: selected } : null}
             disabled={sending}
             headingId="jlpt-drill-question"
+            heard={listening}
           />
           {verdict ? (
             <>
@@ -171,6 +232,18 @@ export default function JlptDrill({ section }) {
             </Button>
           )}
         </>
+      )}
+
+      {soon && (
+        <section className="card jlpt-card" aria-labelledby="jlpt-listen-soon">
+          <h2 id="jlpt-listen-soon" className="jlpt-card__title">
+            {t('jlpt.listen.soonTitle')}
+          </h2>
+          <p className="jlpt-card__text">{t('jlpt.listeningSoon')}</p>
+          <Button variant="paper" block onClick={() => go('/jlpt')}>
+            {t('jlpt.back')}
+          </Button>
+        </section>
       )}
 
       {finished && (

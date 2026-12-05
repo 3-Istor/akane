@@ -7,6 +7,8 @@ sentences in reading order: [[seg_start, seg_end, "NN"], ...], where seg_start a
 are inclusive segment indices and NN is the file name in /audio/stories/<slug>/NN.m4a.
 Word and example audio are found by convention (/audio/words/<slug>.m4a, /audio/examples/<slug>.m4a);
 words.json lists the word slugs that have their audio, so a "listen" button is drawn only when the file exists.
+jlpt/index.json lists the JLPT listening items the app may offer: their file is there and was said with the
+reading readings.json now asks for (an item waiting for a corrected reading stays out until it is regenerated).
 
 Usage: python3 tools/voice/make_index.py [--audio frontend/public/audio]
 """
@@ -42,6 +44,22 @@ def word_index(manifest: dict) -> list[str]:
         for entry in manifest.get("files", {}).values()
         if entry.get("path", "").startswith("words/")
     )
+
+
+def jlpt_index(manifest: dict, audio_dir: Path, overrides: list[dict]) -> list[str]:
+    """Ids of the JLPT listening items ready to play: jlpt/<id>.m4a is there and the text the engine said is the one
+    readings.json asks for now. A misread item (say 10ぷん said ジュウプン) waits for its regeneration."""
+    import akane_voice  # same folder
+
+    ready = []
+    for key, entry in manifest.get("files", {}).items():
+        path = entry.get("path", "")
+        if not key.startswith("jlpt/") or not path.endswith(".m4a") or not (audio_dir / path).is_file():
+            continue
+        said = entry.get("spoken", entry.get("text", ""))
+        if said == akane_voice.apply_readings(entry.get("text", ""), overrides)[0]:
+            ready.append(key[len("jlpt/"):])
+    return sorted(ready)
 
 
 def slow_index(manifest: dict, slow_dir: Path, normal_speed: float) -> dict:
@@ -85,6 +103,12 @@ def write_index(audio_dir: Path) -> Path:
     # Only the files really there: a slug in the manifest whose file was not shipped would draw a broken button.
     _write_json(audio_dir / "words.json",
                 [slug for slug in word_index(manifest) if (audio_dir / "words" / f"{slug}.m4a").is_file()])
+    # JLPT listening: only items whose audio is there and right.
+    if (audio_dir / "jlpt").is_dir():
+        import akane_voice  # same folder
+
+        overrides = akane_voice.load_readings(akane_voice.DEFAULT_READINGS)
+        _write_json(audio_dir / "jlpt" / "index.json", jlpt_index(manifest, audio_dir, overrides))
     # The slow variant (akane_voice.py build --slow), when it was copied in: slow/index.json.
     if (audio_dir / "slow" / "manifest.json").is_file():
         write_slow_index(audio_dir / "slow", float(manifest.get("speed") or 0.95))

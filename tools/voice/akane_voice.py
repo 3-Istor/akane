@@ -32,6 +32,8 @@ SLOW_PAUSE = 0.3
 SLOW_PAUSE_SCALE = 1.4
 SLOW_DIR = "slow"
 DEFAULT_CONTENT = Path(__file__).resolve().parents[2] / "backend" / "content"
+# Pronunciation overrides: exact fragments of the content and the kana the engine should read instead (readings.json).
+DEFAULT_READINGS = Path(__file__).resolve().parent / "readings.json"
 TERMINATORS = "。！？"
 CLOSERS = "」』）)”’"
 
@@ -181,6 +183,49 @@ def encode_audio(wav: bytes, dest_noext: Path) -> Path:
     return final
 
 
+# ------------------------------------------------------------- readings
+
+def load_readings(path: Path | None) -> list[dict]:
+    """The overrides of readings.json ({"overrides": [{"text", "say", "note"?}]}), longest fragment first.
+
+    Only the text sent to the engine changes; the content, the manifest's "text" and the app stay as they are.
+    """
+    if path is None or not Path(path).is_file():
+        return []
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    out, seen = [], set()
+    for o in data.get("overrides", []):
+        text, say = o.get("text"), o.get("say")
+        if not isinstance(text, str) or not text or not isinstance(say, str) or not say:
+            raise RuntimeError(f"{path}: each override needs a non-empty text and say: {o}")
+        if text in seen:
+            raise RuntimeError(f"{path}: duplicate override {text}")
+        if text == say:
+            raise RuntimeError(f"{path}: override {text} changes nothing")
+        seen.add(text)
+        out.append({"text": text, "say": say})
+    return sorted(out, key=lambda o: -len(o["text"]))
+
+
+def apply_readings(text: str, overrides: list[dict]) -> tuple[str, list[str]]:
+    """(text to send to the engine, fragments replaced). Left to right, longest fragment first at each position;
+    a replaced span is never matched again."""
+    if not overrides:
+        return text, []
+    out, used, i = [], [], 0
+    while i < len(text):
+        for o in overrides:
+            if text.startswith(o["text"], i):
+                out.append(o["say"])
+                used.append(o["text"])
+                i += len(o["text"])
+                break
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out), used
+
+
 # -------------------------------------------------------------- content
 
 def item_hash(text: str, style: int, speed: float | None, pause: float | None = None,
@@ -241,8 +286,9 @@ def load_json_dir(d: Path) -> list:
     return items
 
 
-def collect_jobs(content: Path, only: str | None) -> list[dict]:
-    """Return jobs: {key, rel (path without extension), text, extra}."""
+def collect_jobs(content: Path, only: str | None, overrides: list[dict] | None = None) -> list[dict]:
+    """Return jobs: {key, rel (path without extension), text (as displayed), spoken (sent to the engine,
+    after the readings overrides), overrides (fragments replaced), extra}."""
     jobs: list[dict] = []
     seen: set[str] = set()
 
@@ -251,6 +297,7 @@ def collect_jobs(content: Path, only: str | None) -> list[dict]:
             print(f"warning: duplicate key {job['key']}, skipped", file=sys.stderr)
             return
         seen.add(job["key"])
+        job["spoken"], job["overrides"] = apply_readings(job["text"], overrides or [])
         jobs.append(job)
 
     if only in (None, "words"):
@@ -349,13 +396,33 @@ def resolve_build(args) -> tuple[Path, float, float | None, float | None]:
     return Path(args.out), args.speed if args.speed is not None else DEFAULT_SPEED, args.pause, None
 
 
+def build_jobs(args, content: Path, overrides: list[dict]) -> list[dict]:
+    if args.slow and args.only is None:
+        jobs = collect_jobs(content, "words", overrides) + collect_jobs(content, "stories", overrides)
+    else:
+        jobs = collect_jobs(content, args.only, overrides)
+    return jobs[:args.limit] if args.limit else jobs
+
+
 def cmd_build(args) -> int:
     out, speed, pause, pause_scale = resolve_build(args)
     args.speed, args.pause = speed, pause
     content = Path(args.content)
+    overrides = load_readings(args.readings)
     manifest_path = out / "manifest.json"
     old = load_manifest(manifest_path)
     old_files = old.get("files", {}) if old.get("style_id") == args.style else {}
+
+    if args.dry_run:
+        # What a build would (re)generate, without the engine: one key per line, with the text sent when an
+        # override changes it.
+        todo = [j for j in build_jobs(args, content, overrides)
+                if not is_up_to_date(old_files.get(j["key"]),
+                                     item_hash(j["spoken"], args.style, speed, pause, pause_scale), out)]
+        for j in todo:
+            print(j["key"] + (f"\t{j['spoken']}" if j["overrides"] else ""))
+        print(f"{len(todo)} to generate in {out}", file=sys.stderr)
+        return 0
 
     speakers = []
     try:
@@ -377,15 +444,12 @@ def cmd_build(args) -> int:
     }
     manifest["created_at"] = manifest["created_at"] or manifest["updated_at"]
 
-    if args.slow and args.only is None:
-        jobs = collect_jobs(content, "words") + collect_jobs(content, "stories")
-    else:
-        jobs = collect_jobs(content, args.only)
-    if args.limit:
-        jobs = jobs[:args.limit]
+    jobs = build_jobs(args, content, overrides)
     todo, skipped = [], 0
     for j in jobs:
-        j["sha256"] = item_hash(j["text"], args.style, args.speed, args.pause, pause_scale)
+        # The hash covers the text sent to the engine: an override regenerates exactly the files it changes,
+        # and a file no override touches keeps the hash it had before readings.json existed.
+        j["sha256"] = item_hash(j["spoken"], args.style, args.speed, args.pause, pause_scale)
         if is_up_to_date(manifest["files"].get(j["key"]), j["sha256"], out):
             skipped += 1
         else:
@@ -393,7 +457,7 @@ def cmd_build(args) -> int:
     print(f"{len(jobs)} items, {skipped} up to date, {len(todo)} to generate")
 
     def work(j):
-        wav = synthesize_wav(args.engine, args.style, j["text"], args.speed, args.pause, pause_scale=pause_scale)
+        wav = synthesize_wav(args.engine, args.style, j["spoken"], args.speed, args.pause, pause_scale=pause_scale)
         return j, encode_audio(wav, out / j["rel"])
 
     done = failed = 0
@@ -407,6 +471,8 @@ def cmd_build(args) -> int:
                     _, path = fut.result()
                     entry = {"key": j["key"], "path": path.relative_to(out).as_posix(),
                              "text": j["text"], "sha256": j["sha256"]}
+                    if j["overrides"]:
+                        entry["spoken"] = j["spoken"]
                     entry.update(j["extra"])
                     manifest["files"][j["key"]] = entry
                 except Exception as e:
@@ -426,6 +492,26 @@ def cmd_build(args) -> int:
         print(f"wrote {index}")
     print(f"done: generated={done - failed} skipped={skipped} failed={failed}")
     return 1 if failed else 0
+
+
+def cmd_readings(args) -> int:
+    """Each override and the files it changes (normal and slow), so a rerun's scope is known before it starts.
+    An override that matches nothing is an error (a typo, or content that changed)."""
+    overrides = load_readings(args.readings)
+    content = Path(args.content)
+    jobs = collect_jobs(content, None, overrides)
+    slow_kinds = ("words/", "stories/")
+    unused = 0
+    for o in sorted(overrides, key=lambda o: o["text"]):
+        keys = [j["key"] for j in jobs if o["text"] in j["overrides"]]
+        slow = [k for k in keys if k.startswith(slow_kinds)]
+        print(f"{o['text']} -> {o['say']}  ({len(keys)} normal, {len(slow)} slow)")
+        for k in keys:
+            print(f"  {k}" + ("  (+ slow)" if k.startswith(slow_kinds) else ""))
+        if not keys:
+            unused += 1
+            print("  ERROR: matches nothing", file=sys.stderr)
+    return 1 if unused else 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -462,7 +548,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--slow", action="store_true",
                     help="slow variant of the words and story sentences, into OUT/slow, with slow/index.json")
     sp.add_argument("--content", default=str(DEFAULT_CONTENT))
+    sp.add_argument("--readings", default=str(DEFAULT_READINGS),
+                    help="pronunciation overrides (default tools/voice/readings.json)")
+    sp.add_argument("--dry-run", action="store_true",
+                    help="list the keys a build would generate (no engine needed), then stop")
     sp.set_defaults(func=cmd_build)
+
+    sp = sub.add_parser("readings", help="list each pronunciation override and the files it changes")
+    sp.add_argument("--content", default=str(DEFAULT_CONTENT))
+    sp.add_argument("--readings", default=str(DEFAULT_READINGS))
+    sp.set_defaults(func=cmd_readings)
     return p
 
 

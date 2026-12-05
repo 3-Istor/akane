@@ -20,7 +20,7 @@ export const CROSSFADE_S = 3
 export const DEFAULT_VOLUME = 0.4
 
 // Screens where listening is the task: the music is silent (paused) there.
-export const LISTENING_ROUTES = new Set(['dojo', 'jlptTest', 'writingDictation'])
+export const LISTENING_ROUTES = new Set(['dojo', 'jlptTest', 'jlptListening', 'writingDictation'])
 export const isListeningRoute = (name) => LISTENING_ROUTES.has(name)
 
 // ---------------------------------------------------------------- the manifest

@@ -26,6 +26,18 @@ Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoir
 
 Reprise : relancer la même commande. Les fichiers dont le hash (texte + style + vitesse) n'a pas changé sont ignorés, le manifeste est réécrit de façon atomique. Les erreurs sont listées et comptées, le run continue, le code de sortie est 1 s'il y en a eu.
 
+## Lectures corrigées
+
+VOICEVOX lit parfois un kanji de travers (降りません lu おりません, 辛い lu つらい, 源さん lu みなもとさん…). `tools/voice/readings.json` impose la bonne lecture : chaque entrée `{"text", "say", "note"}` remplace un fragment exact du contenu (`text`, avec assez de contexte pour ne toucher que la lecture fausse : `雨が降りました`, pas `降り`, pour que `電車を降りました` reste おりました) par ce que le moteur doit lire (`say`, en kana). Au même endroit, le fragment le plus long gagne, de gauche à droite. Cela vaut pour les exemples, les phrases d'histoires, les scripts JLPT et la variante lente ; les mots sont déjà envoyés en kana (champ `reading`). Le contenu affiché ne change jamais.
+
+Le hash de chaque fichier porte sur le texte envoyé au moteur : un `build` relancé ne régénère que les fichiers dont une correction change le texte, les autres gardent leur hash. Le manifeste garde `text` (le texte affiché) et ajoute `spoken` quand il diffère.
+
+- `python3 tools/voice/akane_voice.py readings` : chaque correction et les fichiers qu'elle change (normaux, et `+ slow` pour la variante lente) ; code 1 si une correction ne touche rien (faute de frappe, contenu changé).
+- `build ... --dry-run` : les clés qu'un `build` régénérerait (avec le texte envoyé quand il est corrigé), sans moteur. Avec `--slow` pour la variante lente.
+- `--readings FICHIER` remplace `readings.json` (tests).
+
+Après un ajout dans `readings.json`, la régénération se fait sur la workstation avec `tools/voice/prompt-corrections.md`.
+
 ## Variante lente
 
 `build --slow` fait dire les mots et les phrases d'histoires plus lentement par le moteur lui-même (`speedScale` 0.72 par défaut, silence final 0.3 s, `pauseLengthScale` 1.4 quand le moteur connaît ce champ), ce qui sonne naturel, au contraire d'un fichier normal étiré par le navigateur. Sortie dans `<out>/slow/` (`words/<slug>.m4a`, `stories/<histoire>/NN.m4a`, `manifest.json`) et `slow/index.json` : `{ "ratio": 0.758, "words": [...], "stories": { "<histoire>": ["01", ...] } }`, seulement les `.m4a` présents. `ratio` est la vitesse lente divisée par celle des fichiers normaux (lue dans `<out>/manifest.json`). `--speed` et `--pause` gardent la main ; `--only` accepte `words` ou `stories`.
@@ -51,14 +63,14 @@ Le manifeste contient : moteur, version, style et nom de la voix, vitesse, date,
 
 ## Dans l'app
 
-L'audio est versionné dans `frontend/public/audio/` (PR #8) et servi par le nginx du frontend sous `/audio/` (cache d'une semaine, `stories.json` une heure). Le crédit `VOICEVOX:四国めたん` est affiché en bas du lecteur d'histoire et de la page profil (voir `frontend/public/audio/CREDITS.md`).
+L'audio est versionné dans `frontend/public/audio/` (PR #8) et servi par le nginx du frontend sous `/audio/` (cache d'une semaine, `stories.json`, `words.json` et `jlpt/index.json` une heure ; `manifest.json` et `slow/manifest.json` répondent 404, ils portent les scripts de l'écoute JLPT). Le crédit `VOICEVOX:四国めたん` est affiché en bas du lecteur d'histoire et de la page profil (voir `frontend/public/audio/CREDITS.md`).
 
-L'app ne charge pas `manifest.json` (environ 400 Ko). Elle trouve les mots et les exemples par convention (`/audio/words/<slug>.m4a`, `/audio/examples/<slug>.m4a` ; un fichier absent cache simplement le bouton) et les phrases des histoires dans un petit index, `frontend/public/audio/stories.json` : `{ "<slug-histoire>": [[seg_start, seg_end, "NN"], ...] }`. `frontend/public/audio/words.json` liste les mots qui ont leur fichier (`["<slug>", ...]`) : un bouton « Écouter » n'apparaît que pour eux.
+L'app ne charge pas `manifest.json` (environ 400 Ko). Elle trouve les mots et les exemples par convention (`/audio/words/<slug>.m4a`, `/audio/examples/<slug>.m4a` ; un fichier absent cache simplement le bouton) et les phrases des histoires dans un petit index, `frontend/public/audio/stories.json` : `{ "<slug-histoire>": [[seg_start, seg_end, "NN"], ...] }`. `frontend/public/audio/words.json` liste les mots qui ont leur fichier (`["<slug>", ...]`) : un bouton « Écouter » n'apparaît que pour eux. `frontend/public/audio/jlpt/index.json` liste les items d'écoute JLPT que l'appli peut proposer : fichier présent et dit avec la lecture que `readings.json` demande aujourd'hui (un item enregistré avant une correction attend sa régénération).
 
 Après une régénération :
 
 1. Copier le dossier produit dans `frontend/public/audio/` (en gardant `CREDITS.md`, à mettre à jour si la voix change).
-2. Réécrire les index (histoires et mots) : `python3 tools/voice/make_index.py` (lit `frontend/public/audio/manifest.json`, option `--audio DIR`).
+2. Réécrire les index (histoires, mots, écoute JLPT, variante lente) : `python3 tools/voice/make_index.py` (lit `frontend/public/audio/manifest.json`, option `--audio DIR`).
 3. Ouvrir une PR avec les fichiers changés.
 
 Les noms de fichiers ne changent pas d'une génération à l'autre : un navigateur peut garder l'ancien son jusqu'à une semaine.

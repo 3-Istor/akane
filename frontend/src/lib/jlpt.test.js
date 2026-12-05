@@ -1,6 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { beforeEach, describe, expect, it } from 'vitest'
 import {
+  audioParam,
   bandPercent,
+  DRILL_SECTIONS,
+  listenStep,
+  listeningUrl,
+  loadListeningIndex,
+  resetListeningIndex,
   bandRange,
   cutPercent,
   drillSection,
@@ -131,5 +138,48 @@ describe('small formats', () => {
     expect(formatHalves(1.5)).toBe('1½')
     expect(parisDay('2026-12-02T23:30:00Z')).toBe('2026-12-03')
     expect(parisDay('nope')).toBeNull()
+  })
+})
+
+describe('listening drills', () => {
+  beforeEach(() => resetListeningIndex())
+  const json = (body, type = 'application/json') => ({ ok: true, headers: { get: () => type }, json: async () => body })
+
+  it('drills listening, never tests it', () => {
+    expect(DRILL_SECTIONS).toEqual(['vocab', 'grammar', 'reading', 'listening'])
+    expect(listeningUrl('n5-li-01')).toBe('/audio/jlpt/n5-li-01.m4a')
+    expect(audioParam(['a', 'b'])).toBe('a,b')
+  })
+
+  it('offers only the ids of the index, and nothing when it is missing', async () => {
+    const ids = await loadListeningIndex(async () => json(['n5-li-01', 'bad id', 3, 'n4-li-02']))
+    expect(ids).toEqual(['n5-li-01', 'n4-li-02'])
+    resetListeningIndex()
+    expect(await loadListeningIndex(async () => json('<html>', 'text/html'))).toEqual([])
+    // A failure is not kept: the next call asks again.
+    expect(await loadListeningIndex(async () => ({ ok: false }))).toEqual([])
+    expect(await loadListeningIndex(async () => json(['n5-li-02']))).toEqual(['n5-li-02'])
+  })
+
+  it('shows the choices once heard to the end, or when the sound will not play', () => {
+    let s = listenStep(null)
+    expect(s).toEqual({ heard: false, playing: false, failed: false })
+    s = listenStep(s, 'play')
+    expect(s.playing && !s.heard).toBe(true)
+    expect(listenStep(s, 'stop').heard).toBe(false) // stopped before the end: not heard yet
+    s = listenStep(s, 'end')
+    expect(s).toEqual({ heard: true, playing: false, failed: false })
+    s = listenStep(listenStep(s, 'play'), 'stop')
+    expect(s.heard).toBe(true) // a replay never hides them again
+    const failed = listenStep(listenStep(null, 'play'), 'error')
+    expect(failed.heard && failed.failed).toBe(true)
+  })
+
+  it('the shipped index names existing audio files only', () => {
+    const index = JSON.parse(readFileSync(new URL('../../public/audio/jlpt/index.json', import.meta.url), 'utf8'))
+    expect(index.length).toBeGreaterThan(0)
+    for (const id of index) {
+      expect(() => readFileSync(new URL(`../../public/audio/jlpt/${id}.m4a`, import.meta.url))).not.toThrow()
+    }
   })
 })

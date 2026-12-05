@@ -1,8 +1,9 @@
 """The JLPT item bank (`backend/content/jlpt/`): original items, validated here.
 
 Items live in `items/*.json` (JSON arrays). They are read from the files and kept in
-memory; the database stores only item ids. Listening scripts (`listening/*.json`)
-wait for their audio (tools/voice/prompt-jlpt.md) and are not used by the test yet.
+memory; the database stores only item ids. Listening scripts (`listening/*.json`) have their audio
+(`frontend/public/audio/jlpt/<id>.m4a`, tools/voice/prompt-jlpt.md) and are drilled only: the adaptive test and
+its estimate leave listening out (too few items, no N3, difficulties not seeded; see the design note).
 """
 import json
 from functools import lru_cache
@@ -33,6 +34,9 @@ SECTION_OF = {
     "reading_short": "reading",
 }
 SECTIONS = ("vocab", "grammar", "reading")
+LISTENING = "listening"
+# jlpt_responses.section is a String(8): a listening answer is stored as "listen" (never shown as such).
+LISTENING_DB = "listen"
 
 # Starting difficulties (logits), from the research (2.3): a level, plus an offset per type.
 LEVEL_B = {"N5": -2.0, "N4": -0.7, "N3": 0.7, "N2": 2.0}
@@ -186,6 +190,19 @@ class ListeningScript(_Strict):
 
     _id = field_validator("id")(_check_slug)
 
+    @property
+    def section(self) -> str:
+        return LISTENING
+
+    @property
+    def answer(self) -> int:
+        return next(n for n, o in enumerate(self.options) if o.ok)
+
+    @property
+    def b(self) -> float:
+        """The level's seed difficulty: only to order a drill, never to estimate."""
+        return LEVEL_B[self.level]
+
     @model_validator(mode="after")
     def _check(self):
         if not self.script or not all(line.strip() for line in self.script):
@@ -251,3 +268,14 @@ def bank() -> tuple[JlptItem, ...]:
 @lru_cache
 def bank_by_id() -> dict[str, JlptItem]:
     return {i.id: i for i in bank()}
+
+
+@lru_cache
+def listening() -> tuple[ListeningScript, ...]:
+    """The repository's listening items, read once per process."""
+    return tuple(load_listening(LISTENING_DIR))
+
+
+@lru_cache
+def listening_by_id() -> dict[str, ListeningScript]:
+    return {i.id: i for i in listening()}

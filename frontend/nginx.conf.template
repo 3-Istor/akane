@@ -48,6 +48,18 @@ server {
         try_files $uri =404;
     }
 
+    # JLPT listening items whose audio is right (tools/voice/make_index.py): rewritten when an item is regenerated.
+    location = /audio/jlpt/index.json {
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
+    # The generation manifests are for tools/voice only: they hold the JLPT listening scripts, never sent before an
+    # answer.
+    location ~ ^/audio/(slow/)?manifest\.json$ {
+        return 404;
+    }
+
     # Voices of the ear dojo (tools/voice/dojo_voices.py): its arrival switches the dojo on.
     location = /audio/dojo/index.json {
         add_header Cache-Control "public, max-age=3600";

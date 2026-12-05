@@ -99,3 +99,32 @@ def test_write_index_also_writes_the_slow_index_when_the_slow_variant_is_there(t
     mi.write_index(audio)
     index = json.loads((slow / "index.json").read_text(encoding="utf-8"))
     assert index == {"ratio": 0.8, "words": ["ame"], "stories": {"b": ["01", "02"]}}
+
+
+def test_jlpt_index_lists_items_with_their_file_said_with_the_current_reading(tmp_path):
+    manifest = {"files": {
+        "jlpt/n5-li-01": {"path": "jlpt/n5-li-01.m4a", "text": "いま なんじですか。"},
+        "jlpt/n5-li-05": {"path": "jlpt/n5-li-05.m4a", "text": "10ぷんぐらい"},
+        "jlpt/n5-li-06": {"path": "jlpt/n5-li-06.m4a", "text": "やすいです。"},  # file not shipped
+        "words/ame": {"path": "words/ame.m4a", "text": "あめ"},
+    }}
+    for name in ("n5-li-01", "n5-li-05"):
+        (tmp_path / "jlpt").mkdir(exist_ok=True)
+        (tmp_path / "jlpt" / f"{name}.m4a").write_bytes(b"x")
+    fix = [{"text": "10ぷん", "say": "じゅっぷん"}]
+    # Said before the correction: it waits.
+    assert mi.jlpt_index(manifest, tmp_path, fix) == ["n5-li-01"]
+    # Regenerated with it: ready.
+    manifest["files"]["jlpt/n5-li-05"]["spoken"] = "じゅっぷんぐらい"
+    assert mi.jlpt_index(manifest, tmp_path, fix) == ["n5-li-01", "n5-li-05"]
+    assert mi.jlpt_index(manifest, tmp_path, []) == ["n5-li-01"]
+
+
+def test_shipped_jlpt_index_matches_the_shipped_audio_and_readings():
+    audio = mi.DEFAULT_AUDIO
+    manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
+    import akane_voice
+
+    overrides = akane_voice.load_readings(akane_voice.DEFAULT_READINGS)
+    shipped = json.loads((audio / "jlpt" / "index.json").read_text(encoding="utf-8"))
+    assert shipped == mi.jlpt_index(manifest, audio, overrides)

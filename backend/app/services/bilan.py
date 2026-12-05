@@ -13,6 +13,7 @@ import fsrs
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.content.jlpt import LISTENING, LISTENING_DB
 from app.content.schema import has_kanji
 from app.models import (
     AnswerLog, Card, EarTrial, EarWord, Item, JlptResponse, LookupLog, ReviewLog, ScenePractice, Story, StoryAnswer,
@@ -560,8 +561,9 @@ def exercises(db: Session, user: User, now: datetime) -> dict:
 
     dojo = rates(db.execute(select(EarTrial.contrast, EarTrial.correct).where(
         EarTrial.user_id == user.id, EarTrial.created_at >= since)).all())
-    jlpt = rates(db.execute(select(JlptResponse.section, JlptResponse.correct).where(
-        JlptResponse.user_id == user.id, JlptResponse.mode == "drill", JlptResponse.created_at >= since)).all())
+    jlpt = rates((LISTENING if section == LISTENING_DB else section, correct) for section, correct in db.execute(
+        select(JlptResponse.section, JlptResponse.correct).where(
+            JlptResponse.user_id == user.id, JlptResponse.mode == "drill", JlptResponse.created_at >= since)).all())
     stories = rates(db.execute(select(StoryAnswer.phase, StoryAnswer.correct).where(
         StoryAnswer.user_id == user.id, StoryAnswer.created_at >= since)).all())
     chars = list(db.scalars(select(WritingChar).where(WritingChar.user_id == user.id)))

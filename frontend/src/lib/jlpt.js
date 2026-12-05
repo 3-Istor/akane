@@ -147,3 +147,50 @@ export function parisDay(iso) {
   if (Number.isNaN(d.getTime())) return null
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(d)
 }
+
+// ---------------------------------------------------------------- listening (drills only)
+// The sections that can be drilled: listening too, never in the test (too few items for an estimate).
+export const DRILL_SECTIONS = [...SECTIONS, 'listening']
+
+// The audio of a listening item, made offline by tools/voice (akane_voice.py build --only jlpt). Played at x1:
+// exam conditions, whatever the speed chosen for the stories.
+export const listeningUrl = (id) => `/audio/jlpt/${encodeURIComponent(id)}.m4a`
+
+// /audio/jlpt/index.json: the ids whose audio is there and said right (tools/voice/make_index.py). Until it is
+// loaded, and when it cannot be, no listening item is offered: never a broken button. A failure is tried again.
+let listeningPromise = null
+export function loadListeningIndex(fetcher = globalThis.fetch) {
+  if (!listeningPromise) {
+    listeningPromise = Promise.resolve()
+      .then(() => fetcher('/audio/jlpt/index.json'))
+      .then((response) => {
+        const type = response?.headers?.get?.('content-type') ?? ''
+        if (!response?.ok || type.includes('text/html')) throw new Error('jlpt/index.json missing')
+        return response.json()
+      })
+      .then((list) => (Array.isArray(list) ? list.filter((id) => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id)) : []))
+      .catch(() => {
+        listeningPromise = null
+        return []
+      })
+  }
+  return listeningPromise
+}
+
+export function resetListeningIndex() {
+  listeningPromise = null
+}
+
+// The `audio` parameter of GET /api/jlpt/drill?section=listening: the ids the app may play, comma-separated.
+export const audioParam = (ids) => (Array.isArray(ids) ? ids.join(',') : '')
+
+// One listening question: the choices show once the audio was heard to the end at least once (or would not play,
+// so the learner is never stuck), and stay. Replays are free. -> {heard, playing, failed}
+export function listenStep(state, event) {
+  const s = state ?? { heard: false, playing: false, failed: false }
+  if (event === 'play') return { ...s, playing: true, failed: false }
+  if (event === 'end') return { ...s, playing: false, heard: true }
+  if (event === 'stop') return { ...s, playing: false }
+  if (event === 'error') return { ...s, playing: false, failed: true, heard: true }
+  return s
+}

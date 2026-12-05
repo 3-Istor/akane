@@ -202,7 +202,14 @@ export const answerJlptTest = (id, itemId, choice) =>
   request('POST', `/jlpt/tests/${encodeURIComponent(id)}/answer`, { item_id: itemId, choice })
 
 // section 'vocab'|'grammar'|'reading', or omitted for the weakest -> {section, items: Item[8]}
-export const getJlptDrill = (section) => request('GET', `/jlpt/drill${section ? `?section=${encodeURIComponent(section)}` : ''}`)
+// audio: for listening, the ids whose audio the app found (lib/jlpt.js loadListeningIndex).
+export const getJlptDrill = (section, audio = null) => {
+  const query = new URLSearchParams()
+  if (section) query.set('section', section)
+  if (audio !== null) query.set('audio', audio)
+  const qs = query.toString()
+  return request('GET', `/jlpt/drill${qs ? `?${qs}` : ''}`)
+}
 // -> {correct, answer, explanation_fr, word: {slug, jp, reading, meaning_fr}|null, can_add}
 export const answerJlptDrill = (itemId, choice) => request('POST', '/jlpt/drill/answer', { item_id: itemId, choice })
 // The word the item tests joins the reviews (from tomorrow) -> {added}
