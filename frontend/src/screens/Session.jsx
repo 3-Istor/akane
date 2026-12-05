@@ -21,7 +21,9 @@ import { companionForTheme } from '../lib/universe.js'
 import { formatInterval } from '../lib/format.js'
 import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
-import { play, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
+import { playSpoken, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
+import { readSessionDone, saveSessionDone } from '../lib/endstate.js'
+import SpeedControl from '../components/SpeedControl.jsx'
 import {
   answerOnReveal,
   hintFrom,
@@ -158,6 +160,13 @@ export default function Session() {
         setTyping(typingDefault)
         setAnswer(null)
         setBanner('')
+        // Done today in this tab (then the story, and back): the end of the day's session as it was.
+        const done = all.length === 0 ? readSessionDone() : null
+        if (done) {
+          setWeek(done)
+          setPhase('done')
+          return
+        }
         setPhase(all.length > 0 ? 'cards' : 'end')
       })
       .catch((error) => {
@@ -222,7 +231,7 @@ export default function Session() {
   const reveal = useCallback((sound = 'flip') => {
     const slug = cards[index]?.item?.slug
     if (!(autoListen && slug)) sfx(sound)
-    if (autoListen && slug) play(wordUrl(slug))
+    if (autoListen && slug) playSpoken(wordUrl(slug))
     pendingCheck.current = null
     setChecking(false)
     setRevealed(true)
@@ -375,6 +384,7 @@ export default function Session() {
       const result = await completeSession()
       setBanner('')
       announceUnlocked(result?.unlocked)
+      saveSessionDone(result)
       if (thenGo) {
         go(thenGo)
         return
@@ -553,6 +563,7 @@ export default function Session() {
             <span className="session__switch" aria-hidden="true" />
             {t('session.autoListen')}
           </button>
+          <SpeedControl tone="indigo" className="session__speed" />
         </>
       )}
 

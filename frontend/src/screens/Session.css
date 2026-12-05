@@ -250,3 +250,8 @@
   line-height: 1.45;
   color: var(--on-indigo-muted);
 }
+
+/* The voice's speed, under "Écoute automatique": the same choice as in the stories */
+.session__speed {
+  align-self: flex-start;
+}

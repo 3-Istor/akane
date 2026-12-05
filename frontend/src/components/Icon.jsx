@@ -12,6 +12,38 @@ const PATHS = {
       <path d="M15 5.5v13" />
     </>
   ),
+  stop: <rect x="6.5" y="6.5" width="11" height="11" rx="1.5" />,
+  restart: (
+    <>
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" />
+      <path d="M4.5 4.5v4h4" />
+    </>
+  ),
+  more: (
+    <>
+      <path d="M6 12h.01" />
+      <path d="M12 12h.01" />
+      <path d="M18 12h.01" />
+    </>
+  ),
+  'play-from': (
+    <>
+      <path d="M4 6.5v11l7-5.5z" />
+      <path d="M14 8h6" />
+      <path d="M14 12h6" />
+      <path d="M14 16h6" />
+    </>
+  ),
+  translate: (
+    <>
+      <path d="M3.5 6h9" />
+      <path d="M8 4v2" />
+      <path d="M5.5 6c.6 3 2.6 5.3 5.5 6.5" />
+      <path d="M10.5 6c-.6 3-2.6 5.3-5.5 6.5" />
+      <path d="M12.5 20l3.75-8 3.75 8" />
+      <path d="M13.9 17h4.7" />
+    </>
+  ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   'chevron-left': <path d="M15 5l-7 7 7 7" />,
   'chevron-right': <path d="M9 5l7 7-7 7" />,

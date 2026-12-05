@@ -12,14 +12,29 @@ import SoundToggle from '../components/SoundToggle.jsx'
 import { FadeHint, MysteryBand, MysteryNote, MysteryRecap, PretestCard, QuizCard, QuizResult } from '../components/story/Lire.jsx'
 import { useAudioState } from '../components/SpeakerButton.jsx'
 import ListenWord, { useWordIndex } from '../components/ListenWord.jsx'
-import { pause, play, resume, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
+import { loadSlowIndex, pause, playSpoken, resume, sentenceSegments, sentenceUrl, stop, storySentences } from '../lib/audio.js'
+import SpeedControl from '../components/SpeedControl.jsx'
+import { readStoryEnd, saveStoryEnd } from '../lib/endstate.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import { useWritingFlag } from '../components/writing/MissedKanji.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
-import { firstLookup, glossTab, lookedUpWords, lookupBody, sentencePlayButtons, glossSentence, wordClick } from '../lib/reader.js'
+import {
+  firstLookup,
+  glossSentence,
+  glossTab,
+  hasKanji,
+  lineOfAudio,
+  lookedUpWords,
+  lookupBody,
+  pickedWords,
+  readerLines,
+  sentencePlayButtons,
+  toggleChoice,
+  wordClick,
+} from '../lib/reader.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import { StorySceneLink } from './Scenes.jsx'
@@ -131,27 +146,79 @@ function Gloss({ gloss, popRef, onKanji, onClose }) {
   )
 }
 
-function LookedUpWords({ words, unchecked, onToggle }) {
+// The words looked up, each with two choices: a new word (its meaning card), or a word known by ear whose kanji are
+// new (its reading card only; a word without kanji has only the first). Nothing chosen: the word is not added.
+export function LookedUpWords({ words, choices, onChoose }) {
   const t = useT()
   if (words.length === 0) return <p className="story__none">{t('story.noWords')}</p>
   return (
     <fieldset className="story__words">
       <legend className="story__words-title">{t('story.lookedUp')}</legend>
-      {words.map((word) => (
-        <label key={word.slug} className="story__word">
-          <input type="checkbox" checked={!unchecked.has(word.slug)} onChange={() => onToggle(word.slug)} />
-          <span className="story__word-text">
-            <span className="story__word-jp" lang="ja">
-              {word.jp}
-              {word.reading && word.reading !== word.jp && (
-                <span className="story__word-reading"> {word.reading}</span>
+      <p className="story__words-help">{t('story.lookedUpHelp')}</p>
+      {words.map((word) => {
+        const choice = choices.get(word.slug)
+        const id = `story-word-${word.slug}`
+        return (
+          <div key={word.slug} className="story__word" role="group" aria-labelledby={id}>
+            <span className="story__word-text" id={id}>
+              <span className="story__word-jp" lang="ja">
+                {word.jp}
+                {word.reading && word.reading !== word.jp && (
+                  <span className="story__word-reading"> {word.reading}</span>
+                )}
+              </span>
+              {word.gloss && <span className="story__word-gloss">{word.gloss}</span>}
+            </span>
+            <span className="story__choices">
+              {['new', 'kanji'].map((kind) =>
+                kind === 'kanji' && !hasKanji(word.jp) ? null : (
+                  <button
+                    key={kind}
+                    type="button"
+                    className={`story__choice${choice === kind ? ' story__choice--on' : ''}`}
+                    aria-pressed={choice === kind}
+                    onClick={() => onChoose(word.slug, kind)}
+                  >
+                    <span className="story__choice-box" aria-hidden="true">
+                      {choice === kind && <Icon name="check" size={14} strokeWidth={3} />}
+                    </span>
+                    {t(kind === 'new' ? 'story.choiceNew' : 'story.choiceKanji')}
+                  </button>
+                ),
               )}
             </span>
-            {word.gloss && <span className="story__word-gloss">{word.gloss}</span>}
-          </span>
-        </label>
-      ))}
+          </div>
+        )
+      })}
     </fieldset>
+  )
+}
+
+// At the end, what was chosen: each word with its kind.
+export function PickedWords({ picks }) {
+  const t = useT()
+  if (!picks?.length) return null
+  return (
+    <div className="story__picked">
+      <p className="story__picked-title">{t('story.picked')}</p>
+      <ul>
+        {picks.map((p) => (
+          <li key={p.slug}>
+            <span lang="ja" className="story__picked-jp">
+              {p.jp}
+            </span>
+            {p.reading && p.reading !== p.jp && (
+              <span lang="ja" className="story__picked-reading">
+                {p.reading}
+              </span>
+            )}
+            <span className={`story__picked-kind story__picked-kind--${p.kind}`}>
+              {t(p.kind === 'kanji' ? 'story.pickedKanji' : 'story.pickedNew')}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -171,55 +238,100 @@ function followSentence(text) {
   window.scrollBy({ top: top - height * 0.35, behavior: reducedMotion() ? 'auto' : 'smooth' })
 }
 
-// "Listen to the story": plays the sentences in order; while listening, a bar stays at the top.
-function ListenBar({ listening, paused, current, total, onStart, onPause, onResume, onStop }) {
+// The story's player: play or pause, stop, start again, side by side, and the voice's speed next to them.
+// While the story is heard, it stays at the top of the screen.
+export function Player({ listening, paused, current, total, onStart, onPause, onResume, onStop, onRestart }) {
   const t = useT()
-  if (!listening) {
-    return (
-      <button type="button" className="story__listen" onClick={onStart}>
-        <Icon name="speaker" size={22} />
-        {t('story.listen')}
-      </button>
-    )
-  }
+  const playing = listening && !paused
+  const mainLabel = playing ? 'story.pauseLabel' : listening ? 'story.resumeLabel' : 'story.listen'
   return (
-    <div className="story__listenbar" role="group" aria-label={t('story.listenGroup')}>
-      <button
-        type="button"
-        className="story__listen story__listen--on"
-        onClick={paused ? onResume : onPause}
-        aria-label={t(paused ? 'story.resumeLabel' : 'story.pauseLabel')}
-      >
-        <Icon name={paused ? 'play' : 'pause'} size={22} />
-        {t(paused ? 'story.resume' : 'story.pause')}
-      </button>
-      <span className="story__listen-count" aria-live="polite">
-        {t('story.sentence', { n: current + 1, total })}
-      </span>
-      <button type="button" className="story__listen-stop" onClick={onStop}>
-        {t('story.stop')}
-      </button>
+    <div className={`story__player${listening ? ' story__player--on' : ''}`} role="group" aria-label={t('story.listenGroup')}>
+      <div className="story__transport">
+        <button
+          type="button"
+          className="story__ctl story__ctl--main"
+          aria-label={t(mainLabel)}
+          title={t(mainLabel)}
+          onClick={playing ? onPause : listening ? onResume : onStart}
+        >
+          <Icon name={playing ? 'pause' : 'play'} size={22} strokeWidth={playing ? 2.8 : 2.2} className={playing ? '' : 'story__ctl-fill'} />
+        </button>
+        <button
+          type="button"
+          className="story__ctl"
+          aria-label={t('story.stopLabel')}
+          title={t('story.stopLabel')}
+          onClick={onStop}
+          disabled={!listening}
+        >
+          <Icon name="stop" size={18} className="story__ctl-fill" />
+        </button>
+        <button type="button" className="story__ctl" aria-label={t('story.restartLabel')} title={t('story.restartLabel')} onClick={onRestart}>
+          <Icon name="restart" size={20} />
+        </button>
+        <SpeedControl className="story__speed" />
+      </div>
+      <p className="story__listen-count" aria-live="polite">
+        {listening ? t('story.sentence', { n: current + 1, total }) : t('story.listen')}
+      </p>
     </div>
   )
 }
 
-// The small play button at the end of each sentence: hears just that sentence (or, while the whole
-// story is heard, goes on from there). Words keep their own tap for the gloss.
-function SentencePlay({ n, on, onPlay }) {
+// The small control at the end of each sentence: opens the sentence's actions under it. Words keep their own tap for
+// the gloss. Lit while the sentence is heard.
+export function LineControl({ n, on, open, onToggle }) {
   const t = useT()
   return (
     <button
       type="button"
-      className={`story__say${on ? ' story__say--on' : ''}`}
+      className={`story__say${on ? ' story__say--on' : ''}${open ? ' story__say--open' : ''}`}
       lang={getLanguage()}
-      aria-label={t('story.playSentence', { n: n + 1 })}
+      data-line-control={n}
+      aria-label={t('story.lineActions', { n: n + 1 })}
+      aria-expanded={open}
+      aria-controls={open ? `story-line-${n}` : undefined}
       onClick={(event) => {
         event.stopPropagation()
-        onPlay(n)
+        onToggle(n)
       }}
     >
-      <Icon name="play" size={13} strokeWidth={0} className="story__say-icon" />
+      <Icon name="more" size={16} strokeWidth={3.6} />
     </button>
+  )
+}
+
+// The sentence's actions, in a compact row under it: hear only this sentence, play the story on from here, show its
+// translation. Closed by a tap anywhere else or Escape.
+export function LineActions({ n, audio, tr, translated, onListen, onFromHere, onTranslate }) {
+  const t = useT()
+  return (
+    <span className="story__actions" id={`story-line-${n}`} role="group" aria-label={t('story.lineGroup', { n: n + 1 })} lang={getLanguage()}>
+      {audio && (
+        <button type="button" className="story__action" aria-label={t('story.playSentence', { n: n + 1 })} onClick={onListen}>
+          <Icon name="play" size={16} className="story__ctl-fill" />
+          <span>{t('story.actionListen')}</span>
+        </button>
+      )}
+      {audio && (
+        <button type="button" className="story__action" aria-label={t('story.fromHereLabel', { n: n + 1 })} onClick={onFromHere}>
+          <Icon name="play-from" size={16} />
+          <span>{t('story.actionFromHere')}</span>
+        </button>
+      )}
+      {tr && (
+        <button
+          type="button"
+          className={`story__action${translated ? ' story__action--on' : ''}`}
+          aria-pressed={translated}
+          aria-label={t(translated ? 'story.hideTrLabel' : 'story.translateLabel', { n: n + 1 })}
+          onClick={onTranslate}
+        >
+          <Icon name="translate" size={16} />
+          <span>{t(translated ? 'story.actionHideTr' : 'story.actionTranslate')}</span>
+        </button>
+      )}
+    </span>
   )
 }
 
@@ -250,15 +362,19 @@ export default function Story({ slug }) {
   const [hoverIndex, setHoverIndex] = useState(-1)
   const [focusIndex, setFocusIndex] = useState(-1)
   const [looked, setLooked] = useState(() => new Set()) // segment indexes looked up (reading or meaning)
-  const [unchecked, setUnchecked] = useState(() => new Set()) // slugs not to add at the end
+  const [choices, setChoices] = useState(() => new Map()) // slug -> 'new' | 'kanji': the words to add at the end
   const [showTranslation, setShowTranslation] = useState(false)
   const [busy, setBusy] = useState(false)
   const [added, setAdded] = useState(0)
+  const [addedKanji, setAddedKanji] = useState(0) // of `added`, the words known by ear (reading card only)
+  const [picks, setPicks] = useState([]) // what was chosen at the end, shown on the end screen
   const [finishError, setFinishError] = useState('')
   const [sentences, setSentences] = useState(null) // [[segStart, segEnd, "NN"]] or null: no audio
   const [listening, setListening] = useState(false)
   const [sentence, setSentence] = useState(-1) // sentence being heard
-  const [solo, setSolo] = useState(-1) // one sentence heard from its own play button, outside "listen"
+  const [solo, setSolo] = useState(-1) // one sentence heard alone from its actions, outside "listen"
+  const [openLine, setOpenLine] = useState(-1) // sentence whose actions are open under it
+  const [shownTr, setShownTr] = useState(() => new Set()) // sentences whose translation is shown under them
   const audio = useAudioState()
   const [mysteryFound, setMysteryFound] = useState(false)
   const [quizChoices, setQuizChoices] = useState(null) // the quiz's answers, once done
@@ -276,6 +392,7 @@ export default function Story({ slug }) {
   useEffect(() => {
     let ignore = false
     setSentences(null)
+    loadSlowIndex() // the slow variant of the sentences, for x0.75
     storySentences(slug)
       .then((list) => {
         if (!ignore) setSentences(list)
@@ -303,7 +420,7 @@ export default function Story({ slug }) {
         return
       }
       setSentence(i)
-      play(sentenceUrl(slug, sentences[i][2]), {
+      playSpoken(sentenceUrl(slug, sentences[i][2]), {
         onEnd: () => {
           failures.current = 0
           playSentence(i + 1)
@@ -320,32 +437,68 @@ export default function Story({ slug }) {
     [sentences, slug, stopListening],
   )
 
-  const startListening = () => {
+  const quiet = () => {
     setGloss(null)
     setTapReading(-1)
     setHoverIndex(-1)
-    setSolo(-1)
     failures.current = 0
-    setListening(true)
-    playSentence(sentence >= 0 ? sentence : solo >= 0 ? solo : 0)
   }
 
-  // A sentence's own play button: while the story is heard, the reading goes on from there;
-  // otherwise only that sentence is heard, lit as it plays.
-  const playOne = (i) => {
+  const startListening = () => {
+    quiet()
+    const from = sentence >= 0 ? sentence : solo >= 0 ? solo : 0
+    setSolo(-1)
+    setListening(true)
+    playSentence(from)
+  }
+
+  // From the first sentence, whether the story was being heard or not.
+  const restart = () => {
+    quiet()
+    setSolo(-1)
+    setListening(true)
+    playSentence(0)
+  }
+
+  // A sentence's actions. Lines are the story's sentences, each with its audio file (or -1) and translation.
+  const lines = useMemo(() => readerLines(story?.sentences, sentences), [story, sentences])
+
+  // "Listen": only this sentence, then the audio stops (the story's reading, if any, ends there).
+  const listenLine = (k) => {
+    const i = lines[k]?.audio ?? -1
     if (!sentences?.[i]) return
     failures.current = 0
     if (listening) {
-      playSentence(i)
-      return
+      setListening(false)
+      setSentence(-1)
     }
     setSolo(i)
-    play(sentenceUrl(slug, sentences[i][2]), {
+    playSpoken(sentenceUrl(slug, sentences[i][2]), {
       onEnd: () => setSolo((current) => (current === i ? -1 : current)),
       onError: () => {
         setSolo((current) => (current === i ? -1 : current))
         setBanner(t('story.audioFails'))
       },
+    })
+  }
+
+  // "Read from here": the whole story, on from this sentence.
+  const fromLine = (k) => {
+    const i = lines[k]?.audio ?? -1
+    if (!sentences?.[i]) return
+    quiet()
+    setSolo(-1)
+    setListening(true)
+    setOpenLine(-1)
+    playSentence(i)
+  }
+
+  const toggleTranslation = (k) => {
+    setShownTr((current) => {
+      const next = new Set(current)
+      if (next.has(k)) next.delete(k)
+      else next.add(k)
+      return next
     })
   }
 
@@ -365,17 +518,31 @@ export default function Story({ slug }) {
     setGloss(null)
     setTapReading(-1)
     setShowTranslation(false)
+    setOpenLine(-1)
+    setShownTr(new Set())
     seenRef.current = new Set()
     setLooked(new Set())
-    setUnchecked(new Set())
+    setChoices(new Map())
     getStory(slug)
       .then((data) => {
         if (ignore) return
         setStory(data)
         setBanner('')
         setMysteryFound(false)
-        setQuizChoices(null)
         setFlash(null)
+        // Finished today in this tab (then the writing screen, and back): its end comes back as it was.
+        const saved = readStoryEnd(slug)
+        if (saved) {
+          setAdded(saved.added)
+          setAddedKanji(saved.addedKanji)
+          setPicks(saved.picks)
+          setChoices(new Map(saved.picks.map((p) => [p.slug, p.kind])))
+          setLooked(new Set(saved.looked))
+          setQuizChoices(saved.quizChoices)
+          setPhase(saved.phase)
+          return
+        }
+        setQuizChoices(null)
         setPhase(data.pretest?.length ? 'pretest' : 'reading')
       })
       .catch((error) => {
@@ -458,16 +625,9 @@ export default function Story({ slug }) {
     focusIndex,
   ])
   const lookedWords = useMemo(() => lookedUpWords(story?.segments, looked, story?.words), [story, looked])
-  const chosen = lookedWords.filter((w) => !unchecked.has(w.slug)).map((w) => w.slug)
+  const chosen = useMemo(() => pickedWords(lookedWords, choices), [lookedWords, choices])
 
-  const toggleWord = (wordSlug) => {
-    setUnchecked((current) => {
-      const next = new Set(current)
-      if (next.has(wordSlug)) next.delete(wordSlug)
-      else next.add(wordSlug)
-      return next
-    })
-  }
+  const chooseWord = (wordSlug, kind) => setChoices((current) => toggleChoice(current, wordSlug, kind))
 
   // Once the popover is in the page, measure it and anchor it next to the word.
   useLayoutEffect(() => {
@@ -527,6 +687,26 @@ export default function Story({ slug }) {
     }
   }, [open, gloss])
 
+  // A sentence's actions close on a tap anywhere else (a word's tap then opens its gloss) or Escape.
+  useEffect(() => {
+    if (openLine < 0) return
+    const onPointerDown = (event) => {
+      if (event.target.closest?.('.story__actions') || event.target.closest?.('[data-line-control]')) return
+      setOpenLine(-1)
+    }
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      textRef.current?.querySelector(`[data-line-control="${openLine}"]`)?.focus({ preventScroll: true })
+      setOpenLine(-1)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [openLine])
+
   useEffect(() => {
     if (phase === 'finished') doneRef.current?.focus()
   }, [phase])
@@ -551,13 +731,31 @@ export default function Story({ slug }) {
     try {
       setFinishError('')
       stopListening()
-      const addWords = chosen.length > 0
-      const result = await finishStory(slug, addWords, addWords ? chosen : undefined)
+      const addWords = chosen.picks.length > 0
+      const result = await finishStory(
+        slug,
+        addWords,
+        addWords ? chosen.wordSlugs : undefined,
+        addWords ? chosen.kanjiSlugs : undefined,
+      )
       announceUnlocked(result?.unlocked)
       setGloss(null)
       setTapReading(-1)
-      setAdded(addWords ? (result?.added ?? 0) : 0)
-      setPhase(story?.quiz?.length ? 'quiz' : 'finished')
+      setOpenLine(-1)
+      const end = {
+        phase: story?.quiz?.length ? 'quiz' : 'finished',
+        added: addWords ? (result?.added ?? 0) : 0,
+        addedKanji: addWords ? (result?.added_kanji ?? 0) : 0,
+        picks: chosen.picks,
+        looked: [...looked],
+        quizChoices: null,
+      }
+      saveStoryEnd(slug, end)
+      setAdded(end.added)
+      setAddedKanji(end.addedKanji)
+      setPicks(end.picks)
+      setQuizChoices(null)
+      setPhase(end.phase)
     } catch (error) {
       // Shown next to the button, which stays there to try again.
       setFinishError(errorMessage(error, t('story.offlineFinish')))
@@ -603,12 +801,55 @@ export default function Story({ slug }) {
     for (const i of rangeSet(flash)) lit.add(i)
     return lit
   }, [mysteryFound, mysteryRange, flash])
-  // After a segment: a sentence's play button, and the mystery's note after its sentence.
-  const playAt = useMemo(() => (phase === 'reading' ? sentencePlayButtons(sentences, story?.segments) : {}), [phase, sentences, story])
+  // After a segment: a sentence's control, its actions and translation when open, and the mystery's note.
+  const active = useMemo(() => lines.map((line) => line.audio >= 0 || Boolean(line.tr)), [lines])
+  const lineAt = useMemo(
+    () =>
+      phase === 'reading'
+        ? sentencePlayButtons(
+            lines.map((line) => [line.start, line.end]),
+            story?.segments,
+          )
+        : {},
+    [phase, lines, story],
+  )
+  const heardLine = lineOfAudio(lines, heard)
   const after = (() => {
     const out = {}
-    for (const [at, n] of Object.entries(playAt)) {
-      out[at] = <SentencePlay key={`say-${n}`} n={n} on={heard === n} onPlay={playOne} />
+    for (const [at, k] of Object.entries(lineAt)) {
+      if (!active[k]) continue
+      const line = lines[k]
+      const nodes = [
+        <LineControl
+          key={`say-${k}`}
+          n={k}
+          on={heardLine === k}
+          open={openLine === k}
+          onToggle={(n) => setOpenLine((current) => (current === n ? -1 : n))}
+        />,
+      ]
+      if (openLine === k) {
+        nodes.push(
+          <LineActions
+            key={`actions-${k}`}
+            n={k}
+            audio={line.audio >= 0 && Boolean(sentences?.[line.audio])}
+            tr={line.tr}
+            translated={shownTr.has(k)}
+            onListen={() => listenLine(k)}
+            onFromHere={() => fromLine(k)}
+            onTranslate={() => toggleTranslation(k)}
+          />,
+        )
+      }
+      if (shownTr.has(k) && line.tr) {
+        nodes.push(
+          <span key={`tr-${k}`} className="story__line-tr" lang={getLanguage()}>
+            {line.tr}
+          </span>,
+        )
+      }
+      out[at] = nodes
     }
     if (mysteryFound && mysteryRange) {
       const note = <MysteryNote key="mystery" mystery={mystery} />
@@ -624,17 +865,24 @@ export default function Story({ slug }) {
     window.scrollTo(0, 0)
   }
 
-  const quizDone = (choices) => {
-    if (choices) {
-      setQuizChoices(choices)
-      postStoryAnswers(slug, 'post', choices.map((choice, i) => ({ ref: String(i), choice }))).catch(() => {})
+  const quizDone = (answers) => {
+    if (answers) {
+      setQuizChoices(answers)
+      postStoryAnswers(slug, 'post', answers.map((choice, i) => ({ ref: String(i), choice }))).catch(() => {})
     }
+    saveStoryEnd(slug, { phase: 'finished', added, addedKanji, picks, looked: [...looked], quizChoices: answers ?? null })
     setPhase('finished')
+  }
+
+  // From the end screen: the story again, the end kept until it is finished again.
+  const reread = () => {
+    setPhase('reading')
+    window.scrollTo(0, 0)
   }
 
   const flashTimer = useRef(null)
   useEffect(() => () => clearTimeout(flashTimer.current), [])
-  const reread = (seg) => {
+  const showSentence = (seg) => {
     const range = sentenceRange(story.segments, seg)
     setFlash(range)
     textRef.current
@@ -728,7 +976,7 @@ export default function Story({ slug }) {
           {mystery && phase === 'reading' && <MysteryBand mystery={mystery} found={mysteryFound} />}
 
           {phase === 'reading' && sentences && (
-            <ListenBar
+            <Player
               listening={listening}
               paused={audio.status === 'paused'}
               current={Math.max(0, sentence)}
@@ -737,6 +985,7 @@ export default function Story({ slug }) {
               onPause={pause}
               onResume={resume}
               onStop={stopListening}
+              onRestart={restart}
             />
           )}
 
@@ -775,6 +1024,7 @@ export default function Story({ slug }) {
           {phase === 'reading' && (
             <>
               <p className="story__hint">{readerHint(fine, furigana, listening)}</p>
+              {active.some(Boolean) && <p className="story__hint">{t('story.hintLines')}</p>}
               <FadeHint fade={story.fade} furigana={furigana} onTurnOn={turnFuriganaOn} />
             </>
           )}
@@ -794,7 +1044,7 @@ export default function Story({ slug }) {
 
           {phase === 'reading' && (
             <section className="story__finish" aria-label={t('story.end')}>
-              <LookedUpWords words={lookedWords} unchecked={unchecked} onToggle={toggleWord} />
+              <LookedUpWords words={lookedWords} choices={choices} onChoose={chooseWord} />
               {finishError && (
                 <div className="story__error" role="alert">
                   <p>{finishError}</p>
@@ -806,7 +1056,7 @@ export default function Story({ slug }) {
                 </div>
               )}
               <Button variant="primary" size="lg" block onClick={finish} disabled={busy}>
-                {t(finishError ? 'common.retry' : chosen.length > 0 ? 'story.addWords' : 'story.finished')}
+                {t(finishError ? 'common.retry' : chosen.picks.length > 0 ? 'story.addWords' : 'story.finished')}
               </Button>
             </section>
           )}
@@ -824,10 +1074,12 @@ export default function Story({ slug }) {
               <h2 id="story-done-title" className="story__done-title" tabIndex={-1} ref={doneRef}>
                 {added > 0 ? t('story.added', { n: added }) : t('story.done')}
               </h2>
+              {addedKanji > 0 && <p className="muted">{t('story.addedKanji', { n: addedKanji })}</p>}
               <p className="muted">
                 {added > 0 ? t('story.threePerDay') : t('story.wellRead', { name: companionForTheme(story.theme).name })}
               </p>
-              <QuizResult quiz={story.quiz} choices={quizChoices} onReread={reread} />
+              <PickedWords picks={picks} />
+              <QuizResult quiz={story.quiz} choices={quizChoices} onReread={showSentence} />
               {mystery && <MysteryRecap mystery={mystery} />}
               {writingOn && (
                 <a href={`#/ecrire/phrase?mode=copy&story=${encodeURIComponent(slug)}`} className="btn btn--paper btn--md btn--block">
@@ -838,6 +1090,9 @@ export default function Story({ slug }) {
               <Button variant="primary" block onClick={() => go('/')}>
                 {t('common.backHome')}
               </Button>
+              <button type="button" className="link-action" onClick={reread}>
+                {t('story.reread')}
+              </button>
               <a href="#/stories" className="link-action">
                 {t('story.more')}
               </a>

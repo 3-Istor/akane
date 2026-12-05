@@ -111,11 +111,13 @@ export const listStories = () => request('GET', '/stories')
 //     quiz: [{kind, q, choices, answer, seg}] | null, mystery: {q, a, seg} | null}
 export const getStory = (slug) => request('GET', `/stories/${encodeURIComponent(slug)}`)
 
-// wordSlugs: only these words are added (those without a card yet); omitted -> every word of the story. -> {added}
-export const finishStory = (slug, addWords, wordSlugs) =>
+// wordSlugs: only these words are added (those without a card yet); omitted -> every word of the story.
+// kanjiSlugs: words known by ear whose kanji are new: only their reading card. -> {added, added_kanji}
+export const finishStory = (slug, addWords, wordSlugs, kanjiSlugs) =>
   request('POST', `/stories/${encodeURIComponent(slug)}/finish`, {
     add_words: addWords,
     ...(wordSlugs ? { word_slugs: wordSlugs } : {}),
+    ...(kanjiSlugs?.length ? { kanji_slugs: kanjiSlugs } : {}),
   })
 
 // phase 'pre' (answers [{ref: word slug, choice}]) or 'post' (ref: question number) -> {results, right, total}
