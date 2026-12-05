@@ -27,7 +27,7 @@ async function send(path, init) {
 // write (any other method) ends the sharing: a GET asked after it gets its own request.
 const getsInFlight = new Map()
 
-async function request(method, path, body, { keepalive = false } = {}) {
+export async function request(method, path, body, { keepalive = false } = {}) {
   // redirect: 'manual' so an expired SSO session (redirect to the login page)
   // surfaces as an opaque redirect instead of a CORS failure that looks offline.
   const init = {
