@@ -39,11 +39,15 @@ the version. Runbook (CMP clicks, test chat, suspend, cost, weekly review):
 generated offline by `tools/voice/` into `frontend/public/audio/` and served by nginx (misread kanji are fixed by
 `tools/voice/readings.json`, exact fragments and the kana the engine says instead, never the displayed text; a rerun
 regenerates only the files they change, `akane_voice.py readings` and `build --dry-run` list them,
-`tools/voice/prompt-corrections.md` reruns them on the workstation); the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
+`tools/voice/prompt-corrections.md` reruns them on the workstation; files keep their names and nginx caches `/audio/`
+a week, so `make_index.py` also writes `audio/versions.json`, 8 hex of each `.m4a`'s sha256 nested by folder, dojo and
+slow included, revalidated at each visit, and `play` in `lib/audio.js` asks for `<url>?v=<hash>`: rerun it after any
+audio is copied in, `lib/audio.versions.test.js` checks it against the files); the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
 the session button, above every card that loads later, so it never jumps away under the thumb; once drawn the slip
-replaces the card, scrolled into view), and companions met through the stories. Each learner has a profile (avatar among 12 characters,
+replaces the card, scrolled into view and focused; on a later visit of the day it is folded into one line under the
+button, "中吉 · Belle chance · …", that opens it again, and "Replier" folds it back), and companions met through the stories. Each learner has a profile (avatar among 12 characters,
 bandana colour, accessory, background) and 26 achievements with hanko seals that unlock cosmetics;
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 The fourth tab, Village (`#/village`, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`), replaced
@@ -77,7 +81,10 @@ empty by default: nobody) may call; the Labo shows them a dashboard (each learne
 account name cut at the "@": never an e-mail address).
 
 Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
-short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`) over an original item bank in
+short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the
+standard error is under 0.40 or the report is settled, the range and status words unchanged by 1 to 3 more answers all
+right or all wrong, which ends most tests at 25 or 26; one answer per item and test, unique index of migration `0025`
+chained on `0024`, a second tap answered with the test as it stands and ignored by the buttons) over an original item bank in
 `backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
 sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
 and `jlpt_responses` and a retest is suggested after two weeks. Drills by section explain each answer; a missed word of
@@ -88,7 +95,7 @@ drilled only, never in the test nor its range (12 items, N5 and N4, no seeded di
 and the script with the explanation once answered. `GET /api/jlpt/drill?section=listening&audio=<ids>` serves only
 the ids of `audio/jlpt/index.json` (written by `make_index.py`: file there and said with the reading `readings.json`
 asks for), never the script before `POST /api/jlpt/drill/answer`, which returns it; answers stored as section `listen`
-(column of 8). An empty index keeps listening "soon". Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
+(column of 8), counted as `listening` in the night digest's `jlpt.drills`. An empty index keeps listening "soon". Design: `docs/superpowers/specs/2026-12-02-jlpt-design.md`.
 
 The ear dojo (`#/dojo`, `frontend/src/screens/Dojo.jsx`, logic in `frontend/src/lib/dojo.js`; switch `ear_dojo`, on by default)
 trains listening on minimal pairs (`backend/content/dojo/pairs.json`: 74 pairs and sets over 8 contrasts, read at runtime and
@@ -195,8 +202,11 @@ At the end, each looked-up word has two choices, none taken by default: "Mot nou
 reading card, spread three a day with the others, and a row in `ear_words` (migration `0024`, chained on `0023`); such a
 word never comes as a daily new word, Mon bilan tags it `sound_not_kanji` (reason `by_ear`) until its reading card is
 solid, and a kanji page shows it as `ear`. The end of a story finished today (phase, words chosen, counts, quiz answers)
-and the end of the day's session (the week) are kept in `sessionStorage` for the Paris day (`lib/endstate.js`): coming
-back shows them again, with "Relire l'histoire".
+and the end of the day's session (the week) are kept in `sessionStorage` for the Paris day (`lib/endstate.js`). A story
+finished today opened from the list (or any plain link) shows its text with a line "Histoire finie aujourd'hui · Voir
+la fin"; its end screen comes back where it was left: while shown, the address carries `?fin=1` (replaced in place), so
+the browser's back from a screen opened at the end, a reload and the writing screen's link back land on it, with
+"Relire l'histoire".
 Parler pour de vrai (`#/scenes`, `#/scenes/<slug>`, from Progress, the end of a linked story and Home when a linked story
 was read in the last 7 days; switch `speaking`, on by default; design `docs/superpowers/specs/2026-12-03-parler-design.md`):
 11 everyday scenes written for Akane (`backend/content/scenes/scenes.json`, validated by `app/content/scenes.py` and the
@@ -283,7 +293,8 @@ in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk. The Google Fonts stylesheet loads as `media="print"` and is switched on by
-`lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+`lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile). GETs of one path made while one is on its
+way share it (`request` in `api.js`, each caller with its own parsed copy): Home's first load asks each endpoint once.
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
