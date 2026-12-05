@@ -102,6 +102,22 @@ def test_a_card_begun_today_comes_back_even_past_the_cap(client, as_user, db):
     assert [c["card_id"] for c in body["due"]] == [cards[0].id]
 
 
+def test_todays_new_words_are_not_part_of_the_cap(client, as_user, db):
+    u = setup_user(client, as_user, db, n_items=40, session_due_cap=30, new_per_day=5)
+    items = db.query(Item).order_by(Item.freq_rank).all()
+    for item in items[:35]:
+        due_card(db, u, item, stability=5.0, last_days=6)
+    db.commit()
+
+    # Home creates today's 5 new words first; the Session screen then gets them back among the due cards.
+    assert client.get("/api/home").json()["session"]["fresh"] == 5
+    body = client.post("/api/session/start").json()
+
+    assert body["new"] == []
+    assert sum(1 for c in body["due"] if c["is_new"]) == 5
+    assert sum(1 for c in body["due"] if not c["is_new"]) == 30
+
+
 def test_no_limit_serves_every_due_card(client, as_user, db):
     u = setup_user(client, as_user, db, n_items=70, session_due_cap=0)
     for item in db.query(Item).all():
@@ -233,6 +249,8 @@ def test_home_gathers_what_home_shows_in_one_answer(client, as_user, db):
     assert body["session"] == {"reviews": 1, "readings": 0, "fresh": 2, "story": None, "completed_today": False}
     start = client.post("/api/session/start").json()
     assert len(start["due"]) == 3 and start["new"] == []  # the two new words were introduced by Home, now due
+    # A reload, a second tab: the same counts, the new words still counted as new words, nothing created twice.
+    assert client.get("/api/home").json()["session"] == body["session"]
     assert db.query(Card).filter_by(user_id=u.id).count() == 3
     # Before the session is done: no vigil, no "Et maintenant ?"; nobody chose a night plan.
     assert body["vigil"] is None and body["next"] is None and body["night"] is None

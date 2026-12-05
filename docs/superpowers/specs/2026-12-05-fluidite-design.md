@@ -88,7 +88,9 @@ du contenu, de l'interface et des libellés du serveur (1 367 kanji, kana, latin
 séance », `GET/PATCH /api/me`). `POST /api/session/start` trie les cartes dues par rétention estimée la plus basse
 puis le plus en retard, met devant le plan de nuit, la veillée et les mots cherchés comme avant, et ne sert que ce
 qui reste du plafond du jour : les cartes déjà revues aujourd'hui (hors nouvelles du jour) comptent, une carte
-commencée aujourd'hui (une étape de réapprentissage) revient toujours. Les autres restent dues : FSRS n'est pas
+commencée aujourd'hui (une étape de réapprentissage) revient toujours. Les nouvelles cartes du jour, créées par
+l'Accueil puis rendues parmi les dues, ne comptent pas dans le plafond (le quota de mots nouveaux est leur limite) ;
+l'Accueil les compte comme mots nouveaux (`is_new`), au premier appel comme aux suivants. Les autres restent dues : FSRS n'est pas
 touché, elles ne sont simplement pas servies aujourd'hui.
 
 ## Un seul chiffre de mots retenus

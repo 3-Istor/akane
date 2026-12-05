@@ -10,7 +10,7 @@ solid yet. The day's session is capped at `users.session_due_cap` due cards (mig
 60 by default, 30, 60, 100 or 0 for no limit; profile "Ma séance", `GET/PATCH /api/me`): `POST /api/session/start`
 serves the night plan's focus, the vigil and the pressing words first as before, then the lowest estimated recall
 and the most overdue, up to what is left of the day's cap (cards reviewed today count, a card begun today always
-comes back); the others stay due for the next days, FSRS untouched. The UI is in French or English, per learner
+comes back, today's new words are outside the cap: the quota of new words is their limit); the others stay due for the next days, FSRS untouched. The UI is in French or English, per learner
 (profile setting, else the device's language): interface strings live in `frontend/src/i18n/` (`fr.js` and `en.js`,
 same keys, `t(key, vars)`), and the API answers in the language of the request (`users.language`, else
 `Accept-Language`, else French), with French fields as fallback. API fields keep their `_fr` names whatever the

@@ -39,10 +39,12 @@ def _session(db: Session, user: User, now: datetime, lang: str) -> dict:
     new cards are created once, whichever asks first."""
     out = sessions.start_session(db, user, now, lang)
     cards = out.due + out.new
+    # Counted by `is_new`, not by list: once created, today's new cards come back among the due ones (a reload,
+    # a second tab, the Session screen), and they are still new words, not reviews.
     return {
-        "reviews": sum(1 for c in out.due if c.kind != "reading"),
+        "reviews": sum(1 for c in cards if c.kind != "reading" and not c.is_new),
         "readings": sum(1 for c in cards if c.kind == "reading"),
-        "fresh": sum(1 for c in out.new if c.kind != "reading"),
+        "fresh": sum(1 for c in cards if c.kind != "reading" and c.is_new),
         "story": out.story,
         "completed_today": out.completed_today,
     }

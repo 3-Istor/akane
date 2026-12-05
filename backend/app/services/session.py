@@ -226,15 +226,27 @@ def _served_today(db: Session, user: User, now: datetime) -> set[int]:
     }
 
 
-def cap_due(cards: list[CardOut], cap: int | None, served: set[int]) -> list[CardOut]:
-    """Keep the cards already begun today (a relearning step comes back), then the first ones in order up to what
-    is left of the day's cap. The order already puts the night plan's focus, the vigil and pressing words first."""
+def _introduced_today_ids(db: Session, user: User, now: datetime) -> set[int]:
+    """Today's new cards (Paris day): once created (by Home or a first start) they come back as due cards, and
+    they are the day's new words, never part of the cap on due cards."""
+    since = now - timedelta(days=2)  # slack; exact on Paris dates below
+    today = days.today(now)
+    rows = db.execute(
+        select(Card.id, Card.introduced_at).where(Card.user_id == user.id, Card.introduced_at >= since)
+    ).all()
+    return {cid for cid, intro in rows if days.today(srs.as_utc(intro)) == today}
+
+
+def cap_due(cards: list[CardOut], cap: int | None, served: set[int], fresh: set[int] = frozenset()) -> list[CardOut]:
+    """Keep the cards already begun today (a relearning step comes back) and today's new cards (the quota of new
+    words is their limit), then the first ones in order up to what is left of the day's cap. The order already puts
+    the night plan's focus, the vigil and pressing words first."""
     if cap is None:
         return cards
     budget = max(0, cap - len(served))
     out = []
     for c in cards:
-        if c.card_id in served:
+        if c.card_id in served or c.card_id in fresh:
             out.append(c)
         elif budget > 0:
             out.append(c)
@@ -248,7 +260,9 @@ def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list
     due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
     ordered = night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
     cap = due_cap(user)
-    return cap_due(ordered, cap, _served_today(db, user, now) if cap is not None else set())
+    if cap is None:
+        return ordered
+    return cap_due(ordered, cap, _served_today(db, user, now), _introduced_today_ids(db, user, now))
 
 
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
