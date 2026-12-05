@@ -34,6 +34,7 @@ const ROUTES = [
   { name: 'bilan', pattern: /^\/bilan$/ },
   { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
+  { name: 'monde', pattern: /^\/monde$/ },
 ]
 
 // Every route's name, for tests (App.jsx maps each one but home to a screen in its own chunk).

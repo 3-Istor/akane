@@ -75,7 +75,7 @@
     {"id": "panneau", "art": "panneau", "x": 9, "y": 28, "solid": true, "name_jp": "むら", "name_fr": "Le chemin du village", "name_en": "The way to the village"}
   ],
   "npcs": [
-    {"npc": "kon", "x": 8, "y": 8, "facing": "s", "quest": "prologue"}
+    {"npc": "kon", "x": 8, "y": 7, "facing": "s", "quest": "prologue"}
   ],
   "places": [
     {"id": "pont", "x": 7, "y": 20, "name_jp": "はし", "name_fr": "Le pont", "name_en": "The bridge"},

@@ -52,7 +52,7 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
         load_scenes(content_dir / "scenes" / "scenes.json", {w.slug for w in words}, {s.slug for s in stories})
     # Le monde (zones, inhabitants, quests) stays in its files too; a broken one stops the release here.
     if (content_dir / "monde").exists():
-        load_monde(content_dir / "monde")
+        load_monde(content_dir / "monde", {w.slug for w in words})
     packs = load_packs(content_dir / "packs", {w.slug for w in words}, {w.freq_rank for w in words})
     # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
     if (content_dir / "twins.json").exists():

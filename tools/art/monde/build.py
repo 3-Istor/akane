@@ -328,6 +328,10 @@ def momiji(season):
             while stack:
                 x, y, a, l, w = stack.pop()
                 x2, y2 = x + l * math.cos(math.radians(a)), y + l * math.sin(math.radians(a))
+                # Shortened until the twig and its stroke stay inside the drawing (no branch cut at the edge).
+                while l > 8 and not (w + 8 < x2 < W - w - 8 and w + 8 < y2):
+                    l *= .85
+                    x2, y2 = x + l * math.cos(math.radians(a)), y + l * math.sin(math.radians(a))
                 twigs.append((x, y, x2, y2, w))
                 if l > 34:
                     stack.append((x2, y2, a - rnd.uniform(18, 34), l * .62, w * .62))

@@ -7,29 +7,29 @@
   "zone": "sanctuaire",
   "steps": [
     {"id": "bonjour", "type": "talk", "npc": "kon", "lines": [
-      {"who": "kon", "seg": [{"t": "コン", "g": "le cri de Kon", "ge": "Kon's call"}, {"t": "！"}, {"t": " "}, {"t": "はじめまして", "g": "enchanté (à la première rencontre)", "ge": "nice to meet you (at a first meeting)"}, {"t": "！"}], "fr": "Kon ! Enchanté !", "en": "Kon! Nice to meet you!"},
-      {"who": "kon", "seg": [{"t": "ぼく", "g": "moi (un garçon qui parle)", "ge": "I, me (a boy speaking)"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "コン", "g": "Kon", "ge": "Kon"}, {"t": "。"}], "fr": "Moi, c'est Kon.", "en": "I'm Kon."}
+      {"who": "kon", "seg": [{"t": "コン", "g": "le cri de Kon", "ge": "Kon's call"}, {"t": "！"}, {"t": " "}, {"t": "はじめまして", "s": "hajimemashite", "g": "enchanté (à la première rencontre)", "ge": "nice to meet you (at a first meeting)"}, {"t": "！"}], "fr": "Kon ! Enchanté !", "en": "Kon! Nice to meet you!"},
+      {"who": "kon", "seg": [{"t": "ぼく", "s": "boku", "g": "moi (un garçon qui parle)", "ge": "I, me (a boy speaking)"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": " "}, {"t": "コン", "g": "Kon", "ge": "Kon"}, {"t": "。"}], "fr": "Moi, c'est Kon.", "en": "I'm Kon."}
     ]},
     {"id": "nom", "type": "choose", "npc": "kon",
      "prompt": [{"who": "kon", "seg": [{"t": "きみ", "g": "toi (familier)", "ge": "you (casual)"}, {"t": "は", "g": "particule du thème", "ge": "topic particle"}, {"t": "？"}], "fr": "Et toi ?", "en": "And you?"}],
      "options": [
        {"id": "hajimemashite", "ok": true,
-        "seg": [{"t": "はじめまして", "g": "enchanté (à la première rencontre)", "ge": "nice to meet you (at a first meeting)"}, {"t": "。"}, {"t": "{name}"}, {"t": " "}, {"t": "です", "g": "c'est, je suis (poli)", "ge": "am, is (polite)"}, {"t": "。"}],
+        "seg": [{"t": "はじめまして", "s": "hajimemashite", "g": "enchanté (à la première rencontre)", "ge": "nice to meet you (at a first meeting)"}, {"t": "。"}, {"t": "{name}"}, {"t": " "}, {"t": "です", "g": "c'est, je suis (poli)", "ge": "am, is (polite)"}, {"t": "。"}],
         "fr": "Enchanté·e. Je suis {name}.", "en": "Nice to meet you. I'm {name}.",
         "reply": [{"who": "kon", "seg": [{"t": "よろしく", "g": "ravi de te connaître, je compte sur toi", "ge": "nice to know you, I count on you"}, {"t": "！"}], "fr": "Ravi de te connaître !", "en": "Nice to know you!"}]},
        {"id": "itadakimasu", "ok": false,
-        "seg": [{"t": "いただきます", "g": "merci pour ce repas (avant de manger)", "ge": "thank you for the food (before eating)"}, {"t": "。"}],
+        "seg": [{"t": "いただきます", "s": "itadakimasu", "g": "merci pour ce repas (avant de manger)", "ge": "thank you for the food (before eating)"}, {"t": "。"}],
         "fr": "Merci pour ce repas.", "en": "Thank you for the food.",
-        "reply": [{"who": "kon", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "ごはん", "g": "repas, riz", "ge": "meal, rice"}, {"t": "？"}], "fr": "Hein ? À table ?", "en": "Huh? Dinner time?"}]},
+        "reply": [{"who": "kon", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "ごはん", "s": "gohan", "g": "repas, riz", "ge": "meal, rice"}, {"t": "？"}], "fr": "Hein ? À table ?", "en": "Huh? Dinner time?"}]},
        {"id": "oyasuminasai", "ok": false,
-        "seg": [{"t": "おやすみなさい", "g": "bonne nuit (avant de dormir)", "ge": "good night (before sleeping)"}, {"t": "。"}],
+        "seg": [{"t": "おやすみなさい", "s": "oyasuminasai", "g": "bonne nuit (avant de dormir)", "ge": "good night (before sleeping)"}, {"t": "。"}],
         "fr": "Bonne nuit.", "en": "Good night.",
-        "reply": [{"who": "kon", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "もう", "g": "déjà", "ge": "already"}, {"t": " "}, {"t": "ねる", "g": "dormir, se coucher", "ge": "to sleep, to go to bed"}, {"t": "の", "g": "question douce", "ge": "soft question"}, {"t": "？"}], "fr": "Hein ? Tu vas déjà dormir ?", "en": "Huh? Off to bed already?"}]}
+        "reply": [{"who": "kon", "seg": [{"t": "あれ", "g": "hein ? (surprise)", "ge": "huh? (surprise)"}, {"t": "？"}, {"t": " "}, {"t": "もう", "s": "mou", "g": "déjà", "ge": "already"}, {"t": " "}, {"t": "ねる", "s": "neru", "g": "dormir, se coucher", "ge": "to sleep, to go to bed"}, {"t": "の", "g": "question douce", "ge": "soft question"}, {"t": "？"}], "fr": "Hein ? Tu vas déjà dormir ?", "en": "Huh? Off to bed already?"}]}
      ]},
     {"id": "suite", "type": "talk", "npc": "kon", "lines": [
       {"who": "kon", "seg": [{"t": "こっち", "g": "par ici", "ge": "this way"}, {"t": "、"}, {"t": "こっち", "g": "par ici", "ge": "this way"}, {"t": "！"}], "fr": "Par ici, par ici !", "en": "This way, this way!"},
       {"who": "kon", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire (mot nouveau)", "ge": "Suzu, the shrine's bell (new word)"}, {"t": "…"}], "fr": "Suzu...", "en": "Suzu..."},
-      {"who": "kon", "seg": [{"t": "また", "g": "de nouveau", "ge": "again"}, {"t": " "}, {"t": "あとで", "g": "plus tard", "ge": "later"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "OK? (soft)"}, {"t": "。"}], "fr": "Je t'expliquerai plus tard.", "en": "I'll tell you later."}
+      {"who": "kon", "seg": [{"t": "また", "s": "mata", "g": "de nouveau", "ge": "again"}, {"t": " "}, {"t": "あとで", "g": "plus tard", "ge": "later"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "OK? (soft)"}, {"t": "。"}], "fr": "Je t'expliquerai plus tard.", "en": "I'll tell you later."}
     ]}
   ]
 }

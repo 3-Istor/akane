@@ -280,7 +280,28 @@ def _model(cls, data, label):
         raise ContentError(f"monde {label}: {_errors_of(e)}") from e
 
 
-def load(directory: Path = MONDE_DIR) -> Monde:
+def _segments(world_lines) -> list:
+    out = []
+    for line in world_lines:
+        out += list(line.seg)
+    return out
+
+
+def _all_segments(npcs: dict, quests: dict) -> list:
+    segs = []
+    for n in npcs.values():
+        segs += _segments(i.line for i in n.idle)
+    for q in quests.values():
+        for s in q.steps:
+            segs += _segments(s.lines or [])
+            segs += _segments(s.prompt or [])
+            for o in s.options or []:
+                segs += list(o.seg)
+                segs += _segments(o.reply)
+    return segs
+
+
+def load(directory: Path = MONDE_DIR, word_slugs: set[str] | None = None) -> Monde:
     directory = Path(directory)
     art = _read(directory / "art.json")
     zones, npcs, quests = {}, {}, {}
@@ -310,6 +331,10 @@ def load(directory: Path = MONDE_DIR) -> Monde:
             seen.add(s.id)
             if s.npc not in npcs:
                 errors.append(f"monde quest [{q.id}/{s.id}]: unknown inhabitant {s.npc!r}")
+    if word_slugs is not None:
+        for seg in _all_segments(npcs, quests):
+            if seg.s and seg.s not in word_slugs:
+                errors.append(f"monde: segment {seg.t!r}: unknown word {seg.s!r}")
     if errors:
         raise ContentError("\n".join(errors))
     import hashlib

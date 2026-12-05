@@ -124,7 +124,7 @@ def test_position_must_be_walkable_and_in_the_zone(client, db):
     put = lambda body: client.put("/api/monde/position", json=body).status_code
     assert put({"zone": "sanctuaire", "x": 0, "y": 0}) == 422  # the wood
     assert put({"zone": "sanctuaire", "x": 3, "y": 19}) == 422  # the stream
-    assert put({"zone": "sanctuaire", "x": 8, "y": 8}) == 422  # Kon sits there
+    assert put({"zone": "sanctuaire", "x": 8, "y": 7}) == 422  # Kon sits there
     assert put({"zone": "sanctuaire", "x": 6, "y": 12}) == 422  # a torii pillar
     assert put({"zone": "sanctuaire", "x": 15, "y": 4}) == 422  # out of the grid's walkable tiles
     assert put({"zone": "sanctuaire", "x": 99, "y": 99}) == 422
@@ -200,7 +200,7 @@ def test_the_repository_world_is_valid():
     world = content.load()
     zone = world.zones["sanctuaire"]
     assert (zone.width, zone.height) == (16, 30)
-    assert zone.walkable(7, 28) and not zone.walkable(8, 8)
+    assert zone.walkable(7, 28) and not zone.walkable(8, 7)
 
 
 @pytest.fixture
@@ -256,3 +256,15 @@ def test_every_art_has_its_drawings():
         names = [f"{art}-{s}.svg" for s in content.SEASONS] if meta["seasonal"] else [f"{art}.svg"]
         for name in names:
             assert (public / name).exists(), name
+
+
+def test_segment_words_must_exist(world_copy):
+    from app.content.schema import load_words
+    from app.content.sync import DEFAULT_CONTENT_DIR
+
+    words = {w.slug for w in load_words(DEFAULT_CONTENT_DIR / "words")}
+    assert content.load(world_copy, words).quests["prologue"]
+    path = world_copy / "pnj" / "kon.json"
+    path.write_text(path.read_text(encoding="utf-8").replace('"s": "mata"', '"s": "matta"'), encoding="utf-8")
+    with pytest.raises(ContentError, match="unknown word 'matta'"):
+        content.load(world_copy, words)

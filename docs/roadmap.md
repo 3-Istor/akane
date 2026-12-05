@@ -113,6 +113,14 @@ Prochaines étapes, dans l'ordre de la sélection :
 
 - [ ] Ouverture de l'accès et vie à plusieurs
 
+## Tranche 8 : le monde (`docs/superpowers/specs/2026-12-05-monde.md`)
+
+- [x] PR 1, premiers pas : `#/monde` après la séance (interrupteur `monde`), le sanctuaire en papier découpé (PixiJS), son avatar, Kon et le début du prologue
+- [ ] PR 2, quêtes, objets et mots (pack `monde`)
+- [ ] PR 3, ma maison
+- [ ] PR 4, les voisins (présence)
+- [ ] PR 5, le village entier
+
 ## Hors tranche
 
 - [ ] Mode hors ligne, si l'usage le demande
