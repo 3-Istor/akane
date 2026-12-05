@@ -222,7 +222,7 @@ def test_home_gathers_what_home_shows_in_one_answer(client, as_user, db):
     assert r.status_code == 200
     assert r.headers["cache-control"] == "no-store"
     body = r.json()
-    assert body["v"] == 1 and body["day"] == "2026-12-02"
+    assert body["v"] == 1 and body["day"] == "2026-12-02" and body["user"] == u.id
     assert body["me"] == client.get("/api/me").json()
     assert body["profile"]["character"] and body["profile"]["bandana_hex"].startswith("#")
     stats = client.get("/api/stats").json()

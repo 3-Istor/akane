@@ -24,6 +24,28 @@
       media="print"
       href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
     />
+    <!-- Home's data leaves now, while the app's code is still on its way: src/lib/home.js takes this request over
+         (same query as homeQuery, same language as i18n). Opening another screen sends nothing here. -->
+    <script>
+      (function () {
+        try {
+          if (!/^#?\/?$/.test(location.hash)) return
+          var s = localStorage
+          var lang = s.getItem('akane.language')
+          if (lang !== 'fr' && lang !== 'en') lang = /^fr/i.test(navigator.language || '') ? 'fr' : 'en'
+          var q = '?placement_later=' + (s.getItem('akane.placementLater') === '1') + '&dojo_audio=' + (s.getItem('akane.dojoAudio') === '1')
+          var p = fetch('/api/home' + q, {
+            credentials: 'same-origin',
+            redirect: 'manual',
+            headers: { Accept: 'application/json', 'Accept-Language': lang },
+          })
+          p.catch(function () {})
+          window.__akaneHome = { q: q, lang: lang, at: Date.now(), p: p }
+        } catch (e) {
+          // No storage (private mode): the app sends the request itself.
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

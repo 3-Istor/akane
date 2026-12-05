@@ -59,6 +59,7 @@ def home(db: Session, user: User, now: datetime, lang: str = FR, *, placement_la
     done = bool(session and session["completed_today"])
     return {
         "v": VERSION,
+        "user": user.id,  # the app keeps the last answer on the device per learner
         "day": days.today(now).isoformat(),
         "me": me,
         "profile": _profile(db, user, lang),

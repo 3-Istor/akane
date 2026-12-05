@@ -35,6 +35,7 @@ class HomeSession(BaseModel):
 
 class HomeOut(BaseModel):
     v: int
+    user: int  # the learner's own id: the device keeps one answer per learner
     day: str  # the Paris day the answer is for (YYYY-MM-DD)
     me: MeOut
     profile: HomeProfile
