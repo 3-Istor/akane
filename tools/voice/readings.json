@@ -10,7 +10,7 @@
     {"text": "七月七日は七夕です", "say": "七月七日は、たなばたです", "note": "七夕 lu ナナユウ ; 七夕の話 est juste ; en kana, しちがつなのか était mal coupé"},
     {"text": "小さい紙", "say": "ちいさいかみ", "note": "lu コサイシ…"},
     {"text": "源さん", "say": "げんさん", "note": "le personnage est M. Gen, lu ミナモトサン"},
-    {"text": "みかんを十", "say": "みかんを とお", "note": "dix choses (とお), lu じゅう ; vaut pour 十買いました et 十食べました ; sans espace, を+とお était lu comme un お honorifique"},
+    {"text": "みかんを十", "say": "みかんを とお ", "note": "dix choses (とお), lu じゅう ; vaut pour 十買いました et 十食べました ; les deux espaces comptent : sans eux, とお+食べました était lu ト/オタベマシタ (お honorifique)"},
     {"text": "日本茶", "say": "にほんちゃ", "note": "lu ニッポンチャ"},
     {"text": "これは「初詣」です", "say": "これは、はつもうでです", "note": "初詣 coupé ハツモオデ、デス par les guillemets"},
     {"text": "10ぷん", "say": "10分", "note": "JLPT n5-li-05, lu ジュウプン ; l'item porte sur ce retard ; 10分 donne ジュップン d'un seul tenant"},

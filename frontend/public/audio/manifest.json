@@ -8,7 +8,7 @@
   "pause_scale": null,
   "slow": false,
   "created_at": "2026-12-02T09:59:20+00:00",
-  "updated_at": "2026-12-05T14:45:52+00:00",
+  "updated_at": "2026-12-05T16:43:54+00:00",
   "files": {
     "words/anata": {
       "key": "words/anata",
@@ -5615,8 +5615,8 @@
       "key": "examples/tou",
       "path": "examples/tou.m4a",
       "text": "みかんを十食べました。",
-      "sha256": "3aad9b6280aa342aabfbd2022cbcec5a9a9a5d2172a61a2eb9ccfbe2d133af40",
-      "spoken": "みかんをとお食べました。"
+      "sha256": "aaad0629e08551f1dd9afbb5651a2e02c9b23fab59d564f21c89469c98abd295",
+      "spoken": "みかんを とお 食べました。"
     },
     "examples/ippon": {
       "key": "examples/ippon",
@@ -5682,8 +5682,8 @@
       "key": "examples/juppun",
       "path": "examples/juppun.m4a",
       "text": "駅まで十分です。",
-      "sha256": "f5217b97d192ae406790febe713a9859654840396a084bcfbc701f3d143736e9",
-      "spoken": "えきまでじゅっぷんです。"
+      "sha256": "1c0659ee973cbb8cc6e16439d6a3bead408c8ae43ba2a46272da246e79190ed4",
+      "spoken": "駅まで10分です。"
     },
     "examples/satsu": {
       "key": "examples/satsu",
@@ -5732,8 +5732,8 @@
       "key": "examples/gurai",
       "path": "examples/gurai.m4a",
       "text": "ここから十分ぐらいです。",
-      "sha256": "d8f91392564cb415e34c0dfd1515b8ea04d5a472fb02380e6026c0266c6532f3",
-      "spoken": "ここからじゅっぷんぐらいです。"
+      "sha256": "cacd5bf2ece1e55b2cbdb0fc561a7d02232e6f62deeb5377f42495fbd315be7a",
+      "spoken": "ここから10分ぐらいです。"
     },
     "examples/nen": {
       "key": "examples/nen",
@@ -5793,8 +5793,8 @@
       "key": "examples/basu",
       "path": "examples/basu.m4a",
       "text": "バスは十分後に来ます。",
-      "sha256": "213d594c4d8faf698dc1db490c870b8ee2ed2e8e85faef0f502554c67d237bc6",
-      "spoken": "バスはじゅっぷんごに来ます。"
+      "sha256": "84269c4303de54fc02a14dff5da93354d06a7f2459d72b810c0b57797fd78cd9",
+      "spoken": "バスは10分後に来ます。"
     },
     "examples/chikatetsu": {
       "key": "examples/chikatetsu",
@@ -9181,8 +9181,8 @@
       "key": "stories/liste-de-courses-au-marche/15",
       "path": "stories/liste-de-courses-au-marche/15.m4a",
       "text": "ケンはりんごを三つと、みかんを十買いました。",
-      "sha256": "1ff7b8cf223ee1a02d9a68219f4daa87df7957f131da9b8a56445d876c415dda",
-      "spoken": "ケンはりんごを三つと、みかんをとお買いました。",
+      "sha256": "09e22818d0f63aaadff17d784a2a2fce7609535e8bc1a5e9e3001c59df726dcb",
+      "spoken": "ケンはりんごを三つと、みかんを とお 買いました。",
       "story": "liste-de-courses-au-marche",
       "index": 15,
       "seg_start": 121,
@@ -11783,8 +11783,8 @@
       "key": "stories/les-voeux-de-tanabata/01",
       "path": "stories/les-voeux-de-tanabata/01.m4a",
       "text": "七月七日は七夕です。",
-      "sha256": "2479d00393cd35b3b39d1aed8a3b9f05e15f27d508ba8e99fdc7f419c17be6cb",
-      "spoken": "しちがつなのかは、たなばたです。",
+      "sha256": "31e15c686b7a7500b1a490f8889cff341515616a11294079cd5259b6dbea55ef",
+      "spoken": "七月七日は、たなばたです。",
       "story": "les-voeux-de-tanabata",
       "index": 1,
       "seg_start": 0,
@@ -12822,8 +12822,8 @@
       "key": "jlpt/n5-li-05",
       "path": "jlpt/n5-li-05.m4a",
       "text": "もしもし、たなかです。きょうは でんしゃが おくれて いますから、10ぷんぐらい おそく なります。さきに みせに はいって いて ください。",
-      "sha256": "0d21d51024c6555964fcabbb6b89f06e571318a89efaf088d6d1fe8b3506d3fb",
-      "spoken": "もしもし、たなかです。きょうは でんしゃが おくれて いますから、じゅっぷんぐらい おそく なります。さきに みせに はいって いて ください。",
+      "sha256": "d7dffcf89de7a8c5e5db8a50f5007ea6515d7b1acafd9cfd7fc35628445f7137",
+      "spoken": "もしもし、たなかです。きょうは でんしゃが おくれて いますから、10分ぐらい おそく なります。さきに みせに はいって いて ください。",
       "level": "N5",
       "type": "key_points"
     },
