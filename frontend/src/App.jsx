@@ -34,6 +34,7 @@ const Place = screen(() => import('./screens/Place.jsx'))
 const Placement = screen(() => import('./screens/Placement.jsx'))
 const Practice = screen(() => import('./screens/Practice.jsx'))
 const Profile = screen(() => import('./screens/Profile.jsx'))
+const Quartiers = screen(() => import('./screens/Quartiers.jsx'))
 const Session = screen(() => import('./screens/Session.jsx'))
 const Settings = screen(() => import('./screens/Settings.jsx'))
 const Stories = screen(() => import('./screens/Stories.jsx'))
@@ -86,6 +87,7 @@ export const ROUTE_SCREENS = {
   bilanView: Bilan,
   bilanWord: Bilan,
   monde: Monde,
+  quartiers: Quartiers,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -173,6 +175,7 @@ function Screen({ name, params }) {
   if (name === 'bilanView') return <Bilan key={params.view} view={PATH_VIEW[params.view]} />
   if (name === 'bilanWord') return <Bilan key={params.slug} view="word" slug={params.slug} />
   if (name === 'monde') return <Monde />
+  if (name === 'quartiers') return <Quartiers />
   return <NotFound />
 }
 

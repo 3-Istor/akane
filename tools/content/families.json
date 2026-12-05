@@ -1,0 +1,16 @@
+{
+  "_doc": "Les familles gardées ensemble par tools/content/tiers.py : une famille prend le cercle le plus bas de ses membres, ou `tier` quand il est donné. Voir docs/superpowers/specs/2026-12-05-quartiers.md, section 7.1.",
+  "families": [
+    {"id": "couleurs", "slugs": ["akai", "aoi", "shiroi", "kuroi"]},
+    {"id": "couleurs-secondaires", "slugs": ["kiiroi"], "tier": 2},
+    {"id": "jours", "slugs": ["getsuyoubi", "kayoubi", "suiyoubi", "mokuyoubi", "kinyoubi", "doyoubi", "nichiyoubi"]},
+    {"id": "nombres", "slugs": ["ichi", "ni", "san", "yon", "go", "roku", "nana", "hachi", "kyuu", "juu"]},
+    {"id": "nombres-japonais", "slugs": ["hitotsu", "futatsu", "mittsu", "yottsu", "itsutsu", "muttsu", "nanatsu", "yattsu", "kokonotsu", "tou"]},
+    {"id": "salutations", "slugs": ["ohayougozaimasu", "konnichiwa", "konbanwa", "sayounara", "oyasuminasai"]},
+    {"id": "famille-proche", "slugs": ["chichi", "haha", "otousan", "okaasan", "ani", "ane", "otouto", "imouto"]},
+    {"id": "repas", "slugs": ["asagohan", "hirugohan", "bangohan"]},
+    {"id": "saisons", "slugs": ["haru", "natsu", "aki", "fuyu"]},
+    {"id": "directions", "slugs": ["kita", "minami", "higashi", "nishi"]},
+    {"id": "gauche-droite", "slugs": ["migi", "hidari"]}
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "districts": [
+    {
+      "id": "place", "theme": "01-personnes", "tag": "people-family",
+      "name_jp": "広場", "name_reading": "ひろば", "name_fr": "La place", "name_en": "The square",
+      "resident": "tsuru", "line_jp": "おてがみ です", "line_fr": "Une lettre pour toi.", "line_en": "A letter for you.",
+      "story": "l-anniversaire-de-ken",
+      "curiosities": [
+        {"slug": "chichi", "text_fr": "On dit ちち pour son propre père, et おとうさん pour celui des autres ou pour l'appeler.", "text_en": "You say ちち for your own father, and おとうさん for someone else's, or to call him."},
+        {"slug": "anata", "text_fr": "あなた existe, mais on l'évite : on appelle plutôt les gens par leur nom suivi de さん.", "text_en": "あなた exists, but people avoid it: they use the person's name followed by さん."},
+        {"slug": "sensei", "text_fr": "せんせい ne sert pas qu'aux professeurs : on le dit aussi aux médecins, aux artistes et aux écrivains.", "text_en": "せんせい is not only for teachers: doctors, artists and writers are called せんせい too."},
+        {"slug": "boku", "text_fr": "ぼく est un « je » plutôt masculin et familier ; わたし convient à tout le monde.", "text_en": "ぼく is a rather masculine, casual \"I\"; わたし suits everyone."},
+        {"slug": "kyoudai", "text_fr": "きょうだい veut dire frères et sœurs, même quand ce sont des sœurs : il s'écrit 兄弟, « grand frère, petit frère ».", "text_en": "きょうだい means siblings, even sisters: it is written 兄弟, \"older brother, younger brother\"."},
+        {"slug": "otona", "text_fr": "おとな, adulte : au Japon, on fête l'entrée dans l'âge adulte un lundi de janvier, le せいじんの ひ.", "text_en": "おとな, adult: in Japan, coming of age is celebrated on a Monday in January, せいじんの ひ."}
+      ]
+    },
+    {
+      "id": "marche", "theme": "02-cuisine-boissons", "tag": "food-drink",
+      "name_jp": "市場", "name_reading": "いちば", "name_fr": "Le marché", "name_en": "The market",
+      "resident": "obaachan", "line_jp": "たくさん たべてね", "line_fr": "Mange bien, hein.", "line_en": "Eat plenty, dear.",
+      "story": "liste-de-courses-au-marche",
+      "curiosities": [
+        {"slug": "itadakimasu", "text_fr": "いただきます se dit avant de manger, les mains jointes : on remercie pour ce qu'on reçoit.", "text_en": "いただきます is said before eating, hands together: thanks for what you receive."},
+        {"slug": "gohan", "text_fr": "ごはん veut dire riz cuit, mais aussi repas : あさごはん, c'est « le riz du matin ».", "text_en": "ごはん means cooked rice, and also a meal: あさごはん is \"morning rice\"."},
+        {"slug": "ringo", "text_fr": "Au marché, Obaachan compte les pommes avec 〜こ, mais les poissons avec 〜ひき.", "text_en": "At the market, Obaachan counts apples with 〜こ, but fish with 〜ひき."},
+        {"slug": "wasabi", "text_fr": "La vraie わさび est une racine qu'on râpe ; celle des tubes est souvent du raifort coloré.", "text_en": "Real わさび is a root you grate; the one in tubes is often coloured horseradish."},
+        {"slug": "ocha", "text_fr": "おちゃ : le お de politesse colle si bien au mot qu'on ne dit presque jamais ちゃ tout seul.", "text_en": "おちゃ: the polite お sticks so well that ちゃ alone is hardly ever said."},
+        {"slug": "nattou", "text_fr": "なっとう, du soja fermenté qui file : on l'aime surtout à l'est du Japon, beaucoup moins à l'ouest.", "text_en": "なっとう, stringy fermented soybeans: loved in eastern Japan, much less in the west."}
+      ]
+    },
+    {
+      "id": "clocher", "theme": "03-temps", "tag": "time",
+      "name_jp": "鈴の やぐら", "name_reading": "すずの やぐら", "name_fr": "Le clocher de Suzu", "name_en": "Suzu's bell tower",
+      "resident": "suzu", "line_jp": "ちりん", "line_fr": "Suzu tinte, un peu fêlée.", "line_en": "Suzu rings, a little cracked.",
+      "story": "premiere-visite-au-sanctuaire",
+      "curiosities": [
+        {"slug": "getsuyoubi", "text_fr": "Les jours suivent les astres : 月 la lune, 火 le feu, 水 l'eau, 木 le bois, 金 l'or, 土 la terre, 日 le soleil.", "text_en": "The days follow the sky: 月 moon, 火 fire, 水 water, 木 wood, 金 gold, 土 earth, 日 sun."},
+        {"slug": "tsuitachi", "text_fr": "Le premier du mois se dit ついたち : un vieux mot pour la lune qui se lève, つきたち.", "text_en": "The first of the month is ついたち: an old word for the rising moon, つきたち."},
+        {"slug": "shigatsu", "text_fr": "Avril se dit しがつ, jamais よんがつ ; juillet しちがつ, septembre くがつ.", "text_en": "April is しがつ, never よんがつ; July しちがつ, September くがつ."},
+        {"slug": "kesa", "text_fr": "けさ, ce matin, s'écrit 今朝 : « maintenant » et « matin » ensemble.", "text_en": "けさ, this morning, is written 今朝: \"now\" and \"morning\" together."},
+        {"slug": "hatsuka", "text_fr": "Le 20 du mois a son propre mot, はつか, comme les 20 ans, はたち.", "text_en": "The 20th of the month has its own word, はつか, as being 20 years old has はたち."},
+        {"slug": "jikan", "text_fr": "Depuis que Suzu est fendue, c'est Kon qui annonce l'heure du village, à voix haute et pas toujours juste.", "text_en": "Since Suzu cracked, Kon calls out the village's hours, loudly and not always right."}
+      ]
+    },
+    {
+      "id": "boulier", "theme": "04-nombres-compteurs", "tag": "numbers-counters",
+      "name_jp": "そろばん屋", "name_reading": "そろばんや", "name_fr": "Le boulier", "name_en": "The abacus shop",
+      "resident": "saru", "line_jp": "ひとつ、ふたつ…", "line_fr": "Un, deux…", "line_en": "One, two…",
+      "story": "les-yatai-d-edo",
+      "curiosities": [
+        {"slug": "hon", "text_fr": "〜ほん compte les choses longues : crayons, bouteilles, et même les films. いっぽん, にほん, さんぼん.", "text_en": "〜ほん counts long things: pencils, bottles, even films. いっぽん, にほん, さんぼん."},
+        {"slug": "mai", "text_fr": "〜まい compte les choses plates : papier, timbres, chemises, assiettes.", "text_en": "〜まい counts flat things: paper, stamps, shirts, plates."},
+        {"slug": "yon", "text_fr": "Pour 4, on préfère よん à し : し se prononce comme 死, la mort.", "text_en": "For 4, people prefer よん to し: し sounds like 死, death."},
+        {"slug": "hiki", "text_fr": "〜ひき compte les petits animaux : chats, poissons, insectes. さんびき, trois.", "text_en": "〜ひき counts small animals: cats, fish, insects. さんびき, three."},
+        {"slug": "hitotsu", "text_fr": "ひとつ, ふたつ, みっつ : les nombres japonais anciens comptent les objets jusqu'à とお, dix.", "text_en": "ひとつ, ふたつ, みっつ: the old Japanese numbers count things up to とお, ten."},
+        {"slug": "man", "text_fr": "On compte par dix mille, まん : 100 000 yens se disent じゅうまんえん, « dix dix-mille yens ».", "text_en": "Japanese counts in ten thousands, まん: 100,000 yen is じゅうまんえん, \"ten ten-thousand yen\"."}
+      ]
+    },
+    {
+      "id": "gare", "theme": "05-lieux-voyage", "tag": "places-travel",
+      "name_jp": "駅", "name_reading": "えき", "name_fr": "La gare", "name_en": "The station",
+      "resident": "ken", "line_jp": "いってきます！", "line_fr": "J'y vais, à plus !", "line_en": "I'm off, see you!",
+      "story": "shinkansen-vers-le-fuji",
+      "curiosities": [
+        {"slug": "eki", "text_fr": "Le kanji 駅 contient 馬, le cheval : souvenir des relais où l'on changeait de monture.", "text_en": "The kanji 駅 contains 馬, horse: a memory of the relay posts where riders changed horses."},
+        {"slug": "shinkansen", "text_fr": "Le しんかんせん roule depuis 1964, l'année des Jeux olympiques de Tokyo.", "text_en": "The しんかんせん has run since 1964, the year of the Tokyo Olympics."},
+        {"slug": "hidari", "text_fr": "Au Japon, les voitures roulent à gauche, ひだり, comme au Royaume-Uni.", "text_en": "In Japan, cars drive on the left, ひだり, as in the United Kingdom."},
+        {"slug": "kouban", "text_fr": "Le こうばん est le petit poste de police du quartier : on y demande son chemin.", "text_en": "The こうばん is the neighbourhood police box: people ask for directions there."},
+        {"slug": "kippu", "text_fr": "On passe souvent une carte au portique aujourd'hui, mais le mot きっぷ reste.", "text_en": "Most people tap a card at the gate today, but the word きっぷ stays."},
+        {"slug": "hoomu", "text_fr": "L'horloge de la gare du village avance de cinq minutes. Le chef de gare le sait, et ne dit rien.", "text_en": "The village station clock runs five minutes fast. The stationmaster knows, and says nothing."}
+      ]
+    },
+    {
+      "id": "terrain", "theme": "06-actions", "tag": "actions",
+      "name_jp": "河原", "name_reading": "かわら", "name_fr": "Le terrain", "name_en": "The riverbank field",
+      "resident": "kuma", "line_jp": "さかな", "line_fr": "Du poisson.", "line_en": "Fish.",
+      "story": "feux-d-artifice-d-ete",
+      "curiosities": [
+        {"slug": "kaeru-rentrer", "text_fr": "かえる veut dire rentrer, et aussi grenouille : on offre une grenouille porte-bonheur aux voyageurs pour qu'ils reviennent.", "text_en": "かえる means to go home, and also frog: travellers get a lucky frog so that they come back."},
+        {"slug": "iku", "text_fr": "いく et くる dépendent de l'endroit d'où l'on parle : on « va » chez quelqu'un, il « vient » chez nous.", "text_en": "いく and くる depend on where you speak from: you \"go\" to someone's place, they \"come\" to yours."},
+        {"slug": "kiru-porter", "text_fr": "S'habiller a plusieurs verbes : きる pour le haut, はく pour le bas et les chaussures.", "text_en": "Getting dressed takes several verbs: きる for the top, はく for the bottom and shoes."},
+        {"slug": "ganbaru", "text_fr": "がんばって ! se dit à qui commence quelque chose : un examen, un match, une journée.", "text_en": "がんばって! is said to anyone starting something: an exam, a match, a day."},
+        {"slug": "wakaru", "text_fr": "わかる se construit avec が : にほんごが わかる, « le japonais est compris ».", "text_en": "わかる takes が: にほんごが わかる, \"Japanese is understood\"."}
+      ]
+    },
+    {
+      "id": "maisons", "theme": "07-maison-objets", "tag": "house-objects",
+      "name_jp": "家", "name_reading": "いえ", "name_fr": "Les maisons", "name_en": "The houses",
+      "resident": "kon", "line_jp": "おかえり！", "line_fr": "Bon retour !", "line_en": "Welcome home!",
+      "story": "le-parapluie-oublie",
+      "curiosities": [
+        {"slug": "genkan", "text_fr": "Au げんかん, l'entrée, on enlève ses chaussures avant de monter dans la maison.", "text_en": "In the げんかん, the entrance, you take off your shoes before stepping up into the house."},
+        {"slug": "tatami", "text_fr": "Les pièces se mesurent en tatami : une chambre de 6 畳, ろくじょう, fait environ 10 m².", "text_en": "Rooms are measured in tatami: a 6 畳 room, ろくじょう, is about 10 m²."},
+        {"slug": "ofuro", "text_fr": "On se lave avant d'entrer dans l'おふろ : l'eau du bain reste propre pour toute la famille.", "text_en": "You wash before getting into the おふろ: the bath water stays clean for the whole family."},
+        {"slug": "shouji", "text_fr": "Les しょうじ, cloisons de papier, laissent passer la lumière ; les ふすま, plus épaisses, non.", "text_en": "しょうじ, paper screens, let the light through; ふすま, thicker, do not."},
+        {"slug": "kasa", "text_fr": "Le かさ oublié dans le train est un classique : Tsuru en garde toute une rangée à la poste.", "text_en": "The かさ forgotten on the train is a classic: Tsuru keeps a whole row of them at the post office."}
+      ]
+    },
+    {
+      "id": "ecole", "theme": "08-etudes-travail", "tag": "school-work",
+      "name_jp": "寺子屋", "name_reading": "てらこや", "name_fr": "La petite école", "name_en": "The little school",
+      "resident": "mike", "line_jp": "しずかに ね", "line_fr": "Doucement, hein.", "line_en": "Quietly, now.",
+      "story": "la-veille-de-l-examen",
+      "curiosities": [
+        {"slug": "kanji", "text_fr": "À l'école primaire, un élève japonais apprend 1 026 kanji.", "text_en": "In primary school, a Japanese pupil learns 1,026 kanji."},
+        {"slug": "benkyou", "text_fr": "べんきょう s'écrit 勉強 : « s'efforcer » et « fort ». Étudier, c'est forcer un peu.", "text_en": "べんきょう is written 勉強: \"strive\" and \"strong\". Studying means pushing a little."},
+        {"slug": "kyoushitsu", "text_fr": "À la fin du jour, les élèves font eux-mêmes le ménage de leur きょうしつ.", "text_en": "At the end of the day, pupils clean their own きょうしつ."},
+        {"slug": "meishi", "text_fr": "Le めいし, la carte de visite, se tend à deux mains, tournée vers celui qui la reçoit.", "text_en": "A めいし, a business card, is held out with both hands, facing the one who receives it."},
+        {"slug": "tesuto", "text_fr": "テスト vient de l'anglais ; しけん est le mot japonais, pour les examens qui comptent.", "text_en": "テスト comes from English; しけん is the Japanese word, for the exams that matter."}
+      ]
+    },
+    {
+      "id": "teinturerie", "theme": "09-adjectifs", "tag": "adjectives",
+      "name_jp": "そめものや", "name_reading": "そめものや", "name_fr": "La teinturerie", "name_en": "The dye works",
+      "resident": "shika", "line_jp": "きれいな いろですね", "line_fr": "Quelle belle couleur.", "line_en": "What a lovely colour.",
+      "story": "mille-torii-a-kyoto",
+      "curiosities": [
+        {"slug": "aoi", "text_fr": "あおい couvre le bleu et parfois le vert : le feu vert se dit あおしんごう.", "text_en": "あおい covers blue and sometimes green: a green light is あおしんごう."},
+        {"slug": "akai", "text_fr": "Le village teignait la soie à la garance, 茜 : c'est la teinte des torii, et le nom d'Akane.", "text_en": "The village once dyed silk with madder, 茜: the colour of the torii, and Akane's name."},
+        {"slug": "kirei", "text_fr": "きれい finit par い mais n'est pas un adjectif en い : on dit きれいな はな.", "text_en": "きれい ends in い but is not an い-adjective: you say きれいな はな."},
+        {"slug": "shizuka", "text_fr": "しずか, calme : à la bibliothèque, Mike le chuchote, しずかに ね.", "text_en": "しずか, quiet: at the library, Mike whispers it, しずかに ね."},
+        {"slug": "natsukashii", "text_fr": "なつかしい n'a pas d'équivalent exact : la douceur d'un souvenir qui revient.", "text_en": "なつかしい has no exact match: the sweetness of a memory coming back."}
+      ]
+    },
+    {
+      "id": "riviere", "theme": "10-nature-meteo", "tag": "nature-weather",
+      "name_jp": "川と おか", "name_reading": "かわと おか", "name_fr": "La rivière et la colline", "name_en": "The river and the hill",
+      "resident": "kero", "line_jp": "のって のって！", "line_fr": "Monte, monte !", "line_en": "Hop on, hop on!",
+      "story": "neige-a-tokyo",
+      "curiosities": [
+        {"slug": "hotaru", "text_fr": "Les ほたる, lucioles, s'allument au bord des rivières en juin, à la saison des pluies.", "text_en": "ほたる, fireflies, light up along rivers in June, in the rainy season."},
+        {"slug": "sakura", "text_fr": "Au printemps, on pique-nique sous les さくら en fleurs : c'est le はなみ.", "text_en": "In spring, people picnic under the blooming さくら: that is はなみ."},
+        {"slug": "momiji", "text_fr": "En automne, on va voir les もみじ rouges comme on va voir les cerisiers au printemps.", "text_en": "In autumn, people go and see the red もみじ as they see the cherry trees in spring."},
+        {"slug": "kitsune", "text_fr": "La きつね est la messagère d'Inari. Kon en est un, avec une seule queue pour l'instant.", "text_en": "The きつね is Inari's messenger. Kon is one, with a single tail for now."},
+        {"slug": "koi", "text_fr": "Les こい, carpes, remontent le courant : en mai, on hisse des carpes de tissu pour les enfants.", "text_en": "こい, carp, swim upstream: in May, cloth carp are flown for the children."}
+      ]
+    },
+    {
+      "id": "kissaten", "theme": "11-expressions", "tag": "expressions",
+      "name_jp": "喫茶店", "name_reading": "きっさてん", "name_fr": "Le kissaten", "name_en": "The kissaten",
+      "resident": "yuki", "line_jp": "いらっしゃいませ", "line_fr": "Bienvenue !", "line_en": "Welcome!",
+      "story": "yuki-au-cafe",
+      "curiosities": [
+        {"slug": "irasshaimase", "text_fr": "いらっしゃいませ accueille chaque client ; on n'y répond pas, un signe de tête suffit.", "text_en": "いらっしゃいませ greets every customer; no reply is expected, a nod is enough."},
+        {"slug": "sumimasen", "text_fr": "すみません sert à s'excuser, à remercier et à appeler le serveur.", "text_en": "すみません is for apologising, thanking and calling the waiter."},
+        {"slug": "ittekimasu", "text_fr": "いってきます en partant, いってらっしゃい pour qui reste ; au retour, ただいま et おかえり.", "text_en": "いってきます when leaving, いってらっしゃい from those who stay; back home, ただいま and おかえり."},
+        {"slug": "douzo", "text_fr": "どうぞ accompagne tout ce qu'on offre : une chaise, une tasse, le passage.", "text_en": "どうぞ goes with anything offered: a chair, a cup, the way through."},
+        {"slug": "kanpai", "text_fr": "かんぱい veut dire « coupe vide » : on trinque.", "text_en": "かんぱい means \"dry the cup\": cheers."}
+      ]
+    },
+    {
+      "id": "atelier", "theme": "12-culture-histoire", "tag": "culture-history",
+      "name_jp": "源さんの 工房", "name_reading": "げんさんの こうぼう", "name_fr": "L'atelier de Gen-san", "name_en": "Gen-san's workshop",
+      "resident": "gensan", "line_jp": "いい しごとだ", "line_fr": "Du bon travail.", "line_en": "Good work.",
+      "story": "l-atelier-de-gen-san",
+      "curiosities": [
+        {"slug": "chouchin", "text_fr": "Le ちょうちん se replie comme un accordéon sur son armature de bambou.", "text_en": "A ちょうちん folds like an accordion on its bamboo frame."},
+        {"slug": "washi", "text_fr": "Le わし, papier japonais, est fait de fibres d'écorce ; il laisse passer une lumière douce.", "text_en": "わし, Japanese paper, is made from bark fibres; it lets a soft light through."},
+        {"slug": "ema", "text_fr": "Sur un えま, petite plaque de bois, on écrit un vœu et on l'accroche au sanctuaire.", "text_en": "On an えま, a small wooden plaque, you write a wish and hang it at the shrine."},
+        {"slug": "omamori", "text_fr": "Une おまもり, amulette, se garde un an, puis on la rapporte au sanctuaire.", "text_en": "An おまもり, a charm, is kept for a year, then brought back to the shrine."},
+        {"slug": "shokunin", "text_fr": "しょくにん : l'artisan qui refait le même geste toute sa vie, comme Gen-san.", "text_en": "しょくにん: the craftsman who repeats the same gesture all his life, like Gen-san."}
+      ]
+    }
+  ]
+}

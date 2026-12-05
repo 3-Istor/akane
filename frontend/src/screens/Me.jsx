@@ -6,6 +6,7 @@ import Companions from '../components/Companions.jsx'
 import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
 import { EntryRow, ScreenHead } from '../components/Screen.jsx'
 import WeekDots from '../components/WeekDots.jsx'
+import QuartersMap from '../components/quartiers/QuartersMap.jsx'
 import { t, useT } from '../i18n/index.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { firstVisit } from '../lib/motion.js'
@@ -153,12 +154,6 @@ function Solid({ value, learning, hanko, labelKey, children }) {
       </div>
     </div>
   )
-}
-
-// Les quartiers du sanctuaire (docs/superpowers/specs/2026-12-05-quartiers.md) will stand here, under the summary:
-// the map of the words' districts. Nothing is drawn until it exists.
-function QuartersMap() {
-  return null
 }
 
 const ENTRIES = [

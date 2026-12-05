@@ -19,6 +19,7 @@ from app.routers import bilan
 from app.routers import time_spent
 from app.routers import home
 from app.routers import monde
+from app.routers import map as map_router
 
 telemetry.configure_logging()
 
@@ -68,6 +69,7 @@ app.include_router(bilan.router)
 app.include_router(time_spent.router)
 app.include_router(home.router)
 app.include_router(monde.router)
+app.include_router(map_router.router)
 # The night agent's MCP tools, on the API's port. The public nginx forwards only /api/*: the AI gateway alone reaches
 # /mcp, and the endpoint checks its token anyway (app/mcp_server.py).
 app.add_route(mcp_server.MCP_PATH, mcp_server.endpoint, include_in_schema=False)

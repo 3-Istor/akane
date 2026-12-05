@@ -1,0 +1,990 @@
+/* Les quartiers du sanctuaire: the map, its lanterns, its sheet. transform and opacity only; one loop per district
+   for the retained lanterns' breath, one for the fragile ones' flicker, a few particles; all paused out of sight
+   (.is-paused, lib/motion.js) and still under reduced motion. */
+
+.qmap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.qmap-wrap__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.qmap-wrap__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 20px;
+}
+
+.qmap-wrap__jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+.qmap-wrap__links {
+  display: flex;
+  gap: var(--space-3);
+  font-size: 14px;
+}
+
+.qmap-wrap__intro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+.qmap-wrap--full .qmap-wrap__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------------------------------------------------------------- the stage */
+
+.qmap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 800;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  background: #eadcbc;
+  contain: layout paint;
+}
+
+.qmap--loading {
+  display: grid;
+  place-items: center;
+}
+
+.qmap__loading {
+  font-family: var(--font-jp);
+}
+
+.qmap__stage {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-long) var(--ease-paper);
+}
+
+.qmap__stage.is-zoomed {
+  transform: scale(1.3);
+}
+
+.qmap__bg,
+.qmap__bg img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The light of the hour, under the lanterns: they count more at dusk and at night. */
+.qmap__tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.qmap--matin .qmap__tint {
+  background: linear-gradient(#fff3d6, transparent 40%);
+  opacity: 0.35;
+}
+
+.qmap--soir .qmap__tint {
+  background: linear-gradient(#7a5a78, #e9a27a);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+.qmap--nuit .qmap__tint {
+  background: linear-gradient(#16203a, #2a3a63 70%, #34446e);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.qmap__district {
+  position: absolute;
+}
+
+.qmap__lanterns,
+.qmap__glow,
+.qmap__flicker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Lanterns: the shape says the state, never the colour alone. */
+.q-l {
+  stroke: #0f1830;
+  stroke-width: 0.5;
+}
+.q-l--u {
+  fill: #fffaf0;
+  stroke: #8a7f68;
+}
+.q-l--l {
+  fill: #f2c9a4;
+}
+.q-ember {
+  fill: #e0642c;
+  opacity: 0.8;
+}
+.q-l--a {
+  fill: #f6bd62;
+}
+.q-halo--a {
+  fill: #f7c35a;
+  opacity: 0.35;
+}
+.q-l--r {
+  fill: #ffe08a;
+  stroke: #8a5a10;
+}
+.q-cap {
+  stroke: var(--vermilion);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.q-faded {
+  opacity: 0.5;
+}
+.q-dots {
+  fill: none;
+  stroke: #5b5648;
+  stroke-width: 0.45;
+  stroke-dasharray: 0.7 1;
+}
+.q-crack {
+  fill: none;
+  stroke: #7a3d06;
+  stroke-width: 0.45;
+}
+.q-ring--pale {
+  opacity: 0.55;
+}
+
+.q-glow-out {
+  fill: #ffd56a;
+  opacity: 0.28;
+}
+.q-glow-in {
+  fill: #fff0b8;
+  opacity: 0.7;
+}
+.q-amber {
+  fill: #e8892a;
+  opacity: 0.38;
+}
+
+/* The retained lanterns of a district breathe together (its own duration, set inline). */
+.qmap__glow {
+  animation: q-breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes q-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.qmap--nuit .q-glow-out {
+  opacity: 0.5;
+}
+
+/* Fragile ones flicker, slowly and irregularly, in amber. */
+.qmap__flicker {
+  animation: q-flicker 2.7s steps(1, end) infinite;
+}
+
+@keyframes q-flicker {
+  0% {
+    opacity: 0.9;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  27% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.5;
+  }
+}
+
+/* A lantern lit since the last visit: a spark that blooms once. */
+.qmap__spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6cf 0 25%, #ffd56a 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: q-spark 1.1s var(--ease-out) both;
+}
+
+@keyframes q-spark {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* The mist over a district never visited; it lifts once at the first word seen. */
+.qmap__mist {
+  position: absolute;
+  inset: 4% -6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(255 250 240 / 0.92) 30%, rgb(255 250 240 / 0.55) 60%, transparent 72%);
+  pointer-events: none;
+  animation: q-mist 14s ease-in-out infinite alternate;
+}
+
+.qmap__mist.is-lifting {
+  animation: q-lift 1.2s var(--ease-out) forwards;
+}
+
+@keyframes q-mist {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes q-lift {
+  to {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+.qmap__hit {
+  position: absolute;
+  inset: 8%;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.qmap__hit:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.qmap__name {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  line-height: 1.05;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    0 0 3px #fffaf0,
+    0 0 3px #fffaf0;
+}
+
+.qmap__name-jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: calc(12px * var(--qs, 1));
+  color: var(--ink);
+}
+
+.qmap__name-fr {
+  font-size: calc(10.5px * var(--qs, 1));
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.qmap--nuit .qmap__name-jp,
+.qmap--nuit .qmap__name-fr {
+  color: #fffaf0;
+  text-shadow:
+    0 0 3px #16203a,
+    0 0 3px #16203a;
+}
+
+/* Small secrets: invisible spots that answer a tap. */
+.qmap__secret {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.qmap__secret:focus-visible {
+  outline: 2px dashed var(--vermilion);
+}
+
+.qmap__secret--tanuki::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: #ffd56a;
+  opacity: 0.6;
+  animation: q-breathe 3s ease-in-out infinite;
+}
+
+.qmap__leaf {
+  position: absolute;
+  left: 40%;
+  top: 30%;
+  width: 7px;
+  height: 4px;
+  border-radius: 50% 0;
+  background: #6f9a5b;
+  animation: q-leaf 1.4s ease-in forwards;
+}
+
+@keyframes q-leaf {
+  to {
+    transform: translate(10px, 34px) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+/* Kon walks to the district tapped (a transform, from the layout's spot). */
+.qmap__kon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: calc(30px * var(--qs, 1));
+  min-width: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(calc(var(--kx) * var(--qs, 1) * 1px - 50%), calc(var(--ky) * var(--qs, 1) * 1px - 100%));
+  transition: transform 0.9s var(--ease-in-out);
+}
+
+.qmap__kon-body {
+  display: block;
+}
+
+.qmap__kon-art,
+.qmap__kon-art img {
+  display: block;
+  width: 100%;
+}
+
+.qmap__kon.is-walking .qmap__kon-body {
+  animation: q-hop 0.3s ease-in-out 3;
+}
+
+@keyframes q-hop {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.qmap__kon-call {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 1px 6px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+  background: var(--warm-white);
+  border: 1.5px solid var(--outline);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  animation: q-call 1.4s var(--ease-out) forwards;
+}
+
+@keyframes q-call {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  20%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The season's few particles (10 at most). */
+.qmap__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.qmap__particles span {
+  position: absolute;
+  top: -12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: q-fall linear infinite;
+}
+
+.qmap__particles--snow span {
+  background: #fffaf0;
+  box-shadow: 0 0 0 0.5px rgb(15 24 48 / 0.25);
+}
+
+.qmap__particles--petal span {
+  width: 6px;
+  height: 4px;
+  border-radius: 60% 0;
+  background: #f3b9c6;
+}
+
+.qmap__particles--leaf span {
+  width: 6px;
+  height: 5px;
+  border-radius: 50% 0;
+  background: #d8642c;
+}
+
+.qmap__particles--firefly span {
+  top: auto;
+  bottom: 18%;
+  width: 3px;
+  height: 3px;
+  background: #fff3a0;
+  box-shadow: 0 0 6px 2px rgb(255 240 150 / 0.7);
+  animation-name: q-firefly;
+}
+
+@keyframes q-fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  to {
+    transform: translate(28px, calc(800px * var(--qs, 1) + 24px)) rotate(320deg);
+  }
+}
+
+@keyframes q-firefly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(14px, -30px);
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- around the map */
+
+.qmap-break {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.qmap-break p {
+  margin: 0;
+}
+
+.qmap-break__jp,
+.qmap-lights__jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+.qmap-lights,
+.qmap-note,
+.qmap-total {
+  margin: 0;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+.qmap-secret {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.qmap-secret p {
+  margin: 0;
+}
+
+.qmap-secret__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+}
+
+.qmap-secret__word {
+  font-family: var(--font-jp);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.qmap-secret__meaning {
+  margin-left: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.qlegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--on-indigo-muted);
+}
+
+.qlegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qlegend svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+
+/* The list, for a screen reader or a quick look. */
+.qlist__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.qlist__title {
+  margin: 0;
+  font-size: 17px;
+}
+
+.qlist__sort {
+  font-size: 14px;
+}
+
+.qlist__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.qlist__table th,
+.qlist__table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid rgb(243 234 216 / 0.18);
+  text-align: right;
+}
+
+.qlist__table th[scope='row'],
+.qlist__table thead th:first-child {
+  text-align: left;
+}
+
+.qlist__open {
+  min-height: var(--touch-min);
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- the sheet */
+
+.qsheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--ink);
+}
+
+.qsheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 24 48 / 0.45);
+  transition: opacity var(--dur-medium) var(--ease-out);
+}
+
+@starting-style {
+  .qsheet__scrim {
+    opacity: 0;
+  }
+}
+
+.qsheet__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 82vh;
+  max-height: 82dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  background: var(--paper);
+  border: var(--border);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  outline: none;
+  transition:
+    transform var(--dur-medium) var(--ease-paper),
+    opacity var(--dur-medium) var(--ease-paper);
+}
+
+@starting-style {
+  .qsheet__panel {
+    transform: translateY(var(--move-medium));
+    opacity: 0;
+  }
+}
+
+.qsheet__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.qsheet__avatar {
+  flex-shrink: 0;
+  width: 52px;
+}
+
+.qsheet__avatar img,
+.qsheet__avatar svg {
+  display: block;
+  width: 100%;
+}
+
+.qsheet__avatar--suzu {
+  width: 40px;
+  padding: 0 6px;
+}
+
+.qsheet__names {
+  flex: 1;
+  min-width: 0;
+}
+
+.qsheet__title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 22px;
+}
+
+.qsheet__title rt {
+  font-size: 10px;
+}
+
+.qsheet__fr {
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.qsheet__line {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.qsheet__close {
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.qsheet__counts {
+  margin: 0;
+  font-size: 15px;
+}
+
+.qsheet__rings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qsheet__ring {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.qsheet__ring--pale .qsheet__beads {
+  opacity: 0.6;
+}
+
+.qsheet__beads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.qsheet__bead {
+  width: 7px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #0f1830;
+}
+
+.qsheet__bead--R {
+  background: #ffe08a;
+  box-shadow: 0 0 4px 1px rgb(255 213 106 / 0.8);
+}
+.qsheet__bead--A {
+  background: #f6bd62;
+}
+.qsheet__bead--L {
+  background: #f2c9a4;
+  border-style: dotted;
+}
+.qsheet__bead--U {
+  background: #fffaf0;
+  border-color: #8a7f68;
+}
+
+.qsheet__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.qsheet__action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.qsheet__sub {
+  margin: 0 0 var(--space-2);
+  font-size: 15px;
+}
+
+.qsheet__wod-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.qsheet__wod-word {
+  padding: 4px 10px;
+  font-family: var(--font-jp);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.qsheet__wod-word rt {
+  font-size: 12px;
+}
+
+.qsheet__wod-fr {
+  margin: var(--space-2) 0 0;
+  font-weight: 700;
+}
+
+.qsheet__cur p {
+  margin: 0 0 var(--space-2);
+  font-size: 15px;
+}
+
+.qsheet__gloss {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: 1.5px dashed var(--outline);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.qsheet__gloss [lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 800;
+}
+
+.qsheet__gloss-text {
+  font-size: 14px;
+}
+
+.qsheet__alleys {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: 14px;
+}
+
+.qsheet__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.qsheet__tab {
+  min-height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: 1.5px solid var(--outline);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.qsheet__tab.is-on {
+  color: var(--warm-white);
+  background: var(--indigo);
+}
+
+.qsheet__tab-n {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.qsheet__words {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qsheet__word a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 6px 2px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(15 24 48 / 0.12);
+}
+
+.qsheet__word-jp {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.qsheet__word-reading {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.qsheet__word-fr {
+  margin-left: auto;
+  font-size: 14px;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qmap__glow,
+  .qmap__flicker,
+  .qmap__mist,
+  .qmap__secret--tanuki::after,
+  .qmap__kon.is-walking .qmap__kon-body {
+    animation: none;
+  }
+  .qmap__spark,
+  .qmap__leaf,
+  .qmap__particles {
+    display: none;
+  }
+  .qmap__mist.is-lifting {
+    animation: q-lift 120ms linear forwards;
+  }
+  .qmap__stage,
+  .qmap__kon {
+    transition: none;
+  }
+}
+
+.qsheet .muted {
+  color: var(--ink-muted);
+}

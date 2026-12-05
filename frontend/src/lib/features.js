@@ -79,6 +79,8 @@ export const FEATURES = [
   f('placement', 'live', '始', { href: '#/placement' }),
   // Mon bilan: two sources, true vs desired retention and the interference of related words that spacing reduces.
   f('bilan', 'live', '振', { href: '#/bilan', source: [S.retention, S.nakata] }),
+  // Les quartiers du sanctuaire: in place, no switch (as Mon bilan); no study behind the map itself.
+  f('quartiers', 'live', '町', { href: '#/quartiers' }),
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),

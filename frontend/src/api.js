@@ -408,3 +408,10 @@ export const getBilanJournal = ({ before, limit = 50, item } = {}) => {
 }
 export const getBilanExport = () => request('GET', '/bilan/export')
 export const BILAN_EXPORT_URL = '/api/bilan/export?download=1'
+
+// Les quartiers du sanctuaire: the map of the learner's words, a district's sheet, and its one action.
+export const getMap = () => request('GET', '/map')
+export const getMapDistrict = (id) => request('GET', `/map/${encodeURIComponent(id)}`)
+// kind 'discover' (new words from there first, 7 days) or 'revive' (its due cards first today)
+export const putMapFocus = (district, kind, tier) => request('PUT', '/map/focus', tier ? { district, kind, tier } : { district, kind })
+export const deleteMapFocus = (kind) => request('DELETE', `/map/focus${kind ? `?kind=${encodeURIComponent(kind)}` : ''}`)

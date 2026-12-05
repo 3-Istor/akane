@@ -42,6 +42,7 @@ const ROUTES = [
   { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
   { name: 'monde', pattern: /^\/monde$/ },
+  { name: 'quartiers', pattern: /^\/quartiers$/ },
 ]
 
 // Addresses of the five-tab app, kept working: each is replaced in place by its new home (no history entry).
