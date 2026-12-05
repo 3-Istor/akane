@@ -11,7 +11,7 @@
 
 .speed__opt {
   min-width: 38px;
-  min-height: 36px;
+  min-height: 40px; /* 44 px with the strip's border */
   padding: 0 5px;
   border: 0;
   border-left: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);

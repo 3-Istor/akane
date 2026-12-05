@@ -742,11 +742,15 @@ export default function Story({ slug }) {
       setGloss(null)
       setTapReading(-1)
       setOpenLine(-1)
+      // Finished again today after "Relire": the words added the first time stay added (the server only counts
+      // the new cards), so they are counted and listed with the new ones.
+      const before = readStoryEnd(slug)
+      const kept = (before?.picks ?? []).filter((p) => !chosen.picks.some((c) => c.slug === p.slug))
       const end = {
         phase: story?.quiz?.length ? 'quiz' : 'finished',
-        added: addWords ? (result?.added ?? 0) : 0,
-        addedKanji: addWords ? (result?.added_kanji ?? 0) : 0,
-        picks: chosen.picks,
+        added: (before?.added ?? 0) + (addWords ? (result?.added ?? 0) : 0),
+        addedKanji: (before?.addedKanji ?? 0) + (addWords ? (result?.added_kanji ?? 0) : 0),
+        picks: before?.added ? [...kept, ...chosen.picks] : chosen.picks,
         looked: [...looked],
         quizChoices: null,
       }
@@ -845,6 +849,7 @@ export default function Story({ slug }) {
       if (shownTr.has(k) && line.tr) {
         nodes.push(
           <span key={`tr-${k}`} className="story__line-tr" lang={getLanguage()}>
+            {line.whole && <span className="story__line-tr-note">{t('story.trWholeLine')}</span>}
             {line.tr}
           </span>,
         )
@@ -1045,6 +1050,11 @@ export default function Story({ slug }) {
           {phase === 'reading' && (
             <section className="story__finish" aria-label={t('story.end')}>
               <LookedUpWords words={lookedWords} choices={choices} onChoose={chooseWord} />
+              {lookedWords.length > chosen.picks.length && (
+                <p className="story__unchosen" aria-live="polite">
+                  {t('story.unchosen', { n: lookedWords.length - chosen.picks.length })}
+                </p>
+              )}
               {finishError && (
                 <div className="story__error" role="alert">
                   <p>{finishError}</p>

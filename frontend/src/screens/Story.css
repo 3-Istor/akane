@@ -581,7 +581,7 @@ body.paper-ground {
   place-items: center;
   width: 26px;
   height: 26px;
-  margin: 0 2px 0 4px;
+  margin: 0 6px;
   padding: 0;
   vertical-align: 0.15em;
   border: 1.5px solid color-mix(in srgb, var(--vermilion) 55%, transparent);
@@ -594,11 +594,12 @@ body.paper-ground {
   transition: opacity var(--transition-fast), background var(--transition-fast);
 }
 
-/* A hit area of 44 px around the small circle, without moving the text */
+/* A hit area of 44 px high around the small circle, without moving the text; no wider than its margins, so a tap on
+   the word just before or after it still opens that word's gloss */
 .story__say::after {
   content: '';
   position: absolute;
-  inset: -9px;
+  inset: -9px -6px;
 }
 
 .story__say:hover,
@@ -667,6 +668,21 @@ body.paper-ground {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* A sentence that shares its line's translation: said before the text */
+.story__line-tr-note {
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Under the looked-up words: the ones left without a choice are not added */
+.story__unchosen {
+  margin: var(--space-2) 0;
+  font-size: 14px;
   color: var(--ink-soft);
 }
 

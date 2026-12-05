@@ -1360,6 +1360,9 @@ export default {
   'story.pickedNew': "mot nouveau",
   'story.pickedKanji': "kanji à lire",
   'story.reread': "Relire l'histoire",
+  'story.trWholeLine': "Traduction de toute la ligne :",
+  'story.unchosen_one': "{n} mot sans choix : il ne sera pas ajouté à tes révisions.",
+  'story.unchosen_other': "{n} mots sans choix : ils ne seront pas ajoutés à tes révisions.",
   'audio.speed': "Vitesse de la voix",
   'audio.speedOption': "Vitesse ×{rate}",
   // Parler pour de vrai (flag speaking)

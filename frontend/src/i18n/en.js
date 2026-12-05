@@ -1359,6 +1359,9 @@ export default {
   'story.pickedNew': "new word",
   'story.pickedKanji': "kanji to read",
   'story.reread': "Read the story again",
+  'story.trWholeLine': "Translation of the whole line:",
+  'story.unchosen_one': "{n} word with no choice: it won't be added to your reviews.",
+  'story.unchosen_other': "{n} words with no choice: they won't be added to your reviews.",
   'audio.speed': "Voice speed",
   'audio.speedOption': "Speed ×{rate}",
   // Parler pour de vrai (flag speaking)
