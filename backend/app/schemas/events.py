@@ -55,7 +55,8 @@ class UserUsage(BaseModel):
     active_days: int
     reviews: int
     retention: float | None
-    retained_words: int
+    retained_words: int  # meaning cards solid (app/services/retained.py)
+    retained_readings: int = 0  # reading cards solid, shown apart
     events: dict[str, int]
 
 

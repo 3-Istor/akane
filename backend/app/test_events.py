@@ -249,7 +249,7 @@ def test_admin_usage_aggregates(client, db):
     by_id = {u["id"]: u for u in body["users"]}
     assert by_id[1] == {
         "id": 1, "name": "u1", "active_days": 2, "reviews": 4, "retention": 2 / 3,
-        "retained_words": 1,
+        "retained_words": 1, "retained_readings": 0,
         "events": {"screen_view": 2, "lab_try:hint": 1, "lab_vote:golden": 2, "lab_vote:hint": 1},
     }
     assert by_id[2]["active_days"] == 1
