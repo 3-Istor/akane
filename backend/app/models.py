@@ -539,3 +539,26 @@ class TimeSpent(Base):
     activity: Mapped[str] = mapped_column(String(20))
     seconds: Mapped[int] = mapped_column(Integer, default=0)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class WorldPlayer(Base):
+    """Le monde (Labo flag `monde`): where the learner's avatar stands and how far the quests went. One row per
+    learner, written on the first visit. `hidden`, `emote` and `seen_at` are for the presence of others (PR 4:
+    `GET /api/monde/presence` reads zone and seen_at through their index); `progress` is private:
+    {"quests": {quest_id: {"steps": [done step ids], "tries": {step_id: n}}}}."""
+
+    __tablename__ = "world_players"
+    __table_args__ = (Index("ix_world_players_zone_seen_at", "zone", "seen_at"),)
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    zone: Mapped[str] = mapped_column(String(40))
+    x: Mapped[int] = mapped_column(Integer)
+    y: Mapped[int] = mapped_column(Integer)
+    facing: Mapped[str] = mapped_column(String(1), default="s")
+    hidden: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
+    house_public: Mapped[bool] = mapped_column(default=False, server_default=sa_false())
+    progress: Mapped[dict | None] = mapped_column(JSON, default=None)
+    emote: Mapped[str | None] = mapped_column(String(20), default=None)
+    emote_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

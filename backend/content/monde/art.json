@@ -1,0 +1,17 @@
+{
+  "bambou": {"w": 64, "h": 128, "anchor": [32, 125], "seasonal": true, "sway": 1.8, "lights": []},
+  "buisson": {"w": 40, "h": 30, "anchor": [20, 28], "seasonal": true, "sway": 0, "lights": []},
+  "chozuya": {"w": 48, "h": 36, "anchor": [24, 32], "seasonal": true, "sway": 0, "lights": []},
+  "ema": {"w": 48, "h": 44, "anchor": [24, 41], "seasonal": true, "sway": 0, "lights": []},
+  "honden": {"w": 256, "h": 160, "anchor": [128, 156], "seasonal": true, "sway": 0, "lights": [[51.5, 104.5, 46], [204.5, 104.5, 46]]},
+  "kitsune": {"w": 48, "h": 64, "anchor": [24, 61], "seasonal": true, "sway": 0, "lights": []},
+  "kon": {"w": 40, "h": 48, "anchor": [20, 46], "seasonal": false, "sway": 0, "lights": [], "parts": {"tail": "kon-tail", "blink": "kon-blink", "pivot": [23, 44.4]}},
+  "lanterne": {"w": 20, "h": 58, "anchor": [10, 56], "seasonal": true, "sway": 0, "lights": [[13.5, 21, 30]]},
+  "momiji": {"w": 96, "h": 112, "anchor": [48, 108], "seasonal": true, "sway": 1.2, "lights": []},
+  "panneau": {"w": 36, "h": 48, "anchor": [18, 46], "seasonal": true, "sway": 0, "lights": []},
+  "roseaux": {"w": 24, "h": 36, "anchor": [12, 34], "seasonal": true, "sway": 3, "lights": []},
+  "sugi": {"w": 100, "h": 192, "anchor": [50, 186], "seasonal": true, "sway": 0.6, "lights": []},
+  "torii": {"w": 136, "h": 150, "anchor": [68, 147], "seasonal": true, "sway": 0, "lights": []},
+  "torii-petit": {"w": 136, "h": 124, "anchor": [68, 121], "seasonal": true, "sway": 0, "lights": []},
+  "toro": {"w": 36, "h": 64, "anchor": [18, 62], "seasonal": true, "sway": 0, "lights": [[18, 21.5, 40]]}
+}

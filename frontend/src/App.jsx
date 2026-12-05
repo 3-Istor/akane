@@ -27,6 +27,8 @@ const Ideas = screen(() => import('./screens/Ideas.jsx'))
 const Labo = screen(() => import('./screens/Labo.jsx'))
 const Me = screen(() => import('./screens/Me.jsx'))
 const Mistakes = screen(() => import('./screens/Mistakes.jsx'))
+// Le monde: its chunk, and PixiJS in another one loaded by it, only when the world is opened.
+const Monde = screen(() => import('./screens/Monde.jsx'))
 const Pitfalls = screen(() => import('./screens/Pitfalls.jsx'))
 const Place = screen(() => import('./screens/Place.jsx'))
 const Placement = screen(() => import('./screens/Placement.jsx'))
@@ -83,6 +85,7 @@ export const ROUTE_SCREENS = {
   bilan: Bilan,
   bilanView: Bilan,
   bilanWord: Bilan,
+  monde: Monde,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -169,6 +172,7 @@ function Screen({ name, params }) {
   if (name === 'bilan') return <Bilan view="overview" />
   if (name === 'bilanView') return <Bilan key={params.view} view={PATH_VIEW[params.view]} />
   if (name === 'bilanWord') return <Bilan key={params.slug} view="word" slug={params.slug} />
+  if (name === 'monde') return <Monde />
   return <NotFound />
 }
 

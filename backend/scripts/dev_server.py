@@ -71,16 +71,31 @@ def seed() -> None:
         db.commit()
 
 
+def session_done(now: datetime | None) -> None:
+    from app.services import days
+
+    today = days.today(now or datetime.now(timezone.utc))
+    with SessionLocal() as db:
+        user = get_or_create_user(db, DEV_CLAIMS["sub"], DEV_CLAIMS["given_name"])
+        if not db.scalar(select(DayLog.id).where(DayLog.user_id == user.id, DayLog.day == today)):
+            db.add(DayLog(user_id=user.id, day=today))
+            db.commit()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
     # A fixed clock for the API, e.g. 2026-12-02T19:30:00+00:00 to see the evening vigil.
     parser.add_argument("--now", type=datetime.fromisoformat, default=None)
+    # Today's session counted as done, so the world (#/monde) opens at once.
+    parser.add_argument("--session-done", action="store_true")
     args = parser.parse_args()
     migrate()
     if args.seed:
         seed()
+    if args.session_done:
+        session_done(args.now)
     app.dependency_overrides[current_claims] = lambda: DEV_CLAIMS
     if args.now is not None:
         from app.services.clock import get_now

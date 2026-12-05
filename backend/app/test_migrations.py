@@ -521,13 +521,38 @@ def test_review_log_indexes_and_session_cap_migrations_up_and_down(tmp_path, mon
     assert applied_revision(db_path) == head_revision()
 
 
+def test_monde_migration_adds_world_players_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0027) never reads the new table."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0027")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0028")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(world_players)")}
+        assert {"user_id", "zone", "x", "y", "facing", "hidden", "progress", "seen_at", "updated_at"} <= cols
+        c.execute("INSERT INTO world_players (user_id, zone, x, y, facing, seen_at, updated_at) "
+                  "VALUES (1, 'sanctuaire', 7, 28, 'n', '2026-12-05', '2026-12-05')")
+        assert c.execute("SELECT hidden, house_public FROM world_players").fetchone() == (0, 0)
+        indexes = {r[1] for r in c.execute("PRAGMA index_list(world_players)")}
+        assert "ix_world_players_zone_seen_at" in indexes
+    downgrade_to(db_path, monkeypatch, "0027")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "world_players" not in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
-    0027 plafond de la séance)."""
+    0027 plafond de la séance, 0028 le monde)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0027"]
+    assert script.get_heads() == ["0028"]
+    assert script.get_revision("0028").down_revision == "0027"
     assert script.get_revision("0027").down_revision == "0026"
     assert script.get_revision("0026").down_revision == "0025"
     assert script.get_revision("0025").down_revision == "0024"

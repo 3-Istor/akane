@@ -298,6 +298,24 @@
   color: var(--paper);
 }
 
+/* Le monde: the same quiet link, a small vermilion torii */
+.home__monde {
+  border-style: solid;
+  border-color: var(--vermilion);
+}
+
+.home__monde-torii {
+  flex-shrink: 0;
+  width: 28px;
+  height: 26px;
+  background:
+    linear-gradient(var(--outline) 0 4px, transparent 4px) 0 0 / 100% 100% no-repeat,
+    linear-gradient(var(--vermilion) 0 0) 0 5px / 100% 4px no-repeat,
+    linear-gradient(var(--vermilion) 0 0) 0 11px / 100% 3px no-repeat,
+    linear-gradient(var(--vermilion) 0 0) 5px 5px / 4px 21px no-repeat,
+    linear-gradient(var(--vermilion) 0 0) 19px 5px / 4px 21px no-repeat;
+}
+
 /* La boucle de nuit (Labo): the session Kon prepared overnight, a paper note under the session button */
 .home__night {
   padding: var(--space-4);

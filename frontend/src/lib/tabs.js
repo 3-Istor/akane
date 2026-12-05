@@ -9,7 +9,7 @@ export const TABS = [
 ]
 
 // Screens that show the bar, and the tab each one lights. Focus screens (session, story, placement, the dojo, the
-// JLPT test, the vigil...) have none: they are activities, entered and left.
+// JLPT test, the vigil, the world...) have none: they are activities, entered and left.
 const TAB_OF = {
   home: 'home',
   survival: 'practice',
