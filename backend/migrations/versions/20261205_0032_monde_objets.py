@@ -1,11 +1,11 @@
 """le monde, quêtes, objets et mots: each learner's objects (the inventory of the world)
 
 Revision ID: 0032
-Revises: 0029
+Revises: 0030
 Create Date: 2026-12-05
 
-Additive: one new table, which the previous release never reads. Chained onto 0029 (le carnet de Kon); another
-open branch adds 0030 (and maybe 0031): rechain this one onto the head of main at merge.
+Additive: one new table, which the previous release never reads. Chained onto 0030 (les quartiers), the head of
+main; numbered 0032 after the 0031 another open branch may add: rechain onto the head of main at merge if needed.
 """
 from typing import Sequence, Union
 
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0032"
-down_revision: Union[str, Sequence[str], None] = "0029"
+down_revision: Union[str, Sequence[str], None] = "0030"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

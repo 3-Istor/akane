@@ -5,8 +5,10 @@ learner, the base of every backend budget.
 
 Migrates the database (Alembic, then the content sync), creates the dev user of scripts/dev_server.py with its
 --seed history, then adds about 640 cards, 15,500 reviews, 4,000 typed answers, 2,500 lookups, 25,000 events and
-67 days of sessions, all relative to now and drawn with a fixed seed. Does nothing when the user already has that
-history. Same data as the performance audit of 2026-12-05 (its heavy_seed.py), so the numbers compare.
+67 days of sessions, all relative to now and drawn with a fixed seed, then runs ANALYZE so the planner has
+statistics, as autovacuum gives production tables (a fresh CI database would otherwise be measured on guesses);
+QOS_ANALYZE=0 skips it, to check that an endpoint does not need statistics. Does nothing when the user already has
+that history. Same data as the performance audit of 2026-12-05 (its heavy_seed.py), so the numbers compare.
 """
 import os
 import random
@@ -20,7 +22,7 @@ BACKEND = Path(__file__).resolve().parents[2] / "backend"
 sys.path.insert(0, str(BACKEND))
 sys.path.insert(0, str(BACKEND / "scripts"))
 
-from sqlalchemy import func, insert, select  # noqa: E402
+from sqlalchemy import func, insert, select, text  # noqa: E402
 
 HEAVY_REVIEWS = 10_000  # more review logs than this: already seeded
 
@@ -92,6 +94,9 @@ def main() -> int:
             print(f"heavy dataset already there (user {uid})")
             return 0
         seed_heavy(db, uid, datetime.now(timezone.utc))
+        if db.get_bind().dialect.name == "postgresql" and os.environ.get("QOS_ANALYZE", "1") != "0":
+            db.execute(text("ANALYZE"))  # what autovacuum does to production tables; the app must not need it
+            db.commit()
         reviews = db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == uid))
     print(f"heavy dataset seeded for user {uid} in {time.monotonic() - started:.1f} s: {reviews} reviews")
     return 0

@@ -9,7 +9,7 @@ install:
 
 check:
 	cd backend && $(PYTHON) -m pytest -q
-	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/kanji ../tools/voice ../tools/fonts
+	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider ../tools/kanji ../tools/voice ../tools/fonts ../tools/content
 	cd frontend && npm run build
 
 # Le monde: the checks of the content sync with the warnings and the count of lines (docs/monde/guide-auteur.md).

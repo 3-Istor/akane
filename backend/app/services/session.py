@@ -8,6 +8,7 @@ from app.content.schema import has_kanji
 from app.models import Card, DayLog, EarWord, Item, LookupLog, ReviewLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
 from app.services import achievements, answers, days, lookups, night, reading_aids, retained, srs, twins, vigil
+from app.services import map as quarters
 from app.services.language import FR, item_fields, pick
 
 # The day's session is about 15 minutes: at most `users.session_due_cap` due cards a Paris day (60 by default; 30,
@@ -158,6 +159,9 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
             .order_by(Item.freq_rank)
             .limit(quota - len(first) + TWIN_SLACK)
         ).all()
+        # Les quartiers: "Découvrir des mots d'ici" puts that district's unseen words first, still within the quota.
+        candidates = [c for c in quarters.discover_first(db, user, now, list(candidates), has_card)
+                      if c.id not in {i.id for i in first}]
         # Les jumeaux: never two look-alike words as new words on the same day.
         items += twins.spread_new_words(db, user, now, first, list(candidates), quota - len(first))
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]
@@ -256,8 +260,10 @@ def cap_due(cards: list[CardOut], cap: int | None, served: set[int], fresh: set[
 
 def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
+    # Les quartiers: "Raviver" puts the due cards of that district next today (never a card that is not due).
     # Mon bilan: the words looked up again and again in stories come next (lookups.pressing_first).
     due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
+    due = quarters.revive_first(db, user, now, due)
     ordered = night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
     cap = due_cap(user)
     if cap is None:

@@ -32,6 +32,8 @@ class User(Base):
     sound_effects: Mapped[bool] = mapped_column(default=True, server_default=sa_true())
     # The day's due cards served at most (about 15 minutes); 0: no limit. The rest stays due for the next days.
     session_due_cap: Mapped[int] = mapped_column(Integer, default=60, server_default="60")
+    # Les quartiers: {"discover": {theme, tier, until}, "revive": {theme, day}} or null (app/services/map.py).
+    map_focus: Mapped[dict | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
