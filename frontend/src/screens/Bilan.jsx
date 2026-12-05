@@ -293,6 +293,8 @@ function Overview({ b }) {
   )
 }
 
+const capitalised = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
+
 // Temps passé: active minutes per day by group of activities (30 days), and every activity this week and last week.
 function TimeCard({ time }) {
   const t = useT()
@@ -340,7 +342,7 @@ function TimeCard({ time }) {
               {weeks.rows.map((r) => (
                 <tr key={r.activity}>
                   <th scope="row">
-                    <span className={`bilan__key bilan__key--t-${timeGroupOf(r.activity)}`} /> {activityName(r.activity)}
+                    <span className={`bilan__key bilan__key--t-${timeGroupOf(r.activity)}`} /> {capitalised(activityName(r.activity))}
                   </th>
                   <td>{t('bilan.time.minutes', { min: r.now })}</td>
                   <td>{t('bilan.time.minutes', { min: r.before })}</td>
