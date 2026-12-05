@@ -148,6 +148,21 @@ function clearNames(els) {
   for (const el of els) if (el?.style) el.style.viewTransitionName = ''
 }
 
+// After a move, a screen reader lands on the new screen's heading, unless the screen already put the focus inside
+// itself (an answer field, a dialog). The heading takes the focus without scrolling and without a ring.
+export function focusScreen(doc = globalThis.document) {
+  const main = doc?.querySelector?.('#root > main')
+  if (!main) return
+  const active = doc.activeElement
+  if (active && active !== doc.body && main.contains(active)) return
+  const target = main.querySelector('h1') ?? main
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus?.({ preventScroll: true })
+}
+
+// The move being played: an older one ending (skipped by a fast second tap) never clears the newer one's kind.
+let navToken = 0
+
 function onHashChange() {
   canonicalise()
   const to = currentPath()
@@ -171,12 +186,14 @@ function onHashChange() {
   if (type === 'enter') lastEnter = tapped ? { from, key: tapped.key } : null
 
   if (!canTransition() || document.visibilityState === 'hidden') {
-    notify()
+    flushSync(notify) // drawn now, so the scroll and the focus apply to the new screen
     placeScroll(to, back)
+    focusScreen()
     return
   }
   const named = []
   const html = document.documentElement
+  const token = ++navToken
   html.dataset.nav = type
   // Entering: the tapped card grows into the new screen. Going back: the screen shrinks into the card it came from.
   if (tapped && onScreen(tapped.el)) {
@@ -194,6 +211,7 @@ function onHashChange() {
     clearNames(named)
     flushSync(notify)
     placeScroll(to, back)
+    focusScreen()
     if (named.length && tapped) {
       const main = document.querySelector('#root > main')
       if (main) {
@@ -216,14 +234,15 @@ function onHashChange() {
   } catch {
     delete html.dataset.nav
     clearNames(named)
-    notify()
+    flushSync(notify)
+    focusScreen()
     return
   }
   transition.finished
     .catch(() => {})
     .finally(() => {
       clearNames(named)
-      if (html.dataset.nav === type) delete html.dataset.nav
+      if (token === navToken) delete html.dataset.nav
     })
 }
 

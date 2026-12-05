@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsePath, redirectedHash } from './router.js'
+import { focusScreen, parsePath, redirectedHash } from './router.js'
 
 describe('parsePath', () => {
   it('treats an empty hash as home', () => {
@@ -106,5 +106,29 @@ describe('twins routes', () => {
   it('opens the list and one group, its "+" escaped', () => {
     expect(parsePath('#/jumeaux')).toEqual({ name: 'twins', params: {} })
     expect(parsePath('#/jumeaux/asagohan%2Bbangohan')).toEqual({ name: 'twin', params: { key: 'asagohan+bangohan' } })
+  })
+})
+
+describe('focusScreen', () => {
+  const fake = ({ inside = false } = {}) => {
+    const attrs = {}
+    const h1 = { focused: null, hasAttribute: (k) => k in attrs, setAttribute: (k, v) => (attrs[k] = v), focus: (o) => (h1.focused = o) }
+    const field = {}
+    const main = { querySelector: () => h1, contains: (el) => el === field }
+    const body = {}
+    return { h1, attrs, doc: { body, activeElement: inside ? field : body, querySelector: () => main } }
+  }
+
+  it("lands on the new screen's heading, without scrolling", () => {
+    const { h1, attrs, doc } = fake()
+    focusScreen(doc)
+    expect(attrs.tabindex).toBe('-1')
+    expect(h1.focused).toEqual({ preventScroll: true })
+  })
+
+  it('leaves the focus a screen gave itself (an answer field)', () => {
+    const { h1, doc } = fake({ inside: true })
+    focusScreen(doc)
+    expect(h1.focused).toBeNull()
   })
 })

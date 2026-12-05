@@ -517,3 +517,9 @@ body::after {
   -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
   mask-image: linear-gradient(to top, #000 30%, transparent);
 }
+
+/* The heading a move puts the focus on (router.js focusScreen) is a landing place for screen readers, not a control:
+   no ring. */
+main h1[tabindex='-1']:focus {
+  outline: none;
+}
