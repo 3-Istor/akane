@@ -21,6 +21,7 @@ def _me(user: User) -> MeOut:
         ai_plan=bool(user.ai_plan),
         flags=events.flags_of(user),
         sound_effects=user.sound_effects is not False,
+        session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
     )
 
 
@@ -39,5 +40,7 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
         user.flags = {**(user.flags or {}), **body.flags}
     if body.sound_effects is not None:
         user.sound_effects = body.sound_effects
+    if body.session_due_cap is not None:
+        user.session_due_cap = body.session_due_cap
     db.commit()
     return _me(user)
