@@ -123,6 +123,7 @@ NEW_FLAGS = {**NEW_FLAGS, "kanji": True}  # test_kanji.py
 NEW_FLAGS = {**NEW_FLAGS, "writing": True}  # test_writing.py
 NEW_FLAGS = {**NEW_FLAGS, "twins": True}  # test_twins.py
 NEW_FLAGS = {**NEW_FLAGS, "speaking": True}  # test_scenes.py
+NEW_FLAGS = {**NEW_FLAGS, "monde": True}  # test_monde.py
 
 
 def test_me_has_default_flags_and_is_admin(client, db):
