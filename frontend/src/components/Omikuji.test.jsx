@@ -12,7 +12,10 @@ function stubStorage(value) {
   vi.stubGlobal('window', { localStorage: { getItem: () => value, setItem: () => {} } })
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  setLanguage(null)
+})
 
 describe('Omikuji', () => {
   it('says what an omikuji is and names the draw plainly, in French', () => {
@@ -55,5 +58,14 @@ describe('the omikuji on Home', () => {
     const at = (tag) => home.indexOf(`<${tag}`)
     expect(at('Omikuji')).toBeGreaterThan(0)
     for (const later of ['NightPlanCard', 'VigilCard', 'NextSteps', 'SceneSuggestion']) expect(at('Omikuji')).toBeLessThan(at(later))
+  })
+
+  // Same trap one card lower: shown before the ema board answered, the vigil card or the scene hint could vanish
+  // (the board carries them) just as the learner reached for it.
+  it('waits for the ema board before showing the cards it may carry', () => {
+    const home = readFileSync(new URL('../screens/Home.jsx', import.meta.url), 'utf8')
+    expect(home).toMatch(/nextSettled && offerVigil\(/)
+    expect(home).toMatch(/nextSettled && !hasSuggestion\(next, 'scene'\)/)
+    expect(home).toMatch(/\.catch\(\(\) => !ignore && setNext\(\[\]\)\)/)
   })
 })
