@@ -205,7 +205,10 @@ export function loadSlowIndex(fetcher = globalThis.fetch) {
 export function resetSlowIndex() {
   slowIndex = null
   slowPromise = null
+  slowBroken.clear()
 }
+
+const slowBroken = new Set() // slow files that would not play: the normal file instead
 
 const WORD_RE = /^\/audio\/words\/([^/]+)\.m4a$/
 const SENTENCE_RE = /^\/audio\/stories\/([^/]+)\/([^/]+)\.m4a$/
@@ -221,7 +224,7 @@ export function spokenSource(url, wanted, slow = slowIndex) {
     if (sentence && slow.stories[decodeURIComponent(sentence[1])]?.has(decodeURIComponent(sentence[2]))) {
       src = `${BASE}/slow/stories/${sentence[1]}/${sentence[2]}.m4a`
     }
-    if (src) return { src, rate: snapRate(wanted / slow.ratio) }
+    if (src && !slowBroken.has(src)) return { src, rate: snapRate(wanted / slow.ratio) }
   }
   return { src: url, rate: wanted }
 }
@@ -241,6 +244,7 @@ let element = null
 let handlers = {}
 let snapshot = { url: null, status: 'idle' } // idle | playing | paused
 let current = { url: null, src: null, spoken: false } // the file really playing (the slow one, sometimes)
+let plays = 0 // counts play() calls: a promise of an older one is ignored
 const listeners = new Set()
 
 function emit(url, status) {
@@ -264,12 +268,7 @@ function player() {
   })
   element.addEventListener('error', () => {
     if (!snapshot.url) return
-    if (current.spoken && current.src !== current.url) {
-      // The slow file would not play: the normal one, stretched. Never a broken button.
-      const { onEnd, onError } = handlers
-      play(current.url, { onEnd, onError, rate, spoken: true })
-      return
-    }
+    if (fallBack()) return
     missing.add(snapshot.url)
     const { onError } = handlers
     finish()
@@ -283,6 +282,7 @@ function player() {
 // rate: x1 unless given. spoken: the learner's speed applies (see playSpoken); `src` is then the file really played.
 export function play(url, { onEnd, onError, rate: playRate = 1, src = url, spoken = false } = {}) {
   const audio = player()
+  const token = ++plays
   handlers = { onEnd, onError }
   current = { url, src, spoken }
   emit(url, 'playing')
@@ -290,11 +290,23 @@ export function play(url, { onEnd, onError, rate: playRate = 1, src = url, spoke
   applyRate(audio, playRate)
   const started = audio.play()
   started?.catch?.((error) => {
-    if (snapshot.url !== url || error?.name === 'AbortError') return // replaced by another play or a stop
+    // Replaced by another play (the same url again too, as the fallback below) or a stop.
+    if (token !== plays || snapshot.url !== url || error?.name === 'AbortError') return
+    if (error?.name === 'NotSupportedError' && fallBack()) return
     const { onError: failed } = handlers
     finish()
     failed?.(error)
   })
+}
+
+// The slow file would not play (the promise or the error event, whichever comes first): the normal one, stretched,
+// and that slow file is not tried again in this visit. Never a broken button. -> true when it took over.
+function fallBack() {
+  if (!(current.spoken && current.src !== current.url)) return false
+  slowBroken.add(current.src)
+  const { onEnd, onError } = handlers
+  play(current.url, { onEnd, onError, rate, spoken: true })
+  return true
 }
 
 // Spoken audio (story sentences, words, examples) at the learner's speed, from the slow variant when there is one.

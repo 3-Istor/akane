@@ -160,6 +160,43 @@ describe('play', () => {
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
 
+  it('falls back too when the play promise fails first, and a late rejection does not stop the fallback', async () => {
+    await loadSlowIndex(async () => json(SLOW))
+    setRate(0.75)
+    const notSupported = Object.assign(new Error('no source'), { name: 'NotSupportedError' })
+    let reject
+    FakeAudio.prototype.play = function play() {
+      if (this.src.includes('/slow/')) return new Promise((_, r) => (reject = r))
+      return Promise.resolve()
+    }
+    try {
+      const onError = vi.fn()
+      playSpoken('/audio/stories/ramen-sous-la-pluie/01.m4a', { onError })
+      FakeAudio.last.fire('error') // the event first: the normal file takes over
+      reject(notSupported) // then the slow file's promise: ignored
+      await Promise.resolve()
+      await Promise.resolve()
+      expect(FakeAudio.last.src).toBe('/audio/stories/ramen-sous-la-pluie/01.m4a')
+      expect(getSnapshot().status).toBe('playing')
+      expect(onError).not.toHaveBeenCalled()
+      // That slow file is not tried again.
+      playSpoken('/audio/stories/ramen-sous-la-pluie/01.m4a')
+      expect(FakeAudio.last.src).toBe('/audio/stories/ramen-sous-la-pluie/01.m4a')
+      // The promise first (another slow file): the fallback too.
+      playSpoken('/audio/stories/ramen-sous-la-pluie/02.m4a', { onError })
+      expect(FakeAudio.last.src).toBe('/audio/slow/stories/ramen-sous-la-pluie/02.m4a')
+      reject(notSupported)
+      await Promise.resolve()
+      await Promise.resolve()
+      expect(FakeAudio.last.src).toBe('/audio/stories/ramen-sous-la-pluie/02.m4a')
+      expect(onError).not.toHaveBeenCalled()
+    } finally {
+      FakeAudio.prototype.play = function play() {
+        return Promise.resolve()
+      }
+    }
+  })
+
   it('changes the speed of the sound being heard at once', () => {
     setRate(1)
     playSpoken('/audio/words/kasa.m4a')
