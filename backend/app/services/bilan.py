@@ -1,16 +1,17 @@
-"""Mon bilan: the learner's own analysis, from the tables that already exist (no migration).
+"""Mon bilan: the learner's own analysis, from the tables that already exist (no table of its own).
 
 Macro (retention over time, workload, retained words per week), meso (families of words, meaning vs reading,
 sure vs guessing, other exercises) and micro (one row per word with its tags and reasons, its history).
 Design and sources: docs/superpowers/specs/2026-12-03-bilan-design.md. Every query filters on the learner."""
 import re
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
 from statistics import median
+from threading import Lock
 
 import fsrs
-from sqlalchemy import select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from app.content.jlpt import LISTENING, LISTENING_DB
@@ -102,31 +103,87 @@ def _median(values: list) -> float | None:
 # ------------------------------------------------------------------ loading
 
 
+class CardRow:
+    """A card as plain values (an ORM object costs an attribute lookup per read: the whole history is read)."""
+    __slots__ = ("id", "item_id", "kind", "state", "stability", "difficulty", "due", "last_review", "verified")
+
+    def __init__(self, id, item_id, kind, state, stability, difficulty, due, last_review, verified):
+        self.id, self.item_id, self.kind, self.state = id, item_id, kind, state
+        self.stability, self.difficulty, self.verified = stability, difficulty, verified
+        self.due = srs.as_utc(due)
+        self.last_review = srs.as_utc(last_review) if last_review is not None else None
+
+
+class LogRow:
+    """One review, with its moment in UTC and its Paris day computed once."""
+    __slots__ = ("id", "card_id", "rating", "at", "day", "duration_ms", "state_before", "stability_after",
+                 "reviewed_at")
+
+    def __init__(self, id, card_id, rating, reviewed_at, duration_ms, state_before, stability_after, days_of=None):
+        self.id, self.card_id, self.rating = id, card_id, rating
+        self.at = self.reviewed_at = srs.as_utc(reviewed_at)
+        self.day = days_of(self.at) if days_of is not None else days.today(self.at)
+        self.duration_ms, self.state_before, self.stability_after = duration_ms, state_before, stability_after
+
+
+def _paris_days():
+    """The Paris day of a UTC moment, memoized by hour (the zone changes on whole hours): the history has tens of
+    thousands of reviews over a few hundred hours."""
+    memo: dict[int, date] = {}
+
+    def day_of(at: datetime) -> date:
+        hour = int(at.timestamp()) // 3600
+        d = memo.get(hour)
+        if d is None:
+            d = memo[hour] = days.today(at)
+        return d
+
+    return day_of
+
+
+CARD_COLUMNS = (Card.id, Card.item_id, Card.kind, Card.state, Card.stability, Card.difficulty, Card.due,
+                Card.last_review, Card.verified)
+LOG_COLUMNS = (ReviewLog.id, ReviewLog.card_id, ReviewLog.rating, ReviewLog.reviewed_at, ReviewLog.duration_ms,
+               ReviewLog.state_before, ReviewLog.stability_after)
+
+
 @dataclass
 class Data:
     now: datetime
-    cards: list[Card]
+    cards: list[CardRow]
     items: dict[int, Item]
-    logs: dict[int, list[ReviewLog]]  # by card id, oldest first
-    answers: list[AnswerLog]
-    lookups: list[LookupLog]
+    logs: dict[int, list[LogRow]]  # by card id, oldest first
+    answers: list  # rows (item_id, verdict, confident, confused_with_item_id, first_typed)
+    lookups: list  # rows (item_id, kind, story_id, created_at)
     writing: dict[str, WritingChar]
     twin_confusions: dict[str, set[str]] = field(default_factory=dict)
     ear: set[int] = field(default_factory=set)  # words ticked "known by ear, not the kanji" (EarWord)
+    _all_logs: list | None = None
+    _medians: dict | None = None
 
-    def all_logs(self) -> list[tuple[Card, ReviewLog]]:
-        by_id = {c.id: c for c in self.cards}
-        return [(by_id[cid], log) for cid, logs in self.logs.items() if cid in by_id for log in logs]
+    def all_logs(self) -> list[tuple[CardRow, LogRow]]:
+        if self._all_logs is None:
+            by_id = {c.id: c for c in self.cards}
+            self._all_logs = [(by_id[cid], log) for cid, logs in self.logs.items() if cid in by_id for log in logs]
+        return self._all_logs
 
 
 def load(db: Session, user: User, now: datetime) -> Data:
-    cards = list(db.scalars(select(Card).where(Card.user_id == user.id)))
-    logs: dict[int, list[ReviewLog]] = defaultdict(list)
-    for log in db.scalars(select(ReviewLog).where(ReviewLog.user_id == user.id).order_by(ReviewLog.reviewed_at,
-                                                                                         ReviewLog.id)):
-        logs[log.card_id].append(log)
-    answers = list(db.scalars(select(AnswerLog).where(AnswerLog.user_id == user.id).order_by(AnswerLog.created_at)))
-    looks = list(db.scalars(select(LookupLog).where(LookupLog.user_id == user.id, LookupLog.item_id.is_not(None))))
+    cards = [CardRow(*r) for r in db.execute(select(*CARD_COLUMNS).where(Card.user_id == user.id))]
+    logs: dict[int, list[LogRow]] = defaultdict(list)
+    day_of = _paris_days()
+    for r in db.execute(select(*LOG_COLUMNS).where(ReviewLog.user_id == user.id)
+                        .order_by(ReviewLog.reviewed_at, ReviewLog.id)):
+        logs[r[1]].append(LogRow(*r, days_of=day_of))
+    # Plain rows, not ORM objects: only the columns read below.
+    answers = db.execute(
+        select(AnswerLog.item_id, AnswerLog.verdict, AnswerLog.confident, AnswerLog.confused_with_item_id,
+               AnswerLog.first_typed).where(AnswerLog.user_id == user.id).order_by(AnswerLog.created_at)
+    ).all()
+    looks = db.execute(
+        select(LookupLog.item_id, LookupLog.kind, LookupLog.story_id, LookupLog.created_at)
+        .where(LookupLog.user_id == user.id, LookupLog.item_id.is_not(None))
+    ).all()
     writing = {w.char: w for w in db.scalars(select(WritingChar).where(WritingChar.user_id == user.id))}
     twin: dict[str, set[str]] = defaultdict(set)
     for answers_of_round in db.scalars(select(TwinRound.answers).where(TwinRound.user_id == user.id)):
@@ -173,12 +230,13 @@ def card_stats(card: Card, logs: list[ReviewLog], now: datetime) -> dict:
 
 
 def _kind_medians(data: Data) -> dict[str, float | None]:
-    out = {}
-    for kind in (srs.MEANING, srs.READING):
-        values = [min(log.duration_ms, LATENCY_CAP_MS) for c, log in data.all_logs()
-                  if c.kind == kind and log.rating >= 3 and log.duration_ms]
-        out[kind] = median(values) if values else None
-    return out
+    if data._medians is None:
+        values: dict[str, list[int]] = {srs.MEANING: [], srs.READING: []}
+        for c, log in data.all_logs():
+            if log.rating >= 3 and log.duration_ms and c.kind in values:
+                values[c.kind].append(min(log.duration_ms, LATENCY_CAP_MS))
+        data._medians = {k: (median(v) if v else None) for k, v in values.items()}
+    return data._medians
 
 
 def _item_out(item: Item, lang: str) -> dict:
@@ -308,15 +366,18 @@ def _tag(r: dict, medians: dict) -> None:
 
 
 def _solid_timeline(data: Data) -> list[tuple[datetime, int]]:
-    """(moment, +1 or -1) each time a card becomes solid or stops being solid, from its review log."""
+    """(moment, +1 or -1) each time a word becomes retained or stops being retained (its meaning card solid, as
+    app/services/retained.py), from its review log."""
     events = []
     for card in data.cards:
+        if card.kind != srs.MEANING:
+            continue
         verified, solid = False, False
         for log in data.logs.get(card.id, []):
             verified = verified or log.rating >= 3
             now_solid = verified and (log.stability_after or 0) >= srs.SOLID_DAYS
             if now_solid != solid:
-                events.append((srs.as_utc(log.reviewed_at), 1 if now_solid else -1))
+                events.append((log.at, 1 if now_solid else -1))
                 solid = now_solid
     return sorted(events)
 
@@ -327,45 +388,57 @@ def overview(data: Data) -> dict:
     logs = data.all_logs()
     since = now - timedelta(days=WINDOW_DAYS)
 
-    # Reviews, agains and minutes per Paris day, 30 days.
+    # One pass over the history: reviews, agains and minutes per Paris day (30 days), per week (12 weeks), and the
+    # true retention over 30 days by kind.
     window = [today - timedelta(days=i) for i in range(WINDOW_DAYS - 1, -1, -1)]
     per_day = {d: {"day": d.isoformat(), "reviews": 0, "again": 0, "ms": 0} for d in window}
-    for _, log in logs:
-        d = days.today(srs.as_utc(log.reviewed_at))
-        if d in per_day:
-            per_day[d]["reviews"] += 1
-            per_day[d]["again"] += log.rating == 1
-            per_day[d]["ms"] += min(log.duration_ms or 0, LATENCY_CAP_MS)
+    monday = days.week_bounds(today)[0]
+    mondays = [monday - timedelta(weeks=i) for i in range(WEEKS - 1, -1, -1)]
+    first_monday = mondays[0]
+    week_reviews = [0] * WEEKS
+    week_ret = [{srs.MEANING: [0, 0], srs.READING: [0, 0]} for _ in mondays]
+    ret30 = {srs.MEANING: [0, 0], srs.READING: [0, 0]}
+    recent_n, recent_ms, recent_days = 0, 0, set()
+    for card, log in logs:
+        d = log.day
+        pd = per_day.get(d)
+        if pd is not None:
+            pd["reviews"] += 1
+            pd["again"] += log.rating == 1
+            pd["ms"] += min(log.duration_ms or 0, LATENCY_CAP_MS)
+        w = (d - first_monday).days // 7
+        if 0 <= w < WEEKS:
+            week_reviews[w] += 1
+            if log.state_before == REVIEW and card.kind in week_ret[w]:
+                acc = week_ret[w][card.kind]
+                acc[0] += 1
+                acc[1] += log.rating >= PASS
+        if log.at >= since:
+            recent_n += 1
+            recent_ms += min(log.duration_ms or 0, LATENCY_CAP_MS)
+            recent_days.add(d)
+            if log.state_before == REVIEW and card.kind in ret30:
+                ret30[card.kind][0] += 1
+                ret30[card.kind][1] += log.rating >= PASS
     day_rows = [{"day": v["day"], "reviews": v["reviews"], "again": v["again"], "minutes": round(v["ms"] / 60000, 1)}
                 for v in per_day.values()]
 
-    # Weeks: retained at the end of each week, newly retained, true retention by kind.
-    monday = days.week_bounds(today)[0]
-    mondays = [monday - timedelta(weeks=i) for i in range(WEEKS - 1, -1, -1)]
+    # Weeks: words retained at the end of each week, newly retained, true retention by kind.
     timeline = _solid_timeline(data)
     weeks = []
-    for start in mondays:
+    for i, start in enumerate(mondays):
         begin, end = _paris_start(start), _paris_start(start + timedelta(days=7))
         solid = sum(delta for at, delta in timeline if at < end)
         gained = sum(1 for at, delta in timeline if begin <= at < end and delta > 0)
-        ret = {srs.MEANING: [0, 0], srs.READING: [0, 0]}
-        reviews = 0
-        for card, log in logs:
-            at = srs.as_utc(log.reviewed_at)
-            if begin <= at < end:
-                reviews += 1
-                if log.state_before == REVIEW and card.kind in ret:
-                    ret[card.kind][0] += 1
-                    ret[card.kind][1] += log.rating >= PASS
         weeks.append({
-            "week": start.isoformat(), "solid": solid, "gained": gained, "reviews": reviews,
-            "retention": {k: {"n": n, "ok": _rate(n, ok)} for k, (n, ok) in ret.items()},
+            "week": start.isoformat(), "solid": solid, "gained": gained, "reviews": week_reviews[i],
+            "retention": {k: {"n": n, "ok": _rate(n, ok)} for k, (n, ok) in week_ret[i].items()},
         })
 
     # Workload ahead: cards due per Paris day; overdue ones count for today.
     forecast = {today + timedelta(days=i): 0 for i in range(FORECAST_DAYS)}
     for card in data.cards:
-        d = max(today, days.today(srs.as_utc(card.due)))
+        d = max(today, days.today(card.due))
         if d in forecast:
             forecast[d] += 1
     forecast_rows = [{"day": d.isoformat(), "due": n} for d, n in forecast.items()]
@@ -373,14 +446,19 @@ def overview(data: Data) -> dict:
     # Where the cards are, by stability.
     stages = {k: {"new": 0, "short": 0, "week": 0, "month": 0, "solid": 0} for k in (srs.MEANING, srs.READING)}
     rs = []
+    reviewed = {cid for cid, lg in data.logs.items() if lg}
+    words_on_way = 0
     for card in data.cards:
         st = stages.get(card.kind)
         if st is None:
             continue
         s = card.stability or 0
+        solid = srs.is_solid(card)
+        if card.kind == srs.MEANING and not solid and card.id in reviewed:
+            words_on_way += 1
         if card.last_review is None:
             st["new"] += 1
-        elif srs.is_solid(card):
+        elif solid:
             st["solid"] += 1
         elif s < 1:
             st["short"] += 1
@@ -393,23 +471,20 @@ def overview(data: Data) -> dict:
             if r is not None:
                 rs.append(r)
 
-    # True retention over 30 days, by kind and together.
-    ret30 = {srs.MEANING: [0, 0], srs.READING: [0, 0]}
-    for card, log in logs:
-        if log.state_before == REVIEW and srs.as_utc(log.reviewed_at) >= since and card.kind in ret30:
-            ret30[card.kind][0] += 1
-            ret30[card.kind][1] += log.rating >= PASS
     n_all = sum(v[0] for v in ret30.values())
     ok_all = sum(v[1] for v in ret30.values())
-
-    recent = [log for _, log in logs if srs.as_utc(log.reviewed_at) >= since]
+    words_solid = stages[srs.MEANING]["solid"]
     return {
         "cards": len(data.cards),
-        "solid": sum(1 for c in data.cards if srs.is_solid(c)),
+        # One definition of "mots retenus" (app/services/retained.py): meaning cards solid; readings apart.
+        "solid": words_solid,
+        "words_retained": words_solid,
+        "readings_retained": stages[srs.READING]["solid"],
+        "words_on_way": words_on_way,
         "reviews_total": len(logs),
-        "reviews_30d": len(recent),
-        "active_days_30d": len({days.today(srs.as_utc(log.reviewed_at)) for log in recent}),
-        "minutes_30d": round(sum(min(log.duration_ms or 0, LATENCY_CAP_MS) for log in recent) / 60000, 1),
+        "reviews_30d": recent_n,
+        "active_days_30d": len(recent_days),
+        "minutes_30d": round(recent_ms / 60000, 1),
         "desired_retention": srs.DESIRED_RETENTION,
         "retention_30d": {
             **{k: {"n": n, "ok": _rate(n, ok)} for k, (n, ok) in ret30.items()},
@@ -431,7 +506,7 @@ def curve(data: Data) -> list[dict]:
         for prev, log in zip(logs, logs[1:]):
             if log.state_before != REVIEW:
                 continue
-            t = _days_between(prev.reviewed_at, log.reviewed_at)
+            t = (log.at - prev.at).total_seconds() / 86400
             r = retrievability(prev.stability_after, t)
             for b in buckets:
                 if t >= b["from"] and (b["to"] is None or t < b["to"] + 1):
@@ -458,7 +533,7 @@ def kinds(data: Data, rows: list[dict]) -> dict:
         for c in cards:
             logs = data.logs.get(c.id, [])
             for i, log in enumerate(logs):
-                if srs.as_utc(log.reviewed_at) < since:
+                if log.at < since:
                     continue
                 if log.state_before == REVIEW:
                     n += 1
@@ -491,7 +566,7 @@ def families(data: Data, rows: list[dict]) -> list[dict]:
     per_item: dict[int, list[int]] = defaultdict(lambda: [0, 0, 0, 0])  # reviews, again, review-state n, ok
     for c in data.cards:
         for i, log in enumerate(data.logs.get(c.id, [])):
-            if srs.as_utc(log.reviewed_at) < since:
+            if log.at < since:
                 continue
             acc = per_item[c.item_id]
             if i > 0:
@@ -626,20 +701,68 @@ def advice(ov: dict, fams: list[dict], rows: list[dict], cal: dict) -> list[dict
 # ------------------------------------------------------------------ the endpoints
 
 
-def bilan(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
+# The analysis of a learner is kept in memory until something it reads changes (a review, a new card, a typed
+# answer, a lookup, a written character, a twins round, a word known by ear), the hour turns (retrievability and
+# windows move with the clock) or the language changes. Only a cache: a miss computes everything again, so a
+# restarted or scaled pod is right at once. Exercises and time are read fresh each time (cheap queries).
+CACHE_SIZE = 16
+_cache: "OrderedDict[tuple, dict]" = OrderedDict()
+_cache_lock = Lock()
+
+
+def _fingerprint(db: Session, user: User) -> tuple:
+    """Aggregates over the learner's rows (indexed by user), in one statement: a few milliseconds."""
+    uid = user.id
+    parts = [
+        (Card.user_id, [func.count(Card.id), func.max(Card.id), func.max(Card.last_review), func.sum(Card.stability),
+                        func.sum(case((Card.verified.is_(True), 1), else_=0))]),
+        (ReviewLog.user_id, [func.count(ReviewLog.id), func.max(ReviewLog.id)]),
+        (AnswerLog.user_id, [func.count(AnswerLog.id), func.max(AnswerLog.id)]),
+        (LookupLog.user_id, [func.count(LookupLog.id), func.max(LookupLog.id)]),
+        (WritingChar.user_id, [func.count(WritingChar.id), func.sum(WritingChar.attempts),
+                               func.sum(WritingChar.misses)]),
+        (TwinRound.user_id, [func.count(TwinRound.id), func.max(TwinRound.id)]),
+        (EarWord.user_id, [func.count(EarWord.id), func.max(EarWord.id)]),
+    ]
+    cols = [select(agg).where(owner == uid).scalar_subquery() for owner, aggs in parts for agg in aggs]
+    return tuple(db.execute(select(*cols)).one())
+
+
+def _core(db: Session, user: User, now: datetime, lang: str) -> dict:
+    """rows, overview, families, calibration and kinds: computed once per change of the learner's data."""
+    hour = now.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    key = (str(db.get_bind().url), user.id, lang, hour, _fingerprint(db, user))
+    with _cache_lock:
+        hit = _cache.get(key)
+        if hit is not None:
+            _cache.move_to_end(key)
+            return hit
     data = load(db, user, now)
     rows = word_rows(data, lang)
     ov = overview(data)
     fams = families(data, rows)
     cal = calibration(data)
+    core = {"rows": rows, "overview": ov, "families": fams, "calibration": cal, "kinds": kinds(data, rows),
+            "tags": {t: sum(1 for r in rows if t in r["tags"]) for t in TAGS},
+            "ids": {i.slug: i.id for i in data.items.values()}, "medians": _kind_medians(data)}
+    with _cache_lock:
+        _cache[key] = core
+        while len(_cache) > CACHE_SIZE:
+            _cache.popitem(last=False)
+    return core
+
+
+def bilan(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
+    core = _core(db, user, now, lang)
+    rows, ov, fams, cal = core["rows"], core["overview"], core["families"], core["calibration"]
     return {
         "generated_at": now,
         "overview": ov,
-        "kinds": kinds(data, rows),
+        "kinds": core["kinds"],
         "families": fams,
         "calibration": cal,
         "exercises": exercises(db, user, now),
-        "tags": {t: sum(1 for r in rows if t in r["tags"]) for t in TAGS},
+        "tags": core["tags"],
         "words": len(rows),
         "advice": advice(ov, fams, rows, cal),
         "time": time_spent.summary(db, user, now),
@@ -647,7 +770,25 @@ def bilan(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
 
 
 def words(db: Session, user: User, now: datetime, lang: str = FR) -> list[dict]:
-    return word_rows(load(db, user, now), lang)
+    return _core(db, user, now, lang)["rows"]
+
+
+WORDS_PAGE = 30
+WORDS_PAGE_MAX = 100
+WORD_FILTERS = ("all",) + TAGS
+
+
+def words_page(db: Session, user: User, now: datetime, lang: str = FR, filter: str = "all", offset: int = 0,
+               limit: int = WORDS_PAGE) -> dict:
+    """One page of the words (most trouble first), with the count of each filter: the screen is not 45,000 px
+    tall and the answer not 345 KB."""
+    core = _core(db, user, now, lang)
+    rows = core["rows"]
+    shown = rows if filter == "all" else [r for r in rows if filter in r["tags"]]
+    page = shown[offset:offset + limit]
+    nxt = offset + len(page)
+    return {"rows": page, "total": len(shown), "counts": {"all": len(rows), **core["tags"]},
+            "next_offset": nxt if nxt < len(shown) else None}
 
 
 class UnknownWord(Exception):
@@ -763,11 +904,8 @@ LEGEND = {
 
 
 def export(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
-    data = load(db, user, now)
-    rows = word_rows(data, lang)
-    ov = overview(data)
-    fams = families(data, rows)
-    cal = calibration(data)
+    core = _core(db, user, now, lang)
+    rows, ov, fams, cal = core["rows"], core["overview"], core["families"], core["calibration"]
     journal_rows = journal(db, user, None, EXPORT_JOURNAL, None, lang)["entries"]
     return {
         "v": 1,
@@ -778,7 +916,7 @@ def export(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
                      "desired_retention": srs.DESIRED_RETENTION, "solid_days": srs.SOLID_DAYS},
         "legend": LEGEND,
         "overview": ov,
-        "kinds": kinds(data, rows),
+        "kinds": core["kinds"],
         "families": fams,
         "calibration": cal,
         "exercises": exercises(db, user, now),
@@ -804,12 +942,8 @@ def export(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
 
 def digest_part(db: Session, user: User, now: datetime) -> dict:
     """A few aggregates for get_learner_digest: numbers and content ids only."""
-    data = load(db, user, now)
-    rows = word_rows(data)
-    ids = {i.slug: i.id for i in data.items.values()}
-    fams = families(data, rows)
-    cal = calibration(data)
-    medians = _kind_medians(data)
+    core = _core(db, user, now, FR)
+    rows, ids, fams, cal, medians = core["rows"], core["ids"], core["families"], core["calibration"], core["medians"]
     return {
         "weak": [{"f": f["id"], "n": f["reviews"], "again": f["again_rate"], "lk": f["lookups"]}
                  for f in fams if f["status"] == "weak"][:3],

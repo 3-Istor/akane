@@ -163,7 +163,8 @@ export default function App() {
   const { name, params } = useRoute()
   // The profile's language, whatever screen opens first (getMe applies it).
   useEffect(() => {
-    getMe().catch(() => {})
+    // Home brings it in GET /api/home (lib/home.js): one request less on the usual first screen.
+    if (parsePath(window.location.hash).name !== 'home') getMe().catch(() => {})
     prefetchScreens()
     // The version of each Japanese audio file, so a regenerated one is never replayed from an old cache.
     loadAudioVersions()

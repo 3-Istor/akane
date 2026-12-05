@@ -51,6 +51,13 @@ class WordRow(BaseModel):
     trouble: int = 0
 
 
+class WordPage(BaseModel):
+    rows: list[WordRow]
+    total: int  # rows of this filter
+    counts: dict[str, int]  # rows of each filter ("all" and each tag)
+    next_offset: int | None
+
+
 class JournalEntry(BaseModel):
     id: int
     at: datetime

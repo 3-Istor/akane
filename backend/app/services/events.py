@@ -1,13 +1,13 @@
 """Usage events, the Labo test switches and the admin usage dashboard."""
 from datetime import datetime, timedelta
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Card, DayLog, Event, Profile, ReviewLog, User
+from app.models import DayLog, Event, Profile, ReviewLog, User
 from app.schemas.events import FLAGS, RETENTION_DAYS
-from app.services import days
+from app.services import days, retained
 from app.services.text import one_line, without_address
 
 _PURGE_EVERY = timedelta(hours=1)
@@ -77,13 +77,9 @@ def usage(db: Session, now: datetime, period: int) -> dict:
         if before == 2:
             kept.setdefault(uid, []).append(rating)
 
-    solid = dict(
-        db.execute(
-            select(Card.user_id, func.count(Card.id))
-            .where(Card.verified.is_(True), Card.stability >= 21)
-            .group_by(Card.user_id)
-        ).all()
-    )
+    # One definition of "mots retenus" (app/services/retained.py): meaning cards; readings apart.
+    solid = retained.words_by_user(db)
+    solid_readings = retained.readings_by_user(db)
 
     counts: dict[int, dict[str, int]] = {}
     for e in db.scalars(select(Event).where(Event.created_at >= since)):
@@ -112,6 +108,7 @@ def usage(db: Session, now: datetime, period: int) -> dict:
                 "reviews": len(reviews.get(u.id, ())),
                 "retention": sum(1 for r in mine if r >= 2) / len(mine) if mine else None,
                 "retained_words": solid.get(u.id, 0),
+                "retained_readings": solid_readings.get(u.id, 0),
                 "events": counts.get(u.id, {}),
             }
         )

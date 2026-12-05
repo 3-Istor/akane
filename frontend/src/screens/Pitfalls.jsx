@@ -105,12 +105,28 @@ function Repeated({ entry }) {
   )
 }
 
+// The lists come a few at a time: with months of history they made a page of 38,000 px, the button at its foot.
+const FIRST = 10
+const MORE = 20
+
+function MoreButton({ shown, total, onMore }) {
+  const t = useT()
+  if (shown >= total) return null
+  return (
+    <button type="button" className="link-action pitfalls__more" onClick={onMore}>
+      {t('pitfalls.more', { n: total - shown })}
+    </button>
+  )
+}
+
 export default function Pitfalls() {
   const t = useT()
   const [data, setData] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [shownConfusions, setShownConfusions] = useState(FIRST)
+  const [shownRepeated, setShownRepeated] = useState(FIRST)
 
   useEffect(() => {
     let ignore = false
@@ -192,10 +208,11 @@ export default function Pitfalls() {
                 {t('pitfalls.confusions')}
               </h2>
               <ul className="pitfalls__list">
-                {confusions.map((entry) => (
+                {confusions.slice(0, shownConfusions).map((entry) => (
                   <Confusion key={`${entry.item.slug}-${entry.confused_with.slug}`} entry={entry} />
                 ))}
               </ul>
+              <MoreButton shown={shownConfusions} total={confusions.length} onMore={() => setShownConfusions((n) => n + MORE)} />
             </section>
           )}
 
@@ -205,10 +222,11 @@ export default function Pitfalls() {
                 {t('pitfalls.repeated')}
               </h2>
               <ul className="pitfalls__list">
-                {repeated.map((entry) => (
+                {repeated.slice(0, shownRepeated).map((entry) => (
                   <Repeated key={`${entry.item.slug}-${entry.typed}`} entry={entry} />
                 ))}
               </ul>
+              <MoreButton shown={shownRepeated} total={repeated.length} onMore={() => setShownRepeated((n) => n + MORE)} />
             </section>
           )}
 

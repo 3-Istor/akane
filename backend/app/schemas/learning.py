@@ -19,6 +19,8 @@ class MeOut(BaseModel):
     flags: dict[str, bool] = Field(default_factory=lambda: dict(FLAGS))
     # The soft sound effects (a profile setting, not a Labo test).
     sound_effects: bool = True
+    # The day's due cards served at most (30, 60, 100; 0: no limit).
+    session_due_cap: int = 60
 
 
 class SettingsIn(BaseModel):
@@ -29,6 +31,7 @@ class SettingsIn(BaseModel):
     # Test switches of the Labo; only the keys in schemas.events.FLAGS.
     flags: dict[str, StrictBool] | None = None
     sound_effects: StrictBool | None = None
+    session_due_cap: Literal[30, 60, 100, 0] | None = None
 
     @field_validator("flags")
     @classmethod

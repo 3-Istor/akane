@@ -2,7 +2,7 @@
 // page (#/bilan/mot/<slug>). Every view says in one sentence what to do when something is weak; no score, no
 // comparison with anyone. Numbers come from the server (app/services/bilan.py); lib/bilan.js words them.
 import { useEffect, useState } from 'react'
-import { BILAN_EXPORT_URL, getBilan, getBilanExport, getBilanJournal, getBilanWord, getBilanWords } from '../api.js'
+import { BILAN_EXPORT_URL, getBilan, getBilanExport, getBilanJournal, getBilanWord, getBilanWordPage } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -12,8 +12,6 @@ import {
   adviceText,
   dateTime,
   familyName,
-  filterCounts,
-  filterWords,
   FILTERS,
   kanjiOf,
   pct,
@@ -82,8 +80,10 @@ function Todo({ children }) {
 function Figures({ ov }) {
   const t = useT()
   const items = [
-    ['bilan.fig.solid', ov.solid],
-    ['bilan.fig.onTheWay', Math.max(0, ov.cards - ov.solid)],
+    // One definition of "mots retenus" (backend app/services/retained.py): words by their meaning card, readings apart.
+    ['bilan.fig.solid', ov.words_retained ?? ov.solid],
+    ['bilan.fig.readings', ov.readings_retained ?? 0],
+    ['bilan.fig.onTheWay', ov.words_on_way ?? Math.max(0, ov.cards - ov.solid)],
     ['bilan.fig.reviews30', ov.reviews_30d],
     ['bilan.fig.days30', ov.active_days_30d],
     ['bilan.fig.minutes30', Math.round(ov.minutes_30d)],
@@ -535,14 +535,45 @@ function WordLine({ w }) {
   )
 }
 
+// The words by pages of 30, most trouble first (GET /api/bilan/wordlist): the page is not 45,000 px tall.
 function Words() {
   const t = useT()
-  const [filter, setFilter] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('f') ?? 'all')
-  const { data, error, retry } = useLoad(getBilanWords, [])
-  if (error) return <Failed error={error} retry={retry} />
-  if (!data) return <p className="muted">{t('bilan.loading')}</p>
-  const counts = filterCounts(data)
-  const shown = filterWords(data, FILTERS.includes(filter) ? filter : 'all')
+  const [filter, setFilter] = useState(() => {
+    const f = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('f')
+    return FILTERS.includes(f) ? f : 'all'
+  })
+  const [page, setPage] = useState(null) // {rows, total, counts, next_offset}
+  const [state, setState] = useState('loading') // 'loading' | 'done' | an error message
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let ignore = false
+    setState('loading')
+    setPage(null)
+    getBilanWordPage({ filter })
+      .then((p) => {
+        if (ignore) return
+        setPage(p)
+        setState('done')
+      })
+      .catch((e) => !ignore && setState(errorMessage(e)))
+    return () => {
+      ignore = true
+    }
+  }, [filter, attempt])
+
+  const more = () => {
+    setState('loading')
+    getBilanWordPage({ filter, offset: page.next_offset })
+      .then((p) => {
+        setPage((prev) => ({ ...p, rows: [...(prev?.rows ?? []), ...p.rows] }))
+        setState('done')
+      })
+      .catch((e) => setState(errorMessage(e)))
+  }
+
+  const counts = page?.counts ?? null
+  const shown = page?.rows ?? []
   return (
     <>
       <div className="bilan__filters" role="group" aria-label={t('bilan.words.filters')}>
@@ -554,20 +585,28 @@ function Words() {
             aria-pressed={f === filter}
             onClick={() => setFilter(f)}
           >
-            {t(`bilan.filter.${f}`)} <span className="bilan__filter-n">{counts[f]}</span>
+            {t(`bilan.filter.${f}`)} {counts && <span className="bilan__filter-n">{counts[f] ?? 0}</span>}
           </button>
         ))}
       </div>
       <p className="bilan__intro">{t(`bilan.filter.${filter}.hint`)}</p>
       {filter !== 'all' && shown.length > 0 && <Todo>{t(`bilan.filter.${filter}.todo`)}</Todo>}
-      {shown.length === 0 ? (
-        <p className="muted">{t('bilan.words.none')}</p>
-      ) : (
+      {state === 'done' && shown.length === 0 && <p className="muted">{t('bilan.words.none')}</p>}
+      {shown.length > 0 && (
         <ul className="bilan__words card">
           {shown.map((w) => (
             <WordLine key={w.slug} w={w} />
           ))}
         </ul>
+      )}
+      {state === 'loading' && <p className="muted">{t('bilan.loading')}</p>}
+      {state !== 'loading' && state !== 'done' && (
+        <Failed error={state} retry={() => (page ? more() : setAttempt((n) => n + 1))} />
+      )}
+      {state === 'done' && page?.next_offset != null && (
+        <Button variant="paper" size="md" onClick={more}>
+          {t('bilan.words.more', { n: page.total - shown.length })}
+        </Button>
       )}
     </>
   )

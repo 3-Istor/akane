@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getAchievements, getMe, saveProfile } from '../api.js'
+import { getAchievements, getMe, saveProfile, updateSettings } from '../api.js'
 import Art, { ArtImg } from '../components/Art.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -186,6 +186,67 @@ function LanguagePicker({ setting, onPick, busy }) {
           </button>
         ))}
       </div>
+    </section>
+  )
+}
+
+// "Ma séance": the day's due cards served at most (about 15 minutes at 60); the others stay due for the next days.
+const DUE_CAPS = [30, 60, 100, 0]
+
+function SessionCapSetting() {
+  const t = useT()
+  const [cap, setCap] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let ignore = false
+    getMe()
+      .then((me) => !ignore && setCap(me?.session_due_cap ?? 60))
+      .catch(() => !ignore && setCap(60))
+    return () => {
+      ignore = true
+    }
+  }, [])
+  const pick = async (value) => {
+    if (value === cap || busy) return
+    const previous = cap
+    setCap(value)
+    setBusy(true)
+    try {
+      const me = await updateSettings({ session_due_cap: value })
+      setCap(me?.session_due_cap ?? value)
+      setError('')
+    } catch (e) {
+      setCap(previous)
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="card profile__cap" aria-labelledby="cap-title">
+      <h2 id="cap-title" className="picker__title">
+        {t('profile.cap.title')}
+      </h2>
+      <div className="language-choice language-choice--four" role="radiogroup" aria-labelledby="cap-title" aria-describedby="cap-note">
+        {DUE_CAPS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={cap === value}
+            className={`language-choice__btn${cap === value ? ' language-choice__btn--on' : ''}`}
+            onClick={() => pick(value)}
+            disabled={busy || cap === null}
+          >
+            {value ? t('profile.cap.n', { n: value }) : t('profile.cap.none')}
+          </button>
+        ))}
+      </div>
+      <p id="cap-note" className="profile__sound-note">
+        {t('profile.cap.note')}
+      </p>
+      {error && <p className="profile__status" role="alert">{error}</p>}
     </section>
   )
 }
@@ -439,6 +500,7 @@ export default function Profile() {
       )}
 
       {profile && <LanguagePicker setting={languageSetting} onPick={pickLanguage} busy={languageBusy} />}
+      {profile && <SessionCapSetting />}
       {profile && <SoundSetting />}
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}

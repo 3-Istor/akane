@@ -17,8 +17,7 @@ from app.schemas.village import (
     ActivityOut, AvatarOut, EarnedSealOut, LearnerOut, PersonOut, ReactionCount, SealOut, StoryBrief,
     VillageOut, VillagerOut,
 )
-from app.services import achievements, cosmetics, language, srs, stickers
-from app.services import session as learning
+from app.services import achievements, cosmetics, language, retained, srs, stickers
 from app.services.text import one_line
 
 ACTIVITY_DAYS = 30
@@ -183,7 +182,7 @@ def villager(db: Session, viewer: User, user_id: int, lang: str) -> VillagerOut:
         since=srs.as_utc(user.created_at),
         sessions=db.scalar(select(func.count(DayLog.id)).where(DayLog.user_id == user_id)) or 0,
         stories_read=db.scalar(select(func.count(StoryRead.id)).where(StoryRead.user_id == user_id)) or 0,
-        words_retained=learning.solid_count(db, user),
+        words_retained=retained.words(db, user),
         achievements=[EarnedSealOut(**_seal(k, lang).model_dump(), unlocked_at=at)
                       for k, at in earned if k in achievements.BY_KEY],
         companions=[who for who, th in COMPANIONS if who == "kon" or themes & set(th)],

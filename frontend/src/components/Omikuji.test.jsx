@@ -82,11 +82,12 @@ describe('the omikuji on Home', () => {
   })
 
   // Same trap one card lower: shown before the ema board answered, the vigil card or the scene hint could vanish
-  // (the board carries them) just as the learner reached for it.
-  it('waits for the ema board before showing the cards it may carry', () => {
+  // (the board carries them) just as the learner reached for it. They now come in the same answer (GET /api/home).
+  it('draws the cards the ema board may carry from the same answer as the board', () => {
     const home = readFileSync(new URL('../screens/Home.jsx', import.meta.url), 'utf8')
-    expect(home).toMatch(/nextSettled && offerVigil\(/)
-    expect(home).toMatch(/nextSettled && !hasSuggestion\(next, 'scene'\)/)
-    expect(home).toMatch(/\.catch\(\(\) => !ignore && setNext\(\[\]\)\)/)
+    expect(home).toMatch(/home && offerVigil\(vigil, notTonight\) && !hasSuggestion\(next, 'vigil'\)/)
+    expect(home).toMatch(/const me = home\?\.me/)
+    expect(home).toMatch(/me\?\.flags\?\.speaking === true && !hasSuggestion\(next, 'scene'\)/)
+    expect(home).not.toMatch(/getSuggestions|getVigil|getScenes/)
   })
 })

@@ -449,6 +449,17 @@
   gap: var(--space-2);
 }
 
+.language-choice--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.profile__cap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+}
+
 .language-choice__btn {
   min-height: var(--touch-min);
   padding: 6px 4px;

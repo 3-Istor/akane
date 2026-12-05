@@ -1,16 +1,21 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.content.schema import has_kanji
-from app.models import Card, DayLog, EarWord, Item, LookupLog, Story, StoryRead, User
+from app.models import Card, DayLog, EarWord, Item, LookupLog, ReviewLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, lookups, night, reading_aids, srs, twins, vigil
+from app.services import achievements, answers, days, lookups, night, reading_aids, retained, srs, twins, vigil
 from app.services.language import FR, item_fields, pick
 
-DUE_LIMIT = 200
+# The day's session is about 15 minutes: at most `users.session_due_cap` due cards a Paris day (60 by default; 30,
+# 60, 100, or 0 for no limit). The others stay due for the next days: FSRS is untouched, they are only not served
+# today. DUE_FETCH bounds what is read to choose them.
+DUE_CAP_DEFAULT = 60
+DUE_CAP_CHOICES = (30, 60, 100, 0)
+DUE_FETCH = 1000
 WEEK_GOAL = 5
 TWIN_SLACK = 30  # extra candidates, for the words that wait a day because a twin came today
 
@@ -90,14 +95,28 @@ def _reading_reviewed_today(db: Session, user: User, item_ids: set[int], now: da
     return {item_id for item_id, last in rows if days.today(srs.as_utc(last)) == today}
 
 
+def _recall(card: Card, now: datetime) -> float:
+    """FSRS-6 retrievability today (0 for a card still in its first steps): the lowest is served first."""
+    if not card.stability or card.last_review is None:
+        return 0.0
+    elapsed = max(0.0, (now - srs.as_utc(card.last_review)).total_seconds() / 86400)
+    return (1 + _R_FACTOR * elapsed / card.stability) ** -_R_DECAY
+
+
+_R_DECAY = srs.scheduler().parameters[20]
+_R_FACTOR = 0.9 ** (-1 / _R_DECAY) - 1
+
+
 def _due_cards(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     rows = db.execute(
         select(Card, Item)
         .join(Item, Item.id == Card.item_id)
         .where(Card.user_id == user.id, Card.due <= now)
         .order_by(Card.due, Card.id)
-        .limit(DUE_LIMIT)
+        .limit(DUE_FETCH)
     ).all()
+    # The most at risk first: lowest retrievability, then the most overdue.
+    rows.sort(key=lambda r: (_recall(r[0], now), srs.as_utc(r[0].due), r[0].id))
     # Never the meaning and the reading of a word on the same day: meaning first.
     busy = _meaning_busy_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.READING}, now)
     read = _reading_reviewed_today(db, user, {c.item_id for c, _ in rows if c.kind == srs.MEANING}, now)
@@ -186,11 +205,64 @@ def _new_reading_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     return [(srs.new_card(user.id, item.id, now, kind=srs.READING), item) for item in eligible[:quota]]
 
 
+def due_cap(user: User) -> int | None:
+    """The day's due cards served at most, None for no limit."""
+    cap = user.session_due_cap if user.session_due_cap is not None else DUE_CAP_DEFAULT
+    return cap if cap > 0 else None
+
+
+def _served_today(db: Session, user: User, now: datetime) -> set[int]:
+    """Cards already reviewed today (Paris day) that were not introduced today: they count against the cap."""
+    since = now - timedelta(days=2)  # slack; exact on Paris dates below
+    today = days.today(now)
+    rows = db.execute(
+        select(ReviewLog.card_id, ReviewLog.reviewed_at, Card.introduced_at)
+        .join(Card, Card.id == ReviewLog.card_id)
+        .where(ReviewLog.user_id == user.id, ReviewLog.reviewed_at >= since)
+    ).all()
+    return {
+        cid for cid, at, intro in rows
+        if days.today(srs.as_utc(at)) == today and (intro is None or days.today(srs.as_utc(intro)) != today)
+    }
+
+
+def _introduced_today_ids(db: Session, user: User, now: datetime) -> set[int]:
+    """Today's new cards (Paris day): once created (by Home or a first start) they come back as due cards, and
+    they are the day's new words, never part of the cap on due cards."""
+    since = now - timedelta(days=2)  # slack; exact on Paris dates below
+    today = days.today(now)
+    rows = db.execute(
+        select(Card.id, Card.introduced_at).where(Card.user_id == user.id, Card.introduced_at >= since)
+    ).all()
+    return {cid for cid, intro in rows if days.today(srs.as_utc(intro)) == today}
+
+
+def cap_due(cards: list[CardOut], cap: int | None, served: set[int], fresh: set[int] = frozenset()) -> list[CardOut]:
+    """Keep the cards already begun today (a relearning step comes back) and today's new cards (the quota of new
+    words is their limit), then the first ones in order up to what is left of the day's cap. The order already puts
+    the night plan's focus, the vigil and pressing words first."""
+    if cap is None:
+        return cards
+    budget = max(0, cap - len(served))
+    out = []
+    for c in cards:
+        if c.card_id in served or c.card_id in fresh:
+            out.append(c)
+        elif budget > 0:
+            out.append(c)
+            budget -= 1
+    return out
+
+
 def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
     # Mon bilan: the words looked up again and again in stories come next (lookups.pressing_first).
     due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
-    return night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
+    ordered = night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
+    cap = due_cap(user)
+    if cap is None:
+        return ordered
+    return cap_due(ordered, cap, _served_today(db, user, now), _introduced_today_ids(db, user, now))
 
 
 def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
@@ -227,11 +299,11 @@ def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> Ses
 
 
 def solid_count(db: Session, user: User, kind: str | None = None) -> int:
-    """Solid cards of one kind, or of both when kind is None."""
-    where = [Card.user_id == user.id, Card.verified.is_(True), Card.stability >= srs.SOLID_DAYS]
-    if kind is not None:
-        where.append(Card.kind == kind)
-    return db.scalar(select(func.count(Card.id)).where(*where)) or 0
+    """Solid cards of one kind; without a kind, the retained WORDS (meaning cards: app/services/retained.py)."""
+    if kind is None or kind == srs.MEANING:
+        return retained.words(db, user)
+    return db.scalar(select(func.count(Card.id)).where(
+        Card.user_id == user.id, Card.kind == kind, Card.verified.is_(True), Card.stability >= srs.SOLID_DAYS)) or 0
 
 
 def review(db: Session, user: User, card_id: int, rating: int, duration_ms: int | None,

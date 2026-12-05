@@ -4,11 +4,11 @@ import fsrs
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
-from app.models import Card, Item, LookupLog, ReviewLog, User
+from app.models import Item, LookupLog, ReviewLog, User
 from app.schemas.learning import DayCount, LookupCounts, StatsOut, TopLookup
-from app.services import days, srs
+from app.services import days, retained, srs
 from app.services.language import FR, pick
-from app.services.session import solid_count, week_out
+from app.services.session import week_out
 
 REVIEW_STATE = int(fsrs.State.Review)
 PER_DAY_WINDOW = 14
@@ -46,13 +46,9 @@ TOP_LOOKUPS = 5
 
 
 def learning_count(db: Session, user: User, kind: str) -> int:
-    """Cards of one kind on their way: reviewed at least once for real (a ReviewLog, so placement
-    guesses do not count) and not yet solid (verified with a stability of SOLID_DAYS or more)."""
-    reviewed = select(ReviewLog.id).where(ReviewLog.card_id == Card.id).exists()
-    solid = Card.verified.is_(True) & (func.coalesce(Card.stability, 0) >= srs.SOLID_DAYS)
-    return db.scalar(
-        select(func.count(Card.id)).where(Card.user_id == user.id, Card.kind == kind, reviewed, ~solid)
-    ) or 0
+    """Cards of one kind on their way ("en route", app/services/retained.py)."""
+    kept = retained.counts(db, user)
+    return kept.words_on_way if kind == srs.MEANING else kept.readings_on_way
 
 
 def _lookups(db: Session, user: User, now: datetime, lang: str = FR) -> tuple[LookupCounts, list[TopLookup]]:
@@ -77,9 +73,10 @@ def _lookups(db: Session, user: User, now: datetime, lang: str = FR) -> tuple[Lo
 
 
 def stats(db: Session, user: User, now: datetime, lang: str = FR) -> StatsOut:
-    total_cards = db.scalar(select(func.count(Card.id)).where(Card.user_id == user.id)) or 0
-    solid_meaning = solid_count(db, user, srs.MEANING)
-    solid_reading = solid_count(db, user, srs.READING)
+    kept = retained.counts(db, user)
+    total_cards = kept.cards
+    solid_meaning = kept.words
+    solid_reading = kept.readings
     solid = solid_meaning + solid_reading
     total_reviews = db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == user.id)) or 0
     counts, top = _lookups(db, user, now, lang)
@@ -88,8 +85,8 @@ def stats(db: Session, user: User, now: datetime, lang: str = FR) -> StatsOut:
         solid_meaning=solid_meaning,
         solid_reading=solid_reading,
         learning=total_cards - solid,
-        meaning_learning=learning_count(db, user, srs.MEANING),
-        reading_learning=learning_count(db, user, srs.READING),
+        meaning_learning=kept.words_on_way,
+        reading_learning=kept.readings_on_way,
         total_reviews=total_reviews,
         retention_30d=_retention(db, user, now),
         week=week_out(db, user, now),
