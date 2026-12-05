@@ -26,6 +26,18 @@ Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoir
 
 Reprise : relancer la même commande. Les fichiers dont le hash (texte + style + vitesse) n'a pas changé sont ignorés, le manifeste est réécrit de façon atomique. Les erreurs sont listées et comptées, le run continue, le code de sortie est 1 s'il y en a eu.
 
+## Lectures corrigées
+
+VOICEVOX lit parfois un kanji de travers (降りません lu おりません, 辛い lu つらい, 源さん lu みなもとさん…). `tools/voice/readings.json` impose la bonne lecture : chaque entrée `{"text", "say", "note"}` remplace un fragment exact du contenu (`text`, avec assez de contexte pour ne toucher que la lecture fausse : `雨が降りました`, pas `降り`, pour que `電車を降りました` reste おりました) par ce que le moteur doit lire (`say`, en kana). Au même endroit, le fragment le plus long gagne, de gauche à droite. Cela vaut pour les exemples, les phrases d'histoires, les scripts JLPT et la variante lente ; les mots sont déjà envoyés en kana (champ `reading`). Le contenu affiché ne change jamais.
+
+Le hash de chaque fichier porte sur le texte envoyé au moteur : un `build` relancé ne régénère que les fichiers dont une correction change le texte, les autres gardent leur hash. Le manifeste garde `text` (le texte affiché) et ajoute `spoken` quand il diffère.
+
+- `python3 tools/voice/akane_voice.py readings` : chaque correction et les fichiers qu'elle change (normaux, et `+ slow` pour la variante lente) ; code 1 si une correction ne touche rien (faute de frappe, contenu changé).
+- `build ... --dry-run` : les clés qu'un `build` régénérerait (avec le texte envoyé quand il est corrigé), sans moteur. Avec `--slow` pour la variante lente.
+- `--readings FICHIER` remplace `readings.json` (tests).
+
+Après un ajout dans `readings.json`, la régénération se fait sur la workstation avec `tools/voice/prompt-corrections.md`.
+
 ## Variante lente
 
 `build --slow` fait dire les mots et les phrases d'histoires plus lentement par le moteur lui-même (`speedScale` 0.72 par défaut, silence final 0.3 s, `pauseLengthScale` 1.4 quand le moteur connaît ce champ), ce qui sonne naturel, au contraire d'un fichier normal étiré par le navigateur. Sortie dans `<out>/slow/` (`words/<slug>.m4a`, `stories/<histoire>/NN.m4a`, `manifest.json`) et `slow/index.json` : `{ "ratio": 0.758, "words": [...], "stories": { "<histoire>": ["01", ...] } }`, seulement les `.m4a` présents. `ratio` est la vitesse lente divisée par celle des fichiers normaux (lue dans `<out>/manifest.json`). `--speed` et `--pause` gardent la main ; `--only` accepte `words` ou `stories`.
