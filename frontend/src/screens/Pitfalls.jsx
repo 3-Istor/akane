@@ -159,7 +159,7 @@ export default function Pitfalls() {
   return (
     <main className="pitfalls">
       <header className="pitfalls__head">
-        <a href="#/progress" className="pitfalls__back" aria-label={t('pitfalls.back')}>
+        <a href="#/pratiquer/erreurs" className="pitfalls__back" aria-label={t('pitfalls.back')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="pitfalls__title">

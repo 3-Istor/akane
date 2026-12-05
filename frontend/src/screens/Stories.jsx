@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { listStories } from '../api.js'
+import { getMe, listStories } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Art from '../components/Art.jsx'
@@ -14,6 +14,19 @@ export default function Stories() {
   const [stories, setStories] = useState(null)
   const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
+  // Lire: the stories, and the scenes to say what they taught (Labo switch `speaking`, on by default: shown at once,
+  // gone only once /api/me says it is off).
+  const [speaking, setSpeaking] = useState(true)
+
+  useEffect(() => {
+    let ignore = false
+    getMe()
+      .then((me) => !ignore && setSpeaking(me?.flags?.speaking !== false))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
 
   useEffect(() => {
     let ignore = false
@@ -34,9 +47,6 @@ export default function Stories() {
   return (
     <main className="stories">
       <header className="stories__head">
-        <a href="#/" className="stories__back" aria-label={t('common.backHome')}>
-          <Icon name="chevron-left" size={22} />
-        </a>
         <div className="stories__title">
           <span lang="ja" className="stories__title-jp" aria-hidden="true">
             物語
@@ -65,6 +75,19 @@ export default function Stories() {
       >
         {banner}
       </Banner>
+
+      {speaking && (
+        <a href="#/scenes" className="card stories__scenes">
+          <span lang="ja" className="stories__scenes-jp" aria-hidden="true">
+            言
+          </span>
+          <span className="stories__scenes-text">
+            <strong>{t('scenes.progressLink')}</strong>
+            <span>{t('scenes.progressSub')}</span>
+          </span>
+          <Icon name="chevron-right" size={22} />
+        </a>
+      )}
 
       {stories === null && !banner && <p className="muted">{t('stories.loading')}</p>}
 

@@ -68,13 +68,13 @@ function List() {
   const rest = list?.filter((k) => !k.met) ?? []
   return (
     <main className="kanji-screen">
-      <Header back="#/progress" label={t('kanji.backProgress')} />
+      <Header back="#/pratiquer" label={t('kanji.backProgress')} />
       <Banner>{banner}</Banner>
       <p className="kanji-screen__intro">{t('kanji.intro')}</p>
       {!on && (
         <section className="card kanji-off">
           <p>{t('kanji.off')}</p>
-          <a className="link-action" href="#/labo">
+          <a className="link-action" href="#/moi/experiences">
             {t('kanji.offLink')}
           </a>
         </section>

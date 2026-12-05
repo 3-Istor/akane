@@ -33,6 +33,8 @@ import {
   lookupBody,
   pickedWords,
   readerLines,
+  readFurigana,
+  saveFurigana,
   sentencePlayButtons,
   toggleChoice,
   wordClick,
@@ -42,20 +44,10 @@ import { go } from '../router.js'
 import { StorySceneLink } from './Scenes.jsx'
 import './Story.css'
 
-// v2: furigana everywhere is now off by default, so an earlier "on" is forgotten once.
-const FURIGANA_KEY = 'akane.furigana.v2'
 const GLOSS_ID = 'story-gloss'
 const HOVER_LOOKUP_MS = 600 // a mouse passing over a word is not a lookup
 const MYSTERY_DWELL_MS = 2500 // the answer's sentence stays this long in the upper screen: found
 const FLASH_MS = 2600 // a sentence pointed to by the quiz stays lit this long
-
-function readFurigana() {
-  try {
-    return window.localStorage.getItem(FURIGANA_KEY) === '1'
-  } catch {
-    return false
-  }
-}
 
 function hasFinePointer() {
   return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)').matches)
@@ -73,14 +65,6 @@ function readerHint(fine, furigana, listening) {
   if (listening) return t(fine ? 'story.hintListenFine' : 'story.hintListenTouch')
   if (furigana) return t(fine ? 'story.hintFuriganaFine' : 'story.hintFuriganaTouch')
   return t(fine ? 'story.hintFine' : 'story.hintTouch')
-}
-
-function saveFurigana(on) {
-  try {
-    window.localStorage.setItem(FURIGANA_KEY, on ? '1' : '0')
-  } catch {
-    // Private mode: the choice lasts until the page is reloaded.
-  }
 }
 
 // The reading page sits on paper, not indigo: the body takes the paper ground while it is open.

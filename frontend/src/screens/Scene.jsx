@@ -508,7 +508,7 @@ export default function Scene({ slug }) {
           {!scene.on ? (
             <section className="card scenes-off">
               <p>{t('scenes.off')}</p>
-              <a href="#/labo" className="link-action">
+              <a href="#/moi/experiences" className="link-action">
                 {t('scenes.offLink')}
               </a>
             </section>

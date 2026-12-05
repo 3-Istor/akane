@@ -75,7 +75,7 @@ function Off({ t }) {
       </a>
       <Art name="kon-again" className="monde-gate__kon" decorative />
       <p className="monde-gate__text">{t('monde.off')}</p>
-      <a href="#/labo" className="btn btn--paper btn--md">
+      <a href="#/moi/experiences" className="btn btn--paper btn--md">
         <span>{t('monde.offLink')}</span>
       </a>
     </main>

@@ -1,4 +1,7 @@
 import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
+import { canTransition, findByKey, installTapMemory, navType, onScreen, reducedMotion, takeTapped } from './lib/motion.js'
+import { depthOf } from './lib/tabs.js'
 
 const ROUTES = [
   { name: 'home', pattern: /^\/$/ },
@@ -6,10 +9,14 @@ const ROUTES = [
   { name: 'placement', pattern: /^\/placement$/ },
   { name: 'stories', pattern: /^\/stories$/ },
   { name: 'story', pattern: /^\/story\/([^/]+)$/, keys: ['slug'] },
-  { name: 'progress', pattern: /^\/progress$/ },
+  { name: 'practice', pattern: /^\/pratiquer$/ },
+  { name: 'mistakes', pattern: /^\/pratiquer\/erreurs$/ },
+  { name: 'me', pattern: /^\/moi$/ },
+  { name: 'settings', pattern: /^\/moi\/reglages$/ },
+  { name: 'labo', pattern: /^\/moi\/experiences$/ },
+  { name: 'admin', pattern: /^\/moi\/admin$/ },
   { name: 'pitfalls', pattern: /^\/pieges$/ },
   { name: 'profile', pattern: /^\/profil$/ },
-  { name: 'labo', pattern: /^\/labo$/ },
   { name: 'dojo', pattern: /^\/dojo$/ },
   { name: 'jlpt', pattern: /^\/jlpt$/ },
   { name: 'jlptTest', pattern: /^\/jlpt\/test$/ },
@@ -36,6 +43,12 @@ const ROUTES = [
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
   { name: 'monde', pattern: /^\/monde$/ },
 ]
+
+// Addresses of the five-tab app, kept working: each is replaced in place by its new home (no history entry).
+export const REDIRECTS = {
+  '/progress': '/moi',
+  '/labo': '/moi/experiences',
+}
 
 // Every route's name, for tests (App.jsx maps each one but home to a screen in its own chunk).
 export const ROUTE_NAMES = ROUTES.map((route) => route.name)
@@ -70,25 +83,198 @@ export function matchRoute(path) {
   return notFound()
 }
 
-// Pure: the route for a location hash such as '#/story/matin'.
+const resolve = (path) => REDIRECTS[path] ?? path
+
+// Pure: the route for a location hash such as '#/story/matin' (an old address gives its new home's route).
 export function parsePath(hash) {
-  return matchRoute(normalise(hash))
+  return matchRoute(resolve(normalise(hash)))
+}
+
+// '#/progress?from=x' -> '#/moi?from=x'; null when the hash is already where it belongs.
+export function redirectedHash(hash) {
+  const path = normalise(hash)
+  const target = REDIRECTS[path]
+  if (!target) return null
+  const raw = (hash ?? '').replace(/^#/, '')
+  const q = raw.indexOf('?')
+  return `#${target}${q === -1 ? '' : raw.slice(q)}`
 }
 
 function currentPath() {
-  return normalise(window.location.hash)
+  return resolve(normalise(window.location.hash))
+}
+
+function canonicalise() {
+  const next = redirectedHash(window.location.hash)
+  if (next) window.history.replaceState(window.history.state, '', next)
+}
+
+// ---------------------------------------------------------------- navigation, with its motion
+
+// One hashchange listener for the app: it plays the move between the two screens as a View Transition
+// (lib/motion.js, theme/motion.css) and keeps each screen's scroll. Without View Transitions the screen changes at
+// once, as before.
+const listeners = new Set()
+let shownPath = null
+let traversal = false
+let lastEnter = null // {from, key}: the element that grew into a screen, to shrink back into on the way back
+let preparer = null
+const scrolls = new Map()
+const PREPARE_MAX_MS = 400
+
+// App.jsx registers how to fetch a route's chunk: a move waits for it at most 400 ms, never longer.
+export function setRoutePreparer(fn) {
+  preparer = fn
+}
+
+// The path the screens are drawn for: it follows the address only when the move is played, so a render that
+// happens while a transition waits for its chunk never shows the next screen early.
+let drawnPath = null
+function notify() {
+  drawnPath = shownPath
+  listeners.forEach((l) => l())
+}
+
+function prepare(route) {
+  if (!preparer) return Promise.resolve()
+  return Promise.race([Promise.resolve(preparer(route)).catch(() => {}), new Promise((r) => window.setTimeout(r, PREPARE_MAX_MS))])
+}
+
+function placeScroll(to, back) {
+  const saved = scrolls.get(to)
+  window.scrollTo(0, back || depthOf(matchRoute(to).name) === 0 ? (saved ?? 0) : 0)
+}
+
+function clearNames(els) {
+  for (const el of els) if (el?.style) el.style.viewTransitionName = ''
+}
+
+// After a move, a screen reader lands on the new screen's heading, unless the screen already put the focus inside
+// itself (an answer field, a dialog). The heading takes the focus without scrolling and without a ring.
+export function focusScreen(doc = globalThis.document) {
+  const main = doc?.querySelector?.('#root > main')
+  if (!main) return
+  const active = doc.activeElement
+  if (active && active !== doc.body && main.contains(active)) return
+  const target = main.querySelector('h1') ?? main
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus?.({ preventScroll: true })
+}
+
+// The move being played: an older one ending (skipped by a fast second tap) never clears the newer one's kind.
+let navToken = 0
+
+function onHashChange() {
+  canonicalise()
+  const to = currentPath()
+  const from = shownPath
+  const back = traversal
+  traversal = false
+  if (from === null || from === to) {
+    shownPath = to
+    notify() // the same screen (a query changed): it reads the hash again
+    return
+  }
+  scrolls.set(from, window.scrollY)
+  shownPath = to
+  const fromName = matchRoute(from).name
+  const toName = matchRoute(to).name
+  const type = navType(fromName, toName, { traversal: back })
+  // Under reduced motion nothing morphs: the screens only cross-fade (theme/motion.css).
+  const still = reducedMotion()
+  const taken = type === 'enter' ? takeTapped() : null
+  const tapped = still ? null : taken
+  if (type === 'enter') lastEnter = tapped ? { from, key: tapped.key } : null
+
+  if (!canTransition() || document.visibilityState === 'hidden') {
+    flushSync(notify) // drawn now, so the scroll and the focus apply to the new screen
+    placeScroll(to, back)
+    focusScreen()
+    return
+  }
+  const named = []
+  const html = document.documentElement
+  const token = ++navToken
+  html.dataset.nav = type
+  // Entering: the tapped card grows into the new screen. Going back: the screen shrinks into the card it came from.
+  if (tapped && onScreen(tapped.el)) {
+    tapped.el.style.viewTransitionName = 'activity'
+    named.push(tapped.el)
+  }
+  const returning = !still && type === 'back' && lastEnter && lastEnter.from === to ? lastEnter : null
+  const oldMain = returning ? document.querySelector('#root > main') : null
+  if (oldMain) {
+    oldMain.style.viewTransitionName = 'activity'
+    named.push(oldMain)
+  }
+  const update = async () => {
+    await prepare(matchRoute(to))
+    clearNames(named)
+    flushSync(notify)
+    placeScroll(to, back)
+    focusScreen()
+    if (named.length && tapped) {
+      const main = document.querySelector('#root > main')
+      if (main) {
+        main.style.viewTransitionName = 'activity'
+        named.push(main)
+      }
+    }
+    if (returning) {
+      const card = findByKey(returning.key)
+      if (card && onScreen(card)) {
+        card.style.viewTransitionName = 'activity'
+        named.push(card)
+      }
+      lastEnter = null
+    }
+  }
+  let transition
+  try {
+    transition = document.startViewTransition(update)
+  } catch {
+    delete html.dataset.nav
+    clearNames(named)
+    flushSync(notify)
+    focusScreen()
+    return
+  }
+  transition.finished
+    .catch(() => {})
+    .finally(() => {
+      clearNames(named)
+      if (token === navToken) delete html.dataset.nav
+    })
+}
+
+let installed = false
+function install() {
+  if (installed || typeof window === 'undefined') return
+  installed = true
+  canonicalise()
+  shownPath = currentPath()
+  drawnPath = shownPath
+  installTapMemory()
+  // The browser's back and forward (Navigation API, where there is one): the move plays the other way, and the
+  // screen comes back where it was scrolled. Elsewhere every move counts as going forward.
+  window.navigation?.addEventListener?.('navigate', (event) => {
+    traversal = event.navigationType === 'traverse'
+  })
+  window.addEventListener('hashchange', onHashChange)
+  if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
 }
 
 function subscribe(callback) {
-  window.addEventListener('hashchange', callback)
-  return () => window.removeEventListener('hashchange', callback)
+  install()
+  listeners.add(callback)
+  return () => listeners.delete(callback)
 }
 
 let lastPath = null
 let lastRoute = null
 
 function getSnapshot() {
-  const path = currentPath()
+  const path = drawnPath ?? currentPath()
   if (path !== lastPath) {
     lastPath = path
     lastRoute = matchRoute(path)

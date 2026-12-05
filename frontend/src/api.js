@@ -149,7 +149,9 @@ export const getStats = () => request('GET', '/stats')
 export const getPitfalls = () => request('GET', '/pitfalls')
 
 // Makes the reading cards of these words due now -> {updated}
-export const reviewPitfallsNow = (itemSlugs) => request('POST', '/pitfalls/review-now', { item_slugs: itemSlugs })
+// meaning: the meaning cards come back too (Mes erreurs, for the words that resist).
+export const reviewPitfallsNow = (itemSlugs, { meaning = false } = {}) =>
+  request('POST', '/pitfalls/review-now', meaning ? { item_slugs: itemSlugs, meaning: true } : { item_slugs: itemSlugs })
 
 // body {kind: 'reading'|'meaning', item_slug?, story_slug?, segment_index?} -> 204
 export const postLookup = (body) => request('POST', '/lookups', body)

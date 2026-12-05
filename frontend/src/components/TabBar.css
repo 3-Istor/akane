@@ -22,7 +22,7 @@
 .tabbar__list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 var(--space-2);
@@ -49,9 +49,8 @@
   font-weight: 800;
 }
 
-/* A short vermilion tab on the top edge marks the current page */
-.tabbar__tab--on::before {
-  content: '';
+/* A short vermilion tab on the top edge marks the current page; it slides to the next tab (theme/motion.css) */
+.tabbar__mark {
   position: absolute;
   top: -2.5px;
   left: 50%;
@@ -60,6 +59,14 @@
   margin-left: -16px;
   background: var(--vermilion);
   border-radius: 0 0 3px 3px;
+}
+
+.tabbar__tab:active svg {
+  transform: scale(0.9);
+}
+
+.tabbar__tab svg {
+  transition: transform var(--dur-instant) var(--ease-out);
 }
 
 .tabbar__tab:focus-visible {

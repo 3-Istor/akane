@@ -394,6 +394,24 @@ def test_review_now(client, as_user, db):
     assert too_many.status_code == 422
 
 
+def test_review_now_with_meaning_brings_both_cards(client, as_user, db):
+    # Mes erreurs: a word that resists comes back whole, its meaning card with its reading card.
+    w = make_words(db)
+    u = user(client, db)
+    later = NOW + timedelta(days=9)
+    reading = reading_card(db, u, w["mizu"], due=later)
+    meaning = add(db, reviewed(u, w["mizu"], due=later))
+
+    r = client.post("/api/pitfalls/review-now", json={"item_slugs": ["mizu"], "meaning": True})
+
+    assert r.status_code == 200
+    assert r.json() == {"updated": 2}
+    db.expire_all()
+    assert srs.as_utc(db.get(Card, reading.id).due) == NOW
+    assert srs.as_utc(db.get(Card, meaning.id).due) == NOW
+    assert client.post("/api/pitfalls/review-now", json={"item_slugs": ["mizu"], "meaning": "yes"}).status_code == 422
+
+
 def test_pitfalls_require_sign_in(client):
     assert client.get("/api/pitfalls").status_code == 401
     assert client.post("/api/pitfalls/review-now", json={"item_slugs": []}).status_code == 401

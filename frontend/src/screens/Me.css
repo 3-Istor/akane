@@ -4,44 +4,6 @@
   gap: var(--space-5);
 }
 
-.progress__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.progress__back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-min);
-  height: var(--touch-min);
-  margin-left: calc(-1 * var(--space-3));
-  flex-shrink: 0;
-  color: var(--paper);
-  border-radius: var(--radius-button);
-}
-
-.progress__title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-
-.progress__title-jp {
-  font-family: var(--font-jp);
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.progress__title-fr {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--on-indigo-muted);
-}
-
 .progress__card-title {
   font-size: 20px;
 }
@@ -340,124 +302,12 @@
   font-size: 48px;
 }
 
-.progress__pitfalls,
-.progress__dojo,
-.progress__profile {
-  margin-right: 6px;
-  width: auto;
+/* Moi: the summary keeps its height while its numbers come */
+.me .progress__hero {
+  min-height: 248px;
 }
 
-/* Réglages */
-.progress__settings {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.stepper__label {
-  font-weight: 700;
-}
-
-.stepper__controls {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.stepper__btn {
-  width: var(--touch-min);
-  height: var(--touch-min);
-  border: var(--border);
-  border-radius: var(--radius-button);
-  box-shadow: var(--shadow-small);
-  background: var(--warm-white);
-  color: var(--ink);
-  font: inherit;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.stepper__btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.stepper__value {
-  min-width: 2.5ch;
-  font-family: var(--font-jp);
-  font-size: 24px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.progress__twins {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.progress__twins-none {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.progress__twins-all {
-  align-self: flex-start;
-}
-
-/* Mon bilan: the first thing under the title, a paper card with its own hanko */
-.progress__bilan {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 72px;
-  padding: var(--space-3) var(--space-4);
-  border-left: 6px solid var(--vermilion);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.progress__bilan:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.progress__bilan-hanko {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: var(--vermilion);
-  color: var(--warm-white);
-  border: var(--border);
-  border-radius: 8px;
-  font-family: var(--font-jp);
-  font-weight: 800;
-  font-size: 22px;
-}
-
-.progress__bilan-text {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.progress__bilan-text strong {
-  font-size: 18px;
-  color: var(--ink);
+.me__loading {
+  margin: auto 0;
+  color: var(--ink-muted);
 }

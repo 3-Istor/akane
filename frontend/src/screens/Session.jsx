@@ -24,6 +24,7 @@ import { formatInterval } from '../lib/format.js'
 import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { playSpoken, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
+import { inkDrop } from '../lib/motion.js'
 import { readSessionDone, saveSessionDone } from '../lib/endstate.js'
 import SpeedControl from '../components/SpeedControl.jsx'
 import {
@@ -539,7 +540,8 @@ export default function Session() {
                 <Button
                   key={r.value}
                   variant={preselected === null ? (r.value === 3 ? 'paper' : 'indigo') : r.value === preselected ? 'primary' : 'indigo'}
-                  className={r.value === preselected ? 'session__rating--chosen' : undefined}
+                  className={`ink-host${r.value === preselected ? ' session__rating--chosen' : ''}`}
+                  onPointerDown={inkDrop}
                   aria-describedby={r.value === preselected ? 'preselect-note' : undefined}
                   sub={formatInterval(card.intervals?.[String(r.value)])}
                   onClick={() => rate(r.value)}

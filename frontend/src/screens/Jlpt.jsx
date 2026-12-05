@@ -198,7 +198,7 @@ export default function Jlpt() {
   return (
     <main className="jlpt">
       <header className="jlpt__head">
-        <a href="#/progress" className="jlpt__back" aria-label={t('jlpt.toProgress')}>
+        <a href="#/pratiquer" className="jlpt__back" aria-label={t('jlpt.toProgress')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="jlpt__title">

@@ -10,12 +10,13 @@ import { screen } from './lib/chunks.js'
 import { armMusic, setMusicRoute } from './lib/music.js'
 import { setTimeRoute, startTimeMeter } from './lib/timeMeter.js'
 import { track } from './lib/track.js'
-import { parsePath, useRoute } from './router.js'
+import { parsePath, setRoutePreparer, useRoute } from './router.js'
 import Home from './screens/Home.jsx'
 
 // Every screen but Home comes in its own chunk, loaded the first time it is opened (the first route before the first
 // render, see preloadRoute; the usual next ones once the first screen is drawn, see prefetchScreens): the first load
 // carries only what Home needs.
+const Admin = screen(() => import('./screens/Admin.jsx'))
 const Bilan = screen(() => import('./screens/Bilan.jsx'))
 const Dojo = screen(() => import('./screens/Dojo.jsx'))
 const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
@@ -24,14 +25,17 @@ const JlptTest = screen(() => import('./screens/JlptTest.jsx'))
 const Kanji = screen(() => import('./screens/Kanji.jsx'))
 const Ideas = screen(() => import('./screens/Ideas.jsx'))
 const Labo = screen(() => import('./screens/Labo.jsx'))
+const Me = screen(() => import('./screens/Me.jsx'))
+const Mistakes = screen(() => import('./screens/Mistakes.jsx'))
 // Le monde: its chunk, and PixiJS in another one loaded by it, only when the world is opened.
 const Monde = screen(() => import('./screens/Monde.jsx'))
 const Pitfalls = screen(() => import('./screens/Pitfalls.jsx'))
 const Place = screen(() => import('./screens/Place.jsx'))
 const Placement = screen(() => import('./screens/Placement.jsx'))
+const Practice = screen(() => import('./screens/Practice.jsx'))
 const Profile = screen(() => import('./screens/Profile.jsx'))
-const Progress = screen(() => import('./screens/Progress.jsx'))
 const Session = screen(() => import('./screens/Session.jsx'))
+const Settings = screen(() => import('./screens/Settings.jsx'))
 const Stories = screen(() => import('./screens/Stories.jsx'))
 const Story = screen(() => import('./screens/Story.jsx'))
 const Survival = screen(() => import('./screens/Survival.jsx'))
@@ -50,10 +54,14 @@ export const ROUTE_SCREENS = {
   placement: Placement,
   stories: Stories,
   story: Story,
-  progress: Progress,
+  practice: Practice,
+  mistakes: Mistakes,
+  me: Me,
+  settings: Settings,
+  labo: Labo,
+  admin: Admin,
   pitfalls: Pitfalls,
   profile: Profile,
-  labo: Labo,
   dojo: Dojo,
   jlpt: Jlpt,
   jlptTest: JlptTest,
@@ -85,9 +93,12 @@ export function preloadRoute(hash = window.location.hash) {
   return ROUTE_SCREENS[parsePath(hash).name]?.preload() ?? Promise.resolve()
 }
 
+// A move to a screen waits for its chunk (at most 400 ms, router.js), so the View Transition shows the screen itself.
+setRoutePreparer((route) => ROUTE_SCREENS[route.name]?.preload())
+
 // The screens opened most from Home, fetched once the first screen is drawn and the network is quiet, so a tap
 // does not wait for its chunk. The others (Labo's tests, the JLPT, the dojo...) come when opened.
-const AHEAD = [Session, Stories, Story, Progress, Village, Labo, Profile]
+const AHEAD = [Session, Stories, Story, Practice, Me]
 
 function prefetchScreens() {
   const run = () => AHEAD.forEach((s) => s.preload())
@@ -130,10 +141,14 @@ function Screen({ name, params }) {
   if (name === 'placement') return <Placement />
   if (name === 'stories') return <Stories />
   if (name === 'story') return <Story key={params.slug} slug={params.slug} />
-  if (name === 'progress') return <Progress />
+  if (name === 'practice') return <Practice />
+  if (name === 'mistakes') return <Mistakes />
+  if (name === 'me') return <Me />
+  if (name === 'settings') return <Settings />
+  if (name === 'labo') return <Labo />
+  if (name === 'admin') return <Admin />
   if (name === 'pitfalls') return <Pitfalls />
   if (name === 'profile') return <Profile />
-  if (name === 'labo') return <Labo />
   if (name === 'dojo') return <Dojo />
   if (name === 'jlpt') return <Jlpt />
   if (name === 'jlptTest') return <JlptTest />

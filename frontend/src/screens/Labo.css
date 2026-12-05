@@ -5,6 +5,28 @@
   gap: var(--space-6);
 }
 
+/* Back to Moi: the Labo is now "Expériences", under the Moi tab */
+.labo__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  min-height: var(--touch-min);
+  margin: calc(-1 * var(--space-3)) 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-2));
+  padding-right: var(--space-2);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.labo__back:focus-visible {
+  outline: 3px solid var(--gold);
+}
+
+.labo__admin {
+  align-self: flex-start;
+}
+
 /* ---------------------------------------------------------------- hero */
 
 .labo-hero {
@@ -485,7 +507,7 @@ details[open] > .lab-card__summary {
   border: 2.5px solid var(--outline);
   border-radius: 50%;
   background: var(--warm-white);
-  transition: transform 140ms ease-out;
+  transition: transform var(--dur-medium) var(--ease-spring);
 }
 
 .lab-switch__toggle--on {

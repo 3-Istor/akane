@@ -304,6 +304,8 @@ class PitfallsOut(BaseModel):
 
 class ReviewNowIn(BaseModel):
     item_slugs: list[str] = Field(max_length=20)
+    # Mes erreurs: a word that resists comes back as its meaning card too, not only its reading card.
+    meaning: StrictBool = False
 
 
 class ReviewNowOut(BaseModel):

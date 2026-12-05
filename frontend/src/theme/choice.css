@@ -30,6 +30,8 @@
   box-shadow: 3px 3px 0 var(--ko);
   opacity: 1;
   text-decoration: none;
+  /* Three soft swings, never a punishment (theme/motion.css) */
+  animation: shake-soft var(--dur-medium) var(--ease-out);
 }
 
 .choice.choice--rest {
@@ -125,8 +127,16 @@
   color: var(--on-indigo-muted);
 }
 
+/* The right answer's mark lands with a soft spring */
+.choice__mark--ok,
+.choice__mark--answer {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-spring);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .choice__mark {
+  .choice__mark,
+  .choice.choice--ko {
     animation: none;
   }
 }
