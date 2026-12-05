@@ -23,7 +23,8 @@ async function send(path, init) {
 }
 
 // GETs of the same path (and language) made while one is on its way share it: App and Home, two cards of one screen,
-// React's StrictMode remount in development. Each caller parses its own copy, so none can change another's data.
+// React's StrictMode remount in development. Each caller parses its own copy, so none can change another's data. A
+// write (any other method) ends the sharing: a GET asked after it gets its own request.
 const getsInFlight = new Map()
 
 async function request(method, path, body, { keepalive = false } = {}) {
@@ -47,11 +48,17 @@ async function request(method, path, body, { keepalive = false } = {}) {
     const key = `${getLanguage()} ${path}`
     sent = getsInFlight.get(key)
     if (!sent) {
-      sent = send(path, init).finally(() => getsInFlight.delete(key))
+      const mine = send(path, init).finally(() => {
+        if (getsInFlight.get(key) === mine) getsInFlight.delete(key)
+      })
+      sent = mine
       getsInFlight.set(key, sent)
     }
   } else {
-    sent = send(path, init)
+    // A write may change what a GET on its way answers: a GET asked from now on, or once the write is answered,
+    // never joins one sent before it.
+    getsInFlight.clear()
+    sent = send(path, init).finally(() => getsInFlight.clear())
   }
   const { res, text } = await sent
   let data = null

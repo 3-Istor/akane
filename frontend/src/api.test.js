@@ -55,6 +55,29 @@ describe('GETs on their way', () => {
     expect(fn).toHaveBeenCalledTimes(4)
   })
 
+  it('sent before a write are never shared with one asked after it', async () => {
+    const pending = []
+    const fn = stubFetch(
+      (url, init) =>
+        new Promise((resolve) => pending.push(() => resolve(new Response(init.method === 'GET' ? '{"solid":1}' : '{}', { status: 200 })))),
+    )
+    const before = getStats()
+    const write = startSession()
+    const during = getStats()
+    pending.forEach((answer) => answer())
+    await Promise.all([before, write, during])
+    expect(fn).toHaveBeenCalledTimes(3)
+    pending.length = 0
+    const old = getStats()
+    const write2 = startSession()
+    pending[1]()
+    await write2
+    const after = getStats() // the write is answered: a request of its own, not the GET sent before it
+    pending.slice(2).concat(pending[0]).forEach((answer) => answer())
+    await Promise.all([old, after])
+    expect(fn).toHaveBeenCalledTimes(6)
+  })
+
   it('share a failure, then ask again', async () => {
     const fn = stubFetch(async () => new Response('{"detail":"boom"}', { status: 500 }))
     const errors = await Promise.all([getStats().catch((e) => e), getStats().catch((e) => e)])

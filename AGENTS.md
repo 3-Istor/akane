@@ -294,7 +294,8 @@ render, the usual next screens are fetched once the page has loaded, a chunk gon
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk. The Google Fonts stylesheet loads as `media="print"` and is switched on by
 `lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile). GETs of one path made while one is on its
-way share it (`request` in `api.js`, each caller with its own parsed copy): Home's first load asks each endpoint once.
+way share it (`request` in `api.js`, each caller with its own parsed copy; a write, any other method, ends the
+sharing so a GET asked after it gets its own request): Home's first load asks each endpoint once.
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
