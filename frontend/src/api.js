@@ -393,6 +393,10 @@ export const getScenePrompt = (slug) => request('GET', `/scenes/${encodeURICompo
 // (newest first, by pages: next page with before = next_before) and the compact export for an AI (a string).
 export const getBilan = () => request('GET', '/bilan')
 export const getBilanWords = () => request('GET', '/bilan/words')
+// One page of the words, most trouble first: {filter: 'all' | a tag, offset, limit} ->
+// {rows: WordRow[], total (rows of the filter), counts: {all, leech, ...}, next_offset: number | null}
+export const getBilanWordPage = ({ filter = 'all', offset = 0, limit = 30 } = {}) =>
+  request('GET', `/bilan/wordlist?${new URLSearchParams({ filter, offset: String(offset), limit: String(limit) })}`)
 export const getBilanWord = (slug) => request('GET', `/bilan/words/${encodeURIComponent(slug)}`)
 export const getBilanJournal = ({ before, limit = 50, item } = {}) => {
   const q = new URLSearchParams({ limit: String(limit) })

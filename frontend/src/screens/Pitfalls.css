@@ -211,3 +211,9 @@
   height: 150px;
   margin-bottom: var(--space-3);
 }
+
+.pitfalls__more {
+  align-self: center;
+  min-height: var(--touch-min);
+  margin-top: var(--space-3);
+}

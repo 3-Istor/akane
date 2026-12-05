@@ -42,6 +42,10 @@ function UserCard({ user }) {
           <dt>{t('admin.retained')}</dt>
           <dd>{user.retained_words ?? 0}</dd>
         </div>
+        <div>
+          <dt>{t('admin.retainedReadings')}</dt>
+          <dd>{user.retained_readings ?? 0}</dd>
+        </div>
       </dl>
       <div className="admin-user__events">
         <p className="admin__kicker">{t('admin.topEvents')}</p>
