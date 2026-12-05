@@ -383,7 +383,7 @@ No currency, points or FSRS rating. `scripts/dev_server.py --session-done` opens
 Le monde, quêtes, objets et mots (PR 2 of the same design; how to write: `docs/monde/guide-auteur.md`): a second zone,
 `village` (40 x 56: the square with Tsuru's notice board and the camphor tree, the market and Obaachan's stalls, the
 station, the houses, the railway and the river), reached by the shrine's path (zone `exits`: a walkable tile and where
-one lands in the other zone; `PUT /api/monde/position` takes another zone only through an exit of the current one).
+one lands in the other zone; `PUT /api/monde/position` takes another zone only onto the landing tile of an exit of the current one).
 Inhabitants Kon, Obaachan, Tsuru, Gen-san, Rai (`pnj/<id>.json` with `voice`), objects that are words
 (`objets.json`, an icon each in `frontend/public/monde/objets/`, else the furoshiki bundle), signs (`panneaux.json`),
 quests with every step type judged by the server: `talk`, `choose` (`ok` or `ok_if` a condition, e.g. the greeting
@@ -404,7 +404,10 @@ a word without its slug); `LINES=1` lists every line for review. Table `world_it
 `audio/monde/<npc>/<key>.m4a`, key = hash of voice and text, the same as `audio_key` in `app/content/monde.py`;
 `index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶). The world's own strings live in
 `frontend/src/monde/strings.js` (its chunk), not in `i18n/`. `scripts/dev_server.py --monde-debug` opens every quest
-and `#/monde?give=<id>` puts an object in the bag. `POST /api/monde/debug/items` answers 404 elsewhere.
+and `#/monde?give=<id>` puts an object in the bag. `POST /api/monde/debug/items` answers 404 elsewhere (a module flag
+set by the dev server, `app.services.monde.DEBUG`, never a setting: no environment variable turns it on). An inhabitant
+never stands on a prop's footprint nor hidden behind a tall prop (checked by the content sync). Sparrows peck on the
+grass by day (`monde/birds.js`, decoration, none under reduced motion).
 
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12

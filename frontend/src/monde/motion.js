@@ -103,3 +103,10 @@ export function seeded(seed) {
     return (s >>> 0) / 4294967296
   }
 }
+
+// The ground texture's resolution for a zone of w x h world px (see createEngine).
+export function groundResolution(texRes, w, h, nav = globalThis.navigator) {
+  const small = nav?.deviceMemory && nav.deviceMemory <= 4
+  const [pixels, side] = small ? [3e6, 2048] : [6e6, 4096]
+  return Math.max(1, Math.min(texRes, Math.sqrt(pixels / (w * h)), side / Math.max(w, h)))
+}

@@ -5,8 +5,9 @@
 // Design: docs/superpowers/specs/2026-12-05-monde.md, sections 4, 10 and 12.
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture, UPDATE_PRIORITY } from 'pixi.js'
 import { avatarCanvases } from './avatar.js'
+import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
-import { SPEED, TURN_MS, clampCamera, follow, hop, light, makeFpsWatch, particles as particleSpec, seeded, zoomFor } from './motion.js'
+import { SPEED, TURN_MS, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, seeded, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -99,10 +100,11 @@ export async function createEngine(host, options) {
   const propArts = [...new Set(zone.props.map((p) => p.art))]
   const npcArts = zone.npcs.map((n) => n.npc)
   // The ground of a big zone (the village is 1280 x 1792 world px) is one texture: its resolution is capped so it
-  // stays under about 6 million pixels (24 MB) and 4096 px a side, what a mid Android takes without a hitch.
-  const groundRes = Math.max(1, Math.min(texRes, Math.sqrt(6e6 / (zoneW * zoneH)), 4096 / Math.max(zoneW, zoneH)))
+  // stays under about 6 million pixels (24 MB of GPU memory) and 4096 px a side; on a phone with 4 GB or less, 3
+  // million pixels and 2048 px a side (12 MB, the texture size every mobile GPU takes), a little softer up close.
+  const groundRes = groundResolution(texRes, zoneW, zoneH)
   const sources = [
-    { alias: 'ground', src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } },
+    { alias: `ground:${zone.id}:${season}`, src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } },
     ...propArts.map((a) => ({ alias: `art:${a}`, src: artFile(a, art[a], season), data: { resolution: texRes } })),
   ]
   for (const id of npcArts) {
@@ -128,7 +130,7 @@ export async function createEngine(host, options) {
   world.addChild(groundLayer, shadowLayer, actors, glowLayer, fxLayer)
   app.stage.addChild(world)
 
-  const ground = new Sprite(tex('ground'))
+  const ground = new Sprite(tex(`ground:${zone.id}:${season}`))
   ground.width = zoneW
   ground.height = zoneH
   ground.tint = lit.scene
@@ -256,6 +258,70 @@ export async function createEngine(host, options) {
       halos.push({ h, phase: rnd() * 6, base: lit.halo })
     }
     npcs.push({ ...n, c, body, tail, baseSY: body.scale.y, open: body.texture, blink: textures[`npc:${n.npc}:blink`] ?? null, nextBlink: 1500 + rnd() * 3000, react: null, mark: null, bubble: null })
+  }
+
+  // A few sparrows on the grass by day (birds.js): decoration, never under reduced motion.
+  const birds = []
+  if (!reduced && BIRD_DAYPARTS.includes(daypart)) {
+    const birdTex = canvasTexture(56, 44, (ctx) => {
+      ctx.scale(2, 2)
+      ctx.lineWidth = 1.4
+      ctx.strokeStyle = '#0f1830'
+      ctx.lineJoin = 'round'
+      ctx.fillStyle = '#7a5236' // tail
+      ctx.beginPath()
+      ctx.moveTo(19, 12)
+      ctx.lineTo(26, 9)
+      ctx.lineTo(25, 14)
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#b98a5e' // body
+      ctx.beginPath()
+      ctx.ellipse(14, 14, 8, 5.6, -0.15, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#8a5a3c' // wing
+      ctx.beginPath()
+      ctx.ellipse(16, 13, 5, 3, -0.3, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#f3ead8' // head, paper cheek
+      ctx.beginPath()
+      ctx.arc(8, 9, 4.6, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = '#7a4a2c' // chestnut cap
+      ctx.beginPath()
+      ctx.arc(8, 9, 4.6, Math.PI * 1.05, Math.PI * 1.95)
+      ctx.fill()
+      ctx.fillStyle = '#0f1830' // eye, cheek spot, beak
+      ctx.beginPath()
+      ctx.arc(6.6, 9, 0.9, 0, Math.PI * 2)
+      ctx.arc(9.6, 11, 0.9, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.beginPath()
+      ctx.moveTo(3.8, 9.2)
+      ctx.lineTo(1.6, 10)
+      ctx.lineTo(3.8, 10.8)
+      ctx.fill()
+      ctx.strokeStyle = '#c63a22' // legs
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(12, 19)
+      ctx.lineTo(12, 21.5)
+      ctx.moveTo(15, 19)
+      ctx.lineTo(15, 21.5)
+      ctx.stroke()
+    }, made)
+    for (const b of birdSpots(zone, grid, seeded(zone.id.length * 97 + 13))) {
+      const s = new Sprite(birdTex)
+      s.anchor.set(0.5, 21 / 22)
+      s.width = 18
+      s.height = 14
+      s.tint = lit.actors
+      actors.addChild(s)
+      birds.push({ b, s, sx: s.scale.x })
+    }
   }
 
   // The player.
@@ -689,6 +755,15 @@ export async function createEngine(host, options) {
       }
     }
 
+    for (const { b, s, sx } of birds) {
+      if (birdStep(b, dt, { x: pos.x, y: pos.y + TILE / 2 }, Math.random)) busy = true
+      s.visible = b.state !== 'away'
+      s.position.set(b.x, b.y - b.lift)
+      s.zIndex = b.state === 'fly' ? 1e6 : b.y
+      s.scale.x = sx * -b.dir
+      s.rotation = b.dir * peckTilt(b)
+      s.alpha = b.alpha
+    }
     if (!reduced) {
       for (const s of swaying) s.s.rotation = s.amp * Math.sin((time / s.period) * Math.PI * 2 + s.phase)
       for (const w of shimmer) {
