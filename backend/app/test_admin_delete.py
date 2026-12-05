@@ -8,7 +8,7 @@ from app.database import Base
 from app.models import (
     Achievement, AnswerLog, Card, DayLog, EarTrial, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
     JlptResponse, LookupLog, Message, NightPlan, NightTrace, Profile, Reaction, ReviewLog, ScenePractice, Story,
-    StoryAnswer, StoryRead, TwinGroup, TwinRound, User, Vigil, WritingCard, WritingChar,
+    StoryAnswer, StoryRead, TimeSpent, TwinGroup, TwinRound, User, Vigil, WritingCard, WritingChar,
 )
 
 NOW = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -71,6 +71,7 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
         TwinGroup(user_id=uid, key="a+b", due=NOW),
         TwinRound(user_id=uid, key="a+b", source="practice", total=3, correct=3),
         ScenePractice(user_id=uid, scene="s", task="t", rating="easy", mode="tiles"),
+        TimeSpent(user_id=uid, day=date(2026, 12, 2), activity="session", seconds=600),
     ])
     db.commit()
 
@@ -87,7 +88,7 @@ def test_every_table_owned_by_a_user_is_in_this_test():
     covered = {"cards", "review_logs", "answer_logs", "lookup_logs", "story_answers", "profiles", "events",
                "ear_trials", "jlpt_attempts", "jlpt_responses", "messages", "reactions", "ideas", "idea_votes",
                "vigils", "expedition_logs", "night_plans", "night_traces", "writing_chars", "writing_cards",
-               "twin_groups", "twin_rounds", "scene_practice", "achievements", "story_reads", "day_logs"}
+               "twin_groups", "twin_rounds", "scene_practice", "time_spent", "achievements", "story_reads", "day_logs"}
     assert {t.name for t, _ in user_columns()} == covered
 
 

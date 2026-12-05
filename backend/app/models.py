@@ -500,3 +500,18 @@ class ScenePractice(Base):
     mode: Mapped[str] = mapped_column(String(8))  # "tiles" or "typing"
     tries: Mapped[int] = mapped_column(Integer, default=1)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class TimeSpent(Base):
+    """Active time on one activity on one Paris day, measured by the app (page visible, a touch in the last minute
+    or audio playing) and sent in small batches (POST /api/time). Only the learner sees it (Mon bilan)."""
+
+    __tablename__ = "time_spent"
+    __table_args__ = (UniqueConstraint("user_id", "day", "activity", name="uq_time_spent_user_id_day_activity"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    day: Mapped[date] = mapped_column(Date)
+    activity: Mapped[str] = mapped_column(String(20))
+    seconds: Mapped[int] = mapped_column(Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
