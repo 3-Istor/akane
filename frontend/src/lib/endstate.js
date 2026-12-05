@@ -85,3 +85,28 @@ export function readSessionDone({ storage, day } = {}) {
   const value = read(storage, sessionDoneKey(day))
   return value && Array.isArray(value.days) ? value : null
 }
+
+// Which face of a story finished today to show. From the story list (or any plain link) it opens on its text, to
+// reread, with a way to its end; the end screen comes back only where the learner left it: while it is shown, the
+// page's address carries `?fin=1` (replaced in place, no new history entry), so the browser's back from a screen
+// opened at the end (writing a sentence, a scene, a kanji) and a reload land on it again, and the writing screen's
+// link back to the story asks for it too.
+const END_QUERY = 'fin=1'
+
+export const storyHash = (slug, { end = false } = {}) => `#/story/${encodeURIComponent(slug)}${end ? `?${END_QUERY}` : ''}`
+
+export function wantsStoryEnd(hash) {
+  const q = (hash ?? '').indexOf('?')
+  return q !== -1 && (hash ?? '').slice(q + 1).split('&').includes(END_QUERY)
+}
+
+// Marks (or unmarks) the current history entry as the story's end screen, without navigating.
+export function markStoryEnd(slug, end, { history = globalThis.history, location = globalThis.location } = {}) {
+  if (!slug || typeof history?.replaceState !== 'function' || !location) return
+  if (wantsStoryEnd(location.hash) === Boolean(end)) return
+  try {
+    history.replaceState(history.state ?? null, '', storyHash(slug, { end }))
+  } catch {
+    // Refused (an odd embedding): the end is just not restored by the back button.
+  }
+}

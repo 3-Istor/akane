@@ -1375,6 +1375,8 @@ export default {
   'story.picked': "Tes choix",
   'story.pickedNew': "mot nouveau",
   'story.pickedKanji': "kanji à lire",
+  'story.finishedToday': "Histoire finie aujourd'hui",
+  'story.seeEnd': 'Voir la fin',
   'story.reread': "Relire l'histoire",
   'story.trWholeLine': "Traduction de toute la ligne :",
   'story.unchosen_one': "{n} mot sans choix : il ne sera pas ajouté à tes révisions.",

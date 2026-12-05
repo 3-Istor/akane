@@ -1374,6 +1374,8 @@ export default {
   'story.picked': "Your choices",
   'story.pickedNew': "new word",
   'story.pickedKanji': "kanji to read",
+  'story.finishedToday': "Story finished today",
+  'story.seeEnd': 'See the end',
   'story.reread': "Read the story again",
   'story.trWholeLine': "Translation of the whole line:",
   'story.unchosen_one': "{n} word with no choice: it won't be added to your reviews.",

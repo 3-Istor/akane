@@ -707,3 +707,23 @@ body.paper-ground {
   color: var(--ink-muted);
   text-align: center;
 }
+
+/* A story finished today, opened on its text: one line, and the way to its end */
+.story__finished-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px dashed var(--ink-muted);
+  border-radius: var(--radius-button);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.story .story__finished-today .link-action {
+  min-height: var(--touch-min);
+  color: var(--vermilion);
+  font-weight: 700;
+}

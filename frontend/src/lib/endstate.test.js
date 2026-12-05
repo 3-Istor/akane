@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { readSessionDone, readStoryEnd, saveSessionDone, saveStoryEnd, sessionDoneKey, storyEndKey } from './endstate.js'
+import {
+  markStoryEnd,
+  readSessionDone,
+  readStoryEnd,
+  saveSessionDone,
+  saveStoryEnd,
+  sessionDoneKey,
+  storyEndKey,
+  storyHash,
+  wantsStoryEnd,
+} from './endstate.js'
 
 function memoryStorage() {
   const data = new Map()
@@ -71,5 +81,45 @@ describe('session done', () => {
     expect([...storage.data.keys()]).toEqual([sessionDoneKey('2026-12-05')])
     saveSessionDone({ nope: 1 }, { storage, day: '2026-12-05' })
     expect(readSessionDone({ storage, day: '2026-12-05' })).toEqual(week)
+  })
+})
+
+describe('which face of a story finished today', () => {
+  function fakeWindow(hash) {
+    const location = { hash }
+    const calls = []
+    const history = {
+      state: { idx: 3 },
+      replaceState(state, title, url) {
+        calls.push([state, url])
+        location.hash = url
+      },
+    }
+    return { location, history, calls }
+  }
+
+  it('opens on the text from a plain link, on the end where it was left', () => {
+    expect(wantsStoryEnd('#/story/ramen')).toBe(false)
+    expect(wantsStoryEnd('#/story/ramen?fin=1')).toBe(true)
+    expect(wantsStoryEnd('#/story/ramen?x=2&fin=1')).toBe(true)
+    expect(wantsStoryEnd('#/story/ramen?fin=10')).toBe(false)
+    expect(wantsStoryEnd(undefined)).toBe(false)
+  })
+
+  it('builds the story address, with the end when asked (the writing screen links back to it)', () => {
+    expect(storyHash('ramen sous')).toBe('#/story/ramen%20sous')
+    expect(storyHash('ramen', { end: true })).toBe('#/story/ramen?fin=1')
+  })
+
+  // The earlier bug: back from the writing screen opened at the end showed the story from the start.
+  it('marks the entry of the end screen in place, so the back button and a reload land on it', () => {
+    const w = fakeWindow('#/story/ramen')
+    markStoryEnd('ramen', true, w)
+    expect(w.calls).toEqual([[{ idx: 3 }, '#/story/ramen?fin=1']])
+    markStoryEnd('ramen', true, w)
+    expect(w.calls).toHaveLength(1) // already marked: nothing to do
+    markStoryEnd('ramen', false, w) // "Relire l'histoire"
+    expect(w.location.hash).toBe('#/story/ramen')
+    expect(() => markStoryEnd('ramen', true, { history: undefined, location: undefined })).not.toThrow()
   })
 })

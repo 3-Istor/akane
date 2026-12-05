@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { setLanguage } from '../i18n/index.js'
-import { LineActions, LineControl, LookedUpWords, PickedWords, Player } from './Story.jsx'
+import { FinishedToday, LineActions, LineControl, LookedUpWords, PickedWords, Player } from './Story.jsx'
 
 const noop = () => {}
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
@@ -89,5 +90,27 @@ describe('the looked-up words', () => {
     expect(html).toContain('kanji à lire')
     expect(html).toContain('mot nouveau')
     expect(render(PickedWords, { picks: [] })).toBe('')
+  })
+})
+
+describe('a story finished today, opened again', () => {
+  it('says so on top of its text, with the way to its end', () => {
+    const html = render(FinishedToday, { onSeeEnd: noop })
+    expect(html).toContain("Histoire finie aujourd&#x27;hui")
+    expect(html).toMatch(/<button type="button" class="link-action">Voir la fin<\/button>/)
+    setLanguage('en')
+    expect(render(FinishedToday, { onSeeEnd: noop })).toContain('See the end')
+    setLanguage('fr')
+  })
+
+  // From the list: the text, to reread. Where the learner left the end (back from writing a sentence, a reload):
+  // the end, as before (lib/endstate.js keeps the address in step).
+  it('opens on the text unless the address asks for the end, which follows the face shown', () => {
+    const source = readFileSync(new URL('./Story.jsx', import.meta.url), 'utf8')
+    expect(source).toContain("setPhase(wantsStoryEnd(window.location.hash) ? saved.phase : 'reading')")
+    expect(source).toMatch(/phase === 'quiz' \|\| phase === 'finished'\) markStoryEnd\(slug, true\)/)
+    expect(source).toMatch(/endKept && phase === 'reading' && <FinishedToday onSeeEnd=\{seeEnd\} \/>/)
+    const writing = readFileSync(new URL('./Writing.jsx', import.meta.url), 'utf8')
+    expect(writing).toContain('storyHash(story, { end: true })')
   })
 })
