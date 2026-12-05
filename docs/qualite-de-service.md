@@ -91,22 +91,25 @@ la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
 
 | Mesure (médiane de 5) | Fluidité, machine calme | Ici (6 passages) | CI | Budget |
 |---|---|---|---|---|
-| Froid : premier rendu | | 300 à 448 ms | CI_FCP_C | 1 000 ms |
-| Froid : Accueil prêt | 496 ms | 581 à 932 ms | CI_READY_C | 1 500 ms |
-| Froid : Accueil complet | | 679 à 953 ms | CI_COMP_C | 2 000 ms |
-| Chaud : premier rendu | | 168 à 360 ms | CI_FCP_W | 600 ms |
-| Chaud : Accueil prêt | 181 ms | 236 à 470 ms | CI_READY_W | 800 ms |
-| Chaud : Accueil complet | | 339 à 417 ms | CI_COMP_W | 1 000 ms |
-| CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | CI_CLS | 0,05 |
-| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | CI_BYTES | 650 Ko |
-| dont polices | 284 Ko (séance faite) | 181 Ko | CI_FONTS | 260 Ko |
-| Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | CI_FRAMES | 50 ms |
+| Froid : premier rendu | | 300 à 448 ms | 264 ms | 700 ms |
+| Froid : Accueil prêt | 496 ms | 581 à 932 ms | 534 ms | 1 000 ms |
+| Froid : Accueil complet | | 679 à 953 ms | 624 ms | 1 200 ms |
+| Chaud : premier rendu | | 168 à 360 ms | 144 ms | 400 ms |
+| Chaud : Accueil prêt | 181 ms | 236 à 470 ms | 166 ms | 450 ms |
+| Chaud : Accueil complet | | 339 à 417 ms | 221 ms | 600 ms |
+| CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | 0 | 0,05 |
+| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | 467 Ko | 650 Ko |
+| dont polices | 284 Ko (séance faite) | 181 Ko | 181 Ko | 260 Ko |
+| Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | 17 ms | 50 ms |
 | Appels `/api` de l'Accueil | 1 | `/api/home` seul | `/api/home` (plus `/api/events`, `/api/time`) |
 
-Variance vue ici : d'une visite à l'autre, « prêt à froid » va de 527 à 2 128 ms (la première visite d'un passage,
-d'où la visite de chauffe) ; d'un passage à l'autre, la médiane varie de ±30 % selon la charge de la machine. Les
-budgets laissent environ ×2 sur la plus mauvaise médiane vue ici : un retour de la cascade de l'Accueil (4 vagues,
-≈1,3 s à froid et 0,5 à 1,7 s à chaud dans l'audit) ou d'un décalage de mise en page (0,13 à 0,33) les dépasse.
+Variance : sur la CI, les 5 visites d'un passage sont à ±5 % de leur médiane (prêt à froid : 514 à 562 ms ; à
+chaud : 157 à 174 ms). Ici, sur une machine chargée par d'autres travaux, une visite va de 527 à 2 128 ms (la
+première d'un passage, d'où la visite de chauffe) et la médiane d'un passage à l'autre varie de ±30 %. Les budgets
+visent la CI, qui fait foi : environ ×2 à ×2,7 sa mesure, juste au-dessus des pires médianes vues ici. Un retour de la
+cascade de l'Accueil (4 vagues : prêt à ≈1,3 s à froid, complet à 0,5 à 1,7 s à chaud dans l'audit) ou d'un décalage
+de mise en page (0,13 à 0,33) les dépasse. En local sur une machine très chargée, un budget de temps peut sauter :
+relancer, ou comparer avec le job de la CI.
 
 ### Backend (`tools/qos/backend-budget.json`)
 
@@ -116,7 +119,7 @@ p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus g
 | Endpoint | Médiane ici | p95 vus ici (5 passages) | p95 CI | Budget p95 | SQL (budget) |
 |---|---|---|---|---|---|
 | `GET /api/home`, séance à faire | 37 à 72 ms | 45 à 111 ms | 45 ms | 200 ms | 33 (42) |
-| `GET /api/home`, séance faite | 78 ms | 132 ms | CI_HOMEDONE | 250 ms | 58 (73) |
+| `GET /api/home`, séance faite | 78 ms | 132 ms | 100 ms | 250 ms | 58 (73) |
 | `POST /api/session/start` | 25 à 39 ms | 28 à 49 ms | 22 ms | 150 ms | 14 (18) |
 | `GET /api/bilan`, à froid | 156 à 272 ms | 328 à 509 ms | 295 ms | 1 200 ms | 18 (23) |
 | `GET /api/bilan`, en cache | 17 à 21 ms | 21 à 29 ms | 17 ms | 100 ms | 10 (13) |
@@ -125,7 +128,7 @@ p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus g
 | `GET /api/bilan/words`, à froid (337 Ko) | 173 à 250 ms | 406 à 537 ms | 297 ms | 1 200 ms | 10 (13) |
 | `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 82 ms | 250 ms | 13 (17) |
 | `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 204 ms | 800 ms | 9 (12) |
-| `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | CI_MONDE | 50 et 100 ms | 2 (5) |
+| `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | 5 et 7 ms | 50 et 100 ms | 2 (5) |
 | `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 27 à 28 ms | 150 ms | 5 à 7 |
 | `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 21 à 23 ms | 150 ms | 8 à 16 |
 | `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 9 et 26 ms | 100 ms | 3 et 10 |
@@ -155,7 +158,7 @@ cd frontend && BUDGET_REPORT=1 npx vite build   # chaque poids à côté de son 
 
 Le job `qos` de `.github/workflows/ci.yml` fait la même chose sur un runner de la CI, avec un service PostgreSQL 16,
 sur chaque pull request et chaque push sur `main`, en parallèle des autres jobs (il ne bloque pas la construction des
-images). Le Chrome du runner est utilisé s'il y en a un, sinon le Chromium de Playwright est installé. La vérification
+images ; environ 3 min : installation 30 s, backend 30 s, build et navigateur 1 min 40). Le Chrome du runner est utilisé s'il y en a un, sinon le Chromium de Playwright est installé. La vérification
 de la CMP (`cnp-verify.yml`) n'est pas touchée : elle vise un environnement derrière le SSO, où ces mesures n'ont pas
 leurs données lourdes. Pas d'environnement de staging nécessaire.
 
