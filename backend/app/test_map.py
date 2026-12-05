@@ -60,6 +60,11 @@ def lantern(data, id_, slug):
     return next(x for x in district(data, id_)["lanterns"] if x[0] == slug)
 
 
+def log(db, user, c, rating, days_ago, state_before=2):
+    db.add(ReviewLog(user_id=user.id, card_id=c.id, rating=rating, reviewed_at=NOW - timedelta(days=days_ago),
+                     state_before=state_before, stability_after=1, due_after=NOW))
+
+
 # ---------------------------------------------------------------- states
 
 
@@ -103,7 +108,8 @@ def test_faded_below_a_recall_of_0_8(client, db):
     assert lantern(data, "marche", "far")[2:] == ["R", service.FADED]
     assert lantern(data, "marche", "learning")[3] & service.FADED == 0  # only A and R fade
     d = district(data, "marche")
-    assert d["counts"]["E"] == 1 and d["counts"]["R"] == 2
+    # States are exclusive: the faded retained word counts as "to revive", not as retained (its light stays R).
+    assert d["counts"] == {"total": 3, "U": 0, "L": 1, "A": 0, "R": 1, "E": 1, "f": 0}
     assert d["action"] == {"kind": "revive", "count": 1}
 
 
@@ -116,9 +122,9 @@ def test_fragile_for_each_code(client, db, code):
     c = card(db, u, w, 10.0)
     card(db, u, other, 10.0)
     if code == "leech":
+        log(db, u, c, 3, 10, state_before=1)  # the presentation
         for k in range(3):
-            db.add(ReviewLog(user_id=u.id, card_id=c.id, rating=1, reviewed_at=NOW - timedelta(days=k + 1),
-                             state_before=2, stability_after=1, due_after=NOW))
+            log(db, u, c, 1, k + 1)
     elif code == "confused":
         db.add(AnswerLog(user_id=u.id, card_id=c.id, item_id=other.id, kind="reading", typed="x", normalized="x",
                          verdict="wrong", confused_with_item_id=w.id, created_at=NOW - timedelta(days=40)))
@@ -139,6 +145,90 @@ def test_fragile_for_each_code(client, db, code):
         assert lantern(data, "marche", "other")[3] & service.FRAGILE
     else:
         assert lantern(data, "marche", "other")[3] == 0
+
+
+def _kinds(data, *slugs):
+    return {s: lantern(data, "marche", s)[2:] for s in slugs}
+
+
+def test_leech_at_mon_bilans_bounds(client, db):
+    """Mon bilan's leech (bilan.is_leech): 3 lapses, or 4 "again" past each card's first review, meaning and reading
+    cards together. An "again" at the presentation never counts."""
+    u = sign_in(client, db)
+    ws = {s: word(s) for s in ("lapses2", "lapses3", "again3", "again4", "first", "split")}
+    db.add_all(ws.values())
+    db.commit()
+    cards = {s: card(db, u, w, 10.0) for s, w in ws.items()}
+    for k in range(2):
+        log(db, u, cards["lapses2"], 1, k + 1)
+    for k in range(3):
+        log(db, u, cards["lapses3"], 1, k + 1)
+    for s, n in (("again3", 3), ("again4", 4)):  # learning steps after the presentation (state_before 1: no lapse)
+        log(db, u, cards[s], 3, 30, state_before=1)
+        for k in range(n):
+            log(db, u, cards[s], 1, 20 - k, state_before=1)
+    log(db, u, cards["first"], 1, 30, state_before=1)  # again at the presentation, then 3 more: 3 past it
+    for k in range(3):
+        log(db, u, cards["first"], 1, 20 - k, state_before=1)
+    reading = srs.new_card(u.id, ws["split"].id, NOW - timedelta(days=60), kind=srs.READING)
+    db.add(reading)
+    db.flush()
+    for c in (cards["split"], reading):  # 2 past the presentation on each card: 4 for the word
+        log(db, u, c, 1, 30, state_before=1)
+        log(db, u, c, 1, 20, state_before=1)
+        log(db, u, c, 1, 19, state_before=1)
+    db.commit()
+    kinds = _kinds(client.get("/api/map").json(), *ws)
+    fr = {s for s, (_, flags) in kinds.items() if flags & service.FRAGILE}
+    assert fr == {"lapses3", "again4", "split"}
+    # The same words as Mon bilan's leech tag.
+    from app.services import bilan
+
+    rows = bilan.word_rows(bilan.load(db, u, NOW))
+    assert {r["slug"] for r in rows if "leech" in r["tags"]} == fr
+
+
+def test_states_are_exclusive_and_a_retained_word_is_never_fragile(client, db):
+    u = sign_in(client, db)
+    ws = {s: word(s) for s in ("leech_r", "leech_a_faded", "faded_a", "leech_l", "ok_l", "unseen")}
+    db.add_all(ws.values())
+    db.commit()
+    c_r = card(db, u, ws["leech_r"], 30.0)  # retained, with an old history of lapses
+    c_af = card(db, u, ws["leech_a_faded"], 8.0, last_days=40)
+    card(db, u, ws["faded_a"], 8.0, last_days=40)
+    c_l = card(db, u, ws["leech_l"], 2.0)
+    card(db, u, ws["ok_l"], 2.0)
+    for c in (c_r, c_af, c_l):
+        for k in range(3):
+            log(db, u, c, 1, 50 + k)
+    db.commit()
+    data = client.get("/api/map").json()
+    assert _kinds(data, *ws) == {
+        "leech_r": ["R", 0], "leech_a_faded": ["A", service.FRAGILE], "faded_a": ["A", service.FADED],
+        "leech_l": ["L", service.FRAGILE], "ok_l": ["L", 0], "unseen": ["U", 0]}
+    c = district(data, "marche")["counts"]
+    assert c == {"total": 6, "U": 1, "L": 1, "A": 0, "R": 1, "E": 1, "f": 2}
+    assert sum(c[k] for k in ("U", "L", "A", "R", "E", "f")) == c["total"]
+    sheet = client.get("/api/map/marche").json()["words"]
+    assert {k: sorted(w["slug"] for w in v) for k, v in sheet.items()} == {
+        "R": ["leech_r"], "A": [], "L": ["ok_l"], "f": ["leech_a_faded", "leech_l"], "E": ["faded_a"],
+        "U": ["unseen"]}
+
+
+def test_a_twin_confusion_is_fragile(client, db):
+    from app.models import TwinRound
+
+    u = sign_in(client, db)
+    a, b = word("a"), word("b")
+    db.add_all([a, b])
+    db.commit()
+    card(db, u, a, 3.0)
+    card(db, u, b, 3.0)
+    db.add(TwinRound(user_id=u.id, key="a+b", source="practice", total=1, correct=0,
+                     answers=[{"kind": "meaning", "target": "a", "chosen": "b"}]))
+    db.commit()
+    assert _kinds(client.get("/api/map").json(), "a", "b") == {"a": ["L", service.FRAGILE],
+                                                               "b": ["L", service.FRAGILE]}
 
 
 def test_an_old_golden_error_is_no_longer_fragile(client, db):

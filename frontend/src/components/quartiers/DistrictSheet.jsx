@@ -27,10 +27,13 @@ function Resident({ id }) {
 }
 
 function Ring({ ring, t }) {
+  // States are exclusive (services/map.py): the beads add up to the ring's words.
   const parts = [
     ['R', ring.R],
     ['A', ring.A],
+    ['E', ring.E],
     ['L', ring.L],
+    ['f', ring.f],
     ['U', ring.U],
   ]
   return (
@@ -38,7 +41,15 @@ function Ring({ ring, t }) {
       <span className="qsheet__ring-name">
         {t('map.ring', { n: ring.tier })} <span className="muted">· {t(`map.ring.${ring.tier}`)}</span>
       </span>
-      <span className="qsheet__beads" aria-label={`${t('map.label.retained', { n: ring.R, total: ring.total })}, ${t('map.label.anchored', { n: ring.A })}, ${t('map.label.learning', { n: ring.L })}`}>
+      <span className="qsheet__beads" aria-label={[
+          t('map.label.retained', { n: ring.R, total: ring.total }),
+          t('map.label.anchored', { n: ring.A }),
+          t('map.label.learning', { n: ring.L }),
+          ring.f ? t('map.label.fragile', { n: ring.f }) : null,
+          ring.E ? t('map.label.faded', { n: ring.E }) : null,
+        ]
+          .filter(Boolean)
+          .join(', ')}>
         {parts.flatMap(([k, n]) => Array.from({ length: n }, (_, i) => <span key={`${k}${i}`} className={`qsheet__bead qsheet__bead--${k}`} />))}
       </span>
     </li>

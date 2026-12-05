@@ -206,6 +206,13 @@ def load(db: Session, user: User, now: datetime) -> Data:
 # ------------------------------------------------------------------ per card and per word
 
 
+def is_leech(lapses: int, again: int) -> bool:
+    """A word that keeps being forgotten (a leech), over its meaning and reading cards together: 3 lapses (an "again"
+    on a card in review) or 4 "again" past each card's first review, which is the word's presentation. The one
+    definition, also read by the map (app/services/map.py)."""
+    return lapses >= LEECH_LAPSES or again >= LEECH_AGAINS
+
+
 def card_stats(card: Card, logs: list[ReviewLog], now: datetime) -> dict:
     again = sum(1 for log in logs[1:] if log.rating == 1)  # the first review is the word's presentation
     lapses = sum(1 for log in logs if log.rating == 1 and log.state_before == REVIEW)
@@ -318,7 +325,7 @@ def _tag(r: dict, medians: dict) -> None:
     cards = [c for c in (m, rd) if c]
     lapses = sum(c["lapses"] for c in cards)
     again = sum(c["again"] for c in cards)
-    if lapses >= LEECH_LAPSES or again >= LEECH_AGAINS:
+    if is_leech(lapses, again):
         tags.append("leech")
         reasons.append({"code": "lapses" if lapses >= LEECH_LAPSES else "again",
                         "n": lapses if lapses >= LEECH_LAPSES else again})

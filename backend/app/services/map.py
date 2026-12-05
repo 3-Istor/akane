@@ -1,12 +1,18 @@
 """Les quartiers du sanctuaire: the map of the learner's words, computed at each request (no table).
 
-One lantern per word of the 12 themes, lit by the state of its MEANING card (the same definition as
-app/services/retained.py: a word is retained when its meaning card is solid):
-  U not seen (no card, or a card never reviewed), L learning (stability < 7 days), A anchored (7 to 21 days, or
-  21 days and more without a real review yet), R retained (srs.is_solid); `faded` when an A or R word's recall today
-  (FSRS-6, as Mon bilan) is under 0.8; `fragile` for a leech, a confusion, a word looked up again and again in stories
-  and not retained, or a golden error in the last 14 days (Mon bilan's codes, by direct aggregate queries: the full
-  loader of bilan.py is too slow here).
+One lantern per word of the 12 themes. Its light (`level`, the third field of a lantern) comes from its MEANING card,
+with the same definition of retained as app/services/retained.py:
+  U not seen (no card, or a card never reviewed), L learning (stability < 7 days), A anchored (7 days and more, or
+  21 days and more not verified yet), R retained (srs.is_solid).
+Each seen word is then in exactly one STATE (`state`, counted in `counts`, the sheet's tabs), checked in this order:
+  f fragile: not retained (L or A) and it truly resists, by Mon bilan's codes: a leech (bilan.is_leech, over its
+    meaning and reading cards, the first review of each card left out), a confusion (typed reading or twins), looked up
+    3 times or more in stories in 14 days (lookups.pressing_item_ids), or a golden error in the last 14 days. A
+    retained word is never fragile;
+  E needs reviving: anchored or retained, and its recall today (FSRS-6, as Mon bilan) is under 0.8;
+  then L, A or R as its light.
+So U + L + A + R + E + f = total. A lantern's flags carry f or E (never both); a faded retained lantern keeps its R
+light, at half strength.
 Every query filters on the learner. Design: docs/superpowers/specs/2026-12-05-quartiers.md, sections 3, 5, 6 and 8.
 """
 from __future__ import annotations
@@ -20,17 +26,15 @@ from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from app.content import quartiers as content
-from app.models import AnswerLog, Card, DayLog, Item, ReviewLog, User
+from app.models import AnswerLog, Card, DayLog, Item, ReviewLog, TwinRound, User
 from app.services import days, kana, lookups, retained, srs
-from app.services.bilan import REVIEW, family_of, retrievability
+from app.services.bilan import REVIEW, family_of, is_leech, retrievability
 from app.services.language import FR, pick
 
 ANCHOR_DAYS = 7
 FADED_BELOW = 0.8
 BREAK_DAYS = 5
 GOLDEN_DAYS = 14
-LEECH_LAPSES = 3
-LEECH_AGAINS = 5  # Mon bilan counts 4 "again" past the first review; this aggregate counts them all
 DISCOVER_DAYS = 7
 DEFAULT_CARD_MS = 8000
 MEDIAN_LOGS = 300
@@ -63,8 +67,20 @@ class Word:
     solid_today: datetime | None = None
 
     @property
+    def kind(self) -> str:
+        """The word's one state: U, f (fragile), E (needs reviving), else its light L, A or R."""
+        if self.state == "U":
+            return "U"
+        if self.fragile:
+            return "f"
+        if self.faded:
+            return "E"
+        return self.state
+
+    @property
     def flags(self) -> int:
-        return (FRAGILE if self.fragile else 0) | (FADED if self.faded else 0)
+        k = self.kind
+        return FRAGILE if k == "f" else FADED if k == "E" else 0
 
 
 @dataclass
@@ -111,23 +127,47 @@ class _FamilyProbe:
     pos: str
 
 
-def _fragile_ids(db: Session, user: User, now: datetime) -> set[int]:
-    uid = user.id
-    again = func.sum(case((ReviewLog.rating == 1, 1), else_=0))
-    lapses = func.sum(case(((ReviewLog.rating == 1) & (ReviewLog.state_before == REVIEW), 1), else_=0))
-    leech = {item_id for item_id, a, lp in db.execute(
-        select(Card.item_id, again, lapses).join(Card, Card.id == ReviewLog.card_id)
-        .where(ReviewLog.user_id == uid, ReviewLog.rating == 1).group_by(Card.item_id)
-    ).all() if (lp or 0) >= LEECH_LAPSES or (a or 0) >= LEECH_AGAINS}
-    confused: set[int] = set()
+def _leech_ids(db: Session, uid: int) -> set[int]:
+    """Mon bilan's leeches (bilan.is_leech) by one aggregate query: over the meaning and reading cards of each word,
+    the lapses and the "again" ratings past each card's first review (its presentation)."""
+    first = (select(ReviewLog.card_id, func.min(ReviewLog.reviewed_at).label("at"))
+             .where(ReviewLog.user_id == uid).group_by(ReviewLog.card_id).subquery())
+    lapses = func.sum(case((ReviewLog.state_before == REVIEW, 1), else_=0))
+    again = func.sum(case((ReviewLog.reviewed_at > first.c.at, 1), else_=0))
+    rows = db.execute(
+        select(Card.item_id, lapses, again)
+        .join(Card, Card.id == ReviewLog.card_id).join(first, first.c.card_id == ReviewLog.card_id)
+        .where(ReviewLog.user_id == uid, Card.user_id == uid, ReviewLog.rating == 1).group_by(Card.item_id)
+    ).all()
+    return {item_id for item_id, lp, a in rows if is_leech(lp or 0, a or 0)}
+
+
+def _confused_ids(db: Session, uid: int) -> set[int]:
+    """Both words of a confusion, as Mon bilan: a typed reading that was another word's, or a twin taken for another."""
+    out: set[int] = set()
     for a, b in db.execute(select(AnswerLog.item_id, AnswerLog.confused_with_item_id).where(
             AnswerLog.user_id == uid, AnswerLog.confused_with_item_id.is_not(None)).distinct()).all():
-        confused |= {a, b}
+        out |= {a, b}
+    slugs: set[str] = set()
+    for answers in db.scalars(select(TwinRound.answers).where(TwinRound.user_id == uid)):
+        for a in answers or []:
+            target, chosen = a.get("target"), a.get("chosen")
+            if target and chosen and target != chosen:
+                slugs |= {target, chosen}
+    if slugs:
+        out |= set(db.scalars(select(Item.id).where(Item.slug.in_(slugs))))
+    return out
+
+
+def _fragile_ids(db: Session, user: User, now: datetime) -> set[int]:
+    """Words that truly resist, by Mon bilan's codes (leech, confused, looked_up, golden in the last 14 days). The
+    caller keeps only the words not retained."""
+    uid = user.id
     golden = set(db.scalars(select(AnswerLog.item_id).where(
         AnswerLog.user_id == uid, AnswerLog.confident.is_(True), AnswerLog.verdict == kana.WRONG,
         AnswerLog.created_at >= now - timedelta(days=GOLDEN_DAYS)).distinct()))
     pressing = set(lookups.pressing_item_ids(db, user, now))
-    return leech | confused | golden | pressing
+    return _leech_ids(db, uid) | _confused_ids(db, uid) | golden | pressing
 
 
 def _apply_cards(db: Session, user: User, districts: list[District], now: datetime) -> None:
@@ -153,17 +193,16 @@ def _apply_cards(db: Session, user: User, districts: list[District], now: dateti
             else:
                 w.state = "A"
             w.recall = retrievability(stab, (now - last).total_seconds() / 86400)
-            w.faded = w.state in ("A", "R") and w.recall is not None and w.recall < FADED_BELOW
+            w.fragile = w.state in ("L", "A") and w.id in fragile
+            w.faded = not w.fragile and w.state in ("A", "R") and w.recall is not None and w.recall < FADED_BELOW
             w.due = srs.as_utc(due) <= now
-            w.fragile = w.id in fragile
 
 
 def _counts(words: list[Word]) -> dict:
+    """Words by state, mutually exclusive: U + L + A + R + E + f = total."""
     c = {"total": len(words), "U": 0, "L": 0, "A": 0, "R": 0, "E": 0, "f": 0}
     for w in words:
-        c[w.state] += 1
-        c["E"] += w.faded
-        c["f"] += w.fragile and w.state != "U"
+        c[w.kind] += 1
     return c
 
 
@@ -173,9 +212,10 @@ def _tiers(words: list[Word]) -> list[dict]:
     for tier in content.TIERS:
         ws = [w for w in words if w.tier == tier]
         c = _counts(ws)
-        # A ring is drawn paler while the ring inside has fewer than half its words anchored or retained (never locked).
+        # A ring is drawn paler while the ring inside has fewer than half its words anchored or retained, by their
+        # light (faded or fragile ones included); never locked.
         out.append({"tier": tier, **c, "pale": not prev_ok})
-        prev_ok = c["total"] == 0 or (c["A"] + c["R"]) * 2 >= c["total"]
+        prev_ok = not ws or sum(w.state in ("A", "R") for w in ws) * 2 >= len(ws)
     return out
 
 
@@ -185,7 +225,7 @@ def _seed(*parts) -> int:
 
 def _revive(words: list[Word]) -> list[Word]:
     """Words to revive: faded, or fragile and due; the most faded first."""
-    out = [w for w in words if w.state != "U" and (w.faded or (w.fragile and w.due))]
+    out = [w for w in words if w.faded or (w.fragile and w.due)]
     return sorted(out, key=lambda w: (w.recall if w.recall is not None else 0, w.slug))
 
 
@@ -332,7 +372,7 @@ def map_out(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
 
 def _word_out(w: Word) -> dict:
     return {"slug": w.slug, "jp": w.jp, "reading": w.reading, "meaning_fr": w.meaning, "tier": w.tier,
-            "state": w.state, "faded": w.faded, "fragile": w.fragile and w.state != "U"}
+            "state": w.state, "kind": w.kind, "faded": w.faded, "fragile": w.fragile}
 
 
 def district_out(db: Session, user: User, district_id: str, now: datetime, lang: str = FR) -> dict:
@@ -345,11 +385,7 @@ def district_out(db: Session, user: User, district_id: str, now: datetime, lang:
     focus = _focus(user, today)
     groups = {"R": [], "A": [], "L": [], "f": [], "E": [], "U": []}
     for w in d.words:
-        groups[w.state].append(_word_out(w))
-        if w.fragile and w.state != "U":
-            groups["f"].append(_word_out(w))
-        if w.faded:
-            groups["E"].append(_word_out(w))
+        groups[w.kind].append(_word_out(w))
     return {
         **_header(d, lang),
         "counts": _counts(d.words),

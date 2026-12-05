@@ -367,16 +367,17 @@ Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
 themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story
 told there, 5 to 10 curiosities tied to a word, fr/en), one lantern per word lit by its MEANING card (`U` not seen, `L`
-under 7 days of stability, `A` 7 to 21 days or unverified, `R` retained as `retained.py`; `faded` when an A or R word's
-FSRS-6 recall today is under 0.8; `fragile` for a leech, a confusion, a word looked up 3 times in 14 days and not
-retained, a golden error in 14 days, by direct aggregate queries). Each word has a ring (`tier` 1 core, 2 everyday, 3
+under 7 days of stability, `A` 7 to 21 days or unverified, `R` retained as `retained.py`), and each seen word in exactly
+one state, in this order: `f` fragile (an L or A word, never a retained one, that Mon bilan tags leech with the same
+`bilan.is_leech`, confused, looked up 3 times in 14 days, or golden in 14 days; by direct aggregate queries), `E` to
+revive (an A or R word whose FSRS-6 recall today is under 0.8), else its light `L`, `A` or `R`; the counts add up. Each word has a ring (`tier` 1 core, 2 everyday, 3
 nuance) in `backend/content/tiers.csv`, one row per word, proposed by `tools/content/tiers.py --propose` (N5 first, then
 `freq_rank`, 35 % / 35 % / the rest, families of `tools/content/families.json` kept together; a row whose `reason` is
 `main` is kept by a later proposal; `--check` in `make check` via `tools/content/test_tiers.py`) and checked by hand; a
 word missing from it gets ring 2 (N5) or 3. Both files are read at runtime and validated by the content sync
 (`app/content/quartiers.py`). `GET /api/map` (`app/services/map.py`, computed at each request, about 21 ms on PostgreSQL
 for the audit's heavy learner, a test keeps it under 100 ms): per district counts by state and by ring (a ring is `pale`
-while the one inside is under half anchored), the lanterns `[slug, tier, state, flags]` (flags 1 fragile, 2 faded), the
+while the one inside is under half anchored), the lanterns `[slug, tier, light, flags]` (flags 1 fragile or 2 faded, never both), the
 alleys of the four fine families in the bell tower and the abacus shop, the word of the district (seeded by learner,
 Paris day and district: a fragile word due, else learning, else faded, else retained; never unseen), the curiosity of the
 day, one action (`revive` when words are faded or fragile and due, else `discover` in the lowest ring with unseen
