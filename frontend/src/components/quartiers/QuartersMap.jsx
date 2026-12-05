@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { deleteMapFocus, getMap, putMapFocus } from '../../api.js'
 import { useT } from '../../i18n/index.js'
 import { errorMessage } from '../../lib/errors.js'
-import { pauseOffscreen, reducedMotion } from '../../lib/motion.js'
+import { liftLoops, pauseOffscreen, reducedMotion } from '../../lib/motion.js'
 import {
   addFound,
   BOX,
@@ -283,6 +283,8 @@ export default function QuartersMap({ full = false }) {
   }, [map, delta])
 
   useEffect(() => pauseOffscreen(frame.current), [map])
+  // The loops (breath, flicker, mist, particles) as Web Animations: no main-thread frame at each loop (motion.js).
+  useEffect(() => liftLoops(frame.current), [map])
 
   useEffect(() => {
     const el = frame.current
@@ -501,7 +503,7 @@ export default function QuartersMap({ full = false }) {
               }}
             >
               <span className="qmap__kon-body">
-                <ArtImg name="kon-a" className="qmap__kon-art" still />
+                <ArtImg name="kon-a" className="qmap__kon-art" />
               </span>
               {konCall > 0 && (
                 <span key={konCall} lang="ja" className="qmap__kon-call" aria-hidden="true">

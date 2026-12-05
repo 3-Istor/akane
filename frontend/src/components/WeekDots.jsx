@@ -1,27 +1,40 @@
 import { useT } from '../i18n/index.js'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { liftLoops } from '../lib/motion.js'
 import { dayKey } from '../lib/universe.js'
 import { sfx } from '../lib/sfx.js'
 import { dayInitials, dayNames, lanternChimeDue, markLanternHeard, weekdayIndex } from '../lib/week.js'
 
-// A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise.
+// A chōchin (paper lantern) for a day: lit vermilion when the session was done, plain paper otherwise. The glow is
+// its own little picture behind the lantern so its breathing is an opacity the compositor plays: inside the lantern's
+// SVG it would repaint the page at every frame. Its sway and glow run as Web Animations wherever it hangs (the week,
+// the Labo, the JLPT path, the vigil): no main-thread frame each time one comes round (motion.js, liftLoops). Lifted
+// again when `lit` changes, as the sway comes with the day's class.
 export function Lantern({ lit }) {
+  const box = useRef(null)
+  useEffect(() => liftLoops(box.current), [lit])
   return (
-    <svg className="lantern" viewBox="0 0 40 56" aria-hidden="true" focusable="false">
-      <path d="M20 1 V6" stroke="#0f1830" strokeWidth="2.5" strokeLinecap="round" />
-      {lit && <ellipse className="lantern__glow" cx="20" cy="30" rx="19" ry="22" />}
-      <rect x="11" y="6" width="18" height="6" rx="1.5" fill="#1b1b1f" stroke="#0f1830" strokeWidth="2" />
-      <path
-        className="lantern__paper"
-        d="M11 12 C2 18 2 42 11 48 H29 C38 42 38 18 29 12 Z"
-        stroke="#0f1830"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path className="lantern__ribs" d="M6.5 20 H33.5 M5 28 H35 M5 36 H35 M6.5 43 H33.5" strokeWidth="1.4" fill="none" />
-      {lit && <path className="lantern__light" d="M14 16 C9 22 9 38 14 44" fill="none" strokeWidth="3" strokeLinecap="round" />}
-      <rect x="11" y="48" width="18" height="5" rx="1.5" fill="#1b1b1f" stroke="#0f1830" strokeWidth="2" />
-    </svg>
+    <span ref={box} className="lantern" aria-hidden="true">
+      {lit && (
+        <svg className="lantern__halo" viewBox="0 0 40 56" focusable="false">
+          <ellipse className="lantern__glow" cx="20" cy="30" rx="19" ry="22" />
+        </svg>
+      )}
+      <svg className="lantern__body" viewBox="0 0 40 56" focusable="false">
+        <path d="M20 1 V6" stroke="#0f1830" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="11" y="6" width="18" height="6" rx="1.5" fill="#1b1b1f" stroke="#0f1830" strokeWidth="2" />
+        <path
+          className="lantern__paper"
+          d="M11 12 C2 18 2 42 11 48 H29 C38 42 38 18 29 12 Z"
+          stroke="#0f1830"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path className="lantern__ribs" d="M6.5 20 H33.5 M5 28 H35 M5 36 H35 M6.5 43 H33.5" strokeWidth="1.4" fill="none" />
+        {lit && <path className="lantern__light" d="M14 16 C9 22 9 38 14 44" fill="none" strokeWidth="3" strokeLinecap="round" />}
+        <rect x="11" y="48" width="18" height="5" rx="1.5" fill="#1b1b1f" stroke="#0f1830" strokeWidth="2" />
+      </svg>
+    </span>
   )
 }
 

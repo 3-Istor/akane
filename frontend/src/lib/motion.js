@@ -143,3 +143,63 @@ export function pauseOffscreen(el, win = globalThis.window) {
     el.classList.remove('is-paused')
   }
 }
+
+// ---------------------------------------------------------------- loops off React's event path
+
+// An endless CSS animation fires `animationiteration` at each loop, and React listens to it at its root: Chrome then
+// runs a main-thread frame (the style of every animation on the page) each time any loop comes round, even when the
+// compositor plays them. A map with thirty loops of different lengths gets such a frame several times a second. Here
+// each endless CSS animation under `root` is replaced by the same Web Animation (same keyframes, timing and moment),
+// which fires no event; one-shot animations are left alone. While `root` carries one of `pauseClasses` (or the page
+// is hidden), the lifted loops hold still, as the CSS rules did. New elements are lifted as they come.
+export function liftLoops(root, { pauseClasses = ['is-paused', 'is-covered'], win = globalThis.window } = {}) {
+  if (!root?.getAnimations || !win || typeof win.CSSAnimation !== 'function') return () => {}
+  const doc = root.ownerDocument
+  const lifted = new Map()
+  const held = () => pauseClasses.some((c) => root.classList.contains(c)) || doc.visibilityState === 'hidden'
+  const sync = () => {
+    const hold = held()
+    for (const [el, anim] of lifted) {
+      if (!el.isConnected) lifted.delete(el)
+      else if (hold && anim.playState === 'running') anim.pause()
+      else if (!hold && anim.playState === 'paused') anim.play()
+    }
+  }
+  const lift = () => {
+    for (const css of root.getAnimations({ subtree: true })) {
+      if (!(css instanceof win.CSSAnimation) || css.effect?.getTiming().iterations !== Infinity) continue
+      const el = css.effect.target
+      if (!el || css.effect.pseudoElement || lifted.has(el)) continue
+      const keyframes = css.effect.getKeyframes().map(({ computedOffset, ...k }) => k) // eslint-disable-line no-unused-vars
+      const { delay, duration, iterations, direction, fill } = css.effect.getTiming()
+      const at = css.currentTime
+      el.style.animationName = 'none'
+      const anim = el.animate(keyframes, { delay, duration, iterations, direction, fill })
+      if (at != null) anim.currentTime = at
+      lifted.set(el, anim)
+    }
+    sync()
+  }
+  let pending = 0
+  const later = () => {
+    if (!pending) pending = win.requestAnimationFrame(() => ((pending = 0), lift()))
+  }
+  const mo = new win.MutationObserver((records) => {
+    if (records.some((r) => r.type === 'childList')) later()
+    else sync()
+  })
+  mo.observe(root, { childList: true, subtree: true })
+  mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+  doc.addEventListener('visibilitychange', sync)
+  later()
+  return () => {
+    mo.disconnect()
+    doc.removeEventListener('visibilitychange', sync)
+    if (pending) win.cancelAnimationFrame(pending)
+    for (const [el, anim] of lifted) {
+      anim.cancel()
+      el.style.animationName = ''
+    }
+    lifted.clear()
+  }
+}

@@ -359,8 +359,17 @@ a {
 }
 
 .lantern {
+  position: relative;
+  display: inline-block;
   width: 32px;
   height: 45px;
+}
+
+.lantern > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
@@ -387,6 +396,10 @@ a {
 
 .lantern__glow {
   fill: #f7c35a;
+}
+
+/* The halo breathes as a whole picture (opacity on the outer <svg>): the compositor plays it, nothing is repainted. */
+.lantern__halo {
   opacity: 0.35;
   animation: lantern-glow 3s ease-in-out infinite;
 }
@@ -427,7 +440,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lantern__glow,
+  .lantern__halo,
   .week__day--done .lantern {
     animation: none;
   }
