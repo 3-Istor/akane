@@ -30,7 +30,7 @@ class KanjiWordOut(BaseModel):
     jp: str
     reading: str
     meaning: str
-    status: Literal["solid", "learning"] | None  # None: not in the reviews yet
+    status: Literal["solid", "learning", "ear"] | None  # None: not in the reviews yet; ear: known by ear, kanji to learn
 
 
 class MemberOut(BaseModel):

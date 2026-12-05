@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.content.schema import has_kanji
-from app.models import Card, DayLog, Item, LookupLog, Story, StoryRead, User
+from app.models import Card, DayLog, EarWord, Item, LookupLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
 from app.services import achievements, answers, days, lookups, night, reading_aids, srs, twins, vigil
 from app.services.language import FR, item_fields, pick
@@ -113,7 +113,9 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     quota = max(0, user.new_per_day - introduced_today(db, user, now))
     if not quota:
         return []
-    has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING)
+    # A word known by ear (EarWord, ticked at the end of a story) has only its reading card: never a new word.
+    has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.MEANING).union(
+        select(EarWord.item_id).where(EarWord.user_id == user.id))
     # La boucle de nuit: new words the night plan put in focus come first, within the same quota.
     focus = night.focus_ids(db, user, now)
     first = db.scalars(

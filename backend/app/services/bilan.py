@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.content.schema import has_kanji
 from app.models import (
-    AnswerLog, Card, EarTrial, Item, JlptResponse, LookupLog, ReviewLog, ScenePractice, Story, StoryAnswer,
+    AnswerLog, Card, EarTrial, EarWord, Item, JlptResponse, LookupLog, ReviewLog, ScenePractice, Story, StoryAnswer,
     TwinRound, User, WritingChar,
 )
 from app.services import days, kana, lookups, srs
@@ -111,6 +111,7 @@ class Data:
     lookups: list[LookupLog]
     writing: dict[str, WritingChar]
     twin_confusions: dict[str, set[str]] = field(default_factory=dict)
+    ear: set[int] = field(default_factory=set)  # words ticked "known by ear, not the kanji" (EarWord)
 
     def all_logs(self) -> list[tuple[Card, ReviewLog]]:
         by_id = {c.id: c for c in self.cards}
@@ -133,14 +134,15 @@ def load(db: Session, user: User, now: datetime) -> Data:
             if target and chosen and target != chosen:
                 twin[target].add(chosen)
                 twin[chosen].add(target)
-    ids = {c.item_id for c in cards} | {a.item_id for a in answers} | {lk.item_id for lk in looks}
+    ear = set(db.scalars(select(EarWord.item_id).where(EarWord.user_id == user.id)))
+    ids = {c.item_id for c in cards} | {a.item_id for a in answers} | {lk.item_id for lk in looks} | ear
     ids |= {a.confused_with_item_id for a in answers if a.confused_with_item_id}
     items = {i.id: i for i in db.scalars(select(Item).where(Item.id.in_(ids)))} if ids else {}
     twin_slugs = set(twin) | {s for v in twin.values() for s in v}
     if twin_slugs - {i.slug for i in items.values()}:
         for i in db.scalars(select(Item).where(Item.slug.in_(twin_slugs))):
             items.setdefault(i.id, i)
-    return Data(now, cards, items, dict(logs), answers, looks, writing, dict(twin))
+    return Data(now, cards, items, dict(logs), answers, looks, writing, dict(twin), ear)
 
 
 # ------------------------------------------------------------------ per card and per word
@@ -201,7 +203,7 @@ def word_rows(data: Data, lang: str = FR) -> list[dict]:
                 **_item_out(item, lang), "meaning": None, "reading_card": None,
                 "lookups": {"recent": 0, "story_recent": 0, "reading": 0, "meaning": 0, "peeks": 0, "total": 0},
                 "wrong": 0, "golden": 0, "close": 0, "confused_with": [], "writing_misses": 0,
-                "tags": [], "reasons": [], "trouble": 0,
+                "tags": [], "reasons": [], "trouble": 0, "ear": item_id in data.ear,
             }
         return rows[item_id]
 
@@ -281,7 +283,11 @@ def _tag(r: dict, medians: dict) -> None:
             traces.append({"code": "writing", "n": r["writing_misses"]})
         if meaning_ok and lk["story_recent"] >= lookups.PRESS_MIN:
             traces.append({"code": "looked_while_known", "n": lk["story_recent"]})
-        if meaning_ok and traces:
+        # Said by the learner at the end of a story: known by ear, the kanji to learn, until the reading is solid.
+        by_ear = r.get("ear") and not (rd and rd["solid"])
+        if by_ear:
+            traces.insert(0, {"code": "by_ear"})
+        if (meaning_ok or by_ear) and traces:
             tags.append("sound_not_kanji")
             reasons += traces
     for c in cards:

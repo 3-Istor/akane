@@ -4,9 +4,10 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import Card, Item, Story, StoryRead, User
+from app.content.schema import has_kanji
+from app.models import Card, EarWord, Item, Story, StoryRead, User
 from app.schemas.learning import FinishOut, PlacementItemOut, StoryFull, StoryListItem
-from app.services import achievements, days, reading_aids, srs
+from app.services import achievements, days, reading_aids, srs, story_lines
 from app.services.language import FR, pick, segments as localized_segments
 
 PLACEMENT_SIZE = 50
@@ -105,11 +106,13 @@ def get_story(db: Session, user: User, slug: str, lang: str = FR) -> StoryFull |
                 "reading": item.reading,
                 "meaning_fr": pick(item.meaning_fr, item.meaning_en, lang),
             }
+    translation = pick(s.translation_fr, s.translation_en, lang)
     return StoryFull(
         **_brief(s, lang),
         segments=localized_segments(s.segments, lang),
         words=words,
-        translation_fr=pick(s.translation_fr, s.translation_en, lang),
+        translation_fr=translation,
+        sentences=story_lines.translated_sentences(s.segments, translation),
         word_slugs=s.word_slugs,
         read=s.id in _read_ids(db, user),
         fade=reading_aids.fade(db, user, s),
@@ -117,6 +120,13 @@ def get_story(db: Session, user: User, slug: str, lang: str = FR) -> StoryFull |
         quiz=reading_aids.quiz(user, s, lang),
         mystery=reading_aids.mystery(user, s, lang),
     )
+
+
+def _missing_reading(db: Session, user: User, slugs: list[str]) -> list[Item]:
+    if not slugs:
+        return []
+    has_card = select(Card.item_id).where(Card.user_id == user.id, Card.kind == srs.READING)
+    return list(db.scalars(select(Item).where(Item.slug.in_(set(slugs)), Item.id.not_in(has_card))))
 
 
 def finish_story(
@@ -127,28 +137,50 @@ def finish_story(
     now: datetime,
     only_slugs: list[str] | None = None,
     lang: str = FR,
+    kanji_slugs: list[str] | None = None,
 ) -> FinishOut | None:
+    """Marks the story read and, with add_words, adds the chosen words from tomorrow, three a day.
+    word_slugs: new words (a meaning card). kanji_slugs: words known by ear whose kanji are new ("Je connais le
+    mot, pas le kanji"): only their reading card, and an EarWord row; a word written without kanji gets a meaning
+    card instead. A slug in both lists counts as a new word."""
     s = db.scalar(select(Story).where(Story.slug == slug))
     if s is None:
         return None
     story_id = s.id
     # Explicit word_slugs: only those (unknown ones are simply not found); else the story's words.
     word_slugs = list(only_slugs) if only_slugs is not None else list(s.word_slugs)
+    if only_slugs is None and kanji_slugs:
+        word_slugs = [w for w in word_slugs if w not in set(kanji_slugs)]
+    ear_slugs = [k for k in (kanji_slugs or []) if k not in set(word_slugs)]
     for _ in range(2):
         if story_id not in _read_ids(db, user):
             db.add(StoryRead(user_id=user.id, story_id=story_id, finished_at=now))
-        added = 0
+        added = added_kanji = 0
         if add_words:
-            order = {slug: n for n, slug in reversed(list(enumerate(word_slugs)))}
-            items = sorted(_missing_items(db, user, word_slugs), key=lambda it: order[it.slug])
-            for i, item in enumerate(items):
+            ear_items = _missing_reading(db, user, ear_slugs)
+            plain = [i for i in ear_items if not has_kanji(i.jp)]  # nothing to read: a plain new word
+            ear_items = [i for i in ear_items if has_kanji(i.jp)]
+            plain_slugs = {i.slug for i in plain}
+            meaning_slugs = word_slugs + [k for k in ear_slugs if k in plain_slugs]
+            chosen = meaning_slugs + [k for k in ear_slugs if k not in plain_slugs]
+            order = {slug: n for n, slug in reversed(list(enumerate(chosen)))}
+            picks = [(it, srs.MEANING) for it in _missing_items(db, user, meaning_slugs)]
+            picks += [(it, srs.READING) for it in ear_items]
+            picks.sort(key=lambda p: order[p[0].slug])
+            known_ear = set(db.scalars(select(EarWord.item_id).where(
+                EarWord.user_id == user.id, EarWord.item_id.in_([i.id for i in ear_items])))) if ear_items else set()
+            for i, (item, kind) in enumerate(picks):
                 # Due and introduced on the same later day: counts toward that day's quota.
-                db.add(srs.new_card(user.id, item.id, story_word_due(now, i), kind=srs.MEANING))
+                db.add(srs.new_card(user.id, item.id, story_word_due(now, i), kind=kind))
                 added += 1
+                if kind == srs.READING:
+                    added_kanji += 1
+                    if item.id not in known_ear:
+                        db.add(EarWord(user_id=user.id, item_id=item.id, story_id=story_id, created_at=now))
         try:
             db.commit()
             unlocked = achievements.unlock(db, user, now, achievements.ON_STORY, lang=lang)
-            return FinishOut(added=added, unlocked=unlocked)
+            return FinishOut(added=added, added_kanji=added_kanji, unlocked=unlocked)
         except IntegrityError:
             db.rollback()  # concurrent request won: retry against fresh state
     return FinishOut(added=0)
