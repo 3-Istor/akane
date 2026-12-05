@@ -52,6 +52,8 @@ const S = {
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
   // Mon bilan: true retention against desired retention (docs/research/idees-recherche.md, ajout du 03/12/2026).
   retention: { label: 'Expertium, Retention', url: 'https://expertium.github.io/Retention.html' },
+  // Le monde: intrinsic integration, the language as the game's mechanic (idees-recherche.md, ajout du 05/12/2026).
+  habgood: { label: 'Habgood, 2007', url: 'https://eprints.nottingham.ac.uk/10385' },
 }
 
 const f = (id, status, icon, { href = null, demo = null, source = null, flag = false } = {}) => ({
@@ -95,6 +97,8 @@ export const FEATURES = [
   f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
   // Parler pour de vrai: the Claude button only opens a link in the learner's own account (no AI call by the app).
   f('speaking', 'test', '言', { href: '#/scenes', demo: 'speaking', source: S.swain }),
+  // Le monde: open once the day's session is done (the fiche's link then leads there; before, its lock screen).
+  f('monde', 'test', '里', { href: '#/monde', source: S.habgood }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),

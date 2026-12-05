@@ -56,4 +56,31 @@
   --content-max: 480px;
 
   --transition-fast: 80ms ease-out;
+
+  /* Motion (docs/superpowers/specs/2026-12-05-mouvement.md, section 2): durations, curves, distances. */
+  --dur-instant: 80ms; /* a press */
+  --dur-short: 160ms; /* a toggle, a mark appearing */
+  --dur-medium: 240ms; /* a tab change, a sheet rising */
+  --dur-long: 320ms; /* entering an activity */
+  --dur-ceremony: 900ms; /* the curtain, a seal, Kon's tail (always skippable) */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A soft spring, about 6 % past the mark */
+  --ease-spring: linear(0, 0.18 8%, 0.6 20%, 0.92 33%, 1.04 45%, 1.06 52%, 1.02 66%, 0.995 80%, 1);
+  /* Paper settling: quick to come, slow to rest */
+  --ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+  --move-small: 6px;
+  --move-medium: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-short: 1ms;
+    --dur-medium: 120ms;
+    --dur-long: 120ms;
+    --dur-ceremony: 1ms;
+    --move-small: 0px;
+    --move-medium: 0px;
+  }
 }

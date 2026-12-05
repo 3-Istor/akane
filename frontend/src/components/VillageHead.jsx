@@ -1,4 +1,5 @@
 import { useT } from '../i18n/index.js'
+import Icon from './Icon.jsx'
 
 const PARTS = [
   { route: 'village', href: '#/village', jp: '隣人', label: 'village.nav.neighbours' },
@@ -6,12 +7,16 @@ const PARTS = [
   { route: 'ideas', href: '#/village/idees', jp: '意見箱', label: 'village.nav.ideas' },
 ]
 
-// The village's title and its three parts, as paper tabs.
+// The village's title (a part of Moi) and its three parts, as paper tabs.
 export default function VillageHead({ active }) {
   const t = useT()
   return (
     <header className="village-head">
       <div className="village-head__title">
+        {/* The village is a part of Moi: the way back to it. */}
+        <a href="#/moi" className="village-head__back" aria-label={t('me.back')}>
+          <Icon name="chevron-left" size={22} />
+        </a>
         <span lang="ja" className="village-head__jp" aria-hidden="true">
           村
         </span>

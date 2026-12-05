@@ -74,7 +74,7 @@ export default function Vigil() {
         <div className="vigil__stack">
           <p className="vigil__calm">{t(`vigil.reason.${vigil?.reason ?? 'nothing'}`)}</p>
           {vigil?.reason === 'off' && (
-            <a href="#/labo" className="link-action">
+            <a href="#/moi/experiences" className="link-action">
               {t('common.toLabo')}
             </a>
           )}

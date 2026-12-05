@@ -16,12 +16,13 @@ EventName = Literal[
     "scene_rate", "scene_claude",
     "suggestion_shown", "suggestion_click", "suggestion_dismiss",
     "bilan_open", "bilan_export",
+    "monde_open", "monde_step",
 ]
 # The test switches and their defaults.
 FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
-    "kanji": True, "writing": True, "twins": True, "speaking": True,
+    "kanji": True, "writing": True, "twins": True, "speaking": True, "monde": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

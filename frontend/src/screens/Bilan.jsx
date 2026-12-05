@@ -858,7 +858,7 @@ export default function Bilan({ view = 'overview', slug = null }) {
   return (
     <main className="bilan">
       <header className="bilan__head">
-        <a href={view === 'word' ? '#/bilan/mots' : '#/progress'} className="bilan__back" aria-label={t(view === 'word' ? 'bilan.backWords' : 'bilan.backProgress')}>
+        <a href={view === 'word' ? '#/bilan/mots' : '#/moi'} className="bilan__back" aria-label={t(view === 'word' ? 'bilan.backWords' : 'bilan.backProgress')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="bilan__title">

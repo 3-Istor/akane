@@ -15,7 +15,7 @@ function Off() {
   return (
     <div className="card twins-screen__off">
       <p>{t('twins.off')}</p>
-      <a href="#/labo" className="link-action">
+      <a href="#/moi/experiences" className="link-action">
         {t('twins.toLabo')}
       </a>
     </div>
@@ -138,7 +138,7 @@ export default function Twins({ groupKey = null }) {
   return (
     <main className="twins-screen">
       <header className="twins-screen__head">
-        <a href={groupKey ? '#/jumeaux' : '#/progress'} className="twins-screen__back" aria-label={t(groupKey ? 'twins.backToList' : 'twins.backToProgress')}>
+        <a href={groupKey ? '#/jumeaux' : '#/pratiquer'} className="twins-screen__back" aria-label={t(groupKey ? 'twins.backToList' : 'twins.backToProgress')}>
           <Icon name="chevron-left" size={22} />
         </a>
         <div className="twins-screen__title">

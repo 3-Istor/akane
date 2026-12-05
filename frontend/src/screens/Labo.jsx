@@ -5,9 +5,6 @@ import Icon from '../components/Icon.jsx'
 import MidDot from '../components/MidDot.jsx'
 import Seal from '../components/Seal.jsx'
 import { Lantern } from '../components/WeekDots.jsx'
-import AdminNight from '../components/labo/AdminNight.jsx'
-import AdminNightEval from '../components/labo/AdminNightEval.jsx'
-import AdminUsage from '../components/labo/AdminUsage.jsx'
 import AudioDemo from '../components/labo/AudioDemo.jsx'
 import DojoDemo from '../components/labo/DojoDemo.jsx'
 import FadeDemo from '../components/labo/FadeDemo.jsx'
@@ -251,7 +248,7 @@ export default function Labo() {
         setMe(data)
         setFlags(flagsOf(data))
       })
-      .catch(() => {}) // Without /api/me the switches stay on and there is no admin section.
+      .catch(() => {}) // Without /api/me the switches stay on and there is no admin link.
     loadIndex().then((index) => !ignore && setDojoReady(index !== null))
     loadTracks().then((list) => !ignore && setMusicReady(list.length > 0))
     return () => {
@@ -297,6 +294,10 @@ export default function Labo() {
   const groups = featuresByStatus(withMusic(withDojoAudio(undefined, dojoReady), musicReady))
   return (
     <main className="labo">
+      <a href="#/moi" className="labo__back" aria-label={t('me.back')}>
+        <Icon name="chevron-left" size={22} />
+        <span>{t('tab.me')}</span>
+      </a>
       <Hero counts={groups.map((g) => ({ status: g.status, n: g.items.length }))} />
 
       {groups.map(({ status, items }) => (
@@ -334,9 +335,12 @@ export default function Labo() {
         {t('ideas.link')}
       </a>
 
-      {me?.is_admin === true && <AdminUsage />}
-      {me?.is_admin === true && <AdminNight />}
-      {me?.is_admin === true && <AdminNightEval />}
+      {/* The admins' dashboard has its own screen (Moi › Tableau de bord, #/moi/admin). */}
+      {me?.is_admin === true && (
+        <a href="#/moi/admin" className="link-action labo__admin">
+          {t('admin.open')}
+        </a>
+      )}
     </main>
   )
 }

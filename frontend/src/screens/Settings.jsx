@@ -1,0 +1,282 @@
+import { useEffect, useState } from 'react'
+import { getMe, saveProfile, updateSettings } from '../api.js'
+import Banner from '../components/Banner.jsx'
+import Icon from '../components/Icon.jsx'
+import { MusicPanel } from '../components/MusicControl.jsx'
+import { EntryRow, ScreenHead } from '../components/Screen.jsx'
+import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
+import SpeedControl from '../components/SpeedControl.jsx'
+import { setLanguage, useLanguage, useT } from '../i18n/index.js'
+import { readAutoListen, saveAutoListen } from '../lib/audio.js'
+import { profileBody } from '../lib/avatar.js'
+import { errorMessage } from '../lib/errors.js'
+import { loadProfile } from '../lib/profile.js'
+import { readFurigana, saveFurigana } from '../lib/reader.js'
+import { clampSetting } from '../lib/review.js'
+import { INPUTS, readInput, saveInput } from '../lib/writing.js'
+import './Settings.css'
+
+// Réglages (Moi › Réglages): every setting of the app on one page, saved where it always was (the account for the
+// language, the session and the sounds; the device for the reading, listening and writing habits). The Labo's test
+// switches stay on each feature's card, in Expériences, with what it is and why.
+
+function Section({ id, title, children }) {
+  return (
+    <section className="card settings__card" aria-labelledby={`settings-${id}`}>
+      <h2 id={`settings-${id}`} className="settings__title">
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+// A row of choices, the current one outlined in vermilion (role="radio").
+function Choices({ label, labelledBy, options, value, onPick, disabled = false, describedBy }) {
+  return (
+    <div
+      className={`settings-choice settings-choice--${options.length}`}
+      role="radiogroup"
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+    >
+      {options.map((o) => (
+        <button
+          key={String(o.value)}
+          type="button"
+          role="radio"
+          lang={o.lang}
+          aria-checked={value === o.value}
+          className={`settings-choice__btn${value === o.value ? ' settings-choice__btn--on' : ''}`}
+          onClick={() => onPick(o.value)}
+          disabled={disabled}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// One on/off switch (role="switch"), its knob sliding with a soft spring.
+function Switch({ id, on, label, note, onChange, icon }) {
+  return (
+    <div className="settings-switch">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-describedby={note ? `${id}-note` : undefined}
+        className={`settings-switch__btn${on ? ' settings-switch__btn--on' : ''}`}
+        onClick={() => onChange(!on)}
+      >
+        <span className="settings-switch__track" aria-hidden="true" />
+        {icon && <Icon name={icon} size={20} />}
+        {label}
+      </button>
+      {note && (
+        <p id={`${id}-note`} className="settings__note">
+          {note}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Stepper({ id, label, value, min, max, onChange, busy }) {
+  const t = useT()
+  return (
+    <div className="stepper">
+      <span id={`${id}-label`} className="stepper__label">
+        {label}
+      </span>
+      <div className="stepper__controls" role="group" aria-labelledby={`${id}-label`}>
+        <button type="button" className="stepper__btn" aria-label={t('progress.oneLess', { label })} onClick={() => onChange(value - 1)} disabled={busy || value <= min}>
+          −
+        </button>
+        <output className="stepper__value" aria-live="polite">
+          {value}
+        </output>
+        <button type="button" className="stepper__btn" aria-label={t('progress.oneMore', { label })} onClick={() => onChange(value + 1)} disabled={busy || value >= max}>
+          +
+        </button>
+      </div>
+    </div>
+  )
+}
+
+const LANGUAGES = [
+  { value: null, label: 'profile.languageDevice' },
+  { value: 'fr', label: 'profile.languageFr', lang: 'fr' },
+  { value: 'en', label: 'profile.languageEn', lang: 'en' },
+]
+const DUE_CAPS = [30, 60, 100, 0]
+const PER_DAY = [
+  { key: 'new_per_day', label: 'progress.newPerDay', min: 0, max: 30 },
+  { key: 'reading_per_day', label: 'progress.readingsPerDay', min: 0, max: 20 },
+]
+
+export default function Settings() {
+  const t = useT()
+  const { setting: language } = useLanguage()
+  const sound = useSoundEnabled()
+  const [me, setMe] = useState(null)
+  const [profile, setProfile] = useState(null)
+  const [busy, setBusy] = useState('')
+  const [banner, setBanner] = useState('')
+  const [furigana, setFurigana] = useState(readFurigana)
+  const [autoListen, setAutoListen] = useState(readAutoListen)
+  const [input, setInput] = useState(() => readInput())
+
+  useEffect(() => {
+    let ignore = false
+    getMe()
+      .then((data) => !ignore && setMe(data))
+      .catch((error) => !ignore && setBanner(errorMessage(error)))
+    // The language is saved with the profile (as it always was): without it, the choice still applies on this device.
+    loadProfile()
+      .then((p) => !ignore && setProfile(p))
+      .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  const save = async (key, body, apply) => {
+    setBusy(key)
+    try {
+      const saved = await updateSettings(body)
+      setMe((m) => ({ ...m, ...(saved && typeof saved === 'object' ? saved : body) }))
+      setBanner('')
+    } catch (error) {
+      apply?.()
+      setBanner(errorMessage(error))
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const pickLanguage = async (value) => {
+    if (value === language) return
+    const previous = language
+    setLanguage(value)
+    if (!profile) return
+    setBusy('language')
+    try {
+      setProfile(await saveProfile({ ...profileBody(profile), language: value }))
+      setBanner('')
+    } catch (error) {
+      setLanguage(previous)
+      setBanner(errorMessage(error))
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const cap = me ? (me.session_due_cap ?? 60) : null
+
+  return (
+    <main className="settings">
+      <ScreenHead jp="設定" title={t('settings.title')} back="#/moi" backLabel={t('me.back')} />
+      <Banner>{banner}</Banner>
+
+      <Section id="language" title={t('profile.language')}>
+        <Choices
+          labelledBy="settings-language"
+          options={LANGUAGES.map((l) => ({ ...l, label: t(l.label) }))}
+          value={language}
+          onPick={pickLanguage}
+          disabled={busy === 'language'}
+        />
+      </Section>
+
+      <Section id="session" title={t('settings.session')}>
+        <h3 id="settings-cap" className="settings__sub">
+          {t('profile.cap.title')}
+        </h3>
+        <Choices
+          labelledBy="settings-cap"
+          describedBy="settings-cap-note"
+          options={DUE_CAPS.map((n) => ({ value: n, label: n ? t('profile.cap.n', { n }) : t('profile.cap.none') }))}
+          value={cap}
+          onPick={(value) => value !== cap && save('cap', { session_due_cap: value })}
+          disabled={busy === 'cap' || cap === null}
+        />
+        <p id="settings-cap-note" className="settings__note">
+          {t('profile.cap.note')}
+        </p>
+        {PER_DAY.filter((s) => me?.[s.key] != null).map((s) => (
+          <Stepper
+            key={s.key}
+            id={`setting-${s.key}`}
+            label={t(s.label)}
+            value={clampSetting(me[s.key], s.min, s.max)}
+            min={s.min}
+            max={s.max}
+            busy={busy === s.key}
+            onChange={(v) => {
+              const next = clampSetting(v, s.min, s.max)
+              if (next !== me[s.key]) save(s.key, { [s.key]: next })
+            }}
+          />
+        ))}
+        <p className="settings__note">{t('progress.nextSession')}</p>
+      </Section>
+
+      <Section id="sound" title={t('settings.sound')}>
+        <Switch id="settings-sfx" on={sound} icon={sound ? 'bell' : 'bell-off'} label={t('sfx.switch')} note={t('sfx.note')} onChange={toggleSound} />
+        <h3 className="settings__sub">{t('music.title')}</h3>
+        <MusicPanel />
+      </Section>
+
+      <Section id="reading" title={t('settings.reading')}>
+        <Switch
+          id="settings-furigana"
+          on={furigana}
+          label={t('settings.furigana')}
+          note={t('settings.furiganaNote')}
+          onChange={(on) => {
+            setFurigana(on)
+            saveFurigana(on)
+          }}
+        />
+        <Switch
+          id="settings-auto"
+          on={autoListen}
+          label={t('session.autoListen')}
+          note={t('settings.autoListenNote')}
+          onChange={(on) => {
+            setAutoListen(on)
+            saveAutoListen(on)
+          }}
+        />
+        <h3 className="settings__sub">{t('audio.speed')}</h3>
+        <SpeedControl />
+      </Section>
+
+      <Section id="writing" title={t('settings.writing')}>
+        <h3 id="settings-input" className="settings__sub">
+          {t('writing.input.label')}
+        </h3>
+        <Choices
+          labelledBy="settings-input"
+          options={INPUTS.map((value) => ({ value, label: t(`writing.input.${value}`) }))}
+          value={input}
+          onPick={(value) => {
+            setInput(value)
+            saveInput(value)
+          }}
+        />
+      </Section>
+
+      <h2 className="screen-section">{t('settings.tests')}</h2>
+      <EntryRow href="#/moi/experiences" hanko="試" title={t('me.experiences')} sub={t('settings.testsSub')} />
+
+      {/* Required by the voice's terms (VOICEVOX) */}
+      <p className="settings__credit">
+        {t('common.voice')} VOICEVOX:<span lang="ja">四国めたん</span>
+      </p>
+    </main>
+  )
+}

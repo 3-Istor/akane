@@ -146,7 +146,7 @@ function NightPlanCard({ plan }) {
       )}
       <p className="home__night-note">
         {t('night.note')}{' '}
-        <a href="#/labo" className="home__night-labo">
+        <a href="#/moi/experiences" className="home__night-labo">
           {t('night.noteLink')}
         </a>
       </p>
@@ -295,6 +295,18 @@ export default function Home() {
       {home && offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
 
       {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
+
+      {/* Le monde: opens once the day's session is done (the server says so too). */}
+      {session?.completed_today && me?.flags?.monde === true && (
+        <a href="#/monde" className="home__survival home__monde">
+          <span className="home__monde-torii" aria-hidden="true" />
+          <span className="home__survival-text">
+            <strong>{t('monde.homeLink')}</strong>
+            <span>{t('monde.homeLinkSub')}</span>
+          </span>
+          <Icon name="chevron-right" size={20} />
+        </a>
+      )}
 
       {home && (
         <section className="card home__progress" aria-label={t('home.week')}>

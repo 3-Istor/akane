@@ -340,7 +340,7 @@ export default function Survival() {
         <div className="survival__panel">
           <section className="card survival-off" role="status">
             <p>{t('survival.off')}</p>
-            <a href="#/labo" className="link-action">
+            <a href="#/moi/experiences" className="link-action">
               {t('common.toLabo')}
             </a>
           </section>

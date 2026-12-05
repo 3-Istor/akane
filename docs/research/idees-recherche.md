@@ -215,3 +215,13 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - Sources : *Retention*, https://expertium.github.io/Retention.html ; *Effects of massing and spacing on the learning of semantically related and unrelated words*, https://www.cambridge.org/core/product/F58BA8D70385603B9C42E408BFCB8A10 ; *A comparison of adaptive and fixed schedules of practice*, JEP: General 145(7), https://kellmanlab.psych.ucla.edu/wp-content/uploads/sites/357/2025/09/mettler_massey_kellman_2016.pdf
 - **Solidité** : moyenne pour le tableau de bord lui-même (aucune étude ne mesure l'effet d'un bilan sur l'apprentissage) ; bonne pour les mesures choisies.
 - **Pour Brian** : demandé par lui (« voir les problèmes, en grand et en petit »).
+
+---
+
+## Ajout du 05/12/2026 : le monde (premiers pas)
+
+- **Dans l'app** : un petit monde en papier découpé ouvert après la séance (`#/monde`, `docs/superpowers/specs/2026-12-05-monde.md`) : on y marche avec son avatar et chaque étape exige d'avoir compris une phrase japonaise (choisir la bonne réponse à Kon, jugée par le serveur).
+- **Preuve** : Habgood défend l'« intégration intrinsèque » : le contenu à apprendre doit être la mécanique même du jeu, pas un péage posé avant le jeu ; dans son étude (Zombie Division), la version intégrée fait apprendre davantage et jouer plus longtemps que la version où les questions sont à côté du jeu.
+- Sources : thèse *The effective integration of digital games and learning content*, université de Nottingham, 2007, https://eprints.nottingham.ac.uk/10385 ; résumé du projet, https://www.de.ed.ac.uk/node/435 (relevé dans la recherche R3 du 5 décembre 2026).
+- **Solidité** : moyenne (des enfants, des mathématiques, un seul jeu) ; le principe est largement repris dans la conception de jeux éducatifs.
+- **Pour Brian** : demandé par lui (un monde beau et accueillant, après la séance, sans points ni série).

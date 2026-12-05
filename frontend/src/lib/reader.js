@@ -167,3 +167,23 @@ export function toggleChoice(choices, slug, kind) {
   else next.set(slug, kind)
   return next
 }
+
+// "Furigana" in a story, kept on the device (the reader's button and Réglages). v2: furigana everywhere is now off by
+// default, so an earlier "on" is forgotten once.
+const FURIGANA_KEY = 'akane.furigana.v2'
+
+export function readFurigana(storage = globalThis.localStorage) {
+  try {
+    return storage?.getItem(FURIGANA_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveFurigana(on, storage = globalThis.localStorage) {
+  try {
+    storage?.setItem(FURIGANA_KEY, on ? '1' : '0')
+  } catch {
+    // Private mode: the choice lasts until the page is reloaded.
+  }
+}
