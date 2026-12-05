@@ -3,7 +3,14 @@
 Akane is a Japanese-learning web app for one French learner (Brian), phone first. A daily session of
 about 15 minutes: spaced-repetition reviews (FSRS), then a short original story with furigana.
 Progress is counted in "mots solides" (verified words with stability of 21 days or more; the UI calls them
-"mots retenus") and a forgiving weekly goal of 5 days out of 7. The UI is in French or English, per learner
+"mots retenus") and a forgiving weekly goal of 5 days out of 7. One definition everywhere (`app/services/retained.py`,
+used by Home, Progress, Mon bilan, the village and the Labo): a WORD is retained when its meaning card is solid;
+reading cards are counted apart as "lectures retenues"; "en route" is meaning cards reviewed at least once and not
+solid yet. The day's session is capped at `users.session_due_cap` due cards (migration `0027` chained on `0026`;
+60 by default, 30, 60, 100 or 0 for no limit; profile "Ma séance", `GET/PATCH /api/me`): `POST /api/session/start`
+serves the night plan's focus, the vigil and the pressing words first as before, then the lowest estimated recall
+and the most overdue, up to what is left of the day's cap (cards reviewed today count, a card begun today always
+comes back); the others stay due for the next days, FSRS untouched. The UI is in French or English, per learner
 (profile setting, else the device's language): interface strings live in `frontend/src/i18n/` (`fr.js` and `en.js`,
 same keys, `t(key, vars)`), and the API answers in the language of the request (`users.language`, else
 `Accept-Language`, else French), with French fields as fallback. API fields keep their `_fr` names whatever the
@@ -78,7 +85,7 @@ on Home until the day's session is done, revealed in the story when its sentence
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
 empty by default: nobody) may call; the Labo shows them a dashboard (each learner under their nickname, else their
-account name cut at the "@": never an e-mail address).
+account name cut at the "@": never an e-mail address; retained words and, apart, retained readings).
 
 Le cap JLPT (`#/jlpt`, entry from Progress and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
 short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the
@@ -243,15 +250,17 @@ neither clicked nor dismissed is not shown today; one clicked today is done for 
 
 Mon bilan (`#/bilan`, `#/bilan/familles`, `#/bilan/mots`, `#/bilan/journal`, `#/bilan/mot/<slug>`, from the first card
 of Progress, right under its title, and the Labo fiche `bilan`, live, no switch; design and sources `docs/superpowers/specs/2026-12-03-bilan-design.md`) is the
-learner's own analysis, computed at each request from the existing tables (`app/services/bilan.py`, no table, no
-migration): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
+learner's own analysis, computed from the existing tables (`app/services/bilan.py`, no table; plain rows, not ORM
+objects, and kept in memory per learner, language and hour until something it reads changes, a cache only; indexes
+`review_logs(user_id, reviewed_at)` and `(card_id)`, migration `0026` chained on `0025`, CONCURRENTLY on PostgreSQL): retained words per week, true retention per week against the 0.9 target (ratings 2 to 4 on review-state
 cards), reviews, "again" and minutes per day, cards due over 14 days, stages by stability, the FSRS-6 forgetting curve
 observed beside predicted, meaning vs reading, sure vs guessing, the other exercises; families (the 12 content themes
 and four fine ones: days of the week, counters, numbers, relative time) marked fragile by fixed rules; one row per word
 with tags and reasons (`leech`, `confused`, `looked_up`, `sound_not_kanji`, `slow`, `golden`); one sentence of advice
 per weak point (codes from the server, texts `bilan.advice.*`). `duration_ms` (card shown to first rating) is the
 latency, compared only with the learner's own median. `GET /api/bilan`, `GET /api/bilan/words`,
-`GET /api/bilan/words/{slug}` (404 unknown), `GET /api/bilan/journal?before=&limit=&item=` (newest first, 50 by
+`GET /api/bilan/wordlist?filter=&offset=&limit=` (the screen's pages of 30, most trouble first, with each filter's
+count; `GET /api/bilan/words` keeps the whole list), `GET /api/bilan/words/{slug}` (404 unknown), `GET /api/bilan/journal?before=&limit=&item=` (newest first, 50 by
 default, 200 at most), `GET /api/bilan/export` (`?download=1`: a file), a compact JSON for an AI with a legend, never
 a name or text written to others, typed readings only when kana; all strictly the caller's own data. The night digest
 gains `bilan` (weak families, leech ids, looked up but not retained, kanji gap, sure/guess, median times). A word
@@ -292,10 +301,23 @@ Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every scr
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
-French stays in the main chunk. The Google Fonts stylesheet loads as `media="print"` and is switched on by
-`lib/webfonts.js`. nginx serves files compressed at build time (`gzip_static`, Dockerfile). GETs of one path made while one is on its
+French stays in the main chunk. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+Fluidité (design and measures `docs/superpowers/specs/2026-12-05-fluidite-design.md`): Home asks one endpoint,
+`GET /api/home?placement_later=&dojo_audio=` (`app/services/home.py`: me, the corner avatar, retained words, the week,
+the session's counts and story from the same start as the Session screen, the night plan, the scene, the vigil and
+"Et maintenant ?" once the session is done, each as its own endpoint says; `v` versions the shape), sent by a small
+inline script of `index.html` before the app's code (`window.__akaneHome`, same query as `homeQuery` in
+`lib/home.js`, which takes it over). The last answer is kept on the device (`akane.home.<user id>`, Paris day,
+version) and draws Home at once, then the fresh one updates it in place; an answer of another day draws only the
+shrine and the session button until the fresh one comes, and every block comes at once below the button (CLS 0).
+An expired SSO (redirect, 401, HTML) reloads the page once. The fonts are served with the app: Shippori Mincho and
+Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships by `tools/fonts/subset_fonts.py` (output
+committed: `frontend/src/fonts/*.woff2` in slices latin, kana, kanji1-5 with their `unicode-range`,
+`theme/fonts.css`, licences `OFL-*.txt` also served at `/fonts/`), `font-display: swap`, Shippori Mincho 700 latin
+preloaded; `tools/fonts/test_fonts.py` fails when content brings a character the fonts lack: rerun the tool.
+Tes pièges shows 10 entries per list, then 20 more at a time. GETs of one path made while one is on its
 way share it (`request` in `api.js`, each caller with its own parsed copy; a write, any other method, ends the
-sharing so a GET asked after it gets its own request): Home's first load asks each endpoint once.
+sharing so a GET asked after it gets its own request).
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
@@ -307,7 +329,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 ## Commands
 
 - First time: `make install` (backend venv in `backend/.venv`, frontend `node_modules`)
-- Check everything: `make check` (backend tests, the tests of `tools/kanji` and `tools/voice`, then frontend build). Run it
+- Check everything: `make check` (backend tests, the tests of `tools/kanji`, `tools/voice` and `tools/fonts`, then frontend build). Run it
   before calling a task done, and show its output.
 - One test: `cd backend && .venv/bin/python -m pytest app/test_main.py::test_health_check -q`
 - Run locally: `docker compose up --build`. Frontend at http://localhost:3001,

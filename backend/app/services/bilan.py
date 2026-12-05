@@ -1,4 +1,4 @@
-"""Mon bilan: the learner's own analysis, from the tables that already exist (no migration).
+"""Mon bilan: the learner's own analysis, from the tables that already exist (no table of its own).
 
 Macro (retention over time, workload, retained words per week), meso (families of words, meaning vs reading,
 sure vs guessing, other exercises) and micro (one row per word with its tags and reasons, its history).
