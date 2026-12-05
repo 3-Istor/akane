@@ -171,6 +171,15 @@ def app_slice_count(root: Path = ROOT) -> int:
     return n + (1 if total > 0 else 0)
 
 
+def span_range(cps) -> str:
+    """The unicode-range of a jōyō slice: one span over its kanji of the CJK Unified Ideographs block, and the others
+    (𠮟, U+20B9F) one by one, so the span never reaches emoji, hangul or fullwidth forms, which would fetch the file for
+    nothing."""
+    block = [cp for cp in cps if 0x4E00 <= cp <= 0x9FFF]
+    parts = [f"U+{min(block):X}-{max(block):X}"] if block else []
+    return ", ".join(parts + [f"U+{cp:X}" for cp in sorted(set(cps) - set(block))])
+
+
 def ranges(cps) -> str:
     """unicode-range of a set of code points: U+20-7E, U+A0..."""
     out, run = [], []
@@ -250,7 +259,7 @@ def build(src: Path) -> None:
             # kanji of the app's slices never fetches it; a kanji in the span that no file holds (a rare one in a
             # village message) fetches it for nothing, then falls back to the device's fonts.
             span = part.startswith("kanji") and int(part[5:]) > own and held
-            urange = f"U+{min(held):X}-{max(held):X}" if span else ranges(held)
+            urange = span_range(held) if span else ranges(held)
             rules.append((family, weight, out.name, urange, out.stat().st_size, bool(span)))
             print(f"{out.name}: {len(held)} glyphs, {out.stat().st_size / 1024:.0f} kB", file=sys.stderr)
     css = [

@@ -32,7 +32,7 @@
   font-weight: 500;
   font-display: swap;
   src: url('../fonts/shippori-mincho-500-kanji9.woff2') format('woff2');
-  unicode-range: U+86EE-20B9F;
+  unicode-range: U+86EE-9F3B, U+20B9F;
 }
 @font-face {
   font-family: 'Shippori Mincho';
@@ -64,7 +64,7 @@
   font-weight: 700;
   font-display: swap;
   src: url('../fonts/shippori-mincho-700-kanji9.woff2') format('woff2');
-  unicode-range: U+86EE-20B9F;
+  unicode-range: U+86EE-9F3B, U+20B9F;
 }
 @font-face {
   font-family: 'Shippori Mincho';
@@ -96,7 +96,7 @@
   font-weight: 800;
   font-display: swap;
   src: url('../fonts/shippori-mincho-800-kanji9.woff2') format('woff2');
-  unicode-range: U+86EE-20B9F;
+  unicode-range: U+86EE-9F3B, U+20B9F;
 }
 @font-face {
   font-family: 'Zen Kaku Gothic New';

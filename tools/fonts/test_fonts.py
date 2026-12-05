@@ -71,3 +71,16 @@ def test_the_licence_goes_with_the_fonts():
 
 def test_ranges_are_compact():
     assert fonts.ranges({0x41, 0x42, 0x43, 0x45}) == "U+41-43, U+45"
+
+
+def test_no_range_reaches_beyond_the_cjk_block():
+    """A jōyō slice declares a span: kept inside the CJK Unified Ideographs block (U+4E00-9FFF) with 𠮟 apart, so an
+    emoji, hangul or a fullwidth form never fetches a kanji file for nothing."""
+    css = fonts.CSS.read_text(encoding="utf-8")
+    for urange in re.findall(r"unicode-range: ([^;]+);", css):
+        for part in urange.split(", "):
+            lo, _, hi = part[2:].partition("-")
+            if hi:
+                assert int(hi, 16) < 0x10000, f"{part} reaches the supplementary planes (emoji)"
+                assert not (int(lo, 16) <= 0x9FFF < int(hi, 16)), f"{part} runs past the CJK block"
+    assert fonts.span_range([0x4E32, 0x5E38, 0x20B9F]) == "U+4E32-5E38, U+20B9F"
