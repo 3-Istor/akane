@@ -157,8 +157,17 @@ make qos                         # les deux
 cd frontend && BUDGET_REPORT=1 npx vite build   # chaque poids à côté de son budget
 ```
 
-Le job `qos` de `.github/workflows/ci.yml` fait la même chose sur un runner de la CI, avec un service PostgreSQL 16,
-sur chaque pull request et chaque push sur `main`, en parallèle des autres jobs (il ne bloque pas la construction des
+Les données lourdes sont datées du jour où elles sont créées et ne sont pas recréées ensuite : sur une base gardée
+plusieurs jours, les cartes deviennent dues l'une après l'autre et les mesures dérivent. Mesurer sur une base neuve
+(`docker stop akane-qos-db && make qos-db`), comme la CI.
+
+Un build qui échoue sur un poids le dit avec chaque mesure dépassée et son budget ; l'image Docker est construite par
+le même `vite build`, donc une release ne part pas avec un poids hors budget. Comme `package-lock.json` n'est pas
+versionné, une version mineure d'une dépendance peut faire bouger un poids sans changement de code : le message nomme
+le chunk, `BUDGET_REPORT=1` le détaille.
+
+Le job `qos` de `.github/workflows/ci.yml` fait la même chose sur un runner de la CI, avec un service PostgreSQL 16
+(sur un port libre de la machine, jamais 5432 fixe), sur chaque pull request et chaque push sur `main`, en parallèle des autres jobs (il ne bloque pas la construction des
 images ; environ 3 min : installation 30 s, backend 30 s, build et navigateur 1 min 40). Le Chrome du runner est utilisé s'il y en a un, sinon le Chromium de Playwright est installé. La vérification
 de la CMP (`cnp-verify.yml`) n'est pas touchée : elle vise un environnement derrière le SSO, où ces mesures n'ont pas
 leurs données lourdes. Pas d'environnement de staging nécessaire.
