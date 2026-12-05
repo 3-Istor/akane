@@ -4,6 +4,7 @@ as Kon's notebook), the meaning against its look-alikes, the word heard (or read
 already read. Like Anki's preview mode: no review_logs row, no card moved; each answer is a server event
 `kon_extra_answer` that the next night's digest counts (`extra`), so the agent knows the practice happened.
 Design: docs/superpowers/specs/2026-12-05-carnet-de-kon-design.md, section 5.3 of the research note."""
+import hashlib
 import random
 import re
 from datetime import datetime
@@ -89,6 +90,11 @@ def _sentences(db: Session, user: User, slugs: set[str]) -> dict[str, list[dict]
     return out
 
 
+def _token(seed: str, key: str, item_id: int) -> str:
+    """An opaque value for a choice that names a word, so the right one cannot be read off the item's id."""
+    return hashlib.sha256(f"{seed}:{key}:{item_id}".encode()).hexdigest()[:10]
+
+
 def _shuffled(values: list, seed: str) -> list:
     values = list(values)
     random.Random(seed).shuffle(values)
@@ -153,6 +159,9 @@ def build(db: Session, user: User, now: datetime, lang: str = FR) -> dict:
         for f in forms:
             f["key"] = f"{f['form']}:{w.id}"
             f["item_id"] = w.id
+            if f["form"] != "reading":
+                for c in f["choices"]:
+                    c["value"] = _token(seed, f["key"], int(c["value"]))
             f["choices"] = _shuffled(f["choices"], f"{seed}:{f['key']}")
         per_word.append(forms)
     items: list[dict] = []
@@ -193,8 +202,8 @@ def answer(db: Session, user: User, key: str, given: str, now: datetime, lang: s
         verdict = kana.verdict(kana.normalize(given or ""), word.reading)
         right_value = word.reading
     else:
-        verdict = kana.CORRECT if given == str(word.id) else kana.WRONG
-        right_value = str(word.id)
+        right_value = _token(f"{user.id}:{days.today(now).isoformat()}", key, word.id)
+        verdict = kana.CORRECT if given == right_value else kana.WRONG
     ok = verdict == kana.CORRECT
     right_label = next((c["label"] for c in item["choices"] if c["value"] == right_value), right_value)
     events.add_event(db, user, "kon_extra_answer", now, feature=FLAG,

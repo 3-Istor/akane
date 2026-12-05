@@ -8,7 +8,7 @@ import pytest
 
 from app.models import AnswerLog, Card, DayLog, Event, NightPlan, ReviewLog, Story, StoryRead
 from app.schemas.night import ITEM_CODES, FindingIn, PlanIn
-from app.services import bilan, carnet, night, night_traces
+from app.services import bilan, carnet, kon_extra, night, night_traces
 from app.test_night import (  # noqa: F401 (fixtures)
     DAY, MORNING, NIGHT, a_plan, choose, mcp, mcp_on, set_now, setup, sign_in, signer, world,
 )
@@ -262,7 +262,10 @@ def test_petit_plus_never_writes_a_review_nor_moves_a_card(client, db, extra_day
             r = client.post("/api/kon-extra/answers", json={"key": item["key"], "answer": "ご1"
                                                             if item["item_id"] == extra_day["words"][0].id else "ちがう"})
         else:
-            given = str(item["item_id"])
+            # Choices naming a word carry an opaque value: the item's id does not give the answer away.
+            assert str(item["item_id"]) not in {c["value"] for c in item["choices"]}
+            given = kon_extra._token(f"{aiko.id}:{MORNING.date().isoformat()}", item["key"], item["item_id"])
+            assert given in {c["value"] for c in item["choices"]}
             r = client.post("/api/kon-extra/answers", json={"key": item["key"], "answer": given})
         assert r.status_code == 200
         ok += r.json()["ok"]
