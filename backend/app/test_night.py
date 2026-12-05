@@ -7,7 +7,8 @@ from datetime import date, datetime, timedelta, timezone
 import pytest
 
 from app.models import (
-    AnswerLog, Card, DayLog, Event, ExpeditionLog, Idea, Item, Message, NightPlan, Profile, ReviewLog, Story, User,
+    AnswerLog, Card, DayLog, Event, ExpeditionLog, Idea, Item, JlptResponse, Message, NightPlan, Profile, ReviewLog,
+    Story, User,
 )
 from app.schemas.night import PlanIn, plain
 from app.services import night, srs
@@ -278,6 +279,24 @@ def test_digest_shape(db, world):
     assert d["stories"] == {"read": 0, "total": 2, "next": [{"slug": "ramen", "jp": "ラーメン", "lvl": 1},
                                                            {"slug": "the", "jp": "お茶", "lvl": 1}]}
     assert d["last_plan"] is None
+
+
+def test_digest_counts_listening_drills_with_the_others(db, world):
+    """Listening drills are stored as section "listen": the digest names them "listening", as the drills' screen."""
+    aiko = world["aiko"]
+    choose(db, aiko)
+    row = dict(user_id=aiko.id, attempt_id=None, mode="drill", level="N5", b=-2.0, choice=0)
+    db.add_all(
+        [JlptResponse(item_id=f"n5-li-0{i}", section="listen", correct=i < 3, created_at=NIGHT - timedelta(days=1),
+                      **row) for i in range(4)]
+        + [JlptResponse(item_id="n5-v-01", section="vocab", correct=True, created_at=NIGHT - timedelta(days=2), **row)]
+        # Older than the digest's window: not counted.
+        + [JlptResponse(item_id="n5-li-09", section="listen", correct=False, created_at=NIGHT - timedelta(days=40),
+                        **row)]
+    )
+    db.commit()
+    drills = night.digest(db, aiko.id, NIGHT)["jlpt"]["drills"]
+    assert drills == {"listening": {"n": 4, "ok": 0.75}, "vocab": {"n": 1, "ok": 1.0}}
 
 
 def test_digest_holds_no_free_text(db, world):
