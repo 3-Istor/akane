@@ -223,6 +223,33 @@ the vigil, never a card not due) and among new words within the quota (`lookups.
 (`ADMIN_USER_IDS` only, 409 for oneself; tables found through their foreign keys to `users`, `writing_cards`
 included; one transaction; `test_admin_delete.py` fails when a new user table has no row in its test).
 
+La musique de fond (design `docs/superpowers/specs/2026-12-05-ambiance-temps-design.md`): freely licensed tracks
+Brian adds himself in `frontend/public/music/` beside `index.json` (`{tracks: [{id, title, artist, licence, source,
+file, credit, gain_db?}]}`, how-to in French in `frontend/public/music/README.md`; `validateManifest` in
+`frontend/src/lib/music.js` leaves out a wrong entry, `lib/music.test.js` validates the real manifest and its files).
+Until a track is listed the panel says the music is coming and the Labo fiche `music` stays "soon" (`withMusic`),
+then "live". The player lives above the screens (module state, wired in `App.jsx`), its own Web Audio chain (two
+decks crossfading 3 s so tracks chain or loop without a gap, gains since iOS ignores `audio.volume`), off by default,
+choices on the device (`akane.music`), started only by a tap (the first tap of a visit when it was left on), fades in
+and out, pauses while the page is hidden, ducks to 12 % while the Japanese audio of `lib/audio.js` plays (its existing
+`subscribe`, as `lib/sfx.js`; `lib/audio.js` is not changed) and pauses on the listening screens (`LISTENING_ROUTES`:
+dojo, JLPT test, writing dictation). A round music note (`components/MusicControl.jsx`) beside the bell in the session
+and story headers opens a compact sheet (on/off, a track or shuffle, volume, the current track's credit and source,
+which must stay visible); the same panel is in the profile and the Labo demo. nginx serves `/music/` with real 404s.
+
+Temps passé (same design note): `frontend/src/lib/timeMeter.js` counts active seconds only (page visible and a touch
+in the last 60 s, or the Japanese audio playing), per activity (`ROUTE_ACTIVITY`, the one place mapping routes:
+session, story, writing, dojo, twins, jlpt, scenes, kanji, vigil, survival, else other) and Paris day, and sends whole
+seconds every 30 s, on a change of activity and when the page is hidden (keepalive) to `POST /api/time`
+(`[{day, activity, seconds}]`, 40 entries at most). The server (`app/services/time_spent.py`) clamps: 900 s per entry
+and per batch, no more than the time since the learner's last accepted batch plus 60 s, today or yesterday in Paris
+only, and never more in a day than that day has had; an unknown activity is `other`. Table `time_spent` (unique per
+user, day, activity), migration `0023` chained on `0022` (rechain if another `0023` lands first). `GET /api/time/today`;
+`GET /api/bilan` and its export carry `time` (30 days by activity, this week and last week, first day measured).
+Shown only in Mon bilan ("Temps passé": stacked bars of five groups and a table per activity) and as one quiet line
+at the session's end and a story's end ("Aujourd'hui : 24 min, dont séance 11, histoire 9", `components/TodayTime.jsx`),
+never on Home, never as a score. The review minutes of Mon bilan (from `duration_ms`) stay as they are: time on cards only.
+
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
