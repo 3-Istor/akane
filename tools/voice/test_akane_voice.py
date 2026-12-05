@@ -227,7 +227,7 @@ def test_repository_readings_fix_the_reported_traps_and_leave_the_rest():
     assert "たなばた" in jobs["stories/les-voeux-de-tanabata/01"]["spoken"]
     assert "ちいさいかみ" in jobs["stories/les-voeux-de-tanabata/03"]["spoken"]
     assert "とお" in jobs["stories/liste-de-courses-au-marche/15"]["spoken"]
-    assert "じゅっぷん" in jobs["jlpt/n5-li-05"]["spoken"]
+    assert "10分" in jobs["jlpt/n5-li-05"]["spoken"]
     assert "にほんちゃ" in jobs["examples/nihoncha"]["spoken"]
     assert not any("源" in j["spoken"] for j in jobs.values())
     # Correct readings stay untouched: 降りる (get off), 七夕の話, 三十分後, words (always sent as kana).
