@@ -16,7 +16,12 @@ import {
 
 function memory() {
   const data = {}
-  return { getItem: (k) => data[k] ?? null, setItem: (k, v) => (data[k] = String(v)), data }
+  return {
+    getItem: (k) => data[k] ?? null,
+    setItem: (k, v) => (data[k] = String(v)),
+    removeItem: (k) => delete data[k],
+    data,
+  }
 }
 
 const home = (over = {}) => ({ v: HOME_VERSION, user: 7, day: '2026-12-05', me: { display_name: 'B' }, ...over })
@@ -40,9 +45,22 @@ describe('home cache', () => {
     expect(readHomeCache('2026-12-05', s)).toEqual({ data: home(), sameDay: true })
     // Yesterday's answer is never today's: the caller shows only what does not depend on the day.
     expect(readHomeCache('2026-12-06', s).sameDay).toBe(false)
-    saveHomeCache(home({ user: 8, day: '2026-12-06' }), s)
-    expect(readHomeCache('2026-12-06', s).data.user).toBe(8)
-    expect(JSON.parse(s.data['akane.home.7']).user).toBe(7) // the other learner's answer stays under its key
+    saveHomeCache(home({ day: '2026-12-06' }), s)
+    expect(readHomeCache('2026-12-06', s)).toEqual({ data: home({ day: '2026-12-06' }), sameDay: true })
+  })
+
+  it('never draws one learner\'s Home for another on a shared device', () => {
+    const s = memory()
+    saveHomeCache(home(), s)
+    // Another account opens Home on this phone: the html cannot know who it is before the answer comes, so the
+    // previous learner's Home is forgotten and none is drawn at once on this device any more.
+    saveHomeCache(home({ user: 8 }), s)
+    expect(readHomeCache('2026-12-05', s)).toBe(null)
+    expect(s.data['akane.home.7']).toBeUndefined()
+    expect(s.data['akane.home.8']).toBeUndefined()
+    saveHomeCache(home(), s)
+    expect(readHomeCache('2026-12-05', s)).toBe(null)
+    expect(Object.keys(s.data).filter((k) => /^akane\.home\.\d/.test(k))).toEqual([])
   })
 
   it('ignores an answer of another version or a broken one', () => {

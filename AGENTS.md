@@ -310,6 +310,8 @@ inline script of `index.html` before the app's code (`window.__akaneHome`, same 
 `lib/home.js`, which takes it over). The last answer is kept on the device (`akane.home.<user id>`, Paris day,
 version) and draws Home at once, then the fresh one updates it in place; an answer of another day draws only the
 shrine and the session button until the fresh one comes, and every block comes at once below the button (CLS 0).
+Once a second learner opens Home on a device (`akane.home.shared`), the kept Home is dropped and none is kept or
+drawn at once there any more: the html cannot know who is signed in before the answer comes.
 An expired SSO (redirect, 401, HTML) reloads the page once. The fonts are served with the app: Shippori Mincho and
 Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships by `tools/fonts/subset_fonts.py` (output
 committed: `frontend/src/fonts/*.woff2` in slices latin, kana, kanji1-5 with their `unicode-range`,

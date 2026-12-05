@@ -11,6 +11,10 @@ import { parisDay } from './vigil.js'
 export const HOME_VERSION = 1 // the `v` of GET /api/home this app reads
 export const CACHE_PREFIX = 'akane.home.'
 export const LAST_KEY = 'akane.home.last'
+// Set once a second learner opened Home on this device (a shared phone): the html knows nobody before the answer
+// comes, so drawing the last learner's Home at once could show it to someone else. From then on Home waits for its
+// own answer and nothing of a learner's Home is kept on the device.
+export const SHARED_KEY = 'akane.home.shared'
 export const LATER_KEY = 'akane.placementLater'
 export const DOJO_KEY = 'akane.dojoAudio'
 const RELOAD_KEY = 'akane.ssoReload'
@@ -41,6 +45,14 @@ function write(storage, key, value) {
   }
 }
 
+function remove(storage, key) {
+  try {
+    storageOf(storage)?.removeItem?.(key)
+  } catch {
+    // Nothing to do: at worst an old answer stays, never drawn (see readHomeCache).
+  }
+}
+
 export const readLater = (storage) => read(storage, LATER_KEY) === '1'
 export const saveLater = (storage) => write(storage, LATER_KEY, '1')
 export const readDojoAudio = (storage) => read(storage, DOJO_KEY) === '1'
@@ -56,8 +68,9 @@ export function isHome(data) {
   return Boolean(data && typeof data === 'object' && data.v === HOME_VERSION && data.me && typeof data.day === 'string')
 }
 
-// -> {data, sameDay} for the learner seen last on this device, or null.
+// -> {data, sameDay} for the learner seen last on this device, or null (always on a shared device).
 export function readHomeCache(today = parisDay(), storage) {
+  if (read(storage, SHARED_KEY) === '1') return null
   const user = read(storage, LAST_KEY)
   if (!user) return null
   try {
@@ -72,6 +85,15 @@ export function readHomeCache(today = parisDay(), storage) {
 export function saveHomeCache(data, storage) {
   if (!isHome(data)) return
   const user = String(data.user)
+  const last = read(storage, LAST_KEY)
+  if (read(storage, SHARED_KEY) === '1' || (last && last !== user)) {
+    // Another learner on this device: forget the Home kept for the previous one and keep none from now on.
+    write(storage, SHARED_KEY, '1')
+    if (last) remove(storage, CACHE_PREFIX + last)
+    remove(storage, CACHE_PREFIX + user)
+    remove(storage, LAST_KEY)
+    return
+  }
   write(storage, CACHE_PREFIX + user, JSON.stringify(data))
   write(storage, LAST_KEY, user)
 }

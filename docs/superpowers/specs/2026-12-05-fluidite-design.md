@@ -30,6 +30,10 @@ Après :
   dessine l'Accueil tout de suite, puis la réponse fraîche le met à jour sur place. Une réponse d'un autre jour
   n'est jamais montrée comme celle d'aujourd'hui : seuls le sanctuaire (nom, avatar) et le bouton de séance
   (« Session du jour », « On regarde… ») sont dessinés, et tous les blocs arrivent ensemble sous le bouton.
+- Téléphone partagé : la page ne sait pas qui est connecté avant la réponse. Dès qu'un second joueur ouvre
+  l'Accueil sur l'appareil (`akane.home.shared`), l'Accueil gardé est effacé et plus aucun n'est gardé ni dessiné
+  d'avance sur cet appareil : l'Accueil d'un joueur n'est montré à un autre qu'une fois au plus, au premier
+  changement de compte, le temps de la réponse.
 - SSO expiré (redirection, 401, page HTML servie en 200) : la page est rechargée une fois (garde de 30 s en
   `sessionStorage`), sinon le bandeau propose de recharger.
 
