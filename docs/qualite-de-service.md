@@ -104,7 +104,8 @@ la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
 | Appels `/api` de l'Accueil | 1 | `/api/home` seul | `/api/home` (plus `/api/events`, `/api/time`) |
 
 Variance : sur la CI, les 5 visites d'un passage sont à ±5 % de leur médiane (prêt à froid : 514 à 562 ms ; à
-chaud : 157 à 174 ms). Ici, sur une machine chargée par d'autres travaux, une visite va de 527 à 2 128 ms (la
+chaud : 157 à 174 ms) ; d'un runner à l'autre (3 passages), la médiane de prêt va de 534 à 637 ms à froid et de 166
+à 206 ms à chaud. Ici, sur une machine chargée par d'autres travaux, une visite va de 527 à 2 128 ms (la
 première d'un passage, d'où la visite de chauffe) et la médiane d'un passage à l'autre varie de ±30 %. Les budgets
 visent la CI, qui fait foi : environ ×2 à ×2,7 sa mesure, juste au-dessus des pires médianes vues ici. Un retour de la
 cascade de l'Accueil (4 vagues : prêt à ≈1,3 s à froid, complet à 0,5 à 1,7 s à chaud dans l'audit) ou d'un décalage
