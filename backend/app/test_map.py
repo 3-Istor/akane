@@ -501,3 +501,24 @@ def _timed(fn) -> float:
     t = time.perf_counter()
     fn()
     return (time.perf_counter() - t) * 1000
+
+
+def test_revive_comes_before_the_pressing_words(client, db):
+    u = sign_in(client, db)
+    u.placement_done = True
+    u.new_per_day = 0
+    t, f = word("t", tag="time"), word("f")
+    db.add_all([t, f])
+    db.commit()
+    card(db, u, t, 2.0, last_days=20, due_days=-10)
+    card(db, u, f, 21.0, last_days=60, due_days=-1)
+    story = Story(slug="s", title_jp="s", title_fr="s", theme="t", level=1, segments=[], translation_fr="",
+                  word_slugs=[], sort_order=1)
+    db.add(story)
+    db.flush()
+    db.add_all([LookupLog(user_id=u.id, kind="meaning", item_id=t.id, story_id=story.id,
+                          created_at=NOW - timedelta(days=1)) for _ in range(3)])
+    db.commit()
+    assert [c["item"]["slug"] for c in _start(client)["due"]] == ["t", "f"]  # pressing first
+    client.put("/api/map/focus", json={"district": "marche", "kind": "revive"})
+    assert [c["item"]["slug"] for c in _start(client)["due"]] == ["f", "t"]

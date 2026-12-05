@@ -260,11 +260,11 @@ def cap_due(cards: list[CardOut], cap: int | None, served: set[int], fresh: set[
 
 def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
     # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
+    # Les quartiers: "Raviver" puts the due cards of that district next today (never a card that is not due).
     # Mon bilan: the words looked up again and again in stories come next (lookups.pressing_first).
     due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
+    due = quarters.revive_first(db, user, now, due)
     ordered = night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
-    # Les quartiers: "Raviver" puts the due cards of that district first today (never a card that is not due).
-    ordered = quarters.revive_first(db, user, now, ordered)
     cap = due_cap(user)
     if cap is None:
         return ordered

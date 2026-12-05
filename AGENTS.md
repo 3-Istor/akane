@@ -386,8 +386,9 @@ due cards x the learner's median card time, rounded to 5), Kon's district, the l
 at night). `GET /api/map/{district}` the sheet with the words by state. `PUT /api/map/focus` `{district, kind, tier?}`
 and `DELETE /api/map/focus?kind=` store `users.map_focus` (migration `0030` chained on `0028`; rechain on `0029` if the
 `carnet` branch lands first): `discover` for 7 days puts that district's unseen words (its ring first) first among
-the new words of `POST /api/session/start`, within the quota and the twins' rule; `revive`, today only, puts its due
-cards first among the due ones (never a card not due, within the day's cap). The map (`components/quartiers/`,
+the new words of `POST /api/session/start` after the night plan's and the pressing ones, within the quota and the
+twins' rule; `revive`, today only, puts its due cards first among the due ones after the night plan's focus and the
+vigil, before the pressing words (never a card not due, within the day's cap). The map (`components/quartiers/`,
 logic in `lib/quartiers.js`, geography in `lib/quartiers-layout.json`) lays over a flat backdrop drawn by
 `tools/art/quartiers.py` (`art/quartiers-bg.svg`, no text, regenerate never edit) each district's lanterns on its rings,
 the breath of its retained ones and the amber flicker of its fragile ones (one opacity loop each, own duration), mist
