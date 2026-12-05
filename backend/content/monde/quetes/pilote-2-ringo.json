@@ -8,7 +8,7 @@
   "giver": "obaachan",
   "zone": "village",
   "requires": {"quests_done": ["pilote-1-aisatsu"]},
-  "words": ["akai", "aoi", "ringo", "mittsu", "kudasai*", "tetsudau", "chotto", "kyou", "hito", "takusan", "sumimasen", "itadakimasu", "hayai", "hai", "ii"],
+  "words": ["akai", "aoi", "ringo", "mittsu", "kudasai*", "tetsudau", "chotto", "kyou", "hito", "takusan", "sumimasen", "itadakimasu", "hayai", "hai", "ii", "demo", "yoku", "miru"],
   "new_words": ["monde-kago", "monde-midori"],
   "steps": [
     {
@@ -90,8 +90,8 @@
           "en": "Blue.",
           "ok": true,
           "reply": [
-            {"who": "obaachan", "seg": [{"t": "そう", "g": "c'est ça", "ge": "that's right"}, {"t": "！"}, {"t": " "}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "C'est ça ! Une « pomme bleue ».", "en": "That's right! A \"blue apple\"."},
-            {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "も", "g": "aussi", "ge": "also"}, {"t": " "}, {"t": "あお", "g": "bleu (le nom de la couleur)", "ge": "blue (the colour's name)"}, {"t": " "}, {"t": "だった", "g": "c'était (passé simple)", "ge": "was (plain past)"}, {"t": "の", "g": "(explication, douce)", "ge": "(soft explanation)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Autrefois, tu sais, le vert aussi, c'était « bleu ».", "en": "Long ago, you know, green was \"blue\" too."}
+            {"who": "obaachan", "seg": [{"t": "そう", "g": "c'est ça", "ge": "that's right"}, {"t": "！"}, {"t": " "}, {"t": "「"}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": "」"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "C'est ça ! Une « pomme bleue ».", "en": "That's right! A \"blue apple\"."},
+            {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "も", "g": "aussi", "ge": "also"}, {"t": " "}, {"t": "「"}, {"t": "あお", "g": "bleu (le nom de la couleur)", "ge": "blue (the colour's name)"}, {"t": "」"}, {"t": " "}, {"t": "だった", "g": "c'était (passé simple)", "ge": "was (plain past)"}, {"t": "の", "g": "(explication, douce)", "ge": "(soft explanation)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Autrefois, tu sais, le vert aussi, c'était « bleu ».", "en": "Long ago, you know, green was \"blue\" too."}
           ]
         },
         {
@@ -99,8 +99,19 @@
           "seg": [{"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "。"}],
           "fr": "Verte.",
           "en": "Green.",
+          "ok": true,
           "reply": [
-            {"who": "obaachan", "seg": [{"t": "ふふ", "g": "(petit rire)", "ge": "(soft laugh)"}, {"t": "、"}, {"t": "にほん", "g": "le Japon", "ge": "Japan"}, {"t": "では", "g": "au, chez (では : dans ce lieu-là)", "ge": "in (では: in that place)"}, {"t": " "}, {"t": "「"}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": "」"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Hi hi, au Japon, on dit « pomme bleue ».", "en": "Heh, in Japan it's a \"blue apple\"."}
+            {"who": "obaachan", "seg": [{"t": "そう", "g": "c'est ça", "ge": "that's right"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "。"}, {"t": " "}, {"t": "でも", "g": "mais", "ge": "but", "s": "demo"}, {"t": "、"}, {"t": "にほん", "g": "le Japon", "ge": "Japan"}, {"t": "では", "g": "au, chez (では : dans ce lieu-là)", "ge": "in (では: in that place)"}, {"t": " "}, {"t": "「"}, {"t": "あおりんご", "g": "pomme verte (mot à mot : pomme bleue)", "ge": "green apple (literally: blue apple)"}, {"t": "」"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "C'est ça, verte. Mais au Japon, on dit « pomme bleue ».", "en": "That's right, green. But in Japan it's a \"blue apple\"."},
+            {"who": "obaachan", "seg": [{"t": "むかしは", "g": "autrefois (むかし + は)", "ge": "long ago (むかし + は)"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "、"}, {"t": "みどり", "g": "vert (mot nouveau)", "ge": "green (new word)", "s": "monde-midori"}, {"t": "も", "g": "aussi", "ge": "also"}, {"t": " "}, {"t": "「"}, {"t": "あお", "g": "bleu (le nom de la couleur)", "ge": "blue (the colour's name)"}, {"t": "」"}, {"t": " "}, {"t": "だった", "g": "c'était (passé simple)", "ge": "was (plain past)"}, {"t": "の", "g": "(explication, douce)", "ge": "(soft explanation)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Autrefois, tu sais, le vert aussi, c'était « bleu ».", "en": "Long ago, you know, green was \"blue\" too."}
+          ]
+        },
+        {
+          "id": "akai",
+          "seg": [{"t": "あかい", "g": "rouge", "ge": "red", "s": "akai"}, {"t": "。"}],
+          "fr": "Rouge.",
+          "en": "Red.",
+          "reply": [
+            {"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là (surprise douce)", "ge": "oh my (gentle surprise)"}, {"t": "。"}, {"t": " "}, {"t": "よく", "g": "bien", "ge": "well, carefully", "s": "yoku"}, {"t": " "}, {"t": "みて", "g": "regarde (de みる)", "ge": "look (from みる)", "s": "miru"}, {"t": " "}, {"t": "ね", "g": "hein, d'accord (doux)", "ge": "right?, OK? (soft)"}, {"t": "。"}], "fr": "Oh là là. Regarde bien.", "en": "Oh my. Look carefully."}
           ]
         }
       ]

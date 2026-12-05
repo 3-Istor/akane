@@ -319,9 +319,10 @@ def test_pick_then_give_the_red_apples(client, db):
     assert given["ok"] is True and given["reply"][0]["fr"] == "Merci ! Bon appétit à moi !"
     assert {i["item"] for i in given["inventory"]} == {"noren"}
 
+    assert step(client, "pilote-2-ringo", "lecon", "akai").json()["ok"] is False
+    # Green is green: みどり is right too, and Obaachan then says its name is あおりんご.
     lesson = step(client, "pilote-2-ringo", "lecon", "midori").json()
-    assert lesson["ok"] is False and "あおりんご" in "".join(s["t"] for s in lesson["reply"][0]["seg"])
-    assert step(client, "pilote-2-ringo", "lecon", "aoi").json()["ok"] is True
+    assert lesson["ok"] is True and "あおりんご" in "".join(s["t"] for s in lesson["reply"][0]["seg"])
     end = step(client, "pilote-2-ringo", "fin").json()
     assert end["done"] is True and {"item": "kago-ringo", "n": 1} in end["inventory"]
 
