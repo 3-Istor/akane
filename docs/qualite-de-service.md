@@ -91,7 +91,7 @@ Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseu
 **Le monde de jeu** (`#/monde`) : l'écran fait 20,5 Ko depuis les quêtes (PR 2 : les étapes, le sac, les chaînes
 du monde gardées dans son morceau plutôt que dans le principal ; 12,3 Ko avant, budget relevé de 16 à 25 Ko pour
 cela) ; tout le monde (écran, `src/monde/`, PixiJS, chargés par morceaux) 195 Ko (188 avant) ; budget du groupe
-`monde` : 220 Ko. Le chunk principal n'a pas bougé (138,5 Ko avant et après). Le premier chargement ne doit contenir ni
+`monde` : 220 Ko. Le chunk principal n'a pas bougé (140,2 Ko avant et après). Le premier chargement ne doit contenir ni
 `src/screens/Monde.jsx` ni PixiJS (`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit
 demander aucun des 12 fichiers du groupe, même pendant le préchargement des écrans suivants (test navigateur, qui lit
 la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
