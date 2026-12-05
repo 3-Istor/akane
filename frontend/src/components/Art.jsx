@@ -78,7 +78,9 @@ function buildLayers(doc, layers, moves) {
 // never under reduced motion. Returns the cleanup.
 function bringToLife(host, { name, css, once, viewBox }) {
   const svg = host.querySelector(':scope > svg')
-  if (!svg || typeof ResizeObserver !== 'function' || typeof svg.getBBox !== 'function') return () => {}
+  if (!svg || typeof ResizeObserver !== 'function' || typeof svg.getBBox !== 'function' || typeof svg.animate !== 'function') {
+    return () => {}
+  }
   const bandana = css.includes('var(--bandana') ? getComputedStyle(host).getPropertyValue('--bandana').trim() : ''
   const key = `${name}|${viewBox ?? ''}|${once ? 1 : 0}|${bandana}`
   let model = models.get(key)
@@ -152,18 +154,33 @@ function bringToLife(host, { name, css, once, viewBox }) {
   io?.observe(host)
   doc.addEventListener('visibilitychange', apply)
 
-  // The still picture stays until every piece is ready, so nothing blinks out.
+  // The still picture stays until every piece is ready, so nothing blinks out; a piece that cannot be drawn keeps the
+  // still picture for good.
   let tick = 0
+  const ready = (img) =>
+    img.decode
+      ? img.decode()
+      : img.complete
+        ? Promise.resolve()
+        : new Promise((ok, ko) => Object.assign(img, { onload: ok, onerror: ko }))
   const imgs = [...clip.querySelectorAll('img')]
-  Promise.all(imgs.map((img) => img.decode?.().catch(() => {}))).then(() => {
+  Promise.all(imgs.map(ready)).then(() => {
     if (!live) return
     host.classList.add('art--alive')
     tick = requestAnimationFrame(() => {
       if (!live) return
-      anims = moves.map(([el, web]) => el.animate(web.frames, web.options))
+      try {
+        for (const [el, web] of moves) anims.push(el.animate(web.frames, web.options))
+      } catch {
+        // keyframes this browser cannot play: the still picture comes back
+        for (const a of anims) a.cancel()
+        anims = []
+        host.classList.remove('art--alive')
+        return
+      }
       apply()
     })
-  })
+  }, () => {})
   return () => {
     live = false
     cancelAnimationFrame(tick)

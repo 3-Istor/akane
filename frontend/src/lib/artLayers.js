@@ -26,6 +26,8 @@ const NONPAINT = new Set([
   'desc',
   'metadata',
 ])
+// Elements whose children are drawn (a moving one is split further); any other moving element is drawn whole.
+const CONTAINERS = new Set(['g', 'a', 'svg', 'switch'])
 const DEFS = ['clipPath', 'mask', 'linearGradient', 'radialGradient', 'pattern', 'filter', 'symbol', 'marker']
 
 // One-shot moves (`once`): played a single time, as .art--once does for inline art.
@@ -313,10 +315,13 @@ export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverri
     return copy(group)
   }
 
-  // An element's opening tag, without its animation (class kept for the picture's other rules).
-  function openTag(el, { dropMotion = false } = {}) {
+  // An element's opening tag, without its animation (class kept for the picture's other rules). `animated`: the
+  // properties its keyframes animate, whose attributes the running animation overrides (and its own transform, which
+  // the part's matrix already holds).
+  function openTag(el, { dropMotion = false, animated = new Set() } = {}) {
     let s = `<${el.localName}`
     for (const { name, value } of el.attributes) {
+      if (dropMotion && (name === 'transform' || animated.has(name))) continue
       if (dropMotion && name === 'style') {
         const kept = Object.entries(declarations(value)).filter(([k]) => !/^(animation|transform)/.test(k))
         if (kept.length) s += ` style="${escapeAttr(kept.map(([k, v]) => `${k}:${v}`).join(';'))}"`
@@ -364,21 +369,32 @@ export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverri
     const cls = classOf(el)
     const rule = rules.get(cls)
     const own = declarations(el.getAttribute('style') ?? '')
-    const m = rel(group, el)
-    const bbox = el.getBBox()
-    const box = (own['transform-box'] ?? rule['transform-box']) === 'fill-box' ? bbox : null
-    const origin = originOf(own['transform-origin'] ?? rule['transform-origin'], box, frame)
     const animation = { animation: rule.animation }
     for (const [k, v] of Object.entries(own)) if (k.startsWith('animation-')) animation[k] = v
     if (once && ONE_SHOT.test(cls)) Object.assign(animation, { 'animation-iteration-count': '1', 'animation-fill-mode': 'forwards' })
-    const open = openTag(el, { dropMotion: true })
+    const web = webAnimation(animation, byName)
+    const animated = new Set((web?.frames ?? []).flatMap((f) => Object.keys(f)))
+    // A CSS animation of transform replaces the element's own transform attribute: the part sits in its parent's
+    // coordinates then; otherwise the attribute stays, in the part's matrix.
+    const m = rel(group, animated.has('transform') ? el.parentElement : el)
+    const bbox = el.getBBox()
+    const box = (own['transform-box'] ?? rule['transform-box']) === 'fill-box' ? bbox : null
+    const origin = originOf(own['transform-origin'] ?? rule['transform-origin'], box, frame)
+    const open = openTag(el, { dropMotion: true, animated })
     const close = `</${el.localName}>`
+    // A moving shape (a lantern's window, a wisp of steam) has no children to split: it is one image of its own.
+    const shape = !CONTAINERS.has(el.localName)
+    let inner = []
+    if (shape) {
+      const box = pad(bbox)
+      if (box.width > 0 && box.height > 0) inner = [{ still: image(open + el.innerHTML + close, box) }]
+    } else inner = layers(el, (markup) => open + markup + close)
     return {
       name: cls,
       matrix: isIdentity(m) ? null : matrixCss(m),
       origin: origin.map(round),
-      web: webAnimation(animation, byName),
-      layers: layers(el, (inner) => open + inner + close),
+      web,
+      layers: inner,
     }
   }
 
