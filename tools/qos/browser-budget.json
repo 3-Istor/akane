@@ -1,0 +1,15 @@
+{
+ "_doc": "Home in Chrome under fixed throttling, medians of `visits` visits (tools/qos/test_browser_home.py). Times in ms from navigation start. Baselines and variance: docs/qualite-de-service.md.",
+ "visits": 5,
+ "viewport": {"width": 390, "height": 844},
+ "cpu_slowdown": 4,
+ "network": {"latency_ms": 40, "down_bytes_s": 1125000, "up_bytes_s": 187500},
+ "settle_ms": 3000,
+ "frames_sample_ms": 2000,
+ "home_api": ["/api/home", "/api/events", "/api/time"],
+ "never_on_home": ["/assets/Monde-", "/assets/engine-", "pixi"],
+ "budgets": {
+  "cold": {"fcp_ms": 1000, "ready_ms": 1500, "complete_ms": 2000, "cls_max": 0.05, "frame_p95_ms": 50, "bytes": 665600, "font_bytes": 266240},
+  "warm": {"fcp_ms": 600, "ready_ms": 800, "complete_ms": 1000, "cls_max": 0.05, "frame_p95_ms": 50}
+ }
+}
