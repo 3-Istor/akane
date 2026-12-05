@@ -30,7 +30,7 @@ Tu travailles sur la workstation de Brian (NixOS, RTX 5080, Docker avec le toolk
 8. Apporter l'audio au dépôt :
    - Crée une branche `audio-corrections` depuis `main`.
    - Copie `~/akane-audio/` dans `frontend/public/audio/` (`cp -r ~/akane-audio/. frontend/public/audio/`), puis lance `python3 tools/voice/make_index.py`.
-   - Contrôle avec `git status` et `git diff --stat` que seuls ont changé : les `.m4a` listés à l'étape 5 (normaux sous `words/`, `examples/`, `stories/`, `jlpt/`, lents sous `slow/`), `manifest.json` et `slow/manifest.json`. `stories.json`, `words.json` et `slow/index.json` ne doivent pas changer. Un autre fichier modifié : ne le commite pas, dis-le à Brian.
+   - Contrôle avec `git status` et `git diff --stat` que seuls ont changé : les `.m4a` listés à l'étape 5 (normaux sous `words/`, `examples/`, `stories/`, `jlpt/`, lents sous `slow/`), `manifest.json`, `slow/manifest.json` et `jlpt/index.json` (qui gagne `n5-li-05`, une fois sa lecture corrigée : vérifie qu'il y est). `stories.json`, `words.json` et `slow/index.json` ne doivent pas changer. Un autre fichier modifié : ne le commite pas, dis-le à Brian.
    - Relance les deux commandes `--dry-run` de l'étape 5 : elles doivent annoncer 0 fichier à générer.
    - Dans `frontend/public/audio/CREDITS.md`, ajoute une ligne : lectures corrigées (`readings.json`), même voix, même moteur, la date.
    - Commit avec un message clair. Pousse la branche et ouvre une pull request vers `main` intitulée « Audio : lectures corrigées (四国めたん) ». Mets dans la description le nombre de fichiers régénérés (normaux, lents, JLPT) et la liste de l'étape 7.

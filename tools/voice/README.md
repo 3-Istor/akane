@@ -63,7 +63,7 @@ Le manifeste contient : moteur, version, style et nom de la voix, vitesse, date,
 
 ## Dans l'app
 
-L'audio est versionné dans `frontend/public/audio/` (PR #8) et servi par le nginx du frontend sous `/audio/` (cache d'une semaine, `stories.json` une heure). Le crédit `VOICEVOX:四国めたん` est affiché en bas du lecteur d'histoire et de la page profil (voir `frontend/public/audio/CREDITS.md`).
+L'audio est versionné dans `frontend/public/audio/` (PR #8) et servi par le nginx du frontend sous `/audio/` (cache d'une semaine, `stories.json`, `words.json` et `jlpt/index.json` une heure ; `manifest.json` et `slow/manifest.json` répondent 404, ils portent les scripts de l'écoute JLPT). Le crédit `VOICEVOX:四国めたん` est affiché en bas du lecteur d'histoire et de la page profil (voir `frontend/public/audio/CREDITS.md`).
 
 L'app ne charge pas `manifest.json` (environ 400 Ko). Elle trouve les mots et les exemples par convention (`/audio/words/<slug>.m4a`, `/audio/examples/<slug>.m4a` ; un fichier absent cache simplement le bouton) et les phrases des histoires dans un petit index, `frontend/public/audio/stories.json` : `{ "<slug-histoire>": [[seg_start, seg_end, "NN"], ...] }`. `frontend/public/audio/words.json` liste les mots qui ont leur fichier (`["<slug>", ...]`) : un bouton « Écouter » n'apparaît que pour eux. `frontend/public/audio/jlpt/index.json` liste les items d'écoute JLPT que l'appli peut proposer : fichier présent et dit avec la lecture que `readings.json` demande aujourd'hui (un item enregistré avant une correction attend sa régénération).
 
