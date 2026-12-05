@@ -33,6 +33,16 @@ export function idleLine(npc, daypart, count) {
   return others[(count - (greeting ? 1 : 0) + others.length) % others.length].line
 }
 
+// The options of a choice in a fresh order each time it opens: the content lists the right one first.
+export function shuffled(list, random = Math.random) {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
 // The state of one option of a choice (lib/choice.js's look): right found, a wrong try, or shown after two misses.
 export function optionState(id, { right, tried, revealed }) {
   if (right) return id === right ? 'ok' : 'rest'
@@ -115,6 +125,7 @@ export default function Monde() {
   const [engineReady, setEngineReady] = useState(false)
   const [opening, setOpening] = useState(true)
   const hostRef = useRef(null)
+  const hintRef = useRef(null)
   const mainRef = useRef(null)
   const sheetRef = useRef(null)
   const engineRef = useRef(null)
@@ -181,7 +192,7 @@ export default function Monde() {
       const step = quest?.steps.find((s) => s.id === stepId)
       if (!step) return
       if (step.type === 'talk') setDialog({ kind: 'talk', npc: step.npc, quest: questId, step, i: 0 })
-      else setDialog({ kind: 'choose', npc: step.npc, quest: questId, step, tried: [], right: null, revealed: null, reply: null, busy: false })
+      else setDialog({ kind: 'choose', npc: step.npc, quest: questId, step, options: shuffled(step.options), tried: [], right: null, revealed: null, reply: null, busy: false })
     },
     [content],
   )
@@ -320,13 +331,17 @@ export default function Monde() {
   }, [phase, zone])
 
   // While a sheet is open the canvas takes no taps and keeps the avatar above the sheet.
+  // The first hint, too, keeps the avatar above it (at the foot of the path it would stand under the card).
   const sheetOpen = Boolean(dialog) || goToOpen
+  const hintShown = hint && engineReady && !sheetOpen
   useEffect(() => {
     const engine = engineRef.current
     if (!engine) return undefined
     engine.setInput(!sheetOpen)
     if (!sheetOpen) {
-      engine.setInset(0)
+      // The button that closed the sheet is gone: keyboard focus comes back to the world (Enter talks again).
+      if (document.activeElement === document.body) hostRef.current?.focus({ preventScroll: true })
+      engine.setInset(hintShown && hintRef.current ? hintRef.current.offsetHeight + 24 : 0)
       return undefined
     }
     const el = sheetRef.current
@@ -334,7 +349,7 @@ export default function Monde() {
     const ro = new ResizeObserver(() => engine.setInset(el.offsetHeight))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [sheetOpen, engineReady])
+  }, [sheetOpen, engineReady, hintShown])
 
   // The noren opening, then the publication of the frame rate for the measures (data attributes only).
   useEffect(() => {
@@ -345,6 +360,7 @@ export default function Monde() {
       if (s && mainRef.current) {
         mainRef.current.dataset.fps = s.fps.toFixed(1)
         mainRef.current.dataset.p95 = s.p95Ms.toFixed(1)
+        mainRef.current.dataset.frame = s.avgMs.toFixed(1)
         mainRef.current.dataset.work = s.workMs.toFixed(2)
         mainRef.current.dataset.economy = String(s.economy)
       }
@@ -464,8 +480,8 @@ export default function Monde() {
         </button>
       </header>
 
-      {hint && engineReady && !sheetOpen && (
-        <p className="monde__hint">
+      {hintShown && (
+        <p ref={hintRef} className="monde__hint">
           {t('monde.hint')}
           <span className="monde__hint-keys">{t('monde.hintKeys')}</span>
         </p>
@@ -553,7 +569,7 @@ export default function Monde() {
                 {t('monde.choose')}
               </p>
               <ul className="monde-choices" aria-labelledby="monde-ask">
-                {dialog.step.options.map((o) => {
+                {dialog.options.map((o, i) => {
                   const st = optionState(o.id, dialog)
                   return (
                     <li key={o.id}>
@@ -561,6 +577,7 @@ export default function Monde() {
                         type="button"
                         className={`${choiceClass(st)} monde-choice`}
                         onClick={() => choose(o.id)}
+                        autoFocus={i === 0}
                         disabled={dialog.busy || Boolean(dialog.right) || dialog.tried.includes(o.id)}
                       >
                         <Kana segments={segsWithName(o.seg, playerName)} className="monde-choice__jp" />

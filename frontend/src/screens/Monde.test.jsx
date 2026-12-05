@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { lineText, segsWithName, withName } from '../components/monde/MondeLine.jsx'
-import { idleLine, optionState } from './Monde.jsx'
+import { idleLine, optionState, shuffled } from './Monde.jsx'
 
 const line = (t) => ({ who: 'kon', seg: [{ t }], fr: t })
 const kon = {
@@ -33,5 +33,12 @@ describe('Kon in the world', () => {
     expect(withName('Je suis {name}.', 'Brian')).toBe('Je suis Brian.')
     expect(segsWithName([{ t: '{name}' }, { t: 'です' }], 'Brian').map((s) => s.t).join('')).toBe('Brianです')
     expect(withName('{name}', '')).toBe('…')
+  })
+
+  it('shuffles the options without losing or changing any', () => {
+    const list = ['a', 'b', 'c']
+    expect(shuffled(list, () => 0)).toEqual(['b', 'c', 'a'])
+    expect([...shuffled(list)].sort()).toEqual(list)
+    expect(list).toEqual(['a', 'b', 'c'])
   })
 })
