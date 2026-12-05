@@ -460,3 +460,43 @@
   font-size: 14px;
   color: var(--ink-muted);
 }
+
+/* Listening drills: hear first, then the question (the script only once answered). */
+.jlpt-train__weak--quiet {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.jlpt-listen {
+  display: grid;
+  gap: 10px;
+}
+
+.jlpt-listen .btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jlpt-listen__note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.jlpt-feedback__script {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ink-muted);
+}
+
+.jlpt-feedback__script-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.jlpt-feedback__script p {
+  margin: 0;
+}

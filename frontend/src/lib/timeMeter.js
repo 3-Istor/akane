@@ -25,6 +25,7 @@ export const ROUTE_ACTIVITY = {
   jlpt: 'jlpt',
   jlptTest: 'jlpt',
   jlptDrill: 'jlpt',
+  jlptListening: 'jlpt',
   scenes: 'scenes',
   scene: 'scenes',
   kanjiList: 'kanji',

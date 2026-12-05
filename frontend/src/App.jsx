@@ -55,6 +55,7 @@ export const ROUTE_SCREENS = {
   jlpt: Jlpt,
   jlptTest: JlptTest,
   jlptDrill: JlptDrill,
+  jlptListening: JlptDrill,
   village: Village,
   place: Place,
   ideas: Ideas,
@@ -132,6 +133,7 @@ function Screen({ name, params }) {
   if (name === 'dojo') return <Dojo />
   if (name === 'jlpt') return <Jlpt />
   if (name === 'jlptTest') return <JlptTest />
+  if (name === 'jlptListening') return <JlptDrill key="listening" section="listening" />
   if (name === 'jlptDrill') return <JlptDrill key={params.section} section={params.section} />
   if (name === 'village') return <Village />
   if (name === 'place') return <Place />

@@ -13,6 +13,8 @@ const ROUTES = [
   { name: 'dojo', pattern: /^\/dojo$/ },
   { name: 'jlpt', pattern: /^\/jlpt$/ },
   { name: 'jlptTest', pattern: /^\/jlpt\/test$/ },
+  // Listening drills: a route of their own, so the background music pauses there (lib/music.js LISTENING_ROUTES).
+  { name: 'jlptListening', pattern: /^\/jlpt\/drill\/listening$/ },
   { name: 'jlptDrill', pattern: /^\/jlpt\/drill\/(vocab|grammar|reading)$/, keys: ['section'] },
   { name: 'village', pattern: /^\/village$/ },
   { name: 'place', pattern: /^\/village\/place$/ },
