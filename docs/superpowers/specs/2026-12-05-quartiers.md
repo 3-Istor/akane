@@ -64,8 +64,10 @@ Les **quatre familles fines** de Mon bilan (jours de la semaine, compteurs, nomb
 | En cours | `L` | stabilité < 7 j | braise : cœur orangé à 40 % d'opacité |
 | Ancré | `A` | 7 j ≤ stabilité < 21 j | lumière chaude, halo petit |
 | Retenu | `R` | stabilité ≥ 21 j | pleine lumière dorée, halo large, petite flamme vermillon |
-| Estompé | `E` | état `A` ou `R` mais rétrievabilité du jour < 0,8 | même lanterne que son état, lumière baissée de moitié et un fin cercle pointillé (« à raviver ») |
-| Fragile (drapeau) | `f` | sangsue, confusion, cherché 3 fois en 14 j sans être retenu, erreur dorée récente (codes de Mon bilan) | vacillement ambré lent, petite fêlure dessinée |
+| À raviver | `E` | lumière `A` ou `R`, pas fragile, et rétrievabilité du jour < 0,8 | même lanterne que sa lumière, baissée de moitié et un fin cercle pointillé (« à raviver ») |
+| Fragile | `f` | lumière `L` ou `A` (jamais un mot retenu) et l'un des codes de Mon bilan : sangsue (`bilan.is_leech` : 3 oublis, ou 4 « À revoir » hors première présentation de chaque carte, sens et lecture ensemble), confusion (lecture tapée ou jumeaux), cherché 3 fois en 14 j, erreur dorée de moins de 14 j | vacillement ambré lent, petite fêlure dessinée |
+
+Les états sont **exclusifs**, vérifiés dans cet ordre : `U`, puis `f`, puis `E`, puis la lumière `L`, `A` ou `R` ; U + L + A + R + E + f = le total du quartier. La lanterne garde sa lumière (`[slug, cercle, lumière, drapeaux]`, drapeau 1 fragile ou 2 à raviver, jamais les deux) : une lanterne retenue à raviver reste dessinée retenue, à mi-lumière, mais elle est comptée « à raviver » et non « retenue » dans le quartier. Le chiffre unique de mots retenus reste celui de l'Accueil (`retained_total`). Fragile désigne ainsi une minorité de mots qui résistent vraiment : un mot retenu n'y est jamais, et les « À revoir » de la présentation ne comptent pas.
 
 La **carte de lecture** apparaît en option : un point intérieur doré quand la lecture du même mot est retenue (bouton « Montrer les lectures »). Pas en v1 si le temps manque.
 

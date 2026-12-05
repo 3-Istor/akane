@@ -570,9 +570,10 @@ def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
-    0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon)."""
+    0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0029"]
+    assert script.get_heads() == ["0030"]
+    assert script.get_revision("0030").down_revision == "0029"
     assert script.get_revision("0029").down_revision == "0028"
     assert script.get_revision("0028").down_revision == "0027"
     assert script.get_revision("0027").down_revision == "0026"
@@ -586,3 +587,11 @@ def test_migrations_form_one_ordered_chain():
     assert script.get_revision("0019").down_revision == "0018"
     assert script.get_revision("0018").down_revision == "0017"
     assert script.get_revision("0017").down_revision == "0016"
+
+
+def test_0030_adds_the_map_focus_column(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.db"
+    upgrade_to_head(db_path, monkeypatch)
+    with sqlite3.connect(db_path) as connection:
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(users)")}
+    assert "map_focus" in columns

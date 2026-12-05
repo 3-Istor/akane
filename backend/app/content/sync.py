@@ -12,6 +12,7 @@ from app.content.scenes import load as load_scenes
 from app.content.monde import load as load_monde
 from app.content.schema import load_stories, load_words
 from app.content import twins as twins_content
+from app.content import quartiers as quartiers_content
 from app.models import Item, Story
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
@@ -40,6 +41,12 @@ def _upsert(db: Session, model, existing: dict, data: dict) -> str:
     return "updated" if changed else "same"
 
 
+def _themes_of(words_dir: Path) -> dict[str, str]:
+    """slug -> theme (the file stem) of every word."""
+    return {w["slug"]: p.stem for p in sorted(Path(words_dir).glob("*.json"))
+            for w in json.loads(p.read_text(encoding="utf-8")) if isinstance(w, dict) and "slug" in w}
+
+
 def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     content_dir = Path(content_dir)
     words = load_words(content_dir / "words")
@@ -57,6 +64,10 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
     if (content_dir / "twins.json").exists():
         twins_content.load(content_dir / "twins.json", {w.slug for w in words})
+    # Les quartiers (districts and the rings of their words) stay in their files; checked against the words here.
+    if (content_dir / "quartiers.json").exists():
+        themes = _themes_of(content_dir / "words")
+        quartiers_content.load(content_dir, themes, {s.slug for s in stories})
     report = SyncReport(jlpt_items=len(jlpt))
 
     items = {i.slug: i for i in db.scalars(select(Item))}

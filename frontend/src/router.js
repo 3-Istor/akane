@@ -42,6 +42,7 @@ const ROUTES = [
   { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
   { name: 'monde', pattern: /^\/monde$/ },
+  { name: 'quartiers', pattern: /^\/quartiers$/ },
   // Le carnet de Kon (under Moi) and its petit plus (an activity, without the bar).
   { name: 'carnet', pattern: /^\/carnet$/ },
   { name: 'konExtra', pattern: /^\/carnet\/plus$/ },

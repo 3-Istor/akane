@@ -54,3 +54,14 @@ first_night?}`. New words are loaded by the sync as items of kind `pack` (tags `
 `in-game-ui`), which never come as daily new words, in the placement test or as pre-test choices. `in_game`: the word
 is shown as such in the game's Japanese interface; set it only when sure, never invent a game string. Checked by
 `app/content/packs.py`: known groups, existing references, slugs and `freq_rank` used by no word, no em dash.
+
+## Les quartiers du sanctuaire
+
+`quartiers.json`: the 12 districts of the progress map, one per theme file of `words/`:
+`{id, theme, tag, name_jp, name_reading, name_fr, name_en, resident, line_jp, line_fr, line_en, story, curiosities:
+[{slug, text_fr, text_en}] x 5 to 10}`; `tag` is the theme's tag carried first by every word of that file.
+`tiers.csv`: the ring of each word (`theme,slug,jp,reading,meaning_fr,jlpt,freq_rank,tier,reason`, `tier` 1, 2 or 3),
+proposed by `python3 tools/content/tiers.py --propose`; edit `tier` by hand and write `main` in `reason` to keep it at
+the next proposal. Checked by `app/content/quartiers.py` and the sync: known word in its own theme, one row per word,
+known curiosity words and stories, every theme a district, no em dash. Read at runtime. Design:
+`docs/superpowers/specs/2026-12-05-quartiers.md`.

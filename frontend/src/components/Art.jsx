@@ -51,12 +51,18 @@ export default function Art({ name, className = '', once = false, decorative = f
 // backdrops that need no CSS from the page, such as the scene behind an avatar.
 const urls = new Map()
 
-export function ArtImg({ name, viewBox, className = '' }) {
+// `still`: without the picture's own loops (blink, breath). An animated SVG image repaints at every frame and cannot be
+// paused from the page: over a large animated scene (the map of the districts) it costs about half the main thread
+// of a mid Android.
+export const stillSvg = (svg) => svg.replace(/animation:[^;}"]*/g, 'animation:none')
+
+export function ArtImg({ name, viewBox, className = '', still = false }) {
   const svg = useArt(name)
-  const key = `${name}|${viewBox ?? ''}`
+  const key = `${name}|${viewBox ?? ''}|${still ? 1 : 0}`
   let url = urls.get(key)
   if (!url && svg) {
-    const text = viewBox ? svg.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`) : svg
+    let text = viewBox ? svg.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`) : svg
+    if (still) text = stillSvg(text)
     url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`
     urls.set(key, url)
   }

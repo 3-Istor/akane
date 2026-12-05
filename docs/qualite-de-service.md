@@ -24,7 +24,14 @@ Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serv
 
 - **Données lourdes** (`tools/qos/seed.py`, graine fixe, dates relatives à maintenant) : l'utilisateur de
   `scripts/dev_server.py --seed` avec environ 3 mois d'usage, comme l'audit : 646 cartes, 15 529 révisions,
-  4 000 réponses tapées, 2 500 recherches, 25 000 événements, 69 jours de séance. Sur **PostgreSQL 16**.
+  4 000 réponses tapées, 2 500 recherches, 25 000 événements, 69 jours de séance. Sur **PostgreSQL 16**. Le seed
+  finit par `ANALYZE`, comme l'autovacuum le fait pour les tables de production : sans statistiques, le planificateur
+  d'une base fraîche (celle du CI) devine une ligne par table. Une requête doit pourtant rester rapide sans elles :
+  `GET /api/map` prenait 300 ms sur la base fraîche du CI (62 ms en local, base analysée) parce que l'agrégat des
+  sangsues joignait `review_logs` à lui-même et le planificateur, sans statistiques, imbriquait la jointure (tout le
+  journal de l'apprenant relu une fois par carte) ; réécrit en une seule passe avec une fonction de fenêtre, il ne dépend
+  plus des statistiques. Pour vérifier qu'un endpoint n'en dépend pas : une base neuve, les tables migrées
+  passées en `ALTER TABLE ... SET (autovacuum_enabled = false)`, puis le seed avec `QOS_ANALYZE=0`.
 - **Backend** : l'appli FastAPI dans le processus du test (`TestClient`, traces OpenTelemetry créées mais pas
   envoyées), 2 appels de chauffe puis 20 appels mesurés par endpoint (15 pour les variantes à froid). On garde le
   p95 (19e valeur sur 20 ; la plus lente sur 15) et le plus grand nombre d'instructions SQL d'un appel. « À froid »
@@ -74,7 +81,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 | Mistakes | 21,8 Ko | 27 Ko | | Jlpt, JlptTest, Scenes | 8,4 à 8,5 Ko | 12 Ko |
 | Settings | 20,2 Ko | 25 Ko | | Villager, Twins | 8,0 et 7,6 Ko | 11 Ko |
 | Kanji | 19,0 Ko | 23 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
-| Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 5,1 et 4,7 Ko | 9 et 8 Ko |
+| Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 16,9 et 4,7 Ko | 20 et 8 Ko |
 | Admin | 16,5 Ko | 20 Ko | | Survival, Vigil | 4,9 et 3,2 Ko | 8 et 7 Ko |
 | Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,9 Ko | 5 Ko |
 
@@ -192,3 +199,7 @@ leurs données lourdes. Pas d'environnement de staging nécessaire.
    utile), dans la même pull request : nouvelle mesure dans ce document, nouveau budget avec la même marge, et une
    phrase qui dit pourquoi. Un budget n'est jamais relevé pour faire passer une CI rouge sans comprendre.
 5. **Baisser un budget** quand une optimisation gagne nettement, pour garder le gain.
+
+Relèvements faits :
+
+- 5 décembre 2026, écran `Me` de 9 à 20 Ko : la carte des quartiers du sanctuaire (PR #44) s'affiche en tête de l'onglet Moi, son code y est donc chargé (16,9 Ko mesurés).

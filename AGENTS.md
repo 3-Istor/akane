@@ -78,7 +78,7 @@ the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`
 Four tabs (`frontend/src/lib/tabs.js`, `components/TabBar.jsx`; design `docs/superpowers/specs/2026-12-05-rangement.md`):
 Aujourd'hui (Home, `#/`), Lire (`#/stories`, with the way to the scenes), Pratiquer (`#/pratiquer`: "Mes erreurs" first,
 then kanji, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
-`screens/Me.jsx`: retained words and the week, a slot for the future map of `2026-12-05-quartiers.md`, then Mon bilan,
+`screens/Me.jsx`: retained words and the week, the map of the districts (below), then Mon bilan,
 the profile, the village, Réglages, Expériences and, for admins, the dashboard; then retention, companions, lookups and
 14 days). `tabFor` gives each route its tab, or none on an activity (session, story, placement, dojo, JLPT test and
 drills, vigil, a scene), which hides the bar. Mes erreurs (`#/pratiquer/erreurs`, `screens/Mistakes.jsx`,
@@ -380,6 +380,44 @@ of PR 4, never shown to others), migration `0028` chained on `0027`.
 (walkable tile of the current zone, a move at most once a second: 429), `POST /api/monde/quests/{id}/steps/{step}`
 (`{answer}` -> `{ok, reply, answer, next, done}`; a later step 409, an unknown option 422). Events `monde_open`, `monde_step`.
 No currency, points or FSRS rating. `scripts/dev_server.py --session-done` opens the world locally.
+
+Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
+`quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
+themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story
+told there, 5 to 10 curiosities tied to a word, fr/en), one lantern per word lit by its MEANING card (`U` not seen, `L`
+under 7 days of stability, `A` 7 to 21 days or unverified, `R` retained as `retained.py`), and each seen word in exactly
+one state, in this order: `f` fragile (an L or A word, never a retained one, that Mon bilan tags leech with the same
+`bilan.is_leech`, confused, looked up 3 times in 14 days, or golden in 14 days; by direct aggregate queries), `E` to
+revive (an A or R word whose FSRS-6 recall today is under 0.8), else its light `L`, `A` or `R`; the counts add up. Each word has a ring (`tier` 1 core, 2 everyday, 3
+nuance) in `backend/content/tiers.csv`, one row per word, proposed by `tools/content/tiers.py --propose` (N5 first, then
+`freq_rank`, 35 % / 35 % / the rest, families of `tools/content/families.json` kept together; a row whose `reason` is
+`main` is kept by a later proposal; `--check` in `make check` via `tools/content/test_tiers.py`) and checked by hand; a
+word missing from it gets ring 2 (N5) or 3. Both files are read at runtime and validated by the content sync
+(`app/content/quartiers.py`). `GET /api/map` (`app/services/map.py`, computed at each request, about 21 ms on PostgreSQL
+for the audit's heavy learner, a test keeps it under 100 ms): per district counts by state and by ring (a ring is `pale`
+while the one inside is under half anchored), the lanterns `[slug, tier, light, flags]` (flags 1 fragile or 2 faded, never both), the
+alleys of the four fine families in the bell tower and the abacus shop, the word of the district (seeded by learner,
+Paris day and district: a fragile word due, else learning, else faded, else retained; never unseen), the curiosity of the
+day, one action (`revive` when words are faded or fragile and due, else `discover` in the lowest ring with unseen
+words, else `memory`, the district's story), `after_break` past 5 days without a session (faded districts, minutes =
+due cards x the learner's median card time, rounded to 5), Kon's district, the last word retained today (Suzu's secret
+at night). `GET /api/map/{district}` the sheet with the words by state. `PUT /api/map/focus` `{district, kind, tier?}`
+and `DELETE /api/map/focus?kind=` store `users.map_focus` (migration `0030` chained on `0028`; rechain on `0029` if the
+`carnet` branch lands first): `discover` for 7 days puts that district's unseen words (its ring first) first among
+the new words of `POST /api/session/start` after the night plan's and the pressing ones, within the quota and the
+twins' rule; `revive`, today only, puts its due cards first among the due ones after the night plan's focus and the
+vigil, before the pressing words (never a card not due, within the day's cap). The map (`components/quartiers/`,
+logic in `lib/quartiers.js`, geography in `lib/quartiers-layout.json`) lays over a flat backdrop drawn by
+`tools/art/quartiers.py` (`art/quartiers-bg.svg`, no text, regenerate never edit) each district's lanterns on its rings,
+the breath of its retained ones and the amber flicker of its fragile ones (one opacity loop each, own duration), mist
+over a district never visited (lifting once), the season's particles (10 at most), the hour's light (as Home), Kon
+walking to the district tapped; lanterns retained since the last visit (`akane.map.seen`) light one by one (12 at most,
+90 ms apart, the `lantern` sound once). Tapping a district zooms on it and opens its sheet (resident, counts, rings,
+the action, the word of the district, the curiosity, the words by state linking to Mon bilan). Small secrets kept on
+the device (`akane.map.found`): three taps on the camphor tree, Suzu at night, the market's tanuki once its first ring
+is retained. "Voir en liste" gives a table sortable by what to revive. Paused out of sight and under a district's sheet,
+still under reduced motion; Kon and the residents are drawn still there (`ArtImg` `still`: an SVG image that loops
+repaints at every frame and cannot be paused, about half the main thread of a mid Android over the map).
 
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
