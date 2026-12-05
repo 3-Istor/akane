@@ -6,6 +6,8 @@ import {
   getAchievements,
   getKanji,
   getMe,
+  getStats,
+  startSession,
   KANJI_CACHE_MS,
   logLookup,
   saveProfile,
@@ -30,6 +32,35 @@ describe('getMe', () => {
     expect(fn).toHaveBeenCalledTimes(1)
     expect(a).toEqual(b)
     await getMe()
+    expect(fn).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('GETs on their way', () => {
+  // Home's first load: App and Home ask for /me, StrictMode mounts twice in development.
+  it('are shared, each caller with its own copy of the answer', async () => {
+    const fn = stubFetch(async () => new Response('{"solid":3,"week":{"done":1}}', { status: 200 }))
+    const [a, b] = await Promise.all([getStats(), getStats()])
+    expect(fn).toHaveBeenCalledTimes(1)
+    expect(a).toEqual(b)
+    a.week.done = 9
+    expect(b.week.done).toBe(1)
+    await getStats()
+    expect(fn).toHaveBeenCalledTimes(2) // once answered, a new call asks again
+  })
+
+  it('are not shared across paths, and writes never are', async () => {
+    const fn = stubFetch(async () => new Response('{}', { status: 200 }))
+    await Promise.all([getStats(), getMe(), startSession(), startSession()])
+    expect(fn).toHaveBeenCalledTimes(4)
+  })
+
+  it('share a failure, then ask again', async () => {
+    const fn = stubFetch(async () => new Response('{"detail":"boom"}', { status: 500 }))
+    const errors = await Promise.all([getStats().catch((e) => e), getStats().catch((e) => e)])
+    expect(fn).toHaveBeenCalledTimes(1)
+    expect(errors.map((e) => e.status)).toEqual([500, 500])
+    await getStats().catch(() => {})
     expect(fn).toHaveBeenCalledTimes(2)
   })
 })
