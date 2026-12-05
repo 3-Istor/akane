@@ -111,7 +111,7 @@
     },
     {
       "id": "teinturerie", "theme": "09-adjectifs", "tag": "adjectives",
-      "name_jp": "そめものや", "name_reading": "そめものや", "name_fr": "La teinturerie", "name_en": "The dye works",
+      "name_jp": "染め物屋", "name_reading": "そめものや", "name_fr": "La teinturerie", "name_en": "The dye works",
       "resident": "shika", "line_jp": "きれいな いろですね", "line_fr": "Quelle belle couleur.", "line_en": "What a lovely colour.",
       "story": "mille-torii-a-kyoto",
       "curiosities": [
@@ -124,7 +124,7 @@
     },
     {
       "id": "riviere", "theme": "10-nature-meteo", "tag": "nature-weather",
-      "name_jp": "川と おか", "name_reading": "かわと おか", "name_fr": "La rivière et la colline", "name_en": "The river and the hill",
+      "name_jp": "川と丘", "name_reading": "かわと おか", "name_fr": "La rivière et la colline", "name_en": "The river and the hill",
       "resident": "kero", "line_jp": "のって のって！", "line_fr": "Monte, monte !", "line_en": "Hop on, hop on!",
       "story": "neige-a-tokyo",
       "curiosities": [

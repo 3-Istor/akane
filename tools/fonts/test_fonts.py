@@ -21,6 +21,38 @@ def test_every_character_of_the_app_is_in_the_fonts():
     )
 
 
+def test_every_joyo_kanji_is_in_every_face():
+    """The 2,136 jōyō kanji are all there, so nobody writes around a missing one (染 in kana, 丘 as おか)."""
+    joyo = fonts.joyo()
+    assert len(joyo) == len(set(joyo)) == 2136
+    built = {ord(c) for c in json.loads(fonts.CHARS.read_text(encoding="utf-8"))["kanji"]}
+    missing = "".join(chr(cp) for cp in joyo if cp not in built)
+    assert not missing, f"Jōyō kanji not in the fonts: {missing}. Rerun tools/fonts/subset_fonts.py (see its docstring)."
+    # Each face holds them all but the official forms its source font does not draw (FACE_GAPS), and holds the
+    # everyday form of each of those instead.
+    lacking = json.loads(fonts.CHARS.read_text(encoding="utf-8"))["joyo_lacking"]
+    assert set(lacking) == {f"{family} {weight}" for family, weight, _, _ in fonts.FACES}
+    for face, chars in lacking.items():
+        family = face.rsplit(" ", 1)[0]
+        assert chars == fonts.FACE_GAPS.get(family, ""), f"{face} lacks jōyō kanji: {chars}"
+        assert all(ord(fonts.JOYO_FORMS[c]) in built for c in chars)
+    # And the stylesheet sends each of them to a file: the union of a face's unicode-range covers them.
+    css = fonts.CSS.read_text(encoding="utf-8")
+    covered: dict[tuple[str, str], set[int]] = {}
+    for family, weight, urange in re.findall(
+        r"font-family: '([^']+)';\n  font-style: normal;\n  font-weight: (\d+);\n.*?\n  unicode-range: ([^;]+);", css, re.S
+    ):
+        cps = covered.setdefault((family, weight), set())
+        for part in urange.split(", "):
+            lo, _, hi = part[2:].partition("-")
+            cps.update(range(int(lo, 16), int(hi or lo, 16) + 1))
+    assert len(covered) == len(fonts.FACES)
+    for (family, weight), cps in covered.items():
+        gaps = lacking[f"{family} {weight}"]
+        unsent = "".join(chr(cp) for cp in joyo if cp not in cps and chr(cp) not in gaps)
+        assert not unsent, f"{family} {weight}: no file declared for {unsent}"
+
+
 def test_fonts_css_names_existing_files_and_every_face():
     css = fonts.CSS.read_text(encoding="utf-8")
     files = re.findall(r"url\('\.\./fonts/([^']+)'\)", css)
