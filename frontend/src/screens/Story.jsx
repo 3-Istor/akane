@@ -4,7 +4,8 @@ import { announceUnlocked } from '../lib/unlocked.js'
 import Banner from '../components/Banner.jsx'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
-import { getLanguage, t, useT } from '../i18n/index.js'
+import storyTexts from '../i18n/story.js'
+import { addTexts, getLanguage, t, useT } from '../i18n/index.js'
 import { companionForTheme, storyScene, themeLabel } from '../lib/universe.js'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
@@ -43,6 +44,9 @@ import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import { StorySceneLink } from './Scenes.jsx'
 import './Story.css'
+
+// This screen's texts, out of the main chunk (i18n/story.js).
+addTexts(storyTexts)
 
 const GLOSS_ID = 'story-gloss'
 const HOVER_LOOKUP_MS = 600 // a mouse passing over a word is not a lookup

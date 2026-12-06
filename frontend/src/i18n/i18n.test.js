@@ -1,7 +1,14 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import en from './en.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
+import labo from './labo.js'
+import placement from './placement.js'
+import quartiers from './quartiers.js'
+import story from './story.js'
 import { addTexts, deviceLanguage, effectiveLanguage, getLanguage, has, pluralForm, setLanguage, t } from './index.js'
 
 // A key and its plural forms are one entry: {placeholders} are compared over all its forms
@@ -16,7 +23,36 @@ function entries(dict) {
   return out
 }
 
+// The lazy parts: the module that registers each (addTexts, at the top of its module), and the only files that may read
+// its keys (that module and what it imports, all outside the main chunk).
+const PARTS = [
+  { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
+  { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
+  { texts: placement, by: 'screens/Placement.jsx', readers: /^screens\/Placement\.jsx$/ },
+  { texts: quartiers, by: 'components/quartiers/QuartersMap.jsx', readers: /^(components\/quartiers\/\w+\.jsx|lib\/quartiers\.js|screens\/Quartiers\.jsx)$/ },
+  { texts: story, by: 'screens/Story.jsx', readers: /^screens\/Story\.jsx$/ },
+]
+
+const SRC = join(dirname(fileURLToPath(import.meta.url)), '..')
+function sources(dir = SRC) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const path = join(dir, e.name)
+    if (e.isDirectory()) return e.name === 'i18n' || e.name === 'vendor' ? [] : sources(path)
+    return /\.jsx?$/.test(e.name) && !/\.test\.jsx?$/.test(e.name) ? [path] : []
+  })
+}
+
 describe('dictionaries', () => {
+  it('read the keys of a lazy part only where that part is registered', () => {
+    const files = sources().map((path) => [relative(SRC, path).replaceAll('\\', '/'), readFileSync(path, 'utf8')])
+    for (const { texts, by, readers } of PARTS) {
+      expect(files.find(([name]) => name === by)?.[1], by).toMatch(/^addTexts\(\w+\)$/m)
+      const prefixes = [...new Set(Object.keys(texts.fr).map((key) => key.split('.')[0]))]
+      const reading = files.filter(([, text]) => prefixes.some((p) => new RegExp(`['"\`]${p}\\.[\\w$]`).test(text)))
+      for (const [name] of reading) expect([name, readers.test(name)]).toEqual([name, true])
+    }
+  })
+
   it('have the same keys', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort())
   })
@@ -37,7 +73,7 @@ describe('dictionaries', () => {
   })
 
   it('the lazy parts have the same keys and placeholders, never a key of the main dictionaries', () => {
-    for (const part of [episodes]) {
+    for (const part of PARTS.map((p) => p.texts)) {
       expect(Object.keys(part.en).sort()).toEqual(Object.keys(part.fr).sort())
       const a = entries(part.fr)
       const b = entries(part.en)
@@ -47,7 +83,7 @@ describe('dictionaries', () => {
   })
 
   it('never use an em dash and are never empty', () => {
-    for (const dict of [fr, en, episodes.fr, episodes.en]) {
+    for (const dict of [fr, en, ...PARTS.flatMap((p) => [p.texts.fr, p.texts.en])]) {
       for (const [key, value] of Object.entries(dict)) {
         expect([key, value.includes('—')]).toEqual([key, false])
         expect(value.trim(), key).not.toBe('')

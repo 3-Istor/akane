@@ -306,7 +306,7 @@ export default function Profile() {
               {unlockedFirst(catalog.characters).map((c) => (
                 <Tile key={c.id} entry={c} selected={draft.character === c.id} onPick={() => pick('character', c.id)}>
                   <span className="tile__character" style={{ '--bandana': hex }}>
-                    <Art name={`avatar-${c.id}`} decorative still />
+                    <Art name={`avatar-${c.id}`} decorative still vars={{ '--bandana': hex }} />
                   </span>
                 </Tile>
               ))}

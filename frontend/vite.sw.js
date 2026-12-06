@@ -8,12 +8,16 @@ import { gzipSync } from 'node:zlib'
 //   PRECACHE  the app shell, fetched when the worker installs: the first load (JS, CSS, preloaded font), every
 //             screen and what it imports, the art chunks; not the game world (PixiJS and src/monde/, the `monde`
 //             group of budget.json), the handwriting patterns, the English dictionary nor the SVG of the shrine
-//             scenes (Home draws their flat atlases) but OFFLINE_SCENE's: those are kept the first time they are used.
+//             scenes (their atlases are drawn) but OFFLINE_SCENE's: those are kept the first time they are used.
+//             The SVG of the village square and the quarters map's backdrop (6 and 5 KB gzip) stay precached:
+//             offline, before their atlas was ever kept, they are drawn instead of an empty frame.
 //   ALL       every file of the build: what the cache may keep (anything else is dropped once the build is active).
 // The precache's gzip size is checked against budget.json `serviceWorker.precacheGzip` (a build over it fails).
 
 const NOT_PRECACHED_CHUNKS = new Set(['patterns', 'en'])
-const SHRINE_SVG = /\/src\/art\/scene-(?!cuisine|village)[\w-]+\.svg/
+// The SVG of the flattened shrine scenes (tools/art/flatten.py): the page draws their atlases; the SVG is only a
+// fallback, and OFFLINE_SCENE's stands for all of them offline.
+const FLAT_SVG = /\/src\/art\/scene-(?!cuisine|village)[\w-]+\.svg/
 // The one shrine SVG precached (12 KB gzip): offline, Home draws it when no atlas of a shrine scene was ever kept
 // (FlatScene.jsx, OFFLINE_SCENE). Never an empty shrine.
 export const OFFLINE_SCENE = 'scene-jour'
@@ -32,7 +36,7 @@ export function swLists(bundle, html, worldPatterns = []) {
     return (
       NOT_PRECACHED_CHUNKS.has(c.name) ||
       ids.some((id) => worldPatterns.some((p) => id.includes(p))) ||
-      (ids.length > 0 && ids.every((id) => SHRINE_SVG.test(id) && !id.includes(OFFLINE_SVG)))
+      (ids.length > 0 && ids.every((id) => FLAT_SVG.test(id) && !id.includes(OFFLINE_SVG)))
     )
   }
   const chunks = files.filter((f) => f.type === 'chunk' && f.fileName.startsWith('assets/'))

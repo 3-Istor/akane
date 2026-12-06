@@ -16,6 +16,8 @@ arrière (l'ancien Mon bilan, l'ancienne cascade de l'Accueil, un écran qui emb
 | Poids du build (premier chargement, écrans, chunks, polices, monde) | `frontend/budget.json` | `frontend/vite.budget.js` (greffon Vite) | chaque `vite build` : `make check`, l'image Docker, la CI |
 | Latence p95 et requêtes SQL par endpoint | `tools/qos/backend-budget.json` | `tools/qos/test_backend_latency.py` | `make qos-backend`, job `qos` |
 | Accueil dans Chrome (rendu, CLS, octets, images) | `tools/qos/browser-budget.json` | `tools/qos/test_browser_home.py` | `make qos-browser`, job `qos` |
+| Changement d'onglet, Moi et village au repos (rendu avant le glissé, pire image, fil principal) | `tools/qos/browser-budget.json` (`tabs`) | `tools/qos/test_browser_home.py` | `make qos-browser`, job `qos` |
+| Atlas des dessins aplatis | `frontend/budget.json` (`flatAtlases`) | `frontend/vite.budget.js` | chaque `vite build` |
 | Précache du service worker | `frontend/budget.json` (`serviceWorker`) | `frontend/vite.sw.js` | chaque `vite build` |
 
 Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serve.py` (le build servi comme nginx),
@@ -412,3 +414,119 @@ Le coût du démarrage du service worker sur un Android moyen ; si Chrome y gard
 gain chaud mesuré ici suppose que non) ; les routes statiques ; la mise à jour au retour au premier plan derrière
 Cloudflare et Keycloak (une session expirée pendant l'installation : l'installation échoue et recommence à la visite
 suivante) ; le rendu des atlas à 2,75× (entre les deux densités).
+
+## Fluidité, troisième passe (2026-12-06) : place du village et carte aplaties, changement d'onglet
+
+Mesures locales (390×844, CPU ×4, build de production servi par `serve.py`, base lourde). La machine (2 cœurs) était
+partagée avec d'autres travaux pendant toute la passe (charge de 3 à 9) : les temps absolus sont pessimistes et
+bruités ; chaque comparaison avant/après est faite en alternant les deux builds dans la même fenêtre (le build
+d'avant servi depuis un worktree de `main`).
+
+### Changement d'onglet
+
+« Rendu » : le rappel de la View Transition, ce que le glissé attend (rendu React, commit, effets ; `akane:nav-render`
+de `router.js`, nouveau). « Appui → glissé » : de l'appui au début du glissé (`akane:nav-ready`, nouveau), qui compte
+aussi l'image de l'ancien écran et celle du nouveau. Médianes de 8 passages (2 séries de 4 tours, en alternance).
+
+| Onglet | Rendu, avant | Rendu, après | Appui → glissé, avant | Appui → glissé, après |
+|---|---|---|---|---|
+| Lire | 222 ms | 33 ms | 330 ms | 177 ms |
+| Pratiquer | 77 ms | 13 ms | 205 ms | 146 ms |
+| Moi | 231 ms | 34 ms | 310 ms | 124 ms |
+| Accueil (depuis Moi) | 165 ms | 97 ms | 357 ms | 244 ms |
+
+Le test de la CI (`make qos-browser`, 4 tours, ici, deux passages) : Lire 5 et 19 ms, Pratiquer 21 et 16 ms, Moi 18 et
+22 ms, Accueil 45 et 64 ms. Au profileur (un passage, CPU ×4) : le rappel de Lire passe de 155 à 47 ms, celui de
+l'Accueil depuis Moi de 106 à 22 ms.
+
+Ce qui coûtait, trouvé au profileur et à la trace de Chrome, et ce qui est fait :
+
+- **Le SVG en ligne des dessins immobiles.** Les 24 conteurs de Lire, les compagnons de Moi, les dizaines d'avatars
+  du village étaient chacun des centaines de nœuds SVG à analyser, styler et mettre en page dans l'image du glissé. Un
+  `<Art still>` est maintenant une image (URL `data:` faite une fois par dessin, partagée par toutes ses copies) ; les
+  variables CSS qu'il lisait (le `--bandana` d'un avatar, d'une tuile du profil) y sont écrites (`vars`). Les règles
+  qui visaient le `svg` de ces dessins visent aussi l'`img`.
+- **Le bas des écrans dans l'image du glissé.** `components/AfterMove.jsx` : ce qui est sous le pli (Moi : rétention,
+  compagnons, recherches, les 14 jours ; Lire : les histoires après les 6 premières ; le village : ses listes) est
+  dessiné une fois le glissé fini, une partie par tâche, avec sa hauteur gardée. Un écran rouvert plus bas (un onglet
+  défilé, le retour d'une histoire vers Lire) le dessine tout de suite : le défilement gardé doit pouvoir s'y poser
+  et l'œil y est (`opensAtTop` de `router.js`).
+- **Des mises en page forcées dans le rendu.** `focusScreen` (le focus du titre pour les lecteurs d'écran) forçait le
+  style et la mise en page de tout le nouvel écran dans le rappel (65 à 87 ms) : il est fait au début du glissé.
+  `FlatScene` lisait `clientWidth` et `innerWidth` (36 à 38 ms chacun, à chaque retour sur l'Accueil) : la largeur
+  de la fenêtre est lue une fois et aux redimensionnements, et le décor est placé par le premier appel de son
+  `ResizeObserver` (après la mise en page de l'image, avant sa peinture) ; `mountModel` ne lit plus le style de l'hôte.
+- **Des requêtes dans le rendu.** `useKept` et la carte relançaient leurs requêtes de rafraîchissement dans les effets
+  du rappel (4 `fetch` pour Moi, 37 à 55 ms) : quand une réponse gardée est déjà affichée, elles partent après le
+  glissé.
+- **Le contexte audio.** Le premier appui d'une visite créait le contexte Web Audio (40 à 70 ms à CPU ×4) ; sur la
+  barre d'onglets, il est créé 700 ms plus tard là où un contexte peut démarrer après un geste antérieur (Chrome,
+  Firefox). WebKit (Safari, tout navigateur d'iOS) ne le laisse démarrer que dans le geste même : il y est créé sur
+  l'appui comme avant (`startsOnlyInGesture` de `lib/sfx.js`), sinon les sons attendaient un second appui.
+
+### Moi, la carte des quartiers
+
+- `--qs` (l'échelle de la carte) était posé par un `ResizeObserver` sur la carte entière une fois mise en page : une
+  propriété héritée changée, tout le sous-arbre restylé (des centaines de lanternes, 69 à 87 ms) et toute la carte
+  redessinée par React. Remplacé par des unités de conteneur (`cqw`, `container-type: inline-size`).
+- Les quartiers sont mémoïsés (toucher Kon, un secret ou un quartier ne redessine plus les lanternes) et dessinés un
+  par tâche après le glissé : douze images courtes au lieu d'une de 150 à 200 ms.
+- **`liftLoops` ne reprenait jamais les éléments ajoutés après son départ** : il observait deux fois la même racine
+  avec un seul `MutationObserver`, et le second appel remplaçait les options du premier (`childList` perdu). Avec la
+  carte dessinée par quartiers, les respirations et les vacillements restaient des animations CSS : 380 à 990 ms de
+  fil principal par 3 s à l'arrêt. Deux observateurs, et un test (`lib/motion.test.js`). Le défaut touchait toute
+  lanterne ajoutée après coup ailleurs.
+- Les particules tombent d'une colonne de la hauteur de la carte (`translate(…, calc(100% + 24px))`, un pourcentage
+  de l'élément lui-même) plutôt que d'une longueur calculée.
+
+### Place du village et carte aplaties
+
+`tools/art/flatten.py` traite aussi la place du village (`scene-village`, découpée comme le sanctuaire : un fond plat,
+49 pièces, 29 parties qui bougent ; 0,9 et 1,3 pixel par unité, 46 et 66 Ko) et le fond de la carte des quartiers
+(`quartiers-bg`, immobile : une image par densité, 1,85 et 2,75 pixels par unité, qualité 80, 55 et 89 Ko).
+`FlatScene` dessine la place (repli sur `<Art>` si l'atlas manque) ; `FlatImage` montre le fond de la carte en
+`<img srcset>` décodée hors du fil principal (repli sur l'`ArtImg` d'avant). Restent vivants : les avatars, les
+lanternes de chaque mot, Kon, les secrets, la brume et les particules. L'atlas est demandé pendant que le passage à
+Moi ou au village attend son chunk (`warmRouteArt`), jamais par le préchargement de l'Accueil (ses octets restent).
+
+| | avant | après |
+|---|---|---|
+| Place du village : découpe sur le fil principal | 67 à 75 ms (dans une tâche de 294 ms, `requestIdleCallback`) | aucune |
+| Place du village : vivante après | 405 à 744 ms | 122 à 262 ms |
+| Moi et carte plein écran au repos, par 3 s | 6 à 20 ms | 2 à 45 ms (inchangé ; 380 à 990 ms avec la carte par quartiers avant le correctif de `liftLoops`) |
+| Octets : place / fond de carte (3x) | SVG 6 et 5 Ko gzip | WebP 66 et 89 Ko, une fois (le service worker les garde) |
+| Précache du service worker | 577,7 Ko | 568,6 Ko (les SVG aplatis n'y sont plus, sauf ceux de la place et de la carte, gardés pour le hors-ligne : 6 et 5 Ko) |
+
+Parité visuelle (captures à 390 px, ×3, mouvement réduit, avant/après) : place du village, 2,3 % des pixels à plus de
+40 sur 255 (bords anti-crénelés et lanternes), PSNR 26 dB ; carte, 3,4 %, PSNR 22 dB (les lanternes et la lueur,
+vivantes, et la compression du fond) ; écran Village entier 0,5 %, haut de Moi identique ; Lire, compagnons et
+profil identiques à l'œil. Rien n'est décalé.
+
+### Autres à-coups
+
+- `formatDay` construisait un `Intl.DateTimeFormat` à chaque date (11 ms pour les 60 dates du village) : fait une fois.
+- Le village rend ses listes dans une tâche à part après sa place (`AfterMove always`).
+- Pas fait : Kon vivant d'un écran (l'entrée du monde quand il est fermé, le carnet…) est découpé dans un moment calme
+  en une tâche de 150 à 300 ms à CPU ×4 la première fois de la visite ; l'aplatir comme les décors demanderait un
+  atlas par dessin de Kon. L'Accueil depuis Moi reste le plus lent des passages (le démontage des centaines de
+  lanternes de la carte).
+
+### Budgets et tests ajoutés
+
+- `tools/qos/browser-budget.json`, `tabs` : rendu avant le glissé, médiane de 4 tours par onglet, **100 ms** (avant :
+  110 à 260 ms ; après : 5 à 97 ms) ; pire image de l'appui à 1,2 s après, médiane, **300 ms** (135 à 233 ms mesurés
+  sur la machine chargée, 64 à 193 ms au calme) ; Moi et le village au repos, **500 ms** par 3 s, comme l'Accueil (le défaut de `liftLoops`
+  le dépasse). Le même test vérifie que la place est dessinée par son atlas et le fond de la carte par son WebP.
+- `frontend/budget.json`, `flatAtlases` : le plus gros atlas **128 Ko** (120 Ko mesurés), tous les atlas
+  **3 400 Ko** (3 172 Ko, 36 fichiers).
+- Chunk principal : 149,4 Ko avant la revue, 150,1 Ko après la fusion des épisodes (#54), **146,7 Ko** une fois les
+  textes de quatre écrans sortis du chunk principal comme ceux des épisodes (`i18n/labo.js`, `placement.js`,
+  `quartiers.js`, `story.js`, `addTexts`) ; budget inchangé (150 Ko).
+- Aucun budget existant relevé. Les budgets de l'Accueil ont été dépassés pendant cette passe, avant comme après le
+  changement (la machine chargée : prêt à chaud 319 à 456 ms avant, 396 à 546 ms après, en alternance) ; la CI fait
+  foi.
+- Machine redevenue calme (après la fusion de `main`, en alternance) : Accueil froid 316 / 635 / 854 ms avant, 276 /
+  592 / 756 ms après (premier rendu / prêt / complet) ; chaud 216 / 302 / 495 ms avant, 240 / 325 / 530 ms après.
+  `make qos` passe en entier : onglets Lire 14, Pratiquer 10, Moi 17, Accueil 44 ms ; pire image 64 à 193 ms ; Moi et
+  village au repos 9 et 35 ms par 3 s.
+

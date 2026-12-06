@@ -21,7 +21,8 @@ import SurvivalDemo from '../components/labo/SurvivalDemo.jsx'
 import TwinsDemo from '../components/labo/TwinsDemo.jsx'
 import VigilDemo from '../components/labo/VigilDemo.jsx'
 import WritingDemo from '../components/labo/WritingDemo.jsx'
-import { has, useT } from '../i18n/index.js'
+import laboTexts from '../i18n/labo.js'
+import { addTexts, has, useT } from '../i18n/index.js'
 import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio, withMusic } from '../lib/features.js'
 import { liftLoops } from '../lib/motion.js'
 import { loadTracks } from '../lib/music.js'
@@ -31,6 +32,9 @@ import { track } from '../lib/track.js'
 import { daypart, sceneName, season } from '../lib/universe.js'
 import '../components/labo/Demos.css'
 import './Labo.css'
+
+// This screen's texts, out of the main chunk (i18n/labo.js).
+addTexts(laboTexts)
 
 const DEMOS = {
   kana: KanaDemo,

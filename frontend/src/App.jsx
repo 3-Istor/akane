@@ -1,4 +1,5 @@
 import Art from './components/Art.jsx'
+import { warmRouteArt } from './components/FlatScene.jsx'
 import TabBar, { tabFor } from './components/TabBar.jsx'
 import Unlocked from './components/Unlocked.jsx'
 import { Suspense, useEffect } from 'react'
@@ -107,7 +108,11 @@ export function preloadRoute(hash = window.location.hash) {
 
 // A move to a screen waits for its chunk (at most 400 ms, router.js), so the View Transition shows the screen itself.
 // A tab's data too (lib/kept.js), within the same 400 ms: the screen is drawn with it inside the move.
-setRoutePreparer((route) => Promise.all([ROUTE_SCREENS[route.name]?.preload(), prefetchTab(route.name)]))
+// The flat picture it draws (the quarters map, the village square) is fetched meanwhile, never waited for.
+setRoutePreparer((route) => {
+  warmRouteArt(route.name)
+  return Promise.all([ROUTE_SCREENS[route.name]?.preload(), prefetchTab(route.name)])
+})
 
 // The screens opened most from Home, fetched once the first screen is drawn and the network is quiet, so a tap
 // does not wait for its chunk. The others (Labo's tests, the JLPT, the dojo...) come when opened.

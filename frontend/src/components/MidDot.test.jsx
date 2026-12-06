@@ -1,8 +1,11 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { setLanguage, t } from '../i18n/index.js'
+import laboTexts from '../i18n/labo.js'
+import { addTexts, setLanguage, t } from '../i18n/index.js'
 import MidDot from './MidDot.jsx'
+
+addTexts(laboTexts) // the golden demo's button (screens/Labo.jsx registers them)
 
 const html = (text) => renderToStaticMarkup(createElement(MidDot, { text }))
 

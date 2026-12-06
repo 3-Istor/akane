@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canTransition, findByKey, firstVisit, inkDrop, navType, onScreen, reducedMotion, rememberTap, takeTapped, vtKey } from './motion.js'
+import { canTransition, findByKey, firstVisit, inkDrop, liftLoops, navType, onScreen, reducedMotion, rememberTap, takeTapped, vtKey } from './motion.js'
 
 describe('navType', () => {
   it('slides between tabs in the direction of the target', () => {
@@ -78,5 +78,62 @@ describe('motion helpers', () => {
 
   it('drop no ink under reduced motion', () => {
     expect(inkDrop({ currentTarget: { getBoundingClientRect: () => ({}), animate: () => ({}) } }, { reduced: true })).toBeNull()
+  })
+})
+
+describe('liftLoops', () => {
+  it('lifts the loops of elements added after it started (a map drawn district by district)', () => {
+    class CSSAnimation {
+      constructor(el) {
+        this.effect = { target: el, pseudoElement: null, getTiming: () => ({ iterations: Infinity, duration: 1000 }), getKeyframes: () => [] }
+        this.currentTime = 0
+      }
+    }
+    // A mutation observer keeps one set of options per node: observing a node again replaces them, as in browsers.
+    const observers = []
+    class MutationObserver {
+      constructor(fn) {
+        this.fn = fn
+        this.options = new Map()
+        observers.push(this)
+      }
+      observe(node, options) {
+        this.options.set(node, options)
+      }
+      disconnect() {
+        this.options.clear()
+      }
+    }
+    const frames = []
+    const win = { CSSAnimation, MutationObserver, requestAnimationFrame: (fn) => frames.push(fn), cancelAnimationFrame: () => {} }
+    const flush = () => frames.splice(0).forEach((fn) => fn())
+    const els = []
+    const animated = []
+    const add = () => {
+      const el = {
+        style: {},
+        isConnected: true,
+        animate: () => {
+          animated.push(el)
+          return { playState: 'running', pause() {}, play() {}, cancel() {} }
+        },
+      }
+      els.push(el)
+      // What a browser does on a child added under the root: the observers watching the subtree's children are told.
+      for (const o of observers) if ([...o.options.values()].some((opt) => opt.childList && opt.subtree)) o.fn([{ type: 'childList' }])
+    }
+    const root = {
+      ownerDocument: { visibilityState: 'visible', addEventListener() {}, removeEventListener() {} },
+      classList: { contains: () => false },
+      getAnimations: () => els.filter((el) => el.style.animationName !== 'none').map((el) => new CSSAnimation(el)),
+    }
+    add()
+    const stop = liftLoops(root, { win })
+    flush()
+    expect(animated).toHaveLength(1)
+    add()
+    flush()
+    expect(animated).toHaveLength(2)
+    stop()
   })
 })

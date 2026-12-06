@@ -11,6 +11,7 @@ import {
   subscribeSound,
   unlockAudio,
   installUnlock,
+  startsOnlyInGesture,
 } from './sfx.js'
 import * as audio from './audio.js'
 
@@ -334,6 +335,37 @@ describe('audio unlock on the first gesture (iOS)', () => {
     expect(made.resumed).toBe(before + 1)
     expect(made.instance.state).toBe('running')
     expect(made.created).toBe(1)
+  })
+
+  it('on a tab bar tap, makes the context after the move, but on the tap itself in WebKit (iOS)', () => {
+    vi.useFakeTimers()
+    try {
+      const tab = { target: { closest: (sel) => (sel === '.tabbar' ? {} : null) } }
+      const { Ctx, made } = fakeContext()
+      vi.stubGlobal('AudioContext', Ctx)
+      vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36' })
+      expect(unlockAudio(tab)).toBe(false)
+      expect(made.created).toBe(0)
+      vi.advanceTimersByTime(700)
+      expect(made.created).toBe(1)
+
+      resetSfx()
+      const ios = fakeContext()
+      vi.stubGlobal('AudioContext', ios.Ctx)
+      vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1' })
+      expect(unlockAudio(tab)).toBe(true)
+      expect(ios.made.created).toBe(1)
+      expect(ios.made.sources).toBe(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('knows which engines start audio only inside the gesture', () => {
+    expect(startsOnlyInGesture({ userAgent: 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 CriOS/131.0 Mobile/15E148 Safari/604.1' })).toBe(true)
+    expect(startsOnlyInGesture({ userAgent: 'Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15' })).toBe(true)
+    expect(startsOnlyInGesture({ userAgent: 'Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' })).toBe(false)
+    expect(startsOnlyInGesture({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0' })).toBe(false)
   })
 
   it('builds nothing while sounds are off', () => {

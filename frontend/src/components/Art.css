@@ -9,6 +9,11 @@
   height: 100%;
 }
 
+/* A flat scene's host (FlatScene.jsx) holds its absolutely placed pieces; a class of the screen may place it too. */
+:where(.art--flat) {
+  position: relative;
+}
+
 .art > img {
   display: block;
   width: 100%;

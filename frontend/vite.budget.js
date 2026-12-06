@@ -61,6 +61,9 @@ export function measureBundle(bundle, html, groups = {}) {
     groupSizes[name] = { gzip: sum(files.map((c) => c.fileName)), files: files.length, fileNames: files.map((c) => c.fileName) }
   }
   const fonts = Object.values(bundle).filter((a) => a.type === 'asset' && a.fileName.endsWith('.woff2'))
+  // The pre-rendered pictures (tools/art/flatten.py, src/art/flat/): one atlas per picture and density, fetched by the
+  // screen that draws it.
+  const atlases = Object.values(bundle).filter((a) => a.type === 'asset' && /@[23]x-[\w-]+\.webp$/.test(a.fileName))
   return {
     initial: {
       entryJsGzip: sizeOf(entry.fileName),
@@ -75,6 +78,11 @@ export function measureBundle(bundle, html, groups = {}) {
     screens,
     groups: groupSizes,
     lazy,
+    flatAtlases: {
+      totalBytes: atlases.reduce((n, a) => n + a.source.length, 0),
+      largestFileBytes: Math.max(0, ...atlases.map((a) => a.source.length)),
+      files: atlases.length,
+    },
     fonts: {
       totalBytes: fonts.reduce((n, a) => n + a.source.length, 0),
       largestFileBytes: Math.max(0, ...fonts.map((a) => a.source.length)),
@@ -94,6 +102,7 @@ export function checkBudget(m, budget) {
   for (const [name, g] of Object.entries(m.groups ?? {})) over(`group ${name}`, g.gzip, budget.groups?.[name]?.gzip)
   for (const c of Object.values(m.lazy)) over(`lazy chunk ${c.name}`, c.gzip, budget.lazyChunks[c.name] ?? budget.lazyChunks.default)
   for (const [key, limit] of Object.entries(budget.fonts)) over(`fonts ${key}`, m.fonts[key], limit)
+  for (const [key, limit] of Object.entries(budget.flatAtlases ?? {})) if (!key.startsWith('_')) over(`flat atlases ${key}`, m.flatAtlases?.[key], limit)
   for (const pattern of budget.neverInFirstLoad ?? []) {
     const hit = m.initialModules.find((id) => id.replaceAll('\\', '/').includes(pattern))
     if (hit) fails.push(`${pattern} must stay lazy, but ${hit} is in the first load`)
@@ -122,6 +131,7 @@ export default function sizeBudget(budgetFile = new URL('./budget.json', import.
         const rows = [
           ...Object.entries(m.initial).map(([k, v]) => [`first load ${k}`, v, budget.initial[k]]),
           ...Object.entries(m.fonts).map(([k, v]) => [`fonts ${k}`, v, budget.fonts[k]]),
+          ...Object.entries(m.flatAtlases).map(([k, v]) => [`flat atlases ${k}`, v, budget.flatAtlases?.[k]]),
           ...Object.entries(m.groups).map(([k, v]) => [`group ${k}`, v.gzip, budget.groups[k].gzip]),
           ...Object.entries(m.screens).sort().map(([k, v]) => [`screen ${k}`, v.gzip, budget.screens[k] ?? budget.screens.default]),
           ...Object.values(m.lazy)

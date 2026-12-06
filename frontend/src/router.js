@@ -147,10 +147,21 @@ function prepare(route) {
   return Promise.race([Promise.resolve(preparer(route)).catch(() => {}), new Promise((r) => window.setTimeout(r, PREPARE_MAX_MS))])
 }
 
-function placeScroll(to, back) {
+// Where a screen opens: back where it was left on the way back and on a tab, else at the top.
+function scrollTarget(to, back) {
   const saved = scrolls.get(to)
-  window.scrollTo(0, back || depthOf(matchRoute(to).name) === 0 ? (saved ?? 0) : 0)
+  return back || depthOf(matchRoute(to).name) === 0 ? (saved ?? 0) : 0
 }
+
+function placeScroll(to, back) {
+  window.scrollTo(0, scrollTarget(to, back))
+}
+
+// Whether the screen being drawn opens at its top. Opened lower (a tab or the way back to where it was scrolled), what
+// lies below its fold may be what the eye sees, and the page must be tall enough for the scroll to land: AfterMove
+// draws it at once.
+let landing = 0
+export const opensAtTop = () => landing === 0
 
 function clearNames(els) {
   for (const el of els) if (el?.style) el.style.viewTransitionName = ''
@@ -166,6 +177,15 @@ export function focusScreen(doc = globalThis.document) {
   const target = main.querySelector('h1') ?? main
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
   target.focus?.({ preventScroll: true })
+}
+
+// A measure in the page's performance timeline (the QoS tab test reads them); never in the way.
+function measure(name, start, end) {
+  try {
+    performance.measure(name, { start, end })
+  } catch {
+    // an old browser: no measure
+  }
 }
 
 // The move being played: an older one ending (skipped by a fast second tap) never clears the newer one's kind.
@@ -194,6 +214,7 @@ function onHashChange() {
   }
   scrolls.set(from, window.scrollY)
   shownPath = to
+  landing = scrollTarget(to, back)
   const fromName = matchRoute(from).name
   const toName = matchRoute(to).name
   const type = navType(fromName, toName, { traversal: back })
@@ -224,12 +245,14 @@ function onHashChange() {
     oldMain.style.viewTransitionName = 'activity'
     named.push(oldMain)
   }
+  const t0 = performance.now()
   const update = async () => {
     await prepare(matchRoute(to))
+    const t1 = performance.now()
     clearNames(named)
     flushSync(notify)
     placeScroll(to, back)
-    focusScreen()
+    measure('akane:nav-render', t1, performance.now()) // the new screen's render: the slide waits for it
     if (named.length && tapped) {
       const main = document.querySelector('#root > main')
       if (main) {
@@ -257,6 +280,14 @@ function onHashChange() {
     return
   }
   moving = transition
+  // The focus once the slide has started: focusing asks the browser for the new screen's style and layout at once,
+  // which the frame of the snapshot computes anyway (docs/qualite-de-service.md, troisième passe).
+  transition.ready
+    .then(() => measure('akane:nav-ready', t0, performance.now()))
+    .catch(() => {})
+    .finally(() => {
+      if (token === navToken) focusScreen()
+    })
   transition.finished
     .catch(() => {})
     .finally(() => {

@@ -277,7 +277,8 @@
   width: 72%;
 }
 
-.tile__acc > svg {
+.tile__acc > svg,
+.tile__acc > img {
   height: auto;
   max-height: 58px;
 }

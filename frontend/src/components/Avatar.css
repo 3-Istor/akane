@@ -47,7 +47,8 @@
   line-height: 0;
 }
 
-.avatar__acc .art > svg {
+.avatar__acc .art > svg,
+.avatar__acc .art > img {
   height: auto;
 }
 

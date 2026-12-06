@@ -185,12 +185,12 @@ export function liftLoops(root, { pauseClasses = ['is-paused', 'is-covered'], wi
   const later = () => {
     if (!pending) pending = win.requestAnimationFrame(() => ((pending = 0), lift()))
   }
-  const mo = new win.MutationObserver((records) => {
-    if (records.some((r) => r.type === 'childList')) later()
-    else sync()
-  })
+  // Two observers: observing the same node twice with one observer replaces its options (the second call used to drop
+  // the childList one, and elements added later were never lifted).
+  const mo = new win.MutationObserver(later)
   mo.observe(root, { childList: true, subtree: true })
-  mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+  const classes = new win.MutationObserver(sync)
+  classes.observe(root, { attributes: true, attributeFilter: ['class'] })
   // Out of sight (a week of lanterns scrolled away, a speaker below the fold): nothing plays.
   const io = typeof win.IntersectionObserver === 'function' ? new win.IntersectionObserver(([e]) => {
     inSight = e?.isIntersecting ?? true
@@ -201,6 +201,7 @@ export function liftLoops(root, { pauseClasses = ['is-paused', 'is-covered'], wi
   later()
   return () => {
     mo.disconnect()
+    classes.disconnect()
     io?.disconnect()
     doc.removeEventListener('visibilitychange', sync)
     if (pending) win.cancelAnimationFrame(pending)

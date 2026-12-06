@@ -117,8 +117,23 @@ Fait, mesures et décisions dans `docs/qualite-de-service.md` (« Fluidité, deu
 - Sanctuaire de l'Accueil pré-rendu (`tools/art/flatten.py`, atlas WebP) : plus de découpe ni de SVG dans la page.
 - Dernières boucles CSS sans fin en animations Web, pausées hors de l'écran.
 
+## Troisième passe (2026-12-06)
+
+Mesures et décisions dans `docs/qualite-de-service.md` (« Fluidité, troisième passe ») :
+
+- La place du village et le fond de la carte des quartiers sont pré-rendus (`tools/art/flatten.py`, `FlatScene`,
+  `FlatImage`) : plus de découpe du village sur le fil principal (67 à 75 ms) ; vivants, les avatars, les lanternes de
+  chaque mot, Kon et les secrets.
+- Changement d'onglet, rendu avant le glissé (CPU ×4, médianes) : Lire 222 → 33 ms, Pratiquer 77 → 13 ms, Moi
+  231 → 34 ms, Accueil 165 → 97 ms ; de l'appui au début du glissé : 330 → 177, 205 → 146, 310 → 124, 357 → 244 ms.
+  Dessins immobiles en images, bas des écrans après le glissé (`AfterMove`), focus au début du glissé, aucune lecture
+  de boîte ni d'`innerWidth` dans un rendu, rafraîchissements après le glissé, contexte audio plus tard.
+- Carte des quartiers : unités de conteneur au lieu de `--qs`, quartiers mémoïsés et dessinés un par tâche ; défaut de
+  `liftLoops` corrigé (les éléments ajoutés après son départ n'étaient jamais repris).
+- Budget `tabs` (100 ms) et `flatAtlases` ; test de Moi et du village au repos.
+
 ## Pas fait
 
 - Le préchargement de 55 chunks reste tel quel (le service worker en garde la plupart).
 - Mes erreurs n'est pas préchargé (cinq requêtes dont l'analyse de Mon bilan).
-- La place du village et la carte des quartiers ne sont pas encore aplaties.
+- Kon vivant d'un écran est encore découpé dans la page (150 à 300 ms à CPU ×4, une fois par visite).

@@ -1,5 +1,6 @@
 """Home in a real browser under fixed throttling: render times, layout shift, bytes, requests and frame times, against
-tools/qos/browser-budget.json (medians of several visits; docs/qualite-de-service.md).
+tools/qos/browser-budget.json (medians of several visits; docs/qualite-de-service.md). Then the moves between the four
+tabs (the render each slide waits for) and Moi and the village at rest, drawn from their flat pictures.
 
 Needs Playwright (pip install playwright), Chrome or Playwright's Chromium, frontend/dist (npm run build) and
 PostgreSQL (DB_TYPE=postgres...). Starts the dev backend on the heavy dataset and tools/qos/serve.py itself.
@@ -303,3 +304,112 @@ def test_browser_service_worker_offline_and_behind_the_login(site, browser):
         assert html and all(app for _, app in html), f"a page that is not the app was stored: {html}"
     finally:
         ctx.close()
+
+
+# ---------------------------------------------------------------- the tabs (Fluidité, troisième passe)
+
+TABS = BUDGET["tabs"]
+
+# Long Animation Frames, from the page's first byte (Chrome 123+).
+LOAF = r"""
+(() => {
+  window.__loaf = [];
+  try {
+    new PerformanceObserver(l => l.getEntries().forEach(e => __loaf.push({start: e.startTime, dur: e.duration})))
+      .observe({type: 'long-animation-frame', buffered: true});
+  } catch (e) {}
+})();
+"""
+
+NAV = "(name) => performance.getEntriesByName(name).map(e => e.duration)"
+
+
+def busy_at_rest(page, cdp, ms):
+    task = lambda: next(x["value"] for x in cdp.send("Performance.getMetrics")["metrics"] if x["name"] == "TaskDuration")  # noqa: E731
+    t0 = task()
+    page.wait_for_timeout(ms)
+    return (task() - t0) * 1000
+
+
+@pytest.fixture(scope="module")
+def tab_moves(site, browser):
+    """Home, then the tab bar tapped round the four tabs `rounds` times under CPU x4: the render each slide waited for
+    (router.js `akane:nav-render`), from the tap to the slide's start (`akane:nav-ready`), the worst frame from the tap
+    to 1.2 s after; then Moi and the village at rest."""
+    base = site["base"]
+    net = BUDGET["network"]
+    ctx = browser.new_context(viewport=BUDGET["viewport"], device_scale_factor=3, is_mobile=True, has_touch=True,
+                              locale="fr-FR")
+    ctx.add_init_script(INIT)
+    ctx.add_init_script(LOAF)
+    page = ctx.new_page()
+    cdp = ctx.new_cdp_session(page)
+    cdp.send("Network.enable")
+    cdp.send("Network.emulateNetworkConditions", dict(offline=False, latency=net["latency_ms"],
+                                                     downloadThroughput=net["down_bytes_s"],
+                                                     uploadThroughput=net["up_bytes_s"]))
+    try:
+        page.goto(base + "/#/", wait_until="networkidle")
+        page.wait_for_function("window.__m && window.__m.ready", timeout=30_000)
+        page.wait_for_timeout(BUDGET["settle_ms"])  # the tabs' data and chunks fetched by Home at rest
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": BUDGET["cpu_slowdown"]})
+        cdp.send("Performance.enable")
+        runs = {route: [] for route in TABS["routes"]}
+        for _ in range(TABS["rounds"]):
+            for route, href in TABS["routes"].items():
+                n = len(page.evaluate(NAV, "akane:nav-ready"))
+                start = page.evaluate("performance.now()")
+                page.tap(f'a.tabbar__tab[href="{href}"]')
+                page.wait_for_function(f"performance.getEntriesByName('akane:nav-ready').length > {n}", timeout=15_000)
+                page.wait_for_timeout(1200)
+                frames = page.evaluate(f"window.__loaf.filter(e => e.start >= {start}).map(e => e.dur)")
+                runs[route].append({"render": page.evaluate(NAV, "akane:nav-render")[-1],
+                                    "ready": page.evaluate(NAV, "akane:nav-ready")[-1],
+                                    "worst": max(frames, default=0)})
+        rest = {}
+        for name, href in TABS["at_rest"].items():
+            page.evaluate(f"location.hash = '{href}'")
+            page.wait_for_timeout(4000)
+            rest[name] = {"busy": busy_at_rest(page, cdp, BUDGET["busy_sample_ms"]), "flat": page.evaluate(FLAT_CHECK)}
+        return {"runs": runs, "rest": rest}
+    finally:
+        ctx.close()
+
+
+# What the village square and the quarters map are drawn from: their pre-rendered pictures, not inline SVG.
+FLAT_CHECK = """() => ({
+  square: !!document.querySelector('.square__scene.art--flat') && !document.querySelector('.square__scene svg'),
+  squarePieces: document.querySelectorAll('.square__scene .art__piece').length,
+  map: [...document.querySelectorAll('.qmap__bg img')].map(i => i.currentSrc || i.src),
+})"""
+
+
+def test_browser_tab_moves_render_within_budget(tab_moves):
+    fails = []
+    for route, runs in tab_moves["runs"].items():
+        render = statistics.median(r["render"] for r in runs)
+        ready = statistics.median(r["ready"] for r in runs)
+        worst = statistics.median(r["worst"] for r in runs)
+        print(f"\nTab {route}: render {render:.0f} ms (each: " + ", ".join(f"{r['render']:.0f}" for r in runs)
+              + f"), tap to slide {ready:.0f} ms, worst frame {worst:.0f} ms")
+        RESULTS.append({"name": f"browser tab move to {route} render (median of {len(runs)})", "url": TABS["routes"][route],
+                        "runs": len(runs), "median": render, "p95": max(r["render"] for r in runs),
+                        "budget_ms": TABS["render_ms"], "queries": 0, "max_queries": 0, "kb": 0})
+        if render > TABS["render_ms"]:
+            fails.append(f"{route}: render before the slide {render:.0f} ms > {TABS['render_ms']} ms")
+        if worst > TABS["worst_frame_ms"]:
+            fails.append(f"{route}: worst frame of the move {worst:.0f} ms > {TABS['worst_frame_ms']} ms")
+    assert not fails, "tab moves over budget (median of %d rounds): " % TABS["rounds"] + "; ".join(fails)
+
+
+def test_browser_moi_and_village_at_rest_drawn_flat(tab_moves):
+    rest = tab_moves["rest"]
+    for name, r in rest.items():
+        print(f"\n{name} at rest: busy {r['busy']:.0f} ms per {BUDGET['busy_sample_ms']} ms, {r['flat']}")
+        assert r["busy"] <= TABS["busy_ms"], (
+            f"{name} at rest: main thread busy {r['busy']:.0f} ms > {TABS['busy_ms']} ms (a loop not lifted, "
+            "an animation repainting at every frame?)")
+    village = rest["village"]["flat"]
+    assert village["square"] and village["squarePieces"] > 1, f"the village square is not drawn from its atlas: {village}"
+    me = rest["me"]["flat"]
+    assert me["map"] and all(".webp" in u for u in me["map"]), f"the quarters map's backdrop is not its WebP: {me}"

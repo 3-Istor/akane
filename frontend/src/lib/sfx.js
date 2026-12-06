@@ -110,9 +110,25 @@ function hush() {
 const UNLOCK_EVENTS = ['pointerdown', 'touchend', 'keydown']
 const unlockTargets = new WeakSet()
 
-export function unlockAudio() {
+// Making the context costs 40 to 70 ms at CPU x4: on a tap of the tab bar (no sound follows it) it is made once the
+// move has had its moment, where a context may start after any earlier gesture of the page (Chrome, Firefox: sticky
+// activation). WebKit (Safari, every browser on iOS) lets audio start only inside the gesture itself: there it is made
+// on the tap as before, or the sounds would wait for a second tap.
+const LATER_MS = 700
+let later = 0
+
+export function startsOnlyInGesture(nav = globalThis.navigator) {
+  const ua = String(nav?.userAgent ?? '')
+  return /AppleWebKit/.test(ua) && !/Chrome\/|Chromium\/|Android/.test(ua)
+}
+
+export function unlockAudio(event) {
   if (!enabled) return false
   if (ctx && ctx.state === 'running') return true
+  if (!ctx && event?.target?.closest?.('.tabbar') && !startsOnlyInGesture()) {
+    if (!later) later = setTimeout(() => ((later = 0), unlockAudio()), LATER_MS)
+    return false
+  }
   try {
     const c = context()
     if (!c) return false
@@ -134,6 +150,8 @@ export function installUnlock(target = globalThis.document) {
 
 // For the tests: forget the context and read the stored setting again.
 export function resetSfx() {
+  clearTimeout(later)
+  later = 0
   hush()
   unsubscribeAudio?.()
   unsubscribeAudio = null

@@ -60,7 +60,8 @@
   background: #e9dcc2;
 }
 
-.companions__item--unknown .companions__portrait svg {
+.companions__item--unknown .companions__portrait svg,
+.companions__item--unknown .companions__portrait img {
   filter: brightness(0) opacity(0.22);
 }
 

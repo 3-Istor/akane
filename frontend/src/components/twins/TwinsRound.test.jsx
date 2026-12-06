@@ -1,9 +1,12 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { t } from '../../i18n/index.js'
+import laboTexts from '../../i18n/labo.js'
+import { addTexts, t } from '../../i18n/index.js'
 import { demoRound } from '../../lib/twins.js'
 import TwinsRound, { TwinsChoices } from './TwinsRound.jsx'
+
+addTexts(laboTexts) // the Labo demo's round (demoRound), whose texts come with the Labo
 
 describe('TwinsRound', () => {
   it('opens on the contrast card: shared part dimmed, the key kanji and its keyword, the hook', () => {

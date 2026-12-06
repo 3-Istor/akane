@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deleteMapFocus, getKept, peekKept, putMapFocus } from '../../api.js'
-import { useT } from '../../i18n/index.js'
+import quartiersTexts from '../../i18n/quartiers.js'
+import { addTexts, useT } from '../../i18n/index.js'
 import { errorMessage } from '../../lib/errors.js'
 import { liftLoops, pauseOffscreen, reducedMotion } from '../../lib/motion.js'
 import {
@@ -28,10 +29,14 @@ import { formatDay } from '../../lib/stats.js'
 import { daypart, season } from '../../lib/universe.js'
 import { afterNavigation, go, isNavigating } from '../../router.js'
 import { ArtImg } from '../Art.jsx'
+import { FlatImage } from '../FlatScene.jsx'
 import Banner from '../Banner.jsx'
 import Button from '../Button.jsx'
 import DistrictSheet from './DistrictSheet.jsx'
 import './Quarters.css'
+
+// This screen's texts, out of the main chunk (i18n/quartiers.js).
+addTexts(quartiersTexts)
 
 // Les quartiers du sanctuaire (docs/superpowers/specs/2026-12-05-quartiers.md): the village seen from above, the
 // shrine at the top, twelve districts around the square, one lantern per word lit by its meaning card. The backdrop
@@ -59,7 +64,8 @@ function Lantern({ l }) {
   )
 }
 
-function District({ d, index, seen, delays, onOpen, t }) {
+// Memoised: tapping a district, Kon or a secret redraws the map's state, not its hundreds of lanterns.
+const District = memo(function District({ d, index, seen, delays, onOpen, t }) {
   const lanterns = useMemo(() => placeLanterns(d.lanterns), [d.lanterns])
   const pale = new Set(d.tiers.filter((r) => r.pale).map((r) => r.tier))
   const lit = lanterns.filter((l) => l.state === 'R' && !isFaded(l))
@@ -123,7 +129,7 @@ function District({ d, index, seen, delays, onOpen, t }) {
       </span>
     </>
   )
-}
+})
 
 function Particles({ kind, count }) {
   if (!count) return null
@@ -260,7 +266,6 @@ export default function QuartersMap({ full = false }) {
   const [secret, setSecret] = useState(null)
   const [view, setView] = useState('map')
   const [note, setNote] = useState('')
-  const [scale, setScale] = useState(1)
   const [part] = useState(daypart)
   const [time] = useState(season)
   const camphor = useRef(0)
@@ -270,7 +275,9 @@ export default function QuartersMap({ full = false }) {
 
   useEffect(() => {
     let ignore = false
-    getKept('/map')
+    // The kept map on screen: its refresh is asked once the move has ended (as useKept does).
+    const ask = (fn) => (shownV.current ? afterNavigation(() => !ignore && fn()) : fn())
+    ask(() => getKept('/map')
       .then(({ data, v }) =>
         afterNavigation(() => {
           if (ignore) return
@@ -282,7 +289,7 @@ export default function QuartersMap({ full = false }) {
           setDelta((d) => d ?? changes(seen, data))
         }),
       )
-      .catch((e) => !ignore && setError(errorMessage(e)))
+      .catch((e) => !ignore && setError(errorMessage(e))))
     return () => {
       ignore = true
     }
@@ -295,17 +302,20 @@ export default function QuartersMap({ full = false }) {
     if (delta?.lit.length) sfx('lantern', { gesture: false })
   }, [map, delta])
 
+  // The districts' lanterns drawn one district per task once the map may be drawn (Fluidité, troisième passe): twelve
+  // short frames instead of one of 150 to 200 ms at CPU x4 right after the move. Only the first drawing; a refresh
+  // redraws them all at once.
+  const total = map?.districts.length ?? 0
+  const [drawn, setDrawn] = useState(0)
+  useEffect(() => {
+    if (!map || hold || drawn >= total) return undefined
+    const id = setTimeout(() => setDrawn((n) => Math.min(total, n + 1)), 0)
+    return () => clearTimeout(id)
+  }, [map, hold, drawn, total])
+
   useEffect(() => pauseOffscreen(frame.current), [map, hold])
   // The loops (breath, flicker, mist, particles) as Web Animations: no main-thread frame at each loop (motion.js).
   useEffect(() => liftLoops(frame.current), [map, hold])
-
-  useEffect(() => {
-    const el = frame.current
-    if (!el || typeof ResizeObserver !== 'function') return undefined
-    const ro = new ResizeObserver(([entry]) => setScale((entry?.contentRect?.width || W) / W))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [map, hold])
 
   const delays = useMemo(() => (reduced || !delta ? {} : lightingDelays(delta.lit)), [delta, reduced])
   const byId = useMemo(() => Object.fromEntries((map?.districts ?? []).map((d) => [d.id, d])), [map])
@@ -318,6 +328,10 @@ export default function QuartersMap({ full = false }) {
     setKon(id)
     setOpen(id)
   }
+
+  const openRef = useRef(openDistrict)
+  openRef.current = openDistrict
+  const onOpen = useCallback((id) => openRef.current(id), [])
 
   const act = async (d, action) => {
     try {
@@ -468,17 +482,17 @@ export default function QuartersMap({ full = false }) {
       {view === 'list' ? (
         <List districts={map.districts} onOpen={openDistrict} t={t} />
       ) : (
-        <div className={`qmap${open ? ' is-covered' : ''}`} ref={frame} style={{ '--qs': scale }}>
+        <div className={`qmap${open ? ' is-covered' : ''}`} ref={frame}>
           <div
             ref={stage}
             className={`qmap__stage qmap--${part} qmap--${time}${zoom ? ' is-zoomed' : ''}`}
             style={zoom ? { transformOrigin: `${pct(zoom.x, W)} ${pct(zoom.y, H)}` } : undefined}
           >
-            <ArtImg name="quartiers-bg" className="qmap__bg" />
+            <FlatImage name="quartiers-bg" className="qmap__bg" />
             <div className="qmap__tint" aria-hidden="true" />
             <Particles kind={particles.kind} count={reduced ? 0 : particles.count} />
-            {map.districts.map((d, i) => (
-              <District key={d.id} d={d} index={i} seen={seen} delays={delays} onOpen={openDistrict} t={t} />
+            {map.districts.slice(0, drawn).map((d, i) => (
+              <District key={d.id} d={d} index={i} seen={seen} delays={delays} onOpen={onOpen} t={t} />
             ))}
             <button
               type="button"

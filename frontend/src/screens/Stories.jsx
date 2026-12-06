@@ -2,12 +2,16 @@ import { useState } from 'react'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Art from '../components/Art.jsx'
+import { useAfterMove } from '../components/AfterMove.jsx'
 import Icon from '../components/Icon.jsx'
 import { useT } from '../i18n/index.js'
 import { companionForTheme, themeLabel } from '../lib/universe.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { useKept } from '../lib/kept.js'
 import './Stories.css'
+
+// Stories drawn inside the move into Lire (a screen and a half); the rest once it has ended (AfterMove).
+const FIRST = 6
 
 export default function Stories() {
   const t = useT()
@@ -22,6 +26,7 @@ export default function Stories() {
   const episodes = account.data?.flags?.episodes !== false
 
   const readCount = stories?.filter((s) => s.read).length ?? 0
+  const all = useAfterMove()
 
   return (
     <main className="stories">
@@ -87,7 +92,7 @@ export default function Stories() {
 
       {stories && stories.length > 0 && (
         <ul className="stories__list">
-          {stories.map((story) => (
+          {(all ? stories : stories.slice(0, FIRST)).map((story) => (
             <li key={story.slug}>
               <a
                 href={`#/story/${encodeURIComponent(story.slug)}`}
