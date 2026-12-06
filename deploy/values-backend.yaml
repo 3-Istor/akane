@@ -90,6 +90,8 @@ offhours:
 # platform's AI gateway as akane__<tool>. The public nginx forwards only /api/* to the backend.
 mcp:
   enabled: true
+  # Learners' aggregated stats: the CMP badges the tools private_data (Rule of Two).
+  data: private
   tools:
   - list_learners
   - get_learner_digest
