@@ -1,6 +1,7 @@
 """GET /api/home (app/services/home.py): what Home shows on its first load, in one answer."""
 from pydantic import BaseModel
 
+from app.schemas.calendrier import CalendarOut
 from app.schemas.learning import MeOut, StoryBrief, WeekOut
 from app.schemas.night import NightPlanStatus
 from app.schemas.profile import AchievementBrief
@@ -48,3 +49,4 @@ class HomeOut(BaseModel):
     vigil: VigilOut | None  # once the day's session is done
     next: list[SuggestionOut] | None  # "Et maintenant ?", once the day's session is done
     kana: dict | None = None  # le chemin des kana, only for a learner on it (kana_path.home_part)
+    calendar: CalendarOut | None = None  # le calendrier d'Akane; None outside the years calendrier.json holds

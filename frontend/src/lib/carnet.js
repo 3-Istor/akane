@@ -1,6 +1,10 @@
 // Le carnet de Kon and Le petit plus de Kon (GET /api/carnet, GET /api/kon-extra): what the screens say, from the
 // numbers the server counted. Pure, tested without a browser. Every number shown comes from the server's evidence,
 // never from the agent's sentence.
+import { addTexts } from '../i18n/index.js'
+import texts from '../i18n/carnet.js'
+
+addTexts(texts)
 
 export const CARNET_FEATURE = 'kon_notebook'
 export const EXTRA_FEATURE = 'kon_extra'

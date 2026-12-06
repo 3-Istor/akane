@@ -102,6 +102,8 @@ export const FEATURES = [
   f('bilan', 'live', '振', { href: '#/bilan', source: [S.retention, S.nakata] }),
   // Les quartiers du sanctuaire: in place, no switch (as Mon bilan); no study behind the map itself.
   f('quartiers', 'live', '町', { href: '#/quartiers' }),
+  // Le calendrier d'Akane: on Home, no switch but Réglages' "Décor des fêtes"; no study behind it.
+  f('calendrier', 'live', '暦', { href: '#/' }),
   // Being tested
   f('golden', 'test', '金', { demo: 'golden', source: S.butterfield }),
   f('hint', 'test', '導', { demo: 'hint', source: S.lyster }),

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import en from '../i18n/en.js'
-import fr from '../i18n/fr.js'
+import enMain from '../i18n/en.js'
+import frMain from '../i18n/fr.js'
+import part from '../i18n/carnet.js'
 import {
   bilanWordHref,
   CODES,
@@ -20,6 +21,9 @@ import {
   yesterdayLines,
 } from './carnet.js'
 
+// The main dictionaries with the notebook's own part (i18n/carnet.js).
+const fr = { ...frMain, ...part.fr }
+const en = { ...enMain, ...part.en }
 const has = (dict, key) => key in dict || `${key}_one` in dict
 
 describe('evidence', () => {

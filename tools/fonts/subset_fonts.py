@@ -9,8 +9,8 @@ committed. Needs fontTools and brotli, in a scratch virtualenv (not dependencies
     /tmp/fonts-venv/bin/python -I tools/fonts/subset_fonts.py --src /tmp/akane-fonts   # downloads, then builds
 
 Each face (family and weight) becomes a few files: `latin` (Latin, punctuation, symbols: what French or English text
-draws), `kana` (CJK punctuation, kana, fullwidth forms), `kanji1` to `kanji5` (the kanji of the content and the
-interface, the interface's and the most frequent first) and `kanji6` on (the other jōyō kanji of `joyo.txt`, most
+draws), `kana` (CJK punctuation, kana, fullwidth forms), `kanji1` to `kanji6` (the kanji of the content and the
+interface, the interface's and the most frequent first) and `kanji7` on (the other jōyō kanji of `joyo.txt`, most
 frequent first, 250 a file). Every face holds the 2,136 jōyō kanji, so a writer (a person or an agent) never has to
 avoid one. Their @font-face rules carry the unicode-range of the characters each file really holds, so a screen
 downloads only what it draws: the jōyō slices only on a screen that draws one of their kanji. Text beyond them (a
@@ -61,7 +61,7 @@ LICENCES = ["shipporimincho/OFL.txt", "zenkakugothicnew/OFL.txt"]
 
 # Sizes of the kanji slices of the app (the last one takes the rest): a slice of 250 kanji of Shippori Mincho weighs
 # ~45 kB. Then the jōyō kanji the app does not use yet, JOYO_SLICE at a time.
-KANJI_SLICES = (250, 250, 300, 300)
+KANJI_SLICES = (250, 250, 300, 300, 250)
 JOYO_SLICE = 250
 
 # The 2010 jōyō list made four traditional forms official that Zen Kaku Gothic New does not draw (Shippori Mincho draws

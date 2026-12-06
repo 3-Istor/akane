@@ -25,11 +25,41 @@ import { hasSuggestion, withoutSuggestion } from '../lib/suggestions.js'
 import { loadIndex as loadDojoIndex } from '../lib/dojo.js'
 import { prefetchTabs } from '../lib/kept.js'
 import { readHomeCache, readLater, saveDojoAudio, saveHomeCache, saveLater, takeHome } from '../lib/home.js'
+import { daypart } from '../lib/universe.js'
 import './Home.css'
 import './Vigil.css'
 
 // Débutants: the gentle offer to tell one's real level, in its own chunk (only an account with little history sees it).
 const LevelOffer = lazy(() => import('../components/debut/LevelOffer.jsx'))
+
+// Le calendrier d'Akane (docs/superpowers/specs/2026-12-06-calendrier-design.md): the living session button and the
+// backdrop come in one lazy chunk once Home is drawn; the "?" sheet in its own, when asked for.
+// Neither is precached: offline (or a chunk gone after a release), Home simply goes without them.
+const none = { default: () => null }
+const decorChunk = () => import('../components/calendar/Decor.jsx')
+const Living = lazy(() => decorChunk().then((m) => ({ default: m.Living }), () => none))
+const Backdrop = lazy(() => decorChunk().then((m) => ({ default: m.Backdrop }), () => none))
+const CalendarSheet = lazy(() => import('../components/calendar/CalendarSheet.jsx').catch(() => none))
+
+// The almanac tag at the foot of the shrine's picture, one short line: the day's event (「花見 · Hanami」), else its
+// sekki (「小雪 · Petite neige」); the kō and the meanings are in the "?" sheet it opens.
+function Almanac({ calendar, onOpen }) {
+  const t = useT()
+  const { event, sekki, ko } = calendar
+  const jp = event ? event.jp : sekki.jp
+  const name = event ? event.name : `${sekki.name}, ${ko.jp}, ${ko.name}`
+  return (
+    <button type="button" className="shrine__almanac" onClick={() => onOpen(event?.id ?? 'almanac')} aria-label={t('calendar.more', { name: `${jp}, ${name}` })}>
+      <span lang="ja" className="shrine__almanac-jp">
+        {jp}
+      </span>
+      <span className="shrine__almanac-name">{event ? name.split(',')[0] : sekki.name}</span>
+      <span className="shrine__almanac-q" aria-hidden="true">
+        ?
+      </span>
+    </button>
+  )
+}
 
 // What the session button says under its label: the counts of GET /api/home's `session`.
 function sessionSummary(session) {
@@ -162,7 +192,7 @@ function NightPlanCard({ plan, carnet }) {
           <span className="home__night-carnet-seal" lang="ja" aria-hidden="true">
             帳
           </span>
-          <span>{t('carnet.homeLink')}</span>
+          <span>{t('home.carnetLink')}</span>
           <Icon name="chevron-right" size={20} />
         </a>
       )}
@@ -189,6 +219,8 @@ export default function Home() {
   const [attempt, setAttempt] = useState(0)
   const [help, setHelp] = useState(false)
   const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
+  const [decorReady, setDecorReady] = useState(false)
+  const [sheet, setSheet] = useState(null)
 
   useEffect(() => {
     let ignore = false
@@ -217,6 +249,18 @@ export default function Home() {
     const timer = window.setTimeout(() => {
       cancel = whenIdle(() => prefetchTabs(), 3000)
     }, 1500)
+    return () => {
+      window.clearTimeout(timer)
+      cancel()
+    }
+  }, [])
+
+  // The calendar's decor, once Home is drawn and the main thread rests: never on the way of the first paint.
+  useEffect(() => {
+    let cancel = () => {}
+    const timer = window.setTimeout(() => {
+      cancel = whenIdle(() => setDecorReady(true), 2000)
+    }, 600)
     return () => {
       window.clearTimeout(timer)
       cancel()
@@ -268,6 +312,9 @@ export default function Home() {
   // The kana first while there are some to learn or review today; then the day's words, as for everyone.
   const kanaFirst = kanaDay && (kana.due > 0 || kana.fresh > 0)
   const [offerGone, setOfferGone] = useState(false)
+  const calendar = home?.calendar ?? null
+  const decorEvent = calendar?.decor ? calendar.event : null
+  const part = daypart()
   const retained = home?.retained?.words ?? 0
   const sessionFailed = Boolean(banner) && !session
 
@@ -277,6 +324,9 @@ export default function Home() {
       <Shrine
         world={me?.flags?.monde === true ? (session?.completed_today ? 'open' : 'locked') : 'off'}
         name={profile ? profile.nickname || profile.display_name : undefined}
+        greeting={decorEvent?.greeting}
+        props={decorEvent?.id}
+        almanac={calendar && <Almanac calendar={calendar} onOpen={setSheet} />}
         corner={
           <a href="#/profil" className="home__avatar" aria-label={t('home.profileLink')}>
             <Avatar
@@ -331,6 +381,14 @@ export default function Home() {
           className="home__session"
           sub={sessionFailed ? t('home.cardsLater') : kanaFirst && !session?.completed_today ? kanaSummary(kana) : sessionSummary(session)}
           onClick={() => go(kanaFirst ? '/kana' : '/session')}
+          decor={
+            decorReady &&
+            calendar && (
+              <Suspense fallback={null}>
+                <Living calendar={calendar} part={part} done={Boolean(session?.completed_today)} day={calendar.day} />
+              </Suspense>
+            )
+          }
         >
           {t(session?.completed_today ? 'home.doneToday' : kanaFirst ? 'home.kanaSession' : 'home.session')}
         </Button>
@@ -421,11 +479,23 @@ export default function Home() {
         <a href="#/survie" className="home__survival">
           <span className="home__survival-block" aria-hidden="true" />
           <span className="home__survival-text">
-            <strong>{t('survival.homeLink')}</strong>
-            <span>{t('survival.homeLinkSub')}</span>
+            <strong>{t('home.survivalLink')}</strong>
+            <span>{t('home.survivalLinkSub')}</span>
           </span>
           <Icon name="chevron-right" size={20} />
         </a>
+      )}
+
+      {decorReady && calendar && (
+        <Suspense fallback={null}>
+          <Backdrop calendar={calendar} part={part} />
+        </Suspense>
+      )}
+
+      {sheet && (
+        <Suspense fallback={null}>
+          <CalendarSheet entry={sheet} today={calendar} onClose={() => setSheet(null)} />
+        </Suspense>
       )}
 
       {placementPending && later && (

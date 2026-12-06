@@ -37,6 +37,8 @@
   "GET /api/survival/log": {"p95_ms": 50, "queries": 5},
   "GET /api/night-plan": {"p95_ms": 50, "queries": 4},
   "GET /api/carnet": {"p95_ms": 50, "queries": 4},
+  "GET /api/calendar": {"p95_ms": 50, "queries": 4},
+  "GET /api/calendar/{key}": {"url": "/api/calendar/almanac", "p95_ms": 50, "queries": 4},
   "GET /api/map": {"p95_ms": 150, "queries": 14},
   "GET /api/map/{district}": {"url": "/api/map/marche", "p95_ms": 150, "queries": 12},
   "GET /api/kon-extra#done": {"url": "/api/kon-extra", "session_done": true, "p95_ms": 50, "queries": 5},

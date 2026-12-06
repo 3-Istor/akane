@@ -41,9 +41,17 @@ INIT = r"""
   window.__m = {cls: 0, fcp: null, ready: null, last: 0};
   new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.name === 'first-contentful-paint') __m.fcp = e.startTime })).observe({type: 'paint', buffered: true});
   new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) __m.cls += e.value })).observe({type: 'layout-shift', buffered: true});
+  // Le calendrier d'Akane's decor ([data-decor]: the living session button's drawings, its petals) comes once Home
+  // rests, after the blocks: it is decoration, not a block of the answer, so its changes do not move "complete".
+  const decor = n => !!(n.nodeType === 1 ? n.closest('[data-decor]') : n.parentElement?.closest('[data-decor]'));
+  const counts = r => {
+    if (decor(r.target)) return false;
+    const nodes = [...r.addedNodes, ...r.removedNodes];
+    return !(nodes.length && nodes.every(decor));
+  };
   new MutationObserver(records => {
     const main = document.querySelector('main');
-    if (main && records.some(r => main.contains(r.target))) __m.last = performance.now();
+    if (main && records.some(r => main.contains(r.target) && counts(r))) __m.last = performance.now();
     if (!__m.ready && document.querySelector('.home__progress') && document.querySelector('.home__session')) __m.ready = performance.now();
   }).observe(document, {subtree: true, childList: true, characterData: true});
 })();

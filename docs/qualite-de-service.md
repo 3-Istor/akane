@@ -75,7 +75,7 @@ de la place pour grandir un peu.
 | Police préchargée (Shippori Mincho 700 latin) | 33,7 Ko | 40 Ko |
 | **Total du premier chargement** (HTML, JS, CSS, police préchargée) | **186,4 Ko**, 4 fichiers | **210 Ko**, 6 fichiers |
 | Toutes les polices livrées (77 fichiers, les 2 136 kanji usuels compris, 2026-12-06) | 3 383 Ko | 3 900 Ko |
-| Plus gros fichier de police | 70,6 Ko | 85 Ko |
+| Plus gros fichier de police | 70,6 Ko (67,3 Ko avec les kanji du calendrier, en 6 tranches) | 85 Ko |
 
 Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apporte pas (budget : +20 %, au moins
 +3 Ko ; un écran nouveau a 40 Ko).
@@ -132,7 +132,7 @@ L'offre « Tu veux indiquer ton vrai niveau ? » est un morceau à part (`LevelO
 **Les épisodes** (6 décembre, `docs/superpowers/specs/2026-12-06-episodes-design.md`) : le lecteur `Episode` fait
 13,6 Ko et la liste `Episodes` 3,6 Ko, sous le budget par défaut d'un écran nouveau (40 Ko), sans ligne à part dans
 `budget.json` ; aucune dépendance ni image nouvelle (le décor reprend les SVG du monde, `frontend/public/monde/`, hors
-du précache du service worker). Le chunk principal passe de 148,5 à 149,2 Ko (budget 150 Ko inchangé) : les chaînes
+du précache du service worker). Le chunk principal passe de 148,5 à 149,2 Ko (budget 150 Ko inchangé ; 147,0 Ko depuis le calendrier, qui sort les textes du carnet et de l'expédition survie) : les chaînes
 des deux écrans sont dans `i18n/episodes.js`, chargé avec eux et ajouté aux dictionnaires par `addTexts`
 (`i18n/index.js`) ; seules restent au chunk principal la fiche du Labo, la carte de Lire et l'étiquette de « Et
 maintenant ? » (une première version les y mettait toutes : 149,7 Ko, 0,3 Ko de marge). La prochaine PR qui ajoute des
@@ -156,7 +156,7 @@ chargent rien sur l'Accueil.
 | Chaud : Accueil prêt | 181 ms | 236 à 470 ms | 166 ms | 450 ms |
 | Chaud : Accueil complet | | 339 à 417 ms | 221 ms | 600 ms |
 | CLS (pire visite, froid et chaud) | 0 | 0 à 0,006 | 0 | 0,05 |
-| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | 467 Ko | 650 Ko |
+| Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko (644 Ko le 6 décembre, 652 à 653 Ko avec le calendrier) | 467 Ko | 660 Ko |
 | dont polices | 284 Ko (séance faite) | 181 Ko | 181 Ko | 260 Ko |
 | Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | 17 ms | 50 ms |
 | Fil principal occupé à l'arrêt, par 3 s (froid et chaud) | | 42 et 46 ms (avant : 1,4 à 2,1 s) | | 500 ms |
@@ -312,6 +312,21 @@ Pour un nouveau dessin : `<Art>` vit par défaut ; `still` dans une liste ou là
 d'animation CSS sans fin dans la page sans `liftLoops` (ou `element.animate()`) autour.
 
 Relèvements faits :
+
+- 6 décembre 2026, octets d'une visite froide de l'Accueil de 650 à 660 Ko : le calendrier d'Akane
+  (`docs/superpowers/specs/2026-12-06-calendrier-design.md`) apporte à chaque visite froide, une fois l'Accueil au
+  repos, environ 9 Ko : le chunk du décor (4,0 Ko gzip et 1,1 Ko de CSS), les pièces du dessin du bouton du jour (0,5 Ko
+  chacune le soir, jusqu'à 1,7 Ko pour une branche) et les tuiles du fond (2,7 Ko la nuit). Pour en compenser une
+  partie, les textes du carnet de Kon et de l'expédition survie sortent du chunk principal (`i18n/carnet.js`,
+  `i18n/survival.js` : 149,2 à 147,0 Ko). Mesuré ici 644 Ko sur main, 652 à 653 Ko avec la branche (polices 180 Ko) :
+  le reste est le décor lui-même, compté honnêtement (il est téléchargé à chaque visite froide). Le budget garde 7 Ko de
+  marge, comme main en avait 6. La ligne du calendrier dessine ses kanji dans le mincho de l'appareil : avec Shippori
+  Mincho, elle coûtait 177 Ko de polices à froid. « Accueil complet » ne compte plus les changements du décor
+  (`[data-decor]` : le dessin du bouton et ses pétales arrivent après les blocs, ils ne sont pas un bloc de la réponse ;
+  seuls les nœuds sous `[data-decor]` sont ignorés, tout autre changement de `<main>` compte comme avant).
+- 6 décembre 2026, une tranche de plus pour les kanji de l'appli (`kanji1` à `kanji6`, puis `kanji7` à `kanji10`) :
+  les 72 kō apportent 185 kanji, dont des rares très chargés (鶺鴒, 蟋蟀, 靆) ; la dernière tranche passait à 94,5 Ko
+  (budget 85). Plus gros fichier 67,3 Ko, toutes les polices 3 482 Ko en 84 fichiers.
 
 - 6 décembre 2026, écran `Writing` de 40 à 48 Ko : Écrire, le parcours (kanji un par un avec l'ordre des traits,
   expressions, le parcours du jour) ajoute trois vues, le lecteur d'ordre des traits et les textes `i18n/ecrire.js`

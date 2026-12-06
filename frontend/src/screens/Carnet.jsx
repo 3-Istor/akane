@@ -280,7 +280,7 @@ export default function Carnet() {
 
   return (
     <main className="carnet" aria-busy={data || off || banner ? undefined : 'true'}>
-      <ScreenHead jp="帳" title={t('carnet.title')} back="#/moi" backLabel={t('me.back')} />
+      <ScreenHead jp="帳" title={t('me.carnet')} back="#/moi" backLabel={t('me.back')} />
 
       <Banner
         action={

@@ -10,13 +10,13 @@ from datetime import datetime
 from sqlalchemy.orm import Session
 
 from app.models import User
-from app.services import achievements, cosmetics, days, kana_path, night, retained, scenes, suggestions, vigil
+from app.services import achievements, calendrier, cosmetics, days, kana_path, night, retained, scenes, suggestions, vigil
 from app.services import profile as profiles
 from app.services import session as sessions
 from app.services.language import FR
 from app.services.users import me_out
 
-VERSION = 1  # bumped when the shape changes: the app keeps the last answer on the device under it
+VERSION = 2  # 2: `calendar` (le calendrier d'Akane). Bumped when the shape changes: the app keeps the last answer on the device under it
 
 
 def _profile(db: Session, user: User, lang: str) -> dict:
@@ -76,4 +76,6 @@ def home(db: Session, user: User, now: datetime, lang: str = FR, *, placement_la
         # Débutants: le chemin des kana, for a learner on it only (None for anyone who reads kana).
         "kana": kana_path.home_part(db, user, now),
         "next": suggestions.suggest(db, user, now, lang, dojo_audio=dojo_audio)["items"] if done else None,
+        # Le calendrier d'Akane: the sekki, kō and event of the Paris day (no query: the file is read once).
+        "calendar": calendrier.today(user, now, lang),
     }
