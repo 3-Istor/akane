@@ -15,7 +15,6 @@ import { ChoiceMark, ChoiceVerdict, choiceClass } from '../components/Choice.jsx
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
 import MondeLine, { lineText, segsWithName, withName } from '../components/monde/MondeLine.jsx'
-import { NeighboursSheet, TravellerSheet } from '../components/monde/Neighbours.jsx'
 import { Bag, BuildBody, EndBody, GiveBody, Lines, ListenBody, PickBody, ReadBody } from '../components/monde/Steps.jsx'
 import { useMondeT as useT } from '../monde/strings.js'
 import { sfx } from '../lib/sfx.js'
@@ -36,6 +35,9 @@ export function houseNpcs(npcs, quests = {}) {
   return (npcs ?? []).filter((n) => !n.during || quests[n.during]?.status !== 'done')
 }
 
+// The neighbours' sheets come with their own chunk, the first time one opens them.
+const NeighboursSheet = lazy(() => import('../components/monde/Neighbours.jsx').then((m) => ({ default: m.NeighboursSheet })))
+const TravellerSheet = lazy(() => import('../components/monde/Neighbours.jsx').then((m) => ({ default: m.TravellerSheet })))
 const HouseEditor = lazy(() => import('../components/monde/House.jsx'))
 const PieceSheet = lazy(() => import('../components/monde/House.jsx').then((m) => ({ default: m.PieceSheet })))
 
@@ -1047,6 +1049,7 @@ export default function Monde() {
 
       {neighboursOpen && (
         <div ref={sheetRef}>
+          <Suspense fallback={null}>
           <NeighboursSheet
             travellers={travellers}
             settings={state?.settings}
@@ -1056,13 +1059,17 @@ export default function Monde() {
             onVisit={visitHouse}
             onSetting={changeSetting}
             onClose={() => setNeighboursOpen(false)}
+            onReady={() => setLazyReady((n) => n + 1)}
           />
+          </Suspense>
         </div>
       )}
 
       {travellerOpen !== null && openTraveller && (
         <div ref={sheetRef}>
-          <TravellerSheet traveller={openTraveller} busy={busyN} onEmote={sendEmote} onJoin={joinTraveller} onVisit={visitHouse} onClose={() => setTravellerOpen(null)} />
+          <Suspense fallback={null}>
+            <TravellerSheet traveller={openTraveller} busy={busyN} onEmote={sendEmote} onJoin={joinTraveller} onVisit={visitHouse} onClose={() => setTravellerOpen(null)} onReady={() => setLazyReady((n) => n + 1)} />
+          </Suspense>
         </div>
       )}
 

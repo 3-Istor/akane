@@ -6,7 +6,54 @@ import Avatar from '../Avatar.jsx'
 import Icon from '../Icon.jsx'
 import { EMOTES, emoteUrl } from '../../monde/emotes.js'
 import { travellerName } from '../../monde/presence.js'
-import { useMondeT as useT } from '../../monde/strings.js'
+import { getLanguage } from '../../i18n/index.js'
+import { useMondeT } from '../../monde/strings.js'
+import './Neighbours.css'
+
+// The sheets' own words (their chunk), the rest from the world's strings.
+const OWN = {
+  fr: {
+    'neighbours': "Les voisins",
+    'emotesTitle': "Faire un signe",
+    'hereTitle': "Ici en ce moment",
+    'nobody': "Personne d'autre ici pour l'instant. Les voisins passent quand leur séance est faite.",
+    'join': "Rejoindre",
+    'visit': "Visiter sa maison",
+    'profile': "Sa fiche au village",
+    'discreet': "Voyager discrètement",
+    'discreetNote': "Les autres ne te voient pas ; toi, tu les vois.",
+    'discreetBadge': "Tu voyages discrètement : personne ne te voit.",
+    'housePublic': "Ouvrir ma maison aux visites",
+    'housePublicNote': "Les voisins voient comment tu l'as arrangée, jamais ton sac, tes quêtes ni tes mots.",
+    'talkAtPlace': "Ici, pas de messages : seulement des signes. Pour parler, il y a la place du village.",
+    'talkLink': "Aller à la place",
+  },
+  en: {
+    'neighbours': "Neighbours",
+    'emotesTitle': "Make a sign",
+    'hereTitle': "Here right now",
+    'nobody': "Nobody else here for now. Neighbours drop by once their session is done.",
+    'join': "Walk over",
+    'visit': "Visit their house",
+    'profile': "Their village card",
+    'discreet': "Travel discreetly",
+    'discreetNote': "Others don't see you; you still see them.",
+    'discreetBadge': "You are travelling discreetly: nobody sees you.",
+    'housePublic': "Open my house to visits",
+    'housePublicNote': "Neighbours see how you arranged it, never your bag, your quests or your words.",
+    'talkAtPlace': "No messages here, only signs. To talk, there is the village square.",
+    'talkLink': "Go to the square",
+  },
+}
+
+function useT() {
+  const t = useMondeT()
+  return (key, vars) => {
+    const k = key.startsWith('monde.') ? key.slice(6) : key
+    const own = OWN[getLanguage()]?.[k] ?? OWN.fr[k]
+    return own != null ? own : t(key, vars)
+  }
+}
 
 export function EmoteRow({ onEmote, busy = false, autoFocus = false }) {
   const t = useT()
@@ -41,8 +88,11 @@ function Toggle({ id, on, label, note, onChange, busy }) {
   )
 }
 
-export function NeighboursSheet({ travellers, settings, busy, onEmote, onJoin, onVisit, onSetting, onClose }) {
+export function NeighboursSheet({ travellers, settings, busy, onEmote, onJoin, onVisit, onSetting, onClose, onReady }) {
   const t = useT()
+  // Once mounted (its chunk came): the screen measures the sheet.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onReady?.(), [])
   return (
     <section className="monde-sheet monde-neighbours" aria-labelledby="monde-neighbours-title">
       <div className="monde-sheet__head">
@@ -92,8 +142,10 @@ export function NeighboursSheet({ travellers, settings, busy, onEmote, onJoin, o
   )
 }
 
-export function TravellerSheet({ traveller, busy, onEmote, onJoin, onVisit, onClose }) {
+export function TravellerSheet({ traveller, busy, onEmote, onJoin, onVisit, onClose, onReady }) {
   const t = useT()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onReady?.(), [])
   const name = travellerName(traveller, t('monde.traveller'))
   return (
     <section className="monde-sheet monde-traveller" aria-labelledby="monde-traveller-title">

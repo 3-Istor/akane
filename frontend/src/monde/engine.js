@@ -951,7 +951,7 @@ export async function createEngine(host, options) {
       }
       const sprite = new Sprite(tex)
       sprite.anchor.set(0.5, 1)
-      sprite.width = sprite.height = 30
+      sprite.width = sprite.height = 34
       sprite.alpha = 0
       fxLayer.addChild(sprite)
       bubbles.push({ owner, sprite, t: 0, base: sprite.scale.x })
@@ -1064,7 +1064,7 @@ export async function createEngine(host, options) {
         bubbles.splice(i, 1)
         continue
       }
-      b.sprite.position.set(at.x + 10, at.y - 46 + k.y)
+      b.sprite.position.set(at.x + 12, at.y - 50 + k.y)
       b.sprite.scale.set(b.base * k.scale)
       b.sprite.alpha = k.alpha
     }
@@ -1202,7 +1202,7 @@ export async function createEngine(host, options) {
 
   function goTo(target) {
     if (!inputOn) return false
-    if (target.kind === 'npc') {
+    if (target.kind === 'npc' || target.kind === 'traveller') {
       const found = approach(grid, tile, [[target.x, target.y]], { side: 3 })
       if (!found) return false
       return walk(found.path, { face: found.face, target })

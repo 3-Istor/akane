@@ -51,3 +51,13 @@ describe('lines in the world', () => {
     expect(out[0].g).toBe('fais')
   })
 })
+
+describe("the house's inhabitants' tiles (the server's monde.house_npcs)", () => {
+  it('frees the tile of one who came for a quest once it is done, never of one who lives there', async () => {
+    const { houseNpcs } = await import('./Monde.jsx')
+    const npcs = [{ npc: 'gensan', x: 6, y: 4, during: 'pilote-3-isu' }, { npc: 'neko', x: 2, y: 2 }]
+    expect(houseNpcs(npcs, { 'pilote-3-isu': { status: 'active' } }).map((n) => n.npc)).toEqual(['gensan', 'neko'])
+    expect(houseNpcs(npcs, { 'pilote-3-isu': { status: 'hidden' } }).map((n) => n.npc)).toEqual(['gensan', 'neko'])
+    expect(houseNpcs(npcs, { 'pilote-3-isu': { status: 'done' } }).map((n) => n.npc)).toEqual(['neko'])
+  })
+})

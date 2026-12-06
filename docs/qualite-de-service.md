@@ -77,7 +77,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 | Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
 |---|---|---|---|---|---|---|
-| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 20,5 Ko | 25 Ko |
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 25,0 Ko | 27 Ko |
 | Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
 | Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
 | Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
@@ -87,6 +87,10 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 | Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 16,9 et 4,7 Ko | 20 et 8 Ko |
 | Admin | 16,5 Ko | 20 Ko | | Survival, Vigil | 4,9 et 3,2 Ko | 8 et 7 Ko |
 | Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,9 Ko | 5 Ko |
+
+Monde : 22,5 Ko avant la PR 4 (les voisins), 25,0 Ko après (l'interrogation de la présence, la visite d'une maison,
+leurs mots) ; les feuilles des voisins et leurs styles vont dans leur propre morceau, chargé au premier usage. Budget
+relevé de 25 à 27 Ko pour cela.
 
 Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
 760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).

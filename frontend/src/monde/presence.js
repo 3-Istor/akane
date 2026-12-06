@@ -3,7 +3,8 @@
 // went home); the emotes not shown yet; and how fast a neighbour walks to catch up. Pure, tested in presence.test.js.
 // The engine draws them (setTravellers): hopping along the path A* finds between their two last tiles, fading in
 // on arrival and out after 90 s without news (the server stops giving them).
-import { SPEED } from './motion.js'
+// motion.js's SPEED (4 tiles a second), written here so this module does not pull motion.js into the screen's chunk.
+const SPEED = 4
 
 export const POLL_MS = 4000
 export const HEARTBEAT_MS = 30000 // "je suis là" while standing still, so others keep seeing you (seen within 90 s)

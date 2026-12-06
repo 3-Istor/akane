@@ -56,6 +56,8 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
   const [reply, setReply] = useState(null)
   const [moved, setMoved] = useState(null) // the last piece put, for a `place` step
   const firstRef = useRef(null)
+  const sheetRef = useRef(null)
+  const putRef = useRef(null)
 
   const others = useMemo(() => (sel ? layout.filter((p) => p.id !== sel.piece.id) : layout), [layout, sel])
   const verdict = useMemo(() => (sel ? check(zone, items, [...others, sel.piece]) : null), [sel, others, zone, items])
@@ -74,7 +76,9 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
   }, [engineRef, sel, verdict])
   useEffect(() => {
     const engine = engineRef.current
-    firstRef.current?.focus()
+    // The sheet opens at its top (Gen-san's line whole): focusing the drawer's first object must not scroll it.
+    firstRef.current?.focus({ preventScroll: true })
+    sheetRef.current?.scrollTo?.(0, 0)
     onReady?.()
     return () => {
       engine?.ghost(null)
@@ -210,9 +214,15 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
     }
   }
 
+  // A piece taken: "Poser ici" gets the focus without scrolling the line out of sight.
+  const selected = Boolean(sel)
+  useEffect(() => {
+    if (selected) putRef.current?.focus?.({ preventScroll: true })
+  }, [selected])
+
   const npcName = quest ? quest.npcName : ''
   return (
-    <section className="monde-sheet house" aria-labelledby="house-title">
+    <section ref={sheetRef} className="monde-sheet house" aria-labelledby="house-title">
       <div className="monde-sheet__head">
         <h2 id="house-title" className="monde-sheet__title">
           {quest ? <span lang="ja">{quest.npcJp}</span> : t('house.title')}
@@ -252,7 +262,7 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
             )}
           </div>
           <div className="house-tool__actions">
-            <Button variant="primary" onClick={commit} disabled={!verdict?.ok} autoFocus>
+            <Button ref={putRef} variant="primary" onClick={commit} disabled={!verdict?.ok}>
               {t('house.put')}
             </Button>
             <Button variant="paper" onClick={backToBag}>
@@ -330,9 +340,11 @@ export function PieceSheet({ piece, items, onClose, onMove, onReady }) {
         </div>
       </div>
       <div className="monde-sheet__actions">
-        <Button variant="paper" onClick={onMove}>
-          {t('house.move')}
-        </Button>
+        {onMove && (
+          <Button variant="paper" onClick={onMove}>
+            {t('house.move')}
+          </Button>
+        )}
         <Button variant="primary" onClick={onClose} autoFocus>
           {t('monde.done')}
         </Button>
