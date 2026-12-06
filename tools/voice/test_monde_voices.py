@@ -47,3 +47,23 @@ def test_the_index_lists_only_the_files_there_with_their_credits(tmp_path):
 def test_build_dry_run_needs_no_engine(capsys):
     assert mv.main(["build", "--quest", "prologue", "--dry-run"]) == 0
     assert "lines" in capsys.readouterr().out
+
+
+def test_listen_audio_has_the_opaque_key_the_app_sends(tmp_path):
+    from app.content import monde as content
+
+    assert mv.LISTEN_SALT == content.LISTEN_SALT
+    world = content.content()
+    jobs = {j["where"]: j for j in mv.listen_jobs()}
+    for q in world.quests.values():
+        for s in q.steps:
+            if s.type == "listen":
+                job = jobs[f"{q.id}/{s.id}"]
+                assert job["key"] == content.listen_key(q.id, s.id, s.word)
+                assert s.word not in job["key"]
+    words = tmp_path / "words"
+    words.mkdir()
+    for j in jobs.values():
+        (words / f"{j['word']}.m4a").write_bytes(b"m4a")
+    assert mv.copy_listen(tmp_path / "out", words) == len(jobs)
+    assert all((tmp_path / "out" / "ecoute" / f"{j['key']}.m4a").read_bytes() == b"m4a" for j in jobs.values())

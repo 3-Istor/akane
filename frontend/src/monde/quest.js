@@ -119,3 +119,16 @@ export function idleLine(npc, daypart, count) {
   if (!others.length) return greeting?.line ?? null
   return others[(count - (greeting ? 1 : 0) + others.length) % others.length].line
 }
+
+// The inhabitants standing in a zone now: one who comes only during a quest (Gen-san at your house) while it is
+// offered or begun, one who is away during a quest (Gen-san's own spot then) only while it is not begun.
+export function presentNpcs(npcs, quests = {}) {
+  return (npcs ?? []).filter((n) => {
+    if (n.during) {
+      const q = quests[n.during]
+      return q && (q.status === 'open' || q.status === 'active')
+    }
+    if (n.away_during) return quests[n.away_during]?.status !== 'active'
+    return true
+  })
+}

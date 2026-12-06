@@ -1,6 +1,6 @@
 """Le monde d'Akane: the shrine zone's ground and props, drawn in code at the line of kit.py.
 
-Run: cd tools/art/monde && python3 build.py
+Run: cd tools/art/monde && python3 build.py          (--no-raster: the SVGs and art.json only, no atlas)
 
 Writes, deterministically (git status stays clean when nothing changed):
 - frontend/public/monde/<zone>-sol-<season>.svg: the ground of each zone, one per season, from the zone's grid
@@ -9,6 +9,9 @@ Writes, deterministically (git status stays clean when nothing changed):
 - frontend/public/monde/<art>.svg and <art>-<season>.svg (for the seasonal ones): the props, drawn in art units
   (4 per world px) and written with their world size as width and height, so PixiJS rasterizes them at that size
   times its resolution.
+- frontend/public/monde/maison@2x.webp|json and maison@3x.webp|json (PR 3): the house's room, its window's views
+  and every object one puts in it (maison.py, objets.py), rasterized by Chrome and packed into WebP atlases with
+  PixiJS's sprite sheet JSON (atlas.py); the engine takes @2x on a phone with 4 GB or less, @3x otherwise.
 - backend/content/monde/art.json: each art's world size, ground anchor (the point that stands on the prop's
   position), seasons, wind sway (degrees), and light points (lit in the evening and at night). The backend checks
   the zones' `art` against it and sends it to the app with the zone.
@@ -738,8 +741,18 @@ def write(name, text):
         fh.write(text)
 
 
-def main(only=None):
+ATLAS_SCALES = (2, 3)
+# Objects drawn by objets.py as square icons, and their size in the room: w, h (world px), anchor, top, extra meta.
+ROOM_OBJECTS = {
+    "ringo-aka": (14, 14, (7, 13), 0, {}), "ringo-ao": (14, 14, (7, 13), 0, {}),
+    "kago-ringo": (30, 30, (15, 28), 5, {}), "noren": (60, 40, (30, 20), 0, {}),
+    "sakana": (22, 22, (11, 20), 0, {}), "yasai": (20, 20, (10, 19), 0, {}), "furoshiki": (24, 24, (12, 22), 0, {}),
+}
+
+
+def main(only=None, raster=True):
     import facades
+    import maison
     import objets
     import pnj
     import props
@@ -773,16 +786,41 @@ def main(only=None):
         write(f"{npc}-blink.svg", blink)
         meta[npc] = {"w": 40, "h": 48, "anchor": [20, 46], "seasonal": False, "sway": 0, "lights": lights,
                      "parts": {"blink": f"{npc}-blink"}}
-    for name, text in objets.drawings().items():
+    icons = objets.drawings()
+    for name, text in icons.items():
         if only and name[:-4] not in only:
             continue
         write(os.path.join("objets", name), text)
+    furniture = maison.drawings()
+    for name, (text, _) in furniture.items():
+        if not name.endswith("-cote") and not (only and name not in only):
+            write(os.path.join("objets", f"{name}.svg"), text)  # the icon in the bag
     for name in sorted(os.listdir(ZONES)):
         if name.endswith(".json"):
             with open(os.path.join(ZONES, name), encoding="utf-8") as fh:
                 zone = json.load(fh)
+            if zone.get("room"):
+                continue  # a room is drawn by maison.py, into its atlas
             for season in SEASONS:
                 write(f"{zone['id']}-sol-{season}.svg", ground(zone, season))
+    # The house: the room, the window's views and every object one can put in it, as WebP atlases (@2x for phones
+    # with 4 GB or less, @3x for the others), with their metadata in art.json under "obj:<name>" and "room:maison".
+    frames = {"room": (maison.room(), 10 * T, 8 * T)}
+    for season in SEASONS:
+        frames[f"fenetre-{season}"] = (maison.window_view(season), maison.WINDOW[2], maison.WINDOW[3])
+    for name, (text, m) in furniture.items():
+        frames[f"obj:{name}"] = (text, m["w"], m["h"])
+        meta[f"obj:{name}"] = m
+    for name, (w, h, anchor, top, extra) in ROOM_OBJECTS.items():
+        frames[f"obj:{name}"] = (icons[f"{name}.svg"], w, h)
+        meta[f"obj:{name}"] = {"w": w, "h": h, "anchor": list(anchor), "top": top, **extra}
+    meta["room:maison"] = {"w": 10 * T, "h": 8 * T, "window": list(maison.WINDOW), "atlas": "maison", "scales": list(ATLAS_SCALES)}
+    if raster:
+        import atlas
+
+        for scale in ATLAS_SCALES:
+            info = atlas.write_atlas(OUT, "maison", frames, scale)
+            print(f"maison@{scale}x: {info['page'][0]} x {info['page'][1]} px, {info['webp'] // 1024} KB")
     if True:  # with --only, the other arts keep their entries (read above)
         with open(META, "w", encoding="utf-8") as fh:
             fh.write("{\n" + ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in sorted(meta.items())) + "\n}\n")
@@ -792,4 +830,4 @@ def main(only=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    main(set(args[args.index("--only") + 1:]) if "--only" in args else None)
+    main(set(args[args.index("--only") + 1:]) if "--only" in args else None, raster="--no-raster" not in args)

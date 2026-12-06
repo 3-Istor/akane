@@ -1,0 +1,924 @@
+{
+  "id": "pilote-3-isu",
+  "kind": "main",
+  "starter": true,
+  "title_jp": "いす",
+  "title_fr": "La chaise de Gen-san",
+  "title_en": "Gen-san's chair",
+  "giver": "gensan",
+  "zone": "maison",
+  "requires": {
+    "quests_done": [
+      "pilote-2-ringo"
+    ]
+  },
+  "words": [
+    "ie",
+    "matsu",
+    "iku",
+    "kyou",
+    "tsukue",
+    "isu",
+    "dore",
+    "ii",
+    "akai",
+    "kuroi",
+    "chiisai",
+    "mae",
+    "oku-poser",
+    "shigoto",
+    "miru",
+    "mado",
+    "chouchin",
+    "hitotsu",
+    "akarui",
+    "ashita",
+    "isshoni",
+    "mata"
+  ],
+  "new_words": [],
+  "steps": [
+    {
+      "id": "appel",
+      "type": "talk",
+      "npc": "kon",
+      "lines": [
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "げんさん",
+              "g": "Gen-san",
+              "ge": "Gen-san"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いえ",
+              "g": "maison",
+              "ge": "house, home",
+              "s": "ie"
+            },
+            {
+              "t": "で",
+              "g": "à (là où l'on est)",
+              "ge": "at (where one is)"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "まってる",
+              "g": "attend (de まつ, attendre)",
+              "ge": "is waiting (from まつ, to wait)",
+              "s": "matsu"
+            },
+            {
+              "t": "よ",
+              "g": "(je te le dis)",
+              "ge": "(I'm telling you)"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "Gen-san t'attend à la maison !",
+          "en": "Gen-san is waiting for you at home!"
+        },
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "いっしょに",
+              "g": "ensemble",
+              "ge": "together",
+              "s": "isshoni"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いこう",
+              "g": "allons-y (de いく)",
+              "ge": "let's go (from いく)",
+              "s": "iku"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "On y va ensemble !",
+          "en": "Let's go together!"
+        }
+      ]
+    },
+    {
+      "id": "rentrer",
+      "type": "go",
+      "zone": "maison",
+      "prompt": [
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "いえ",
+              "g": "maison",
+              "ge": "house, home",
+              "s": "ie"
+            },
+            {
+              "t": "へ",
+              "g": "vers (lire « e »)",
+              "ge": "toward (read \"e\")"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "À la maison !",
+          "en": "Home!"
+        }
+      ]
+    },
+    {
+      "id": "cadeau",
+      "type": "talk",
+      "npc": "gensan",
+      "gives": [
+        {
+          "item": "tsukue",
+          "at": [
+            2,
+            2,
+            0
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "うむ",
+              "g": "hm (oui)",
+              "ge": "hm (yes)"
+            },
+            {
+              "t": "。"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "きょう",
+              "g": "aujourd'hui",
+              "ge": "today",
+              "s": "kyou"
+            },
+            {
+              "t": "から",
+              "g": "à partir de",
+              "ge": "from"
+            },
+            {
+              "t": "、"
+            },
+            {
+              "t": "ここ",
+              "g": "ici",
+              "ge": "here"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "きみ",
+              "g": "toi (familier)",
+              "ge": "you (casual)"
+            },
+            {
+              "t": "の",
+              "g": "de (possession)",
+              "ge": "'s, of"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いえ",
+              "g": "maison",
+              "ge": "house, home",
+              "s": "ie"
+            },
+            {
+              "t": "だ",
+              "g": "c'est (simple)",
+              "ge": "it is (plain)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "Hm. À partir d'aujourd'hui, ici, c'est ta maison.",
+          "en": "Hm. From today, this is your home."
+        },
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "つくえ",
+              "g": "bureau",
+              "ge": "desk",
+              "s": "tsukue"
+            },
+            {
+              "t": "を",
+              "g": "particule de l'objet",
+              "ge": "object particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "もって きた",
+              "g": "j'ai apporté (de もつ + くる)",
+              "ge": "I brought (from もつ + くる)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "Je t'ai apporté un bureau.",
+          "en": "I brought you a desk."
+        }
+      ]
+    },
+    {
+      "id": "choisir",
+      "type": "choose",
+      "npc": "gensan",
+      "taste": true,
+      "prompt": [
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "いす",
+              "g": "chaise",
+              "ge": "chair",
+              "s": "isu"
+            },
+            {
+              "t": "、"
+            },
+            {
+              "t": "どれ",
+              "g": "laquelle",
+              "ge": "which one",
+              "s": "dore"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いい",
+              "g": "bien, qui plaît",
+              "ge": "good, liked",
+              "s": "ii"
+            },
+            {
+              "t": "？"
+            }
+          ],
+          "fr": "Une chaise : laquelle te plaît ?",
+          "en": "A chair: which one would you like?"
+        }
+      ],
+      "options": [
+        {
+          "id": "aka",
+          "seg": [
+            {
+              "t": "あかい",
+              "g": "rouge",
+              "ge": "red",
+              "s": "akai"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いす",
+              "g": "chaise",
+              "ge": "chair",
+              "s": "isu"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いい",
+              "g": "bien, bon",
+              "ge": "good",
+              "s": "ii"
+            },
+            {
+              "t": "です",
+              "g": "c'est (poli)",
+              "ge": "it is (polite)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "La chaise rouge, s'il vous plaît.",
+          "en": "The red chair, please.",
+          "ok": true,
+          "gives": [
+            {
+              "item": "isu-aka"
+            }
+          ],
+          "reply": [
+            {
+              "who": "gensan",
+              "seg": [
+                {
+                  "t": "よし",
+                  "g": "bon (c'est décidé)",
+                  "ge": "right (settled)"
+                },
+                {
+                  "t": "。"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "あかい",
+                  "g": "rouge",
+                  "ge": "red",
+                  "s": "akai"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "いす",
+                  "g": "chaise",
+                  "ge": "chair",
+                  "s": "isu"
+                },
+                {
+                  "t": "だ",
+                  "g": "c'est (simple)",
+                  "ge": "it is (plain)"
+                },
+                {
+                  "t": "。"
+                }
+              ],
+              "fr": "Bon. La rouge.",
+              "en": "Right. The red one."
+            }
+          ]
+        },
+        {
+          "id": "kuro",
+          "seg": [
+            {
+              "t": "くろい",
+              "g": "noir",
+              "ge": "black",
+              "s": "kuroi"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いす",
+              "g": "chaise",
+              "ge": "chair",
+              "s": "isu"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いい",
+              "g": "bien, bon",
+              "ge": "good",
+              "s": "ii"
+            },
+            {
+              "t": "です",
+              "g": "c'est (poli)",
+              "ge": "it is (polite)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "La chaise noire, s'il vous plaît.",
+          "en": "The black chair, please.",
+          "ok": true,
+          "gives": [
+            {
+              "item": "isu-kuro"
+            }
+          ],
+          "reply": [
+            {
+              "who": "gensan",
+              "seg": [
+                {
+                  "t": "よし",
+                  "g": "bon (c'est décidé)",
+                  "ge": "right (settled)"
+                },
+                {
+                  "t": "。"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "くろい",
+                  "g": "noir",
+                  "ge": "black",
+                  "s": "kuroi"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "いす",
+                  "g": "chaise",
+                  "ge": "chair",
+                  "s": "isu"
+                },
+                {
+                  "t": "だ",
+                  "g": "c'est (simple)",
+                  "ge": "it is (plain)"
+                },
+                {
+                  "t": "。"
+                }
+              ],
+              "fr": "Bon. La noire.",
+              "en": "Right. The black one."
+            }
+          ]
+        },
+        {
+          "id": "chiisai",
+          "seg": [
+            {
+              "t": "ちいさい",
+              "g": "petit",
+              "ge": "small",
+              "s": "chiisai"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いす",
+              "g": "chaise",
+              "ge": "chair",
+              "s": "isu"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "いい",
+              "g": "bien, bon",
+              "ge": "good",
+              "s": "ii"
+            },
+            {
+              "t": "です",
+              "g": "c'est (poli)",
+              "ge": "it is (polite)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "La petite chaise, s'il vous plaît.",
+          "en": "The small chair, please.",
+          "ok": true,
+          "gives": [
+            {
+              "item": "isu-chiisai"
+            }
+          ],
+          "reply": [
+            {
+              "who": "gensan",
+              "seg": [
+                {
+                  "t": "うむ",
+                  "g": "hm (oui, d'accord)",
+                  "ge": "hm (yes, all right)"
+                },
+                {
+                  "t": "。"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "ちいさい",
+                  "g": "petit",
+                  "ge": "small",
+                  "s": "chiisai"
+                },
+                {
+                  "t": " "
+                },
+                {
+                  "t": "いす",
+                  "g": "chaise",
+                  "ge": "chair",
+                  "s": "isu"
+                },
+                {
+                  "t": "だ",
+                  "g": "c'est (simple)",
+                  "ge": "it is (plain)"
+                },
+                {
+                  "t": "。"
+                }
+              ],
+              "fr": "Hm. La petite.",
+              "en": "Hm. The small one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poser",
+      "type": "place",
+      "npc": "gensan",
+      "objs": [
+        "isu-aka",
+        "isu-kuro",
+        "isu-chiisai"
+      ],
+      "ref": "tsukue",
+      "rel": "mae",
+      "prompt": [
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "よし",
+              "g": "bon (c'est décidé)",
+              "ge": "right (settled)"
+            },
+            {
+              "t": "。"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "つくえ",
+              "g": "bureau",
+              "ge": "desk",
+              "s": "tsukue"
+            },
+            {
+              "t": "の",
+              "g": "de",
+              "ge": "of"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "まえ",
+              "g": "devant",
+              "ge": "in front",
+              "s": "mae"
+            },
+            {
+              "t": "に",
+              "g": "à (le lieu où l'on pose)",
+              "ge": "at (where it goes)"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "おいて",
+              "g": "pose-la (de おく, poser)",
+              "ge": "put it (from おく, to put)",
+              "s": "oku-poser"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "Bon. Pose-la devant le bureau.",
+          "en": "Right. Put it in front of the desk."
+        }
+      ],
+      "wrong": [
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "ふむ",
+              "g": "hmm (il réfléchit)",
+              "ge": "hmm (thinking)"
+            },
+            {
+              "t": "…"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "つくえ",
+              "g": "bureau",
+              "ge": "desk",
+              "s": "tsukue"
+            },
+            {
+              "t": "の",
+              "g": "de",
+              "ge": "of"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "まえ",
+              "g": "devant",
+              "ge": "in front",
+              "s": "mae"
+            },
+            {
+              "t": "だ",
+              "g": "c'est (simple)",
+              "ge": "it is (plain)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "Hmm... Devant le bureau.",
+          "en": "Hmm... In front of the desk."
+        }
+      ],
+      "after": [
+        {
+          "who": "gensan",
+          "seg": [
+            {
+              "t": "いい",
+              "g": "bon",
+              "ge": "good",
+              "s": "ii"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "しごと",
+              "g": "travail",
+              "ge": "work",
+              "s": "shigoto"
+            },
+            {
+              "t": "だ",
+              "g": "c'est (simple)",
+              "ge": "it is (plain)"
+            },
+            {
+              "t": "。"
+            }
+          ],
+          "fr": "Du bon travail.",
+          "en": "Good work."
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "type": "talk",
+      "npc": "kon",
+      "lines": [
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "みて",
+              "g": "regarde (de みる)",
+              "ge": "look (from みる)",
+              "s": "miru"
+            },
+            {
+              "t": "！"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "まど",
+              "g": "fenêtre",
+              "ge": "window",
+              "s": "mado"
+            },
+            {
+              "t": "の",
+              "g": "de",
+              "ge": "of"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "そと",
+              "g": "dehors",
+              "ge": "outside"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "Regarde ! Par la fenêtre !",
+          "en": "Look! Out of the window!"
+        },
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "ちょうちん",
+              "g": "lanterne en papier",
+              "ge": "paper lantern",
+              "s": "chouchin"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "ひとつ",
+              "g": "une (chose)",
+              "ge": "one (thing)",
+              "s": "hitotsu"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "ついた",
+              "g": "s'est allumée (de つく)",
+              "ge": "lit up (from つく)"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "Une lanterne s'est allumée !",
+          "en": "A lantern lit up!"
+        },
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "きみ",
+              "g": "toi (familier)",
+              "ge": "you (casual)"
+            },
+            {
+              "t": "の",
+              "g": "de",
+              "ge": "'s"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "ことば",
+              "g": "mots",
+              "ge": "words"
+            },
+            {
+              "t": "で",
+              "g": "par, avec",
+              "ge": "with, by"
+            },
+            {
+              "t": "、"
+            },
+            {
+              "t": "むら",
+              "g": "village",
+              "ge": "village"
+            },
+            {
+              "t": "が",
+              "g": "particule du sujet",
+              "ge": "subject particle"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "あかるく",
+              "g": "clair (de あかるい)",
+              "ge": "bright (from あかるい)",
+              "s": "akarui"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "なる",
+              "g": "devient",
+              "ge": "becomes"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "Avec tes mots, le village s'éclaire !",
+          "en": "With your words, the village grows brighter!"
+        },
+        {
+          "who": "kon",
+          "seg": [
+            {
+              "t": "また",
+              "g": "encore, de nouveau",
+              "ge": "again",
+              "s": "mata"
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "あした",
+              "g": "demain",
+              "ge": "tomorrow",
+              "s": "ashita"
+            },
+            {
+              "t": "！"
+            }
+          ],
+          "fr": "À demain !",
+          "en": "See you tomorrow!"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "flag": "gensan-meubles"
+    }
+  ]
+}

@@ -509,7 +509,7 @@ def test_the_repository_world_is_valid_with_every_word_checked():
     zone = world.zones["sanctuaire"]
     assert (zone.width, zone.height) == (16, 30)
     assert zone.walkable(7, 28) and not zone.walkable(8, 7)
-    assert {"prologue", "pilote-1-aisatsu", "pilote-2-ringo", "kon-oyatsu"} == set(world.quests)
+    assert {"prologue", "pilote-1-aisatsu", "pilote-2-ringo", "pilote-3-isu", "kon-oyatsu"} == set(world.quests)
     assert {s.type for q in world.quests.values() for s in q.steps} == set(content.STEP_TYPES)
     assert content.warnings(world, known) == []
 
@@ -637,6 +637,8 @@ def test_every_art_has_its_drawings():
         pytest.skip("frontend not here (backend image)")
     world = content.load()
     for art, meta in world.art.items():
+        if ":" in art:  # obj:<name> and room:<zone>: frames of an atlas (test_house.py checks them)
+            continue
         names = [f"{art}-{s}.svg" for s in content.SEASONS] if meta["seasonal"] else [f"{art}.svg"]
         names += [f"{p}.svg" for p in (meta.get("parts") or {}).values() if isinstance(p, str)]
         for name in names:
@@ -644,8 +646,11 @@ def test_every_art_has_its_drawings():
     assert (public / "objets" / "furoshiki.svg").exists()
     for obj in world.items.values():
         assert obj.art is None or (public / "objets" / f"{obj.art}.svg").exists(), obj.id
-    for zone in world.zones:
-        assert all((public / f"{zone}-sol-{s}.svg").exists() for s in content.SEASONS)
+    for zone in world.zones.values():
+        if zone.atlas:
+            assert all((public / f"{zone.atlas}@{n}x.{ext}").exists() for n in (2, 3) for ext in ("webp", "json"))
+        else:
+            assert all((public / f"{zone.id}-sol-{s}.svg").exists() for s in content.SEASONS)
 
 
 def test_a_model_quest_is_never_loaded(world_copy):

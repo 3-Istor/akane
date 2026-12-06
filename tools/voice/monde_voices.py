@@ -7,6 +7,7 @@ Dev tool, standard library only, run on the workstation with a local VOICEVOX en
     python3 tools/voice/monde_voices.py lines [--quest ID] [--npc ID]     # what would be said, with each file key
     python3 tools/voice/monde_voices.py build [--quest ID] [--npc ID] [--engine URL] [--dry-run]
     python3 tools/voice/monde_voices.py index                             # rewrite index.json from the files
+    python3 tools/voice/monde_voices.py listen                            # copy the `listen` steps' words, no engine
 
 Output (frontend/public/audio/monde/):
     <npc>/<key>.m4a   one file per line; key = hash of the voice settings and the text (`audio_key`, the same in
@@ -14,6 +15,9 @@ Output (frontend/public/audio/monde/):
                       until `index` is rerun (it lists only the keys the content still has)
     index.json        {version, lines: ["<npc>/<key>", ...], credits: ["ずんだもん", ...]}: the app shows a ▶ only
                       for the lines listed, and the credits in "Aller à…" (they must stay visible)
+    ecoute/<key>.m4a  a `listen` step's word: a copy of audio/words/<slug>.m4a under an opaque name (key = salted hash
+                      of the quest, the step and the word, `listen_key` in app/content/monde.py), so the app never
+                      asks for a file named after the answer; listed in index.json as "ecoute/<key>"
 A line naming the player ({name}) is never voiced: no voice can know a name in advance. After a build, rerun
 tools/voice/make_index.py so audio/versions.json knows the new files.
 """
@@ -36,6 +40,8 @@ CONTENT = ROOT / "backend" / "content" / "monde"
 OUT = ROOT / "frontend" / "public" / "audio" / "monde"
 INDEX_VERSION = 1
 NAME = "{name}"
+WORDS = ROOT / "frontend" / "public" / "audio" / "words"
+LISTEN_SALT = "akane-ecoute-2026"  # the same as app/content/monde.py (test_monde_voices.py checks it)
 
 
 def spoken(line: dict) -> str:
@@ -51,6 +57,41 @@ def audio_key(voice: dict | None, text: str) -> str:
     v = {"speaker": "metan", "style": "ノーマル", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, **(voice or {})}
     raw = f"{v['speaker']}|{v['style']}|{v['speed']:.2f}|{v['pitch']:.2f}|{v['intonation']:.2f}|{text}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def listen_key(quest: str, step: str, word: str) -> str:
+    """The same as app/content/monde.py `listen_key`."""
+    return hashlib.sha1(f"{LISTEN_SALT}|{quest}|{step}|{word}".encode("utf-8")).hexdigest()[:16]
+
+
+def listen_jobs(content: Path = CONTENT) -> list[dict]:
+    """[{key, word, where}] for every `listen` step."""
+    out = []
+    for path in sorted((content / "quetes").glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        q = _read(path)
+        for step in q["steps"]:
+            if step.get("type") == "listen":
+                out.append({"key": listen_key(q["id"], step["id"], step["word"]), "word": step["word"],
+                            "where": f"{q['id']}/{step['id']}"})
+    return out
+
+
+def copy_listen(out: Path = OUT, words: Path = WORDS, content: Path = CONTENT) -> int:
+    """Copies each `listen` word's audio under its opaque name (when the word has audio); returns how many."""
+    n = 0
+    for j in listen_jobs(content):
+        src = words / f"{j['word']}.m4a"
+        dst = out / "ecoute" / f"{j['key']}.m4a"
+        if not src.is_file():
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        data = src.read_bytes()
+        if not dst.is_file() or dst.read_bytes() != data:
+            dst.write_bytes(data)
+        n += 1
+    return n
 
 
 def _read(path: Path):
@@ -106,6 +147,7 @@ def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None =
 def index_of(out: Path, jobs: list[dict]) -> dict:
     """What the app loads: the lines whose file is there (and still in the content), and the voices' credits."""
     lines = sorted(f"{j['npc']}/{j['key']}" for j in jobs if (out / j["npc"] / f"{j['key']}.m4a").is_file())
+    lines += sorted(f"ecoute/{j['key']}" for j in listen_jobs() if (out / "ecoute" / f"{j['key']}.m4a").is_file())
     voiced = {j["npc"] for j in jobs if f"{j['npc']}/{j['key']}" in lines}
     credits = sorted({BY_ID[j["voice"]["speaker"]]["credit"].removeprefix("VOICEVOX:")
                       for j in jobs if j["npc"] in voiced and j.get("voice")})
@@ -165,9 +207,17 @@ def cmd_build(args) -> int:
             print(f"  failed {j['npc']}/{j['key']}: {e}")
         if n % 10 == 0:
             print(f"[{n}/{len(todo)}] failed={failed}")
+    copy_listen()
     index = write_index(OUT, collect())
     print(f"index.json: {len(index['lines'])} lines, credits {', '.join(index['credits'])}")
     return 1 if failed else 0
+
+
+def cmd_listen(args) -> int:
+    print(f"{copy_listen()} listen words copied")
+    index = write_index(OUT, collect())
+    print(f"index.json: {len(index['lines'])} lines")
+    return 0
 
 
 def cmd_index(args) -> int:
@@ -187,12 +237,13 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--engine", default=av.DEFAULT_ENGINE)
             sp.add_argument("--dry-run", action="store_true")
     sub.add_parser("index")
+    sub.add_parser("listen")
     return p
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    return {"lines": cmd_lines, "build": cmd_build, "index": cmd_index}[args.cmd](args)
+    return {"lines": cmd_lines, "build": cmd_build, "index": cmd_index, "listen": cmd_listen}[args.cmd](args)
 
 
 if __name__ == "__main__":

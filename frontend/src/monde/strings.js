@@ -40,6 +40,8 @@ export const MONDE_STRINGS = {
     "monde.goButton": "Y aller",
     "monde.soon": "Kon : « Dans quelques jours, quand tu connaîtras {word}, on aura quelque chose à faire ici. »",
     "monde.credits": "Voix : VOICEVOX:{voices}",
+    "monde.arrange": "Ranger",
+    "monde.sealGift": "Ton sceau {kanji} t'offre : {name}. Il t'attend dans ton sac, pour ta maison.",
   },
   en: {
     "monde.again": "Not quite: try another answer.",
@@ -78,6 +80,8 @@ export const MONDE_STRINGS = {
     "monde.goButton": "Go",
     "monde.soon": "Kon: \"In a few days, when you know {word}, there'll be something to do here.\"",
     "monde.credits": "Voices: VOICEVOX:{voices}",
+    "monde.arrange": "Arrange",
+    "monde.sealGift": "Your seal {kanji} gives you: {name}. It waits in your bag, for your house.",
   },
 }
 

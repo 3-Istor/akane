@@ -1,0 +1,714 @@
+{
+ "frames": {
+  "fenetre-automne": {
+   "frame": {
+    "h": 92,
+    "w": 112,
+    "x": 142,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 92,
+    "w": 112
+   },
+   "spriteSourceSize": {
+    "h": 92,
+    "w": 112,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "fenetre-ete": {
+   "frame": {
+    "h": 92,
+    "w": 112,
+    "x": 258,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 92,
+    "w": 112
+   },
+   "spriteSourceSize": {
+    "h": 92,
+    "w": 112,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "fenetre-hiver": {
+   "frame": {
+    "h": 92,
+    "w": 112,
+    "x": 374,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 92,
+    "w": 112
+   },
+   "spriteSourceSize": {
+    "h": 92,
+    "w": 112,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "fenetre-printemps": {
+   "frame": {
+    "h": 92,
+    "w": 112,
+    "x": 490,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 92,
+    "w": 112
+   },
+   "spriteSourceSize": {
+    "h": 92,
+    "w": 112,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:chouchin": {
+   "frame": {
+    "h": 68,
+    "w": 48,
+    "x": 126,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 68,
+    "w": 48
+   },
+   "spriteSourceSize": {
+    "h": 68,
+    "w": 48,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:denki": {
+   "frame": {
+    "h": 88,
+    "w": 44,
+    "x": 606,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 88,
+    "w": 44
+   },
+   "spriteSourceSize": {
+    "h": 88,
+    "w": 44,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:furoshiki": {
+   "frame": {
+    "h": 48,
+    "w": 48,
+    "x": 682,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 48
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 48,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:hako": {
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 734,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:hana": {
+   "frame": {
+    "h": 48,
+    "w": 48,
+    "x": 794,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 48
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 48,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-aka": {
+   "frame": {
+    "h": 88,
+    "w": 60,
+    "x": 654,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 88,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 88,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-aka-cote": {
+   "frame": {
+    "h": 88,
+    "w": 60,
+    "x": 718,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 88,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 88,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-chiisai": {
+   "frame": {
+    "h": 68,
+    "w": 60,
+    "x": 178,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 68,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 68,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-chiisai-cote": {
+   "frame": {
+    "h": 68,
+    "w": 60,
+    "x": 242,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 68,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 68,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-kuro": {
+   "frame": {
+    "h": 88,
+    "w": 60,
+    "x": 782,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 88,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 88,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:isu-kuro-cote": {
+   "frame": {
+    "h": 88,
+    "w": 60,
+    "x": 846,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 88,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 88,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:jisho": {
+   "frame": {
+    "h": 44,
+    "w": 44,
+    "x": 846,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 44
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 44,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:kaban": {
+   "frame": {
+    "h": 44,
+    "w": 52,
+    "x": 894,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 52
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 52,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:kagami": {
+   "frame": {
+    "h": 52,
+    "w": 52,
+    "x": 570,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 52,
+    "w": 52
+   },
+   "spriteSourceSize": {
+    "h": 52,
+    "w": 52,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:kago-ringo": {
+   "frame": {
+    "h": 60,
+    "w": 60,
+    "x": 446,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:kasa": {
+   "frame": {
+    "h": 80,
+    "w": 32,
+    "x": 910,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 80,
+    "w": 32
+   },
+   "spriteSourceSize": {
+    "h": 80,
+    "w": 32,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:nabe": {
+   "frame": {
+    "h": 52,
+    "w": 52,
+    "x": 626,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 52,
+    "w": 52
+   },
+   "spriteSourceSize": {
+    "h": 52,
+    "w": 52,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:noren": {
+   "frame": {
+    "h": 80,
+    "w": 120,
+    "x": 2,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 80,
+    "w": 120
+   },
+   "spriteSourceSize": {
+    "h": 80,
+    "w": 120,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:omamori": {
+   "frame": {
+    "h": 44,
+    "w": 32,
+    "x": 950,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 32
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 32,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:ringo-aka": {
+   "frame": {
+    "h": 28,
+    "w": 28,
+    "x": 136,
+    "y": 710
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:ringo-ao": {
+   "frame": {
+    "h": 28,
+    "w": 28,
+    "x": 168,
+    "y": 710
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:sakana": {
+   "frame": {
+    "h": 44,
+    "w": 44,
+    "x": 2,
+    "y": 710
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 44
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 44,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:tana": {
+   "frame": {
+    "h": 140,
+    "w": 136,
+    "x": 730,
+    "y": 2
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 140,
+    "w": 136
+   },
+   "spriteSourceSize": {
+    "h": 140,
+    "w": 136,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:teeburu": {
+   "frame": {
+    "h": 68,
+    "w": 136,
+    "x": 306,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 68,
+    "w": 136
+   },
+   "spriteSourceSize": {
+    "h": 68,
+    "w": 136,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:teeburu-cote": {
+   "frame": {
+    "h": 112,
+    "w": 80,
+    "x": 870,
+    "y": 2
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 112,
+    "w": 80
+   },
+   "spriteSourceSize": {
+    "h": 112,
+    "w": 80,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:tsukue": {
+   "frame": {
+    "h": 104,
+    "w": 136,
+    "x": 2,
+    "y": 518
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 136
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 136,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:tsukue-cote": {
+   "frame": {
+    "h": 144,
+    "w": 80,
+    "x": 646,
+    "y": 2
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 144,
+    "w": 80
+   },
+   "spriteSourceSize": {
+    "h": 144,
+    "w": 80,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:ukiyoe": {
+   "frame": {
+    "h": 56,
+    "w": 56,
+    "x": 510,
+    "y": 626
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 56,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 56,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:yasai": {
+   "frame": {
+    "h": 40,
+    "w": 40,
+    "x": 50,
+    "y": 710
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 40,
+    "w": 40
+   },
+   "spriteSourceSize": {
+    "h": 40,
+    "w": 40,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "obj:yunomi": {
+   "frame": {
+    "h": 38,
+    "w": 38,
+    "x": 94,
+    "y": 710
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 38
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 38,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  "room": {
+   "frame": {
+    "h": 512,
+    "w": 640,
+    "x": 2,
+    "y": 2
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 512,
+    "w": 640
+   },
+   "spriteSourceSize": {
+    "h": 512,
+    "w": 640,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ },
+ "meta": {
+  "app": "tools/art/monde/build.py",
+  "format": "RGBA8888",
+  "image": "maison@2x.webp",
+  "scale": "2",
+  "size": {
+   "h": 756,
+   "w": 1024
+  }
+ }
+}

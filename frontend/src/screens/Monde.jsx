@@ -2,8 +2,9 @@
 // is done. The canvas (monde/engine.js, PixiJS in its own chunk) draws and walks; everything one reads or answers is
 // here, in the DOM over it: the inhabitants' lines with furigana and glosses, the steps of their quests (choose,
 // read a sign, pick from a stall, give from the bag, listen to Suzu, build a sentence, go somewhere), all judged by
-// the server, the bag, "Aller à…", the lock and the switch. Design: docs/superpowers/specs/2026-12-05-monde.md.
-import { useCallback, useEffect, useRef, useState } from 'react'
+// the server, the bag, "Aller à…", the lock and the switch; in your house (PR 3) the decoration editor and the card
+// of each object, loaded only there (components/monde/House.jsx). Design: docs/superpowers/specs/2026-12-05-monde.md.
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError } from '../api.js'
 import Art from '../components/Art.jsx'
 import Button from '../components/Button.jsx'
@@ -15,15 +16,18 @@ import { Bag, BuildBody, EndBody, GiveBody, Lines, ListenBody, PickBody, ReadBod
 import { useMondeT as useT } from '../monde/strings.js'
 import { sfx } from '../lib/sfx.js'
 import { daypart as daypartOf, season as seasonOf } from '../lib/universe.js'
-import { debugItem, getMonde, getMondeContent, loadVoiceIndex, postStep, postWords, putPosition } from '../monde/api.js'
+import { debugItem, getMonde, getMondeContent, loadVoiceIndex, postStep, postWords, putHouse, putPosition } from '../monde/api.js'
 import { keyStep } from '../monde/map.js'
-import { arrived, goTarget, idleLine, marks, opensAtOnce, soonFor, stepForTarget } from '../monde/quest.js'
+import { arrived, goTarget, idleLine, marks, opensAtOnce, presentNpcs, soonFor, stepForTarget } from '../monde/quest.js'
 import { go } from '../router.js'
 import './Monde.css'
 
 export { idleLine }
 
 const SAVE_EVERY_MS = 2000
+const HouseEditor = lazy(() => import('../components/monde/House.jsx'))
+const PieceSheet = lazy(() => import('../components/monde/House.jsx').then((m) => ({ default: m.PieceSheet })))
+
 
 const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 const hashParam = (name) => new RegExp(`[?&]${name}=([^&]*)`).exec(globalThis.location?.hash ?? '')?.[1] ?? null
@@ -140,6 +144,12 @@ export default function Monde() {
   const [opening, setOpening] = useState(true)
   const [voices, setVoices] = useState(null)
   const [busyWords, setBusyWords] = useState(false)
+  const [editor, setEditor] = useState(null) // the house's editor: {} or {quest, step} for a `place` step
+  const [pieceOpen, setPieceOpen] = useState(null) // an object of the house one touched
+  const [giftNote, setGiftNote] = useState(null)
+  const [lazyReady, setLazyReady] = useState(0) // the house's sheets mounted (their chunk came)
+  const editRef = useRef(null)
+  const stateRef = useRef(null)
   const hostRef = useRef(null)
   const hintRef = useRef(null)
   const mainRef = useRef(null)
@@ -162,6 +172,7 @@ export default function Monde() {
           return null
         }
         setState(data)
+        if (data.gifts?.length) setGiftNote(data.gifts)
         return getMondeContent().then((c) => {
           if (ignore) return
           setContent(c)
@@ -184,7 +195,13 @@ export default function Monde() {
   }, [])
 
   const zoneId = state?.zone
-  const zone = content && zoneId ? content.zones[zoneId] : null
+  stateRef.current = state
+  // The zone as the engine draws it: who stands there is read when one enters it (a quest ending does not make an
+  // inhabitant vanish under one's eyes; the next visit shows the change).
+  const zone = useMemo(() => {
+    const raw = content && zoneId ? content.zones[zoneId] : null
+    return raw ? { ...raw, npcs: presentNpcs(raw.npcs, stateRef.current?.quests) } : null
+  }, [content, zoneId])
   const playerName = state?.player?.name ?? ''
   const items = content?.items ?? {}
   const go_ = state && content ? goTarget(state, content) : null
@@ -227,6 +244,10 @@ export default function Monde() {
       else if (step.type === 'give') setDialog(judged('give', quest, step, { counts: {} }))
       else if (step.type === 'listen') setDialog(judged('listen', quest, step))
       else if (step.type === 'build') setDialog(judged('build', quest, step, { chosen: [] }))
+      else if (step.type === 'place') {
+        setDialog(null)
+        setEditor({ quest, step })
+      }
     },
     [content],
   )
@@ -238,6 +259,7 @@ export default function Monde() {
       quests: { ...s.quests, [questId]: { ...s.quests[questId], step: res.next, done: res.done, status: res.done ? 'done' : 'active' } },
       inventory: res.inventory ?? s.inventory,
       flags: res.flags ?? s.flags,
+      house: res.house ?? s.house,
     }))
     if (res.done) refresh() // the next quests may open now
   }
@@ -324,6 +346,10 @@ export default function Monde() {
         if (line) setDialog({ kind: 'idle', npc: target.npc, line, soon: soon && count > 0 ? content.vocab?.[soon.word]?.jp ?? null : null })
         return
       }
+      if (target.kind === 'prop' && target.door) {
+        engineRef.current?.goTo({ kind: 'tile', x: target.door[0], y: target.door[1] }) // in through its door
+        return
+      }
       if (target.kind === 'prop') {
         setDialog({ kind: 'place', name_jp: target.name_jp, name_fr: target.name_fr })
         return
@@ -335,11 +361,19 @@ export default function Monde() {
 
   // A `go` step: posted on arrival (in its zone, near its place), then what is said there.
   const checkGo = useCallback(
-    async (zoneNow, tile) => {
+    async (zoneNow, tile, facing = 's') => {
       const target = goTarget(state, content)
-      if (!target || posting.current || !arrived(target, zoneNow, tile)) return
+      if (!target || posting.current || !arrived(target, zoneNow, tile)) return false
       posting.current = true
       try {
+        // The server judges where one last stood: the arrival is saved first (once more after a second if a move
+        // was saved just before, the one-a-second rule).
+        clearTimeout(saver.current.timer)
+        saver.current.pending = null
+        saver.current.last = Date.now()
+        await putPosition(zoneNow, tile[0], tile[1], facing).catch((error) =>
+          error instanceof ApiError && error.status === 429 ? new Promise((done) => setTimeout(done, 1100)).then(() => putPosition(zoneNow, tile[0], tile[1], facing)) : null,
+        )
         const res = await postStep(target.quest.id, target.step.id)
         if (!res.ok) return
         sfx('ok')
@@ -351,6 +385,7 @@ export default function Monde() {
       } finally {
         posting.current = false
       }
+      return true
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [state, content, zone],
@@ -421,10 +456,17 @@ export default function Monde() {
             onArrive: (target) => talkRef.current(target),
             onMoveStart: () => setHint(false),
             onMoveEnd: (p) => {
-              saveRef.current(p)
-              goRef.current(here, [p.x, p.y])
+              // A `go` step reached saves the position itself (the server judges it from there).
+              Promise.resolve(goRef.current(here, [p.x, p.y], p.facing)).then((handled) => !handled && saveRef.current(p))
             },
             onExit: (exit) => exitRef.current(exit),
+            onPiece: (piece) => {
+              sfx('tap')
+              setPieceOpen(piece)
+            },
+            onEditDown: (ev) => editRef.current?.down(ev),
+            onEditMove: (ev) => editRef.current?.move(ev),
+            onEditUp: (ev) => editRef.current?.up(ev),
           },
         }),
       )
@@ -435,6 +477,7 @@ export default function Monde() {
         }
         engine = made
         engineRef.current = made
+        if (made.isRoom) made.setPieces(stateRef.current?.house?.pieces ?? [], content.items)
         setEngineReady(true)
         if (mainRef.current) mainRef.current.dataset.renderer = made.renderer
         const kon = content.npcs.kon
@@ -473,10 +516,47 @@ export default function Monde() {
     else engine.beacon(zone.exits.find((e) => e.to.zone === target.zone) ?? null)
   }, [state, content, zone, engineReady])
 
+  // The house's objects as saved (the editor draws its own layout while it is open).
+  useEffect(() => {
+    const engine = engineRef.current
+    if (engine?.isRoom && !editor) engine.setPieces(state?.house?.pieces ?? [], content?.items)
+  }, [state?.house, content, editor, engineReady])
+
+  // The gifts of the seals, said once when one arrives, then gone.
+  useEffect(() => {
+    if (!giftNote) return undefined
+    const id = window.setTimeout(() => setGiftNote(null), 7000)
+    return () => clearTimeout(id)
+  }, [giftNote])
+
+  const saveHouse = async (layout) => {
+    const house = await putHouse(layout)
+    setState((s) => ({ ...s, house }))
+    return house
+  }
+
+  // A `place` step: the layout and the piece put, judged by the server; right, the editor closes on the reply.
+  const submitPlace = async ({ layout, piece }) => {
+    const { quest, step } = editor
+    const res = await postStep(quest.id, step.id, { layout, piece })
+    if (res.ok) {
+      sfx('ok')
+      engineRef.current?.react(step.npc, 'happy')
+      apply(quest.id, res)
+      setEditor(null)
+      if (res.reply?.length) setDialog({ kind: 'after', npc: step.npc, quest, step: { ...step, after: res.reply }, i: 0, res })
+      else continueQuest({ quest, step, npc: step.npc }, res)
+    } else {
+      sfx('ko')
+      engineRef.current?.react(step.npc, 'again')
+    }
+    return res
+  }
+
   // While a sheet is open the canvas takes no taps and keeps the avatar above the sheet.
   // The first hint, too, keeps the avatar above it (at the foot of the path it would stand under the card).
-  const sheetOpen = Boolean(dialog) || goToOpen || bagOpen
-  const hintShown = hint && engineReady && !sheetOpen
+  const sheetOpen = Boolean(dialog) || goToOpen || bagOpen || Boolean(editor) || Boolean(pieceOpen)
+  const hintShown = hint && engineReady && !sheetOpen && !zone?.room
   useEffect(() => {
     const engine = engineRef.current
     if (!engine) return undefined
@@ -487,12 +567,14 @@ export default function Monde() {
       engine.setInset(hintShown && hintRef.current ? hintRef.current.offsetHeight + 24 : 0)
       return undefined
     }
-    const el = sheetRef.current
+    // The sheet itself (a wrapper holds an absolutely placed sheet, the house's comes from its own chunk).
+    const box = sheetRef.current
+    const el = box?.classList.contains('monde-sheet') ? box : (box?.querySelector('.monde-sheet') ?? box)
     if (!el || typeof ResizeObserver === 'undefined') return undefined
     const ro = new ResizeObserver(() => engine.setInset(el.offsetHeight))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [sheetOpen, engineReady, hintShown])
+  }, [sheetOpen, engineReady, hintShown, lazyReady])
 
   // The noren opening, then the publication of the frame rate for the measures (data attributes only).
   useEffect(() => {
@@ -526,6 +608,8 @@ export default function Monde() {
         setDialog(null)
         setGoToOpen(false)
         setBagOpen(false)
+        setEditor(null)
+        setPieceOpen(null)
         return
       }
       if (sheetOpen || inField(document.activeElement) || e.altKey || e.ctrlKey || e.metaKey) return
@@ -617,6 +701,11 @@ export default function Monde() {
           <span lang="ja">{zone?.name_jp ?? 'じんじゃ'}</span>
           <span className="monde__title-fr">{zone?.name_fr ?? t('monde.title')}</span>
         </h1>
+        {zone?.room ? (
+          <button type="button" className="monde__btn monde__btn--text" onClick={() => setEditor({})} disabled={!engineReady || Boolean(editor)}>
+            {t('monde.arrange')}
+          </button>
+        ) : (
         <button
           type="button"
           className="monde__btn"
@@ -632,6 +721,7 @@ export default function Monde() {
             {zoomLevel === 'proche' ? '－' : '＋'}
           </span>
         </button>
+        )}
         <button type="button" className="monde__btn monde__bag" aria-label={t('monde.bagOpen', { n: inventory.reduce((a, i) => a + i.n, 0) })} onClick={() => setBagOpen(true)} disabled={!engineReady}>
           <BagGlyph />
           {(inventory.length > 0 || waitingWords > 0) && <span className="monde__bag-dot" aria-hidden="true" />}
@@ -677,6 +767,55 @@ export default function Monde() {
       <p className="visually-hidden" role="status" aria-live="polite">
         {said}
       </p>
+
+      {giftNote && engineReady && !sheetOpen && (
+        <div className="monde-gift" role="status">
+          {giftNote.map((g) => (
+            <p key={g.seal} className="monde-gift__line">
+              <span className="monde-gift__seal" aria-hidden="true">
+                {g.kanji}
+              </span>
+              <Kana segments={items[g.item]?.seg ?? []} className="monde-gift__jp" />
+              <span>{t('monde.sealGift', { kanji: g.kanji, name: items[g.item]?.fr ?? '' })}</span>
+            </p>
+          ))}
+        </div>
+      )}
+
+      {(editor || pieceOpen) && (
+        <div ref={sheetRef}>
+          <Suspense fallback={null}>
+            {editor ? (
+              <HouseEditor
+                engineRef={engineRef}
+                editRef={editRef}
+                zone={zone}
+                items={items}
+                pieces={state?.house?.pieces ?? []}
+                quest={editor.quest ? { ...editor, npcJp: npcOf(editor.step.npc)?.name_jp, npcName: npcOf(editor.step.npc)?.name_fr } : null}
+                name={playerName}
+                showTr={showTr}
+                audioIndex={voices}
+                onSave={saveHouse}
+                onSubmit={submitPlace}
+                onClose={() => setEditor(null)}
+                onReady={() => setLazyReady((n) => n + 1)}
+              />
+            ) : (
+              <PieceSheet
+                piece={pieceOpen}
+                items={items}
+                onClose={() => setPieceOpen(null)}
+                onReady={() => setLazyReady((n) => n + 1)}
+                onMove={() => {
+                  setPieceOpen(null)
+                  setEditor({})
+                }}
+              />
+            )}
+          </Suspense>
+        </div>
+      )}
 
       {goToOpen && (
         <div ref={sheetRef}>
@@ -780,7 +919,7 @@ export default function Monde() {
                 })}
               </ul>
               {/* "Juste", or the right answer once shown after two misses; after one miss, only the tilt. */}
-              {dialog.right || dialog.revealed ? (
+              {dialog.step.taste && dialog.right ? null : dialog.right || dialog.revealed ? (
                 <ChoiceVerdict right={Boolean(dialog.right)} answer={lineText(dialog.step.options.find((o) => o.id === dialog.revealed), playerName)} />
               ) : (
                 <p className="monde-sheet__again" role="status">
@@ -829,7 +968,7 @@ export default function Monde() {
             />
           )}
           {dialog.kind === 'listen' && (
-            <ListenBody d={dialog} items={items} word={content.vocab?.[dialog.step.word]?.reading ?? ''} name={playerName} showTr={showTr} onAnswer={answer} onNext={afterRight} audioIndex={voices} />
+            <ListenBody d={dialog} items={items} name={playerName} showTr={showTr} onAnswer={answer} onNext={afterRight} audioIndex={voices} />
           )}
           {dialog.kind === 'build' && (
             <BuildBody

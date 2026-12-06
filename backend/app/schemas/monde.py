@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -19,14 +19,17 @@ class PositionOut(BaseModel):
 
 class StepIn(BaseModel):
     # choose: an option id; read: an arrow id; listen: an object id; build: the sentence put together;
-    # pick and give: {object id: count}; talk and go: nothing (or the place one reached).
-    answer: str | dict[str, int] | None = None
+    # pick and give: {object id: count}; place: {layout: [{id, x, y, rot}], piece: id}; talk and go: nothing.
+    answer: str | dict[str, Any] | None = None
 
     def model_post_init(self, __context) -> None:
         if isinstance(self.answer, str) and len(self.answer) > 80:
             raise ValueError("answer too long")
         if isinstance(self.answer, dict) and len(self.answer) > 12:
             raise ValueError("too many objects")
+        layout = self.answer.get("layout") if isinstance(self.answer, dict) else None
+        if isinstance(layout, list) and len(layout) > 80:
+            raise ValueError("too many pieces")
 
 
 class StepOut(BaseModel):
@@ -41,6 +44,7 @@ class StepOut(BaseModel):
     inventory: list[dict] = []
     offer: list[dict] = []  # new words met in the quest, not in the reviews yet
     flags: list[str] = []
+    house: dict | None = None  # the house's pieces when the step gave or placed some
 
 
 class WordsIn(BaseModel):
@@ -49,3 +53,15 @@ class WordsIn(BaseModel):
 
 class DebugItemIn(BaseModel):
     item: str = Field(min_length=1, max_length=40)
+
+
+class PieceIn(BaseModel):
+    id: int
+    x: int = Field(ge=0, le=40)
+    y: int = Field(ge=0, le=40)
+    rot: int = Field(default=0, ge=0, le=3)
+
+
+class HouseIn(BaseModel):
+    """The whole layout of the room: the pieces placed (world_items ids); every other one goes back to the bag."""
+    pieces: list[PieceIn] = Field(max_length=80)

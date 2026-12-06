@@ -98,7 +98,7 @@
     {"id": "fumikiri", "art": "fumikiri", "x": 18, "y": 32, "solid": true},
     {"id": "buisson-v3", "art": "buisson", "x": 24, "y": 28, "solid": true},
     {"id": "buisson-v4", "art": "buisson", "x": 22, "y": 24, "solid": true, "flip": true},
-    {"id": "maison", "art": "maison", "x": 7.5, "y": 37, "solid": [[6, 36], [7, 36], [8, 36], [9, 36], [6, 37], [7, 37], [8, 37], [9, 37]], "name_jp": "いえ", "name_fr": "Ta maison", "name_en": "Your house"},
+    {"id": "maison", "art": "maison", "x": 7.5, "y": 37, "solid": [[6, 36], [7, 36], [8, 36], [9, 36], [6, 37], [7, 37], [8, 37], [9, 37]], "name_jp": "いえ", "name_fr": "Ta maison", "name_en": "Your house", "door": [7, 38]},
     {"id": "maison-b", "art": "maison-b", "x": 14.5, "y": 37, "solid": [[13, 36], [14, 36], [15, 36], [16, 36], [13, 37], [14, 37], [15, 37], [16, 37]], "flip": true},
     {"id": "maison-c", "art": "maison-b", "x": 27.5, "y": 39, "solid": [[26, 38], [27, 38], [28, 38], [29, 38], [26, 39], [27, 39], [28, 39], [29, 39]]},
     {"id": "momiji-v3", "art": "momiji", "x": 12, "y": 43, "solid": [[12, 43]]},
@@ -124,7 +124,7 @@
     {"npc": "tsuru", "x": 13, "y": 11, "facing": "e"},
     {"npc": "obaachan", "x": 6, "y": 25, "facing": "e"},
     {"npc": "rai", "x": 11, "y": 26, "facing": "w"},
-    {"npc": "gensan", "x": 24, "y": 22, "facing": "w"}
+    {"npc": "gensan", "x": 24, "y": 22, "facing": "w", "away_during": "pilote-3-isu"}
   ],
   "places": [
     {"id": "escalier", "x": 19, "y": 5, "name_jp": "かいだん", "name_fr": "L'escalier du sanctuaire", "name_en": "The shrine's stairs"},
@@ -132,12 +132,13 @@
     {"id": "carrefour", "x": 19, "y": 21, "name_jp": "みち", "name_fr": "Le carrefour", "name_en": "The crossroads"},
     {"id": "ichiba", "x": 8, "y": 27, "name_jp": "いちば", "name_fr": "Le marché", "name_en": "The market"},
     {"id": "eki", "x": 31, "y": 28, "name_jp": "えき", "name_fr": "La gare", "name_en": "The station"},
-    {"id": "maison", "x": 7, "y": 38, "name_jp": "いえ", "name_fr": "Ta maison", "name_en": "Your house"},
+    {"id": "maison", "x": 8, "y": 39, "name_jp": "いえ", "name_fr": "Ta maison", "name_en": "Your house"},
     {"id": "pont", "x": 19, "y": 48, "name_jp": "はし", "name_fr": "Le pont", "name_en": "The bridge"}
   ],
   "exits": [
     {"x": 19, "y": 0, "to": {"zone": "sanctuaire", "x": 7, "y": 27, "facing": "n"}},
-    {"x": 20, "y": 0, "to": {"zone": "sanctuaire", "x": 8, "y": 27, "facing": "n"}}
+    {"x": 20, "y": 0, "to": {"zone": "sanctuaire", "x": 8, "y": 27, "facing": "n"}},
+    {"x": 7, "y": 38, "to": {"zone": "maison", "x": 1, "y": 6, "facing": "n"}}
   ],
   "spawn": {"x": 19, "y": 4, "facing": "s"},
   "ambience": {"wind": 0.35, "particles": "season"}

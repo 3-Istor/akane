@@ -3,7 +3,7 @@
 // furigana, a gloss per word and lib/choice.js's look; the server judges every answer (screens/Monde.jsx posts).
 import { useEffect, useRef } from 'react'
 import { useMondeT as useT } from '../../monde/strings.js'
-import { hasWordAudio, playSpoken, wordUrl } from '../../lib/audio.js'
+import { playSpoken } from '../../lib/audio.js'
 import { countsOf, objectSrc, units } from '../../monde/quest.js'
 import Button from '../Button.jsx'
 import { ChoiceMark, ChoiceVerdict, choiceClass } from '../Choice.jsx'
@@ -251,11 +251,17 @@ export function GiveBody({ d, items, inventory, name, showTr, onCount, onAnswer,
 
 // ---------------------------------------------------------------- listen: Suzu says a word, touch the object
 
-export function ListenBody({ d, items, word, name, showTr, onAnswer, onNext, audioIndex }) {
+// Suzu's word: an opaque audio name the server gives (audio/monde/ecoute/<sound>.m4a, listed in the voices' index),
+// never the word's slug, which would name the object; without the file, the word written in kana (`whisper`).
+export const listenUrl = (step, index) => (step?.sound && index?.has?.(`ecoute/${step.sound}`) ? `/audio/monde/ecoute/${step.sound}.m4a` : null)
+
+export function ListenBody({ d, items, name, showTr, onAnswer, onNext, audioIndex }) {
   const t = useT()
-  const audio = hasWordAudio(d.step.word)
+  const url = listenUrl(d.step, audioIndex)
+  const audio = Boolean(url)
+  const word = d.step.whisper ?? ''
   const played = useRef(false)
-  const say = () => playSpoken(wordUrl(d.step.word))
+  const say = () => url && playSpoken(url)
   useEffect(() => {
     if (audio && !played.current) {
       played.current = true

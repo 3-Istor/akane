@@ -84,3 +84,46 @@ it('seeded random is deterministic', () => {
   const b = seeded(42)
   expect([a(), a()]).toEqual([b(), b()])
 })
+
+describe('the house', () => {
+  it('takes the @2x atlas on small phones and @3x on sharp screens', async () => {
+    const { atlasScale } = await import('./motion.js')
+    expect(atlasScale(3, { deviceMemory: 8 })).toBe(3)
+    expect(atlasScale(3, { deviceMemory: 4 })).toBe(2)
+    expect(atlasScale(2, { deviceMemory: 8 })).toBe(2)
+  })
+  it('shows the whole room above the sheet', async () => {
+    const { roomZoom } = await import('./motion.js')
+    expect(roomZoom(390, 844, 0, 320, 256)).toBeCloseTo(382 / 320)
+    // The roof and the footing count: a sheet of 420 px shrinks the room so they stay above it.
+    expect(roomZoom(390, 844, 420, 320, 256)).toBeCloseTo((844 - 420 - 72 - 8) / (256 + 76))
+    // A very tall sheet never makes it smaller than 80 % of the width: the camera pans instead.
+    expect(roomZoom(390, 844, 600, 320, 256)).toBeCloseTo(0.8 * (382 / 320))
+  })
+  it('centres the room in the free part, or pans to the focus', async () => {
+    const { roomCamera, roomZoom } = await import('./motion.js')
+    // No sheet: the diorama (roof -60 to footing 272) is centred between the header (72) and the bottom (844).
+    const z = roomZoom(390, 844, 0, 320, 256)
+    const c = roomCamera(390, 844, 0, z, 320, 256)
+    const screenOf = (wy) => 844 / 2 + (wy - c.y) * z
+    expect((screenOf(-60) + screenOf(272)) / 2).toBeCloseTo((72 + 844) / 2)
+    // A tall sheet: the focus row (y = 230, the genkan) stays in the free part, the roof goes under the header.
+    const inset = 600
+    const zt = roomZoom(390, 844, inset, 320, 256)
+    const ct = roomCamera(390, 844, inset, zt, 320, 256, 230)
+    const at = (wy) => 844 / 2 + (wy - ct.y) * zt
+    expect(at(230)).toBeGreaterThan(72)
+    expect(at(230)).toBeLessThan(844 - inset)
+    // Never past the footing: the free part's bottom shows the footing's bottom, not the void below it.
+    expect(at(272)).toBeCloseTo(844 - inset)
+    // A focus near the roof shows the roof at the top of the free part.
+    const cr = roomCamera(390, 844, inset, zt, 320, 256, 0)
+    expect(844 / 2 + (-60 - cr.y) * zt).toBeCloseTo(72)
+  })
+  it('lets the steam rise and fade', async () => {
+    const { steam } = await import('./motion.js')
+    expect(steam(0).alpha).toBeCloseTo(0)
+    expect(steam(1200).y).toBeCloseTo(-7)
+    expect(steam(1200).alpha).toBeCloseTo(0.55)
+  })
+})

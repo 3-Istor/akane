@@ -9,6 +9,8 @@ export const putPosition = (zone, x, y, facing) => request('PUT', '/monde/positi
 // -> {ok, reply: [line], answer, miss, next: step id | null, done, granted, rewards, inventory, offer, flags}
 export const postStep = (quest, step, answer = null) =>
   request('POST', `/monde/quests/${encodeURIComponent(quest)}/steps/${encodeURIComponent(step)}`, { answer })
+// The house's whole layout ([{id, x, y, rot}]); what is not in it goes back to the bag -> {room, pieces}
+export const putHouse = (pieces) => request('PUT', '/monde/house', { pieces })
 // The `monde` pack's new words met in a quest, to the reviews (three a day from tomorrow) -> {added, words}
 export const postWords = (slugs) => request('POST', '/monde/words', { slugs })
 // The dev server's --monde-debug only: an object in the bag (#/monde?give=<id>).

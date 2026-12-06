@@ -7,7 +7,8 @@ import { Application, Assets, Container, Graphics, Sprite, Text, Texture, UPDATE
 import { avatarCanvases } from './avatar.js'
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
-import { SPEED, TURN_MS, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, seeded, zoomFor } from './motion.js'
+import { check as checkLayout, tilesOf } from './house.js'
+import { SPEED, TURN_MS, atlasScale, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -70,12 +71,17 @@ export function renderResolution(nav = globalThis.navigator, dpr = globalThis.de
 export async function createEngine(host, options) {
   const { zone, art, season, daypart, reduced = false, player: start, callbacks = {}, forceCanvas = false } = options
   const grid = buildGrid(zone)
+  const baseWalk = grid.walk.slice() // the room's own walls and floor, before its furniture blocks tiles
   const zoneW = grid.w * TILE
   const zoneH = grid.h * TILE
-  const lit = light(daypart)
+  // A room (your house, PR 3): drawn from a WebP atlas, shown whole, lit more softly than outdoors.
+  const isRoom = Boolean(zone.room && zone.atlas)
+  const lit = isRoom ? roomLight(daypart) : light(daypart)
   const res = renderResolution()
   let zoomLevel = 'proche'
-  let zoom = zoomFor(zoomLevel, host.clientWidth || 390, host.clientHeight || 700, zoneW, zoneH)
+  let inset = 0 // px of the screen's bottom covered by a sheet
+  const zoomNow = (w, h) => (isRoom ? roomZoom(w, h, inset, zoneW, zoneH) : zoomFor(zoomLevel, w, h, zoneW, zoneH))
+  let zoom = zoomNow(host.clientWidth || 390, host.clientHeight || 700)
   const texRes = Math.min(3, Math.max(1, Math.ceil(res * zoom * 2) / 2))
 
   let destroyed = false
@@ -84,7 +90,7 @@ export async function createEngine(host, options) {
   await app.init({
     resizeTo: host,
     preference: forceCanvas ? ['canvas'] : ['webgl', 'canvas'],
-    background: '#22352b',
+    background: zone.room ? '#2a1d16' : '#22352b',
     antialias: false,
     resolution: res,
     autoDensity: true,
@@ -103,10 +109,11 @@ export async function createEngine(host, options) {
   // stays under about 6 million pixels (24 MB of GPU memory) and 4096 px a side; on a phone with 4 GB or less, 3
   // million pixels and 2048 px a side (12 MB, the texture size every mobile GPU takes), a little softer up close.
   const groundRes = groundResolution(texRes, zoneW, zoneH)
-  const sources = [
-    { alias: `ground:${zone.id}:${season}`, src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } },
-    ...propArts.map((a) => ({ alias: `art:${a}`, src: artFile(a, art[a], season), data: { resolution: texRes } })),
-  ]
+  const atlasAlias = isRoom ? `atlas:${zone.atlas}@${atlasScale(texRes)}` : null
+  const sources = isRoom
+    ? [{ alias: atlasAlias, src: `${BASE}${zone.atlas}@${atlasScale(texRes)}x.json` }]
+    : [{ alias: `ground:${zone.id}:${season}`, src: `${BASE}${zone.id}-sol-${season}.svg`, data: { resolution: groundRes } }]
+  sources.push(...propArts.map((a) => ({ alias: `art:${a}`, src: artFile(a, art[a], season), data: { resolution: texRes } })))
   for (const id of npcArts) {
     const meta = art[id]
     if (!meta) continue
@@ -119,22 +126,93 @@ export async function createEngine(host, options) {
     avatarCanvases(start.avatar ?? {}, (texRes * 1.5 * 40) / 200),
   ])
   const tex = (alias) => textures[alias] ?? Texture.EMPTY
+  const sheet = atlasAlias ? textures[atlasAlias] : null
+  const frame = (name) => sheet?.textures?.[name] ?? null
 
   // ---------------------------------------------------------------- scene
   const world = new Container()
+  const behindLayer = new Container() // what the window shows, under the room's wall
   const groundLayer = new Container()
   const shadowLayer = new Container()
   const actors = new Container({ sortableChildren: true })
   const glowLayer = new Container()
   const fxLayer = new Container()
-  world.addChild(groundLayer, shadowLayer, actors, glowLayer, fxLayer)
+  world.addChild(behindLayer, groundLayer, shadowLayer, actors, glowLayer, fxLayer)
   app.stage.addChild(world)
 
-  const ground = new Sprite(tex(`ground:${zone.id}:${season}`))
+  const ground = new Sprite(isRoom ? frame('room') ?? Texture.EMPTY : tex(`ground:${zone.id}:${season}`))
   ground.width = zoneW
   ground.height = zoneH
   ground.tint = lit.scene
   groundLayer.addChild(ground)
+
+  // A room is a cut-away paper diorama: the copper roof above it, the stone footing under it, on dark wood.
+  if (isRoom) {
+    const roof = new Graphics()
+      .poly([-18, 2, zoneW / 2, -58, zoneW + 18, 2, zoneW + 18, 10, -18, 10])
+      .fill({ color: 0x3f8f80 })
+      .stroke({ width: 2.5, color: INK })
+      .poly([-6, 0, zoneW / 2, -50, zoneW + 6, 0])
+      .stroke({ width: 3, color: 0x6fb8a6, alpha: 0.8 })
+      .rect(-10, zoneH, zoneW + 20, 14)
+      .fill({ color: 0x8f877a })
+      .stroke({ width: 2.5, color: INK })
+      .rect(-6, -2, 6, zoneH + 4)
+      .fill({ color: 0x3f281b })
+      .rect(zoneW, -2, 6, zoneH + 4)
+      .fill({ color: 0x3f281b })
+    roof.tint = lit.scene
+    for (let x = 8; x < zoneW; x += 22) roof.moveTo(x, zoneH + 2).lineTo(x + 6, zoneH + 12)
+    roof.stroke({ width: 1, color: 0x6b645a })
+    behindLayer.addChild(roof)
+  }
+
+  // The window: the sky of the hour (painted here: stars and a moon at night), the season's view, and the light it
+  // lets fall on the floor (a warm shaft by day, a pale one at night).
+  const roomMeta = isRoom ? art[`room:${zone.id}`] : null
+  if (roomMeta?.window) {
+    const [wx, wy, ww, wh] = roomMeta.window
+    const s = sky(daypart)
+    const skyTex = canvasTexture(64, 64, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h)
+      g.addColorStop(0, s.stops[0])
+      g.addColorStop(1, s.stops[1])
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, w, h)
+      if (s.stars) {
+        const r = seeded(11)
+        ctx.fillStyle = '#fff8dc'
+        for (let i = 0; i < 14; i += 1) ctx.fillRect(Math.floor(r() * w), Math.floor(r() * h * 0.6), 1, 1)
+        ctx.beginPath()
+        ctx.arc(w * 0.72, h * 0.22, 6, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.fillStyle = s.stops[0]
+        ctx.beginPath()
+        ctx.arc(w * 0.72 + 3, h * 0.22 - 2, 5, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }, made)
+    const skySprite = new Sprite(skyTex)
+    skySprite.position.set(wx, wy)
+    skySprite.width = ww
+    skySprite.height = wh
+    behindLayer.addChild(skySprite)
+    const view = frame(`fenetre-${season}`)
+    if (view) {
+      const v = new Sprite(view)
+      v.position.set(wx, wy)
+      v.width = ww
+      v.height = wh
+      v.tint = lit.scene
+      behindLayer.addChild(v)
+    }
+    const shaft = new Graphics()
+      .poly([wx, wy + wh + 4, wx + ww, wy + wh + 4, wx + ww - 26, wy + wh + 104, wx - 62, wy + wh + 104])
+      .fill({ color: lit.shaft, alpha: 1 })
+    shaft.alpha = lit.shaftAlpha
+    shaft.blendMode = 'add'
+    groundLayer.addChild(shaft)
+  }
 
   // The stream's light: small dashes drifting on the water.
   const shimmer = []
@@ -423,14 +501,237 @@ export async function createEngine(host, options) {
   }
   buildParticles()
 
+  // ---------------------------------------------------------------- the house's pieces (PR 3)
+  // The learner's furniture, drawn from the atlas: floor pieces block the tiles they stand on, table objects lie on
+  // their table, a small piece tucked under a desk shows between its legs, wall objects hang behind everything.
+  let pieces = [] // [{id, item, x, y, rot}] placed
+  let catalogue = {} // items of the content
+  const pieceViews = new Map() // id -> {sprite, rect, piece}
+  const pieceFx = [] // halos and wisps of steam of the pieces, rebuilt with them
+  const wispTex = isRoom ? canvasTexture(24, 24, radial([[0, 'rgba(255,255,255,.95)'], [0.5, 'rgba(255,255,255,.45)'], [1, 'rgba(255,255,255,0)']]), made) : null
+  const pieceLayer = new Container({ sortableChildren: true })
+  actors.addChild(pieceLayer)
+  pieceLayer.zIndex = 0
+  const markLayer = new Graphics() // the grid while editing, the footprint of the ghost, the chalk
+  shadowLayer.addChild(markLayer)
+  let ghostView = null
+  let editing = false
+  let chalkHint = null
+  let ghostSpec = null
+  let selectedId = null
+
+  function pieceArt(item, rot) {
+    const side = rot % 2 === 1 && art[`obj:${item.art}-cote`] ? `obj:${item.art}-cote` : `obj:${item.art}`
+    const name = art[side] && frame(side) ? side : 'obj:furoshiki'
+    return { name, meta: art[name] ?? { w: 24, h: 24, anchor: [12, 22], top: 0 }, flip: rot === 3 }
+  }
+
+  // Where a piece stands in the world: its anchor, its depth, and the rectangle a finger may touch.
+  function placeOf(piece, item, layout) {
+    const { name, meta, flip } = pieceArt(item, piece.rot ?? 0)
+    const ts = tilesOf(piece, item)
+    const xs = ts.map((t) => t[0])
+    const ys = ts.map((t) => t[1])
+    const cx = ((Math.min(...xs) + Math.max(...xs) + 1) / 2) * TILE
+    const bottom = (Math.max(...ys) + 1) * TILE
+    let x = cx
+    let y = bottom - 3
+    let z = bottom
+    if (item.place === 'wall') {
+      y = ((Math.min(...ys) + Math.max(...ys) + 1) / 2) * TILE
+      z = -10000 + y
+    } else if (item.place === 'table') {
+      const host = layout?.support?.[piece.id]
+      const hostPiece = pieces.find((p) => p.id === host)
+      const hostItem = hostPiece ? catalogue[hostPiece.item] : null
+      const top = hostItem ? pieceArt(hostItem, hostPiece.rot ?? 0).meta.top ?? 0 : 0
+      const hb = hostPiece ? (Math.max(...tilesOf(hostPiece, hostItem).map((t) => t[1])) + 1) * TILE : bottom
+      y = bottom - 10 - top
+      z = hb + 1 + (ts[0][0] % 4) * 0.01
+    } else if (layout?.tucked?.[piece.id]) {
+      const hostPiece = pieces.find((p) => p.id === layout.tucked[piece.id])
+      z = hostPiece ? (Math.max(...tilesOf(hostPiece, catalogue[hostPiece.item]).map((t) => t[1])) + 1) * TILE - 0.5 : bottom
+      y = bottom - 7
+    }
+    const [ax, ay] = meta.anchor
+    const left = flip ? x - (meta.w - ax) : x - ax
+    return { name, meta, flip, x, y, z, rect: { x0: left, x1: left + meta.w, y0: y - ay, y1: y - ay + meta.h } }
+  }
+
+  function makeSprite(piece, item, at) {
+    const s = new Sprite(frame(at.name) ?? Texture.EMPTY)
+    s.width = at.meta.w
+    s.height = at.meta.h
+    s.anchor.set(at.meta.anchor[0] / at.meta.w, at.meta.anchor[1] / at.meta.h)
+    if (at.flip) s.scale.x *= -1
+    s.position.set(at.x, at.y)
+    s.zIndex = at.z
+    s.tint = lit.actors
+    return s
+  }
+
+  function blockFurniture(layout) {
+    grid.walk.set(baseWalk)
+    for (const n of zone.npcs ?? []) if (n.x >= 0 && n.y >= 0) grid.walk[n.y * grid.w + n.x] = 0
+    for (const p of pieces) {
+      const item = catalogue[p.item]
+      if (item?.place !== 'floor' || layout?.tucked?.[p.id]) continue
+      for (const [x, y] of tilesOf(p, item)) if (x >= 0 && y >= 0 && x < grid.w && y < grid.h) grid.walk[y * grid.w + x] = 0
+    }
+  }
+
+  function buildPieces() {
+    for (const v of pieceViews.values()) v.sprite.destroy()
+    pieceViews.clear()
+    for (const f of pieceFx) {
+      const at = halos.indexOf(f)
+      if (at >= 0) halos.splice(at, 1)
+      f.h.destroy()
+    }
+    pieceFx.length = 0
+    const layout = checkLayout(zone, catalogue, pieces)
+    for (const p of pieces) {
+      const item = catalogue[p.item]
+      if (!item) continue
+      const at = placeOf(p, item, layout.ok ? layout : null)
+      const sprite = makeSprite(p, item, at)
+      if (p.id === selectedId && editing) sprite.alpha = 0.28
+      pieceLayer.addChild(sprite)
+      pieceViews.set(p.id, { sprite, rect: at.rect, piece: p, base: { x: at.x, y: at.y, sx: sprite.scale.x, sy: sprite.scale.y }, pop: 0 })
+      const [ax, ay] = at.meta.anchor
+      for (const [lx, ly, r] of at.meta.lights ?? []) {
+        const h = new Sprite(haloTex)
+        h.anchor.set(0.5)
+        h.blendMode = 'add'
+        h.position.set(at.x + (at.flip ? ax - lx : lx - ax), at.y - ay + ly)
+        h.width = h.height = r * 2
+        h.alpha = lit.halo
+        h.visible = lit.halo > 0
+        glowLayer.addChild(h)
+        const f = { h, phase: rnd() * 6, base: lit.halo }
+        halos.push(f)
+        pieceFx.push(f)
+      }
+      if (at.meta.steam && wispTex && !reduced) {
+        for (let i = 0; i < 3; i += 1) {
+          const w = new Sprite(wispTex)
+          w.anchor.set(0.5)
+          w.width = w.height = 7
+          w.alpha = 0
+          glowLayer.addChild(w)
+          const f = { h: w, wisp: true, x: at.x - ax + at.meta.steam[0], y: at.y - ay + at.meta.steam[1], phase: i / 3, base: 0 }
+          pieceFx.push(f)
+        }
+      }
+    }
+    blockFurniture(layout.ok ? layout : null)
+    if (!isWalkable(grid, tile[0], tile[1])) {
+      const free = nearestWalkable(grid, tile[0], tile[1], 6) ?? spawnTile
+      tile = free
+      pos.x = free[0] * TILE + TILE / 2
+      pos.y = free[1] * TILE + TILE / 2
+      path = []
+    }
+    drawMarks()
+    wake()
+  }
+
+  function pieceUnder(wx, wy) {
+    const hits = [...pieceViews.values()].filter((v) => wx >= v.rect.x0 && wx <= v.rect.x1 && wy >= v.rect.y0 && wy <= v.rect.y1)
+    hits.sort((a, b) => b.sprite.zIndex - a.sprite.zIndex)
+    return hits[0]?.piece ?? null
+  }
+
+  // The grid while editing, the ghost's footprint (green where it fits, red where it does not), the chalk arrow.
+  function drawMarks() {
+    markLayer.clear()
+    if (editing) {
+      for (let y = 0; y < grid.h; y += 1) {
+        for (let x = 0; x < grid.w; x += 1) {
+          const m = zone.legend[zone.ground[y][x]]
+          if (m === 'mur' || (zone.walkable ?? []).includes(m)) markLayer.rect(x * TILE + 1, y * TILE + 1, TILE - 2, TILE - 2)
+        }
+      }
+      markLayer.stroke({ width: 1, color: 0xfffaf0, alpha: 0.35 })
+    }
+    if (ghostSpec) {
+      const item = catalogue[ghostSpec.piece.item]
+      if (item) {
+        for (const [x, y] of tilesOf(ghostSpec.piece, item)) markLayer.roundRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4, 5)
+        markLayer.fill({ color: ghostSpec.ok ? 0x6fbf73 : 0xe0533d, alpha: 0.38 })
+        for (const [x, y] of tilesOf(ghostSpec.piece, item)) markLayer.roundRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4, 5)
+        markLayer.stroke({ width: 2, color: ghostSpec.ok ? 0x2f7d3a : 0xb8301c, alpha: 0.9 })
+      }
+    }
+    if (chalkHint?.tiles?.length) {
+      const ref = pieces.find((p) => p.id === chalkHint.ref)
+      for (const [x, y] of chalkHint.tiles) markLayer.rect(x * TILE + 4, y * TILE + 4, TILE - 8, TILE - 8)
+      markLayer.stroke({ width: 2, color: 0xffffff, alpha: 0.85 })
+      if (ref) {
+        const rt = tilesOf(ref, catalogue[ref.item])
+        const c = (ts) => [(ts.reduce((a, t) => a + t[0], 0) / ts.length + 0.5) * TILE, (ts.reduce((a, t) => a + t[1], 0) / ts.length + 0.5) * TILE]
+        const [x0, y0] = c(rt)
+        const [x1, y1] = c(chalkHint.tiles)
+        const a = Math.atan2(y1 - y0, x1 - x0)
+        const ex = x1 - Math.cos(a) * 8
+        const ey = y1 - Math.sin(a) * 8
+        markLayer.moveTo(x0 + Math.cos(a) * 10, y0 + Math.sin(a) * 10).lineTo(ex, ey)
+        markLayer.moveTo(ex, ey).lineTo(ex - Math.cos(a - 0.5) * 8, ey - Math.sin(a - 0.5) * 8)
+        markLayer.moveTo(ex, ey).lineTo(ex - Math.cos(a + 0.5) * 8, ey - Math.sin(a + 0.5) * 8)
+        markLayer.stroke({ width: 3, color: 0xffffff, alpha: 0.92, cap: 'round' })
+      }
+    }
+  }
+
+  function setGhost(spec) {
+    ghostView?.destroy()
+    ghostView = null
+    ghostSpec = spec
+    if (spec) {
+      const item = catalogue[spec.piece.item]
+      if (item) {
+        const layout = checkLayout(zone, catalogue, [...pieces.filter((p) => p.id !== spec.piece.id), spec.piece])
+        const at = placeOf(spec.piece, item, layout.ok ? layout : { support: supportGuess(spec.piece, item), tucked: {} })
+        ghostView = makeSprite(spec.piece, item, at)
+        ghostView.alpha = 0.85
+        ghostView.zIndex = 1e6
+        if (!spec.ok) ghostView.tint = 0xffa898
+        pieceLayer.addChild(ghostView)
+      }
+    }
+    drawMarks()
+    wake()
+  }
+
+  // For a red ghost of a table object, still lift it onto the piece under it, if there is one.
+  function supportGuess(piece, item) {
+    if (item.place !== 'table') return {}
+    const ts = tilesOf(piece, item)
+    const host = pieces.find((p) => p.id !== piece.id && (catalogue[p.item]?.top || catalogue[p.item]?.holds) && tilesOf(p, catalogue[p.item]).some((t) => t[0] === ts[0][0] && t[1] === ts[0][1]))
+    return host ? { [piece.id]: host.id } : {}
+  }
+
   // ---------------------------------------------------------------- camera
   const cam = { x: pos.x, y: pos.y }
-  let inset = 0 // px of the screen's bottom covered by a sheet
   function cameraTarget() {
     const vw = app.screen.width / zoom
     const vh = app.screen.height / zoom
+    // A room is shown whole, in the middle of what the header and the sheet leave free; under a tall sheet the
+    // camera keeps in sight what matters: the ghost, else the chalk, else the avatar.
+    if (isRoom) return { ...roomCamera(app.screen.width, app.screen.height, inset, zoom, zoneW, zoneH, roomFocusY()), vw, vh }
     const ty = pos.y + inset / 2 / zoom
     return { x: clampCamera(pos.x, vw, zoneW), y: clampCamera(ty, vh + inset / zoom, zoneH + inset / zoom), vw, vh }
+  }
+  function roomFocusY() {
+    const mid = (ts) => (ts.reduce((a, t) => a + t[1], 0) / ts.length + 0.5) * TILE
+    const ghostItem = ghostSpec ? catalogue[ghostSpec.piece.item] : null
+    if (ghostItem) return mid(tilesOf(ghostSpec.piece, ghostItem))
+    if (chalkHint?.tiles?.length) {
+      const ref = pieces.find((p) => p.id === chalkHint.ref)
+      const refItem = ref ? catalogue[ref.item] : null
+      return mid([...chalkHint.tiles, ...(refItem ? tilesOf(ref, refItem) : [])])
+    }
+    return pos.y
   }
   function placeWorld() {
     world.scale.set(zoom)
@@ -567,20 +868,55 @@ export async function createEngine(host, options) {
 
   // ---------------------------------------------------------------- input
   let down = null
+  const toWorld = (e) => {
+    const rect = canvas.getBoundingClientRect()
+    return [(e.clientX - rect.left - world.position.x) / zoom, (e.clientY - rect.top - world.position.y) / zoom]
+  }
+  // While editing, the finger moves pieces: down on one picks it up, a drag carries it tile by tile, up drops it.
+  const editEvent = (e) => {
+    const [wx, wy] = toWorld(e)
+    return { tile: tileAt(wx, wy), piece: pieceUnder(wx, wy) }
+  }
   const onDown = (e) => {
-    down = { x: e.clientX, y: e.clientY, id: e.pointerId }
+    down = { x: e.clientX, y: e.clientY, id: e.pointerId, tile: null }
+    if (editing) {
+      canvas.setPointerCapture?.(e.pointerId)
+      const ev = editEvent(e)
+      down.tile = ev.tile
+      callbacks.onEditDown?.(ev)
+    }
+  }
+  const onMove = (e) => {
+    if (!editing || !down || down.id !== e.pointerId) return
+    const ev = editEvent(e)
+    if (ev.tile[0] !== down.tile?.[0] || ev.tile[1] !== down.tile?.[1]) {
+      down.tile = ev.tile
+      down.dragged = true
+      callbacks.onEditMove?.(ev)
+    }
   }
   const onUp = (e) => {
     if (!down || down.id !== e.pointerId) return
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y)
+    const dragged = down.dragged
     down = null
+    if (editing) {
+      callbacks.onEditUp?.({ ...editEvent(e), dragged: Boolean(dragged) || moved > 12 })
+      return
+    }
     if (moved > 12 || !inputOn) return
-    const rect = canvas.getBoundingClientRect()
-    const wx = (e.clientX - rect.left - world.position.x) / zoom
-    const wy = (e.clientY - rect.top - world.position.y) / zoom
+    const [wx, wy] = toWorld(e)
     tap(wx, wy)
   }
   function tap(wx, wy) {
+    const hit = isRoom ? pieceUnder(wx, wy) : null
+    if (hit) {
+      const v = pieceViews.get(hit.id)
+      if (v) v.pop = 1
+      wake()
+      callbacks.onPiece?.(hit)
+      return
+    }
     for (const n of npcs) {
       const cx = n.x * TILE + TILE / 2
       const by = n.y * TILE + TILE
@@ -600,7 +936,9 @@ export async function createEngine(host, options) {
     goTo({ kind: 'tile', x: tx, y: ty })
   }
   canvas.addEventListener('pointerdown', onDown)
+  canvas.addEventListener('pointermove', onMove)
   canvas.addEventListener('pointerup', onUp)
+  canvas.addEventListener('pointercancel', onUp)
 
   // ---------------------------------------------------------------- frame
   const watch = makeFpsWatch()
@@ -778,6 +1116,22 @@ export async function createEngine(host, options) {
       }
       for (const h of halos) h.h.alpha = h.base * (0.86 + 0.1 * Math.sin(time / 300 + h.phase) + 0.04 * Math.sin(time / 71 + h.phase))
     }
+    // The house: wisps of steam over a cup or a pot, a piece that hops a little when touched.
+    for (const f of pieceFx) {
+      if (!f.wisp) continue
+      const w = steamAt(time, f.phase)
+      f.h.position.set(f.x + w.x, f.y + w.y)
+      f.h.alpha = w.alpha
+      f.h.scale.set((w.scale * 7) / 24)
+    }
+    for (const v of pieceViews.values()) {
+      if (v.pop <= 0) continue
+      busy = true
+      v.pop = Math.max(0, v.pop - dt / 260)
+      const k = reduced ? 0 : Math.sin(Math.PI * v.pop)
+      v.sprite.position.y = v.base.y - 5 * k
+      v.sprite.scale.set(v.base.sx * (1 + 0.06 * k), v.base.sy * (1 - 0.03 * k))
+    }
     if (beacon.visible) {
       if (!reduced) beacon.scale.set(1 + 0.1 * Math.sin(time / 300))
       busy = busy || !reduced
@@ -863,7 +1217,7 @@ export async function createEngine(host, options) {
   const onVisibility = () => (document.visibilityState === 'hidden' ? sleep() : wake())
   document.addEventListener('visibilitychange', onVisibility)
   app.renderer.on('resize', () => {
-    zoom = zoomFor(zoomLevel, app.screen.width, app.screen.height, zoneW, zoneH)
+    zoom = zoomNow(app.screen.width, app.screen.height)
     placeWorld()
     wake()
   })
@@ -882,7 +1236,7 @@ export async function createEngine(host, options) {
     },
     setZoom(level) {
       zoomLevel = level
-      zoom = zoomFor(level, app.screen.width, app.screen.height, zoneW, zoneH)
+      zoom = zoomNow(app.screen.width, app.screen.height)
       wake()
       return zoom
     },
@@ -892,8 +1246,32 @@ export async function createEngine(host, options) {
     },
     setInset(px) {
       inset = px
+      if (isRoom) zoom = zoomNow(app.screen.width, app.screen.height)
       wake()
     },
+    // The house (PR 3): the pieces placed (and the items they are), editing on or off, the ghost of the piece one
+    // moves ({piece, ok} or null), which piece is lifted, Gen-san's chalk arrow ({ref, tiles} or null).
+    setPieces(list, items) {
+      pieces = list.filter((p) => p.x !== null && p.x !== undefined)
+      catalogue = items ?? catalogue
+      buildPieces()
+    },
+    setEditing(on, selected = null) {
+      editing = on
+      selectedId = selected
+      if (on) {
+        held = null
+        path = []
+      }
+      buildPieces()
+    },
+    ghost: setGhost,
+    chalk(hint) {
+      chalkHint = hint
+      drawMarks()
+      wake()
+    },
+    isRoom,
     tile: () => [...tile],
     zoneId: zone.id,
     facing: () => facing,
@@ -980,6 +1358,8 @@ export async function createEngine(host, options) {
       document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointerup', onUp)
+      canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointercancel', onUp)
       app.ticker.stop()
       app.destroy({ removeView: true, releaseGlobalResources: true }, { children: true })
       Assets.unload(sources.map((s) => s.alias)).catch(() => {})

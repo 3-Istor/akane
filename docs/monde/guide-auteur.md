@@ -52,6 +52,33 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
    furoshiki s'affiche : jamais d'image cassée.
 4. `make monde-check`, puis essaie-le (plus bas, « Tester »).
 
+## Ajouter un meuble ou un objet de la maison (20 minutes)
+
+1. Le mot et la ligne de `objets.json` comme pour tout objet (plus haut), avec sa surface et sa forme :
+   ```json
+   {"id": "zabuton", "word": "...", "seg": [...], "fr": "un coussin", "en": "a cushion", "art": "zabuton",
+    "place": "floor", "size": [1, 1], "rotates": false, "small": true}
+   ```
+   - `place` : `floor` (par terre), `wall` (au mur, jamais sur la fenêtre), `table` (sur un meuble `top` ou dans un
+     objet `holds`) ;
+   - `size` : l'emprise en cases `[largeur, profondeur]`, face au sud (vers toi) ; `rotates` : il tourne (4 sens,
+     l'emprise tourne avec lui) ;
+   - `top` : son dessus reçoit des objets (うえ) ; `holds` : on met des objets dedans (なか) ; `under` : il reste de la
+     place dessous pour un objet `small` (した) ;
+   - `seal` : le sceau (une clé de `backend/app/services/achievements.py`) qui l'offre, une fois ; un sceau donne un
+     seul objet.
+2. Le dessin : demande à Claude « dessine le meuble `<id>` dans `tools/art/monde/maison.py` au trait de kit.py, tel
+   qu'il se tient dans la pièce » ; dans `FURNITURE`, sa taille dans le monde (`w`, `h` en px, 32 par case), son point
+   d'ancrage au sol, la hauteur de son dessus (`top`, en px, là où se posent les objets), ses points de lumière (allumés
+   le soir) et le bec de sa vapeur (`steam`) ; une vue de côté si `rotates`. Un petit objet de table peut rester une
+   icône carrée d'`objets.py`, avec sa taille dans `ROOM_OBJECTS` de `build.py`.
+3. `cd tools/art/monde && python3 build.py` : les icônes du sac, `art.json` (`obj:<art>`) et les atlas
+   `frontend/public/monde/maison@2x` et `@3x` (WebP, Chrome par Playwright ; `--no-raster` pour les SVG seuls). La
+   sortie est déterministe ; `backend/app/test_house.py` vérifie que chaque objet de la maison a son cadre et que les
+   textures restent sous 1,5 Mo.
+4. `make monde-check`, puis dans le serveur de dev : `#/monde?give=<id>`, entrer dans la maison (la porte au toit de
+   cuivre), « Ranger », poser l'objet.
+
 ## Ajouter une quête (30 minutes)
 
 1. Copie `quetes/_modele.json` en `quetes/<id>.json` (le nom du fichier est l'`id`), choisis l'habitant qui la
@@ -67,9 +94,14 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
 | `give` | `obj`, `count`, `prompt`, `wrong`, `after` | donne depuis son sac | par le serveur (il faut les avoir) |
 | `listen` | `word` (le mot que Suzu dit), `board`, `want`, `prompt`, `wrong`, `after` | entend le mot, touche l'objet | par le serveur ; sans audio, le mot s'écrit en kana |
 | `build` | `build` (réponses acceptées en jetons `{t, r?, alt?}`, la première est le modèle), `distractors`, `prompt`, `wrong`, `after` | compose la phrase en étiquettes | par le serveur (mêmes règles que les scènes : kanji ou kana, ponctuation ignorée) |
-| `go` | `zone`, `place`, `prompt`, `after` | va jusqu'au lieu (un anneau vermillon le montre) | à l'arrivée |
+| `go` | `zone`, `place`, `prompt`, `after` | va jusqu'au lieu (un anneau vermillon le montre) | par le serveur, à deux cases du lieu au plus, d'après la dernière position enregistrée |
+| `place` | `objs` (les objets acceptés), `ref` (l'objet de référence), `rel` (`mae`, `ushiro`, `yoko`, `ue`, `shita`, `naka`), `prompt`, `wrong`, `after` | pose un objet dans sa maison, dans l'éditeur | par le serveur : la disposition entière doit être valable, puis la relation (まえ : la rangée devant la référence, selon son orientation ; よこ : à gauche ou à droite ; うしろ : derrière ; うえ : sur son dessus ; なか : dedans ; した : rangé dessous) ; une erreur dessine la flèche de craie |
 
-   Toute étape peut donner des objets quand elle est réussie (`gives: [{item, n}]`). Les récompenses de la quête
+   Toute étape peut donner des objets quand elle est réussie (`gives: [{item, n}]` ; dans une quête de la maison,
+   `at: [x, y, rot]` le pose directement dans la pièce s'il y a la place, sinon dans le sac), une option de `choose`
+   aussi (`gives` de l'option choisie : la chaise que l'on préfère) ; un `choose` de goût (`"taste": true`, toutes les
+   options justes) ne dit pas « Juste ». Le mot d'une étape `listen` n'est jamais envoyé au navigateur : son audio est
+   copié sous un nom opaque par `python3 tools/voice/monde_voices.py listen` (puis `make_index.py`). Les récompenses de la quête
    (`rewards`) : `item` (avec `n`), `flag`, `story`, `letter`, `secret`.
 3. Conditions (`requires`, `ok_if`, `when` d'une réplique d'attente, `requires` d'une sortie) : `session_done`,
    `quests_done`, `retained_at_least`, `daypart_in` (`matin`, `jour`, `soir`, `nuit`, heure de Paris), `season_in`,
@@ -104,6 +136,9 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
 cd backend && .venv/bin/python scripts/dev_server.py --seed --session-done --monde-debug --port 8104
 cd frontend && BACKEND_HOST=http://127.0.0.1:8104 npx vite --port 5194
 ```
+
+Les réponses aux étapes et les rangements de la maison sont limités à 30 par minute (table `world_actions`) : un test
+qui en enchaîne davantage avance l'horloge.
 
 `--monde-debug` (serveur de dev seulement) ouvre toutes les quêtes quelles que soient leurs conditions, et
 `#/monde?give=<id>` met l'objet `<id>` dans ton sac. Les tests du backend (`backend/app/test_monde.py`) rejouent le
