@@ -350,15 +350,19 @@ def kon_look(ctx: "Ctx") -> dict:
 
 DAILY_MAX = 2  # one request of the day, a second once the first is done, never a third
 DAILY_REST = timedelta(days=6)  # a request done is not asked again for this long, while others are there
+# A request of the day is offered even to a beginner: when none has COVERAGE of its words met, the few with the most
+# met words still come (every word of a request is glossed), so the requests never wait for hundreds of cards.
+DAILY_CLOSEST = 3
 
 
-def _offerable(ctx: "Ctx", quest: content.Quest) -> str | None:
-    """None when the quest may be offered now, else why not: requires, words (with the first unknown one), week."""
+def _offerable(ctx: "Ctx", quest: content.Quest, words: bool = True) -> str | None:
+    """None when the quest may be offered now, else why not: requires, words (with the first unknown one), week.
+    `words=False`: the share of words met is not asked (the requests of the day, see daily_picks)."""
     if DEBUG:
         return None
     if not ctx.holds(quest.requires):
         return "requires"
-    if not quest.starter:
+    if not quest.starter and words:
         words = quest.known_words()
         known = ctx.card_states(set(words))
         if words and len(known) < COVERAGE * len(words):
@@ -370,6 +374,12 @@ def _offerable(ctx: "Ctx", quest: content.Quest) -> str | None:
                         ctx.now - datetime.fromisoformat(at) < MAIN_EVERY:
                     return "week"
     return None
+
+
+def _coverage(ctx: "Ctx", quest: content.Quest) -> float:
+    """The share of the quest's words with a meaning card introduced (1 for a quest with none)."""
+    words = quest.known_words()
+    return len(ctx.card_states(set(words))) / len(words) if words else 1.0
 
 
 def _pressing_slugs(ctx: "Ctx", slugs: set[str]) -> set[str]:
@@ -404,12 +414,16 @@ def daily_picks(ctx: "Ctx") -> list[str]:
     last = progress.get("daily_last") or {}
     pool = [q for q in world.quests.values() if q.kind == "daily" and q.id not in picks and not (
         last.get(q.id) == today)]
-    pool = [q for q in pool if _offerable(ctx, q) is None]
+    pool = [q for q in pool if _offerable(ctx, q, words=False) is None]
     if not pool:
         return picks
     rested = [q for q in pool if not last.get(q.id) or
               days.today(ctx.now) - date_.fromisoformat(last[q.id]) >= DAILY_REST]
     pool = rested or pool
+    # Those whose words the learner has met (COVERAGE) first; a beginner who has met too few for any still gets the
+    # DAILY_CLOSEST nearest ones, never nothing.
+    covered = [q for q in pool if _coverage(ctx, q) >= COVERAGE]
+    pool = covered or sorted(pool, key=lambda q: (-_coverage(ctx, q), q.id))[:DAILY_CLOSEST]
     pressing = _pressing_slugs(ctx, {w for q in pool for w in q.known_words()})
     preferred = [q for q in pool if pressing & set(q.known_words())] or pool
     rnd = random.Random(f"{ctx.user.id}|{today}|{len(picks)}")
@@ -440,7 +454,8 @@ def quest_status(ctx: Ctx, quest: content.Quest) -> dict:
         return {**out, "status": "done"}
     if steps or mine.get("started_at"):
         return {**out, "status": "active"}
-    why = _offerable(ctx, quest)
+    # A request of the day picked today is there whatever share of its words is met (daily_picks chose it).
+    why = _offerable(ctx, quest, words=quest.kind != "daily")
     if why == "words":
         unknown = [w for w in quest.known_words() if w not in ctx.card_states(set(quest.known_words()))]
         return {**out, "status": "hidden", "why": "words", "soon": unknown[0]}
@@ -485,7 +500,9 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
     if not unlocked(db, user, now):
         return {"locked": True}
     world = content.content()
-    row = _player(db, user, now)
+    # Locked (PostgreSQL's FOR UPDATE): this read may write progress (the requests of the day, Kon's best), and a
+    # step answered at the same moment must not be overwritten by a copy of progress read before it.
+    row = _player(db, user, now, lock=True)
     row.seen_at = now
     profile = db.get(Profile, user.id)
     ctx = Ctx(db, user, row, now)

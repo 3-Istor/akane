@@ -217,6 +217,35 @@ def test_the_requests_prefer_the_words_due_today(client, synced, after_pilot, mo
     assert words & set(world.quests[picked].known_words())
 
 
+def test_a_beginner_still_gets_a_request_of_the_day(client, synced, retained):
+    """Brian, past the pilot with only a few cards: no request has 90 % of its words met, yet one comes, among the
+    closest to his words, and he can play it to the end (every word of a request is glossed)."""
+    from app.models import Item
+    from app.services import srs
+    from app.test_monde import NOW
+
+    world = content.content()
+    user = ready(client, synced)
+    for q in ("prologue", "pilote-1-aisatsu", "pilote-2-ringo"):
+        play(client, q)
+        later(61)
+    # Two words of d-kon-michi met (a third of it): the closest request, none covered.
+    for item in synced.query(Item).filter(Item.slug.in_(["michi", "doko"])):
+        synced.add(srs.new_card(user.id, item.id, NOW - timedelta(days=3)))
+    synced.commit()
+    state = client.get("/api/monde").json()
+    assert len(state["daily"]) == 1
+    first = state["daily"][0]["quest"]
+    assert world.quests[first].kind == "daily" and state["quests"][first]["status"] == "open"
+    ranked = sorted((q for q in world.quests.values() if q.kind == "daily" and not q.requires.retained_at_least),
+                    key=lambda q: (-len(set(q.known_words()) & {"michi", "doko"}) / len(q.known_words()), q.id))
+    assert first in [q.id for q in ranked[:service.DAILY_CLOSEST]]
+    play_any(client, first)
+    assert client.get("/api/monde").json()["quests"][first]["status"] == "done"
+    # The other quests keep the 90 % rule (Kon's snack: hidden until its words are met).
+    assert state["quests"]["kon-oyatsu"]["status"] == "hidden"
+
+
 # ---------------------------------------------------------------- the secrets
 
 

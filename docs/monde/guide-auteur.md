@@ -135,7 +135,9 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
 
 Une quête de `"kind": "daily"` : courte (deux ou trois étapes), après le pilote (`"requires": {"quests_done":
 ["pilote-2-ringo"]}`). Le serveur en choisit une par jour (deux au plus), parmi celles dont les conditions tiennent et
-dont 90 % des mots sont connus, en préférant celles sur un mot dû aujourd'hui. Ses `rewards` d'objet ne sont donnés que
+dont 90 % des mots sont connus, en préférant celles sur un mot dû aujourd'hui ; si aucune n'atteint 90 % (un débutant),
+les trois plus proches de ses mots restent proposées (tout y est glosé), pour qu'une demande vienne toujours. Ses
+`rewards` d'objet ne sont donnés que
 la première fois. Si son habitant se tient sous la brume, `requires.retained_at_least` doit être au moins le seuil du
 lieu (le validateur le rappelle).
 

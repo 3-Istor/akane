@@ -480,7 +480,8 @@ hill under the mist (zone `areas`: rectangles opened at `opens_at` retained word
 `when` (clock and sky only: `hours` in Paris time, `weekday_in`, `weather_in`, `full_moon`, plus the old ones), Kon as
 the words made him (`GET /api/monde` `kon`: bell 10, gold ears 100, two-tailed shadow 200, tails at 250, 500, 1000,
 never lost: `progress.kon_best`), the requests of the day (quests `daily`, ten; `daily` in the state; picked by the
-server for the Paris day, words due or relearning first, a second once the first is done, never a third, not again
+server for the Paris day, words due or relearning first, those with 90 % of their words met else the three closest
+(a beginner gets one too), a second once the first is done, never a third, not again
 for six days, objects the first time only), garlands lit by `GET /api/map` (a prop's `district`), the 20 secrets of
 the bible (`content/monde/secrets.json`, `POST /api/monde/secrets/{id}` `{zone, x, y}` -> `{found: false}` or the
 secret, judged on Paris time, place, mist, an emote within 30 s; found ones in `progress.secrets`, shown as "Mes
