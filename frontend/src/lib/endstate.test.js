@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   markStoryEnd,
   readSessionDone,
+  readSessionSteps,
   readStoryEnd,
   saveSessionDone,
+  saveSessionStep,
+  sessionStepsKey,
   saveStoryEnd,
   sessionDoneKey,
   storyEndKey,
@@ -121,5 +124,34 @@ describe('which face of a story finished today', () => {
     markStoryEnd('ramen', false, w) // "Relire l'histoire"
     expect(w.location.hash).toBe('#/story/ramen')
     expect(() => markStoryEnd('ramen', true, { history: undefined, location: undefined })).not.toThrow()
+  })
+})
+
+describe('session steps put off today', () => {
+  it('keeps Kon’s notebook and the twins passed today, so coming back does not ask them again', () => {
+    const storage = memoryStorage()
+    expect(readSessionSteps({ storage, day: '2026-12-06' })).toEqual([])
+    saveSessionStep('kon', { storage, day: '2026-12-06' })
+    saveSessionStep('kon', { storage, day: '2026-12-06' })
+    saveSessionStep('twins', { storage, day: '2026-12-06' })
+    saveSessionStep('story', { storage, day: '2026-12-06' })
+    expect(readSessionSteps({ storage, day: '2026-12-06' })).toEqual(['kon', 'twins'])
+  })
+
+  it('forgets them the next day', () => {
+    const storage = memoryStorage()
+    saveSessionStep('kon', { storage, day: '2026-12-06' })
+    expect(readSessionSteps({ storage, day: '2026-12-07' })).toEqual([])
+    saveSessionStep('twins', { storage, day: '2026-12-07' })
+    expect(storage.data.has(sessionStepsKey('2026-12-06'))).toBe(false)
+    expect(readSessionSteps({ storage, day: '2026-12-07' })).toEqual(['twins'])
+  })
+
+  it('reads nothing from a broken or missing storage', () => {
+    const storage = memoryStorage()
+    storage.setItem(sessionStepsKey('2026-12-06'), '{oops')
+    expect(readSessionSteps({ storage, day: '2026-12-06' })).toEqual([])
+    expect(readSessionSteps({ storage: null, day: '2026-12-06' })).toEqual([])
+    saveSessionStep('kon', { storage: null, day: '2026-12-06' })
   })
 })

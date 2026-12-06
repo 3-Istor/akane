@@ -10,7 +10,14 @@ solid yet. The day's session is capped at `users.session_due_cap` due cards (mig
 60 by default, 30, 60, 100 or 0 for no limit; Réglages "Ma séance", `GET/PATCH /api/me`): `POST /api/session/start`
 serves the night plan's focus, the vigil and the pressing words first as before, then the lowest estimated recall
 and the most overdue, up to what is left of the day's cap (cards reviewed today count, a card begun today always
-comes back, today's new words are outside the cap: the quota of new words is their limit); the others stay due for the next days, FSRS untouched. The UI is in French or English, per learner
+comes back, today's new words are outside the cap: the quota of new words is their limit); the others stay due for the next days, FSRS untouched. Called again the same Paris
+day (the browser's back, a reload, the service worker's update, Home, another device), it resumes the day's session
+(`TodayReviews` in `app/services/session.py`): a card answered today whose last answer of the day was not "again" and
+whose due was not moved since (Mes erreurs' `review-now`) is not served again until tomorrow, even when its learning
+step of a few minutes is over; `done_today` counts them and `week` comes once the day is recorded. The Session screen
+(`lib/sessionResume.js`) goes on after them ("4 / 12"), shows Kon's notebook and the end after a resumed queue, the
+end screen once the day is recorded, and Kon's notebook or the twins put off today stay off (`akane.session.steps.<day>`,
+`lib/endstate.js`). The UI is in French or English, per learner
 (profile setting, else the device's language): interface strings live in `frontend/src/i18n/` (`fr.js` and `en.js`,
 same keys, `t(key, vars)`), and the API answers in the language of the request (`users.language`, else
 `Accept-Language`, else French), with French fields as fallback. API fields keep their `_fr` names whatever the
