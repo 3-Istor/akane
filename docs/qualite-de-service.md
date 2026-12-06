@@ -159,6 +159,14 @@ cascade de l'Accueil (4 vagues : prêt à ≈1,3 s à froid, complet à 0,5 à 1
 de mise en page (0,13 à 0,33) les dépasse. En local sur une machine très chargée, un budget de temps peut sauter :
 relancer, ou comparer avec le job de la CI.
 
+Ouverture de la séance (2026-12-06, `session` dans `browser-budget.json`, `test_browser_session_opens_without_a_jump`) :
+depuis l'Accueil, CPU x4 et réseau de la mesure, `POST /api/session/start` retenu 600 ms. Le soleil vermillon derrière
+la carte (`.session__sun`) est relevé à chaque image et ne doit jamais bouger ; les décalages de mise en page, du tap à
+une seconde après la première carte, restent sous 0,01. Avant : le soleil était en haut (`session--calm`, -146 px)
+pendant « On prépare tes cartes… » puis tombait derrière la carte (108 px), CLS 0,055 ; la rangée « Sûr·e / Je tente »
+arrivait ensuite sous une carte déjà affichée (0,02). Après : CLS 0,0001 (le compteur « 4 / 12 » qui apparaît dans
+l'en-tête), le soleil à 108 px dès la première image.
+
 ### Backend (`tools/qos/backend-budget.json`)
 
 p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus grand nombre d'instructions d'un appel
