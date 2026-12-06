@@ -321,3 +321,9 @@ def test_repository_kana_become_one_file_per_sound():
     assert by_key["kana/shi"] == "し" and by_key["kana/di"] == "ぢ"
     assert all(len(j["text"]) <= 2 for j in jobs)
     assert not any(j["key"].startswith("kana/") for j in av.collect_jobs(av.DEFAULT_CONTENT, "words"))
+
+
+def test_kana_sounds_are_said_in_katakana_so_ha_and_he_are_not_read_as_particles():
+    spoken = {j["key"]: j["spoken"] for j in av.collect_jobs(av.DEFAULT_CONTENT, "kana")}
+
+    assert (spoken["kana/ha"], spoken["kana/he"], spoken["kana/kya"]) == ("ハ", "ヘ", "キャ")
