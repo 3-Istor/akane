@@ -258,6 +258,7 @@ export default function Home() {
     <main className="home" aria-busy={home ? undefined : 'true'}>
       <h1 className="visually-hidden">{me ? t('home.hello', { name: me.display_name }) : t('home.helloAlone')}</h1>
       <Shrine
+        world={me?.flags?.monde === true ? (session?.completed_today ? 'open' : 'locked') : 'off'}
         name={profile ? profile.nickname || profile.display_name : undefined}
         corner={
           <a href="#/profil" className="home__avatar" aria-label={t('home.profileLink')}>
