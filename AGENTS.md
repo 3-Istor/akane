@@ -566,7 +566,8 @@ in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk, except the strings of a lazy screen kept in `i18n/<name>.js` (`{fr, en}`, same keys,
-registered by `addTexts` at the top of the screen's module, checked by `i18n.test.js`; `i18n/episodes.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+registered by `addTexts` at the top of the screen's module, checked by `i18n.test.js` with the files allowed to read them; `i18n/episodes.js`, `labo.js` for the Labo's demos,
+`placement.js`, `quartiers.js` for the map, registered by `QuartersMap.jsx`, and `story.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
 Tab moves (`docs/qualite-de-service.md`, « Fluidité, troisième passe »): the render a slide waits for stays under
 100 ms at CPU x4 (`akane:nav-render` of `router.js`, checked by `make qos-browser`); what lies below the fold of a tab
 goes in `components/AfterMove.jsx`, a still `<Art>` is an image (its CSS variables written in with `vars`), nothing in a

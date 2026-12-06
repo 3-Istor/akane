@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deleteMapFocus, getKept, peekKept, putMapFocus } from '../../api.js'
-import { useT } from '../../i18n/index.js'
+import quartiersTexts from '../../i18n/quartiers.js'
+import { addTexts, useT } from '../../i18n/index.js'
 import { errorMessage } from '../../lib/errors.js'
 import { liftLoops, pauseOffscreen, reducedMotion } from '../../lib/motion.js'
 import {
@@ -33,6 +34,9 @@ import Banner from '../Banner.jsx'
 import Button from '../Button.jsx'
 import DistrictSheet from './DistrictSheet.jsx'
 import './Quarters.css'
+
+// This screen's texts, out of the main chunk (i18n/quartiers.js).
+addTexts(quartiersTexts)
 
 // Les quartiers du sanctuaire (docs/superpowers/specs/2026-12-05-quartiers.md): the village seen from above, the
 // shrine at the top, twelve districts around the square, one lantern per word lit by its meaning card. The backdrop

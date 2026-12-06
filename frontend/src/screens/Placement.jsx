@@ -5,11 +5,15 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Segments from '../components/Segments.jsx'
-import { useT } from '../i18n/index.js'
+import placementTexts from '../i18n/placement.js'
+import { addTexts, useT } from '../i18n/index.js'
 import { errorMessage } from '../lib/errors.js'
 import { placementLists } from '../lib/placement.js'
 import { go } from '../router.js'
 import './Placement.css'
+
+// This screen's texts, out of the main chunk (i18n/placement.js).
+addTexts(placementTexts)
 
 const ANSWERS = [
   { value: 'known', label: 'placement.known', variant: 'primary' },
