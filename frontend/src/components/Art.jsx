@@ -7,7 +7,8 @@ import './Art.css'
 const FILES = import.meta.glob('../art/*.svg', { query: '?raw', import: 'default' })
 const cache = new Map()
 
-function load(name) {
+// The SVG of a picture, from its own chunk (rejects when the chunk cannot be fetched: offline before it was kept).
+export function loadArt(name) {
   const key = `../art/${name}.svg`
   if (cache.has(key)) return Promise.resolve(cache.get(key))
   const loader = FILES[key]
@@ -27,7 +28,7 @@ export function useArt(name) {
       setSvg(cache.get(key))
       return
     }
-    load(name)
+    loadArt(name)
       .then((text) => !ignore && setSvg(text))
       .catch(() => {}) // A missing picture leaves its frame empty; the screen still works.
     return () => {
