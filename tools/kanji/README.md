@@ -19,3 +19,21 @@ applique au chargement.
 
 Tests : `backend/.venv/bin/python -m pytest tools/kanji -q` (lancés aussi par `make check`). À relancer quand des mots arrivent dans `backend/content/words/`
 (`test_every_kanji_of_akane_has_strokes_and_every_component_a_keyword` le rappelle).
+
+## Pourquoi ce kanji, pourquoi ce mot (étymologies)
+
+`origins.py` lit, pour les 546 kanji et les mots d'Akane, les étymologies du Wiktionnaire anglais (CC BY-SA 4.0) dans
+l'extraction Wiktextract de kaikki.org. Bibliothèque standard seulement ; une requête à la fois avec une pause
+(`--delay`, 0,4 s par défaut), cache dans `tools/kanji/.origins-cache/` (ignoré par git) : relancé, il ne télécharge
+que ce qui manque. Il écrit les extraits bruts et leur page dans `tools/kanji/origins-raw.json`.
+
+    python3 -I tools/kanji/origins.py              # télécharge ce qui manque, écrit origins-raw.json
+    python3 -I tools/kanji/origins.py --offline    # réécrit origins-raw.json depuis le cache seul
+    python3 -I tools/kanji/origins.py --show 先     # ce que le cache dit d'un kanji ou d'un mot
+
+`backend/content/kanji/origins.json` s'écrit ensuite à la main à partir de ces extraits, court, en français et en
+anglais, fidèle à la source (le type de formation, les morceaux et leur rôle, une ou deux phrases d'histoire ; pour un
+mot, sa composition littérale quand elle l'explique), avec la page source en `src`. Jamais une astuce de mémoire : quand
+la source dit l'explication traditionnelle discutée ou fausse, le texte le dit ; sans rien de sûr, pas d'entrée. Le
+contrôle du contenu (`app/content/origins.py`) vérifie le schéma et que chaque kanji et chaque mot existe ;
+`tools/fonts/test_fonts.py` refuse un caractère absent des polices.
