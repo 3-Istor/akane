@@ -7,12 +7,21 @@ export const getMonde = () => request('GET', '/monde')
 export const getMondeContent = () => request('GET', '/monde/content')
 export const putPosition = (zone, x, y, facing) => request('PUT', '/monde/position', { zone, x, y, facing })
 // -> {ok, reply: [line], answer, miss, next: step id | null, done, granted, rewards, inventory, offer, flags}
+// A `go` step's answer is where one stands, {zone, x, y}: the server takes it when it is reachable.
 export const postStep = (quest, step, answer = null) =>
   request('POST', `/monde/quests/${encodeURIComponent(quest)}/steps/${encodeURIComponent(step)}`, { answer })
 // The house's whole layout ([{id, x, y, rot}]); what is not in it goes back to the bag -> {room, pieces}
 export const putHouse = (pieces) => request('PUT', '/monde/house', { pieces })
 // The `monde` pack's new words met in a quest, to the reviews (three a day from tomorrow) -> {added, words}
 export const postWords = (slugs) => request('POST', '/monde/words', { slugs })
+// Les voisins (PR 4): the other travellers seen here in the last 90 s -> {zone, window, travellers: [{id, name,
+// avatar, x, y, facing, emote, emote_at, house}]}; one of the six emotes; "Voyager discrètement" and the house open
+// to visits ({hidden, house_public}); a house its owner opened, read only -> {owner, room, pieces}.
+export const getPresence = (zone) => request('GET', `/monde/presence?zone=${encodeURIComponent(zone)}`)
+export const postEmote = (emote) => request('POST', '/monde/emote', { emote })
+export const getWorldSettings = () => request('GET', '/monde/settings')
+export const patchWorldSettings = (body) => request('PATCH', '/monde/settings', body)
+export const getHouseVisit = (id) => request('GET', `/monde/houses/${encodeURIComponent(id)}`)
 // The dev server's --monde-debug only: an object in the bag (#/monde?give=<id>).
 export const debugItem = (item) => request('POST', '/monde/debug/items', { item })
 

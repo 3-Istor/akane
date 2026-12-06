@@ -65,3 +65,18 @@ class PieceIn(BaseModel):
 class HouseIn(BaseModel):
     """The whole layout of the room: the pieces placed (world_items ids); every other one goes back to the bag."""
     pieces: list[PieceIn] = Field(max_length=80)
+
+
+class EmoteIn(BaseModel):
+    emote: Literal["wave", "bow", "heart", "laugh", "surprise", "sleepy"]
+
+
+class WorldSettingsIn(BaseModel):
+    """"Voyager discrètement" (invisible to others, who stay visible to you) and the house open to visits."""
+    hidden: bool | None = None
+    house_public: bool | None = None
+
+
+class WorldSettingsOut(BaseModel):
+    hidden: bool
+    house_public: bool

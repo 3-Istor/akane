@@ -69,8 +69,10 @@ def _floor(zone: content.Zone, x: int, y: int) -> bool:
     return zone.material(x, y) in content.WALKABLE
 
 
-def check(zone: content.Zone, pieces: list[Piece]) -> Layout:
-    """The layout of a room as a whole, or LayoutError. Pure: the caller says which pieces are the learner's."""
+def check(zone: content.Zone, pieces: list[Piece], npcs: set[tuple[int, int]] | None = None) -> Layout:
+    """The layout of a room as a whole, or LayoutError. Pure: the caller says which pieces are the learner's, and
+    which inhabitants' tiles stay free (`npcs`; all of the zone's when not said: monde.house_npcs frees the tile of
+    one who came only for a quest once it is done)."""
     room = zone.room
     if room is None:
         raise LayoutError("room")
@@ -82,7 +84,7 @@ def check(zone: content.Zone, pieces: list[Piece]) -> Layout:
             raise LayoutError("twice", p.id)
         seen.add(p.id)
     forbidden = set(room.keep_free) | {(e.x, e.y) for e in zone.exits} | {(zone.spawn.x, zone.spawn.y)}
-    forbidden |= {(n.x, n.y) for n in zone.npcs}
+    forbidden |= {(n.x, n.y) for n in zone.npcs} if npcs is None else set(npcs)
     forbidden |= {t for pr in zone.props for t in pr.solid_tiles()}
     window = set(room.window)
     by_id = {p.id: p for p in pieces}

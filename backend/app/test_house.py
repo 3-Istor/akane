@@ -330,3 +330,49 @@ def test_the_house_textures_weigh_under_1_5_mb():
                 assert f"obj:{obj.art}" in frames and f"obj:{obj.art}" in art, obj.id
                 if obj.rotates:
                     assert f"obj:{obj.art}-cote" in frames, obj.id
+
+
+# ---------------------------------------------------------------- the PR 3 review: Gen-san's tile, a `go` with its position
+
+
+def test_gensan_s_tile_takes_furniture_once_chapter_3_is_done(client, db):
+    gensan = next(n for n in ZONE().npcs if n.npc == "gensan")
+    user, desk = to_chapter_3(client, db)
+    spare, = give(db, user, "isu-aka")
+    on_him = [{"id": desk, "x": 2, "y": 2}, {"id": spare, "x": gensan.x, "y": gensan.y}]
+    # While he is there (the quest begun), his tile stays free.
+    response = client.put("/api/monde/house", json={"pieces": on_him})
+    assert response.status_code == 422 and "doorway" in response.json()["detail"]
+    step(client, "pilote-3-isu", "choisir", "kuro")
+    chair = next(p["id"] for p in client.get("/api/monde").json()["house"]["pieces"] if p["item"] == "isu-kuro")
+    assert step(client, "pilote-3-isu", "poser", {"layout": [{"id": desk, "x": 2, "y": 2}, {"id": chair, "x": 3, "y": 3}],
+                                                  "piece": chair}).json()["ok"]
+    assert step(client, "pilote-3-isu", "fin").json()["done"]
+    # Gone home: his tile is a tile like any other.
+    response = client.put("/api/monde/house", json={"pieces": on_him + [{"id": chair, "x": 3, "y": 3}]})
+    assert response.status_code == 200, response.text
+    # The pure rule: told which inhabitants stay, only their tiles; not told, every inhabitant's tile.
+    assert house.check(ZONE(), [piece(1, "isu-aka", gensan.x, gensan.y)], npcs=set()) is not None
+    refused([piece(1, "isu-aka", gensan.x, gensan.y)], "doorway")
+
+
+def test_go_takes_the_position_sent_with_it_when_reachable(client, db):
+    from app.models import WorldPlayer
+
+    user = ready(client, db)
+    play(client, "prologue", until="vers-suzu")
+    suzu = content.content().zones["sanctuaire"].place("suzu")
+    near = {"zone": "sanctuaire", "x": suzu.x, "y": suzu.y + 2}
+    # Far from where one last saved, at once: not believed, judged from the last saved position (a miss).
+    res = step(client, "prologue", "vers-suzu", near).json()
+    assert not res["ok"] and res["miss"] == "far"
+    # Not a walkable tile, or another zone: ignored as well.
+    later(30)
+    assert not step(client, "prologue", "vers-suzu", {"zone": "sanctuaire", "x": 0, "y": 0}).json()["ok"]
+    assert not step(client, "prologue", "vers-suzu", {"zone": "village", "x": 19, "y": 3}).json()["ok"]
+    # Reachable in the time since (the arrival sent with the step, nothing saved before): taken, and saved.
+    res = step(client, "prologue", "vers-suzu", near).json()
+    assert res["ok"], res
+    row = db.get(WorldPlayer, user.id)
+    db.refresh(row)
+    assert (row.x, row.y) == (near["x"], near["y"])

@@ -61,6 +61,9 @@
   "GET /api/monde": {"p95_ms": 50, "queries": 5},
   "GET /api/monde#done": {"url": "/api/monde", "session_done": true, "p95_ms": 50, "queries": 10},
   "GET /api/monde/content": {"session_done": true, "p95_ms": 100, "queries": 5},
+  "GET /api/monde/presence": {"url": "/api/monde/presence?zone=village", "session_done": true, "p95_ms": 30, "queries": 5},
+  "GET /api/monde/settings": {"p95_ms": 30, "queries": 5},
+  "GET /api/monde/houses/{owner_id}": {"url": "/api/monde/houses/{neighbour}", "session_done": true, "p95_ms": 50, "queries": 8},
   "GET /api/db/status": {"p95_ms": 50, "queries": 4}
  }
 }

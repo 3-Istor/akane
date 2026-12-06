@@ -74,11 +74,12 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
         EarWord(user_id=uid, item_id=item.id),
         TimeSpent(user_id=uid, day=date(2026, 12, 2), activity="session", seconds=600),
         WorldPlayer(user_id=uid, zone="sanctuaire", x=7, y=28, facing="n", progress={"quests": {}}, seen_at=NOW,
-                    updated_at=NOW),
+                    updated_at=NOW, hidden=True, house_public=True, emote="wave", emote_at=NOW),
         WorldItem(user_id=uid, item_id="ringo-aka", source="quest:pilote-2-ringo", acquired_at=NOW),
         WorldItem(user_id=uid, item_id="tsukue", source="step:pilote-3-isu/cadeau", acquired_at=NOW, room="maison",
                   x=2, y=2, rot=0),
         WorldAction(user_id=uid, kind="step", created_at=NOW),
+        WorldAction(user_id=uid, kind="emote", created_at=NOW),
     ])
     db.commit()
 

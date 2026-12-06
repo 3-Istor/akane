@@ -11,8 +11,9 @@ go (the player stands within two tiles of the step's place, in its zone, as last
 house where the inhabitant says: まえ, うしろ, よこ, うえ, した, なか; services/house.py). A miss never blocks: the inhabitant reacts, the right answer is shown after
 two misses (lib/choice.js's rule), one tries again.
 
-Presence of others (PR 4) will read world_players by (zone, seen_at); what another learner may ever see is
-{public_name, avatar, zone, x, y, facing, emote, emote_at}, never `progress` nor `world_items`.
+Presence of others (PR 4, services/presence.py) reads world_players by (zone, seen_at); what another learner may ever
+see is {public_name, avatar, zone, x, y, facing, emote, emote_at} and, if its owner opened it, the house's placed
+pieces: never `progress` nor the bag of `world_items`.
 """
 import random
 import unicodedata
@@ -41,10 +42,14 @@ COVERAGE = 0.9  # share of a quest's words the learner must have met (a meaning 
 MAIN_EVERY = timedelta(days=7)  # at most one quest of the main thread a week (the pilot's starters apart)
 WORDS_PER_DAY = 3
 GO_RADIUS = 2  # a `go` step is reached within 2 tiles of its place (monde/quest.js `arrived`)
+# A `go` step may carry where the app stands ({zone, x, y}): taken when it is a walkable tile of the zone one is in,
+# reachable from the last saved position at this many tiles a second (the avatar walks 4), plus a little slack.
+GO_REACH_PER_S = 5
+GO_REACH_SLACK = 3
 ROOM = "maison"  # the learner's house (zones/maison.json)
 # The world's writes, counted in the database (world_actions) so the cap holds whatever pod answers: answers to the
 # quests' steps and layouts of the house, per minute.
-RATE = {"step": 30, "house": 30}
+RATE = {"step": 30, "house": 30, "emote": 10}
 RATE_WINDOW = timedelta(minutes=1)
 RATE_KEEP = timedelta(minutes=10)  # rows older than this are of no use: purged, for every learner, at each write
 
@@ -333,6 +338,7 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
         "words": _met_words(db, user, ctx, lang),
         "house": house_out(db, user, rows),
         "gifts": gifts,
+        "settings": {"hidden": bool(row.hidden), "house_public": bool(row.house_public)},
         "debug": DEBUG,
     }
     db.commit()
@@ -420,6 +426,18 @@ def _pieces(db: Session, user: User, layout, lock: bool = False) -> list[house.P
     return out
 
 
+def house_npcs(ctx: "Ctx") -> set[tuple[int, int]]:
+    """The tiles of the house no piece may take for its inhabitants: one who lives there always, and one who comes
+    only during a quest (Gen-san, chapter 3) until that quest is done; then his tile is free like any other."""
+    world = content.content()
+    out = set()
+    for n in world.zones[ROOM].npcs:
+        quest = world.quests.get(n.during) if n.during else None
+        if quest is None or not ctx.done(quest):
+            out.add((n.x, n.y))
+    return out
+
+
 def _store_layout(db: Session, user: User, pieces: list[house.Piece]) -> None:
     """The room as laid out: the pieces listed in their place, every other piece of the room back in the bag."""
     placed = {p.id: p for p in pieces}
@@ -442,7 +460,7 @@ def save_house(db: Session, user: User, now: datetime, layout) -> dict:
     zone = content.content().zones[ROOM]
     try:
         pieces = _pieces(db, user, layout)
-        house.check(zone, pieces)
+        house.check(zone, pieces, npcs=house_npcs(Ctx(db, user, row, now)))
     except house.LayoutError as e:
         raise Invalid(f"Layout refused: {e.code}" + (f" (piece {e.piece})" if e.piece is not None else "")) from e
     _store_layout(db, user, pieces)
@@ -464,11 +482,13 @@ def _auto_place(db: Session, user: User, item_id: str, at: tuple[int, int, int],
     others = [house.Piece(id=p["id"], item=content.content().items[p["item"]], x=p["x"], y=p["y"], rot=p["rot"])
               for p in current if p["x"] is not None and p["id"] != row.id]
     x0, y0, rot = at
+    row_ = db.get(WorldPlayer, user.id)
+    npcs = house_npcs(Ctx(db, user, row_, now)) if row_ is not None else None
     spots = sorted(((x, y) for y in range(zone.height) for x in range(zone.width)),
                    key=lambda t: (abs(t[0] - x0) + abs(t[1] - y0), t[1], t[0]))
     for x, y in spots:
         try:
-            house.check(zone, others + [house.Piece(id=row.id, item=obj, x=x, y=y, rot=rot)])
+            house.check(zone, others + [house.Piece(id=row.id, item=obj, x=x, y=y, rot=rot)], npcs=npcs)
         except house.LayoutError:
             continue
         row.room, row.x, row.y, row.rot = ROOM, x, y, rot
@@ -765,6 +785,26 @@ def _judge(ctx: Ctx, step: content.Step, answer, lang: str, already: bool) -> tu
     raise Invalid("Unknown step type")
 
 
+def _take_position(ctx: Ctx, answer) -> None:
+    """A `go` step's answer may be where the app stands, {zone, x, y} (so an arrival judged a moment after it was
+    reached never depends on a position saved first, nor on the one-move-a-second rule). Taken, and saved, only when
+    it is a walkable tile of the zone one is in, reachable from the last saved position in the time since; anything
+    else is ignored and the step is judged from the last saved position (the rule an older app relies on)."""
+    if not isinstance(answer, dict):
+        return
+    zone_id, x, y = answer.get("zone"), answer.get("x"), answer.get("y")
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (x, y)) or zone_id != ctx.row.zone:
+        return
+    zone = content.content().zones.get(zone_id)
+    if zone is None or not zone.walkable(x, y):
+        return
+    elapsed = max(0.0, (ctx.now - srs.as_utc(ctx.row.updated_at)).total_seconds())
+    if abs(x - ctx.row.x) + abs(y - ctx.row.y) > GO_REACH_PER_S * elapsed + GO_REACH_SLACK:
+        return
+    ctx.row.x, ctx.row.y = x, y
+    ctx.row.seen_at = ctx.row.updated_at = ctx.now
+
+
 def _judge_place(ctx: Ctx, step: content.Step, answer, lang: str):
     """A `place` step: {layout: [{id, x, y, rot}], piece: id}, the whole room as the learner laid it out and the piece
     they put. The layout must be valid (422 otherwise), the piece one of `objs`, and it must stand where `rel` says
@@ -774,7 +814,7 @@ def _judge_place(ctx: Ctx, step: content.Step, answer, lang: str):
     zone = content.content().zones[ROOM]
     try:
         pieces = _pieces(ctx.db, ctx.user, answer.get("layout"))
-        layout = house.check(zone, pieces)
+        layout = house.check(zone, pieces, npcs=house_npcs(ctx))
     except house.LayoutError as e:
         raise Invalid(f"Layout refused: {e.code}" + (f" (piece {e.piece})" if e.piece is not None else "")) from e
     target = layout.pieces.get(answer["piece"])
@@ -816,6 +856,8 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     if step.id not in done and step.id != current:
         raise NotYet("An earlier step comes first")
     already = step.id in done
+    if step.type == "go" and not already:
+        _take_position(ctx, answer)
     if already and step.type in ("pick", "give", "go", "place"):
         ok, reply, right, kind = True, _lines(step.after, lang), None, None
     else:
