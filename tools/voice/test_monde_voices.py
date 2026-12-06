@@ -80,7 +80,13 @@ def test_readings_fix_the_said_text_never_the_line_nor_its_key():
     assert lecon["said"] == "むかしわね、みどりも「あお」だったのよ。"
     assert lecon["overrides"] == ["むかしはね"]
     changed = {k for k, j in jobs.items() if j["said"] != j["text"]}
-    assert {jobs[k]["npc"] for k in changed} == {"obaachan"} and len(changed) == 3  # her lesson, idle, kettle
+    assert changed  # Obaachan's lesson at least; any speaker may have some
+    for k, j in jobs.items():
+        # The line shown and its key are the uncorrected ones; only the text said changes, and only by a correction.
+        assert (j["text"], j["key"]) == (plain[k]["text"], plain[k]["key"])
+        assert j["key"] == mv.audio_key(j["voice"], j["text"])
+        assert plain[k]["said"] == plain[k]["text"] and plain[k]["overrides"] == []
+        assert (j["said"] != j["text"]) == bool(j["overrides"]) == (k in changed)
     # The lessons' audio never sees a correction scoped to the world.
     assert "むかしはね" not in {o["text"] for o in mv.av.load_readings(mv.av.DEFAULT_READINGS)}
 
