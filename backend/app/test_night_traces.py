@@ -32,13 +32,13 @@ def test_the_digest_served_and_the_plan_saved_are_traced(mcp, db, world):
     _, tool = mcp
     aiko = world["aiko"]
     choose(db, aiko)
-    is_error, served = tool("get_learner_digest", {"user_id": aiko.id})
+    is_error, served = tool("akane__get_learner_digest", {"user_id": aiko.id})
     assert not is_error
     trace = db.query(NightTrace).one()
     assert trace.digest == json.loads(served) and trace.plan is None and trace.day == DAY
 
     plan = a_plan(world).model_dump()
-    is_error, text = tool("save_plan", {"user_id": aiko.id, "plan": plan, "prompt_version": VERSION,
+    is_error, text = tool("akane__save_plan", {"user_id": aiko.id, "plan": plan, "prompt_version": VERSION,
                                         "model": "claude-sonnet-5-5"})
     assert not is_error, text
     db.expire_all()
@@ -53,7 +53,7 @@ def test_save_plan_without_a_version_still_works(mcp, db, world):
     """The previous instructions never pass prompt_version: the plan is saved, its version is unknown."""
     _, tool = mcp
     choose(db, world["aiko"])
-    is_error, _ = tool("save_plan", {"user_id": world["aiko"].id, "plan": a_plan(world).model_dump()})
+    is_error, _ = tool("akane__save_plan", {"user_id": world["aiko"].id, "plan": a_plan(world).model_dump()})
     assert not is_error
     trace = db.query(NightTrace).one()
     assert trace.prompt_version is None and trace.digest is None and trace.plan_id is not None
@@ -63,7 +63,7 @@ def test_save_plan_refuses_a_malformed_version(mcp, db, world):
     _, tool = mcp
     choose(db, world["aiko"])
     for bad in ("v" * 41, "<b>1</b>", "", "2026 12 03"):
-        is_error, _ = tool("save_plan", {"user_id": world["aiko"].id, "plan": a_plan(world).model_dump(),
+        is_error, _ = tool("akane__save_plan", {"user_id": world["aiko"].id, "plan": a_plan(world).model_dump(),
                                          "prompt_version": bad})
         assert is_error
     assert db.query(NightPlan).count() == 0 and db.query(NightTrace).count() == 0
@@ -72,9 +72,9 @@ def test_save_plan_refuses_a_malformed_version(mcp, db, world):
 def test_save_plan_schema_names_the_version(mcp):
     call, _ = mcp
     tools = {t["name"]: t for t in call("tools/list").json()["result"]["tools"]}
-    props = tools["save_plan"]["inputSchema"]["properties"]
+    props = tools["akane__save_plan"]["inputSchema"]["properties"]
     assert "prompt_version" in props and "model" in props
-    assert "prompt_version" not in tools["save_plan"]["inputSchema"].get("required", [])
+    assert "prompt_version" not in tools["akane__save_plan"]["inputSchema"].get("required", [])
 
 
 def test_a_second_plan_without_a_new_digest_gets_its_own_trace(db, world):

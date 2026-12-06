@@ -149,10 +149,10 @@ def test_mcp_save_plan_with_findings_and_a_refusal(mcp, db, flagged):
     _, tool = mcp
     w = flagged["words"]
     plan = {**a_plan(flagged).model_dump(), "findings": [finding("leech", [w[0].id])]}
-    is_error, text = tool("save_plan", {"user_id": flagged["aiko"].id, "plan": plan, "prompt_version": "2026-12-05.1"})
+    is_error, text = tool("akane__save_plan", {"user_id": flagged["aiko"].id, "plan": plan, "prompt_version": "2026-12-05.1"})
     assert not is_error and json.loads(text)["findings"] == 1
     plan["findings"] = [finding("leech", [w[4].id])]
-    is_error, text = tool("save_plan", {"user_id": flagged["aiko"].id, "plan": plan})
+    is_error, text = tool("akane__save_plan", {"user_id": flagged["aiko"].id, "plan": plan})
     assert is_error and "Plan rejected" in text and "do not carry the flag leech" in text
 
 

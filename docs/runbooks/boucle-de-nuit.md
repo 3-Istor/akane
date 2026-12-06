@@ -4,7 +4,7 @@ L'agent `akane-nuit` prépare chaque nuit à 00:20 (Europe/Paris) la séance des
 
 ## Ce qui est dans le dépôt
 
-- `deploy/values-backend.yaml` : bloc `mcp:` (`enabled`, outils `list_learners`, `get_learner_digest`, `save_plan`, sans `port:` : le premier port du service, 8000) et variables `MCP_ENABLED`, `MCP_WRITE_AZP` dans la liste `env:`.
+- `deploy/values-backend.yaml` : bloc `mcp:` (`enabled`, outils `list_learners`, `get_learner_digest`, `save_plan`, sans `port:` : le premier port du service, 8000). Le serveur les publie sous `akane__<outil>` (`TOOL_PREFIX` de `backend/app/mcp_server.py`) : la passerelle ne préfixe pas (`prefixMode: Never`) et n'autorise que les noms des droits de l'agent ; sans préfixe, l'agent n'a aucun outil et variables `MCP_ENABLED`, `MCP_WRITE_AZP` dans la liste `env:`.
 - `deploy/values-akane-nuit.yaml` : l'agent (`agent:`), modèle d'agent `data-analyst`, isolation par défaut (gVisor), Claude Sonnet 5.5, effort bas, 11 étapes au plus, déclenché à 00:20, consigne en français avec sa version (« Version des consignes : … », passée à `save_plan`), sortie `run_summary`.
 - Le backend démarre comme avant (`uvicorn app.main:app`, port 8000). Les outils sont montés dans l'appli FastAPI au chemin `/mcp` ; le nginx public ne transmet que `/api/*`, donc `/mcp` n'est pas joignable depuis un navigateur. Le jeton est vérifié quand même.
 
