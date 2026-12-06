@@ -603,6 +603,22 @@ switched off; server events `episode_start`, `episode_choice`, `episode_finish`;
 (useful rule `episode`). Table `episode_views` (one row per learner and episode: started, last played, finished,
 plays; private), migration `0034` chained on `0033`. No FSRS rating, no points.
 
+Les nouveautés (`#/nouveautes` under Moi, `screens/News.jsx`, its own chunk, texts in `i18n/news.js`; no switch;
+design `docs/superpowers/specs/2026-12-06-nouveautes-design.md`): what changes in Akane, version by version.
+`backend/content/news.json` (`{entries: [{id, date, version, kind, title_fr/en, text_fr/en, link?, labo?, action?}]}`,
+newest first; `kind` nouveau, a_tester, correction or japon; `link` an app route, `labo` a switch of `FLAGS`, `action` an
+offer of `ACTIONS`), validated by `app/content/news.py` and the content sync (ISO dates and semver versions never
+increasing down the list, unique ids, no long dash) and by `lib/news.test.js` (every link against the router), read at
+runtime. Each version's block lists its entries with their kind in words, "Essayer" (the route, drawn only when this
+build has it), the Labo switch (`PATCH /api/me/settings`) and an action of the registry in `lib/news.js`, drawn only
+when the account allows it (`level_offer`, the beginners' path: only when `GET /api/me` carries `level_offer` and the
+route `#/bienvenue` exists). `users.news_seen` (the ids seen, migration `0037` chained on `0036`): `GET /api/news`
+(`entries` localized with `new`, `unseen`), `POST /api/news/seen` (opening the screen marks every entry seen, on every
+device); an entry dated on or before the account's first day never counts as new. `GET /api/me` (and so
+`GET /api/home`) carries `news_unseen`: Moi's entry shows it as a badge and Home a small paper tag "Quoi de neuf ·
+3 nouveautés", its very last element (nothing below it moves: CLS 0), gone once the screen is opened
+(`forgetHomeCount` updates the kept Home). Never a notification, a red dot or a countdown.
+
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
 themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story
@@ -820,7 +836,10 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 3. Branch from `main` and open a pull request to `main`. CI must pass: tests,
    migration lint, frontend build and security scans.
 4. When behaviour, an API, a configuration key or a command changes, update
-   the docs named at the top in the same PR. If they live in another
+   the docs named at the top in the same PR. A PR that changes something the
+   learner can see adds or updates an entry of `backend/content/news.json`
+   (Les nouveautés) for the next version, in French and English, with where to
+   try it; at the tag, its `version` is the one tagged. If they live in another
    repository, open a PR there too and link the two. A command or convention
    change also updates this file.
 5. To finish, show the `make check` output and the PR link, and update the

@@ -1,0 +1,237 @@
+/* Les nouveautés: one block per version on the indigo page, one paper card per entry with its kind as a small chip.
+   Colour never alone: each chip says its kind in words. transform and opacity only (the list's rise, the switch). */
+.news {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.news__intro {
+  margin: 0;
+  color: var(--on-indigo-muted);
+}
+
+.news__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.news__version {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.news__version-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding-bottom: var(--space-1);
+  font-size: 15px;
+  color: var(--paper);
+  border-bottom: 1px solid var(--indigo-track);
+}
+
+.news__version-day {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+.news__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.news__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.news__chip {
+  display: inline-block;
+  padding: 1px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--warm-white);
+  color: var(--ink);
+}
+
+.news__chip--nouveau {
+  background: var(--vermilion);
+  color: var(--warm-white);
+}
+
+.news__chip--a_tester {
+  background: var(--gold-light);
+  color: var(--gold-ink);
+}
+
+.news__chip--correction {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.news__chip--japon {
+  background: var(--indigo);
+  color: var(--paper);
+}
+
+/* "Pour toi, c'est nouveau": a small vermilion dot before the words */
+.news__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ko-ink);
+}
+
+.news__new::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.news__title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.news__text {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.news__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.news__try {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-small);
+}
+
+.news__try--offer {
+  background: var(--gold-light);
+}
+
+.news__try:active {
+  transform: translate(1px, 1px);
+}
+
+.news__try:focus-visible,
+.news__toggle:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.news__switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--ink-muted);
+}
+
+.news__switch-label {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.news__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.news__toggle--on {
+  color: var(--ink);
+}
+
+.news__toggle:disabled {
+  cursor: progress;
+}
+
+.news__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 10px;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.news__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform var(--dur-medium) var(--ease-spring);
+}
+
+.news__toggle--on .news__track {
+  border-color: var(--outline);
+  background: var(--vermilion);
+}
+
+.news__toggle--on .news__track::after {
+  background: var(--warm-white);
+  transform: translateX(14px);
+}
+
+.news__failed {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ko-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news__track,
+  .news__track::after {
+    transition: none;
+  }
+}

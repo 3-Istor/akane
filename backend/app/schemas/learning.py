@@ -23,6 +23,8 @@ class MeOut(BaseModel):
     session_due_cap: int = 60
     # Écrire, le parcours: minutes of handwriting offered in the day's session (0: never).
     writing_minutes: int = 15
+    # Les nouveautés: entries of backend/content/news.json this learner has not seen yet (Home's line, Moi's entry).
+    news_unseen: int = 0
 
 
 class SettingsIn(BaseModel):

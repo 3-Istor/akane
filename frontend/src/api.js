@@ -532,3 +532,8 @@ export const getMapDistrict = (id) => request('GET', `/map/${encodeURIComponent(
 // kind 'discover' (new words from there first, 7 days) or 'revive' (its due cards first today)
 export const putMapFocus = (district, kind, tier) => request('PUT', '/map/focus', tier ? { district, kind, tier } : { district, kind })
 export const deleteMapFocus = (kind) => request('DELETE', `/map/focus${kind ? `?kind=${encodeURIComponent(kind)}` : ''}`)
+
+// Les nouveautés: -> {entries: [{id, date, version, kind, title_fr, text_fr, link, labo, action, new}], unseen}
+export const getNews = () => request('GET', '/news')
+// Every entry seen, on every device -> {unseen: 0}
+export const markNewsSeen = () => request('POST', '/news/seen')

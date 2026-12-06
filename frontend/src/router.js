@@ -55,6 +55,8 @@ const ROUTES = [
   // Le carnet de Kon (under Moi) and its petit plus (an activity, without the bar).
   { name: 'carnet', pattern: /^\/carnet$/ },
   { name: 'konExtra', pattern: /^\/carnet\/plus$/ },
+  // Les nouveautés, under Moi (docs/superpowers/specs/2026-12-06-nouveautes-design.md).
+  { name: 'news', pattern: /^\/nouveautes$/ },
 ]
 
 // Addresses of the five-tab app, kept working: each is replaced in place by its new home (no history entry).

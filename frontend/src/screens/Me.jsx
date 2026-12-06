@@ -164,6 +164,8 @@ const ENTRIES = [
   { id: 'profile', href: '#/profil', hanko: '名', title: 'home.profileLink', sub: 'progress.profileSub' },
   { id: 'village', href: '#/village', hanko: '村', title: 'village.title', sub: 'me.villageSub' },
   { id: 'settings', href: '#/moi/reglages', hanko: '設', title: 'settings.title', sub: 'me.settingsSub' },
+  // Les nouveautés: the count of entries not seen yet as its badge (GET /api/me news_unseen).
+  { id: 'news', href: '#/nouveautes', hanko: '新', title: 'me.news', sub: 'me.newsSub', news: true },
   { id: 'labo', href: '#/moi/experiences', hanko: '試', title: 'me.experiences', sub: 'me.experiencesSub' },
   { id: 'admin', href: '#/moi/admin', hanko: '管', title: 'admin.title', sub: 'me.adminSub', admin: true },
 ]
@@ -240,7 +242,14 @@ export default function Me() {
       <ul className={`entry-list${stagger ? ' stagger' : ''}`}>
         {entries.map((e, i) => (
           <li key={e.id} style={{ '--i': i }}>
-            <EntryRow href={e.href} hanko={e.hanko} title={t(e.title)} sub={t(e.sub)} accent={e.accent} />
+            <EntryRow
+              href={e.href}
+              hanko={e.hanko}
+              title={t(e.title)}
+              sub={t(e.sub)}
+              accent={e.accent}
+              badge={e.news && me?.news_unseen > 0 ? me.news_unseen : undefined}
+            />
           </li>
         ))}
       </ul>

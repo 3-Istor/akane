@@ -215,6 +215,7 @@ def test_settings_bounds(client, as_user, db):
         "sound_effects": True,
         "session_due_cap": 60,
         "writing_minutes": 15,
+        "news_unseen": 0,  # a fresh account: the history of Les nouveautés is not new to it
     }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})

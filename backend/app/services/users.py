@@ -66,6 +66,8 @@ def delete_user(db: Session, user_id: int) -> bool:
 
 def me_out(user: User) -> MeOut:
     """GET /api/me, and the `me` of GET /api/home."""
+    from app.services import news  # here: news reads app.services.language, which imports this module
+
     return MeOut(
         display_name=user.display_name,
         new_per_day=user.new_per_day,
@@ -78,4 +80,5 @@ def me_out(user: User) -> MeOut:
         sound_effects=user.sound_effects is not False,
         session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
         writing_minutes=user.writing_minutes if user.writing_minutes is not None else 15,
+        news_unseen=news.unseen_count(user),
     )

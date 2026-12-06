@@ -36,6 +36,8 @@ class User(Base):
     writing_minutes: Mapped[int] = mapped_column(Integer, default=15, server_default="15")
     # Les quartiers: {"discover": {theme, tier, until}, "revive": {theme, day}} or null (app/services/map.py).
     map_focus: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # Les nouveautés: the ids of the entries of backend/content/news.json already seen (app/services/news.py).
+    news_seen: Mapped[list | None] = mapped_column(JSON, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 

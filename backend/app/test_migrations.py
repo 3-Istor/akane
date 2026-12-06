@@ -627,15 +627,33 @@ def test_writing_minutes_migration_adds_a_column_with_its_default(tmp_path, monk
     assert applied_revision(db_path) == head_revision()
 
 
+def test_news_seen_migration_adds_a_nullable_column(tmp_path, monkeypatch):
+    """Les nouveautés: additive, the previous release (at 0036) never reads it; nothing seen yet for anyone."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0036")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0037")
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT news_seen FROM users").fetchone() == (None,)
+    downgrade_to(db_path, monkeypatch, "0036")
+    with sqlite3.connect(db_path) as c:
+        assert "news_seen" not in {r[1] for r in c.execute("PRAGMA table_info(users)")}
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
     numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes; 0034 les
-    épisodes; 0035 écrire dans la séance; 0036 l'atelier des composants)."""
+    épisodes; 0035 écrire dans la séance; 0036 l'atelier des composants; 0037 les nouveautés vues)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0036"]
+    assert script.get_heads() == ["0037"]
+    assert script.get_revision("0037").down_revision == "0036"
     assert script.get_revision("0036").down_revision == "0035"
     assert script.get_revision("0035").down_revision == "0034"
     assert script.get_revision("0034").down_revision == "0033"
