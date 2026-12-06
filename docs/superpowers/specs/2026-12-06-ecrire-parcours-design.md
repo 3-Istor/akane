@@ -127,7 +127,15 @@ le budget est passé (à la fin de l'élément en cours, jamais au milieu), ou d
 comme avant.
 
 Le temps est compté sur l'appareil, page visible seulement, par jour de Paris (`akane.writing.slot` :
-`{day, ms, closed}` dans `localStorage`, `lib/writingPath.js`) : un rechargement ne repropose pas un créneau fermé.
+`{day, ms, closed, started}` dans `localStorage`, `lib/writingPath.js`) : un rechargement ne repropose pas un créneau
+fermé. Un créneau fermé l'est aussi sur le serveur (`POST /api/writing/today/close` `{action}` : `skip`, `elsewhere`,
+`stop`, `done`, `budget` ; un événement serveur `writing_slot_close`, un par jour ; `closed` dans
+`GET /api/writing/today`) : aucun autre appareil ne le repropose ce jour-là.
+
+Jamais bloquer la fin de la séance : « Écrire » enregistre la journée tout de suite (`POST /api/session/complete`,
+comme le bouton de la fin, idempotent), ses sceaux tombent une fois le créneau fini ; fermer l'appli au milieu du
+créneau laisse donc la lanterne allumée. Revenir à la séance (rechargement, retour arrière, la journée déjà
+enregistrée) reprend le créneau commencé sans le reproposer (`slotInPhase`), puis la fin de la séance comme avant.
 Le serveur ne garde que les cartes ; le temps de Mon bilan reste celui de `time_spent` (activité `session`).
 
 Le réglage : `users.writing_minutes` (migration `0035`, chaînée sur `0034`, entier, 15 par défaut côté serveur ;

@@ -16,10 +16,10 @@ from sqlalchemy.orm import Session
 
 from app.content import expressions as expressions_content
 from app.content import kanji as kanji_content
-from app.models import Card, Item, Story, StoryRead, User, WritingCard
+from app.models import Card, Event, Item, Story, StoryRead, User, WritingCard
 from app.schemas.writing import (ExampleWord, ExpressionInfo, ExpressionsOut, KanjiInfo, KanjiPathOut, PathItemOut,
                                  PlainToken, TodayOut, TokenOut)
-from app.services import days, srs
+from app.services import days, events, srs
 from app.services.kanji import met_kanji
 from app.services.language import pick
 from app.services.writing import (MAX_SENTENCE, intervals, is_due, is_kanji, sentence_key, split_sentences,
@@ -330,6 +330,22 @@ def _due(ctx: _Ctx, cards: dict[str, WritingCard], prefix: str = "", limit: int 
     return out
 
 
+SLOT_CLOSED = "writing_slot_close"
+
+
+def slot_closed(db: Session, user: User, now: datetime) -> bool:
+    """The session's slot was closed this Paris day (any device)."""
+    return db.scalar(select(Event.id).where(
+        Event.user_id == user.id, Event.name == SLOT_CLOSED, Event.created_at >= _day_start(now)).limit(1)) is not None
+
+
+def close_slot(db: Session, user: User, action: str, now: datetime) -> None:
+    """The session's slot is over for the day: a server event (once a day), read back by today()."""
+    if not slot_closed(db, user, now):
+        events.add_event(db, user, SLOT_CLOSED, now, feature="writing", props={"action": action})
+        db.commit()
+
+
 def today(db: Session, user: User, lang: str, now: datetime) -> TodayOut:
     """The day's writing slot: the handwriting cards due (every kind, oldest first), then the path's new items: kanji,
     an expression, a sentence, less those begun today."""
@@ -340,7 +356,8 @@ def today(db: Session, user: User, lang: str, now: datetime) -> TodayOut:
     new = (_new_kanji(ctx, cards, NEW_KANJI - begun.get("k", 0))
            + _new_expressions(ctx, cards, NEW_EXPRESSIONS - begun.get("e", 0))
            + _new_sentences(ctx, cards, NEW_SENTENCES - begun.get("s", 0)))
-    return TodayOut(minutes=minutes_of(user), items=due + new, due=len(due), new=len(new))
+    return TodayOut(minutes=minutes_of(user), items=due + new, due=len(due), new=len(new),
+                    closed=slot_closed(db, user, now))
 
 
 def kanji_path(db: Session, user: User, lang: str, now: datetime, char: str | None = None) -> KanjiPathOut:

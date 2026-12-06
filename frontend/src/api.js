@@ -448,6 +448,8 @@ export const postWritingReview = (key, rating, shadow) => request('POST', '/writ
 export const getWritingMisses = () => request('GET', '/writing/misses')
 // Écrire, le parcours: the day's slot (the cards due, then new kanji, an expression, a sentence) and its parts.
 export const getWritingToday = () => request('GET', '/writing/today')
+// The session's slot is over for this Paris day, on every device (action: skip | elsewhere | stop | done | budget).
+export const closeWritingSlot = (action) => request('POST', '/writing/today/close', { action })
 export const getWritingKanji = (char) => request('GET', `/writing/kanji${char ? `?char=${encodeURIComponent(char)}` : ''}`)
 export const getWritingExpressions = () => request('GET', '/writing/expressions')
 // Les jumeaux (Labo switch `twins`). -> {round: {key, origin, yours, hook, words, questions} | null}

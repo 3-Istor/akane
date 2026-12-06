@@ -3,7 +3,7 @@ import { checkReview, completeSession, getMe, logLookup, review, startSession } 
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
 import { getWritingToday } from '../api.js'
-import { slotOpen } from '../lib/writingPath.js'
+import { slotInPhase, slotOpen } from '../lib/writingPath.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
 import Banner from '../components/Banner.jsx'
@@ -224,8 +224,8 @@ export default function Session() {
     getWritingToday()
       .then((data) => {
         if (ignore || !slotOpen(data)) return
-        loadWritingSlot().catch(() => {})
-        setWriting(data)
+        // Shown only once its chunk is here: offline or a failed load, the session ends as before.
+        return loadWritingSlot().then(() => !ignore && setWriting(data))
       })
       .catch(() => {})
     return () => {
@@ -436,7 +436,7 @@ export default function Session() {
   const answered = answeredToday(before, cards.length)
   const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
-  const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && phase === 'end'
+  const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -652,7 +652,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'done' && week && (
+      {phase === 'done' && week && !showWriting && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />

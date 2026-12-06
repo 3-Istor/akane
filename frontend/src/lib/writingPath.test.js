@@ -8,6 +8,7 @@ import {
   overBudget,
   readSlot,
   saveSlot,
+  slotInPhase,
   slotOpen,
   summary,
 } from './writingPath.js'
@@ -20,12 +21,20 @@ function memory() {
 const item = (key, kind, stage = 'new') => ({ key, kind, stage, intervals: { 1: 60, 2: 360, 3: 600, 4: 86400 } })
 
 describe('the day writing slot', () => {
+  it('shows after the cards, and once the day is recorded only to go on with a slot begun', () => {
+    const kept = { day: 'd', ms: 0, closed: false, started: false }
+    expect(slotInPhase('end', kept)).toBe(true)
+    expect(slotInPhase('done', kept)).toBe(false)
+    expect(slotInPhase('done', { ...kept, started: true })).toBe(true)
+    expect(slotInPhase('cards', { ...kept, started: true })).toBe(false)
+  })
+
   it('is kept per Paris day on the device, a new day starting afresh', () => {
     const storage = memory()
-    expect(readSlot('2026-12-06', storage)).toEqual({ day: '2026-12-06', ms: 0, closed: false })
-    saveSlot({ day: '2026-12-06', ms: 61234.4, closed: true }, storage)
-    expect(readSlot('2026-12-06', storage)).toEqual({ day: '2026-12-06', ms: 61234, closed: true })
-    expect(readSlot('2026-12-07', storage)).toEqual({ day: '2026-12-07', ms: 0, closed: false })
+    expect(readSlot('2026-12-06', storage)).toEqual({ day: '2026-12-06', ms: 0, closed: false, started: false })
+    saveSlot({ day: '2026-12-06', ms: 61234.4, closed: true, started: true }, storage)
+    expect(readSlot('2026-12-06', storage)).toEqual({ day: '2026-12-06', ms: 61234, closed: true, started: true })
+    expect(readSlot('2026-12-07', storage)).toEqual({ day: '2026-12-07', ms: 0, closed: false, started: false })
     storage.setItem('akane.writing.slot', '{broken')
     expect(readSlot('2026-12-06', storage).ms).toBe(0)
   })
@@ -38,6 +47,8 @@ describe('the day writing slot', () => {
     expect(slotOpen({ ...data, items: [] }, open)).toBe(false)
     expect(slotOpen(null, open)).toBe(false)
     expect(slotOpen(data, { ...open, closed: true })).toBe(false)
+    // Closed today on another device: the server says so.
+    expect(slotOpen({ ...data, closed: true }, open)).toBe(false)
     expect(slotOpen(data, { ...open, ms: 15 * 60000 })).toBe(false)
     expect(slotOpen({ ...data, minutes: 10 }, { ...open, ms: 9 * 60000 })).toBe(true)
   })

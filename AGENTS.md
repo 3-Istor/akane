@@ -256,8 +256,12 @@ and the twins, before the end: `components/writing/WritingSlot.jsx` (its own chu
 offers "Écrire un peu" with "Pas maintenant" and "Pas ici, je ne peux pas écrire", then writes the queue
 (`components/writing/PathItem.jsx` over `Exercise.jsx`) with "Écrire · 3 min sur 15" and "J'arrête ici" always in
 sight, an item rated back within 10 minutes written once more at the end, and stops between two items once the
-budget is spent; the time (page visible) and a closed slot are kept per Paris day on the device
-(`akane.writing.slot`, `lib/writingPath.js`). Budget `users.writing_minutes` (0 never, 5, 10, 15 by default;
+budget is spent. "Écrire" records the day at once (`POST /api/session/complete`, its seals announced once the slot is
+over): writing never holds back the lantern, and a reload or a return after that goes on with the slot begun
+(`slotInPhase`) before the end of the day's session. The time (page visible) and whether it was begun or closed are
+kept per Paris day on the device (`akane.writing.slot`, `lib/writingPath.js`); a closed slot also on the server
+(`POST /api/writing/today/close` `{action}`, server event `writing_slot_close`, once a day; `closed` in
+`GET /api/writing/today`), so no other device offers it again that day. Budget `users.writing_minutes` (0 never, 5, 10, 15 by default;
 migration `0035` chained on `0034`), `GET /api/me` and `PATCH /api/me/settings`, Réglages › Écrire. Pratiquer ›
 Écrire: "Mon parcours du jour" (`#/ecrire/parcours`, the same slot, its budget never in the way), "Kanji un par un"
 (`#/ecrire/kanji`, `?char=`, "Écrire ce kanji seul" from a kanji's page), "Expressions et onomatopées"

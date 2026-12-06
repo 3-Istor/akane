@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.schemas.writing import (AttemptIn, ExpressionsOut, KanjiPathOut, MissesOut, ReviewIn, ReviewOut, SentencesOut,
-                                 TodayOut, WordsOut)
+                                 SlotCloseIn, TodayOut, WordsOut)
 from app.security import current_user
 from app.services import writing as service
 from app.services import writing_path as path
@@ -85,6 +85,19 @@ def get_today(
     sentence), with the learner's budget in minutes (the session offers it; Pratiquer replays it)."""
     service.require_flag(user)
     return path.today(db, user, lang, now)
+
+
+@router.post("/today/close", status_code=204)
+def post_today_close(
+    body: SlotCloseIn,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """The session's slot is over for this Paris day (put off, "Pas ici", stopped, written to the end, budget spent):
+    no device offers it again today in the session. Kept as a server event `writing_slot_close`."""
+    service.require_flag(user)
+    path.close_slot(db, user, body.action, now)
 
 
 @router.get("/kanji", response_model=KanjiPathOut)

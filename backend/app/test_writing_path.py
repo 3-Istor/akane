@@ -198,6 +198,29 @@ def test_the_slot_gives_dues_first_and_no_more_new_after_a_reload(client, setup,
     assert "e:konnichiwa" in keys
 
 
+def test_the_slot_closed_today_stays_closed_on_every_device(client, as_user, setup, db):
+    assert client.get("/api/writing/today").json()["closed"] is False
+    r = client.post("/api/writing/today/close", json={"action": "elsewhere"})
+    assert r.status_code == 204, r.text
+    # Twice (two devices, a replay): one event.
+    assert client.post("/api/writing/today/close", json={"action": "stop"}).status_code == 204
+    from app.models import Event
+
+    assert db.query(Event).filter(Event.name == "writing_slot_close").count() == 1
+    assert client.get("/api/writing/today").json()["closed"] is True
+    assert client.post("/api/writing/today/close", json={"action": "nope"}).status_code == 422
+    # Never accepted from the app's events.
+    bad = client.post("/api/events", json={"events": [{"name": "writing_slot_close"}]})
+    assert bad.status_code == 422
+    # The next Paris day: offered again; another learner never closed.
+    CLOCK["now"] = NOW + timedelta(days=1)
+    assert client.get("/api/writing/today").json()["closed"] is False
+    CLOCK["now"] = NOW
+    as_user("u2", "Aiko")
+    client.get("/api/me")
+    assert client.get("/api/writing/today").json()["closed"] is False
+
+
 def test_a_sentence_comes_once_its_words_are_known(client, setup, db):
     read_story(db, setup["user"], setup["story"])
     learn(db, setup, "yoru")
@@ -229,6 +252,7 @@ def test_the_path_is_off_with_the_switch(client, setup, db):
     client.patch("/api/me/settings", json={"flags": {"writing": False}})
     for url in ("/api/writing/today", "/api/writing/kanji", "/api/writing/expressions"):
         assert client.get(url).status_code == 403, url
+    assert client.post("/api/writing/today/close", json={"action": "skip"}).status_code == 403
     assert rate(client, "e:ohayou", 3).status_code == 403
 
 

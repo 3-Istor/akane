@@ -161,6 +161,16 @@ class TodayOut(BaseModel):
     items: list[PathItemOut]
     due: int
     new: int
+    # The session's slot was closed this Paris day (put off, "Pas ici", stopped, written to the end or its budget
+    # spent), on any device: the session does not offer it again today. Pratiquer still replays it.
+    closed: bool = False
+
+
+SlotClose = Literal["skip", "elsewhere", "stop", "done", "budget"]
+
+
+class SlotCloseIn(BaseModel):
+    action: SlotClose
 
 
 class KanjiPathOut(BaseModel):
