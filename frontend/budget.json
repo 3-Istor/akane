@@ -27,14 +27,14 @@
   "Jlpt": 12288,
   "JlptDrill": 14336,
   "JlptTest": 12288,
-  "Kanji": 23552,
+  "Kanji": 24576,
   "Labo": 71680,
   "Me": 20480,
   "Mistakes": 27648,
   "Monde": 31744,
   "Pitfalls": 6144,
   "Place": 10240,
-  "Placement": 5120,
+  "Placement": 10240,
   "Practice": 16384,
   "Profile": 8192,
   "Scenes": 12288,
@@ -70,6 +70,6 @@
   "/node_modules/pixi.js/"
  ],
  "serviceWorker": {
-  "precacheGzip": 665600
+  "precacheGzip": 686080
  }
 }

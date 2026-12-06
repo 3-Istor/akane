@@ -603,6 +603,43 @@ switched off; server events `episode_start`, `episode_choice`, `episode_finish`;
 (useful rule `episode`). Table `episode_views` (one row per learner and episode: started, last played, finished,
 plays; private), migration `0034` chained on `0033`. No FSRS rating, no points.
 
+Les débutants (design `docs/superpowers/specs/2026-12-06-debutants-design.md`; nothing changes for a learner who reads
+kana: `kana_path.on_path` is false for them, `home.kana` and the digest's `kana` are null, the session, Home and the
+placement are as before). "Où en es-tu ?" (`components/debut/Onboarding.jsx`, at the top of `#/placement`) is shown to a
+account that never finished the placement nor chose a level, new or existing (`needs_onboarding` of `GET /api/me`):
+`zero`, `hira`, `kana`, `kanji`, `n5`..`n1`, `PUT /api/me/level` once (409 after), stored in `users.kana_level` and
+`level_set_at` (migration `0037` chained on `0036`, which backfills `kana` every existing account that finished the
+placement, and `level_offer` `past` those with 100 reviews or more). An existing account with little history (placement
+done, level never chosen, offer not answered, fewer than 100 `review_logs`, counted with a LIMIT and written `past` once
+reached: `kana_path.offer_eligible`) gets `level_offer: true` in `GET /api/me` (and Home's `me`), a dismissible card on
+Home (`components/debut/LevelOffer.jsx`, its own chunk) and `POST /api/me/level-offer {accept|dismiss}` (the same answer
+again changes nothing, 409 otherwise when not offered; `users.level_offer`): accepting
+opens the onboarding and a placement redo that keeps every card and review. `zero` skips the placement and goes to le
+chemin des kana; `hira` takes the two-minute kana check first (`components/debut/KanaCheck.jsx`, `lib/kanaCheck.js`:
+adaptive by rows, judged on the device, `GET/POST /api/kana/check`, the kana read get a sound card straight in review);
+for a learner on the path `GET /api/placement` offers only words whose reading they read, with "Je n'arrive pas à le
+lire" (three stop the test kindly: `CANT_READ_STOP`). Le chemin des kana (`#/kana`, an activity, `screens/KanaPath.jsx`,
+`components/kana/`, order in `lib/kanaPath.js`; `#/kana/tableau`, the table, under Pratiquer for everyone): lessons in
+`backend/content/kana/kana.json` (checked by `app/content/kana.py` in the sync: hiragana by rows, dakuten, handakuten,
+yōon, small っ and long vowels, then katakana taught against their hiragana with loanwords and no trick), an original
+picture-and-sound trick in French (and English) per base hiragana, labelled "Astuce", drawn as a typographic paper card
+(no illustration). Table `kana_cards` (one FSRS card per learner, kana and mode `sound` or `write`, never in the word
+cards, Mon bilan or `review_logs`); `GET /api/kana` (409 off the path; due cards, then up to 15 new kana a day in whole
+rows while hiragana are learned, katakana 5 a day once every hiragana is read, writing cards of base kana from the day
+after they are read, 5 a day), `POST /api/kana/answers` judged by the server (Good or Again; the shadow caps a writing
+at Hard). A kana is read once its sound card is in review. `POST /api/session/start` gives a learner on the path only
+words written with kana they read (kanji-free until every hiragana is read: `kana_path.readable_word`). Home: the
+session button becomes "Le chemin des kana" leading to `#/kana` and a quiet line of rows read while hiragana are learned,
+then "Katakana du jour" (`home.kana`). The rōmaji crutch (`lib/romaji.js`, tested modified Hepburn; `components/debut/
+RomajiHint.jsx`): for a learner on the path only, a "Rōmaji" toggle under a word (cards, story and episode glosses) shows
+in rōmaji only the kana not read yet. The advanced screens (atelier, twins, JLPT, scenes, writing, episodes) show a soft
+line "S'ouvre quand tu lis les hiragana" (`SoftGate`); both come through `components/debut/Lazy.jsx`, which loads them
+only on the path. `GET /api/kana/known`, `GET /api/kana/table`; texts in `i18n/kana.js` (the screen) and `i18n/debut.js`
+(registered by `components/debut/texts.js`). The kana's sounds: `akane_voice.py build --only kana` writes
+`audio/kana/<name>.m4a` (a katakana shares its hiragana's), `make_index.py` writes `audio/kana/index.json`; without it no
+sound button is drawn (`tools/voice/prompt-kana.md` for the workstation). The night digest gains `kana`. Event `kana_open`.
+Labo fiche `kana_path` (in place). The fonts hold the Hepburn macrons (`BASE_RANGES` of `tools/fonts/subset_fonts.py`).
+
 Les nouveautés (`#/nouveautes` under Moi, `screens/News.jsx`, its own chunk, texts in `i18n/news.js`; no switch;
 design `docs/superpowers/specs/2026-12-06-nouveautes-design.md`): what changes in Akane, version by version.
 `backend/content/news.json` (`{entries: [{id, date, version, kind, title_fr/en, text_fr/en, link?, labo?, action?}]}`,
@@ -611,9 +648,10 @@ offer of `ACTIONS`), validated by `app/content/news.py` and the content sync (IS
 increasing down the list, unique ids, no long dash) and by `lib/news.test.js` (every link against the router), read at
 runtime. Each version's block lists its entries with their kind in words, "Essayer" (the route, drawn only when this
 build has it), the Labo switch (`PATCH /api/me/settings`) and an action of the registry in `lib/news.js`, drawn only
-when the account allows it (`level_offer`, the beginners' path: only when `GET /api/me` says `level_offer: true` and
-the router has a route named `bienvenue` for `#/bienvenue`; the `debutants` branch has neither route nor link yet, so
-it stays hidden until wired). `users.news_seen` (the ids seen, migration `0037` chained on `0036`): `GET /api/news`
+when the account allows it (`level_offer`, the beginners' gentle offer: a button only when `GET /api/me` says
+`level_offer: true`, answered as Home's card answers it, `settleLevelOffer` of `lib/kanaApi.js`: `POST
+/api/me/level-offer {accept}` then "Où en es-tu ?" on `#/placement`; the kept Home forgets the offer).
+`users.news_seen` (the ids seen, migration `0038` chained on `0037`): `GET /api/news`
 (`entries` localized with `new`, `unseen`), `POST /api/news/seen` (opening the screen marks every entry seen, on every
 device; the list holds the file's ids plus at most 20 it does not hold, a newer release's during a rollout, and is
 not written when unchanged); an entry dated on or before the account's first day never counts as new. `GET /api/me` (and so
@@ -698,8 +736,9 @@ render, the usual next screens are fetched once the page has loaded, a chunk gon
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk, except the strings of a lazy screen kept in `i18n/<name>.js` (`{fr, en}`, same keys,
 registered by `addTexts` at the top of the screen's module, checked by `i18n.test.js` with the files allowed to read them; `i18n/episodes.js`, `labo.js` for the Labo's demos,
-`placement.js`, `quartiers.js` for the map, registered by `QuartersMap.jsx`, `story.js`, `carnet.js` and `survival.js`,
-registered by `lib/carnet.js` and `lib/survival.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+`placement.js`, `quartiers.js` for the map, registered by `QuartersMap.jsx`, `story.js`, `mistakes.js` (its title,
+read by Pratiquer, stays in the main dictionaries), `carnet.js` and `survival.js`, registered by `lib/carnet.js` and
+`lib/survival.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
 Tab moves (`docs/qualite-de-service.md`, « Fluidité, troisième passe »): the render a slide waits for stays under
 100 ms at CPU x4 (`akane:nav-render` of `router.js`, checked by `make qos-browser`); what lies below the fold of a tab
 goes in `components/AfterMove.jsx`, a still `<Art>` is an image (its CSS variables written in with `vars`), nothing in a

@@ -18,6 +18,7 @@ import { errorMessage } from '../lib/errors.js'
 import { afterRating } from '../lib/writingPath.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 // The day's slot, the same chunk as the session's (Écrire, le parcours).
 const loadWritingSlot = () => import('../components/writing/WritingSlot.jsx')
@@ -32,6 +33,7 @@ function query() {
 function Header({ back, label }) {
   const t = useT()
   return (
+    <>
     <header className="kanji-screen__head">
       <a href={back} className="kanji-screen__back" aria-label={label}>
         <Icon name="chevron-left" size={24} />
@@ -43,6 +45,8 @@ function Header({ back, label }) {
         <h1 className="kanji-screen__title-fr">{t('writing.title')}</h1>
       </div>
     </header>
+    <SoftGate />
+    </>
   )
 }
 

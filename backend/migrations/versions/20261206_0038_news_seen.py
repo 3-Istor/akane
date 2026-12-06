@@ -1,20 +1,19 @@
 """users.news_seen: the ids of the entries of Les nouveautés already seen, so the count of new ones follows the learner
 across devices (docs/superpowers/specs/2026-12-06-nouveautes-design.md)
 
-Revision ID: 0037
-Revises: 0036
+Revision ID: 0038
+Revises: 0037
 Create Date: 2026-12-06
 
-Additive: one nullable column, which the previous release never reads. Chained onto 0036 (l'atelier des composants);
-rechain if another 0037 lands first.
+Additive: one nullable column, which the previous release never reads. Chained onto 0037 (les débutants).
 """
 from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "0037"
-down_revision: Union[str, Sequence[str], None] = "0036"
+revision: str = "0038"
+down_revision: Union[str, Sequence[str], None] = "0037"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

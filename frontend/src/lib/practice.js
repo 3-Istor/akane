@@ -8,4 +8,6 @@ export const PRACTICES = [
   { id: 'jlpt', flag: 'jlpt', href: '#/jlpt', hanko: '試', title: 'jlpt.progressLink', sub: 'jlpt.progressSub' },
   { id: 'scenes', flag: 'speaking', href: '#/scenes', hanko: '言', title: 'scenes.progressLink', sub: 'scenes.progressSub' },
   { id: 'survival', flag: 'survival', href: '#/survie', hanko: '旅', title: 'home.survivalLink', sub: 'home.survivalLinkSub' },
+  // Débutants: the table of the kana, for every learner (le chemin des kana itself starts from Home).
+  { id: 'kana', href: '#/kana/tableau', hanko: 'あ', title: 'practice.kanaTitle', sub: 'practice.kanaSub' },
 ]

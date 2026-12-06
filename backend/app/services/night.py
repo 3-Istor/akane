@@ -19,7 +19,7 @@ from app.models import (
 )
 from app.schemas.events import SERVER_EVENTS, EventName
 from app.schemas.night import FIXED_BLOCKS, PlanIn
-from app.services import atelier, bilan, days, events, findings, kana, srs
+from app.services import atelier, bilan, days, events, findings, kana, kana_path, srs
 from app.services.jlpt import weakest_section
 from app.services.language import FR, pick
 
@@ -321,6 +321,9 @@ def build_digest(db: Session, user: User, now: datetime) -> dict:
         # L'atelier des composants: components learned on the path, those due, the next lesson (characters only);
         # null when the learner switched it off.
         "atelier": atelier.digest(db, user, now) if flags["atelier"] else None,
+        # Débutants: a learner on le chemin des kana, rows and kana read per script, kana due, lapses in 14 days;
+        # null for a learner who reads kana.
+        "kana": kana_path.digest(db, user, now),
     }
 
 

@@ -57,6 +57,9 @@ const ROUTES = [
   { name: 'konExtra', pattern: /^\/carnet\/plus$/ },
   // Les nouveautés, under Moi (docs/superpowers/specs/2026-12-06-nouveautes-design.md).
   { name: 'news', pattern: /^\/nouveautes$/ },
+  // Débutants: le chemin des kana (an activity) and the table of the kana (under Pratiquer).
+  { name: 'kana', pattern: /^\/kana$/ },
+  { name: 'kanaTable', pattern: /^\/kana\/tableau$/ },
 ]
 
 // Addresses of the five-tab app, kept working: each is replaced in place by its new home (no history entry).

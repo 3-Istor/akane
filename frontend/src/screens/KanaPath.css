@@ -1,0 +1,254 @@
+/* Le chemin des kana (screens/KanaPath.jsx, components/kana/). Motion: none beyond the shared fades. */
+.kana-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.kana-screen__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.kana-screen__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-left: calc(-1 * var(--space-3));
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+.kana-screen__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 22px;
+}
+.kana-screen__count {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.kana-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.kana-lesson__kicker {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-indigo-muted);
+}
+.kana-lesson__title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  outline: none;
+}
+.kana-lesson__note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.kana-lesson__examples,
+.kana-lesson__words ul {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-small);
+  display: grid;
+  gap: 6px;
+  font-size: 18px;
+}
+.kana-lesson__examples [lang='ja'],
+.kana-lesson__words [lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 22px;
+}
+.kana-lesson__latn {
+  font-style: italic;
+  color: var(--indigo);
+}
+.kana-lesson__words-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+.kana-lesson__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.kana-lesson__dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--indigo-track);
+}
+.kana-lesson__dots span.is-on {
+  background: var(--vermilion-light);
+}
+
+/* The mnemonic card: a typographic paper-cut layout (no drawing): the kana big in vermilion ink on washi, its sound,
+   then the trick, its sound keyword in bold. */
+.kana-card {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+.kana-card__face {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-height: 168px;
+  align-items: center;
+  background: radial-gradient(circle closest-side at 50% 50%, var(--paper) 0 96%, transparent 97%);
+}
+.kana-card__kana {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 112px;
+  line-height: 1;
+  color: var(--vermilion);
+  text-shadow: 3px 3px 0 var(--outline);
+}
+.kana-card__pair {
+  font-family: var(--font-jp);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+.kana-card__caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 20px;
+  font-weight: 700;
+}
+.kana-card__trick,
+.kana-card__note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.kana-card__trick strong {
+  color: var(--vermilion);
+}
+.kana-card__tag {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: var(--warm-white);
+  font-size: 13px;
+  font-weight: 700;
+}
+.kana-sound {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 50%;
+  border: var(--border);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.kana-write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.kana-write__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 22px;
+}
+.kana-write__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.kana-write__skip {
+  align-self: center;
+}
+
+.kana-end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.kana-end__title {
+  margin: 0;
+  font-size: 24px;
+}
+.kana-end__rows {
+  margin: 0;
+  font-size: 16px;
+}
+
+.kana-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.kana-table__title {
+  margin: 0 0 var(--space-2);
+  font-size: 18px;
+}
+.kana-table__row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.kana-table__cell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: 2px solid var(--indigo-track);
+  background: var(--indigo-raised);
+  color: var(--on-indigo-muted);
+  font: inherit;
+}
+.kana-table__cell [lang='ja'] {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+}
+.kana-table__cell.is-read {
+  background: var(--warm-white);
+  color: var(--ink);
+  border-color: var(--outline);
+}
+.kana-table__r {
+  font-size: 12px;
+}
+.kana-table__sheet {
+  position: sticky;
+  bottom: var(--space-3);
+}

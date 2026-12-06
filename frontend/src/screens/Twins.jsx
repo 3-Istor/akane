@@ -9,6 +9,7 @@ import { track } from '../lib/track.js'
 import { dueLabel, groupTitle, isTwinRound, twinHref } from '../lib/twins.js'
 import { go } from '../router.js'
 import './Twins.css'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 function Off() {
   const t = useT()
@@ -148,6 +149,7 @@ export default function Twins({ groupKey = null }) {
           <h1 className="twins-screen__title-fr">{t('twins.title')}</h1>
         </div>
       </header>
+      <SoftGate />
       {groupKey ? <Practice groupKey={groupKey} /> : <List />}
     </main>
   )

@@ -7,6 +7,7 @@ import { errorMessage } from '../lib/errors.js'
 import { progressLabel, sceneForStory } from '../lib/scenes.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import './Scenes.css'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 export { SceneSuggestion }
 
@@ -62,6 +63,7 @@ export default function Scenes() {
           <h1 className="scene-head__title">{t('scenes.title')}</h1>
         </div>
       </header>
+      <SoftGate />
       <Banner>{error}</Banner>
       <p className="scenes__intro">{t('scenes.intro')}</p>
       {data && !data.on && (

@@ -25,6 +25,23 @@ class MeOut(BaseModel):
     writing_minutes: int = 15
     # Les nouveautés: entries of backend/content/news.json this learner has not seen yet (Home's line, Moi's entry).
     news_unseen: int = 0
+    # Débutants (docs/superpowers/specs/2026-12-06-debutants-design.md): the level the learner gave ("zero", "hira",
+    # "kana", "kanji", "n5".."n1"; an account from before reads "kana"), whether le chemin des kana is theirs,
+    # whether "Où en es-tu ?" waits for an answer, whether the gentle offer to tell one's real level is shown, and
+    # whether the hiragana are all read (always true off the path).
+    kana_level: str | None = None
+    kana_path: bool = False
+    needs_onboarding: bool = False
+    level_offer: bool = False
+    hiragana_done: bool = True
+
+
+class LevelIn(BaseModel):
+    level: Literal["zero", "hira", "kana", "kanji", "n5", "n4", "n3", "n2", "n1"]
+
+
+class LevelOfferIn(BaseModel):
+    action: Literal["accept", "dismiss"]
 
 
 class SettingsIn(BaseModel):

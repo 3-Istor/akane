@@ -10,6 +10,7 @@ import { errorMessage } from '../lib/errors.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 import './Atelier.css'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 addTexts(texts)
 
@@ -197,6 +198,7 @@ export default function Atelier({ char = null }) {
           <h1 className="atelier-screen__title-fr">{t('atelier.title')}</h1>
         </div>
       </header>
+      <SoftGate />
       {char ? <Lesson key={char} char={char} /> : <List />}
     </main>
   )

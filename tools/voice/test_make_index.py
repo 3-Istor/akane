@@ -166,3 +166,14 @@ def test_write_index_also_writes_versions(tmp_path):
     data = json.loads((tmp_path / "versions.json").read_text(encoding="utf-8"))
     assert data == {"words": {"ame": mi.file_version(tmp_path / "words" / "ame.m4a")}}
     assert not (tmp_path / "versions.json.tmp").exists()
+
+
+def test_kana_index_lists_the_sounds_whose_file_is_there(tmp_path):
+    manifest = {"files": {
+        "kana/a": {"path": "kana/a.m4a", "text": "あ"},
+        "kana/ka": {"path": "kana/ka.m4a", "text": "か"},  # file not shipped
+        "words/ame": {"path": "words/ame.m4a", "text": "あめ"},
+    }}
+    (tmp_path / "kana").mkdir()
+    (tmp_path / "kana" / "a.m4a").write_bytes(b"x")
+    assert mi.kana_index(manifest, tmp_path) == ["a"]

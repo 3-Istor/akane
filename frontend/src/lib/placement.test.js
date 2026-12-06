@@ -16,3 +16,20 @@ describe('placementLists', () => {
     expect(placementLists([])).toEqual({ known: [], unknown: [], recognized: [] })
   })
 })
+
+describe('the débutants of the placement', async () => {
+  const { cantReadStop, firstStage, nextStage } = await import('./placement.js')
+  it('stops the word test after three "je n’arrive pas à le lire"', () => {
+    const a = (answer) => ({ slug: 'x', answer })
+    expect(cantReadStop([a('cantread'), a('known'), a('cantread')])).toBe(false)
+    expect(cantReadStop([a('cantread'), a('cantread'), a('unknown'), a('cantread')])).toBe(true)
+  })
+  it('asks the level only when it waits, and goes on by the level', () => {
+    expect(firstStage({ needs_onboarding: true })).toBe('level')
+    expect(firstStage({ needs_onboarding: false })).toBe('words')
+    expect(firstStage(null)).toBe('words')
+    expect(nextStage('zero')).toBe('welcome')
+    expect(nextStage('hira')).toBe('check')
+    expect(['kana', 'kanji', 'n5'].map(nextStage)).toEqual(['words', 'words', 'words'])
+  })
+})
