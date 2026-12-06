@@ -106,8 +106,10 @@ sons suivent le réglage des sons.
   une tranche de plus pour les kanji de l'appli (`kanji1` à `kanji6`, puis `kanji7` à `kanji10` pour les autres
   kanji usuels), pour que la plus grosse tranche reste sous son budget (67,3 Ko).
 - Mesures (Home, Chrome CPU ×4, Fast 4G, médianes de 5, base lourde, même machine) : main 644 Ko à froid (dont 181 Ko de
-  polices), cette branche 655 à 658 Ko (180 Ko de polices) ; le budget des octets d'une visite froide passe de 650 à
-  680 Ko (`tools/qos/browser-budget.json`, `docs/qualite-de-service.md`). Premier chargement 149,2 Ko (budget 150),
+  polices), cette branche 652 à 653 Ko (180 Ko de polices) une fois les textes du carnet de Kon et de l'expédition
+  survie sortis du chunk principal ; le décor coûte environ 9 Ko par visite froide et le budget des octets d'une visite
+  froide passe de 650 à 660 Ko (`tools/qos/browser-budget.json`, `docs/qualite-de-service.md`). Chunk principal
+  147,0 Ko (budget 150),
   CLS 0, fil principal au repos 43 à 47 ms par 3 s. « Accueil complet » ignore désormais les changements du décor
   (`[data-decor]`), qui arrive après les blocs.
 
