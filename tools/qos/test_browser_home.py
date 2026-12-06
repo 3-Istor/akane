@@ -166,6 +166,7 @@ def visit(browser, site, warm):
     busy = (task() - t0) * 1000
     frames = page.evaluate(FRAMES, BUDGET["frames_sample_ms"])
     m = page.evaluate("window.__m")
+    news = page.evaluate("Boolean(document.querySelector('.home__news'))")
     prefetch = page.evaluate("performance.getEntriesByName('akane:prefetch-tabs').map(e => e.startTime)")
     ctx.close()
     code = [p for p in served_paths(site)[before:] if p.split("?")[0].endswith((".js", ".css")) and p != "/sw.js"]
@@ -180,6 +181,7 @@ def visit(browser, site, warm):
         "busy": busy,
         "code_from_server": code,
         "prefetch_at": prefetch,
+        "news": news,
     }
 
 
@@ -258,6 +260,8 @@ def test_browser_home_asks_one_endpoint_and_never_the_world(visits):
                 assert r["prefetch_at"] and min(r["prefetch_at"]) > r["ready"], (
                     f"Home {kind} fetched the tabs' data before it was ready ({r['prefetch_at']} vs {r['ready']} ms)")
             assert "/api/home" in r["api"], f"Home {kind} did not ask /api/home"
+            # The seeded account is three months old: Les nouveautés' tag is drawn, so CLS and bytes count it.
+            assert r["news"], f"Home {kind} drew no news tag (.home__news): the measure would miss it"
             lazy = [u for u in r["urls"] if any(p in u for p in never)]
             assert not lazy, f"Home {kind} loaded {lazy}: the game world must load only on #/monde"
 
