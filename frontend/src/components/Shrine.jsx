@@ -4,12 +4,15 @@ import { pauseOffscreen } from '../lib/motion.js'
 import { daypart, FACTS, GREETINGS, nextFact, sceneName, season } from '../lib/universe.js'
 import Art from './Art.jsx'
 import { whenIdle } from './Art.jsx'
-import FlatScene, { hasFlat, warmAtlas } from './FlatScene.jsx'
+import FlatScene, { hasFlat, preloadScene, warmAtlas } from './FlatScene.jsx'
 import './Shrine.css'
 
 // The shrine at the top of the home screen, lit for the time of day. Tapping it makes Kon call out
 // and tell one of his anecdotes; each tap gives the next one.
 const CROP = '150 90 960 720' // Kon on the steps, the torii, and the sun or moon
+
+// The scene of this hour, fetched while the app starts (only when the app opens on Home).
+if (typeof window !== 'undefined' && /^#?\/?$/.test(window.location.hash)) preloadScene(sceneName(season(), daypart()))
 
 function startFact() {
   const now = new Date()
@@ -31,10 +34,12 @@ export default function Shrine({ name, corner }) {
   // repainted for no one (mouvement.md, section 7).
   useEffect(() => pauseOffscreen(stage.current), [])
 
-  // The scene of the next part of the day comes from the cache when its hour comes (fetched once, kept a year).
+  // The scene of the next part of the day comes from the cache when its hour comes (fetched once, kept a year). Not on
+  // a first visit (no service worker yet): that one already fetches the app.
   useEffect(
     () =>
       whenIdle(() => {
+        if (!globalThis.navigator?.serviceWorker?.controller) return
         const now = daypart()
         for (let h = 1; h <= 9; h++) {
           const later = new Date(Date.now() + h * 3600 * 1000)

@@ -10,8 +10,14 @@ import Art, { mountModel } from './Art.jsx'
 // drawn by <Art> as before.
 const MODELS = import.meta.glob('../art/flat/*.json', { import: 'default' })
 let atlases = null // the URLs of the atlases (flatAtlases.js), loaded with the first scene
-const loadAtlases = () => (atlases ??= import('./flatAtlases.js').then((m) => m.ATLASES))
+let atlasUrls = null // once loaded
+const loadAtlases = () =>
+  (atlases ??= import('./flatAtlases.js').then((m) => {
+    atlasUrls = m.ATLASES
+    return m.ATLASES
+  }))
 const loaded = new Map()
+const ready = new Map() // name -> the model once loaded: drawn at the first render
 
 export const hasFlat = (name) => Boolean(MODELS[`../art/flat/${name}.json`])
 
@@ -28,12 +34,25 @@ export function endless(layers) {
 
 function loadModel(name) {
   if (!loaded.has(name)) {
-    loaded.set(name, MODELS[`../art/flat/${name}.json`]().then((m) => ({ ...m, layers: endless(structuredClone(m.layers)) })).catch((error) => {
+    loaded.set(name, MODELS[`../art/flat/${name}.json`]().then((m) => {
+      const model = { ...m, layers: endless(structuredClone(m.layers)) }
+      ready.set(name, model)
+      return model
+    }).catch((error) => {
       loaded.delete(name)
       throw error
     }))
   }
   return loaded.get(name)
+}
+
+// The layers and the atlas URLs of a scene, asked for as soon as the app's code runs (Shrine.jsx), before Home's
+// first render: the scene is then drawn with the rest of Home, not after it.
+export function preloadScene(name) {
+  if (!hasFlat(name)) return
+  loadModel(name).catch(() => {})
+  loadAtlases().catch(() => {})
+  warmAtlas(name)
 }
 
 // The atlas for this stage: 3x when the picture is drawn at more than 0.8 device pixels per unit of its frame
@@ -63,10 +82,14 @@ export function warmAtlas(name, { low = false, win = globalThis.window } = {}) {
 
 export default function FlatScene({ name, className = '', viewBox }) {
   const host = useRef(null)
-  const [model, setModel] = useState(() => (warmAtlas(name), null))
+  const [model, setModel] = useState(() => {
+    warmAtlas(name)
+    return ready.has(name) && atlasUrls ? { ...ready.get(name), urls: atlasUrls } : null
+  })
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let ignore = false
+    if (model?.source && ready.get(name)?.source === model.source) return undefined // drawn from the first render
     setModel(null)
     Promise.all([loadModel(name), loadAtlases()]).then(
       ([m, urls]) => !ignore && setModel({ ...m, urls }),
@@ -75,6 +98,7 @@ export default function FlatScene({ name, className = '', viewBox }) {
     return () => {
       ignore = true
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name])
 
   useEffect(() => {
