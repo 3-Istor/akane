@@ -1,6 +1,7 @@
 // The exercises of the Pratiquer tab, in order, each behind its Labo switch (none: always there).
 export const PRACTICES = [
   { id: 'kanji', flag: 'kanji', href: '#/kanji', hanko: '漢', title: 'kanji.progressLink', sub: 'kanji.progressSub' },
+  { id: 'atelier', flag: 'atelier', href: '#/atelier', hanko: '部', title: 'practice.atelierTitle', sub: 'practice.atelierSub' },
   { id: 'writing', flag: 'writing', href: '#/ecrire', hanko: '書', title: 'writing.progressLink', sub: 'writing.progressSub' },
   { id: 'twins', flag: 'twins', href: '#/jumeaux', hanko: '双', title: 'twins.title', sub: 'practice.twinsSub' },
   { id: 'dojo', flag: 'ear_dojo', href: '#/dojo', hanko: '耳', title: 'progress.dojo', sub: 'progress.dojoSub' },

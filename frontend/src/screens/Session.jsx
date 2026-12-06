@@ -1,11 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
+import { checkReview, completeSession, getMe, logLookup, peekKept, review, startSession } from '../api.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
 import { getWritingToday } from '../api.js'
-import { slotInPhase, slotOpen } from '../lib/writingPath.js'
+import { readSlot, slotInPhase, slotOpen } from '../lib/writingPath.js'
+import { readHomeCache } from '../lib/home.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
+import SessionAtelier, { useSessionAtelier } from '../components/atelier/SessionAtelier.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -28,7 +30,7 @@ import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { playSpoken, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
 import { inkDrop } from '../lib/motion.js'
 import { readSessionDone, readSessionSteps, saveSessionDone, saveSessionStep } from '../lib/endstate.js'
-import { answeredToday, progressOf, resumeSession } from '../lib/sessionResume.js'
+import { answeredToday, expectsEnd, progressOf, resumeSession } from '../lib/sessionResume.js'
 import SpeedControl from '../components/SpeedControl.jsx'
 import {
   answerOnReveal,
@@ -131,9 +133,11 @@ export default function Session() {
   const [typingDefault] = useState(() => prefersTyping()) // fine pointer: the field is shown at once
   const [typing, setTyping] = useState(typingDefault)
   const [answer, setAnswer] = useState(null) // {typed, verdict, confident?, firstTyped?} of the current reading card
+  // The learner's /me kept in memory (Home brought it), read before the session's start (a write) drops it.
+  const [keptMe] = useState(() => peekKept('/me')?.data ?? null)
   // Features being tested (Labo), off until /api/me says otherwise: the card then works as it always did.
-  const [flags, setFlags] = useState({ golden: false, hint: false })
-  const [kanjiOn, setKanjiOn] = useState(false) // switch `kanji`: "Voir le kanji" under a turned card
+  const [flags, setFlags] = useState(() => (keptMe ? sessionFlags(keptMe) : { golden: false, hint: false }))
+  const [kanjiOn, setKanjiOn] = useState(() => (keptMe ? Boolean(flagsOf(keptMe).kanji) : false)) // "Voir le kanji"
   const [kanji, setKanji] = useState(null) // the kanji shown in the sheet over the session
   const [hint, setHint] = useState(null) // {code, firstTyped}: the hint shown before a second try
   const [checking, setChecking] = useState(false) // POST /reviews/check in flight
@@ -150,6 +154,15 @@ export default function Session() {
   const [writing, setWriting] = useState(null)
   // Steps after the cards put off or passed in this tab today, not offered again when coming back.
   const [passed] = useState(() => readSessionSteps())
+  // L'atelier des composants (Labo): at most one lesson or review round a day, after the twins. The server knows a
+  // lesson played or put off ("Pas aujourd'hui"), so coming back never offers it twice.
+  const [atelier, closeAtelier] = useSessionAtelier()
+  // While loading, the screen is laid out as it will most likely be once the answer comes, so nothing moves:
+  // the cards' layout (the sun behind the card, a card-sized sheet), or the calm end when this device knows no
+  // card is left today (the day recorded, the writing slot begun, a step after the cards passed, Home's counts at 0).
+  const [expectCalm] = useState(() =>
+    expectsEnd({ doneWeek: readSessionDone(), slot: readSlot(), steps: passed, home: readHomeCache() }),
+  )
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -163,9 +176,15 @@ export default function Session() {
   useEffect(() => {
     let ignore = false
     setPhase('loading')
-    startSession()
-      .then((data) => {
+    // Without a kept /me, the first card waits for the flags too (one shared request with the effect below):
+    // "Sûr·e / Je tente" never drops in under a card already shown.
+    Promise.all([startSession(), keptMe ? null : getMe().catch(() => null)])
+      .then(([data, me]) => {
         if (ignore) return
+        if (me) {
+          setFlags(sessionFlags(me))
+          setKanjiOn(flagsOf(me).kanji)
+        }
         // The server gives what is left of the day's session: coming back (back, a reload, another device)
         // resumes it, never with a card answered today that FSRS does not want again today.
         const resumed = resumeSession(data, readSessionDone())
@@ -191,7 +210,7 @@ export default function Session() {
     return () => {
       ignore = true
     }
-  }, [attempt, typingDefault])
+  }, [attempt, typingDefault, keptMe])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -437,13 +456,19 @@ export default function Session() {
   const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
   const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
+  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && !showWriting && phase === 'end'
+  // A reload during the lesson is a step after the cards: the screen waits for it in the calm layout.
+  useEffect(() => {
+    if (showAtelier) saveSessionStep('atelier')
+  }, [showAtelier])
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
     // Letters, digits and Enter typed in the reading field belong to the field.
     if (isTextEntry(event.target)) return
-    // Enter or Space on a speaker button plays it instead of rating the card.
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.speaker')) return
+    // Enter or Space on a speaker button plays it, on the voice's speed or "Écoute automatique" chooses it,
+    // instead of rating the card.
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.speaker, .speed, .session__auto')) return
     const onCardOrScreen = event.target === event.currentTarget || event.target === cardRef.current
     if (stamped) {
       if (event.key === ' ' || event.key === 'Enter' || /^[1-4]$/.test(event.key)) {
@@ -479,9 +504,11 @@ export default function Session() {
   const card = cards[index]
   const total = cards.length
   const progress = progressOf(before, index, total)
+  const waiting = phase === 'loading' || phase === 'failed'
+  const calm = waiting ? expectCalm : phase !== 'cards'
 
   return (
-    <main className={`session${phase === 'cards' ? '' : ' session--calm'}`} ref={screenRef} tabIndex={-1} onKeyDown={onKeyDown}>
+    <main className={`session${calm ? ' session--calm' : ''}`} ref={screenRef} tabIndex={-1} onKeyDown={onKeyDown}>
       <div className="session__sun" aria-hidden="true" />
 
       <header className="session__head">
@@ -529,6 +556,8 @@ export default function Session() {
         </Suspense>
       )}
 
+      {showAtelier && <SessionAtelier round={atelier} onClose={closeAtelier} />}
+
       {phase === 'cards' && !showWake && (
         <KonTrail total={progress.total} done={progress.done} current={progress.done} label={t('session.trail')} mood={mood} beat={beat} />
       )}
@@ -538,7 +567,17 @@ export default function Session() {
         {announce}
       </p>
 
-      {phase === 'loading' && <p className="session__calm muted">{t('session.preparing')}</p>}
+      {phase === 'loading' && expectCalm && <p className="session__calm muted">{t('session.preparing')}</p>}
+
+      {/* The cards' boxes from the first frame (Kon's path, the card), so the card comes in without a jump */}
+      {phase === 'loading' && !expectCalm && (
+        <>
+          <div className="session__trail-skeleton" aria-hidden="true" />
+          <div className="card session__card-skeleton" aria-busy="true">
+            <p className="session__preparing">{t('session.preparing')}</p>
+          </div>
+        </>
+      )}
 
       {phase === 'failed' && (
         <div className="session__stack">
@@ -596,20 +635,24 @@ export default function Session() {
               )}
             </div>
           )}
-          <button
-            type="button"
-            className={`session__auto${autoListen ? ' session__auto--on' : ''}`}
-            aria-pressed={autoListen}
-            onClick={toggleAutoListen}
-          >
-            <span className="session__switch" aria-hidden="true" />
-            {t('session.autoListen')}
-          </button>
-          <SpeedControl tone="indigo" className="session__speed" />
+          {/* The voice's speed on the left, "Écoute automatique" on the right, on one line while it fits */}
+          <div className="session__tools">
+            <SpeedControl tone="indigo" className="session__speed" />
+            <button
+              type="button"
+              role="switch"
+              className={`session__auto${autoListen ? ' session__auto--on' : ''}`}
+              aria-checked={autoListen}
+              onClick={toggleAutoListen}
+            >
+              <span className="session__auto-label">{t('session.autoListen')}</span>
+              <span className="session__switch" aria-hidden="true" />
+            </button>
+          </div>
         </>
       )}
 
-      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showWriting && (
+      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -626,7 +669,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showWriting && (
+      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />

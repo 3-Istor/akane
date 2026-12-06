@@ -20,6 +20,21 @@ applique au chargement.
 Tests : `backend/.venv/bin/python -m pytest tools/kanji -q` (lancés aussi par `make check`). À relancer quand des mots arrivent dans `backend/content/words/`
 (`test_every_kanji_of_akane_has_strokes_and_every_component_a_keyword` le rappelle).
 
+## L'atelier des composants
+
+`build_atelier.py` écrit `backend/content/kanji/atelier.json`, le chemin de l'atelier (les composants de premier niveau
+présents dans 3 kanji ou plus, les plus fréquents d'abord, par paliers de 10), à partir de `kanji.json` et de la liste
+`aside` de `atelier-notes.json`. À relancer après `build_kanji.py` ; `--check` échoue quand le fichier est périmé.
+
+    python3 tools/kanji/build_atelier.py
+
+Les tracés de chaque composant (`s`) et les éléments imbriqués de chaque kanji (`inner`) s'ajoutent à `kanji.json`
+depuis KanjiVG seul :
+
+    python3 tools/kanji/build_kanji.py --groups --kanjivg /tmp/kanjivg/kanji
+
+Les origines, astuces, pièges (`atelier-notes.json`) et histoires (`atelier-stories.json`) sont écrits à la main.
+
 ## Pourquoi ce kanji, pourquoi ce mot (étymologies)
 
 `origins.py` lit, pour les 546 kanji et les mots d'Akane, les étymologies du Wiktionnaire anglais (CC BY-SA 4.0) dans

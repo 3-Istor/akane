@@ -48,6 +48,7 @@ const Stories = screen(() => import('./screens/Stories.jsx'))
 const Story = screen(() => import('./screens/Story.jsx'))
 const Survival = screen(() => import('./screens/Survival.jsx'))
 const Twins = screen(() => import('./screens/Twins.jsx'))
+const Atelier = screen(() => import('./screens/Atelier.jsx'))
 const Scene = screen(() => import('./screens/Scene.jsx'))
 const Scenes = screen(() => import('./screens/Scenes.jsx'))
 const Vigil = screen(() => import('./screens/Vigil.jsx'))
@@ -85,6 +86,8 @@ export const ROUTE_SCREENS = {
   survival: Survival,
   twins: Twins,
   twin: Twins,
+  atelier: Atelier,
+  atelierLesson: Atelier,
   scenes: Scenes,
   scene: Scene,
   writing: Writing,
@@ -204,6 +207,8 @@ function Screen({ name, params }) {
   if (name === 'writingExpressions') return <LazyWriting view="expressions" />
   if (name === 'twins') return <Twins />
   if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
+  if (name === 'atelier') return <Atelier />
+  if (name === 'atelierLesson') return <Atelier key={params.char} char={params.char} />
   if (name === 'scenes') return <Scenes />
   if (name === 'scene') return <Scene key={params.slug} slug={params.slug} />
   if (name === 'bilan') return <Bilan view="overview" />

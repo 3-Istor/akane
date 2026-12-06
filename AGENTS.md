@@ -85,7 +85,7 @@ bandana colour, accessory, background) and 26 achievements with hanko seals that
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 Four tabs (`frontend/src/lib/tabs.js`, `components/TabBar.jsx`; design `docs/superpowers/specs/2026-12-05-rangement.md`):
 Aujourd'hui (Home, `#/`), Lire (`#/stories`, with the way to the scenes), Pratiquer (`#/pratiquer`: "Mes erreurs" first,
-then kanji, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
+then kanji, the component workshop, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
 `screens/Me.jsx`: retained words and the week, the map of the districts (below), then Mon bilan,
 the profile, the village, Réglages, Expériences and, for admins, the dashboard; then retention, companions, lookups and
 14 days). `tabFor` gives each route its tab, or none on an activity (session, story, placement, dojo, JLPT test and
@@ -298,6 +298,33 @@ card changes: each group has its own calendar of 1, 3, 7, 14, 30 days (a wrong a
 and `twin_rounds`, event `twins_round`. `GET /api/twins/today`, `GET /api/twins`, `GET /api/twins/{key}`,
 `POST /api/twins/rounds` (403 when the switch is off). Migration `0018` (chained on `0017`).
 
+L'atelier des composants (switch `atelier`, on by default, Labo fiche "en test"; design
+`docs/superpowers/specs/2026-12-06-atelier-composants-design.md`): kanji learned by their parts, the most profitable
+components first, from the very beginning whatever the placement. The path (`backend/content/kanji/atelier.json`,
+`{paliers: [{n, components}], components: {c: {kanji, phon}}}`, the shape the writing path reads) is built by
+`tools/kanji/build_atelier.py` from `kanji.json` (top-level components in 3 kanji or more, most kanji first, paliers of
+10: 77 in 8; `--check` fails when stale, so does the content sync), never edited by hand; `build_kanji.py --groups
+--kanjivg <clone>/kanji` writes each component's stroke indices (`s`) and each kanji's nested elements (`inner`) into
+`kanji.json` from KanjiVG alone. Written by hand and checked by `app/content/atelier.py` in the sync:
+`atelier-notes.json` (components set aside with the reason; per component `from`, an origin only when genuinely
+telling, an original memory trick `trick_*` always labelled "Astuce" and never history, honest traps `sound` / `drift`
+/ `lookalike` with `with`, kanji `clear` or `opaque`) and `atelier-stories.json` (one original story per kanji tying
+its parts' keywords to its meaning, the component analysis method; paliers 1 and 2 so far; never copied from Heisig,
+WaniKani, KanjiDamage or any published mnemonics). A lesson (`components/atelier/AtelierLesson.jsx`, texts in
+`i18n/atelier.js`): the component (keyword, 水 → 氵, origin, trick), 3 to 5 of its kanji (the learner's met ones first),
+the component's strokes in vermilion, parts, a word, the story or the learner's own, the traps, then 4 questions judged
+by the server (spot it, never a distractor holding it deeper; guess an unshown kanji from its parts and why; match the
+keyword) with the look of `lib/choice.js`; a review: a reminder and 3 questions. No FSRS card changes: each component
+learned has its own calendar of 1, 3, 7, 14, 30 days (a miss: 1 day), tables `component_progress`, `component_rounds`
+(event `atelier_round`) and `kanji_stories` (the learner's own story, 200 characters, private), migration `0036`
+(chained on `0035`). At most one lesson or review a Paris
+day in the session, after the cards, Kon's notebook, the twins and the writing slot (`components/atelier/SessionAtelier.jsx`, a few lines
+in `Session.jsx`), "Pas aujourd'hui" puts it off until tomorrow; every lesson on demand from Pratiquer (`#/atelier`,
+paliers with their progress; `#/atelier/<component>?kind=lesson|review`, an activity) and from a kanji page ("Sa leçon
+à l'atelier"). `GET /api/atelier/today`, `GET /api/atelier`, `GET /api/atelier/{component}`, `POST /api/atelier/check`,
+`POST /api/atelier/rounds`, `POST /api/atelier/later`, `PUT /api/atelier/stories/{kanji}` (403 when switched off but
+`today`, which answers null). The night digest gains `atelier` `{learned, total, due, next}`.
+
 Right and wrong look the same in every multiple-choice exercise (story "Devine !" and quiz, Kon's notebook, JLPT drills
 and test review, the kanji guess, the ear dojo, the Labo demos; the typed reading's verdict and the scenes' verdict use the same colours): the
 chosen option turns green with a check when right, red with a cross when wrong, and then the right option turns green too,
@@ -318,7 +345,7 @@ on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while
 (above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
 the audio (`wordClick` in `frontend/src/lib/reader.js`). Le lecteur (design `docs/superpowers/specs/2026-12-05-lecteur-design.md`):
 the player groups play/pause, stop and start again as icon buttons with the voice's speed (×0.75, ×1, ×1.25, ×1.5,
-`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, also under "Écoute automatique" in the session);
+`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, a radio group whose choice is stamped in vermilion, also in the session on one line with "Écoute automatique"; while the session loads it shows the boxes of Kon's path and of the card, the sun already behind it, and waits for `/me` when none is kept, so nothing moves when the cards come);
 `playSpoken` in `lib/audio.js` plays story sentences, words and examples (`SpeakerButton`, `ListenWord`, the session's auto
 listen, a kanji page's words) at that speed with the pitch preserved, from the slow variant `/audio/slow/` when there is a
 file for it below ×1 (`slow/index.json`, `ratio`, made offline by `akane_voice.py build --slow`, `tools/voice/prompt-lent.md`),
@@ -424,7 +451,7 @@ Le monde, premiers pas (`#/monde`, switch `monde`, on by default, Labo fiche "en
 `docs/superpowers/specs/2026-12-05-monde.md`, section 13 PR 1, with `bible-lore.md`, `mouvement.md`, `etat-de-l-art.md`
 beside it): a paper-cut shrine seen from above in three quarters, open only once the day's session is done (`GET /api/monde`
 answers `{locked: true}` before, every other route 409; 403 when switched off), entered from Home under "Et maintenant ?"
-("Descendre au sanctuaire") or the Labo. The zone, Kon and the quests are JSON in `backend/content/monde/` (`zones/<id>.json`:
+("Descendre au sanctuaire"), Home's shrine picture or the Labo. On Home (`components/Shrine.jsx`, `world` from Home: the switch and the day's session) Kon has his own button over him (his anecdotes, as before); the rest of the picture is a link to `#/monde` growing into it (`data-vt="monde-shrine"`) once the session is done, and before it a button making Kon say the shrine opens after the session (`shrine.lockedLine`); the switch off, the whole picture is Kon's, as before. Home never imports the world. The zone, Kon and the quests are JSON in `backend/content/monde/` (`zones/<id>.json`:
 ASCII ground with a legend of materials, props `{id, art, x, y (half tiles allowed), solid, flip, name_*}`, inhabitants,
 named places, spawn; `pnj/<id>.json`; `quetes/<id>.json` with `talk` and `choose` steps; lines are story segments plus
 `fr`/`en`, `{name}` is the player's public name filled in by the browser), validated by `app/content/monde.py` and the
@@ -440,7 +467,7 @@ written in, accessory on its anchor, a blink frame) hopping a tile at a time and
 blinking (one walks up beside an inhabitant, never over their feet, and they turn toward you; an avatar that is Kon
 himself has a vermilion ring at its feet; a visit saved next to an inhabitant starts again at the spawn); at rest
 (nothing walks, turns or glides) frames are capped at 30 a second (20 in economy mode); under reduced motion no hop,
-particles or sway, the camera jumps and a move is a short fade, and frames are drawn only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. Tap to walk (A* in
+particles or sway, the camera jumps and a move is a short fade, and frames are drawn only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. On a screen in landscape (a PC, a tablet) an outdoor zone stands over la lisière, the wood beyond the map (`frontend/public/monde/lisiere-<season>.svg`, one seamless tile per season by `tools/art/monde/lisiere.py`, called by `build.py`; tiles laid as plain sprites over the view only, dimmed and lit by the hour, under the zone's paper shadow and ink rim; a touch there walks nowhere; never loaded in portrait, `lisiereWanted` in `monde/motion.js`). Tap to walk (A* in
 `monde/map.js`, legs smoothed where clear), arrows/WASD/ZQSD and Enter, or "Aller à…" (a DOM list of Kon, named props and
 places). Everything read or answered is DOM over the canvas (`screens/Monde.jsx`, `components/monde/MondeLine.jsx`): Kon's
 lines with furigana, a gloss per word (its 🔊 only when the word has audio), the translation on demand, choices with the

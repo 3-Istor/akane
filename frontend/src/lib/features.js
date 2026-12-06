@@ -50,6 +50,15 @@ const S = {
   // Les jumeaux: interleaving helps most on highly similar categories; similar new words learned in blocks hurt.
   interleaving: { label: 'Memory & Cognition, 2016', url: 'https://doi.org/10.3758/s13421-016-0615-x' },
   waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
+  // L'atelier des composants: radical-based grouping for beginners, radical knowledge, semantic over phonetic cues
+  // (docs/research/idees-recherche.md, ajout du 06/12/2026).
+  xu: { label: 'Xu, Chang & Perfetti, 2014', url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/ChineseRadicalBasedGrouping.pdf' },
+  tamaoka: { label: 'Tamaoka & Yamada, 2000', url: 'https://hiroshima.repo.nii.ac.jp/records/2008715' },
+  toyoda: { label: 'Toyoda, 2000', url: 'https://benjamins.com/catalog/aral.23.1.01toy' },
+  flaherty: {
+    label: 'Flaherty & Noguchi, 1998',
+    url: 'https://jalt-publications.org/jj/articles/2769-effectiveness-different-approaches-kanji-education-second-language-learners',
+  },
   swain: { label: 'Swain & Lapkin, 1995', url: 'https://en.wikipedia.org/wiki/Comprehensible_output' },
   bastani: { label: 'Bastani et al., 2025', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
   // Mon bilan: true retention against desired retention (docs/research/idees-recherche.md, ajout du 03/12/2026).
@@ -103,6 +112,7 @@ export const FEATURES = [
   // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
   f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: [S.skinner, S.roediger, S.sugaya] }),
   f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
+  f('atelier', 'test', '部', { href: '#/atelier', source: [S.xu, S.tamaoka, S.toyoda, S.flaherty] }),
   // Parler pour de vrai: the Claude button only opens a link in the learner's own account (no AI call by the app).
   f('speaking', 'test', '言', { href: '#/scenes', demo: 'speaking', source: S.swain }),
   // Le monde: open once the day's session is done (the fiche's link then leads there; before, its lock screen).

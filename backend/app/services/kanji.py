@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.content import kanji as content
 from app.models import Card, EarWord, Item, User
 from app.schemas.kanji import KanjiBrief, KanjiListOut, KanjiOut
-from app.services import srs
+from app.services import atelier, srs
 from app.services.events import flags_of
 from app.services.language import pick
 from app.services.origins import kanji_origin
@@ -116,11 +116,13 @@ def get_kanji(db: Session, user: User, ch: str, lang: str) -> KanjiOut | None:
         for i in items
     ]
     components = []
+    workshop = flags_of(user).get("atelier", True)
     for comp in k["components"]:
         keyword = c.meanings[comp["c"]]
         components.append({
             "char": comp["c"], "meaning": pick(keyword["fr"], keyword["en"], lang), "original": comp.get("original"),
             "phonetic": comp["phon"], "page": next((x for x in (comp["c"], comp.get("original")) if x in c.kanji), None),
+            "lesson": workshop and atelier.in_path(comp["c"]),
         })
     families = []
     member = None

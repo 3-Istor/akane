@@ -13,6 +13,7 @@ from app.routers import kanji
 from app.routers import origins
 from app.routers import kon, night, survival, vigil, writing
 from app.routers import twins
+from app.routers import atelier
 from app.routers import kon, night, survival, vigil
 from app.routers import scenes
 from app.routers import suggestions
@@ -67,6 +68,7 @@ app.include_router(survival.router)
 app.include_router(night.router)
 app.include_router(writing.router)
 app.include_router(twins.router)
+app.include_router(atelier.router)
 app.include_router(scenes.router)
 app.include_router(suggestions.router)
 app.include_router(bilan.router)

@@ -19,6 +19,11 @@
   "worst_frame_ms": 300,
   "busy_ms": 500
  },
+ "session": {
+  "_doc": "The day's session opened from Home (tools/qos/test_browser_home.py): /api/session/start held start_delay_ms, the sun behind the card never moves and the layout shifts from the tap to a second after the first card stay under cls_max.",
+  "start_delay_ms": 600,
+  "cls_max": 0.01
+ },
  "budgets": {
   "cold": {"fcp_ms": 700, "ready_ms": 1000, "complete_ms": 1200, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500, "bytes": 665600, "font_bytes": 266240},
   "warm": {"fcp_ms": 400, "ready_ms": 450, "complete_ms": 600, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500}

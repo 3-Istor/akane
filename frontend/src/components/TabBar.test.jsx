@@ -14,7 +14,7 @@ describe('TabBar', () => {
   })
 
   it('lights Pratiquer on every exercise and on Mes erreurs', () => {
-    for (const route of ['mistakes', 'pitfalls', 'kanjiList', 'kanji', 'writing', 'twins', 'twin', 'jlpt', 'scenes', 'survival'])
+    for (const route of ['mistakes', 'pitfalls', 'kanjiList', 'kanji', 'writing', 'twins', 'twin', 'atelier', 'jlpt', 'scenes', 'survival'])
       expect([route, tabFor(route)]).toEqual([route, 'practice'])
   })
 
@@ -23,7 +23,7 @@ describe('TabBar', () => {
   })
 
   it('knows every route: a tab or, on purpose, none', () => {
-    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'konExtra', 'episode', 'notFound']
+    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'konExtra', 'episode', 'atelierLesson', 'notFound']
     for (const route of ROUTE_NAMES) expect([route, tabFor(route) !== null || activities.includes(route)]).toEqual([route, true])
   })
 })

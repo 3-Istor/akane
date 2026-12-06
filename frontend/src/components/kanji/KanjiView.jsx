@@ -139,6 +139,14 @@ function Components({ items, onOpen }) {
               </button>
             </>
           )}
+          {shown.lesson && (
+            <>
+              {' '}
+              <a className="kanji-link" href={`#/atelier/${encodeURIComponent(shown.char)}`}>
+                {t('kanji.atelierLink')}
+              </a>
+            </>
+          )}
         </p>
       )}
     </>

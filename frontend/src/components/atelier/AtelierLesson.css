@@ -1,0 +1,551 @@
+/* L'atelier des composants: paper cards cut out and pinned on the indigo, the component as a vermilion hanko, its
+   strokes in vermilion inside each kanji. Right and wrong come from theme/choice.css (choice--ok, --ko, --answer, --rest). */
+.atelier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.atelier__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.atelier__seal {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 30px;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-small);
+  transform: rotate(-4deg);
+}
+
+.atelier__kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion-light);
+}
+
+.atelier__line {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.atelier__later {
+  align-self: center;
+}
+
+.atelier__section {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.atelier__note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--on-indigo-muted);
+}
+
+/* The component */
+.atelier-component {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.atelier-component__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.atelier-component__char {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  font-family: var(--font-jp);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vermilion);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-small);
+}
+
+.atelier-component__name {
+  min-width: 0;
+}
+
+.atelier-component__name p {
+  margin: 0;
+}
+
+.atelier-component__keyword {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.atelier-component__from {
+  margin-top: 2px !important;
+  font-size: 15px;
+}
+
+.atelier-component__from [lang='ja'] {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.atelier-component__count {
+  margin-top: 4px !important;
+  font-size: 13px;
+}
+
+.atelier-component__origin {
+  padding-top: var(--space-3);
+  border-top: 2px dashed rgb(15 24 48 / 0.25);
+}
+
+.atelier-component__origin h3,
+.atelier-traps h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.atelier-component__origin p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Its kanji */
+.atelier-kanji {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.atelier-kanji__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atelier-kanji__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.atelier-figure {
+  flex-shrink: 0;
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+}
+
+.atelier-figure path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4.5;
+}
+
+.atelier-figure__rest {
+  stroke: var(--ink);
+  opacity: 0.32;
+}
+
+.atelier-figure--plain .atelier-figure__rest {
+  opacity: 1;
+}
+
+.atelier-figure__focus {
+  stroke: var(--vermilion);
+  stroke-width: 5.5;
+}
+
+.atelier-kanji__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.atelier-kanji__text p {
+  margin: 0;
+}
+
+.atelier-kanji__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.atelier-kanji__char {
+  font-family: var(--font-jp);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.atelier-kanji__meaning {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.atelier-kanji__known {
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  border-radius: 999px;
+}
+
+.atelier-kanji__sound {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.atelier-kanji__word {
+  font-size: 14px;
+}
+
+.atelier-kanji__word [lang='ja'] {
+  font-family: var(--font-jp);
+}
+
+/* The parts of a kanji */
+.atelier-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.atelier-parts__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.atelier-parts__plus {
+  color: var(--ink-muted);
+}
+
+.atelier-chip {
+  padding: 2px 8px;
+  font-size: 14px;
+  background: var(--warm-white);
+  border: 1.5px solid rgb(15 24 48 / 0.35);
+  border-radius: 999px;
+}
+
+.atelier-chip__char {
+  font-family: var(--font-jp);
+  font-weight: 700;
+}
+
+.atelier-chip--focus {
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border-color: var(--outline);
+}
+
+/* Traps */
+.atelier-traps {
+  padding: var(--space-4);
+}
+
+.atelier-traps ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atelier-trap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atelier-trap__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.atelier-trap__with {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  font-family: var(--font-jp);
+  font-size: 18px;
+  color: var(--ink);
+  background: var(--gold-light);
+  border: 1.5px solid var(--outline);
+  border-radius: 6px;
+}
+
+.atelier-trap__text {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* The practice */
+.atelier-q {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.atelier-q__ask {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.atelier-q__prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.atelier-q__char {
+  font-family: var(--font-jp);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.atelier-q__choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.atelier-q__choices--jp {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.atelier-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+}
+
+.atelier-choice:active {
+  box-shadow: var(--shadow-button-pressed);
+  transform: translate(2px, 2px);
+}
+
+.atelier-choice__jp {
+  font-family: var(--font-jp);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.atelier-q__choices--jp .atelier-choice {
+  justify-content: center;
+  min-height: 84px;
+}
+
+.atelier-q__failed {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ko-on-indigo);
+}
+
+/* The result */
+.atelier-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.atelier-result__next,
+.atelier-result__unsaved {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.atelier-result__unsaved {
+  color: var(--on-indigo-muted);
+}
+
+.atelier .kanji-credits {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--on-indigo-muted);
+}
+
+.atelier .kanji-credits a {
+  color: inherit;
+}
+
+.atelier-q__feedback .choice-verdict__more {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* The tricks: always labelled "Astuce", never mistaken for history */
+.atelier-component__trick {
+  padding: var(--space-3);
+  background: var(--gold-light);
+  border: 1.5px dashed var(--gold-deep);
+  border-radius: 10px;
+}
+
+.atelier-component__trick h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.atelier-component__trick-note {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.atelier-component__trick p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--gold-ink);
+}
+
+.atelier-story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.atelier-story__text {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.atelier-story__tag {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  background: var(--gold-light);
+  border: 1px solid var(--gold-deep);
+  border-radius: 999px;
+}
+
+.atelier-story__tag--own {
+  color: var(--warm-white);
+  background: var(--indigo-raised);
+  border-color: var(--outline);
+}
+
+.atelier-story__open,
+.atelier-story__actions .link-action {
+  font-size: 13px;
+}
+
+.atelier-story__edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.atelier-story__label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.atelier-story__edit textarea {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.atelier-story__hint,
+.atelier-story__failed {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.atelier-story__failed {
+  color: var(--ko-ink);
+}
+
+.atelier-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

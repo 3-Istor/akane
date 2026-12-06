@@ -173,3 +173,26 @@ export function steam(t, phase = 0) {
   const k = ((t / 2400 + phase) % 1 + 1) % 1
   return { y: -14 * k, x: 2.2 * Math.sin(k * Math.PI * 2 + phase * 6), alpha: 0.55 * Math.sin(Math.PI * k), scale: 0.6 + 0.8 * k }
 }
+
+// La lisière (tools/art/monde/lisiere.py): the wood beyond the map, drawn behind an outdoor zone only on a screen in
+// landscape (a PC, a tablet), where the view shows more than the zone; a phone in portrait never loads it.
+export const LISIERE_TILE = 256 // world px, the side of its seamless tile
+export const LISIERE_DIM = 0.6 // the wood is darker than the zone: scenery, never a place to walk
+export function lisiereWanted(screenW, screenH, room = false) {
+  return !room && screenW > screenH
+}
+
+// A colour (0xRRGGBB) times k, channel by channel: the light of the hour, dimmed for the wood.
+export function dimColor(color, k) {
+  const ch = (shift) => Math.round(((color >> shift) & 0xff) * k)
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0)
+}
+
+// The rectangle (world px) the wood must cover around the camera, a margin beyond the view on each side.
+export const LISIERE_MARGIN = 32 // world px laid beyond the view on each side
+export function lisiereRect(camX, camY, viewW, viewH, margin = LISIERE_MARGIN) {
+  return { x: camX - viewW / 2 - margin, y: camY - viewH / 2 - margin, w: viewW + 2 * margin, h: viewH + 2 * margin }
+}
+
+// Whether a world point lies outside the zone: a touch there is on the scenery and walks nowhere.
+export const outsideZone = (wx, wy, zoneW, zoneH) => wx < 0 || wy < 0 || wx >= zoneW || wy >= zoneH

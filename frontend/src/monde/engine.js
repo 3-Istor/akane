@@ -11,7 +11,7 @@ import { JUMP_TILES, catchUpSpeed, diffTravellers, tagSlots } from './presence.j
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
 import { check as checkLayout, tilesOf } from './house.js'
-import { SPEED, TURN_MS, atlasScale, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
+import { LISIERE_DIM, LISIERE_MARGIN, LISIERE_TILE, SPEED, TURN_MS, atlasScale, clampCamera, dimColor, follow, lisiereWanted, outsideZone, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -153,7 +153,8 @@ export async function createEngine(host, options) {
   const glowLayer = new Container()
   const fxLayer = new Container()
   const outsideLayer = new Container() // a room's surroundings: the garden, the neighbours, the season falling
-  world.addChild(outsideLayer, behindLayer, groundLayer, shadowLayer, actors, glowLayer, fxLayer)
+  const lisiereLayer = new Container() // an outdoor zone's surroundings on a wide screen: the wood beyond the map
+  world.addChild(lisiereLayer, outsideLayer, behindLayer, groundLayer, shadowLayer, actors, glowLayer, fxLayer)
   app.stage.addChild(world)
 
   // A room (your house) stands in the village: the sky of the hour fills the screen behind it (stars and the moon at
@@ -208,6 +209,84 @@ export async function createEngine(host, options) {
   ground.height = zoneH
   ground.tint = lit.scene
   groundLayer.addChild(ground)
+
+  // La lisière: on a screen in landscape the view is wider than the zone (or shows past its bottom under a sheet).
+  // Around it lies the wood beyond the map (tools/art/monde/lisiere.py, one seamless tile per season), darker than
+  // the zone and lit by the same hour, under the zone's paper shadow and ink rim: scenery, never walked (a touch there
+  // goes nowhere). Its tiles are plain sprites laid on the world's grid of 256 px over the view (batched in one draw;
+  // a TilingSprite would add 5 KB of shaders to the engine), loaded only when wanted: a phone in portrait never
+  // fetches it.
+  let lisiere = null // { texture, tiles: Container, tint }
+  let lisiereAlias = null
+  let lisiereAsked = false
+  function wantLisiere() {
+    if (lisiere || lisiereAsked || destroyed || !lisiereWanted(app.screen.width, app.screen.height, isRoom)) return
+    lisiereAsked = true
+    const alias = `lisiere:${season}`
+    Assets.load({ alias, src: `${BASE}lisiere-${season}.svg`, data: { resolution: Math.min(2, texRes) } })
+      .then((texture) => {
+        if (destroyed) {
+          Assets.unload(alias).catch(() => {}) // left while it loaded: nothing else holds it
+          return
+        }
+        lisiereAlias = alias
+        const tiles = new Container()
+        // The zone lifted like a sheet of paper over the wood: a soft shadow falling down-right, then an ink rim.
+        const edge = new Graphics()
+        for (let i = 0; i < 4; i += 1) {
+          const g = 4 + i * 7
+          edge.roundRect(3 - g / 2, 5 - g / 2, zoneW + g, zoneH + g, 4 + g / 2).fill({ color: INK, alpha: 0.13 })
+        }
+        edge.rect(-1.5, -1.5, zoneW + 3, zoneH + 3).stroke({ width: 3, color: INK })
+        lisiereLayer.addChild(tiles, edge)
+        lisiere = { texture, tiles, tint: dimColor(lit.scene, LISIERE_DIM) }
+        placeWorld()
+        wake()
+      })
+      .catch(() => {}) // without it the sides keep the flat ground colour, as before
+  }
+
+  // The wood's tiles over the view: one sprite per grid cell it touches, outside the zone only, re-laid only when the
+  // view enters other cells (four numbers compared: nothing allocated on a frame where the camera moves). Hidden while
+  // the screen is in portrait (a tablet turned back): its sprites and texture wait for the next landscape.
+  const laid = [NaN, NaN, NaN, NaN]
+  function layLisiere() {
+    const shown = lisiereWanted(app.screen.width, app.screen.height, isRoom)
+    lisiereLayer.visible = shown
+    if (!shown) return
+    const vw = app.screen.width / zoom
+    const vh = app.screen.height / zoom
+    const m = LISIERE_MARGIN
+    const x0 = Math.floor((cam.x - vw / 2 - m) / LISIERE_TILE)
+    const y0 = Math.floor((cam.y - vh / 2 - m) / LISIERE_TILE)
+    const x1 = Math.floor((cam.x + vw / 2 + m) / LISIERE_TILE)
+    const y1 = Math.floor((cam.y + vh / 2 + m) / LISIERE_TILE)
+    if (x0 === laid[0] && y0 === laid[1] && x1 === laid[2] && y1 === laid[3]) return
+    laid[0] = x0
+    laid[1] = y0
+    laid[2] = x1
+    laid[3] = y1
+    const { tiles, texture, tint } = lisiere
+    let n = 0
+    for (let ty = y0; ty <= y1; ty += 1) {
+      for (let tx = x0; tx <= x1; tx += 1) {
+        const inside = tx * LISIERE_TILE >= 0 && ty * LISIERE_TILE >= 0 && (tx + 1) * LISIERE_TILE <= zoneW && (ty + 1) * LISIERE_TILE <= zoneH
+        if (inside) continue // under the zone's ground: never seen
+        let sprite = tiles.children[n]
+        if (!sprite) {
+          sprite = new Sprite(texture)
+          sprite.tint = tint
+          sprite.width = LISIERE_TILE
+          sprite.height = LISIERE_TILE
+          tiles.addChild(sprite)
+        }
+        sprite.visible = true
+        sprite.position.set(tx * LISIERE_TILE, ty * LISIERE_TILE)
+        n += 1
+      }
+    }
+    for (let i = n; i < tiles.children.length; i += 1) tiles.children[i].visible = false
+  }
 
   // A room is a cut-away paper diorama: the copper roof above it, the stone footing under it, on dark wood.
   if (isRoom) {
@@ -1228,6 +1307,7 @@ export async function createEngine(host, options) {
     world.position.set(Math.round(app.screen.width / 2 - cam.x * zoom), Math.round(app.screen.height / 2 - cam.y * zoom))
     vignette.width = app.screen.width
     vignette.height = app.screen.height
+    if (lisiere) layLisiere()
     if (skyBack) {
       skyBack.width = app.screen.width
       skyBack.height = app.screen.height
@@ -1416,6 +1496,7 @@ export async function createEngine(host, options) {
     return null
   }
   function tap(wx, wy) {
+    if (!isRoom && outsideZone(wx, wy, zoneW, zoneH)) return // the wood beyond the map: scenery only
     const other = isRoom ? null : otherAt(wx, wy)
     if (other) {
       callbacks.onTraveller?.(other.id)
@@ -1753,9 +1834,11 @@ export async function createEngine(host, options) {
   document.addEventListener('visibilitychange', onVisibility)
   app.renderer.on('resize', () => {
     zoom = zoomNow(app.screen.width, app.screen.height)
+    wantLisiere()
     placeWorld()
     wake()
   })
+  wantLisiere()
   app.render()
   wake()
 
@@ -1920,7 +2003,7 @@ export async function createEngine(host, options) {
       canvas.removeEventListener('pointercancel', onUp)
       app.ticker.stop()
       app.destroy({ removeView: true, releaseGlobalResources: true }, { children: true })
-      Assets.unload(sources.map((s) => s.alias)).catch(() => {})
+      Assets.unload([...sources.map((s) => s.alias), ...(lisiereAlias ? [lisiereAlias] : [])]).catch(() => {})
       playerOpen.destroy(true)
       playerClosed.destroy(true)
       for (const texture of made) if (!texture.destroyed) texture.destroy(true)
