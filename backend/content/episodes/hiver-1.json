@@ -1161,18 +1161,18 @@
          "t": "、"
         },
         {
-         "t": "悲しい",
-         "r": "かなしい",
-         "g": "triste",
-         "ge": "sad",
+         "t": "悲しそう",
+         "r": "かなしそう",
+         "g": "a l'air triste (悲しい + そう : ce qu'on voit chez un autre)",
+         "ge": "looks sad (悲しい + そう: what you see in someone else)",
          "s": "kanashii"
         },
         {
          "t": "…"
         }
        ],
-       "fr": "Suzu est triste...",
-       "en": "Suzu is sad...",
+       "fr": "Suzu a l'air triste...",
+       "en": "Suzu looks sad...",
        "pose": "triste"
       },
       "options": [
