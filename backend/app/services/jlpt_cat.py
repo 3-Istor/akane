@@ -22,8 +22,9 @@ SE_STOP = 0.40
 # each section, would stay the same even if the next SETTLED_LOOKAHEAD answers (on the items the test would ask) were
 # all right, or all wrong. SE_STOP alone sits at Rasch's bound
 # (an item gives at most 0.25 of information, so 25 items on target give SE >= 0.387) and a learner below the bank's
-# easiest items (b = -2.5) never reaches it: about every test ran to 30. Simulated (test_jlpt_cat.py), the reports
-# agree with those of a 30-item test as often as before (about 92 %), most tests end at 25 or 26.
+# easiest items (b = -2.5) never reaches it: about every test ran to 30. Simulated (test_jlpt_cat.py): mean length
+# 27.3 (25 or 26 items for about 40 % of the tests, 30 for about 20 %), the overall report the one a 30-item test
+# gives about 93 % of the time, every section's about 70 % (54 % when only the overall report was protected).
 SETTLED_LOOKAHEAD = 3
 SHARES = {"vocab": 0.40, "grammar": 0.35, "reading": 0.25}
 MIN_SECTION_ITEMS = 4
