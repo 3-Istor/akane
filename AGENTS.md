@@ -302,7 +302,7 @@ on a word always opens its gloss (reading, meaning, "Voir le kanji"), even while
 (above it when there is no room) so the line being read stays in sight, closed by its x, a tap on it or anywhere else, and never touches
 the audio (`wordClick` in `frontend/src/lib/reader.js`). Le lecteur (design `docs/superpowers/specs/2026-12-05-lecteur-design.md`):
 the player groups play/pause, stop and start again as icon buttons with the voice's speed (×0.75, ×1, ×1.25, ×1.5,
-`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, also under "Écoute automatique" in the session);
+`components/SpeedControl.jsx`, kept on the device in `akane.audio.rate`, a radio group whose choice is stamped in vermilion, also in the session on one line with "Écoute automatique"; while the session loads it shows the boxes of Kon's path and of the card, the sun already behind it, and waits for `/me` when none is kept, so nothing moves when the cards come);
 `playSpoken` in `lib/audio.js` plays story sentences, words and examples (`SpeakerButton`, `ListenWord`, the session's auto
 listen, a kanji page's words) at that speed with the pitch preserved, from the slow variant `/audio/slow/` when there is a
 file for it below ×1 (`slow/index.json`, `ratio`, made offline by `akane_voice.py build --slow`, `tools/voice/prompt-lent.md`),

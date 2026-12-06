@@ -29,7 +29,7 @@ describe('Player', () => {
     expect(html).toContain('aria-label="Stop playback"')
     expect(html).not.toMatch(/aria-label="Stop playback"[^>]*disabled/)
     expect(html).toContain('Sentence 3 / 14')
-    expect(html).toContain('×0.75')
+    expect(html).toContain('<span class="speed__x">×</span>0.75')
   })
 })
 

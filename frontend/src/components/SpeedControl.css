@@ -1,53 +1,108 @@
-/* Four small speed buttons in one rounded strip; the chosen one is filled. */
+/* The voice's speed: a small paper tray of four choices, the chosen one stamped in vermilion like a seal.
+   Same language as the app's buttons (ink outline, offset shadow, 14 px corners) and Réglages' choices. */
 .speed {
   display: inline-flex;
   align-items: stretch;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--warm-white);
   flex-shrink: 0;
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-button);
+  background: var(--warm-white);
+  box-shadow: var(--shadow-small);
 }
 
 .speed__opt {
-  min-width: 38px;
-  min-height: 40px; /* 44 px with the strip's border */
-  padding: 0 5px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 3px;
   border: 0;
-  border-left: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: calc(var(--radius-button) - 2px);
   background: none;
-  color: var(--ink);
-  font-size: 13px;
+  color: var(--ink-muted);
+  font-family: var(--font-jp);
+  font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.speed__opt:first-child {
-  border-left: 0;
+/* The seal under the chosen value: it stamps in (transform and opacity only, theme/motion.css's rule) */
+.speed__opt::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border-radius: 9px;
+  background: var(--vermilion);
+  box-shadow: inset 0 0 0 1.5px var(--outline);
+  opacity: 0;
+  transform: scale(0.6) rotate(-6deg);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-medium) var(--ease-spring);
 }
 
 .speed__opt--on {
-  background: var(--ink);
   color: var(--warm-white);
+}
+
+.speed__opt--on::before {
+  opacity: 1;
+  transform: none;
+}
+
+.speed__text {
+  white-space: nowrap;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.speed__x {
+  margin-right: 1px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.speed__opt:active .speed__text {
+  transform: scale(0.94);
 }
 
 .speed__opt:focus-visible {
   outline: 3px solid var(--gold);
-  outline-offset: -3px;
+  outline-offset: 1px;
 }
 
+/* On the session's indigo: the tray is a dark lacquer, the seal stays vermilion */
 .speed--indigo {
-  border-color: var(--warm-white);
-  background: transparent;
+  border-color: color-mix(in srgb, var(--on-indigo-muted) 60%, transparent);
+  background: var(--indigo-deep);
+  box-shadow: none;
 }
 
 .speed--indigo .speed__opt {
-  color: var(--warm-white);
-  border-left-color: color-mix(in srgb, var(--warm-white) 30%, transparent);
+  color: var(--on-indigo-muted);
 }
 
 .speed--indigo .speed__opt--on {
-  background: var(--warm-white);
-  color: var(--indigo, #1f2a44);
+  color: var(--warm-white);
+}
+
+.speed--indigo .speed__opt::before {
+  box-shadow: inset 0 0 0 1.5px var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed__opt::before {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+  .speed__text {
+    transition: none;
+  }
 }

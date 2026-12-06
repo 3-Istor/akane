@@ -413,3 +413,59 @@ def test_browser_moi_and_village_at_rest_drawn_flat(tab_moves):
     assert village["square"] and village["squarePieces"] > 1, f"the village square is not drawn from its atlas: {village}"
     me = rest["me"]["flat"]
     assert me["map"] and all(".webp" in u for u in me["map"]), f"the quarters map's backdrop is not its WebP: {me}"
+
+
+# The day's session opened from Home under CPU x4 and a slow /api/session/start: what loads must not move. The sun
+# behind the card (`.session__sun`) is sampled at every frame and the layout shifts are summed from the tap to the
+# first card and a second after (2026-12-06: the sun sat at the top while "On prépare tes cartes…" showed, then
+# dropped behind the card once it came).
+SESSION_PROBE = r"""
+(() => {
+  window.__s = {shifts: [], suns: []};
+  new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) __s.shifts.push({v: e.value,
+    nodes: e.sources.map(s => s.node && (s.node.className || s.node.nodeName)).join(' | ')}) }))
+    .observe({type: 'layout-shift', buffered: true});
+  const tick = () => {
+    const sun = document.querySelector('.session__sun');
+    if (sun) { const r = sun.getBoundingClientRect(); const last = __s.suns[__s.suns.length - 1];
+      if (!last || last.x !== r.x || last.y !== r.y) __s.suns.push({x: r.x, y: r.y}) }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+"""
+
+
+def test_browser_session_opens_without_a_jump(site, browser):
+    session = BUDGET["session"]
+    net = BUDGET["network"]
+    ctx = browser.new_context(viewport=BUDGET["viewport"], device_scale_factor=3, is_mobile=True, has_touch=True,
+                              locale="fr-FR")
+    page = ctx.new_page()
+    cdp = ctx.new_cdp_session(page)
+    cdp.send("Network.enable")
+    cdp.send("Network.emulateNetworkConditions", dict(offline=False, latency=net["latency_ms"],
+                                                     downloadThroughput=net["down_bytes_s"],
+                                                     uploadThroughput=net["up_bytes_s"]))
+
+    def slow_start(route):
+        time.sleep(session["start_delay_ms"] / 1000)
+        route.continue_()
+
+    try:
+        page.goto(site["base"] + "/#/", wait_until="networkidle")
+        page.wait_for_selector(".home__session", timeout=30_000)
+        page.wait_for_timeout(BUDGET["settle_ms"])  # Home's next screens fetched, the session's chunk among them
+        page.evaluate(SESSION_PROBE.replace("buffered: true", "buffered: false"))
+        page.route("**/api/session/start", slow_start)
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": BUDGET["cpu_slowdown"]})
+        page.evaluate("location.hash = '#/session'")
+        page.wait_for_selector(".review-card, .session__calm-title", timeout=30_000)
+        page.wait_for_timeout(1000)
+        s = page.evaluate("window.__s")
+    finally:
+        ctx.close()
+    cls = sum(x["v"] for x in s["shifts"])
+    print(f"\nSession opening: CLS {cls:.4f}, sun at {s['suns']}, shifts {s['shifts']}")
+    assert len(s["suns"]) == 1, f"the sun behind the card moved while the session loaded: {s['suns']}"
+    assert cls <= session["cls_max"], f"the session's opening shifts its layout: CLS {cls:.4f} > {session['cls_max']}"
