@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { animationTiming, fitFrame, mapBox, originOf, pad, parseArtStyle, parseKeyframes, stillCss, unionBox, webAnimation } from './artLayers.js'
+import { animationTiming, clusters, fitFrame, mapBox, originOf, overlaps, pad, parseArtStyle, parseKeyframes, stillCss, unionBox, webAnimation } from './artLayers.js'
 
 const KON = readFileSync(new URL('../art/kon-a.svg', import.meta.url), 'utf8')
 const styleOf = (svg) => /<style>([\s\S]*?)<\/style>/.exec(svg)?.[1] ?? ''
@@ -83,5 +83,26 @@ describe('geometry', () => {
     const frame = { x: 0, y: 0, width: 100, height: 100 }
     expect(pad({ x: 0, y: 0, width: 100, height: 100 }, frame)).toEqual(frame)
     expect(pad({ x: 40, y: 40, width: 10, height: 10 }).x).toBeLessThan(40)
+  })
+})
+
+describe('clusters and overlaps (the flat scenes)', () => {
+  const box = (x, y, width = 10, height = 10) => ({ box: { x, y, width, height } })
+  it('groups boxes that touch, directly or through another, in their order', () => {
+    const a = box(0, 0)
+    const b = box(5, 5)
+    const c = box(14, 14)
+    const d = box(100, 100)
+    expect(clusters([a, d, b, c])).toEqual([[a, b, c], [d]])
+  })
+  it('puts an item without a box with everything', () => {
+    const a = box(0, 0)
+    const d = box(100, 100)
+    const none = { box: null }
+    expect(clusters([a, d, none])).toEqual([[a, d, none]])
+  })
+  it('sees no overlap between boxes that only share an edge', () => {
+    expect(overlaps({ x: 0, y: 0, width: 10, height: 10 }, { x: 10, y: 0, width: 5, height: 5 })).toBe(false)
+    expect(overlaps({ x: 0, y: 0, width: 10, height: 10 }, { x: 9, y: 9, width: 5, height: 5 })).toBe(true)
   })
 })

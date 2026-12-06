@@ -150,13 +150,14 @@ export function pauseOffscreen(el, win = globalThis.window) {
 // runs a main-thread frame (the style of every animation on the page) each time any loop comes round, even when the
 // compositor plays them. A map with thirty loops of different lengths gets such a frame several times a second. Here
 // each endless CSS animation under `root` is replaced by the same Web Animation (same keyframes, timing and moment),
-// which fires no event; one-shot animations are left alone. While `root` carries one of `pauseClasses` (or the page
-// is hidden), the lifted loops hold still, as the CSS rules did. New elements are lifted as they come.
+// which fires no event; one-shot animations are left alone. While `root` carries one of `pauseClasses`, is out of
+// sight or the page is hidden, the lifted loops hold still, as the CSS rules did. New elements are lifted as they come.
 export function liftLoops(root, { pauseClasses = ['is-paused', 'is-covered'], win = globalThis.window } = {}) {
   if (!root?.getAnimations || !win || typeof win.CSSAnimation !== 'function') return () => {}
   const doc = root.ownerDocument
   const lifted = new Map()
-  const held = () => pauseClasses.some((c) => root.classList.contains(c)) || doc.visibilityState === 'hidden'
+  let inSight = true
+  const held = () => !inSight || pauseClasses.some((c) => root.classList.contains(c)) || doc.visibilityState === 'hidden'
   const sync = () => {
     const hold = held()
     for (const [el, anim] of lifted) {
@@ -190,10 +191,17 @@ export function liftLoops(root, { pauseClasses = ['is-paused', 'is-covered'], wi
   })
   mo.observe(root, { childList: true, subtree: true })
   mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+  // Out of sight (a week of lanterns scrolled away, a speaker below the fold): nothing plays.
+  const io = typeof win.IntersectionObserver === 'function' ? new win.IntersectionObserver(([e]) => {
+    inSight = e?.isIntersecting ?? true
+    sync()
+  }) : null
+  io?.observe(root)
   doc.addEventListener('visibilitychange', sync)
   later()
   return () => {
     mo.disconnect()
+    io?.disconnect()
     doc.removeEventListener('visibilitychange', sync)
     if (pending) win.cancelAnimationFrame(pending)
     for (const [el, anim] of lifted) {

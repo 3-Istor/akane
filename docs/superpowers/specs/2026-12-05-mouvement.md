@@ -165,6 +165,8 @@ L'audit mesure 478 rastérisations et 516 ms de Paint en 5 s pour le sanctuaire 
 - Le composant `Shrine` empile : image de fond (`<img decoding="async">`), calque vivant, Kon, particules. Chaque calque animé a `contain: paint` et sa propre couche de composition seulement pendant qu'il bouge.
 - Même principe pour la place du village (`scene-village`) et la carte des quartiers.
 
+**Fait le 6 décembre 2026** (deuxième passe de fluidité, `docs/qualite-de-service.md`, « Décor plat ») autrement que prévu : `tools/art/flatten.py` découpe chaque scène de l'Accueil avec le code même de `lib/artLayers.js` (dans Chrome), fait descendre chaque élément fixe sous les parties mobiles qui ne le recouvrent jamais (ce qui garde l'ordre de peinture partout où deux choses se chevauchent, d'où une image identique à l'œil), et range le fond plat, les quelques pièces restantes et les pièces des parties mobiles (Kon compris) dans un atlas WebP par densité. `components/FlatScene.jsx` les empile sans SVG ni mesure dans la page. Kon reste un calque du dessin, pas encore l'avatar à part de M4 ; la place du village et la carte des quartiers restent à faire.
+
 ## 8. Implémentation
 
 ### 8.1 Fichiers

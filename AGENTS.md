@@ -111,10 +111,19 @@ inside its SVG, which Chrome repaints on the main thread at every frame, and an 
 `animationiteration`, which React listens to at its root (a main-thread frame at each loop). So `<Art>` splits a living
 picture once per visit (`lib/artLayers.js`) into still images painted once and one small image per moving part, each
 replaying the picture's own keyframes with `element.animate()` (transform and opacity, the compositor alone), paused out
-of sight and while the page is hidden, still under reduced motion; `still` draws it once (lists and repeated pictures:
+of sight and while the page is hidden, still under reduced motion; the split waits for an idle moment
+(`requestIdleCallback`, the still picture shown meanwhile), never on the way of a first paint; `still` draws it once (lists and repeated pictures:
 companions, avatars but the profile's and a neighbour's big one, `live`, stickers, the list's tellers); `ArtImg` is
-always still. Endless CSS loops in a component go through `liftLoops` (`lib/motion.js`: each paper lantern wherever it hangs, the omikuji box, the map of
-the districts). The browser test of Home keeps the main thread at rest under 500 ms per 3 s (`busy_ms`).
+always still. Décor plat, calques vivants (mouvement.md 7.2): Home's 16 shrine scenes are split offline by
+`tools/art/flatten.py` (the same `artLayers.js` run in Chrome, still elements sunk under every moving part that never
+covers them: one flat background, a few pieces, the moving parts) into one WebP atlas per density
+(`src/art/flat/<scene>@2x|3x.webp`, 0.72 and 1 px per unit, 3x above 0.8 device px per unit) and the layers
+(`<scene>.json` with the SVG's sha256: `FlatScene.test.js` fails when stale, rerun after `scenes.py`);
+`components/FlatScene.jsx` draws them with no SVG and no measure in the page (`mountModel` of `Art.jsx`), the scene of
+the hour asked for as the app's code starts, the next part of the day's atlas warmed once a service worker is there.
+Endless CSS loops in a component go through `liftLoops` (`lib/motion.js`: each paper lantern wherever it hangs, the omikuji box, the map of
+the districts, the speaker's wave while it plays, the dojo drum's beat, the kanji tracing hint's pulse), which also holds
+them still out of sight. The browser test of Home keeps the main thread at rest under 500 ms per 3 s (`busy_ms`).
 
 The village (`#/village`, a part of Moi, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`; the
 profile, `#/profil`, is your card in the village; both light the Moi tab). It has three parts: the
@@ -529,6 +538,22 @@ rerun the tool.
 Tes pièges shows 10 entries per list, then 20 more at a time. GETs of one path made while one is on its
 way share it (`request` in `api.js`, each caller with its own parsed copy; a write, any other method, ends the
 sharing so a GET asked after it gets its own request).
+Fluidité, deuxième passe (same design note and `docs/qualite-de-service.md`, « Service worker »): a hand-written service
+worker, `frontend/src/sw/` (`rules.js` pure and tested, `worker.js`) written to `dist/sw.js` by `frontend/vite.sw.js`
+with the build's lists (served `no-cache` by nginx): it precaches the app shell (first load, every screen and its
+imports, art chunks; never the world nor PixiJS, the handwriting patterns, the English dictionary or the shrine SVGs;
+budget `serviceWorker.precacheGzip` of `budget.json`), serves `/assets/` cache first, the audio and music indexes stale
+while revalidating, and never touches `/api/*` nor keeps a navigation: an opening always goes to the network (the SSO
+sees it, its redirects and login page pass as they are; nothing redirected or of another type than its name says is
+ever kept), and only a failed network gets the stored shell (Home from its local cache, "Pas de connexion"). Updates
+(`lib/sw.js`, its own chunk, registered once Home is drawn and its next screens fetched, production only): a new worker
+waits; the page activates it at once when it is already that build (same main chunk), else at a quiet moment, the page
+coming back into view on a tab's own screen, then reloads there; checked again on return, every 30 minutes at most.
+Offline, a chunk is never reloaded for (`reloadOnce`). The tabs' data (`KEPT_PATHS` of `api.js`: `/me`, `/stats`,
+`/stories`, `/map`) is kept in memory 10 minutes and dropped at any write but `/events` and `/time`; Home at rest
+fetches it (`prefetchTabs` in `lib/kept.js`, after Home is ready; `/me` comes with `GET /api/home`), a move to a tab waits
+for it with its chunk (400 ms at most), and `useKept` draws it at once then the fresh answer after the move
+(`afterNavigation` in `router.js`) only when it changed.
 
 - Tickets: none yet
 - Docs: `docs/` in this repo (`roadmap.md`, `decisions/`, `content-sources.md`, design in `superpowers/specs/`)
@@ -558,7 +583,8 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   `tools/qos/backend-budget.json`, a new GET endpoint needs its line; `qos-browser`: Home in Chrome at CPU x4 and Fast
   4G, medians of 5 cold and 5 warm visits, `tools/qos/browser-budget.json`). Both need PostgreSQL (`make qos-db`, or
   `QOS_DB_HOST`/`QOS_DB_PORT`/`QOS_DB_USER`/`QOS_DB_PASSWORD`); the browser part a Python with Playwright
-  (`QOS_PYTHON`). CI job `qos`. Every `vite build` checks the sizes of `frontend/budget.json` (`frontend/vite.budget.js`:
+  (`QOS_PYTHON`); it also checks that a warm visit fetches no JS or CSS from the server (the service worker), that Home
+  opens offline and that an expired login (simulated by `tools/qos/serve.py`) is never stored. CI job `qos`. Every `vite build` checks the sizes of `frontend/budget.json` (`frontend/vite.budget.js`:
   first load, each screen, lazy chunks, fonts, the `monde` group, never the world in the first load) and fails when
   one is over; `BUDGET_REPORT=1 npx vite build` lists them. A budget is raised only on purpose, in the same PR, with
   the new measure in the doc.
@@ -566,7 +592,8 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   (`stickers.py` for the stickers, `village.py` for the village square, `monde/build.py` for the world's ground and
   props in `frontend/public/monde/` and `backend/content/monde/art.json`, with `props.py`, `facades.py`, `pnj.py`,
   `objets.py` and `maison.py` beside it; it also rasterizes the house into WebP atlases with `atlas.py`, Chrome by
-  Playwright and Pillow, deterministic; `--no-raster` skips them).
+  Playwright and Pillow, deterministic; `--no-raster` skips them; `flatten.py` after `scenes.py` for Home's flat
+  shrine scenes in `frontend/src/art/flat/`).
 
 ## How the platform runs this app
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { dismissSuggestion } from '../api.js'
+import { dismissSuggestion, seedKept, writeCount } from '../api.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -7,6 +7,7 @@ import Button from '../components/Button.jsx'
 import NextSteps from '../components/NextSteps.jsx'
 import Omikuji from '../components/Omikuji.jsx'
 import { HelpButton, HelpText } from '../components/RetainedHelp.jsx'
+import { whenIdle } from '../components/Art.jsx'
 import Shrine from '../components/Shrine.jsx'
 import WeekDots from '../components/WeekDots.jsx'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
@@ -22,6 +23,7 @@ import { announceUnlocked } from '../lib/unlocked.js'
 import { NIGHT_FEATURE, blockLabel, planBlocks, showPlan } from '../lib/nightplan.js'
 import { hasSuggestion, withoutSuggestion } from '../lib/suggestions.js'
 import { loadIndex as loadDojoIndex } from '../lib/dojo.js'
+import { prefetchTabs } from '../lib/kept.js'
 import { readHomeCache, readLater, saveDojoAudio, saveHomeCache, saveLater, takeHome } from '../lib/home.js'
 import './Home.css'
 import './Vigil.css'
@@ -179,6 +181,7 @@ export default function Home() {
 
   useEffect(() => {
     let ignore = false
+    const since = writeCount()
     takeHome()
       .then((data) => {
         if (ignore) return
@@ -186,6 +189,8 @@ export default function Home() {
         adoptServerSound(adoptServerLanguage(data.me))
         announceUnlocked(data.unlocked)
         saveHomeCache({ ...data, unlocked: [] })
+        // The account came with Home: Lire and Pratiquer read it from there.
+        seedKept('/me', data.me, since)
         setHome(data)
         setBanner('')
       })
@@ -194,6 +199,18 @@ export default function Home() {
       ignore = true
     }
   }, [attempt])
+
+  // Once Home rests, the data of the other tabs (lib/kept.js): a tab then opens with its data inside the move.
+  useEffect(() => {
+    let cancel = () => {}
+    const timer = window.setTimeout(() => {
+      cancel = whenIdle(() => prefetchTabs(), 3000)
+    }, 1500)
+    return () => {
+      window.clearTimeout(timer)
+      cancel()
+    }
+  }, [])
 
   // Et maintenant ? suggests the ear dojo only when its voices exist, which only the browser can see: what it found
   // is kept for the next GET /api/home.

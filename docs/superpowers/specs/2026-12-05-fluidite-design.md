@@ -105,7 +105,20 @@ pas encore solides. Accueil, Progrès, Mon bilan (chiffres et courbe par semaine
 s'en servent ; Mon bilan et le Labo affichent aussi les lectures retenues, nommées comme telles. Progrès renomme
 « En cours » en « Cartes en cours (sens et lectures) ».
 
+## Deuxième passe (2026-12-06)
+
+Fait, mesures et décisions dans `docs/qualite-de-service.md` (« Fluidité, deuxième passe ») :
+
+- Service worker écrit à la main (`frontend/src/sw/`, `vite.sw.js`) : précache de la coquille et des fichiers
+  versionnés, cache d'abord pour `/assets/`, index audio rafraîchis en arrière-plan, `/api` et navigations jamais
+  gardées (le SSO voit chaque ouverture), coquille gardée seulement pour l'hors ligne, mise à jour à un moment calme.
+- Données des onglets Lire, Pratiquer et Moi gardées un court moment, demandées par l'Accueil au repos et attendues
+  avec le chunk au passage à l'onglet : rien n'arrive au milieu du glissé.
+- Sanctuaire de l'Accueil pré-rendu (`tools/art/flatten.py`, atlas WebP) : plus de découpe ni de SVG dans la page.
+- Dernières boucles CSS sans fin en animations Web, pausées hors de l'écran.
+
 ## Pas fait
 
-- Service worker (coquille hors ligne) : le cache de l'Accueil suffit à l'affichage instantané ; à voir avec le SSO.
-- Le sanctuaire animé et le préchargement de 55 chunks restent tels quels (autres pistes de l'audit).
+- Le préchargement de 55 chunks reste tel quel (le service worker en garde la plupart).
+- Mes erreurs n'est pas préchargé (cinq requêtes dont l'analyse de Mon bilan).
+- La place du village et la carte des quartiers ne sont pas encore aplaties.

@@ -8,6 +8,7 @@
  "frames_sample_ms": 2000,
  "busy_sample_ms": 3000,
  "home_api": ["/api/home", "/api/events", "/api/time"],
+ "tab_prefetch_api": ["/api/stats", "/api/stories", "/api/map"],
  "never_on_home": ["/assets/Monde-", "/assets/engine-", "pixi"],
  "budgets": {
   "cold": {"fcp_ms": 700, "ready_ms": 1000, "complete_ms": 1200, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500, "bytes": 665600, "font_bytes": 266240},

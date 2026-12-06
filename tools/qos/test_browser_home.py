@@ -83,11 +83,13 @@ def site():
     assert seeded.returncode == 0, f"seed.py failed:\n{seeded.stdout[-2000:]}\n{seeded.stderr[-4000:]}"
     api_port, web_port = free_port(), free_port()
     log = tempfile.TemporaryFile(mode="w+")  # the dev backend's output, shown if it never answers
+    served = tempfile.NamedTemporaryFile(prefix="qos-served-", suffix=".log", delete=False)
+    served.close()
     procs = [
         subprocess.Popen([py, "scripts/dev_server.py", "--port", str(api_port)], cwd=BACKEND, env=env,
                          stdout=log, stderr=subprocess.STDOUT),
         subprocess.Popen([sys.executable, str(HERE / "serve.py"), str(DIST), str(web_port),
-                          f"http://127.0.0.1:{api_port}"]),
+                          f"http://127.0.0.1:{api_port}"], env=dict(env, QOS_SERVE_LOG=served.name)),
     ]
     try:
         try:
@@ -97,16 +99,27 @@ def site():
             raise RuntimeError(f"the dev backend did not start:\n{log.read()[-4000:]}") from None
         base = f"http://127.0.0.1:{web_port}"
         wait_for(base + "/")
-        yield base
+        yield {"base": base, "served": Path(served.name)}
     finally:
         for p in procs:
             p.terminate()
             p.wait(10)
         log.close()
+        Path(served.name).unlink(missing_ok=True)
 
 
-def visit(browser, base, warm):
-    """One visit of Home in a fresh context (cold), or a second visit of the same context (warm: the daily case)."""
+def served_paths(site):
+    """Every path that reached the server so far (tools/qos/serve.py, QOS_SERVE_LOG)."""
+    return site["served"].read_text(encoding="utf-8").splitlines()
+
+
+WAIT_SW = "navigator.serviceWorker && navigator.serviceWorker.controller"
+
+
+def visit(browser, site, warm):
+    """One visit of Home in a fresh context (cold), or a second visit of the same context (warm: the daily case:
+    the service worker installed by the first visit serves the app's code)."""
+    base = site["base"]
     net = BUDGET["network"]
     ctx = browser.new_context(viewport=BUDGET["viewport"], device_scale_factor=3, is_mobile=True, has_touch=True,
                               locale="fr-FR")
@@ -121,8 +134,12 @@ def visit(browser, base, warm):
     if warm:
         page.goto(base + "/#/", wait_until="networkidle")
         page.wait_for_timeout(BUDGET["settle_ms"])
-        page.goto("about:blank")
+        page.wait_for_function(WAIT_SW, timeout=45_000)  # installed: the app shell is in its cache
+        # Another site in between (localhost, not 127.0.0.1): a new renderer whose memory cache is empty, as when
+        # the app is opened again hours later; the disk cache and the service worker's stay.
+        page.goto(base.replace("127.0.0.1", "localhost") + "/__qos/blank")
         page.wait_for_timeout(300)
+    before = len(served_paths(site))
     sizes, urls = {}, []
     cdp.on("Network.requestWillBeSent", lambda e: urls.append(e["request"]["url"].replace(base, "")))
     cdp.on("Network.responseReceived", lambda e: sizes.setdefault(e["requestId"], [e["response"]["url"], 0]))
@@ -140,7 +157,9 @@ def visit(browser, base, warm):
     busy = (task() - t0) * 1000
     frames = page.evaluate(FRAMES, BUDGET["frames_sample_ms"])
     m = page.evaluate("window.__m")
+    prefetch = page.evaluate("performance.getEntriesByName('akane:prefetch-tabs').map(e => e.startTime)")
     ctx.close()
+    code = [p for p in served_paths(site)[before:] if p.split("?")[0].endswith((".js", ".css")) and p != "/sw.js"]
     fonts = sum(n for u, n in sizes.values() if u and u.endswith(".woff2"))
     frames = sorted(frames[1:])
     return {
@@ -150,20 +169,27 @@ def visit(browser, base, warm):
         "urls": urls,
         "frame_p95": frames[int(0.95 * (len(frames) - 1))] if frames else 0,
         "busy": busy,
+        "code_from_server": code,
+        "prefetch_at": prefetch,
     }
 
 
 @pytest.fixture(scope="module")
-def visits(site):
-    exe = os.environ.get("QOS_CHROME") or next(
-        (p for p in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable") if Path(p).exists()), None)
+def browser():
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
+        exe = os.environ.get("QOS_CHROME") or next(
+            (p for p in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable") if Path(p).exists()), None)
+        b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
         try:
-            visit(browser, site, False)  # untimed: the backend's first requests and the server's gzip cache
-            yield {k: [visit(browser, site, k == "warm") for _ in range(BUDGET["visits"])] for k in ("cold", "warm")}
+            yield b
         finally:
-            browser.close()
+            b.close()
+
+
+@pytest.fixture(scope="module")
+def visits(site, browser):
+    visit(browser, site, False)  # untimed: the backend's first requests and the server's gzip cache
+    return {k: [visit(browser, site, k == "warm") for _ in range(BUDGET["visits"])] for k in ("cold", "warm")}
 
 
 def med(runs, key):
@@ -216,8 +242,64 @@ def test_browser_home_asks_one_endpoint_and_never_the_world(visits):
     never = world_files()
     for kind, runs in visits.items():
         for r in runs:
-            extra = set(r["api"]) - set(BUDGET["home_api"])
+            # Home at rest fetches the other tabs' data (lib/kept.js): after Home is ready, never before.
+            extra = set(r["api"]) - set(BUDGET["home_api"]) - set(BUDGET["tab_prefetch_api"])
             assert not extra, f"Home {kind} asked {sorted(extra)} besides {BUDGET['home_api']} (a cascade is back?)"
+            if set(r["api"]) & set(BUDGET["tab_prefetch_api"]):
+                assert r["prefetch_at"] and min(r["prefetch_at"]) > r["ready"], (
+                    f"Home {kind} fetched the tabs' data before it was ready ({r['prefetch_at']} vs {r['ready']} ms)")
             assert "/api/home" in r["api"], f"Home {kind} did not ask /api/home"
             lazy = [u for u in r["urls"] if any(p in u for p in never)]
             assert not lazy, f"Home {kind} loaded {lazy}: the game world must load only on #/monde"
+
+
+def test_browser_warm_visit_fetches_no_code(visits):
+    """The service worker serves the app's code on a warm visit: no JS or CSS reaches the server."""
+    for r in visits["warm"]:
+        assert not r["code_from_server"], f"a warm visit fetched {r['code_from_server']} from the server"
+
+
+CACHED_HTML = """async () => {
+  const out = []
+  for (const name of await caches.keys()) {
+    const cache = await caches.open(name)
+    for (const req of await cache.keys()) {
+      const res = await cache.match(req)
+      if (!(res.headers.get('content-type') || '').includes('javascript')) out.push([req.url, await res.clone().text()])
+    }
+  }
+  return out.filter(([url, text]) => /<html/i.test(text)).map(([url, text]) => [url, text.includes('id="root"')])
+}"""
+
+
+def test_browser_service_worker_offline_and_behind_the_login(site, browser):
+    """Offline, the stored shell opens Home from the last visit; behind an expired login, an opening goes to the login
+    page and no login page is ever stored."""
+    base = site["base"]
+    ctx = browser.new_context(viewport=BUDGET["viewport"], is_mobile=True, has_touch=True, locale="fr-FR")
+    try:
+        page = ctx.new_page()
+        page.goto(base + "/#/", wait_until="networkidle")
+        page.wait_for_function(WAIT_SW, timeout=30_000)
+        page.wait_for_selector(".home__session")
+        ctx.set_offline(True)
+        page.goto("about:blank")
+        page.goto(base + "/#/", wait_until="load")
+        page.wait_for_selector(".home__session", timeout=10_000)
+        assert "Pas de connexion" in page.inner_text("body")
+        ctx.set_offline(False)
+        urllib.request.urlopen(base + "/__qos/login/on")
+        try:
+            page.goto("about:blank")
+            page.goto(base + "/#/", wait_until="load")
+            assert "/__login" in page.url, f"an opening behind an expired login landed on {page.url}"
+            page.goto("about:blank")
+            page.goto(base + "/#/stories", wait_until="load")
+            assert "/__login" in page.url
+        finally:
+            urllib.request.urlopen(base + "/__qos/login/off")
+        page.goto(base + "/#/", wait_until="networkidle")
+        html = page.evaluate(CACHED_HTML)
+        assert html and all(app for _, app in html), f"a page that is not the app was stored: {html}"
+    finally:
+        ctx.close()

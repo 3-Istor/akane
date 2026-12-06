@@ -21,6 +21,12 @@ describe('reloadOnce', () => {
     expect(reloadOnce({ storage, location, now: 1_070_000 })).toBe(true)
   })
 
+  it('never reloads offline: the chunk would not come', () => {
+    const location = { reload: vi.fn() }
+    expect(reloadOnce({ storage: memory(), location, now: 1_000_000, online: false })).toBe(false)
+    expect(location.reload).not.toHaveBeenCalled()
+  })
+
   it('never reloads without storage', () => {
     const storage = {
       getItem: () => {

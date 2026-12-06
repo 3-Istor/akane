@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { getMe, listStories } from '../api.js'
+import { useState } from 'react'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Art from '../components/Art.jsx'
@@ -7,40 +6,19 @@ import Icon from '../components/Icon.jsx'
 import { useT } from '../i18n/index.js'
 import { companionForTheme, themeLabel } from '../lib/universe.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
+import { useKept } from '../lib/kept.js'
 import './Stories.css'
 
 export default function Stories() {
   const t = useT()
-  const [stories, setStories] = useState(null)
-  const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
   // Lire: the stories, and the scenes to say what they taught (Labo switch `speaking`, on by default: shown at once,
-  // gone only once /api/me says it is off).
-  const [speaking, setSpeaking] = useState(true)
-
-  useEffect(() => {
-    let ignore = false
-    getMe()
-      .then((me) => !ignore && setSpeaking(me?.flags?.speaking !== false))
-      .catch(() => {})
-    return () => {
-      ignore = true
-    }
-  }, [])
-
-  useEffect(() => {
-    let ignore = false
-    listStories()
-      .then((data) => {
-        if (ignore) return
-        setStories(Array.isArray(data) ? data : [])
-        setBanner('')
-      })
-      .catch((error) => !ignore && setBanner(errorMessage(error)))
-    return () => {
-      ignore = true
-    }
-  }, [attempt])
+  // gone only once /api/me says it is off). Both drawn at once when Home fetched them (lib/kept.js).
+  const list = useKept('/stories', attempt)
+  const account = useKept('/me')
+  const stories = list.data ? (Array.isArray(list.data) ? list.data : []) : null
+  const banner = list.error && !list.data ? errorMessage(list.error) : ''
+  const speaking = account.data?.flags?.speaking !== false
 
   const readCount = stories?.filter((s) => s.read).length ?? 0
 

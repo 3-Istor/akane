@@ -167,6 +167,16 @@ export function focusScreen(doc = globalThis.document) {
 
 // The move being played: an older one ending (skipped by a fast second tap) never clears the newer one's kind.
 let navToken = 0
+let moving = null // the View Transition being played, if any
+
+// Runs `fn` once the move being played has ended (at once when none is): a screen's fresh data is drawn after the
+// slide, never in the middle of it (a long frame mid-slide).
+export const isNavigating = () => moving !== null
+
+export function afterNavigation(fn) {
+  if (!moving) return fn()
+  moving.finished.catch(() => {}).finally(() => fn())
+}
 
 function onHashChange() {
   canonicalise()
@@ -243,9 +253,11 @@ function onHashChange() {
     focusScreen()
     return
   }
+  moving = transition
   transition.finished
     .catch(() => {})
     .finally(() => {
+      if (moving === transition) moving = null
       clearNames(named)
       if (token === navToken) delete html.dataset.nav
     })

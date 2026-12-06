@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { getMe } from '../api.js'
+import { useState } from 'react'
 import { EntryRow, ScreenHead } from '../components/Screen.jsx'
 import { useT } from '../i18n/index.js'
+import { useKept } from '../lib/kept.js'
 import { flagsOf } from '../lib/labo.js'
 import { firstVisit } from '../lib/motion.js'
 import { PRACTICES } from '../lib/practice.js'
@@ -11,18 +11,10 @@ import './Practice.css'
 // for the mistakes of every kind, and one button that runs their practice.
 export default function Practice() {
   const t = useT()
-  const [flags, setFlags] = useState(null)
   const [stagger] = useState(() => firstVisit('practice'))
-
-  useEffect(() => {
-    let ignore = false
-    getMe()
-      .then((me) => !ignore && setFlags(flagsOf(me)))
-      .catch(() => !ignore && setFlags(flagsOf(null)))
-    return () => {
-      ignore = true
-    }
-  }, [])
+  // The switches, at once when Home brought the account (lib/kept.js).
+  const me = useKept('/me')
+  const flags = me.data ? flagsOf(me.data) : me.error ? flagsOf(null) : null
 
   // While /api/me is on its way, every switch counts as on (as the Labo does): the rows do not jump in later.
   const on = flags ?? flagsOf(null)

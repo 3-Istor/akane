@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { getMe, getStats, listStories } from '../api.js'
+import { useState } from 'react'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Companions from '../components/Companions.jsx'
@@ -10,6 +9,7 @@ import QuartersMap from '../components/quartiers/QuartersMap.jsx'
 import { t, useT } from '../i18n/index.js'
 import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { firstVisit } from '../lib/motion.js'
+import { useKept } from '../lib/kept.js'
 import { chartBars, chartSummary, formatDay, formatPercent, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
 import './Me.css'
 
@@ -169,41 +169,17 @@ const ENTRIES = [
 
 export default function Me() {
   const t = useT()
-  const [stats, setStats] = useState(null)
-  const [banner, setBanner] = useState('')
   const [attempt, setAttempt] = useState(0)
-  const [me, setMe] = useState(null)
-  const [stories, setStories] = useState(null)
   const [help, setHelp] = useState(false)
   const [stagger] = useState(() => firstVisit('me'))
-
+  // Drawn at once when Home fetched them a moment ago (lib/kept.js), then refreshed after the move if they changed.
   // The account (for the admin's entry) and the companions are extras: the page stands without them.
-  useEffect(() => {
-    let ignore = false
-    getMe()
-      .then((data) => !ignore && setMe(data))
-      .catch(() => {})
-    listStories()
-      .then((data) => !ignore && setStories(Array.isArray(data) ? data : []))
-      .catch(() => {})
-    return () => {
-      ignore = true
-    }
-  }, [attempt])
-
-  useEffect(() => {
-    let ignore = false
-    getStats()
-      .then((data) => {
-        if (ignore) return
-        setStats(data)
-        setBanner('')
-      })
-      .catch((error) => !ignore && setBanner(errorMessage(error)))
-    return () => {
-      ignore = true
-    }
-  }, [attempt])
+  const statsKept = useKept('/stats', attempt)
+  const me = useKept('/me', attempt).data
+  const storiesKept = useKept('/stories', attempt).data
+  const stats = statsKept.data
+  const stories = storiesKept ? (Array.isArray(storiesKept) ? storiesKept : []) : null
+  const banner = statsKept.error && !stats ? errorMessage(statsKept.error) : ''
 
   const lookups = lookupSummary(stats)
   const carnetOn = me?.ai_plan === true && me?.flags?.night_plan !== false && me?.flags?.kon_notebook !== false

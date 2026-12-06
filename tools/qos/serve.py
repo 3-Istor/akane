@@ -3,9 +3,14 @@
     python tools/qos/serve.py frontend/dist 8096 http://127.0.0.1:8095
 
 Same as production: files compressed at gzip -9 (the Dockerfile's gzip_static, done here once per file in memory),
-API answers of 1 KB or more at level 6, `immutable` on /assets/, `no-cache` on index.html, the audio and music cache
+API answers of 1 KB or more at level 6, `immutable` on /assets/, `no-cache` on index.html and the service worker
+/sw.js, the audio and music cache
 times, real 404s under /audio/ and /music/, the SPA fallback and /api/ proxied. Differences: HTTP/1.1 instead of
 HTTP/2 behind Cloudflare, and no 304 on index.html (under 3 KB).
+QOS_SERVE_LOG=<file>: every path asked is appended to it (the browser test checks that a warm visit fetches no JS or
+CSS from the server). GET /__qos/login/on (and /off): from then on every request answers a redirect to a login page,
+as an expired SSO does, the login page itself served as HTML from /__login (the service worker's test). /__qos/blank:
+an empty page, opened at http://localhost:<port> between the visits of a warm measure.
 """
 import gzip
 import http.server
@@ -24,8 +29,12 @@ mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("font/woff2", ".woff2")
 
 
-def make_handler(root: str, backend: str):
+LOGIN_PAGE = b"<!doctype html><html><body><h1>Company login</h1><form><input name=user></form></body></html>"
+
+
+def make_handler(root: str, backend: str, log_path: str | None = None):
     gz_cache: dict[str, bytes] = {}
+    state = {"login": False}
 
     class Handler(http.server.BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -75,6 +84,22 @@ def make_handler(root: str, backend: str):
             self.do_GET()
 
         def do_GET(self):
+            if self.path == "/__qos/blank":  # a page of "another site" (localhost) between two visits
+                return self.send(200, b"<!doctype html><title>blank</title>", "text/html", [("Cache-Control", "no-store")])
+            if self.path.startswith("/__qos/login/"):
+                state["login"] = self.path.endswith("/on")
+                return self.send(200, b"ok", "text/plain", [("Cache-Control", "no-store")])
+            if state["login"] and not self.path.startswith("/__login"):
+                self.send_response(302)
+                self.send_header("Location", "/__login?from=" + self.path)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if self.path.startswith("/__login"):
+                return self.send(200, LOGIN_PAGE, "text/html; charset=utf-8", [("Cache-Control", "no-store")])
+            if log_path:  # every request that reached the server: a warm visit must fetch no JS or CSS here
+                with open(log_path, "a", encoding="utf-8") as fh:
+                    fh.write(self.path + "\n")
             if self.path.startswith("/api/"):
                 return self.proxy()
             path = self.path.split("?")[0]
@@ -91,7 +116,7 @@ def make_handler(root: str, backend: str):
                     return self.send(404, b"not found", "text/plain")
                 f = os.path.join(root, "index.html")
                 extra = [("Cache-Control", "no-cache")]
-            elif path in ("/", "/index.html"):
+            elif path in ("/", "/index.html", "/sw.js"):
                 extra = [("Cache-Control", "no-cache")]
             ctype = mimetypes.guess_type(f)[0] or "application/octet-stream"
             with open(f, "rb") as fh:
@@ -120,7 +145,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 def main(argv):
     root, port, backend = argv[1], int(argv[2]), argv[3]
-    Server(("127.0.0.1", port), make_handler(root, backend)).serve_forever()
+    Server(("127.0.0.1", port), make_handler(root, backend, os.environ.get("QOS_SERVE_LOG"))).serve_forever()
 
 
 if __name__ == "__main__":

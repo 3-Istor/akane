@@ -2,6 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ApiError,
   clearKanjiCache,
+  dropKept,
+  getKept,
+  peekKept,
+  prefetchKept,
+  request,
+  seedKept,
+  writeCount,
   finishStory,
   getAchievements,
   getKanji,
@@ -292,5 +299,63 @@ describe('getKanji', () => {
     await getKanji('雨', 0).catch(() => {})
     await getKanji('雨', 1).catch(() => {})
     expect(fn).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('the tabs’ kept data', () => {
+  afterEach(() => dropKept())
+
+  it('keeps a tab’s answer a short while, and its version changes only with the answer', async () => {
+    let body = '{"solid":3}'
+    const fn = stubFetch(async () => new Response(body, { status: 200 }))
+    expect(peekKept('/stats')).toBe(null)
+    await prefetchKept('/stats')
+    expect(peekKept('/stats').data).toEqual({ solid: 3 })
+    await prefetchKept('/stats') // fresh enough: not asked again
+    expect(fn).toHaveBeenCalledTimes(1)
+    const a = await getKept('/stats')
+    const b = await getKept('/stats')
+    expect(a.v).toBe(b.v)
+    body = '{"solid":4}'
+    const c = await getKept('/stats')
+    expect(c.v).not.toBe(a.v)
+    expect(peekKept('/stats', 10 * 60 * 1000, Date.now() + 11 * 60 * 1000)).toBe(null)
+  })
+
+  it('keeps only the tabs’ paths, and what Home brought', async () => {
+    stubFetch(async () => new Response('{"x":1}', { status: 200 }))
+    await request('GET', '/kanji')
+    expect(peekKept('/kanji')).toBe(null)
+    seedKept('/me', { display_name: 'A' })
+    expect(peekKept('/me').data).toEqual({ display_name: 'A' })
+  })
+
+  it('never seeds an answer asked before a write ended', async () => {
+    stubFetch(async () => new Response('{"ok":true}', { status: 200 }))
+    const since = writeCount()
+    await request('PATCH', '/me/settings', { language: 'en' })
+    seedKept('/me', { display_name: 'old' }, since)
+    expect(peekKept('/me')).toBe(null)
+  })
+
+  it('drops everything at a write, but not at a usage measure', async () => {
+    stubFetch(async () => new Response('{"ok":true}', { status: 200 }))
+    seedKept('/stats', { solid: 3 })
+    await request('POST', '/events', { events: [] })
+    expect(peekKept('/stats')).not.toBe(null)
+    await request('POST', '/reviews', { card_id: 1 })
+    expect(peekKept('/stats')).toBe(null)
+  })
+
+  it('never keeps an answer sent before a write ended', async () => {
+    let release
+    stubFetch(async (url) =>
+      String(url).includes('/stats') ? new Promise((r) => (release = () => r(new Response('{"solid":3}', { status: 200 })))) : new Response('{}', { status: 200 }),
+    )
+    const stats = request('GET', '/stats')
+    await request('POST', '/reviews', {})
+    release()
+    await stats
+    expect(peekKept('/stats')).toBe(null)
   })
 })

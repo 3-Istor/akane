@@ -9,8 +9,10 @@ const WINDOW_MS = 60 * 1000
 // Reading window.sessionStorage itself can throw (storage blocked by the browser), hence inside the try.
 const sessionStore = () => globalThis.sessionStorage
 
-export function reloadOnce({ storage = sessionStore, location = globalThis.location, now = Date.now() } = {}) {
+export function reloadOnce({ storage = sessionStore, location = globalThis.location, now = Date.now(), online = globalThis.navigator?.onLine } = {}) {
   if (typeof location?.reload !== 'function') return false
+  // Offline, a chunk the service worker does not hold cannot come by reloading: the screen shows its error instead.
+  if (online === false) return false
   try {
     const store = typeof storage === 'function' ? storage() : storage
     // Without a place to remember the reload, never reload: a loop is worse than an error.

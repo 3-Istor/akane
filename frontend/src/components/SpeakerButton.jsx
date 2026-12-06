@@ -1,6 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { getSnapshot, isMissing, playSpoken, probe, stop, subscribe } from '../lib/audio.js'
 import { t } from '../i18n/index.js'
+import { liftLoops } from '../lib/motion.js'
 import Icon from './Icon.jsx'
 import './SpeakerButton.css'
 
@@ -14,6 +15,10 @@ export function useAudioState() {
 export default function SpeakerButton({ url, label = t('common.listen'), size = 'md', className = '' }) {
   const state = useAudioState()
   const [absent, setAbsent] = useState(() => isMissing(url))
+  const button = useRef(null)
+  const playing = state.url === url && state.status === 'playing'
+  // The wave's pulse while it plays, as a Web Animation (motion.js): no main-thread frame at each pulse.
+  useEffect(() => (playing ? liftLoops(button.current) : undefined), [playing])
 
   useEffect(() => {
     let ignore = false
@@ -27,7 +32,6 @@ export default function SpeakerButton({ url, label = t('common.listen'), size = 
   }, [url])
 
   if (absent) return null
-  const playing = state.url === url && state.status === 'playing'
   const onClick = (event) => {
     event.stopPropagation()
     if (playing) stop()
@@ -35,6 +39,7 @@ export default function SpeakerButton({ url, label = t('common.listen'), size = 
   }
   return (
     <button
+      ref={button}
       type="button"
       className={`speaker speaker--${size}${playing ? ' speaker--playing' : ''} ${className}`.trim()}
       aria-label={label}
