@@ -10,6 +10,7 @@ lesson on demand. Design: docs/superpowers/specs/2026-12-06-atelier-composants-d
 from __future__ import annotations
 
 import random
+import unicodedata
 from datetime import datetime, time, timedelta, timezone
 
 from sqlalchemy import select
@@ -123,7 +124,8 @@ def save_story(db: Session, user: User, ch: str, text: str, now: datetime) -> st
     at, _ = _content()
     if not any(ch in e["kanji"] for e in at.components.values()):
         raise NotFound(ch)
-    text = " ".join(text.split())
+    # Plain text on one line: spaces folded, control and format characters dropped.
+    text = " ".join("".join(ch for ch in text if ch.isspace() or unicodedata.category(ch)[0] != "C").split())
     if len(text) > MAX_OWN:
         raise Invalid("too long")
     row = db.scalar(select(KanjiStory).where(KanjiStory.user_id == user.id, KanjiStory.kanji == ch))
@@ -281,7 +283,7 @@ def check(db: Session, user: User, c: str, seed: str, kind: str, qid: str, choic
 def record(db: Session, user: User, c: str, seed: str, kind: str, source: str, answers: list[dict], now: datetime,
            lang: str) -> dict:
     """Judge a whole lesson or round again, keep it, and move the component's calendar: all right, one step up (the
-    first time: 3 days); a miss, back to 1 day. No FSRS card changes."""
+    first time: 3 days), but only once it is due; a miss, back to 1 day. No FSRS card changes."""
     at, kc = _content()
     if c not in at.components:
         raise NotFound(c)
@@ -302,10 +304,18 @@ def record(db: Session, user: User, c: str, seed: str, kind: str, source: str, a
         step = 1 if perfect else 0
         state = ComponentProgress(user_id=user.id, component=c, step=step, due=now, learned_at=now, updated_at=now)
         db.add(state)
+    elif perfect and srs.as_utc(state.due) > now:
+        # Played again before it is due (on demand, a replay, a retried request): the calendar keeps its date, so
+        # a round sent twice or five lessons in a day never push it to 30 days.
+        step = state.step
     else:
         step = min(state.step + 1, len(INTERVALS) - 1) if perfect else 0
-    interval = INTERVALS[step]
-    state.step, state.due, state.updated_at = step, now + timedelta(days=interval), now
+    if step == state.step and perfect and srs.as_utc(state.due) > now:
+        interval = max(1, -(-(srs.as_utc(state.due) - now) // timedelta(days=1)))
+    else:
+        interval = INTERVALS[step]
+        state.step, state.due = step, now + timedelta(days=interval)
+    state.updated_at = now
     db.add(ComponentRound(user_id=user.id, component=c, kind=kind, source=source, total=len(judged), correct=correct,
                           answers=judged, created_at=now))
     events.add_event(db, user, "atelier_round", now, feature=FEATURE,

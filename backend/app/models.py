@@ -549,6 +549,8 @@ class KanjiStory(Base):
     kanji: Mapped[str] = mapped_column(String(4))
     text: Mapped[str] = mapped_column(String(200))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class ScenePractice(Base):
     """Parler pour de vrai: the learner's last self-rating of one task of a scene (no FSRS), and how many tries."""
 

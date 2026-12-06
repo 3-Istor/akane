@@ -172,6 +172,21 @@ def test_a_perfect_lesson_comes_back_in_3_days_then_climbs(client, db):
     assert rows == {"木": 1, "日": 1}
 
 
+def test_a_round_played_again_before_it_is_due_never_climbs(client, db):
+    me(client, db)
+    rnd = client.get("/api/atelier/木").json()
+    answers = answer_all(client, rnd)
+    first = post_round(client, rnd, answers, source="practice").json()
+    again = post_round(client, rnd, answers, source="practice").json()  # a retried request, or a replay
+    assert first["step"] == again["step"] == 1 and first["due"] == again["due"] and again["interval_days"] == 3
+    review = client.get("/api/atelier/木").json()
+    assert post_round(client, review, answer_all(client, review), source="practice").json()["step"] == 1
+    assert srs.as_utc(db.query(ComponentProgress).one().due) == NOW + timedelta(days=3)
+    set_now(NOW + timedelta(days=3))
+    review = client.get("/api/atelier/木").json()
+    assert post_round(client, review, answer_all(client, review), source="practice").json()["step"] == 2
+
+
 def test_a_miss_brings_it_back_tomorrow(client, db):
     me(client, db)
     rnd = client.get("/api/atelier/木").json()
@@ -306,6 +321,7 @@ def test_my_own_story_replaces_akanes_and_stays_mine(client, db):
     assert other["own_story"] is None  # never shown to anyone else
     me(client, db)
     assert put("x" * 201).status_code == 422
+    assert put("Ma\x00 mer\u200b\n à moi.").json()["own_story"] == "Ma mer à moi."  # plain text, one line
     assert put("x", ch="龍").status_code == 404
     assert put("").json()["own_story"] is None  # back to Akane's
     from app.models import KanjiStory
