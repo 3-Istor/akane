@@ -588,7 +588,7 @@
       "t": "。"
      }
     ],
-    "fr": "Merci pour ton travail aujourd'hui encore.",
+    "fr": "Merci pour votre travail aujourd'hui encore.",
     "en": "Thanks for your hard work today too."
    }
   },
@@ -1769,7 +1769,8 @@
       "t": "を"
      },
      {
-      "t": "そうじして"
+      "t": "掃除して",
+      "r": "そうじして"
      },
      {
       "t": "、"
