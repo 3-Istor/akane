@@ -67,8 +67,13 @@ export async function getKept(path) {
   return { data, v: kept.get(`${getLanguage()} ${path}`)?.v ?? 0 }
 }
 
-// An answer that came inside another one (GET /api/home brings /me), kept as if asked.
-export function seedKept(path, data) {
+// The count of writes so far: an answer asked before a write ended is never kept (seedKept's `since`).
+export const writeCount = () => writes
+
+// An answer that came inside another one (GET /api/home brings /me), kept as if asked; `since` (writeCount() when it
+// was asked): not kept when a write ended meanwhile (a setting saved while Home was on its way).
+export function seedKept(path, data, since = writes) {
+  if (since !== writes) return
   if (data !== undefined && data !== null) keep(path, JSON.stringify(data))
 }
 

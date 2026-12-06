@@ -8,6 +8,7 @@ import {
   prefetchKept,
   request,
   seedKept,
+  writeCount,
   finishStory,
   getAchievements,
   getKanji,
@@ -327,6 +328,14 @@ describe('the tabs’ kept data', () => {
     expect(peekKept('/kanji')).toBe(null)
     seedKept('/me', { display_name: 'A' })
     expect(peekKept('/me').data).toEqual({ display_name: 'A' })
+  })
+
+  it('never seeds an answer asked before a write ended', async () => {
+    stubFetch(async () => new Response('{"ok":true}', { status: 200 }))
+    const since = writeCount()
+    await request('PATCH', '/me/settings', { language: 'en' })
+    seedKept('/me', { display_name: 'old' }, since)
+    expect(peekKept('/me')).toBe(null)
   })
 
   it('drops everything at a write, but not at a usage measure', async () => {

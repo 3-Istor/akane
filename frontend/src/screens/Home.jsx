@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { dismissSuggestion, seedKept } from '../api.js'
+import { dismissSuggestion, seedKept, writeCount } from '../api.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -181,6 +181,7 @@ export default function Home() {
 
   useEffect(() => {
     let ignore = false
+    const since = writeCount()
     takeHome()
       .then((data) => {
         if (ignore) return
@@ -189,7 +190,7 @@ export default function Home() {
         announceUnlocked(data.unlocked)
         saveHomeCache({ ...data, unlocked: [] })
         // The account came with Home: Lire and Pratiquer read it from there.
-        seedKept('/me', data.me)
+        seedKept('/me', data.me, since)
         setHome(data)
         setBanner('')
       })
