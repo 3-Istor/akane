@@ -78,7 +78,7 @@ bandana colour, accessory, background) and 26 achievements with hanko seals that
 the catalogue lives in `backend/app/services/cosmetics.py` and `achievements.py`.
 Four tabs (`frontend/src/lib/tabs.js`, `components/TabBar.jsx`; design `docs/superpowers/specs/2026-12-05-rangement.md`):
 Aujourd'hui (Home, `#/`), Lire (`#/stories`, with the way to the scenes), Pratiquer (`#/pratiquer`: "Mes erreurs" first,
-then kanji, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
+then kanji, the component workshop, writing, twins, ear dojo, JLPT, scenes, survival, each behind its switch, `lib/practice.js`) and Moi (`#/moi`,
 `screens/Me.jsx`: retained words and the week, the map of the districts (below), then Mon bilan,
 the profile, the village, Réglages, Expériences and, for admins, the dashboard; then retention, companions, lookups and
 14 days). `tabFor` gives each route its tab, or none on an activity (session, story, placement, dojo, JLPT test and
@@ -244,6 +244,33 @@ story), the learner's own groups first; practice on demand from Pratiquer and Me
 card changes: each group has its own calendar of 1, 3, 7, 14, 30 days (a wrong answer: 1 day), tables `twin_groups`
 and `twin_rounds`, event `twins_round`. `GET /api/twins/today`, `GET /api/twins`, `GET /api/twins/{key}`,
 `POST /api/twins/rounds` (403 when the switch is off). Migration `0018` (chained on `0017`).
+
+L'atelier des composants (switch `atelier`, on by default, Labo fiche "en test"; design
+`docs/superpowers/specs/2026-12-06-atelier-composants-design.md`): kanji learned by their parts, the most profitable
+components first, from the very beginning whatever the placement. The path (`backend/content/kanji/atelier.json`,
+`{paliers: [{n, components}], components: {c: {kanji, phon}}}`, the shape the writing path reads) is built by
+`tools/kanji/build_atelier.py` from `kanji.json` (top-level components in 3 kanji or more, most kanji first, paliers of
+10: 77 in 8; `--check` fails when stale, so does the content sync), never edited by hand; `build_kanji.py --groups
+--kanjivg <clone>/kanji` writes each component's stroke indices (`s`) and each kanji's nested elements (`inner`) into
+`kanji.json` from KanjiVG alone. Written by hand and checked by `app/content/atelier.py` in the sync:
+`atelier-notes.json` (components set aside with the reason; per component `from`, an origin only when genuinely
+telling, an original memory trick `trick_*` always labelled "Astuce" and never history, honest traps `sound` / `drift`
+/ `lookalike` with `with`, kanji `clear` or `opaque`) and `atelier-stories.json` (one original story per kanji tying
+its parts' keywords to its meaning, the component analysis method; paliers 1 and 2 so far; never copied from Heisig,
+WaniKani, KanjiDamage or any published mnemonics). A lesson (`components/atelier/AtelierLesson.jsx`, texts in
+`i18n/atelier.js`): the component (keyword, 水 → 氵, origin, trick), 3 to 5 of its kanji (the learner's met ones first),
+the component's strokes in vermilion, parts, a word, the story or the learner's own, the traps, then 4 questions judged
+by the server (spot it, never a distractor holding it deeper; guess an unshown kanji from its parts and why; match the
+keyword) with the look of `lib/choice.js`; a review: a reminder and 3 questions. No FSRS card changes: each component
+learned has its own calendar of 1, 3, 7, 14, 30 days (a miss: 1 day), tables `component_progress`, `component_rounds`
+(event `atelier_round`) and `kanji_stories` (the learner's own story, 200 characters, private), migration `0036`
+(chained on `0034` until the `0035` of `ecrire-parcours` lands, then on `0035`). At most one lesson or review a Paris
+day in the session, after the cards, Kon's notebook and the twins (`components/atelier/SessionAtelier.jsx`, a few lines
+in `Session.jsx`), "Pas aujourd'hui" puts it off until tomorrow; every lesson on demand from Pratiquer (`#/atelier`,
+paliers with their progress; `#/atelier/<component>?kind=lesson|review`, an activity) and from a kanji page ("Sa leçon
+à l'atelier"). `GET /api/atelier/today`, `GET /api/atelier`, `GET /api/atelier/{component}`, `POST /api/atelier/check`,
+`POST /api/atelier/rounds`, `POST /api/atelier/later`, `PUT /api/atelier/stories/{kanji}` (403 when switched off but
+`today`, which answers null). The night digest gains `atelier` `{learned, total, due, next}`.
 
 Right and wrong look the same in every multiple-choice exercise (story "Devine !" and quiz, Kon's notebook, JLPT drills
 and test review, the kanji guess, the ear dojo, the Labo demos; the typed reading's verdict and the scenes' verdict use the same colours): the

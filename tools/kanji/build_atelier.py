@@ -46,7 +46,9 @@ def build(kanji: dict, aside: set[str]) -> dict:
     found = counts(kanji)
     kept = [c for c, e in found.items() if len(e["kanji"]) >= MIN_KANJI and c not in aside]
     kept.sort(key=lambda c: (-len(found[c]["kanji"]), order[found[c]["kanji"][0]], c))
-    paliers = [kept[i:i + PALIER_SIZE] for i in range(0, len(kept), PALIER_SIZE)]
+    # {"n", "components"} per palier: the shape the writing path of PR #62 reads (writing_path._atelier_paliers).
+    paliers = [{"n": i // PALIER_SIZE + 1, "components": kept[i:i + PALIER_SIZE]}
+               for i in range(0, len(kept), PALIER_SIZE)]
     return {
         "min_kanji": MIN_KANJI,
         "palier_size": PALIER_SIZE,
@@ -75,7 +77,7 @@ def main(argv=None) -> int:
         return 0
     out.write_text(text, encoding="utf-8")
     data = json.loads(text)
-    print(f"{sum(len(p) for p in data['paliers'])} components in {len(data['paliers'])} paliers -> {out}")
+    print(f"{sum(len(p['components']) for p in data['paliers'])} components in {len(data['paliers'])} paliers -> {out}")
     return 0
 
 

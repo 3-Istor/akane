@@ -4,6 +4,7 @@ import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api
 import { getTwinsToday, postTwinRound } from '../api.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
+import SessionAtelier, { useSessionAtelier } from '../components/atelier/SessionAtelier.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -137,6 +138,8 @@ export default function Session() {
   const [kon, setKon] = useState(null)
   // Les jumeaux (Labo): at most one round a day, after the cards (and Kon's notebook), before the story.
   const [twins, setTwins] = useState(null)
+  // L'atelier des composants (Labo): at most one lesson or review round a day, after the twins.
+  const [atelier, closeAtelier] = useSessionAtelier()
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -407,6 +410,7 @@ export default function Session() {
   const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
   const showKon = Boolean(kon) && !showWake && phase === 'end' && cards.length > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
+  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && phase === 'end'
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -492,6 +496,8 @@ export default function Session() {
         />
       )}
 
+      {showAtelier && <SessionAtelier round={atelier} onClose={closeAtelier} />}
+
       {phase === 'cards' && !showWake && (
         <KonTrail total={total} done={index} current={index} label={t('session.trail')} mood={mood} beat={beat} />
       )}
@@ -572,7 +578,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && total === 0 && !showWake && !showTwins && (
+      {phase === 'end' && total === 0 && !showWake && !showTwins && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -589,7 +595,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && total > 0 && !showWake && !showKon && !showTwins && (
+      {phase === 'end' && total > 0 && !showWake && !showKon && !showTwins && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />

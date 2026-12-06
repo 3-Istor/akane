@@ -533,6 +533,20 @@ class ComponentRound(Base):
     correct: Mapped[int] = mapped_column(Integer)
     answers: Mapped[list] = mapped_column(JSON, default=list)  # [{id, kind, chosen, ok}]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class KanjiStory(Base):
+    """L'atelier des composants: a learner's own memory story for one kanji, shown to them instead of Akane's. Private:
+    never shown to anyone else, never sent to the night digest."""
+
+    __tablename__ = "kanji_stories"
+    __table_args__ = (UniqueConstraint("user_id", "kanji", name="uq_kanji_stories_user_id_kanji"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    kanji: Mapped[str] = mapped_column(String(4))
+    text: Mapped[str] = mapped_column(String(200))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 class ScenePractice(Base):
     """Parler pour de vrai: the learner's last self-rating of one task of a scene (no FSRS), and how many tries."""
 

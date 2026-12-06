@@ -97,7 +97,7 @@ def test_the_notes_are_checked():
     text = str(err.value)
     assert "木 is not one of its kanji" in text and "kind among" in text and "em dash" in text
     assert "[龍]: not a component of the path" in text
-    stale = {**path, "paliers": path["paliers"][::-1]}
+    stale = {**path, "paliers": path["paliers"][::-1]}  # noqa
     with pytest.raises(ContentError, match="stale"):
         atelier_content.validate(stale, notes, kc)
 
@@ -263,3 +263,52 @@ def test_the_night_digest_knows_the_workshop(client, db):
     post_round(client, rnd, answer_all(client, rnd, wrong=True), source="practice")
     d = night.build_digest(db, user, NOW + timedelta(days=2))
     assert d["atelier"] == {"learned": 1, "total": 77, "due": ["木"], "next": "日"}
+
+
+# Les astuces ------------------------------------------------------------------------------------------------------
+
+
+def test_every_component_has_a_trick_and_the_first_paliers_a_story_per_kanji():
+    at = atelier_content.content()
+    assert all(at.notes[c].get("trick_fr") and at.notes[c].get("trick_en") for c in at.order)
+    for c in at.order[:20]:
+        for ch in service.shown_kanji(at, c, set()):
+            assert ch in at.stories, ch
+
+
+def test_a_story_must_name_its_parts_and_belong_to_the_path():
+    kc = kanji_content.content()
+    path = json.loads(atelier_content.PATH_FILE.read_text(encoding="utf-8"))
+    notes = json.loads(atelier_content.NOTES_FILE.read_text(encoding="utf-8"))
+    bad = {"kanji": {"海": {"fr": "Une histoire sans ses morceaux.", "en": "x 氵"}, "龍": {"fr": "龍", "en": "龍"}}}
+    with pytest.raises(ContentError) as err:
+        atelier_content.validate(path, notes, kc, bad)
+    assert "[海]: fr names none of its parts" in str(err.value) and "[龍]: not a kanji of the path" in str(err.value)
+
+
+def test_a_lesson_gives_the_trick_and_each_kanji_its_story(client, db):
+    me(client, db)
+    rnd = client.get("/api/atelier/氵").json()
+    assert rnd["component"]["trick"].startswith("Trois gouttes")
+    umi = next(k for k in rnd["kanji"] if k["char"] == "海")
+    assert "毎" in umi["story"] and umi["own_story"] is None
+
+
+def test_my_own_story_replaces_akanes_and_stays_mine(client, db):
+    me(client, db)
+    put = lambda text, ch="海": client.put(f"/api/atelier/stories/{ch}", json={"text": text})  # noqa: E731
+    assert put("  La  mer, c'est   chaque goutte. ").json() == {"kanji": "海", "own_story": "La mer, c'est chaque goutte."}
+    assert put("Ma mer à moi.").json()["own_story"] == "Ma mer à moi."
+    umi = next(k for k in client.get("/api/atelier/氵").json()["kanji"] if k["char"] == "海")
+    assert umi["own_story"] == "Ma mer à moi." and umi["story"]  # Akane's stays there, the screen shows mine
+    me(client, db, "u2", "Aiko")
+    other = next(k for k in client.get("/api/atelier/氵").json()["kanji"] if k["char"] == "海")
+    assert other["own_story"] is None  # never shown to anyone else
+    me(client, db)
+    assert put("x" * 201).status_code == 422
+    assert put("x", ch="龍").status_code == 404
+    assert put("").json()["own_story"] is None  # back to Akane's
+    from app.models import KanjiStory
+    assert db.query(KanjiStory).count() == 0
+    client.patch("/api/me/settings", json={"flags": {"atelier": False}})
+    assert put("Encore.").status_code == 403

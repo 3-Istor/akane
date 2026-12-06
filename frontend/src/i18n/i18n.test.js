@@ -3,6 +3,7 @@ import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import en from './en.js'
+import atelier from './atelier.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
 import labo from './labo.js'
@@ -26,6 +27,7 @@ function entries(dict) {
 // The lazy parts: the module that registers each (addTexts, at the top of its module), and the only files that may read
 // its keys (that module and what it imports, all outside the main chunk).
 const PARTS = [
+  { texts: atelier, by: 'components/atelier/AtelierLesson.jsx', readers: /^(components\/atelier\/\w+\.jsx|screens\/Atelier\.jsx|lib\/atelier\.js)$/ },
   { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
   { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
   { texts: placement, by: 'screens/Placement.jsx', readers: /^screens\/Placement\.jsx$/ },

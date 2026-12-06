@@ -28,6 +28,7 @@ const TAB_OF = {
   writingSentence: 'practice',
   twins: 'practice',
   twin: 'practice',
+  atelier: 'practice',
   scenes: 'practice',
 
   me: 'me',

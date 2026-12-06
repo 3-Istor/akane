@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.content import atelier as atelier_content
 from app.content import kanji as kanji_content
-from app.models import Card, ComponentProgress, ComponentRound, Item, User
+from app.models import Card, ComponentProgress, ComponentRound, Item, KanjiStory, User
 from app.services import days, events, srs
 from app.services.language import pick
 
@@ -78,8 +78,10 @@ def _meaning(kc, ch: str, lang: str) -> str:
 def _component(at, kc, c: str, lang: str) -> dict:
     note = at.notes.get(c, {})
     origin = pick(note["origin_fr"], note["origin_en"], lang) if note.get("origin_fr") else None
+    trick = pick(note["trick_fr"], note["trick_en"], lang) if note.get("trick_fr") else None
     traps = [{"kind": t["kind"], "with": t.get("with"), "text": pick(t["fr"], t["en"], lang)} for t in note.get("traps", [])]
-    return {"char": c, "keyword": _keyword(kc, c, lang), "from": note.get("from"), "origin": origin, "traps": traps,
+    return {"char": c, "keyword": _keyword(kc, c, lang), "from": note.get("from"), "origin": origin, "trick": trick,
+            "traps": traps,
             "palier": at.palier_of(c), "count": len(at.components[c]["kanji"])}
 
 
@@ -95,12 +97,47 @@ def _word_for(words: list[Item], ch: str, lang: str) -> dict | None:
     return None
 
 
-def _kanji_card(kc, ch: str, c: str, known: set[str], words: list[Item], lang: str) -> dict:
+def _kanji_card(at, kc, ch: str, c: str, known: set[str], words: list[Item], own: dict[str, str], lang: str) -> dict:
     k = kc.kanji[ch]
     comp = next(p for p in k["components"] if p["c"] == c)
+    story = at.stories.get(ch)
     return {"char": ch, "meaning": _meaning(kc, ch, lang), "strokes": k["strokes"], "highlight": comp.get("s"),
             "phonetic": bool(comp["phon"]), "known": ch in known, "parts": _parts(kc, ch, c, lang),
-            "word": _word_for(words, ch, lang)}
+            "word": _word_for(words, ch, lang), "story": pick(story["fr"], story["en"], lang) if story else None,
+            "own_story": own.get(ch)}
+
+
+def own_stories(db: Session, user: User, chars) -> dict[str, str]:
+    chars = list(chars)
+    if not chars:
+        return {}
+    return dict(db.execute(select(KanjiStory.kanji, KanjiStory.text).where(
+        KanjiStory.user_id == user.id, KanjiStory.kanji.in_(chars))).all())
+
+
+MAX_OWN = 200
+
+
+def save_story(db: Session, user: User, ch: str, text: str, now: datetime) -> str | None:
+    """The learner's own story for a kanji of the path (plain text, 200 characters at most); empty: back to Akane's."""
+    at, _ = _content()
+    if not any(ch in e["kanji"] for e in at.components.values()):
+        raise NotFound(ch)
+    text = " ".join(text.split())
+    if len(text) > MAX_OWN:
+        raise Invalid("too long")
+    row = db.scalar(select(KanjiStory).where(KanjiStory.user_id == user.id, KanjiStory.kanji == ch))
+    if not text:
+        if row is not None:
+            db.delete(row)
+            db.commit()
+        return None
+    if row is None:
+        row = KanjiStory(user_id=user.id, kanji=ch, text=text, updated_at=now)
+        db.add(row)
+    row.text, row.updated_at = text, now
+    db.commit()
+    return text
 
 
 def shown_kanji(at, c: str, known: set[str]) -> list[str]:
@@ -214,9 +251,11 @@ def build_round(db: Session, user: User, c: str, kind: str, now: datetime, lang:
     seed = seed or days.today(now).isoformat()
     words = _words(db)
     prog = _progress(db, user).get(c)
+    shown = shown_kanji(at, c, known)
+    own = own_stories(db, user, shown)
     return {
         "component": _component(at, kc, c, lang), "kind": kind, "seed": seed, "learned": prog is not None,
-        "kanji": [_kanji_card(kc, ch, c, known, words, lang) for ch in shown_kanji(at, c, known)],
+        "kanji": [_kanji_card(at, kc, ch, c, known, words, own, lang) for ch in shown],
         "questions": [public(q) for q in questions(at, kc, c, seed, kind, known, user.id, lang)],
     }
 

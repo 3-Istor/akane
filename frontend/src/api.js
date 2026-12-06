@@ -454,6 +454,15 @@ export const getTwins = () => request('GET', '/twins')
 export const getTwinGroup = (key) => request('GET', `/twins/${encodeURIComponent(key)}`)
 // {key, source: 'session'|'practice', answers: [{kind, target, chosen}]} -> {correct, total, step, interval_days, due}
 export const postTwinRound = (key, source, answers) => request('POST', '/twins/rounds', { key, source, answers })
+// L'atelier des composants (Labo switch `atelier`): the session's lesson or round, or null.
+export const getAtelierToday = () => request('GET', '/atelier/today')
+export const getAtelier = () => request('GET', '/atelier')
+export const getAtelierRound = (c, kind) => request('GET', `/atelier/${encodeURIComponent(c)}${kind ? `?kind=${kind}` : ''}`)
+export const postAtelierCheck = (body) => request('POST', '/atelier/check', body)
+export const postAtelierRound = (body) => request('POST', '/atelier/rounds', body)
+export const postAtelierLater = (component) => request('POST', '/atelier/later', { component })
+// The learner's own story for a kanji (empty: back to Akane's) -> {kanji, own_story}
+export const putAtelierStory = (kanji, text) => request('PUT', `/atelier/stories/${encodeURIComponent(kanji)}`, { text })
 // Parler pour de vrai (flag speaking).
 // -> {on, scenes: [{slug, icon, jp, title, place, tasks, done, stuck, stories: [{slug, title}]}],
 //     suggestion: {scene, title, story_slug, story_title} | null}

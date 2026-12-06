@@ -31,6 +31,8 @@ export const ROUTE_ACTIVITY = {
   scene: 'scenes',
   kanjiList: 'kanji',
   kanji: 'kanji',
+  atelier: 'kanji',
+  atelierLesson: 'kanji',
   vigil: 'vigil',
   survival: 'survival',
 }

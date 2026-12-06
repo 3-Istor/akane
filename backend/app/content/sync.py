@@ -77,7 +77,8 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     kanji_dir = content_dir / "kanji"
     if (kanji_dir / "atelier.json").exists():
         kc = kanji_content.load(kanji_dir / "kanji.json", kanji_dir / "meanings.json", kanji_dir / "keywords.json")
-        atelier_content.load(kanji_dir / "atelier.json", kanji_dir / "atelier-notes.json", kc)
+        atelier_content.load(kanji_dir / "atelier.json", kanji_dir / "atelier-notes.json", kc,
+                             kanji_dir / "atelier-stories.json")
     # Les quartiers (districts and the rings of their words) stay in their files; checked against the words here.
     if (content_dir / "quartiers.json").exists():
         themes = _themes_of(content_dir / "words")

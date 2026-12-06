@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.schemas.atelier import (
-    AtelierCheckIn, AtelierCheckOut, AtelierLaterIn, AtelierOut, AtelierResultOut, AtelierRound, AtelierRoundIn,
+    AtelierCheckIn, AtelierCheckOut, AtelierLaterIn, AtelierStoryIn, AtelierStoryOut, AtelierOut, AtelierResultOut, AtelierRound, AtelierRoundIn,
     AtelierTodayOut,
 )
 from app.security import current_user
@@ -92,6 +92,24 @@ def post_later(
         service.later(db, user, body.component, now)
     except service.NotFound:
         raise HTTPException(status_code=404, detail="Component not in the workshop")
+
+
+@router.put("/stories/{kanji}", response_model=AtelierStoryOut)
+def put_story(
+    kanji: str,
+    body: AtelierStoryIn,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """The learner's own story for a kanji, shown instead of Akane's; an empty text removes it. Private."""
+    _switched_on(user)
+    try:
+        return AtelierStoryOut(kanji=kanji, own_story=service.save_story(db, user, kanji, body.text, now))
+    except service.NotFound:
+        raise HTTPException(status_code=404, detail="Not a kanji of the workshop")
+    except service.Invalid:
+        raise HTTPException(status_code=422, detail="200 characters at most")
 
 
 @router.get("/{component}", response_model=AtelierRound, response_model_by_alias=True)

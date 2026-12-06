@@ -20,6 +20,7 @@ class AtelierComponent(BaseModel):
     keyword: str
     from_: str | None = Field(default=None, alias="from", serialization_alias="from")  # its full form: 水 for 氵
     origin: str | None
+    trick: str | None = None  # an original memory trick, shown as an "astuce", never as history
     traps: list[AtelierTrap]
     palier: int | None
     count: int  # kanji of Akane's words it is a part of
@@ -50,6 +51,8 @@ class AtelierKanji(BaseModel):
     known: bool  # a word with it has its meaning card
     parts: list[AtelierPart]
     word: AtelierWord | None
+    story: str | None = None  # Akane's memory story (component analysis), an "astuce"
+    own_story: str | None = None  # the learner's own, shown instead; private
 
 
 class AtelierChoice(BaseModel):
@@ -160,3 +163,12 @@ class AtelierResultOut(BaseModel):
 
 class AtelierLaterIn(BaseModel):
     component: str = Field(min_length=1, max_length=4)
+
+
+class AtelierStoryIn(BaseModel):
+    text: str = Field(max_length=400)  # spaces folded by the server, then 200 characters at most
+
+
+class AtelierStoryOut(BaseModel):
+    kanji: str
+    own_story: str | None

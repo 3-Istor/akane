@@ -1,0 +1,393 @@
+{
+ "_doc": "L'atelier des composants, written by hand: per kanji of the lessons, one short original story tying its components' keywords (meanings.json) to its meaning (keywords.json / KANJIDIC2), the component analysis method. A memory trick, shown as an \"astuce\", never as the kanji's history. Never copied from published mnemonics.",
+ "kanji": {
+  "校": {
+   "fr": "Sous l'arbre 木, les chemins se croisent 交 : c'est là qu'on a bâti l'école.",
+   "en": "Under the tree 木 the paths cross 交: that is where the school was built."
+  },
+  "機": {
+   "fr": "Combien 幾 de pièces de bois 木 faut-il pour monter cette machine ?",
+   "en": "How many 幾 pieces of wood 木 does it take to build this machine?"
+  },
+  "机": {
+   "fr": "Du bois 木 et une petite table 几 : voilà ton bureau.",
+   "en": "Wood 木 and a small table 几: there is your desk."
+  },
+  "本": {
+   "fr": "Un trait marque le pied de l'arbre 木 : l'origine ; et les livres sont faits de son bois.",
+   "en": "A stroke marks the foot of the tree 木: the origin; and books are made of its wood."
+  },
+  "楽": {
+   "fr": "Des grelots pendus dans l'arbre 木 tintent au vent : le plaisir de la musique.",
+   "en": "Bells hung in the tree 木 ring in the wind: the fun of music."
+  },
+  "晩": {
+   "fr": "Le soleil 日 esquive 免 derrière les toits : c'est le soir.",
+   "en": "The sun 日 dodges 免 behind the roofs: it is evening."
+  },
+  "暑": {
+   "fr": "Quelqu'un 者 reste en plein soleil 日 : qu'il fait chaud !",
+   "en": "Someone 者 stands in full sun 日: how hot it is!"
+  },
+  "明": {
+   "fr": "Le soleil 日 et la lune 月 ensemble : tout est clair.",
+   "en": "The sun 日 and the moon 月 together: everything is bright."
+  },
+  "昨": {
+   "fr": "Soudain 乍, un soleil 日 de plus est passé : c'était hier.",
+   "en": "Suddenly 乍 one more sun 日 has gone by: that was yesterday."
+  },
+  "書": {
+   "fr": "Le pinceau 聿 trace des lignes au-dessus du soleil 日 : on écrit tout le jour.",
+   "en": "The brush 聿 draws lines above the sun 日: writing all day long."
+  },
+  "漢": {
+   "fr": "L'eau 氵 du grand fleuve a donné son nom aux Han, et à leurs caractères.",
+   "en": "The water 氵 of the great river gave its name to the Han, and to their characters."
+  },
+  "海": {
+   "fr": "Chaque 毎 goutte d'eau 氵 finit dans la mer.",
+   "en": "Every 毎 drop of water 氵 ends up in the sea."
+  },
+  "港": {
+   "fr": "L'eau 氵 entre dans les ruelles 巷 de la ville : un port.",
+   "en": "Water 氵 runs into the town's alleys 巷: a harbour."
+  },
+  "涼": {
+   "fr": "Dans la capitale 京 étouffante, un peu d'eau 氵 : quelle fraîcheur.",
+   "en": "In the stifling capital 京, a little water 氵: how cool."
+  },
+  "湖": {
+   "fr": "Les barbares 胡 du nord campaient au bord de l'eau 氵 : un grand lac.",
+   "en": "The northern barbarians 胡 camped by the water 氵: a large lake."
+  },
+  "呂": {
+   "fr": "Deux bouches 口 l'une sur l'autre, comme les vertèbres d'une échine.",
+   "en": "Two mouths 口 one above the other, like the bones of a spine."
+  },
+  "古": {
+   "fr": "Dix 十 bouches 口 ont déjà raconté cette histoire : elle est vieille.",
+   "en": "Ten 十 mouths 口 have already told this tale: it is old."
+  },
+  "言": {
+   "fr": "Des traits qui montent d'une bouche 口 : dire.",
+   "en": "Strokes rising from a mouth 口: to say."
+  },
+  "事": {
+   "fr": "Une main qui saisit ⺕ un crochet 亅 et une bouche 口 qui en parle : une affaire.",
+   "en": "A grasping hand ⺕, a hook 亅 and a mouth 口 talking about it: a matter."
+  },
+  "司": {
+   "fr": "Une bouche 口 sous un trait un 一 qui commande : le directeur.",
+   "en": "A mouth 口 under one 一 stroke that gives orders: the director."
+  },
+  "供": {
+   "fr": "Les personnes 亻 viennent ensemble 共 offrir leurs présents.",
+   "en": "People 亻 come together 共 to offer their gifts."
+  },
+  "仕": {
+   "fr": "Un guerrier 士 se fait personne 亻 au service : servir.",
+   "en": "A warrior 士 becomes a person 亻 at service: to serve."
+  },
+  "使": {
+   "fr": "Un officier 吏 envoie une personne 亻 : il l'utilise.",
+   "en": "An officer 吏 sends a person 亻 off: he uses them."
+  },
+  "働": {
+   "fr": "Une personne 亻 qui bouge 動 sans arrêt : elle travaille.",
+   "en": "A person 亻 who keeps moving 動: they work."
+  },
+  "何": {
+   "fr": "Une personne 亻 demande si c'est possible 可 : quoi ?",
+   "en": "A person 亻 asks if it is possible 可: what?"
+  },
+  "家": {
+   "fr": "Un cochon 豕 sous le toit 宀 : autrefois, c'était ça, une maison.",
+   "en": "A pig 豕 under the roof 宀: long ago, that was a house."
+  },
+  "宿": {
+   "fr": "Cent personnes 佰 sous un même toit 宀 : une auberge pleine.",
+   "en": "A hundred people 佰 under one roof 宀: a full inn."
+  },
+  "寒": {
+   "fr": "Sous le toit 宀, on s'entasse et on grelotte : il fait froid dehors.",
+   "en": "Under the roof 宀 everyone huddles and shivers: it is cold outside."
+  },
+  "安": {
+   "fr": "Une femme 女 tranquille chez elle, sous son toit 宀 : paisible.",
+   "en": "A woman 女 calm at home under her roof 宀: peaceful."
+  },
+  "字": {
+   "fr": "Un enfant 子 sous le toit 宀 de l'école apprend ses caractères.",
+   "en": "A child 子 under the school's roof 宀 learns its characters."
+  },
+  "線": {
+   "fr": "Un fil 糸 qui coule comme une source 泉 : une ligne.",
+   "en": "A thread 糸 flowing like a spring 泉: a line."
+  },
+  "緒": {
+   "fr": "Quelqu'un 者 noue un fil 糸 : un lien.",
+   "en": "Someone 者 ties a thread 糸: a bond."
+  },
+  "紙": {
+   "fr": "Les fibres 糸 pressées par tout un clan 氏 : du papier.",
+   "en": "Fibres 糸 pressed by a whole clan 氏: paper."
+  },
+  "紅": {
+   "fr": "Un fil 糸 de soie teint avec l'outil 工 du teinturier : cramoisi.",
+   "en": "A silk thread 糸 dyed with the dyer's tool 工: crimson."
+  },
+  "終": {
+   "fr": "Le fil 糸 de l'année arrive à l'hiver 冬 : c'est fini.",
+   "en": "The year's thread 糸 reaches winter 冬: it is over."
+  },
+  "道": {
+   "fr": "Le cou 首 tendu, on suit la route ⻌ : le chemin.",
+   "en": "Neck 首 stretched out, you follow the road ⻌: the way."
+  },
+  "週": {
+   "fr": "La route ⻌ fait un tour complet 周 en sept jours : une semaine.",
+   "en": "The road ⻌ makes a full lap 周 in seven days: a week."
+  },
+  "達": {
+   "fr": "Au bout de la route ⻌, on atteint le but, et on y arrive à plusieurs.",
+   "en": "At the end of the road ⻌ you reach the goal, and you get there together."
+  },
+  "遊": {
+   "fr": "On suit la bannière 斿 sur la route ⻌ : on part jouer.",
+   "en": "You follow the banner 斿 down the road ⻌: off to play."
+  },
+  "速": {
+   "fr": "Un fagot 束 attaché sur le dos, il file sur la route ⻌ : rapide.",
+   "en": "A bundle 束 strapped on his back, he speeds down the road ⻌: fast."
+  },
+  "地": {
+   "fr": "Un serpent 也 glisse sur la terre 土 : le sol.",
+   "en": "A snake 也 slides over the earth 土: the ground."
+  },
+  "社": {
+   "fr": "Un autel 礻 sur un tertre de terre 土 : le sanctuaire du quartier.",
+   "en": "An altar 礻 on a mound of earth 土: the neighbourhood shrine."
+  },
+  "塩": {
+   "fr": "De la terre 土 blanche qu'on gratte au bord de la mer : du sel.",
+   "en": "White earth 土 scraped at the seaside: salt."
+  },
+  "赤": {
+   "fr": "La terre 土 brûlée par le feu devient rouge.",
+   "en": "Earth 土 burnt by fire turns red."
+  },
+  "走": {
+   "fr": "Le pied 龰 frappe la terre 土 : on court.",
+   "en": "The foot 龰 strikes the earth 土: running."
+  },
+  "花": {
+   "fr": "L'herbe 艹 change 化 : elle fleurit.",
+   "en": "The grass 艹 changes 化: it blooms."
+  },
+  "菜": {
+   "fr": "On cueille 采 les herbes 艹 du potager : des légumes.",
+   "en": "You pick 采 the garden's greens 艹: vegetables."
+  },
+  "茶": {
+   "fr": "Des feuilles d'herbe 艹 infusées sous un toit : le thé.",
+   "en": "Grass 艹 leaves steeped under a roof: tea."
+  },
+  "英": {
+   "fr": "L'herbe 艹 la plus belle, au centre 央 du pré, puis le nom de l'Angleterre.",
+   "en": "The finest grass 艹 at the centre 央 of the meadow, then the name of England."
+  },
+  "蔵": {
+   "fr": "On cache la récolte d'herbes 艹 au fond d'une réserve.",
+   "en": "The harvest of herbs 艹 is hidden at the back of a storehouse."
+  },
+  "誰": {
+   "fr": "Des paroles 言 venues d'un oiseau 隹 caché : qui parle ?",
+   "en": "Words 言 from a hidden bird 隹: who is talking?"
+  },
+  "話": {
+   "fr": "Les paroles 言 et la langue 舌 qui bouge : parler.",
+   "en": "Words 言 and a moving tongue 舌: to talk."
+  },
+  "読": {
+   "fr": "Le marchand qui vend 売 lit tout haut les paroles 言 de l'affiche.",
+   "en": "The merchant selling 売 reads the poster's words 言 aloud."
+  },
+  "語": {
+   "fr": "Mes paroles 言 à moi 吾 : ma langue.",
+   "en": "My 吾 own words 言: my language."
+  },
+  "試": {
+   "fr": "Avant la cérémonie 式, on essaie ses paroles 言 : un essai.",
+   "en": "Before the ceremony 式 you try out your words 言: a trial."
+  },
+  "好": {
+   "fr": "Une femme 女 et un enfant 子 dans les bras : on s'aime bien.",
+   "en": "A woman 女 with a child 子 in her arms: fondness."
+  },
+  "嫌": {
+   "fr": "Une femme 女 forcée de tenir deux 兼 choses à la fois : elle déteste ça.",
+   "en": "A woman 女 made to hold two 兼 things at once: she hates it."
+  },
+  "姉": {
+   "fr": "La femme 女 qui va seule au marché 市 : la grande sœur.",
+   "en": "The woman 女 who goes to market 市 alone: the elder sister."
+  },
+  "始": {
+   "fr": "Une femme 女 pose le premier socle 台 : tout commence.",
+   "en": "A woman 女 sets down the first stand 台: everything begins."
+  },
+  "持": {
+   "fr": "La main 扌 qui tient l'offrande du temple 寺 : tenir.",
+   "en": "The hand 扌 holding the temple's 寺 offering: to hold."
+  },
+  "授": {
+   "fr": "Une main 扌 donne, l'autre reçoit 受 : enseigner.",
+   "en": "One hand 扌 gives, the other receives 受: to teach."
+  },
+  "掃": {
+   "fr": "Une main 扌 sur un balai 帚 : balayer.",
+   "en": "A hand 扌 on a broom 帚: to sweep."
+  },
+  "撲": {
+   "fr": "La main 扌 frappe dans le buisson 菐 : frapper.",
+   "en": "The hand 扌 strikes the thicket 菐: to hit."
+  },
+  "抹": {
+   "fr": "La main 扌 frotte jusqu'au bout 末 : frotter.",
+   "en": "The hand 扌 rubs right to the tip 末: to rub."
+  },
+  "鉄": {
+   "fr": "Un métal 金 qu'on ne perd 失 jamais, tant il est dur : le fer.",
+   "en": "A metal 金 you never lose 失, it is so hard: iron."
+  },
+  "銀": {
+   "fr": "Un métal 金 qui s'arrête net 艮 sous le doigt, froid et clair : l'argent.",
+   "en": "A metal 金 that stops short 艮 under the finger, cool and pale: silver."
+  },
+  "鍵": {
+   "fr": "Un métal 金 qui garde ce qu'on a bâti 建 : la clé.",
+   "en": "A metal 金 that guards what was built 建: the key."
+  },
+  "鉛": {
+   "fr": "Un métal 金 lourd qui dort au fond du marais 㕣 : le plomb.",
+   "en": "A heavy metal 金 sleeping at the bottom of the marsh 㕣: lead."
+  },
+  "鏡": {
+   "fr": "Un métal 金 poli jusqu'à la fin 竟 : il te renvoie ton visage.",
+   "en": "A metal 金 polished to the end 竟: it shows you your face."
+  },
+  "符": {
+   "fr": "Un bout de bambou 竹 qu'on colle 付 sur la porte : un signe, un ticket.",
+   "en": "A slip of bamboo 竹 attached 付 to the door: a token, a ticket."
+  },
+  "箸": {
+   "fr": "Deux tiges de bambou 竹 dans la main de quelqu'un 者 : des baguettes.",
+   "en": "Two bamboo 竹 sticks in someone's 者 hand: chopsticks."
+  },
+  "筆": {
+   "fr": "Un pinceau 聿 au manche de bambou 竹 : le pinceau.",
+   "en": "A brush 聿 with a bamboo 竹 handle: the brush."
+  },
+  "簡": {
+   "fr": "Des lattes de bambou 竹 avec des intervalles 間 : un mot bref sur chacune.",
+   "en": "Bamboo 竹 slats with intervals 間: a brief note on each."
+  },
+  "答": {
+   "fr": "Les lattes de bambou 竹 qui s'assemblent 合 : la réponse tombe juste.",
+   "en": "Bamboo 竹 slats that fit 合 together: the answer is right."
+  },
+  "店": {
+   "fr": "Sous l'abri 广, une diseuse prédit 占 l'avenir : une boutique.",
+   "en": "Under the shelter 广 a fortune-teller foretells 占: a shop."
+  },
+  "庭": {
+   "fr": "L'abri 广 ouvert sur une cour 廷 : le jardin.",
+   "en": "The shelter 广 opening onto a court 廷: the garden."
+  },
+  "広": {
+   "fr": "Un abri 广 pour moi 厶 tout seul : que c'est vaste !",
+   "en": "A shelter 广 just for me 厶: how wide it is!"
+  },
+  "座": {
+   "fr": "Sous l'abri 广, on s'assoit 坐 : une place.",
+   "en": "Under the shelter 广 people sit 坐: a seat."
+  },
+  "庫": {
+   "fr": "Un véhicule 車 sous un abri 广 : l'entrepôt.",
+   "en": "A vehicle 車 under a shelter 广: the warehouse."
+  },
+  "黒": {
+   "fr": "Le feu 灬 sous le village 里 noircit tout de suie : noir.",
+   "en": "The fire 灬 under the village 里 covers it in soot: black."
+  },
+  "鳥": {
+   "fr": "Un oiseau perché, ses pattes 灬 serrées sur la branche.",
+   "en": "A perched bird, its feet 灬 gripping the branch."
+  },
+  "点": {
+   "fr": "On prédit 占 l'avenir en lisant les points du feu 灬 : un point.",
+   "en": "The future is foretold 占 by reading the dots of fire 灬: a point."
+  },
+  "然": {
+   "fr": "Le feu 灬 brûle ainsi, comme il se doit : la nature des choses.",
+   "en": "Fire 灬 burns so, as it must: the nature of things."
+  },
+  "馬": {
+   "fr": "La crinière au vent, les quatre sabots 灬 qui battent : un cheval.",
+   "en": "Mane in the wind, four hooves 灬 drumming: a horse."
+  },
+  "悪": {
+   "fr": "Un cœur 心 écrasé sous un poids 亜 : mauvais.",
+   "en": "A heart 心 crushed under a weight 亜: bad."
+  },
+  "思": {
+   "fr": "Le cœur 心 au-dessous, la rizière 田 au-dessus : on pense à la récolte.",
+   "en": "The heart 心 below, the rice field 田 above: thinking of the harvest."
+  },
+  "忘": {
+   "fr": "Ce qui a disparu 亡 du cœur 心 : oublier.",
+   "en": "What has gone 亡 from the heart 心: to forget."
+  },
+  "悲": {
+   "fr": "Un cœur 心 qui dit non 非 : triste.",
+   "en": "A heart 心 saying no 非: sad."
+  },
+  "息": {
+   "fr": "Soi-même 自, le nez, au-dessus du cœur 心 : le souffle.",
+   "en": "Oneself 自, the nose, above the heart 心: the breath."
+  },
+  "果": {
+   "fr": "Une rizière 田 tout en haut de l'arbre 木 ? Non, un fruit rond.",
+   "en": "A rice field 田 at the top of the tree 木? No, a round fruit."
+  },
+  "男": {
+   "fr": "La force 力 qui travaille la rizière 田 : un homme.",
+   "en": "The strength 力 that works the rice field 田: a man."
+  },
+  "町": {
+   "fr": "Des rizières 田 et des clous 丁 de maisons : une ville.",
+   "en": "Rice fields 田 and nails 丁 of houses: a town."
+  },
+  "番": {
+   "fr": "Des empreintes 釆 dans la rizière 田 : chacun son tour de garde.",
+   "en": "Paw prints 釆 in the rice field 田: everyone takes a turn on watch."
+  },
+  "私": {
+   "fr": "La céréale 禾 que je garde pour moi 厶 : moi, privé.",
+   "en": "The grain 禾 I keep for me 厶: I, private."
+  },
+  "弁": {
+   "fr": "Deux mains 廾 qui ouvrent la boîte à moi 厶 : mon bento.",
+   "en": "Two hands 廾 opening my 厶 own box: my bento."
+  },
+  "台": {
+   "fr": "Une bouche 口 posée sur un petit coude 厶 : un socle.",
+   "en": "A mouth 口 resting on a small elbow 厶: a stand."
+  },
+  "公": {
+   "fr": "Huit 八 bras qui ouvrent ce qui était à moi 厶 : public.",
+   "en": "Eight 八 arms opening up what was mine 厶: public."
+  }
+ }
+}
