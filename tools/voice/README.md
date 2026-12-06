@@ -87,6 +87,17 @@ Voix et crédits (conditions à relire avant publication) : VOICEVOX:四国め�
 
 Tant que `frontend/public/audio/dojo/index.json` n'existe pas, le dojo dit que les voix arrivent. Le prompt à coller dans Claude Code sur la workstation : `tools/voice/prompt-dojo.md`.
 
+## Voix du monde
+
+`monde_voices.py` fait dire chaque réplique des habitants du monde (`backend/content/monde/pnj/` et `quetes/`) par la voix VOICEVOX de son habitant (champ `voice` de `pnj/<id>.json` : une voix de `VOICES` de `dojo_voices.py`, avec vitesse, hauteur et intonation).
+
+- `python3 tools/voice/monde_voices.py lines [--npc ID] [--quest ID]` : les répliques, leur fichier `<habitant>/<clé>` et leur texte.
+- `python3 tools/voice/monde_voices.py build [--npc ID] [--quest ID] [--dry-run]` : écrit `frontend/public/audio/monde/<habitant>/<clé>.m4a` (clé : hachage de la voix et du texte, la même que `audio_key` de `app/content/monde.py`), recopie les mots des étapes « écoute » dans `ecoute/` et réécrit `index.json`. Une clé dont le fichier existe est sautée : relancer reprend, et après l'ajout de répliques ne fabrique que les nouvelles. Une réplique avec `{name}` n'est jamais dite. `readings.json` ne s'applique pas ici.
+- `python3 tools/voice/monde_voices.py index` : réécrit `index.json` (les répliques que le contenu a encore et dont le fichier existe, et les crédits).
+- Ensuite, toujours `python3 tools/voice/make_index.py` (`versions.json`).
+
+Le prompt à coller dans Claude Code sur la workstation, à relancer tel quel quand de nouvelles répliques sont écrites : `tools/voice/prompt-monde.md` (branche `audio-monde`).
+
 ## Tests
 
 `backend/.venv/bin/python -m pytest tools/voice -q` depuis la racine du dépôt (aucun réseau, faux moteur ; couvre aussi `make_index.py` et `dojo_voices.py`).
