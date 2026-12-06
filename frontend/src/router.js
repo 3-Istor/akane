@@ -144,10 +144,21 @@ function prepare(route) {
   return Promise.race([Promise.resolve(preparer(route)).catch(() => {}), new Promise((r) => window.setTimeout(r, PREPARE_MAX_MS))])
 }
 
-function placeScroll(to, back) {
+// Where a screen opens: back where it was left on the way back and on a tab, else at the top.
+function scrollTarget(to, back) {
   const saved = scrolls.get(to)
-  window.scrollTo(0, back || depthOf(matchRoute(to).name) === 0 ? (saved ?? 0) : 0)
+  return back || depthOf(matchRoute(to).name) === 0 ? (saved ?? 0) : 0
 }
+
+function placeScroll(to, back) {
+  window.scrollTo(0, scrollTarget(to, back))
+}
+
+// Whether the screen being drawn opens at its top. Opened lower (a tab or the way back to where it was scrolled), what
+// lies below its fold may be what the eye sees, and the page must be tall enough for the scroll to land: AfterMove
+// draws it at once.
+let landing = 0
+export const opensAtTop = () => landing === 0
 
 function clearNames(els) {
   for (const el of els) if (el?.style) el.style.viewTransitionName = ''
@@ -200,6 +211,7 @@ function onHashChange() {
   }
   scrolls.set(from, window.scrollY)
   shownPath = to
+  landing = scrollTarget(to, back)
   const fromName = matchRoute(from).name
   const toName = matchRoute(to).name
   const type = navType(fromName, toName, { traversal: back })
