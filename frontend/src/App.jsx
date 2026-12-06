@@ -8,6 +8,7 @@ import { useT } from './i18n/index.js'
 import { PATH_VIEW } from './lib/bilan.js'
 import { screen } from './lib/chunks.js'
 import { armMusic, setMusicRoute } from './lib/music.js'
+import { startServiceWorker } from './lib/sw.js'
 import { setTimeRoute, startTimeMeter } from './lib/timeMeter.js'
 import { track } from './lib/track.js'
 import { parsePath, setRoutePreparer, useRoute } from './router.js'
@@ -108,7 +109,12 @@ setRoutePreparer((route) => ROUTE_SCREENS[route.name]?.preload())
 const AHEAD = [Session, Stories, Story, Practice, Me]
 
 function prefetchScreens() {
-  const run = () => AHEAD.forEach((s) => s.preload())
+  const run = () => {
+    AHEAD.forEach((s) => s.preload())
+    // The service worker (lib/sw.js) once those are on their way: its install fetches the rest of the app shell,
+    // the files already fetched coming from the browser's cache.
+    if (import.meta.env.PROD) window.setTimeout(() => startServiceWorker({ currentRoute: () => parsePath(window.location.hash).name }), 1500)
+  }
   const idle = () =>
     window.setTimeout(() => {
       if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 3000 })

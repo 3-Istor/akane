@@ -92,6 +92,13 @@ server {
         try_files $uri =404;
     }
 
+    # The service worker (frontend/vite.sw.js, docs/qualite-de-service.md): revalidated at each check, so a release
+    # reaches the phone; never the SPA page in its place.
+    location = /sw.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
     # The SPA shell must be revalidated so a deploy reaches the phone; the
     # fallback below redirects internally here, so every route gets the header.
     location = /index.html {

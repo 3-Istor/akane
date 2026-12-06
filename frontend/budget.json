@@ -63,5 +63,8 @@
  "neverInFirstLoad": [
   "/src/screens/Monde.jsx",
   "/node_modules/pixi.js/"
- ]
+ ],
+ "serviceWorker": {
+  "precacheGzip": 665600
+ }
 }
