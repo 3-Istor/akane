@@ -21,8 +21,8 @@ Python 3.10+, bibliothèque standard uniquement. Si `ffmpeg` est installé, les 
    Options : `--only words|examples|stories|jlpt|kana`, `--limit N` (test rapide), `--speed`, `--pause`.
    `--only jlpt` lit les scripts d'écoute du cap JLPT (`backend/content/jlpt/listening/`) et écrit
    `jlpt/<id>.m4a` ; le mode d'emploi pour la workstation est dans `tools/voice/prompt-jlpt.md`.
-   `--only kana` fait dire chaque son du chemin des kana (`backend/content/kana/kana.json`, un fichier par son, dit
-   depuis son hiragana ; un katakana partage le fichier de son hiragana) dans `kana/<nom>.m4a` ; `make_index.py`
+   `--only kana` fait dire chaque son du chemin des kana (`backend/content/kana/kana.json`, un fichier par son, envoyé
+   au moteur en katakana, car seuls は et へ en hiragana sont lus ワ et エ ; un katakana partage le fichier de son hiragana) dans `kana/<nom>.m4a` ; `make_index.py`
    écrit `kana/index.json` (les sons présents), sans lequel l'appli n'affiche aucun bouton de son. Le mode d'emploi
    pour la workstation est dans `tools/voice/prompt-kana.md`.
 

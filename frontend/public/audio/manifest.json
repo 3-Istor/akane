@@ -8,7 +8,7 @@
   "pause_scale": null,
   "slow": false,
   "created_at": "2026-12-02T09:59:20+00:00",
-  "updated_at": "2026-12-05T16:43:54+00:00",
+  "updated_at": "2026-12-06T19:44:13+00:00",
   "files": {
     "words/anata": {
       "key": "words/anata",
@@ -12882,6 +12882,838 @@
       "sha256": "6bf1057dad89659d8091d73c0d9b86477ac41292831509dae70fa06ccf88c854",
       "level": "N4",
       "type": "key_points"
+    },
+    "kana/i": {
+      "key": "kana/i",
+      "path": "kana/i.m4a",
+      "text": "い",
+      "sha256": "04d2b05f2182e8ada1df4b2552f5db331b49f9f33e211b22c7d3c73b1c65d8f6",
+      "kana": "い",
+      "spoken": "イ"
+    },
+    "kana/a": {
+      "key": "kana/a",
+      "path": "kana/a.m4a",
+      "text": "あ",
+      "sha256": "709ff233e149f9ca494074d908b2c01bedda379e13b0d9113ef237387df0ae52",
+      "kana": "あ",
+      "spoken": "ア"
+    },
+    "kana/e": {
+      "key": "kana/e",
+      "path": "kana/e.m4a",
+      "text": "え",
+      "sha256": "6fc7dfc94598dd1cfde39d22b99488c7341dec4fe7ab0241c43818ae5ada3cea",
+      "kana": "え",
+      "spoken": "エ"
+    },
+    "kana/u": {
+      "key": "kana/u",
+      "path": "kana/u.m4a",
+      "text": "う",
+      "sha256": "e93fbc833245d449043be341d05ec6dc44fe6d2053f4dcac5380e7416dedd49e",
+      "kana": "う",
+      "spoken": "ウ"
+    },
+    "kana/o": {
+      "key": "kana/o",
+      "path": "kana/o.m4a",
+      "text": "お",
+      "sha256": "b179a7250aa182419c4df516ab93195a3cb6750dd21f79cc58e44ebe3f6b6f88",
+      "kana": "お",
+      "spoken": "オ"
+    },
+    "kana/ka": {
+      "key": "kana/ka",
+      "path": "kana/ka.m4a",
+      "text": "か",
+      "sha256": "853e5e621ae0523d8e2ee859156252faf8abedcce102b29940d4cea2d1485abf",
+      "kana": "か",
+      "spoken": "カ"
+    },
+    "kana/ki": {
+      "key": "kana/ki",
+      "path": "kana/ki.m4a",
+      "text": "き",
+      "sha256": "0af88ed11261ef09c20272fe951ba146ca4db8eaf1bd23c6413812b16d2190e9",
+      "kana": "き",
+      "spoken": "キ"
+    },
+    "kana/ku": {
+      "key": "kana/ku",
+      "path": "kana/ku.m4a",
+      "text": "く",
+      "sha256": "6886906d4db3bd8cb6d144dee51bc86847b5b40f0a90a761d9f87b877ee86c09",
+      "kana": "く",
+      "spoken": "ク"
+    },
+    "kana/ke": {
+      "key": "kana/ke",
+      "path": "kana/ke.m4a",
+      "text": "け",
+      "sha256": "07127d62cc4cb4b8a27ff215b87c1d0ecfa8c230e6d4e725c8bcde1c5d9016c0",
+      "kana": "け",
+      "spoken": "ケ"
+    },
+    "kana/ko": {
+      "key": "kana/ko",
+      "path": "kana/ko.m4a",
+      "text": "こ",
+      "sha256": "267c022c25a1622e224436a6fb51519ba9b132c676f24a6c78dc14e55d135244",
+      "kana": "こ",
+      "spoken": "コ"
+    },
+    "kana/sa": {
+      "key": "kana/sa",
+      "path": "kana/sa.m4a",
+      "text": "さ",
+      "sha256": "c076eeea6b84996f0f239a795854f989c5d79c1001b56bd4ba38f7cf6665112a",
+      "kana": "さ",
+      "spoken": "サ"
+    },
+    "kana/shi": {
+      "key": "kana/shi",
+      "path": "kana/shi.m4a",
+      "text": "し",
+      "sha256": "f2399ed974081e981e703760551ead38228bf119410c5bbb8257e68b9b789bdf",
+      "kana": "し",
+      "spoken": "シ"
+    },
+    "kana/su": {
+      "key": "kana/su",
+      "path": "kana/su.m4a",
+      "text": "す",
+      "sha256": "a13a0031ef637afeeb6609cebc48748db43fe32d1269424c300b90fd5da65ad3",
+      "kana": "す",
+      "spoken": "ス"
+    },
+    "kana/se": {
+      "key": "kana/se",
+      "path": "kana/se.m4a",
+      "text": "せ",
+      "sha256": "652271f775d5ee5acdbcdcd2e9e724c3f790d5d81a03195116f886715e42114d",
+      "kana": "せ",
+      "spoken": "セ"
+    },
+    "kana/so": {
+      "key": "kana/so",
+      "path": "kana/so.m4a",
+      "text": "そ",
+      "sha256": "f4f7f2f9ed60a94f111bebb218894bc203d12cda8a46762acde754867ec536e8",
+      "kana": "そ",
+      "spoken": "ソ"
+    },
+    "kana/ta": {
+      "key": "kana/ta",
+      "path": "kana/ta.m4a",
+      "text": "た",
+      "sha256": "f0e2f567a32609cb11e6484502c79d753ebd86c0e19012d142c3c8619f8b725e",
+      "kana": "た",
+      "spoken": "タ"
+    },
+    "kana/chi": {
+      "key": "kana/chi",
+      "path": "kana/chi.m4a",
+      "text": "ち",
+      "sha256": "858a63db66d55861d147cc5370d6c93dcd2eb1ca246ab1f7b1c7ee27ab8c103c",
+      "kana": "ち",
+      "spoken": "チ"
+    },
+    "kana/tsu": {
+      "key": "kana/tsu",
+      "path": "kana/tsu.m4a",
+      "text": "つ",
+      "sha256": "6b21020ab7df0a75d8430384efe9a682441b4b12613d706c9b1b4026814656d8",
+      "kana": "つ",
+      "spoken": "ツ"
+    },
+    "kana/te": {
+      "key": "kana/te",
+      "path": "kana/te.m4a",
+      "text": "て",
+      "sha256": "ac13b5029b8fd7a6d56b12c7983c4501b4fa1874a72fa866d20cd96b5c864daf",
+      "kana": "て",
+      "spoken": "テ"
+    },
+    "kana/to": {
+      "key": "kana/to",
+      "path": "kana/to.m4a",
+      "text": "と",
+      "sha256": "0923bdb906896ce44f7814b0a1b6141244a26d46cc88ef8e9ff744e37d3bb816",
+      "kana": "と",
+      "spoken": "ト"
+    },
+    "kana/na": {
+      "key": "kana/na",
+      "path": "kana/na.m4a",
+      "text": "な",
+      "sha256": "83a18c3885794d96b490e63e1f4e5663941d77dcb070af328c677aa84a41cc8c",
+      "kana": "な",
+      "spoken": "ナ"
+    },
+    "kana/ni": {
+      "key": "kana/ni",
+      "path": "kana/ni.m4a",
+      "text": "に",
+      "sha256": "43e693ab3e79855231238ebef8222fc5c7fedf461f600b1c4aed0e417b5173be",
+      "kana": "に",
+      "spoken": "ニ"
+    },
+    "kana/nu": {
+      "key": "kana/nu",
+      "path": "kana/nu.m4a",
+      "text": "ぬ",
+      "sha256": "75491a4bf6a9f6152e7d1d35a2b491af6ddb558ff14514f10f4faa37247c5914",
+      "kana": "ぬ",
+      "spoken": "ヌ"
+    },
+    "kana/ne": {
+      "key": "kana/ne",
+      "path": "kana/ne.m4a",
+      "text": "ね",
+      "sha256": "8b09b6e787b6e9430707cad34c599832dd55267121a75e1b1f74aea5c0af2e93",
+      "kana": "ね",
+      "spoken": "ネ"
+    },
+    "kana/no": {
+      "key": "kana/no",
+      "path": "kana/no.m4a",
+      "text": "の",
+      "sha256": "d759274226fcb310ead6b1dc682c9ea505ee36d2ff42543ad1105239ac26941f",
+      "kana": "の",
+      "spoken": "ノ"
+    },
+    "kana/hi": {
+      "key": "kana/hi",
+      "path": "kana/hi.m4a",
+      "text": "ひ",
+      "sha256": "4db9ea12df102c2ed596d7d6634fb92063f4c35b141e5c0da91fb0d2e493e2da",
+      "kana": "ひ",
+      "spoken": "ヒ"
+    },
+    "kana/fu": {
+      "key": "kana/fu",
+      "path": "kana/fu.m4a",
+      "text": "ふ",
+      "sha256": "6464e40b2f2526232413d6f0df6b2b2e7503338a9b2abc933c7d494974a53092",
+      "kana": "ふ",
+      "spoken": "フ"
+    },
+    "kana/ho": {
+      "key": "kana/ho",
+      "path": "kana/ho.m4a",
+      "text": "ほ",
+      "sha256": "0f4e0cb5e34af6c4482adc37216b335439d02cd45a029896083c88786a5b3f86",
+      "kana": "ほ",
+      "spoken": "ホ"
+    },
+    "kana/ma": {
+      "key": "kana/ma",
+      "path": "kana/ma.m4a",
+      "text": "ま",
+      "sha256": "0b45012283e488c0080cd8638495f3e6c529f6b63042477660feae43596ece63",
+      "kana": "ま",
+      "spoken": "マ"
+    },
+    "kana/mi": {
+      "key": "kana/mi",
+      "path": "kana/mi.m4a",
+      "text": "み",
+      "sha256": "ba94bd36e17bdd77d55bb5a7f29e1a12e206b60bd2058fc9c79173f0d507be2a",
+      "kana": "み",
+      "spoken": "ミ"
+    },
+    "kana/mu": {
+      "key": "kana/mu",
+      "path": "kana/mu.m4a",
+      "text": "む",
+      "sha256": "9edf2791b125fcfacb9dfd323dc347d7e0a1032b994eaf8c8eafa03281ab3ee9",
+      "kana": "む",
+      "spoken": "ム"
+    },
+    "kana/me": {
+      "key": "kana/me",
+      "path": "kana/me.m4a",
+      "text": "め",
+      "sha256": "17135b3bd307e60f9cb90e1957f91846841f6bd9cd5c51913f85d49d6d1e9fa5",
+      "kana": "め",
+      "spoken": "メ"
+    },
+    "kana/mo": {
+      "key": "kana/mo",
+      "path": "kana/mo.m4a",
+      "text": "も",
+      "sha256": "6e15fcc18d71e62afa620a36735b85bb4a0cb96d91d1230a8f1bfbfe181d677e",
+      "kana": "も",
+      "spoken": "モ"
+    },
+    "kana/ya": {
+      "key": "kana/ya",
+      "path": "kana/ya.m4a",
+      "text": "や",
+      "sha256": "df1b9dc5e942291c9073ecd60f326ba74d20418fa8fd1270225794cafdc6c6d4",
+      "kana": "や",
+      "spoken": "ヤ"
+    },
+    "kana/yu": {
+      "key": "kana/yu",
+      "path": "kana/yu.m4a",
+      "text": "ゆ",
+      "sha256": "d40b7759deab5ecacd88beb5420f55d88cabc22eda52147c905ad785e8acfa43",
+      "kana": "ゆ",
+      "spoken": "ユ"
+    },
+    "kana/yo": {
+      "key": "kana/yo",
+      "path": "kana/yo.m4a",
+      "text": "よ",
+      "sha256": "23af33c0443395fcfed779322e10737a6c452d6f88ec290825af5b584f41c7c7",
+      "kana": "よ",
+      "spoken": "ヨ"
+    },
+    "kana/ra": {
+      "key": "kana/ra",
+      "path": "kana/ra.m4a",
+      "text": "ら",
+      "sha256": "a5db3709907efa17bba333d8bd3bd21decddc1d45e997268ad70ab9b169aff90",
+      "kana": "ら",
+      "spoken": "ラ"
+    },
+    "kana/ri": {
+      "key": "kana/ri",
+      "path": "kana/ri.m4a",
+      "text": "り",
+      "sha256": "13770d27a959e030e4b29895665bd6e702a24c2627ff3d5a0dc82d2c0a5c919f",
+      "kana": "り",
+      "spoken": "リ"
+    },
+    "kana/ru": {
+      "key": "kana/ru",
+      "path": "kana/ru.m4a",
+      "text": "る",
+      "sha256": "b9b3b4be9d5bf3b37eb97b22fc2fdd446824ce2075144cccfe3d891b4e0f42ac",
+      "kana": "る",
+      "spoken": "ル"
+    },
+    "kana/re": {
+      "key": "kana/re",
+      "path": "kana/re.m4a",
+      "text": "れ",
+      "sha256": "5d6c6f65728dfae74da2be277322cbeda5b9f300b8795f98b9c01a147b0bf3a0",
+      "kana": "れ",
+      "spoken": "レ"
+    },
+    "kana/ro": {
+      "key": "kana/ro",
+      "path": "kana/ro.m4a",
+      "text": "ろ",
+      "sha256": "a425dec9de28561a4c7fc01b1e1807e5490913e7c0fd0fd1bbda0908512a2034",
+      "kana": "ろ",
+      "spoken": "ロ"
+    },
+    "kana/wa": {
+      "key": "kana/wa",
+      "path": "kana/wa.m4a",
+      "text": "わ",
+      "sha256": "6e4ceebd375bfe72abd03813faf1e0d15472136a5f18722622b1dd5929b11758",
+      "kana": "わ",
+      "spoken": "ワ"
+    },
+    "kana/wo": {
+      "key": "kana/wo",
+      "path": "kana/wo.m4a",
+      "text": "を",
+      "sha256": "51b1a9054414944b097840ead5eb2a228f887503aa515ae4fa441eb4c03ec4b4",
+      "kana": "を",
+      "spoken": "ヲ"
+    },
+    "kana/n": {
+      "key": "kana/n",
+      "path": "kana/n.m4a",
+      "text": "ん",
+      "sha256": "fdcf88e6286a1d3295514ece93bc529bba8870342f866f87d2c1da58da1c6449",
+      "kana": "ん",
+      "spoken": "ン"
+    },
+    "kana/ga": {
+      "key": "kana/ga",
+      "path": "kana/ga.m4a",
+      "text": "が",
+      "sha256": "017aba8c3d351bd4e90c149f8018f30ca18f4062cdab7e18f8ee461feb920c99",
+      "kana": "が",
+      "spoken": "ガ"
+    },
+    "kana/gi": {
+      "key": "kana/gi",
+      "path": "kana/gi.m4a",
+      "text": "ぎ",
+      "sha256": "7b546bb175c88666e14c8f14c5f27445ad1629af1d99a5ce32e24a1b8810ca56",
+      "kana": "ぎ",
+      "spoken": "ギ"
+    },
+    "kana/gu": {
+      "key": "kana/gu",
+      "path": "kana/gu.m4a",
+      "text": "ぐ",
+      "sha256": "affcd046520c5851d921aebb157535185fd76c888afd96cfc4309c87ff8aafd0",
+      "kana": "ぐ",
+      "spoken": "グ"
+    },
+    "kana/ge": {
+      "key": "kana/ge",
+      "path": "kana/ge.m4a",
+      "text": "げ",
+      "sha256": "8541ca340a9bc99443807c0a2bd50c43d43b03c9f0c4a19643ae33a71335e728",
+      "kana": "げ",
+      "spoken": "ゲ"
+    },
+    "kana/go": {
+      "key": "kana/go",
+      "path": "kana/go.m4a",
+      "text": "ご",
+      "sha256": "a41203b43afce2df687d34a9277351965ea6b60d9c02e49e107ff067015263d3",
+      "kana": "ご",
+      "spoken": "ゴ"
+    },
+    "kana/za": {
+      "key": "kana/za",
+      "path": "kana/za.m4a",
+      "text": "ざ",
+      "sha256": "da8d1667f849962fba74a83e1bf25969c88c9d6cf2eb55c2f107f9e605163acc",
+      "kana": "ざ",
+      "spoken": "ザ"
+    },
+    "kana/ji": {
+      "key": "kana/ji",
+      "path": "kana/ji.m4a",
+      "text": "じ",
+      "sha256": "742448a8e2294f4bd6950480b8484fc193d7679b1e229c1b19188442cccb5f6d",
+      "kana": "じ",
+      "spoken": "ジ"
+    },
+    "kana/zu": {
+      "key": "kana/zu",
+      "path": "kana/zu.m4a",
+      "text": "ず",
+      "sha256": "09e9efec5605c5081b2890ce260439ffe3056012b0c39d205964b2e2d9d6900a",
+      "kana": "ず",
+      "spoken": "ズ"
+    },
+    "kana/ze": {
+      "key": "kana/ze",
+      "path": "kana/ze.m4a",
+      "text": "ぜ",
+      "sha256": "d11498f27118db1a52b4f7ca4505f3a2f21cc28b4d6b82a713092a2573c7c3c4",
+      "kana": "ぜ",
+      "spoken": "ゼ"
+    },
+    "kana/zo": {
+      "key": "kana/zo",
+      "path": "kana/zo.m4a",
+      "text": "ぞ",
+      "sha256": "571a1f30f41ba15da181b9848d8e254ea8e5fc89a1361e932d1ba55561eaf4ec",
+      "kana": "ぞ",
+      "spoken": "ゾ"
+    },
+    "kana/da": {
+      "key": "kana/da",
+      "path": "kana/da.m4a",
+      "text": "だ",
+      "sha256": "57e02b4a0d6e5fb7110540d063518f96c56f698493e05aa6372766e548c7c937",
+      "kana": "だ",
+      "spoken": "ダ"
+    },
+    "kana/di": {
+      "key": "kana/di",
+      "path": "kana/di.m4a",
+      "text": "ぢ",
+      "sha256": "c71b50da6701106b9fbd73e8c96005158dcd9a012ce02d697f7ef21aba8c9250",
+      "kana": "ぢ",
+      "spoken": "ヂ"
+    },
+    "kana/du": {
+      "key": "kana/du",
+      "path": "kana/du.m4a",
+      "text": "づ",
+      "sha256": "d7b690a54c075607005e3d17fb9a6756a996a27b79ad565738f259ce1de9009d",
+      "kana": "づ",
+      "spoken": "ヅ"
+    },
+    "kana/de": {
+      "key": "kana/de",
+      "path": "kana/de.m4a",
+      "text": "で",
+      "sha256": "85dbccb1f8c5f9e1d45a43be6a6dbb43fd9d72cf71e6a2bcc4e92219044994b5",
+      "kana": "で",
+      "spoken": "デ"
+    },
+    "kana/do": {
+      "key": "kana/do",
+      "path": "kana/do.m4a",
+      "text": "ど",
+      "sha256": "3f74cd0054e8d444933e14a6adc5219cd8da8e0cd544b627e05055dadc135b60",
+      "kana": "ど",
+      "spoken": "ド"
+    },
+    "kana/ba": {
+      "key": "kana/ba",
+      "path": "kana/ba.m4a",
+      "text": "ば",
+      "sha256": "c333667c4abb2e49ef34851c209f926c190b9ea53822ccbaf900fdc141f4eb46",
+      "kana": "ば",
+      "spoken": "バ"
+    },
+    "kana/bi": {
+      "key": "kana/bi",
+      "path": "kana/bi.m4a",
+      "text": "び",
+      "sha256": "c9260ecfd3130c1ebe95c8ca09802800644b3e909c3a5d26a8424b42592ad153",
+      "kana": "び",
+      "spoken": "ビ"
+    },
+    "kana/bu": {
+      "key": "kana/bu",
+      "path": "kana/bu.m4a",
+      "text": "ぶ",
+      "sha256": "3f68fb1132ce74d86c1de150999d0c95e7284fe37d55b399f4545b894892f284",
+      "kana": "ぶ",
+      "spoken": "ブ"
+    },
+    "kana/be": {
+      "key": "kana/be",
+      "path": "kana/be.m4a",
+      "text": "べ",
+      "sha256": "7b266a3c8d0c7e596da933709649428a3bf5558429be0484c2ab5e3ec197d979",
+      "kana": "べ",
+      "spoken": "ベ"
+    },
+    "kana/bo": {
+      "key": "kana/bo",
+      "path": "kana/bo.m4a",
+      "text": "ぼ",
+      "sha256": "6ba5cda56dce1eb6e8738e1df7e5f95546746699d0c415975dd5a51ae11bc0a1",
+      "kana": "ぼ",
+      "spoken": "ボ"
+    },
+    "kana/pi": {
+      "key": "kana/pi",
+      "path": "kana/pi.m4a",
+      "text": "ぴ",
+      "sha256": "289aec9ed7a30dc85b03eb90762ccc0f74ae1d05744827d360831ee0a6ebe2b9",
+      "kana": "ぴ",
+      "spoken": "ピ"
+    },
+    "kana/pa": {
+      "key": "kana/pa",
+      "path": "kana/pa.m4a",
+      "text": "ぱ",
+      "sha256": "50f74edb11d170b1261c82cffbb5d89495417d21f7935f6dc63aa7da2c974796",
+      "kana": "ぱ",
+      "spoken": "パ"
+    },
+    "kana/pu": {
+      "key": "kana/pu",
+      "path": "kana/pu.m4a",
+      "text": "ぷ",
+      "sha256": "78eede809484f050c42566b548ae011873447ceff42fcf217acd7a9f814b10fb",
+      "kana": "ぷ",
+      "spoken": "プ"
+    },
+    "kana/pe": {
+      "key": "kana/pe",
+      "path": "kana/pe.m4a",
+      "text": "ぺ",
+      "sha256": "870f55cd0f7a5fee568d5e0656787a0225a6dbadb2df88c55fa8cb10a90da3ef",
+      "kana": "ぺ",
+      "spoken": "ペ"
+    },
+    "kana/po": {
+      "key": "kana/po",
+      "path": "kana/po.m4a",
+      "text": "ぽ",
+      "sha256": "f253a2e0b84019056a70685c3e706254c8924399962c0ea629732835444f6bcd",
+      "kana": "ぽ",
+      "spoken": "ポ"
+    },
+    "kana/kyu": {
+      "key": "kana/kyu",
+      "path": "kana/kyu.m4a",
+      "text": "きゅ",
+      "sha256": "dce99a4dff801a88b918a7a920ce277a4479f1f4e46cc3f56b22acb941fad668",
+      "kana": "きゅ",
+      "spoken": "キュ"
+    },
+    "kana/kya": {
+      "key": "kana/kya",
+      "path": "kana/kya.m4a",
+      "text": "きゃ",
+      "sha256": "1fcc47504844e3752df0ea78b61017e2ddf518b407e8b8f52fad8b6d88f33c84",
+      "kana": "きゃ",
+      "spoken": "キャ"
+    },
+    "kana/kyo": {
+      "key": "kana/kyo",
+      "path": "kana/kyo.m4a",
+      "text": "きょ",
+      "sha256": "9622fc4fad60423ac498481bc4d6fd31272957445015c87841f8d3ad653d416f",
+      "kana": "きょ",
+      "spoken": "キョ"
+    },
+    "kana/sha": {
+      "key": "kana/sha",
+      "path": "kana/sha.m4a",
+      "text": "しゃ",
+      "sha256": "4c5e90a5ad43e8add7733b6fa1a9585ca6f972a4ca3c12fd65b33206d4c95fab",
+      "kana": "しゃ",
+      "spoken": "シャ"
+    },
+    "kana/shu": {
+      "key": "kana/shu",
+      "path": "kana/shu.m4a",
+      "text": "しゅ",
+      "sha256": "4cabe6b73eceb2f68ccd3730efce417ef6fdbe91e1605d5c71f5d2087d95c728",
+      "kana": "しゅ",
+      "spoken": "シュ"
+    },
+    "kana/sho": {
+      "key": "kana/sho",
+      "path": "kana/sho.m4a",
+      "text": "しょ",
+      "sha256": "c512299ae4bb0ab79d2b0387b6ba7a1c0ad0be89500870bff9c96384fb61946a",
+      "kana": "しょ",
+      "spoken": "ショ"
+    },
+    "kana/cha": {
+      "key": "kana/cha",
+      "path": "kana/cha.m4a",
+      "text": "ちゃ",
+      "sha256": "baeef4e845fe071d7c001dc556cf0b5e4e49f60ee270796e6b889569a8a81687",
+      "kana": "ちゃ",
+      "spoken": "チャ"
+    },
+    "kana/chu": {
+      "key": "kana/chu",
+      "path": "kana/chu.m4a",
+      "text": "ちゅ",
+      "sha256": "ee408a0cd18eb0456f566bb7a10b7e3c2f5e21b652b36ab1ed60e9b51a98fdfc",
+      "kana": "ちゅ",
+      "spoken": "チュ"
+    },
+    "kana/cho": {
+      "key": "kana/cho",
+      "path": "kana/cho.m4a",
+      "text": "ちょ",
+      "sha256": "0cb23ce19a52990894c6052979a862791096531b2cf7beb0cd9f0ba9fc1154b0",
+      "kana": "ちょ",
+      "spoken": "チョ"
+    },
+    "kana/nya": {
+      "key": "kana/nya",
+      "path": "kana/nya.m4a",
+      "text": "にゃ",
+      "sha256": "848283eedc60d5282f0230d86b43b600627829e87ac53f8b62d933a7642aa7e3",
+      "kana": "にゃ",
+      "spoken": "ニャ"
+    },
+    "kana/nyu": {
+      "key": "kana/nyu",
+      "path": "kana/nyu.m4a",
+      "text": "にゅ",
+      "sha256": "b112099ebe56e35a2f9af69297eeedbb372cea81b038bebca0dad4e02340b0a4",
+      "kana": "にゅ",
+      "spoken": "ニュ"
+    },
+    "kana/nyo": {
+      "key": "kana/nyo",
+      "path": "kana/nyo.m4a",
+      "text": "にょ",
+      "sha256": "3e69ab95b903cd727879e902343d13fac5b6a2d26adfb78519bd9a1bb38bf592",
+      "kana": "にょ",
+      "spoken": "ニョ"
+    },
+    "kana/hya": {
+      "key": "kana/hya",
+      "path": "kana/hya.m4a",
+      "text": "ひゃ",
+      "sha256": "951436c5dc1b8518dee163e3e3fa9147d43081586b73a215a8c44faae6f1135a",
+      "kana": "ひゃ",
+      "spoken": "ヒャ"
+    },
+    "kana/hyu": {
+      "key": "kana/hyu",
+      "path": "kana/hyu.m4a",
+      "text": "ひゅ",
+      "sha256": "c490e8cd9cf9ce2136cc42e9a077ea49fb9283f475a71da7a747eea22362165e",
+      "kana": "ひゅ",
+      "spoken": "ヒュ"
+    },
+    "kana/hyo": {
+      "key": "kana/hyo",
+      "path": "kana/hyo.m4a",
+      "text": "ひょ",
+      "sha256": "1205c1e8be95e14c62b600309696cf0a2f4caabec1349913b9d4a0a77de09158",
+      "kana": "ひょ",
+      "spoken": "ヒョ"
+    },
+    "kana/mya": {
+      "key": "kana/mya",
+      "path": "kana/mya.m4a",
+      "text": "みゃ",
+      "sha256": "507e1c740e8934407af2c873d16b5f1116dc68f52ded416f1ee1ae108da6c3fd",
+      "kana": "みゃ",
+      "spoken": "ミャ"
+    },
+    "kana/myu": {
+      "key": "kana/myu",
+      "path": "kana/myu.m4a",
+      "text": "みゅ",
+      "sha256": "ef55f3e4262cb9f9a6f318287f54ef7e9a7a1ce37c13e35c3c1784cc22617bbf",
+      "kana": "みゅ",
+      "spoken": "ミュ"
+    },
+    "kana/myo": {
+      "key": "kana/myo",
+      "path": "kana/myo.m4a",
+      "text": "みょ",
+      "sha256": "e4a0f0d8ecea521444f057a1644ac66f1ddc016e52277859f853b4d4a4ccf1ce",
+      "kana": "みょ",
+      "spoken": "ミョ"
+    },
+    "kana/rya": {
+      "key": "kana/rya",
+      "path": "kana/rya.m4a",
+      "text": "りゃ",
+      "sha256": "fd2630ae31d2d602aa6eae3aed099d47d3130a0837eeef9d65203f520cd3f436",
+      "kana": "りゃ",
+      "spoken": "リャ"
+    },
+    "kana/ryu": {
+      "key": "kana/ryu",
+      "path": "kana/ryu.m4a",
+      "text": "りゅ",
+      "sha256": "3e00403e0396c62022ea9c28635e3fe3277be4c58f0e2feb223f90475fff76af",
+      "kana": "りゅ",
+      "spoken": "リュ"
+    },
+    "kana/ryo": {
+      "key": "kana/ryo",
+      "path": "kana/ryo.m4a",
+      "text": "りょ",
+      "sha256": "ee837642581c96ea513a083bc159ee3a00db3fd5a1b350ffa2231e7243a10b9d",
+      "kana": "りょ",
+      "spoken": "リョ"
+    },
+    "kana/gya": {
+      "key": "kana/gya",
+      "path": "kana/gya.m4a",
+      "text": "ぎゃ",
+      "sha256": "5072252c7a9556a0db7e7141435ee837e3296949143ef05569d678c295f2bf6a",
+      "kana": "ぎゃ",
+      "spoken": "ギャ"
+    },
+    "kana/gyu": {
+      "key": "kana/gyu",
+      "path": "kana/gyu.m4a",
+      "text": "ぎゅ",
+      "sha256": "8adc32b97ee4433609df82ba10bbcb8fb40fd9b334709502a26197e41cb38594",
+      "kana": "ぎゅ",
+      "spoken": "ギュ"
+    },
+    "kana/gyo": {
+      "key": "kana/gyo",
+      "path": "kana/gyo.m4a",
+      "text": "ぎょ",
+      "sha256": "4cdceda3d1ea94b95bfd3fddc11ef66ec0b1f6fd0a19cf3a3f65cf3336d72d8f",
+      "kana": "ぎょ",
+      "spoken": "ギョ"
+    },
+    "kana/ja": {
+      "key": "kana/ja",
+      "path": "kana/ja.m4a",
+      "text": "じゃ",
+      "sha256": "6e60404abec586616f00e0be425078b8085299113e17c5413f2c26c474c6d0dd",
+      "kana": "じゃ",
+      "spoken": "ジャ"
+    },
+    "kana/ju": {
+      "key": "kana/ju",
+      "path": "kana/ju.m4a",
+      "text": "じゅ",
+      "sha256": "bfe0fc0dcd697790f2497d340a802bd4460e10c694e21e9b6f49ee62589f54ea",
+      "kana": "じゅ",
+      "spoken": "ジュ"
+    },
+    "kana/jo": {
+      "key": "kana/jo",
+      "path": "kana/jo.m4a",
+      "text": "じょ",
+      "sha256": "4ece0729dcadaad180a8ca236c3868aba9088baefe3d9fd333385ae4c9f37eb6",
+      "kana": "じょ",
+      "spoken": "ジョ"
+    },
+    "kana/bya": {
+      "key": "kana/bya",
+      "path": "kana/bya.m4a",
+      "text": "びゃ",
+      "sha256": "55a14e1418bef17c7ecc1a363a64a108d5175314cd2d1bd42c223695dad0f16a",
+      "kana": "びゃ",
+      "spoken": "ビャ"
+    },
+    "kana/byu": {
+      "key": "kana/byu",
+      "path": "kana/byu.m4a",
+      "text": "びゅ",
+      "sha256": "b155181271c8d60324ce0ea06c94b193415b65ba82a0ee64731465ce845a2a8c",
+      "kana": "びゅ",
+      "spoken": "ビュ"
+    },
+    "kana/byo": {
+      "key": "kana/byo",
+      "path": "kana/byo.m4a",
+      "text": "びょ",
+      "sha256": "651f8e7c40df03c84cd29d5e3e26efb0fa9042b5d1f9abe468ca812a3f5c18c4",
+      "kana": "びょ",
+      "spoken": "ビョ"
+    },
+    "kana/pya": {
+      "key": "kana/pya",
+      "path": "kana/pya.m4a",
+      "text": "ぴゃ",
+      "sha256": "e29636029b372b6f6fdca81f2e047c828c4dcd9af8b5a40faf0e6e06e9d8c284",
+      "kana": "ぴゃ",
+      "spoken": "ピャ"
+    },
+    "kana/pyu": {
+      "key": "kana/pyu",
+      "path": "kana/pyu.m4a",
+      "text": "ぴゅ",
+      "sha256": "939a274d74c6daaebc5290e1b810685680e513e8547d4e400afa5b8712db2a8e",
+      "kana": "ぴゅ",
+      "spoken": "ピュ"
+    },
+    "kana/pyo": {
+      "key": "kana/pyo",
+      "path": "kana/pyo.m4a",
+      "text": "ぴょ",
+      "sha256": "033f4f89f0d566224f115f346f7ad4fb81e2c1526d68113607e7949e10eb66be",
+      "kana": "ぴょ",
+      "spoken": "ピョ"
+    },
+    "kana/ha": {
+      "key": "kana/ha",
+      "path": "kana/ha.m4a",
+      "text": "は",
+      "sha256": "15509cfc8d6d8557d3cecf3b1e7e4d5cf41ec445db83dff6fadb745279000e05",
+      "kana": "は",
+      "spoken": "ハ"
+    },
+    "kana/he": {
+      "key": "kana/he",
+      "path": "kana/he.m4a",
+      "text": "へ",
+      "sha256": "24fe7ad9d59b5831dc9f5e308766eada2197f97a77d09c8ff8af752ea42a9c8b",
+      "kana": "へ",
+      "spoken": "ヘ"
     }
   }
 }

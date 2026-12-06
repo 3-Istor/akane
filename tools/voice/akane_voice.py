@@ -122,14 +122,17 @@ def morae(kana: str) -> list[str]:
     return out
 
 
+def katakana(kana: str) -> str:
+    return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in kana)
+
+
 def accent_kana(reading: str, accent: int) -> str:
     """VOICEVOX's AquesTalk-like kana for one accent phrase: katakana, with ' after the accented mora.
 
     accent is a dictionary number: 0 flat (written as a fall after the last mora, which a word said alone
     cannot tell apart), n: the pitch falls after mora n. はし, 1 -> ハ'シ (chopsticks); 2 -> ハシ' (bridge).
     """
-    kata = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in reading)
-    ms = morae(kata)
+    ms = morae(katakana(reading))
     if not 0 <= accent <= len(ms):
         raise ValueError(f"accent {accent} does not fit {reading}")
     n = accent or len(ms)
@@ -306,7 +309,7 @@ def collect_jobs(content: Path, only: str | None, overrides: list[dict] | None =
             print(f"warning: duplicate key {job['key']}, skipped", file=sys.stderr)
             return
         seen.add(job["key"])
-        job["spoken"], job["overrides"] = apply_readings(job["text"], overrides or [])
+        job["spoken"], job["overrides"] = apply_readings(job.get("spoken", job["text"]), overrides or [])
         jobs.append(job)
 
     if only in (None, "words"):
@@ -334,8 +337,9 @@ def collect_jobs(content: Path, only: str | None, overrides: list[dict] | None =
             add({"key": rel, "rel": rel, "text": "".join(it["script"]),
                  "extra": {"level": it.get("level"), "type": it.get("type")}})
     if only in (None, "kana"):
-        # Le chemin des kana (backend/content/kana/kana.json): one short file per sound, said from its hiragana; a
-        # katakana shares its hiragana's file (same `audio` name), a rule (っ, long vowels) has none.
+        # Le chemin des kana (backend/content/kana/kana.json): one short file per sound; a katakana shares its
+        # hiragana's file (same `audio` name), a rule (っ, long vowels) has none. Sent in katakana: alone, は and へ
+        # in hiragana are read as the particles ワ and エ.
         kana_file = content / "kana" / "kana.json"
         if kana_file.exists():
             lessons = json.loads(kana_file.read_text(encoding="utf-8"))["lessons"]
@@ -345,7 +349,9 @@ def collect_jobs(content: Path, only: str | None, overrides: list[dict] | None =
                 for k in lesson["kana"]:
                     if k.get("audio"):
                         rel = f"kana/{k['audio']}"
-                        add({"key": rel, "rel": rel, "text": k["k"], "extra": {"kana": k["k"]}})
+                        said = katakana(k["k"])
+                        add({"key": rel, "rel": rel, "text": k["k"], "spoken": said,
+                             "extra": {"kana": k["k"], "spoken": said}})
     return jobs
 
 
