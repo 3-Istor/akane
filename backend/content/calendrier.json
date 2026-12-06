@@ -230,7 +230,7 @@
    "n": 2,
    "jp": "黄鶯睍睆",
    "reading": "うぐいすなく",
-   "fr": "Les rossignols du Japon chantent",
+   "fr": "Les bouscarles du Japon (uguisu) chantent",
    "en": "Bush warblers start singing in the mountains"
   },
   {
@@ -426,7 +426,7 @@
    "n": 30,
    "jp": "半夏生",
    "reading": "はんげしょうず",
-   "fr": "La pinellia pousse",
+   "fr": "Le pinellia (karasubishaku) pousse",
    "en": "Crow-dipper sprouts"
   },
   {
@@ -497,7 +497,7 @@
    "jp": "綿柎開",
    "reading": "わたのはなしべひらく",
    "fr": "Les capsules de coton s'ouvrent",
-   "en": "Cotton flowers bloom"
+   "en": "Cotton bolls open"
   },
   {
    "n": 41,
@@ -616,7 +616,7 @@
    "jp": "金盞香",
    "reading": "きんせんかさく",
    "fr": "Les narcisses fleurissent",
-   "en": "Daffodils bloom"
+   "en": "Narcissi bloom"
   },
   {
    "n": 58,
@@ -685,8 +685,8 @@
    "n": 67,
    "jp": "芹乃栄",
    "reading": "せりすなわちさかう",
-   "fr": "Le persil japonais pousse en abondance",
-   "en": "Parsley flourishes"
+   "fr": "Le seri, persil d'eau japonais, pousse en abondance",
+   "en": "Japanese water parsley (seri) flourishes"
   },
   {
    "n": 68,
@@ -1544,8 +1544,8 @@
    },
    "what_fr": "Le premier jour du Cheval de février, la grande fête des sanctuaires d'Inari, la divinité du riz et de la prospérité. C'est la fête du sanctuaire de Kon.",
    "what_en": "The first Day of the Horse in February, the great festival of the shrines of Inari, the deity of rice and prosperity. It is the festival of Kon's own shrine.",
-   "how_fr": "Au Fushimi Inari Taisha de Kyoto, on prie pour la prospérité et l'on rapporte un rameau de cèdre porte-bonheur, le shirushi no sugi. On offre du tofu frit et des inarizushi aux renards de pierre.",
-   "how_en": "At Fushimi Inari Taisha in Kyoto, people pray for prosperity and take home a lucky sprig of cedar, the shirushi no sugi. Fried tofu and inarizushi are offered to the stone foxes.",
+   "how_fr": "Au Fushimi Inari Taisha de Kyoto, on prie pour la prospérité et l'on rapporte un rameau de cèdre porte-bonheur, le shirushi no sugi. On dit que les renards aiment le tofu frit : on leur en offre, et l'on mange des inarizushi, enveloppés de tofu frit.",
+   "how_en": "At Fushimi Inari Taisha in Kyoto, people pray for prosperity and take home a lucky sprig of cedar, the shirushi no sugi. Foxes are said to love fried tofu: it is offered to them, and people eat inarizushi, wrapped in fried tofu.",
    "facts": [
     {
      "fr": "Selon la tradition, la divinité Inari est descendue au Fushimi Inari Taisha un premier jour du Cheval, en 711.",
@@ -1892,16 +1892,16 @@
    "how_en": "Cloth carp, koinobori, are flown outside, and a samurai helmet (kabuto) or armour is displayed indoors.",
    "facts": [
     {
-     "fr": "Les carpes rappellent une légende chinoise : une carpe remonta un torrent jusqu'aux portes du ciel et devint un dragon. On souhaite aux enfants la même vigueur.",
-     "en": "The carp recall a Chinese legend: a carp swam up a torrent to the gates of heaven and became a dragon. Children are wished the same vigour."
+     "fr": "Les carpes rappellent une légende chinoise : une carpe remonta la cascade de la Porte du Dragon, sur le fleuve Jaune, et devint un dragon. On souhaite aux enfants la même vigueur.",
+     "en": "The carp recall a Chinese legend: a carp swam up the waterfall of the Dragon Gate, on the Yellow River, and became a dragon. Children are wished the same vigour."
     },
     {
      "fr": "On mange des kashiwa-mochi, gâteaux de riz roulés dans une feuille de chêne, et des chimaki.",
      "en": "People eat kashiwa-mochi, rice cakes wrapped in an oak leaf, and chimaki."
     },
     {
-     "fr": "On met des feuilles d'iris (shōbu) dans le bain pour se donner du courage.",
-     "en": "Iris leaves (shōbu) are put in the bath to build fortitude."
+     "fr": "On met dans le bain des feuilles de shōbu, l'acore odorant, pour chasser le mal et se donner de la vigueur.",
+     "en": "Leaves of shōbu, sweet flag, are put in the bath to ward off evil and build vigour."
     }
    ],
    "words": [
@@ -2062,12 +2062,12 @@
    "how_en": "A wish is written on a strip of coloured paper, a tanzaku, and hung on a bamboo branch.",
    "facts": [
     {
-     "fr": "Les deux amants ne se voient qu'une fois par an, de part et d'autre de la Voie lactée, 天の川, « la rivière du ciel ».",
-     "en": "The two lovers meet only once a year, on either side of the Milky Way, 天の川, \"the river of heaven\"."
+     "fr": "Séparés par la Voie lactée, 天の川, « la rivière du ciel », les deux amants ne se retrouvent qu'une fois par an.",
+     "en": "Parted by the Milky Way, 天の川, \"the river of heaven\", the two lovers meet only once a year."
     },
     {
-     "fr": "Sendai, Shōnan Hiratsuka et Anjō ont les trois grandes fêtes de Tanabata.",
-     "en": "Sendai, Shōnan Hiratsuka and Anjō hold the three great Tanabata festivals."
+     "fr": "On cite souvent Sendai, Shōnan Hiratsuka et Anjō (ou Ichinomiya) comme les trois grandes fêtes de Tanabata.",
+     "en": "Sendai, Shōnan Hiratsuka and Anjō (or Ichinomiya) are often named as the three great Tanabata festivals."
     },
     {
      "fr": "Celles de Sendai et d'Anjō ont lieu début août.",
@@ -2223,12 +2223,12 @@
    "how_en": "Rice dumplings (tsukimi-dango) and stems of pampas grass (susuki) are set out by the window, and people look at the moon.",
    "facts": [
     {
-     "fr": "Au Japon, on ne voit pas un visage dans la lune mais un lapin qui pile du riz pour faire des mochi.",
-     "en": "In Japan, people see no face in the moon but a rabbit pounding rice into mochi."
+     "fr": "Au Japon, on voit dans la lune un lapin qui pile du riz pour faire des mochi.",
+     "en": "In Japan, people see in the moon a rabbit pounding rice into mochi."
     },
     {
-     "fr": "La coutume vient de Chine, sous les Tang ; les aristocrates de Nara et de Heian donnaient des fêtes de lune avec musique et poèmes.",
-     "en": "The custom came from Tang China; Nara and Heian aristocrats held moon parties with music and poetry."
+     "fr": "La coutume est venue de Chine vers le IXe siècle ; les aristocrates de Heian donnaient des fêtes de lune avec musique et poèmes.",
+     "en": "The custom came from China around the ninth century; Heian aristocrats held moon parties with music and poetry."
     },
     {
      "fr": "Sa date suit la lune : le 25 septembre en 2026, le 15 en 2027. Ce n'est pas toujours la pleine lune : en 2026, elle vient deux jours plus tard.",
@@ -2306,18 +2306,18 @@
     "fr": "Les érables sont beaux.",
     "en": "The maples are beautiful."
    },
-   "what_fr": "Le temps des feuilles rouges et dorées. Partir les admirer s'appelle momijigari, mot à mot « la chasse aux érables ».",
-   "what_en": "The time of red and golden leaves. Going out to admire them is called momijigari, literally \"maple hunting\".",
+   "what_fr": "Le temps des feuilles rouges et dorées. Partir les admirer s'appelle momijigari, mot à mot « la chasse aux feuilles rouges ».",
+   "what_en": "The time of red and golden leaves. Going out to admire them is called momijigari, literally \"red leaf hunting\".",
    "how_fr": "On se promène dans les montagnes, les jardins et les temples pour voir les érables (momiji) changer de couleur.",
    "how_en": "People walk in the mountains, gardens and temples to watch the maples (momiji) change colour.",
    "facts": [
     {
-     "fr": "La coutume remonte à l'époque de Heian : les aristocrates de Kyoto allaient chercher les feuilles colorées en montagne ; elle s'est répandue chez tous au XVIIIe siècle.",
-     "en": "The custom goes back to the Heian period: Kyoto aristocrats went to the mountains to find the coloured leaves; it spread to everyone by the eighteenth century."
+     "fr": "La coutume remonte à l'époque de Heian : les aristocrates de Kyoto allaient chercher les feuilles colorées en montagne ; elle s'est répandue chez les gens du peuple à l'époque d'Edo.",
+     "en": "The custom goes back to the Heian period: Kyoto aristocrats went to the mountains to find the coloured leaves; it spread to ordinary people in the Edo period."
     },
     {
-     "fr": "Le front des érables rouges atteint le Kantō vers la fin novembre, et la côte Pacifique entre début et mi-décembre.",
-     "en": "The red maple front reaches Kantō around the end of November, and the Pacific coast between early and mid-December."
+     "fr": "Les couleurs descendent du nord et des montagnes vers les plaines : à Tokyo, les érables rougissent en moyenne vers la fin novembre.",
+     "en": "The colours move down from the north and the mountains to the plains: in Tokyo, the maples turn red on average around the end of November."
     },
     {
      "fr": "紅葉 se lit kōyō (les couleurs d'automne) ou momiji (l'érable et ses feuilles rouges).",
@@ -2469,7 +2469,7 @@
    "backdrop": null,
    "button": "sun",
    "greeting": {
-    "jp": "ゆずゆで ぽかぽか",
+    "jp": "ゆずゆ、ぽかぽか！",
     "fr": "Un bain de yuzu, tout chaud.",
     "en": "A warm yuzu bath."
    },
@@ -2576,8 +2576,8 @@
      "en": "Soba break easily: a way to \"cut\" with the year's hardships; long, they also wish a long life."
     },
     {
-     "fr": "Beaucoup regardent le Kōhaku de la NHK, un concours de chansons entre l'équipe rouge des femmes et l'équipe blanche des hommes.",
-     "en": "Many watch NHK's Kōhaku, a song contest between a red team of women and a white team of men."
+     "fr": "Beaucoup regardent le Kōhaku de la NHK, un concours de chansons entre une équipe rouge de chanteuses et une équipe blanche de chanteurs.",
+     "en": "Many watch NHK's Kōhaku, a song contest between a red team of women singers and a white team of men."
     }
    ],
    "words": [
