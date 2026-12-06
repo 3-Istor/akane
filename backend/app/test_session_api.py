@@ -412,3 +412,43 @@ def test_home_counts_only_what_is_left_of_the_session(client, as_user, db):
     session = client.get("/api/home").json()["session"]
 
     assert (session["fresh"], session["reviews"]) == (2, 0)  # the word answered Good is not counted again
+
+
+def test_a_lapse_comes_back_today_until_it_is_answered_without_again(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 4})  # straight to review, due in days
+    set_now(NOW + timedelta(days=30))
+    assert [c["card_id"] for c in client.post("/api/session/start").json()["due"]] == [cid]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 1})  # a lapse: relearning, minutes
+    me(db).session_due_cap = 30
+    db.commit()
+
+    set_now(NOW + timedelta(days=30, minutes=20))
+    body = client.post("/api/session/start").json()
+    assert [c["card_id"] for c in body["due"]] == [cid] and body["done_today"] == 0
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})
+
+    set_now(NOW + timedelta(days=30, minutes=40))
+    body = client.post("/api/session/start").json()
+    assert body["due"] == [] and body["done_today"] == 1
+
+
+def test_the_day_resumed_ends_at_paris_midnight(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    me(db).new_per_day = 1
+    db.commit()
+    late = datetime(2026, 12, 2, 22, 50, tzinfo=timezone.utc)  # 23:50 in Paris
+    set_now(late)
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})  # a step of minutes, due before midnight
+    set_now(late + timedelta(minutes=5))
+    assert client.post("/api/session/start").json()["due"] == []
+
+    set_now(late + timedelta(minutes=20))  # 00:10 in Paris, the next day
+    body = client.post("/api/session/start").json()
+    assert cid in [c["card_id"] for c in body["due"]] and body["done_today"] == 0
