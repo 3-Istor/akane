@@ -589,3 +589,17 @@ class WorldItem(Base):
     x: Mapped[int | None] = mapped_column(Integer, default=None)
     y: Mapped[int | None] = mapped_column(Integer, default=None)
     rot: Mapped[int | None] = mapped_column(Integer, default=None)
+
+
+class WorldAction(Base):
+    """Le monde (PR 3): one write a learner made in the world (`step`: an answer to a quest's step, `house`: a layout
+    of the house saved), kept a few minutes to cap how many come in a minute, whatever pod answers (the rate limit
+    lives in the database). Rows older than an hour are deleted when one is written. Private."""
+
+    __tablename__ = "world_actions"
+    __table_args__ = (Index("ix_world_actions_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    kind: Mapped[str] = mapped_column(String(12))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

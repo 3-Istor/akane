@@ -7,7 +7,8 @@ docs/superpowers/specs/2026-12-05-monde.md (sections 1, 3, 4, 7, 12, 13).
 Every step is judged here, never in the browser: talk (always right), choose (an option `ok`, or `ok_if` the hour
 of Paris), pick (the right objects in the right number from a stall), give (from the inventory), read (the right
 arrow of a sign), listen (the object Suzu named), build (the sentence put together, with the tokens of the scenes),
-go (the player is in the step's zone). A miss never blocks: the inhabitant reacts, the right answer is shown after
+go (the player stands within two tiles of the step's place, in its zone, as last saved), place (a piece put in the
+house where the inhabitant says: まえ, うしろ, よこ, うえ, した, なか; services/house.py). A miss never blocks: the inhabitant reacts, the right answer is shown after
 two misses (lib/choice.js's rule), one tries again.
 
 Presence of others (PR 4) will read world_players by (zone, seen_at); what another learner may ever see is
@@ -22,8 +23,8 @@ from sqlalchemy.orm import Session
 
 from app.content import monde as content
 from app.content.packs import pack_by_slug
-from app.models import Card, Item, Profile, User, WorldItem, WorldPlayer
-from app.services import cosmetics, days, events, retained, srs
+from app.models import Card, Item, Profile, User, WorldAction, WorldItem, WorldPlayer
+from app.services import achievements, cosmetics, days, events, house, retained, srs
 from app.services.language import pick, segments
 from app.services.placement import _missing_items, story_word_due
 from app.services.session import completed_on
@@ -39,6 +40,13 @@ DEBUG = False
 COVERAGE = 0.9  # share of a quest's words the learner must have met (a meaning card) for it to be offered
 MAIN_EVERY = timedelta(days=7)  # at most one quest of the main thread a week (the pilot's starters apart)
 WORDS_PER_DAY = 3
+GO_RADIUS = 2  # a `go` step is reached within 2 tiles of its place (monde/quest.js `arrived`)
+ROOM = "maison"  # the learner's house (zones/maison.json)
+# The world's writes, counted in the database (world_actions) so the cap holds whatever pod answers: answers to the
+# quests' steps and layouts of the house, per minute.
+RATE = {"step": 30, "house": 30}
+RATE_WINDOW = timedelta(minutes=1)
+RATE_KEEP = timedelta(hours=1)
 
 
 class SwitchedOff(Exception):
@@ -63,6 +71,23 @@ class TooSoon(Exception):
 
 class NotYet(Exception):
     """A step after the current one, or a quest that is not open (yet)."""
+
+
+class TooMany(Exception):
+    """Too many writes in the last minute (world_actions)."""
+
+
+def _throttle(db: Session, user: User, now: datetime, kind: str) -> None:
+    """Counts this write in world_actions and refuses it past RATE[kind] in the last minute. Committed at once, so a
+    refused or invalid request counts too, and the count holds across pods (the table is the only memory)."""
+    since = now - RATE_WINDOW
+    n = db.scalar(select(func.count(WorldAction.id)).where(
+        WorldAction.user_id == user.id, WorldAction.kind == kind, WorldAction.created_at > since)) or 0
+    if n >= RATE[kind]:
+        raise TooMany()
+    db.add(WorldAction(user_id=user.id, kind=kind, created_at=now))
+    db.execute(delete(WorldAction).where(WorldAction.user_id == user.id, WorldAction.created_at < now - RATE_KEEP))
+    db.commit()
 
 
 def is_on(user: User) -> bool:
@@ -284,6 +309,12 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
     profile = db.get(Profile, user.id)
     ctx = Ctx(db, user, row, now)
     events.add_event(db, user, "monde_open", now, feature=FEATURE, props={"zone": row.zone})
+    gifts = _seal_gifts(db, user, row, now)
+    rows = _item_rows(db, user)  # one read of the objects: the bag's counts and the house's pieces
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r.item_id] = counts.get(r.item_id, 0) + 1
+    ctx._inventory = counts
     quests = {q.id: quest_status(ctx, q) for q in world.quests.values()}
     out = {
         "locked": False,
@@ -296,10 +327,140 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
         "inventory": _inventory_out(ctx),
         "flags": sorted(ctx.flags()),
         "words": _met_words(db, user, ctx, lang),
+        "house": house_out(db, user, rows),
+        "gifts": gifts,
         "debug": DEBUG,
     }
     db.commit()
     return out
+
+
+# ---------------------------------------------------------------- the house
+
+def _seal_gifts(db: Session, user: User, row: WorldPlayer, now: datetime) -> list[dict]:
+    """Each seal the learner has (achievements, before the world or since) gives its object once: a lantern for 灯,
+    a teacup for 茶... (objets.json `seal`). Remembered in progress["seals"], so an object given away or a seal
+    obtained again never gives twice. -> the gifts of this visit, [{item, seal, kanji}]."""
+    by_seal = {o.seal: o for o in content.content().items.values() if o.seal}
+    if not by_seal:
+        return []
+    progress = dict(row.progress or {})
+    given = set(progress.get("seals") or [])
+    if not set(by_seal) - given:
+        return []
+    have = achievements.unlocked_keys(db, user) & set(by_seal)
+    new = sorted(have - given)
+    if not new:
+        return []
+    for key in new:
+        _grant(db, user, by_seal[key].id, 1, f"seal:{key}", now)
+    progress["seals"] = sorted(given | set(new))
+    row.progress = progress
+    db.flush()
+    return [{"item": by_seal[k].id, "seal": k, "kanji": achievements.BY_KEY[k]["kanji"]} for k in new]
+
+
+def _item_rows(db: Session, user: User) -> list:
+    return db.execute(select(WorldItem.id, WorldItem.item_id, WorldItem.room, WorldItem.x, WorldItem.y, WorldItem.rot)
+                      .where(WorldItem.user_id == user.id).order_by(WorldItem.id)).all()
+
+
+def house_out(db: Session, user: User, rows: list | None = None) -> dict:
+    """The pieces one can put in the house, each a row of world_items: [{id, item, x, y, rot}] with x and y null while
+    it is in the bag. Private (PR 4 shows a house only if its owner opens it)."""
+    items = content.content().items
+    rows = _item_rows(db, user) if rows is None else rows
+    pieces = []
+    for id_, item_id, room, x, y, rot in rows:
+        obj = items.get(item_id)
+        if obj is None or obj.place == "none":
+            continue
+        placed = room == ROOM and x is not None and y is not None
+        pieces.append({"id": id_, "item": item_id, "x": x if placed else None, "y": y if placed else None,
+                       "rot": (rot or 0) if placed else 0})
+    return {"room": ROOM, "pieces": pieces}
+
+
+def _pieces(db: Session, user: User, layout, lock: bool = False) -> list[house.Piece]:
+    """The layout sent ([{id, x, y, rot}]) as pieces, each one of the learner's own objects, or LayoutError."""
+    if not isinstance(layout, list):
+        raise house.LayoutError("shape")
+    if len(layout) > house.LIMIT:
+        raise house.LayoutError("many")
+    items = content.content().items
+    ids = []
+    for entry in layout:
+        if not isinstance(entry, dict) or not all(isinstance(entry.get(k), int) and not isinstance(entry.get(k), bool)
+                                                 for k in ("id", "x", "y")):
+            raise house.LayoutError("shape")
+        ids.append(entry["id"])
+    mine = dict(db.execute(select(WorldItem.id, WorldItem.item_id)
+                           .where(WorldItem.user_id == user.id, WorldItem.id.in_(ids or [0]))).all())
+    out = []
+    for entry in layout:
+        item = items.get(mine.get(entry["id"], ""))
+        if entry["id"] not in mine or item is None:
+            raise house.LayoutError("owned", entry["id"])
+        rot = entry.get("rot", 0)
+        if not isinstance(rot, int) or isinstance(rot, bool):
+            raise house.LayoutError("turn", entry["id"])
+        out.append(house.Piece(id=entry["id"], item=item, x=entry["x"], y=entry["y"], rot=rot))
+    return out
+
+
+def _store_layout(db: Session, user: User, pieces: list[house.Piece]) -> None:
+    """The room as laid out: the pieces listed in their place, every other piece of the room back in the bag."""
+    placed = {p.id: p for p in pieces}
+    rows = db.scalars(select(WorldItem).where(WorldItem.user_id == user.id,
+                                              (WorldItem.room == ROOM) | WorldItem.id.in_(list(placed) or [0]))).all()
+    for row in rows:
+        p = placed.get(row.id)
+        if p is None:
+            row.room = row.x = row.y = row.rot = None
+        else:
+            row.room, row.x, row.y, row.rot = ROOM, p.x, p.y, p.rot
+
+
+def save_house(db: Session, user: User, now: datetime, layout) -> dict:
+    """PUT /api/monde/house: the whole layout of the room, checked (bounds, surfaces, overlaps, the learner's own
+    objects) and stored; what is not in it goes back to the bag. -> the house as GET /api/monde gives it."""
+    _guard(db, user, now)
+    _throttle(db, user, now, "house")
+    row = _player(db, user, now, lock=True)
+    zone = content.content().zones[ROOM]
+    try:
+        pieces = _pieces(db, user, layout)
+        house.check(zone, pieces)
+    except house.LayoutError as e:
+        raise Invalid(f"Layout refused: {e.code}" + (f" (piece {e.piece})" if e.piece is not None else "")) from e
+    _store_layout(db, user, pieces)
+    row.seen_at = now
+    events.add_event(db, user, "monde_place", now, feature=FEATURE, props={"n": len(pieces)})
+    db.commit()
+    return house_out(db, user)
+
+
+def _auto_place(db: Session, user: User, item_id: str, at: tuple[int, int, int], now: datetime, source: str) -> None:
+    """A gift put straight into the house (Gen-san brings the desk in): where the content says, else the nearest
+    place it fits, else in the bag."""
+    zone = content.content().zones[ROOM]
+    obj = content.content().items[item_id]
+    row = WorldItem(user_id=user.id, item_id=item_id, source=source[:80], acquired_at=now)
+    db.add(row)
+    db.flush()
+    current = house_out(db, user)["pieces"]
+    others = [house.Piece(id=p["id"], item=content.content().items[p["item"]], x=p["x"], y=p["y"], rot=p["rot"])
+              for p in current if p["x"] is not None and p["id"] != row.id]
+    x0, y0, rot = at
+    spots = sorted(((x, y) for y in range(zone.height) for x in range(zone.width)),
+                   key=lambda t: (abs(t[0] - x0) + abs(t[1] - y0), t[1], t[0]))
+    for x, y in spots:
+        try:
+            house.check(zone, others + [house.Piece(id=row.id, item=obj, x=x, y=y, rot=rot)])
+        except house.LayoutError:
+            continue
+        row.room, row.x, row.y, row.rot = ROOM, x, y, rot
+        return
 
 
 # ---------------------------------------------------------------- content, localized
@@ -337,18 +498,21 @@ def _zone(zone: content.Zone, lang: str) -> dict:
             item["sign"] = p.sign
         if p.stall:
             item["stall"] = [s.model_dump() for s in p.stall]
+        if p.door:
+            item["door"] = list(p.door)
         props.append(item)
     return {
         "id": zone.id, **_named(zone, lang), "legend": zone.legend, "ground": zone.ground, "props": props,
-        "npcs": [n.model_dump() for n in zone.npcs],
+        "npcs": [n.model_dump(exclude_none=True) for n in zone.npcs],
         "places": [{"id": pl.id, "x": pl.x, "y": pl.y, **_named(pl, lang)} for pl in zone.places],
         "exits": [{"x": e.x, "y": e.y, "to": e.to.model_dump()} for e in zone.exits],
         "spawn": zone.spawn.model_dump(), "ambience": zone.ambience.model_dump(),
         "walkable": sorted(content.WALKABLE),
+        "room": zone.room.model_dump() if zone.room else None, "atlas": zone.atlas,
     }
 
 
-def _step(step: content.Step, lang: str) -> dict:
+def _step(step: content.Step, lang: str, quest_id: str = "", readings: dict | None = None) -> dict:
     """A step as the app shows it: never the right option, arrow or object, never the replies (the server judges and
     answers with them)."""
     out = {"id": step.id, "type": step.type, "npc": step.npc}
@@ -360,6 +524,8 @@ def _step(step: content.Step, lang: str) -> dict:
         out["prompt"] = _lines(step.prompt, lang)
     if step.type == "choose":
         out["options"] = [{"id": o.id, "seg": _seg(o.seg, lang), "fr": pick(o.fr, o.en, lang)} for o in step.options]
+        if step.taste:
+            out["taste"] = True
     elif step.type == "read":
         out["sign"] = step.sign
     elif step.type in ("pick", "listen"):
@@ -367,7 +533,10 @@ def _step(step: content.Step, lang: str) -> dict:
         if step.type == "pick":
             out["count"] = step.want.count  # how many to take is said in the line; the app lets one take up to it
         else:
-            out["word"] = step.word  # its audio (or its reading) only: the object named stays a secret
+            # Suzu's word as an opaque audio name (audio/monde/ecoute/<key>.m4a) and, for when that file is not
+            # there, the word written in kana: never its slug, which would name the object.
+            out["sound"] = content.listen_key(quest_id, step.id, step.word)
+            out["whisper"] = (readings or {}).get(step.word, "")
     elif step.type == "give":
         out["count"] = step.count
     elif step.type == "build":
@@ -380,12 +549,18 @@ def _step(step: content.Step, lang: str) -> dict:
         out["zone"] = step.zone
         if step.place:
             out["place"] = step.place
+    elif step.type == "place":
+        out.update(objs=list(step.objs), rel=step.rel, ref=step.ref)
     return out
 
 
 def _item(obj: content.Item, lang: str) -> dict:
-    return {"id": obj.id, "word": obj.word, "seg": _seg(obj.seg, lang), "fr": pick(obj.fr, obj.en, lang),
-            "art": obj.art, "place": obj.place, "size": list(obj.size), "stack": obj.stack}
+    out = {"id": obj.id, "word": obj.word, "seg": _seg(obj.seg, lang), "fr": pick(obj.fr, obj.en, lang),
+           "art": obj.art, "place": obj.place, "size": list(obj.size), "stack": obj.stack}
+    for k in ("rotates", "top", "holds", "under", "small"):
+        if getattr(obj, k):
+            out[k] = True
+    return out
 
 
 def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
@@ -395,12 +570,18 @@ def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
     world = content.content()
     # The words the screen names by slug: Suzu's word of a `listen` (written out when it has no audio: never a
     # broken button) and the quests' words (Kon's "when you know りんご").
-    wanted = {s.word for q in world.quests.values() for s in q.steps if s.type == "listen"}
-    wanted |= {w for q in world.quests.values() for w in q.known_words()}
-    vocab = {i.slug: {"jp": i.jp, "reading": i.reading} for i in db.scalars(select(Item).where(Item.slug.in_(wanted)))}
+    # The quests' words (Kon's "when you know りんご"); a `listen` step's word comes apart, as its kana only.
+    wanted = {w for q in world.quests.values() for w in q.known_words()}
+    heard = {s.word for q in world.quests.values() for s in q.steps if s.type == "listen"}
+    vocab, readings = {}, {}
+    for i in db.scalars(select(Item).where(Item.slug.in_(wanted | heard))):
+        if i.slug in wanted:
+            vocab[i.slug] = {"jp": i.jp, "reading": i.reading}
+        if i.slug in heard:
+            readings[i.slug] = i.reading
     quests = {}
     for q in world.quests.values():
-        steps = [_step(s, lang) for s in q.steps]
+        steps = [_step(s, lang, q.id, readings) for s in q.steps]
         quests[q.id] = {"id": q.id, "kind": q.kind, "title_jp": q.title_jp, "title_fr": pick(q.title_fr, q.title_en, lang),
                         "giver": q.giver, "zone": q.zone, "steps": steps}
     return {
@@ -559,9 +740,43 @@ def _judge(ctx: Ctx, step: content.Step, answer, lang: str, already: bool) -> tu
         model = "".join(t.t for t in step.build[0])
         return ok, _lines(step.after if ok else step.wrong, lang), model, None if ok else "sentence"
     if step.type == "go":
+        # Where the learner last stood (PUT /api/monde/position): in the zone, and near the place when it names one.
         ok = ctx.row.zone == step.zone
-        return ok, _lines(step.after if ok else [], lang), None, None if ok else "elsewhere"
+        kind = None if ok else "elsewhere"
+        if ok and step.place:
+            place = world.zones[step.zone].place(step.place)
+            ok = max(abs(ctx.row.x - place.x), abs(ctx.row.y - place.y)) <= GO_RADIUS
+            kind = None if ok else "far"
+        return ok, _lines(step.after if ok else [], lang), None, kind
+    if step.type == "place":
+        return _judge_place(ctx, step, answer, lang)
     raise Invalid("Unknown step type")
+
+
+def _judge_place(ctx: Ctx, step: content.Step, answer, lang: str):
+    """A `place` step: {layout: [{id, x, y, rot}], piece: id}, the whole room as the learner laid it out and the piece
+    they put. The layout must be valid (422 otherwise), the piece one of `objs`, and it must stand where `rel` says
+    from one `ref` of the room. Right: the layout is stored. A miss shows where (the chalk arrow)."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("piece"), int):
+        raise Invalid("Expected {layout, piece}")
+    zone = content.content().zones[ROOM]
+    try:
+        pieces = _pieces(ctx.db, ctx.user, answer.get("layout"))
+        layout = house.check(zone, pieces)
+    except house.LayoutError as e:
+        raise Invalid(f"Layout refused: {e.code}" + (f" (piece {e.piece})" if e.piece is not None else "")) from e
+    target = layout.pieces.get(answer["piece"])
+    refs = [p for p in layout.pieces.values() if p.item.id == step.ref]
+    chalk = house.hint(step.rel, refs[0]) if refs else None
+    if target is None or target.item.id not in step.objs:
+        return False, _lines(step.wrong, lang), chalk, "obj"
+    if not refs:
+        return False, _lines(step.wrong, lang), None, "ref"
+    ok = any(house.relation(step.rel, target, r, layout) for r in refs)
+    if ok:
+        _store_layout(ctx.db, ctx.user, pieces)
+        events.add_event(ctx.db, ctx.user, "monde_place", ctx.now, feature=FEATURE, props={"n": len(pieces)})
+    return ok, _lines(step.after if ok else step.wrong, lang), chalk, None if ok else "rel"
 
 
 def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: str, answer, lang: str) -> dict:
@@ -574,6 +789,7 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     step = quest.step(step_id) if quest else None
     if step is None:
         raise NotFound()
+    _throttle(db, user, now, "step")
     row = _player(db, user, now, lock=True)
     ctx = Ctx(db, user, row, now)
     status = quest_status(ctx, quest)
@@ -588,13 +804,17 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     if step.id not in done and step.id != current:
         raise NotYet("An earlier step comes first")
     already = step.id in done
-    if already and step.type in ("pick", "give", "go"):
+    if already and step.type in ("pick", "give", "go", "place"):
         ok, reply, right, kind = True, _lines(step.after, lang), None, None
     else:
         ok, reply, right, kind = _judge(ctx, step, answer, lang, already)
     if not already and step.type != "talk":
         tries[step.id] = tries.get(step.id, 0) + (0 if ok else 1)
+    # The right answer once found or after two misses; for `place`, the chalk arrow after any miss (Gen-san draws
+    # it: 「ふむ… まえ だ。」), since the line already says where.
     shown = right if (ok or tries.get(step.id, 0) >= SHOW_ANSWER_AFTER) and step.type not in ("talk", "go") else None
+    if step.type == "place" and not ok:
+        shown = right
     granted: list[dict] = []
     if ok and not already:
         done.append(step.id)
@@ -604,9 +824,16 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
             granted.append({"item": step.want.obj, "n": step.want.count})
         if step.type == "give":
             _take(db, user, step.obj, step.count)
-        for g in step.gives:
-            _grant(db, user, g.item, g.n, f"step:{quest.id}/{step.id}", now)
-            granted.append({"item": g.item, "n": g.n})
+        gifts = list(step.gives)
+        if step.type == "choose":
+            gifts += next((o.gives for o in step.options if o.id == answer), [])
+        for g in gifts:
+            if g.at is not None and quest.zone == ROOM:
+                for _ in range(g.n):
+                    _auto_place(db, user, g.item, g.at, now, f"step:{quest.id}/{step.id}")
+            else:
+                _grant(db, user, g.item, g.n, f"step:{quest.id}/{step.id}", now)
+            granted.append({"item": g.item, "n": g.n, **({"placed": True} if g.at is not None else {})})
     finished = all(s.id in done for s in quest.steps)
     rewards: list[dict] = []
     if finished and not mine.get("done_at"):
@@ -644,6 +871,8 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     out = {"ok": ok, "reply": reply, "answer": shown, "miss": kind, "next": after["step"], "done": after["done"],
            "granted": granted, "rewards": rewards, "inventory": _inventory_out(ctx), "offer": offer,
            "flags": sorted(ctx.flags())}
+    if granted or step.type == "place":
+        out["house"] = house_out(db, user)
     db.commit()
     return out
 

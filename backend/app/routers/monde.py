@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.monde import DebugItemIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn
+from app.schemas.monde import DebugItemIn, HouseIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn
 from app.security import current_user
 from app.services import monde as service
 from app.services.clock import get_now
@@ -27,12 +27,15 @@ def _http(error: Exception) -> HTTPException:
         return HTTPException(status_code=409, detail=str(error) or "An earlier step comes first")
     if isinstance(error, service.TooSoon):
         return HTTPException(status_code=429, detail="Positions are saved at most once a second")
+    if isinstance(error, service.TooMany):
+        return HTTPException(status_code=429, detail="Too many in a minute: wait a moment")
     if isinstance(error, service.Invalid):
         return HTTPException(status_code=422, detail=str(error))
     raise error
 
 
-ERRORS = (service.SwitchedOff, service.Locked, service.NotFound, service.NotYet, service.TooSoon, service.Invalid)
+ERRORS = (service.SwitchedOff, service.Locked, service.NotFound, service.NotYet, service.TooSoon, service.TooMany,
+          service.Invalid)
 
 
 @router.get("")
@@ -67,6 +70,15 @@ def post_step(quest_id: str, step_id: str, body: StepIn, user: User = Depends(cu
               db: Session = Depends(get_db), now: datetime = Depends(get_now), lang: str = Depends(get_lang)):
     try:
         return service.answer_step(db, user, now, quest_id, step_id, body.answer, lang)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.put("/house")
+def put_house(body: HouseIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+              now: datetime = Depends(get_now)):
+    try:
+        return service.save_house(db, user, now, [p.model_dump() for p in body.pieces])
     except ERRORS as e:
         raise _http(e)
 

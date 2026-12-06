@@ -593,9 +593,10 @@ def test_migrations_form_one_ordered_chain():
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
-    numbered after the 0031 another open branch may add, chained on 0030, the head of main)."""
+    numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0032"]
+    assert script.get_heads() == ["0033"]
+    assert script.get_revision("0033").down_revision == "0032"
     assert script.get_revision("0032").down_revision == "0030"
     assert script.get_revision("0030").down_revision == "0029"
     assert script.get_revision("0029").down_revision == "0028"

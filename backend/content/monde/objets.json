@@ -79,7 +79,12 @@
   "fr": "un panier de pommes",
   "en": "a basket of apples",
   "art": "kago-ringo",
-  "place": "floor"
+  "place": "floor",
+  "holds": true,
+  "size": [
+   1,
+   1
+  ]
  },
  {
   "id": "noren",
@@ -134,5 +139,361 @@
   "art": "yasai",
   "place": "table",
   "stack": true
+ },
+ {
+  "id": "tsukue",
+  "word": "tsukue",
+  "seg": [
+   {
+    "t": "つくえ",
+    "g": "bureau",
+    "ge": "desk",
+    "s": "tsukue"
+   }
+  ],
+  "fr": "un bureau",
+  "en": "a desk",
+  "art": "tsukue",
+  "place": "floor",
+  "size": [
+   2,
+   1
+  ],
+  "rotates": true,
+  "top": true,
+  "under": true
+ },
+ {
+  "id": "isu-aka",
+  "word": "isu",
+  "seg": [
+   {
+    "t": "あかい",
+    "g": "rouge",
+    "ge": "red",
+    "s": "akai"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "いす",
+    "g": "chaise",
+    "ge": "chair",
+    "s": "isu"
+   }
+  ],
+  "fr": "une chaise rouge",
+  "en": "a red chair",
+  "art": "isu-aka",
+  "place": "floor",
+  "rotates": true
+ },
+ {
+  "id": "isu-kuro",
+  "word": "isu",
+  "seg": [
+   {
+    "t": "くろい",
+    "g": "noir",
+    "ge": "black",
+    "s": "kuroi"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "いす",
+    "g": "chaise",
+    "ge": "chair",
+    "s": "isu"
+   }
+  ],
+  "fr": "une chaise noire",
+  "en": "a black chair",
+  "art": "isu-kuro",
+  "place": "floor",
+  "rotates": true
+ },
+ {
+  "id": "isu-chiisai",
+  "word": "isu",
+  "seg": [
+   {
+    "t": "ちいさい",
+    "g": "petit",
+    "ge": "small",
+    "s": "chiisai"
+   },
+   {
+    "t": " "
+   },
+   {
+    "t": "いす",
+    "g": "chaise",
+    "ge": "chair",
+    "s": "isu"
+   }
+  ],
+  "fr": "une petite chaise",
+  "en": "a small chair",
+  "art": "isu-chiisai",
+  "place": "floor",
+  "rotates": true,
+  "small": true
+ },
+ {
+  "id": "teeburu",
+  "word": "teeburu",
+  "seg": [
+   {
+    "t": "テーブル",
+    "g": "table",
+    "ge": "table",
+    "s": "teeburu"
+   }
+  ],
+  "fr": "une table basse",
+  "en": "a low table",
+  "art": "teeburu",
+  "place": "floor",
+  "size": [
+   2,
+   1
+  ],
+  "rotates": true,
+  "top": true,
+  "under": true,
+  "seal": "placement"
+ },
+ {
+  "id": "tana",
+  "word": "tana",
+  "seg": [
+   {
+    "t": "たな",
+    "g": "étagère",
+    "ge": "shelf",
+    "s": "tana"
+   }
+  ],
+  "fr": "une étagère",
+  "en": "a shelf",
+  "art": "tana",
+  "place": "floor",
+  "size": [
+   2,
+   1
+  ],
+  "top": true,
+  "seal": "histoires-10"
+ },
+ {
+  "id": "hako",
+  "word": "hako",
+  "seg": [
+   {
+    "t": "はこ",
+    "g": "boîte",
+    "ge": "box",
+    "s": "hako"
+   }
+  ],
+  "fr": "une boîte",
+  "en": "a box",
+  "art": "hako",
+  "place": "floor",
+  "holds": true,
+  "small": true,
+  "seal": "piege-vaincu"
+ },
+ {
+  "id": "yunomi",
+  "word": "yunomi",
+  "seg": [
+   {
+    "t": "ゆのみ",
+    "g": "tasse à thé",
+    "ge": "teacup",
+    "s": "yunomi"
+   }
+  ],
+  "fr": "une tasse de thé fumante",
+  "en": "a steaming teacup",
+  "art": "yunomi",
+  "place": "table",
+  "seal": "conteur-yuki"
+ },
+ {
+  "id": "nabe",
+  "word": "nabe",
+  "seg": [
+   {
+    "t": "なべ",
+    "g": "marmite",
+    "ge": "pot",
+    "s": "nabe"
+   }
+  ],
+  "fr": "une marmite qui mijote",
+  "en": "a simmering pot",
+  "art": "nabe",
+  "place": "table",
+  "seal": "conteur-obaachan"
+ },
+ {
+  "id": "hana",
+  "word": "hana",
+  "seg": [
+   {
+    "t": "はな",
+    "g": "fleur",
+    "ge": "flower",
+    "s": "hana"
+   }
+  ],
+  "fr": "des fleurs dans un vase",
+  "en": "flowers in a vase",
+  "art": "hana",
+  "place": "table",
+  "seal": "solides-10"
+ },
+ {
+  "id": "jisho",
+  "word": "jisho",
+  "seg": [
+   {
+    "t": "じしょ",
+    "g": "dictionnaire",
+    "ge": "dictionary",
+    "s": "jisho"
+   }
+  ],
+  "fr": "un dictionnaire",
+  "en": "a dictionary",
+  "art": "jisho",
+  "place": "table",
+  "seal": "premiere-histoire"
+ },
+ {
+  "id": "chouchin",
+  "word": "chouchin",
+  "seg": [
+   {
+    "t": "ちょうちん",
+    "g": "lanterne en papier",
+    "ge": "paper lantern",
+    "s": "chouchin"
+   }
+  ],
+  "fr": "une lanterne en papier",
+  "en": "a paper lantern",
+  "art": "chouchin",
+  "place": "wall",
+  "seal": "semaines-1"
+ },
+ {
+  "id": "omamori",
+  "word": "omamori",
+  "seg": [
+   {
+    "t": "おまもり",
+    "g": "amulette",
+    "ge": "charm",
+    "s": "omamori"
+   }
+  ],
+  "fr": "une amulette du sanctuaire",
+  "en": "a shrine charm",
+  "art": "omamori",
+  "place": "wall",
+  "seal": "premiere-seance"
+ },
+ {
+  "id": "ukiyoe",
+  "word": "ukiyoe",
+  "seg": [
+   {
+    "t": "うきよえ",
+    "g": "estampe",
+    "ge": "woodblock print",
+    "s": "ukiyoe"
+   }
+  ],
+  "fr": "une estampe (la vague)",
+  "en": "a woodblock print (the wave)",
+  "art": "ukiyoe",
+  "place": "wall",
+  "seal": "conteur-gensan"
+ },
+ {
+  "id": "kagami",
+  "word": "kagami",
+  "seg": [
+   {
+    "t": "かがみ",
+    "g": "miroir",
+    "ge": "mirror",
+    "s": "kagami"
+   }
+  ],
+  "fr": "un miroir rond",
+  "en": "a round mirror",
+  "art": "kagami",
+  "place": "wall",
+  "seal": "leve-tot"
+ },
+ {
+  "id": "kaban",
+  "word": "kaban",
+  "seg": [
+   {
+    "t": "かばん",
+    "g": "sac",
+    "ge": "bag",
+    "s": "kaban"
+   }
+  ],
+  "fr": "un sac de voyage",
+  "en": "a travel bag",
+  "art": "kaban",
+  "place": "floor",
+  "small": true,
+  "seal": "conteur-ken"
+ },
+ {
+  "id": "kasa",
+  "word": "kasa",
+  "seg": [
+   {
+    "t": "かさ",
+    "g": "parapluie",
+    "ge": "umbrella",
+    "s": "kasa"
+   }
+  ],
+  "fr": "un parapluie",
+  "en": "an umbrella",
+  "art": "kasa",
+  "place": "floor",
+  "small": true,
+  "seal": "neige"
+ },
+ {
+  "id": "denki",
+  "word": "denki",
+  "seg": [
+   {
+    "t": "でんき",
+    "g": "lampe, lumière",
+    "ge": "lamp, light",
+    "s": "denki"
+   }
+  ],
+  "fr": "une lampe",
+  "en": "a lamp",
+  "art": "denki",
+  "place": "floor",
+  "seal": "oiseau-de-nuit"
  }
 ]

@@ -1,0 +1,93 @@
+{
+ "id": "maison",
+ "name_jp": "いえ",
+ "name_fr": "Ta maison",
+ "name_en": "Your house",
+ "district": "07-maison-objets",
+ "legend": {
+  "w": "mur",
+  "=": "planches",
+  "t": "tatami",
+  ":": "terre"
+ },
+ "ground": [
+  "wwwwwwwwww",
+  "wwwwwwwwww",
+  "====tttttt",
+  "====tttttt",
+  "====tttttt",
+  "====tttttt",
+  "====tttttt",
+  ":::======="
+ ],
+ "props": [],
+ "npcs": [
+  {
+   "npc": "gensan",
+   "x": 6,
+   "y": 4,
+   "facing": "w",
+   "during": "pilote-3-isu"
+  },
+  {
+   "npc": "kon",
+   "x": 8,
+   "y": 6,
+   "facing": "w",
+   "during": "pilote-3-isu"
+  }
+ ],
+ "places": [],
+ "exits": [
+  {
+   "x": 1,
+   "y": 7,
+   "to": {
+    "zone": "village",
+    "x": 7,
+    "y": 39,
+    "facing": "s"
+   }
+  }
+ ],
+ "spawn": {
+  "x": 1,
+  "y": 6,
+  "facing": "n"
+ },
+ "ambience": {
+  "wind": 0,
+  "particles": "none"
+ },
+ "room": {
+  "window": [
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "keep_free": [
+   [
+    0,
+    7
+   ],
+   [
+    2,
+    7
+   ]
+  ]
+ },
+ "atlas": "maison"
+}

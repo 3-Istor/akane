@@ -32,8 +32,14 @@ from pydantic import Field, ValidationError, field_validator, model_validator
 from app.content.schema import ContentError, Segment, _check_slug, _errors_of, _Strict, has_kanji
 
 MONDE_DIR = Path(__file__).resolve().parents[2] / "content" / "monde"
-MATERIALS = {"herbe", "gravier", "paves", "marches", "eau", "planches", "bois", "terre", "rails"}
-WALKABLE = {"herbe", "gravier", "paves", "marches", "planches", "terre"}
+MATERIALS = {"herbe", "gravier", "paves", "marches", "eau", "planches", "bois", "terre", "rails", "tatami", "mur"}
+WALKABLE = {"herbe", "gravier", "paves", "marches", "planches", "terre", "tatami"}
+WALL = "mur"  # a house's back wall: nobody walks there, wall objects hang there
+RELATIONS = ("mae", "ushiro", "yoko", "ue", "shita", "naka")  # まえ, うしろ, よこ, うえ, した, なか (a `place` step)
+# The `listen` step's audio is a copy of the word's audio under an opaque name (tools/voice/monde_voices.py writes
+# it): the name never says the word, so the network tab never gives the answer away. The salt stays on the server
+# side (the browser only ever sees the key), the same in monde_voices.py.
+LISTEN_SALT = "akane-ecoute-2026"
 DAYPARTS = ("matin", "jour", "soir", "nuit")
 SEASONS = ("printemps", "ete", "automne", "hiver")
 FACINGS = Literal["n", "s", "e", "w"]
@@ -124,7 +130,13 @@ class Npc(_Strict):
 
 
 class Item(_Strict):
-    """An object of the world: always a word of Akane or of the `monde` pack (`word`), named by `seg`."""
+    """An object of the world: always a word of Akane or of the `monde` pack (`word`), named by `seg`.
+
+    In the house (PR 3): `place` is the surface it goes on (`floor`, `wall`, `table`: on a piece whose top takes
+    objects, or in a piece that holds them; `none`: never placed), `size` its footprint in tiles [w, h] facing south,
+    `rotates` whether it turns (4 ways), `top` a floor piece whose top takes table objects (うえ), `holds` a piece
+    things go in (なか), `under` a floor piece with room under it for one `small` floor object (した). `seal`: the
+    achievement whose seal gives it (once, to whoever has the seal)."""
     id: str
     word: str
     seg: list[Segment] = Field(min_length=1)
@@ -134,8 +146,29 @@ class Item(_Strict):
     place: Literal["floor", "wall", "table", "none"] = "none"
     size: tuple[int, int] = (1, 1)
     stack: bool = False
+    rotates: bool = False
+    top: bool = False
+    holds: bool = False
+    under: bool = False
+    small: bool = False
+    seal: str | None = None
 
     _id = field_validator("id")(_check_slug)
+
+    @model_validator(mode="after")
+    def _house(self):
+        w, h = self.size
+        if not (1 <= w <= 4 and 1 <= h <= 3):
+            raise ValueError(f"object {self.id!r}: size from [1, 1] to [4, 3]")
+        if (self.top or self.holds or self.under or self.small) and self.place != "floor":
+            raise ValueError(f"object {self.id!r}: top, holds, under and small are for floor pieces")
+        if self.top and self.holds:
+            raise ValueError(f"object {self.id!r}: a top or a piece that holds things, not both")
+        if self.small and (self.under or self.size != (1, 1)):
+            raise ValueError(f"object {self.id!r}: a small piece is one tile and has nothing under it")
+        if self.rotates and self.place != "floor":
+            raise ValueError(f"object {self.id!r}: only floor pieces turn")
+        return self
 
 
 class Arrow(_Strict):
@@ -156,6 +189,12 @@ class Sign(_Strict):
     _id = field_validator("id")(_check_slug)
 
 
+class Grant(_Strict):
+    item: str
+    n: int = Field(default=1, ge=1, le=12)
+    at: tuple[int, int, int] | None = None  # (x, y, rot): put straight into the house of the quest's zone if it fits
+
+
 class Option(_Strict):
     id: str
     seg: list[Segment] = Field(min_length=1)
@@ -165,6 +204,7 @@ class Option(_Strict):
     ok_if: When | None = None
     reply: list[Line] = Field(min_length=1)
     reply_ko: list[Line] | None = None  # an `ok_if` option chosen when its condition is false
+    gives: list[Grant] = Field(default_factory=list)  # granted when this option is the right one chosen
 
     _id = field_validator("id")(_check_slug)
 
@@ -197,17 +237,12 @@ class Token(_Strict):
     alt: list[str] = Field(default_factory=list)
 
 
-class Grant(_Strict):
-    item: str
-    n: int = Field(default=1, ge=1, le=12)
-
-
-STEP_TYPES = ("talk", "choose", "pick", "give", "read", "listen", "build", "go")
+STEP_TYPES = ("talk", "choose", "pick", "give", "read", "listen", "build", "go", "place")
 
 
 class Step(_Strict):
     id: str
-    type: Literal["talk", "choose", "pick", "give", "read", "listen", "build", "go"]
+    type: Literal["talk", "choose", "pick", "give", "read", "listen", "build", "go", "place"]
     npc: str | None = None  # whom one talks to for this step (none for `go`)
     prop: str | None = None  # a prop of the quest's zone that opens it too (the stall, the sign)
     lines: list[Line] | None = None  # talk
@@ -227,6 +262,10 @@ class Step(_Strict):
     wrong: Wrong | list[Line] | None = None
     after: list[Line] | None = None  # pick, give, listen, build, go: said once it is right
     gives: list[Grant] = Field(default_factory=list)  # granted when the step is first right
+    objs: list[str] = Field(default_factory=list)  # place: the objects that may be put (any of them)
+    rel: Literal["mae", "ushiro", "yoko", "ue", "shita", "naka"] | None = None  # place: where, relative to `ref`
+    ref: str | None = None  # place: the object it is relative to (the desk)
+    taste: bool = False  # choose: a matter of taste, every option is right and none says "Juste"
 
     _id = field_validator("id")(_check_slug)
 
@@ -235,15 +274,16 @@ class Step(_Strict):
         need = {
             "talk": {"lines"}, "choose": {"prompt", "options"}, "pick": {"board", "want"}, "give": {"obj"},
             "read": {"sign", "answers"}, "listen": {"board", "want", "word"}, "build": {"build"},
-            "go": {"zone"},
+            "go": {"zone"}, "place": {"objs", "rel", "ref"},
         }[self.type]
         allowed = need | {
             "talk": set(), "choose": set(), "pick": {"prompt", "wrong", "after"}, "give": {"prompt", "wrong", "after"},
             "read": {"prompt"}, "listen": {"prompt", "wrong", "after"},
             "build": {"prompt", "distractors", "wrong", "after"}, "go": {"place", "prompt", "after"},
+            "place": {"prompt", "wrong", "after"},
         }[self.type]
         fields = {"lines", "prompt", "options", "sign", "answers", "board", "want", "obj", "word", "build", "zone",
-                  "place", "wrong", "after"}
+                  "place", "wrong", "after", "objs", "rel", "ref"}
         for f in fields:
             value = getattr(self, f)
             present = value is not None and value != []
@@ -269,8 +309,12 @@ class Step(_Strict):
             raise ValueError(f"read step {self.id!r}: no right arrow")
         if self.type in ("pick", "give", "listen") and isinstance(self.wrong, list):
             raise ValueError(f"{self.type} step {self.id!r}: wrong is {{obj, count}}")
-        if self.type == "build" and isinstance(self.wrong, Wrong):
-            raise ValueError(f"build step {self.id!r}: wrong is a list of lines")
+        if self.type in ("build", "place") and isinstance(self.wrong, Wrong):
+            raise ValueError(f"{self.type} step {self.id!r}: wrong is a list of lines")
+        if self.taste and (self.type != "choose" or not all(o.ok for o in self.options)):
+            raise ValueError(f"step {self.id!r}: taste is for a choose step whose options are all right")
+        if self.type != "choose" and any(o.gives for o in self.options or []):
+            raise ValueError(f"step {self.id!r}: options give objects only in a choose step")
         return self
 
 
@@ -326,6 +370,7 @@ class Prop(_Strict):
     name_en: str | None = None
     sign: str | None = None  # a sign of panneaux.json, read with its arrows
     stall: list[Stock] | None = None  # what the stall shows (decor; a `pick` step brings its own board)
+    door: tuple[int, int] | None = None  # a house one enters: the exit tile a touch on it walks to
 
     _id = field_validator("id")(_check_slug)
     _x = field_validator("x", "y")(_half)
@@ -344,6 +389,8 @@ class NpcAt(_Strict):
     y: int
     facing: FACINGS = "s"
     quest: str | None = None
+    during: str | None = None  # there only while this quest is offered or begun (Gen-san at your house)
+    away_during: str | None = None  # away while this quest is begun (Gen-san is at your house then)
 
 
 class Place(_Strict):
@@ -375,6 +422,13 @@ class Exit(_Strict):
     requires: When = Field(default_factory=When)
 
 
+class Room(_Strict):
+    """A house one decorates (PR 3): the floor is the walkable tiles, the wall the `mur` tiles; `window` are wall
+    tiles nothing hangs on, `keep_free` floor tiles nothing stands on (the doorway)."""
+    window: list[tuple[int, int]] = Field(default_factory=list)
+    keep_free: list[tuple[int, int]] = Field(default_factory=list)
+
+
 class Ambience(_Strict):
     wind: float = Field(default=0.4, ge=0, le=1)
     particles: Literal["season", "none"] = "season"
@@ -394,6 +448,8 @@ class Zone(_Strict):
     exits: list[Exit] = Field(default_factory=list)
     spawn: Spawn
     ambience: Ambience = Field(default_factory=Ambience)
+    room: Room | None = None
+    atlas: str | None = None  # drawn from a WebP atlas (frontend/public/monde/<atlas>@<n>x.json), not SVG files
 
     _id = field_validator("id")(_check_slug)
 
@@ -411,9 +467,10 @@ class Zone(_Strict):
         return None
 
     def blocked(self) -> set[tuple[int, int]]:
-        """Tiles nobody can stand on: props' footprints and inhabitants."""
+        """Tiles nobody can stand on: props' footprints and inhabitants (those always there; one who comes only
+        during a quest blocks nothing for the checks)."""
         out = {t for p in self.props for t in p.solid_tiles()}
-        out |= {(n.x, n.y) for n in self.npcs}
+        out |= {(n.x, n.y) for n in self.npcs if not n.during}
         return out
 
     def walkable(self, x: int, y: int) -> bool:
@@ -453,6 +510,13 @@ def audio_key(npc: str, voice: Voice | None, text: str) -> str:
     v = voice or Voice(speaker="metan")
     raw = f"{v.speaker}|{v.style}|{v.speed:.2f}|{v.pitch:.2f}|{v.intonation:.2f}|{text}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def listen_key(quest: str, step: str, word: str) -> str:
+    """The opaque name of a `listen` step's audio: frontend/public/audio/monde/ecoute/<key>.m4a, a copy of the word's
+    audio made by tools/voice/monde_voices.py. Salted on the server side: nothing the browser sees leads back to
+    the word."""
+    return hashlib.sha1(f"{LISTEN_SALT}|{quest}|{step}|{word}".encode("utf-8")).hexdigest()[:16]
 
 
 def is_punct(text: str) -> bool:
@@ -544,6 +608,25 @@ def check_zone(zone: Zone, art: dict[str, dict], npcs: set[str], quests: set[str
     for e in zone.exits:
         if not zone.walkable(e.x, e.y):
             errors.append(f"{where}: exit ({e.x}, {e.y}) is not walkable")
+    exits = {(e.x, e.y) for e in zone.exits}
+    for p in zone.props:
+        if p.door is not None and tuple(p.door) not in exits:
+            errors.append(f"{where}: prop {p.id!r}: its door {list(p.door)} is not an exit of the zone")
+    for n in zone.npcs:
+        for q in (n.during, n.away_during):
+            if q is not None and q not in quests:
+                errors.append(f"{where}: {n.npc!r}: unknown quest {q!r}")
+    if zone.room is not None:
+        for x, y in zone.room.window:
+            if zone.material(x, y) != WALL:
+                errors.append(f"{where}: window tile ({x}, {y}) is not a wall tile")
+        for x, y in zone.room.keep_free:
+            if not zone.walkable(x, y):
+                errors.append(f"{where}: keep_free tile ({x}, {y}) is not floor")
+        if not any(zone.material(x, y) == WALL for y in range(zone.height) for x in range(zone.width)):
+            errors.append(f"{where}: a room needs a wall (material {WALL!r})")
+    elif any(zone.material(x, y) in ("tatami", WALL) for y in range(zone.height) for x in range(zone.width)):
+        errors.append(f"{where}: tatami and wall are for a room (a zone with \"room\")")
     return errors
 
 
@@ -714,9 +797,14 @@ def check_quest(q: Quest, world: dict, vocab: dict | None, pack: set[str] | None
         for line in _lines_of_step(s):
             if line.who not in npcs:
                 errors.append(f"{sw}: a line of an unknown inhabitant {line.who!r}")
-        for g in s.gives:
+        for g in s.gives + [g for o in s.options or [] for g in o.gives]:
             if g.item not in items:
                 errors.append(f"{sw}: gives an unknown object {g.item!r}")
+            elif g.at is not None:
+                if zones[q.zone].room is None:
+                    errors.append(f"{sw}: gives {g.item!r} at a place, but zone {q.zone!r} is not a room")
+                elif items[g.item].place == "none":
+                    errors.append(f"{sw}: gives {g.item!r} at a place, but it is never placed")
         if s.type == "choose":
             for d, se in _every_time():
                 if not any(o.ok or (o.ok_if and o.ok_if.only_time() and _time_ok(o.ok_if, d, se)) for o in s.options):
@@ -725,6 +813,8 @@ def check_quest(q: Quest, world: dict, vocab: dict | None, pack: set[str] | None
             for o in s.options:
                 if o.ok_if:
                     errors += _check_when(o.ok_if, f"{sw} option {o.id!r}", quests, items, flags_given, vocab)
+                for g in o.gives:  # one option or another: what any of them gives may be met later
+                    have[g.item] = have.get(g.item, 0) + g.n
         elif s.type in ("pick", "listen"):
             board = {b.obj: b.n for b in s.board}
             for b in s.board:
@@ -764,6 +854,27 @@ def check_quest(q: Quest, world: dict, vocab: dict | None, pack: set[str] | None
             for answer in s.build:
                 if not [t for t in answer if not is_punct(t.t)]:
                     errors.append(f"{sw}: an empty answer")
+        elif s.type == "place":
+            if zones[q.zone].room is None:
+                errors.append(f"{sw}: a place step is played in a room, and zone {q.zone!r} is not one")
+            for o in s.objs + [s.ref]:
+                if o not in items:
+                    errors.append(f"{sw}: unknown object {o!r}")
+                elif items[o].place == "none":
+                    errors.append(f"{sw}: {o!r} is never placed in a house")
+            if s.ref in items and all(o in items for o in s.objs):
+                ref = items[s.ref]
+                need = {"ue": ref.top, "naka": ref.holds, "shita": ref.under}.get(s.rel, ref.place == "floor")
+                if not need:
+                    errors.append(f"{sw}: {s.ref!r} cannot have something {s.rel} it: a step without exit")
+                if s.rel in ("ue", "naka") and any(items[o].place != "table" for o in s.objs):
+                    errors.append(f"{sw}: only table objects go {s.rel} something")
+                if s.rel == "shita" and any(not items[o].small for o in s.objs):
+                    errors.append(f"{sw}: only small floor objects go under something")
+                if s.rel in ("mae", "ushiro", "yoko") and any(items[o].place != "floor" for o in s.objs):
+                    errors.append(f"{sw}: only floor objects stand {s.rel} something")
+                if not any(have.get(o, 0) for o in s.objs) or not have.get(s.ref, 0):
+                    errors.append(f"{sw}: nothing before brings {s.ref!r} and one of {s.objs}: a step without exit")
         elif s.type == "go":
             if s.zone not in zones:
                 errors.append(f"{sw}: unknown zone {s.zone!r}")
@@ -882,9 +993,18 @@ def load(directory: Path = MONDE_DIR, word_slugs=None, pack_slugs: set[str] | No
         for line in (i.line for i in n.idle):
             if line.who != n.id:
                 errors.append(f"monde pnj [{n.id}]: an idle line of {line.who!r}")
+    seals: dict[str, str] = {}
+    from app.services.achievements import BY_KEY as ACHIEVEMENTS  # the catalogue only, no database
+
     for obj in items.values():
         if vocab is not None and obj.word not in vocab:
             errors.append(f"monde objets.json [{obj.id}]: unknown word {obj.word!r}")
+        if obj.seal is not None:
+            if obj.seal not in ACHIEVEMENTS:
+                errors.append(f"monde objets.json [{obj.id}]: unknown seal {obj.seal!r}")
+            elif obj.seal in seals:
+                errors.append(f"monde objets.json [{obj.id}]: the seal {obj.seal!r} already gives {seals[obj.seal]!r}")
+            seals[obj.seal] = obj.id
     world = {"zones": zones, "npcs": npcs, "quests": quests, "items": items, "signs": signs}
     flags_given = {r.flag for q in quests.values() for r in q.rewards if r.flag}
     for q in quests.values():

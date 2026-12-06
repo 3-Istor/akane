@@ -95,6 +95,12 @@ cela) ; tout le monde (écran, `src/monde/`, PixiJS, chargés par morceaux) 196,
 `src/screens/Monde.jsx` ni PixiJS (`neverInFirstLoad`, le build échoue sinon), et une visite de l'Accueil ne doit
 demander aucun des 12 fichiers du groupe, même pendant le préchargement des écrans suivants (test navigateur, qui lit
 la liste dans `dist/budget-report.json` écrit par `make qos-browser`).
+Ma maison (PR 3, 6 décembre) : l'écran passe à 21,7 Ko (budget 25 Ko inchangé), le groupe `monde` à 205,7 Ko (budget
+220 Ko inchangé), le moteur à 106,1 Ko ; l'éditeur de la maison et la fiche d'un objet sont un morceau à part
+(`House`, 5 Ko environ) chargé seulement dans la maison. Le chunk principal n'a pas bougé (140,2 Ko). Les textures
+de la maison (pièce, vues de la fenêtre, meubles) sont un atlas WebP : `maison@2x` 44 Ko (1024 x 756 px) pour un
+téléphone de 4 Go ou moins, `maison@3x` 73 Ko (2048 x 992 px) sinon, bien sous la limite de 1,5 Mo de la conception
+(vérifiée par `backend/app/test_house.py`).
 
 ### Accueil dans le navigateur (`tools/qos/browser-budget.json`)
 
@@ -139,7 +145,7 @@ p95 en ms sur 20 appels, données lourdes, PostgreSQL. Requêtes SQL : le plus g
 | `GET /api/bilan/export` (255 Ko) | 56 à 74 ms | 70 à 104 ms | 82 ms | 250 ms | 13 (17) |
 | `GET /api/admin/usage` (admins) | 125 à 144 ms | 300 à 414 ms | 204 ms | 800 ms | 9 (12) |
 | `GET /api/monde`, `/api/monde/content` (séance faite) | 6 et 10 ms | 6 et 17 ms | 5 et 7 ms | 50 et 100 ms | 2 (5) |
-| `GET /api/monde`, séance faite (`#done` : quêtes, mots connus, sac) | 7,8 ms | 9,1 ms | | 50 ms | 7 (10) |
+| `GET /api/monde`, séance faite (`#done` : quêtes, mots connus, sac, maison, sceaux ; PR 3 : 10,5 ms et 12,8 ms, 8 requêtes) | 7,8 ms | 9,1 ms | | 50 ms | 8 (10) |
 | `GET /api/twins`, `/twins/today`, `/twins/{key}` | 22 à 41 ms | 24 à 60 ms | 27 à 28 ms | 150 ms | 5 à 7 |
 | `GET /api/stats`, `/profile`, `/achievements` | 20 à 40 ms | 24 à 54 ms | 21 à 23 ms | 150 ms | 8 à 16 |
 | `GET /api/stories`, `/stories/{slug}` | 10 à 30 ms | 13 à 39 ms | 9 et 26 ms | 100 ms | 3 et 10 |

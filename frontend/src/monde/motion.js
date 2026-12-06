@@ -110,3 +110,42 @@ export function groundResolution(texRes, w, h, nav = globalThis.navigator) {
   const [pixels, side] = small ? [3e6, 2048] : [6e6, 4096]
   return Math.max(1, Math.min(texRes, Math.sqrt(pixels / (w * h)), side / Math.max(w, h)))
 }
+
+// ---------------------------------------------------------------- the house (PR 3)
+
+// Which atlas of the house a device takes: @3x where the drawing is shown sharper than 2 device px a world px,
+// @2x on a phone with 4 GB or less (the texture caps of PR 2: half the GPU memory).
+export function atlasScale(texRes, nav = globalThis.navigator) {
+  const small = nav?.deviceMemory && nav.deviceMemory <= 4
+  return !small && texRes > 2 ? 3 : 2
+}
+
+// A room is shown whole: as wide as the screen allows, and above whatever sheet covers the bottom.
+export function roomZoom(screenW, screenH, inset, zoneW, zoneH) {
+  const room = Math.min((screenW - 8) / zoneW, (screenH - inset - 72) / zoneH)
+  return Math.max(0.6, Math.min(2.4, room))
+}
+
+// Inside, the light of the hour is softer than outdoors (the walls keep the evening warm, the night less blue).
+export const ROOM_LIGHT = {
+  matin: { scene: 0xfff3e2, actors: 0xfff8ee, halo: 0.15, vignette: 0.18, mist: 0, shaft: 0xffe2a8, shaftAlpha: 0.22 },
+  jour: { scene: 0xffffff, actors: 0xffffff, halo: 0, vignette: 0.14, mist: 0, shaft: 0xfff6dc, shaftAlpha: 0.16 },
+  soir: { scene: 0xf6d4bc, actors: 0xfae2d0, halo: 0.55, vignette: 0.26, mist: 0, shaft: 0xffb27a, shaftAlpha: 0.18 },
+  nuit: { scene: 0x9c9cc0, actors: 0xc4c2da, halo: 0.85, vignette: 0.36, mist: 0, shaft: 0xb8c8ff, shaftAlpha: 0.08 },
+}
+export const roomLight = (daypart) => ROOM_LIGHT[daypart] ?? ROOM_LIGHT.jour
+
+// The sky in the window, top to bottom, and whether stars and the moon are out.
+export const SKY = {
+  matin: { stops: ['#f4b98e', '#fbe3c0'], stars: false },
+  jour: { stops: ['#7fb8e0', '#d6ecf7'], stars: false },
+  soir: { stops: ['#c9634a', '#f3b67c'], stars: false },
+  nuit: { stops: ['#141c3a', '#2f3b66'], stars: true },
+}
+export const sky = (daypart) => SKY[daypart] ?? SKY.jour
+
+// A wisp of steam over a cup, t in ms: rising 14 px over 2.4 s, swaying, fading in then out.
+export function steam(t, phase = 0) {
+  const k = ((t / 2400 + phase) % 1 + 1) % 1
+  return { y: -14 * k, x: 2.2 * Math.sin(k * Math.PI * 2 + phase * 6), alpha: 0.55 * Math.sin(Math.PI * k), scale: 0.6 + 0.8 * k }
+}

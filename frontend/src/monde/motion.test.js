@@ -84,3 +84,23 @@ it('seeded random is deterministic', () => {
   const b = seeded(42)
   expect([a(), a()]).toEqual([b(), b()])
 })
+
+describe('the house', () => {
+  it('takes the @2x atlas on small phones and @3x on sharp screens', async () => {
+    const { atlasScale } = await import('./motion.js')
+    expect(atlasScale(3, { deviceMemory: 8 })).toBe(3)
+    expect(atlasScale(3, { deviceMemory: 4 })).toBe(2)
+    expect(atlasScale(2, { deviceMemory: 8 })).toBe(2)
+  })
+  it('shows the whole room above the sheet', async () => {
+    const { roomZoom } = await import('./motion.js')
+    expect(roomZoom(390, 844, 0, 320, 256)).toBeCloseTo(382 / 320)
+    expect(roomZoom(390, 844, 500, 320, 256)).toBeCloseTo((844 - 500 - 72) / 256)
+  })
+  it('lets the steam rise and fade', async () => {
+    const { steam } = await import('./motion.js')
+    expect(steam(0).alpha).toBeCloseTo(0)
+    expect(steam(1200).y).toBeCloseTo(-7)
+    expect(steam(1200).alpha).toBeCloseTo(0.55)
+  })
+})
