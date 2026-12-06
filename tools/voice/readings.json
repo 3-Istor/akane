@@ -17,6 +17,8 @@
     {"text": "駅まで十分です", "say": "駅まで10分です", "note": "dix minutes (exemple de juppun), le dictionnaire lit 十分 じゅうぶん (assez) ; 10分 évite la coupure ジュッ/プン"},
     {"text": "ここから十分ぐらい", "say": "ここから10分ぐらい", "note": "dix minutes, pas じゅうぶん"},
     {"text": "バスは十分後", "say": "バスは10分後", "note": "dans dix minutes, pas じゅうぶん ; 三十分後 n'est pas touché"},
-    {"text": "むかしはね", "say": "むかしわね", "note": "le monde (Obaachan) : la particule は lue ハ dans une ligne toute en kana", "scope": "monde"}
+    {"text": "むかしはね", "say": "むかしわね", "note": "le monde (Obaachan) : la particule は lue ハ dans une ligne toute en kana", "scope": "monde"},
+    {"text": "昔はね", "say": "むかしわね", "note": "le monde (Obaachan, épisode hiver-2) : 昔はね lu ムカシ/ハネ", "scope": "monde"},
+    {"text": "いいしごとだ", "say": "いい仕事だ", "note": "le monde (Gen-san) : coupé イイシ/ゴトダ ; en kanji, イイ/シゴトダ", "scope": "monde"}
   ]
 }
