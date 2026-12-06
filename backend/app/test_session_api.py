@@ -215,6 +215,7 @@ def test_settings_bounds(client, as_user, db):
         "sound_effects": True,
         "session_due_cap": 60,
         "writing_minutes": 15,
+        "news_unseen": 0,  # a fresh account: the history of Les nouveautés is not new to it
         # Débutants: a new account is asked "Où en es-tu ?"; nothing else changes until it answers.
         "kana_level": None, "kana_path": False, "needs_onboarding": True, "level_offer": False, "hiragana_done": True,
     }

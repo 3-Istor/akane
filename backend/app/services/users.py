@@ -67,7 +67,7 @@ def delete_user(db: Session, user_id: int) -> bool:
 def me_out(user: User, db: Session | None = None) -> MeOut:
     """GET /api/me, and the `me` of GET /api/home. With `db`, the débutants' fields that read the database (the
     offer's history and the kana read); without, they keep their defaults."""
-    from app.services import kana_path
+    from app.services import kana_path, news  # here: news reads app.services.language, which imports this module
 
     path = kana_path.on_path(user)
     return MeOut(
@@ -87,4 +87,5 @@ def me_out(user: User, db: Session | None = None) -> MeOut:
         sound_effects=user.sound_effects is not False,
         session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
         writing_minutes=user.writing_minutes if user.writing_minutes is not None else 15,
+        news_unseen=news.unseen_count(user),
     )

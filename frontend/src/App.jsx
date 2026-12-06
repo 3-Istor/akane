@@ -23,6 +23,8 @@ const Bilan = screen(() => import('./screens/Bilan.jsx'))
 // Le carnet de Kon and its petit plus: each in its own chunk.
 const Carnet = screen(() => import('./screens/Carnet.jsx'))
 const KonExtra = screen(() => import('./screens/KonExtra.jsx'))
+// Les nouveautés: its own chunk, with its texts.
+const News = screen(() => import('./screens/News.jsx'))
 const Dojo = screen(() => import('./screens/Dojo.jsx'))
 const Episode = screen(() => import('./screens/Episode.jsx'))
 const Episodes = screen(() => import('./screens/Episodes.jsx'))
@@ -105,6 +107,7 @@ export const ROUTE_SCREENS = {
   quartiers: Quartiers,
   carnet: Carnet,
   konExtra: KonExtra,
+  news: News,
   episodes: Episodes,
   episode: Episode,
   kana: KanaPath,
@@ -222,6 +225,7 @@ function Screen({ name, params }) {
   if (name === 'quartiers') return <Quartiers />
   if (name === 'carnet') return <Carnet />
   if (name === 'konExtra') return <KonExtra />
+  if (name === 'news') return <News />
   if (name === 'episodes') return <Episodes />
   if (name === 'episode') return <Episode key={params.id} id={params.id} />
   if (name === 'kana') return <KanaPath />

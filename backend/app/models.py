@@ -36,6 +36,8 @@ class User(Base):
     writing_minutes: Mapped[int] = mapped_column(Integer, default=15, server_default="15")
     # Les quartiers: {"discover": {theme, tier, until}, "revive": {theme, day}} or null (app/services/map.py).
     map_focus: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # Les nouveautés: the ids of the entries of backend/content/news.json already seen (app/services/news.py).
+    news_seen: Mapped[list | None] = mapped_column(JSON, default=None)
     # Débutants: where the learner said they stand ("zero", "hira", "kana", "kanji", "n5".."n1"); None until the
     # onboarding asks (existing accounts that finished the placement were backfilled "kana" by migration 0037).
     # level_set_at: when the learner chose it (None for the backfill). level_offer: the gentle offer to existing

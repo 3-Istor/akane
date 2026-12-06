@@ -504,6 +504,15 @@ export default function Home() {
           {t('home.retest')}
         </a>
       )}
+
+      {/* Les nouveautés: the last line of Home, so it never moves anything; gone once the screen is opened. */}
+      {me?.news_unseen > 0 && (
+        <a href="#/nouveautes" className="home__news" data-vt="news">
+          {/* A vermilion dot, not a kanji: a glyph of another font slice would cost a download on Home. */}
+          <span className="home__news-dot" aria-hidden="true" />
+          {t('home.newsTag', { n: me.news_unseen })}
+        </a>
+      )}
     </main>
   )
 }

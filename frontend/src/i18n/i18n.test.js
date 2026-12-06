@@ -12,6 +12,8 @@ import ecrire from './ecrire.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
 import labo from './labo.js'
+import mistakes from './mistakes.js'
+import news from './news.js'
 import kanjinav from './kanjinav.js'
 import origins from './origins.js'
 import placement from './placement.js'
@@ -46,6 +48,9 @@ const PARTS = [
   },
   { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
   { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
+  // Pratiquer reads only mistakes.title, which stays in the main dictionaries.
+  { texts: mistakes, by: 'screens/Mistakes.jsx', readers: /^screens\/(Mistakes|Practice)\.jsx$/ },
+  { texts: news, by: 'screens/News.jsx', readers: /^(screens\/News\.jsx|lib\/news\.js)$/ },
   { texts: debut, by: 'components/debut/texts.js', readers: /^(components\/debut\/\w+\.jsx|screens\/Placement\.jsx)$/ },
   { texts: kana, by: 'screens/KanaPath.jsx', readers: /^(screens\/KanaPath\.jsx|components\/kana\/\w+\.jsx)$/ },
   { texts: kanjinav, by: 'components/kanji/KanjiNav.jsx', readers: /^components\/kanji\/KanjiNav\.jsx$/ },

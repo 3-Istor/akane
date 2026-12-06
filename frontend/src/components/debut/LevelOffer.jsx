@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import Button from '../Button.jsx'
 import { useT } from '../../i18n/index.js'
-import { answerLevelOffer } from '../../lib/kanaApi.js'
-import { go } from '../../router.js'
+import { settleLevelOffer } from '../../lib/kanaApi.js'
 import './texts.js'
 import './Debut.css'
 
@@ -13,13 +12,7 @@ export default function LevelOffer({ onAnswered }) {
   const [busy, setBusy] = useState(false)
   const act = async (action) => {
     setBusy(true)
-    try {
-      await answerLevelOffer(action)
-    } catch {
-      // at worst it comes back on the next visit
-    }
-    onAnswered?.()
-    if (action === 'accept') go('/placement')
+    await settleLevelOffer(action, onAnswered)
   }
   return (
     <section className="card level-offer" aria-labelledby="level-offer-title">

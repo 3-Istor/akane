@@ -640,6 +640,25 @@ only on the path. `GET /api/kana/known`, `GET /api/kana/table`; texts in `i18n/k
 sound button is drawn (`tools/voice/prompt-kana.md` for the workstation). The night digest gains `kana`. Event `kana_open`.
 Labo fiche `kana_path` (in place). The fonts hold the Hepburn macrons (`BASE_RANGES` of `tools/fonts/subset_fonts.py`).
 
+Les nouveautés (`#/nouveautes` under Moi, `screens/News.jsx`, its own chunk, texts in `i18n/news.js`; no switch;
+design `docs/superpowers/specs/2026-12-06-nouveautes-design.md`): what changes in Akane, version by version.
+`backend/content/news.json` (`{entries: [{id, date, version, kind, title_fr/en, text_fr/en, link?, labo?, action?}]}`,
+newest first; `kind` nouveau, a_tester, correction or japon; `link` an app route, `labo` a switch of `FLAGS`, `action` an
+offer of `ACTIONS`), validated by `app/content/news.py` and the content sync (ISO dates and semver versions never
+increasing down the list, unique ids, no long dash) and by `lib/news.test.js` (every link against the router), read at
+runtime. Each version's block lists its entries with their kind in words, "Essayer" (the route, drawn only when this
+build has it), the Labo switch (`PATCH /api/me/settings`) and an action of the registry in `lib/news.js`, drawn only
+when the account allows it (`level_offer`, the beginners' gentle offer: a button only when `GET /api/me` says
+`level_offer: true`, answered as Home's card answers it, `settleLevelOffer` of `lib/kanaApi.js`: `POST
+/api/me/level-offer {accept}` then "Où en es-tu ?" on `#/placement`; the kept Home forgets the offer).
+`users.news_seen` (the ids seen, migration `0038` chained on `0037`): `GET /api/news`
+(`entries` localized with `new`, `unseen`), `POST /api/news/seen` (opening the screen marks every entry seen, on every
+device; the list holds the file's ids plus at most 20 it does not hold, a newer release's during a rollout, and is
+not written when unchanged); an entry dated on or before the account's first day never counts as new. `GET /api/me` (and so
+`GET /api/home`) carries `news_unseen`: Moi's entry shows it as a badge and Home a small paper tag "Quoi de neuf ·
+3 nouveautés", its very last element (nothing below it moves: CLS 0), gone once the screen is opened
+(`forgetHomeCount` updates the kept Home). Never a notification, a red dot or a countdown.
+
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
 themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story
@@ -717,8 +736,9 @@ render, the usual next screens are fetched once the page has loaded, a chunk gon
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk, except the strings of a lazy screen kept in `i18n/<name>.js` (`{fr, en}`, same keys,
 registered by `addTexts` at the top of the screen's module, checked by `i18n.test.js` with the files allowed to read them; `i18n/episodes.js`, `labo.js` for the Labo's demos,
-`placement.js`, `quartiers.js` for the map, registered by `QuartersMap.jsx`, `story.js`, `carnet.js` and `survival.js`,
-registered by `lib/carnet.js` and `lib/survival.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+`placement.js`, `quartiers.js` for the map, registered by `QuartersMap.jsx`, `story.js`, `mistakes.js` (its title,
+read by Pratiquer, stays in the main dictionaries), `carnet.js` and `survival.js`, registered by `lib/carnet.js` and
+`lib/survival.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
 Tab moves (`docs/qualite-de-service.md`, « Fluidité, troisième passe »): the render a slide waits for stays under
 100 ms at CPU x4 (`akane:nav-render` of `router.js`, checked by `make qos-browser`); what lies below the fold of a tab
 goes in `components/AfterMove.jsx`, a still `<Art>` is an image (its CSS variables written in with `vars`), nothing in a
@@ -895,7 +915,10 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 3. Branch from `main` and open a pull request to `main`. CI must pass: tests,
    migration lint, frontend build and security scans.
 4. When behaviour, an API, a configuration key or a command changes, update
-   the docs named at the top in the same PR. If they live in another
+   the docs named at the top in the same PR. A PR that changes something the
+   learner can see adds or updates an entry of `backend/content/news.json`
+   (Les nouveautés) for the next version, in French and English, with where to
+   try it; at the tag, its `version` is the one tagged. If they live in another
    repository, open a PR there too and link the two. A command or convention
    change also updates this file.
 5. To finish, show the `make check` output and the PR link, and update the

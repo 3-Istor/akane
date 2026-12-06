@@ -22,7 +22,7 @@ BACKEND = Path(__file__).resolve().parents[2] / "backend"
 sys.path.insert(0, str(BACKEND))
 sys.path.insert(0, str(BACKEND / "scripts"))
 
-from sqlalchemy import func, insert, select, text  # noqa: E402
+from sqlalchemy import func, insert, select, text, update  # noqa: E402
 
 HEAVY_REVIEWS = 10_000  # more review logs than this: already seeded
 
@@ -121,6 +121,10 @@ def main() -> int:
     with SessionLocal() as db:
         uid = db.scalar(select(User.id).where(User.sub == dev_server.DEV_CLAIMS["sub"]))
         seed_neighbours(db, datetime.now(timezone.utc))
+        # Three months of use: the account is that old too, so Home draws what such an account sees (the news tag of
+        # every entry of backend/content/news.json, never opened here), measured with the rest.
+        db.execute(update(User).where(User.id == uid).values(created_at=datetime.now(timezone.utc) - timedelta(days=91)))
+        db.commit()
         if db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == uid)) > HEAVY_REVIEWS:
             print(f"heavy dataset already there (user {uid})")
             return 0

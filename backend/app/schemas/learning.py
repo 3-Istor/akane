@@ -23,6 +23,8 @@ class MeOut(BaseModel):
     session_due_cap: int = 60
     # Écrire, le parcours: minutes of handwriting offered in the day's session (0: never).
     writing_minutes: int = 15
+    # Les nouveautés: entries of backend/content/news.json this learner has not seen yet (Home's line, Moi's entry).
+    news_unseen: int = 0
     # Débutants (docs/superpowers/specs/2026-12-06-debutants-design.md): the level the learner gave ("zero", "hira",
     # "kana", "kanji", "n5".."n1"; an account from before reads "kana"), whether le chemin des kana is theirs,
     # whether "Où en es-tu ?" waits for an answer, whether the gentle offer to tell one's real level is shown, and
