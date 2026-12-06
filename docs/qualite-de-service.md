@@ -294,7 +294,10 @@ mesure »). « Pire image » : la plus longue Long Animation Frame de la visite.
 | Hors ligne | page d'erreur de Chrome | l'Accueil de la dernière visite, « Pas de connexion » | | |
 
 Le test de la CI (`make qos-browser`, ici) : froid 280 / 612 / 863 ms, 624 Ko ; chaud 220 / 279 / 464 ms ; les cinq
-tests passent. Revers mesurés : à 150 ms et 1,6 Mb/s, à la toute première visite, le sanctuaire n'apparaît qu'avec
+tests passent. Sur la CI (pull request #50) : froid 256 / 539 / 636 ms, 623 Ko (avant : 264 / 534 / 624 ms, 467 Ko) ;
+chaud 136 / 185 / 302 ms (avant, mesuré cache mémoire chaud : 144 / 166 / 221 ms). Le runner a un réseau local et un
+cache mémoire que le changement de site vide : pas de gain net à y lire, donc aucun budget baissé ; ils restent tels
+quels (la visite chaude mesurée autrement n'a pas de point de comparaison sur la CI). Revers mesurés : à 150 ms et 1,6 Mb/s, à la toute première visite, le sanctuaire n'apparaît qu'avec
 son atlas (1,8 s après le montage, le temps de 115 Ko ; avant, le SVG de 12 Ko gzip, 0,2 s) ; une seconde visite
 dans le même processus, quelques secondes après (cache mémoire chaud, l'ancienne visite chaude du test), est 40 à
 60 ms plus lente avec le service worker (son démarrage sur la navigation) ; la visite froide pèse 624 Ko au lieu de
