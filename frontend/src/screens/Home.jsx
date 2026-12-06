@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { dismissSuggestion, seedKept, writeCount } from '../api.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
@@ -25,8 +25,39 @@ import { hasSuggestion, withoutSuggestion } from '../lib/suggestions.js'
 import { loadIndex as loadDojoIndex } from '../lib/dojo.js'
 import { prefetchTabs } from '../lib/kept.js'
 import { readHomeCache, readLater, saveDojoAudio, saveHomeCache, saveLater, takeHome } from '../lib/home.js'
+import { daypart } from '../lib/universe.js'
 import './Home.css'
 import './Vigil.css'
+
+// Le calendrier d'Akane (docs/superpowers/specs/2026-12-06-calendrier-design.md): the living session button and the
+// backdrop come in one lazy chunk once Home is drawn; the "?" sheet in its own, when asked for.
+// Neither is precached: offline (or a chunk gone after a release), Home simply goes without them.
+const none = { default: () => null }
+const decorChunk = () => import('../components/calendar/Decor.jsx')
+const Living = lazy(() => decorChunk().then((m) => ({ default: m.Living }), () => none))
+const Backdrop = lazy(() => decorChunk().then((m) => ({ default: m.Backdrop }), () => none))
+const CalendarSheet = lazy(() => import('../components/calendar/CalendarSheet.jsx').catch(() => none))
+
+// The almanac line at the foot of the shrine's picture: the day's event, else its sekki and kō; it opens the "?" sheet.
+function Almanac({ calendar, onOpen }) {
+  const t = useT()
+  const event = calendar.event
+  const jp = event ? event.jp : `${calendar.sekki.jp} · ${calendar.ko.jp}`
+  const name = event ? event.name : calendar.ko.name
+  return (
+    <button type="button" className="shrine__almanac" onClick={() => onOpen(event?.id ?? 'almanac')} aria-label={t('calendar.more', { name: `${jp}, ${name}` })}>
+      <span className="shrine__almanac-text">
+        <span lang="ja" className="shrine__almanac-jp">
+          {jp}
+        </span>
+        <span className="shrine__almanac-name">{name}</span>
+      </span>
+      <span className="shrine__almanac-q" aria-hidden="true">
+        ?
+      </span>
+    </button>
+  )
+}
 
 // What the session button says under its label: the counts of GET /api/home's `session`.
 function sessionSummary(session) {
@@ -178,6 +209,8 @@ export default function Home() {
   const [attempt, setAttempt] = useState(0)
   const [help, setHelp] = useState(false)
   const [notTonight, setNotTonight] = useState(() => readNotTonight(parisDay()))
+  const [decorReady, setDecorReady] = useState(false)
+  const [sheet, setSheet] = useState(null)
 
   useEffect(() => {
     let ignore = false
@@ -206,6 +239,18 @@ export default function Home() {
     const timer = window.setTimeout(() => {
       cancel = whenIdle(() => prefetchTabs(), 3000)
     }, 1500)
+    return () => {
+      window.clearTimeout(timer)
+      cancel()
+    }
+  }, [])
+
+  // The calendar's decor, once Home is drawn and the main thread rests: never on the way of the first paint.
+  useEffect(() => {
+    let cancel = () => {}
+    const timer = window.setTimeout(() => {
+      cancel = whenIdle(() => setDecorReady(true), 2000)
+    }, 600)
     return () => {
       window.clearTimeout(timer)
       cancel()
@@ -251,6 +296,9 @@ export default function Home() {
     setAttempt((n) => n + 1) // the session starts now: the fresh answer carries it
   }
 
+  const calendar = home?.calendar ?? null
+  const decorEvent = calendar?.decor ? calendar.event : null
+  const part = daypart()
   const retained = home?.retained?.words ?? 0
   const sessionFailed = Boolean(banner) && !session
 
@@ -260,6 +308,9 @@ export default function Home() {
       <Shrine
         world={me?.flags?.monde === true ? (session?.completed_today ? 'open' : 'locked') : 'off'}
         name={profile ? profile.nickname || profile.display_name : undefined}
+        greeting={decorEvent?.greeting}
+        props={decorEvent?.id}
+        almanac={calendar && <Almanac calendar={calendar} onOpen={setSheet} />}
         corner={
           <a href="#/profil" className="home__avatar" aria-label={t('home.profileLink')}>
             <Avatar
@@ -307,7 +358,22 @@ export default function Home() {
 
       {/* Drawn at once, at its final size, before anything is known: the blocks come below it, so it never moves. */}
       {!showInvite && (
-        <Button variant="primary" size="lg" block className="home__session" sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)} onClick={() => go('/session')}>
+        <Button
+          variant="primary"
+          size="lg"
+          block
+          className={calendar ? 'home__session home__session--living' : 'home__session'}
+          sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)}
+          onClick={() => go('/session')}
+          decor={
+            decorReady &&
+            calendar && (
+              <Suspense fallback={null}>
+                <Living calendar={calendar} part={part} done={Boolean(session?.completed_today)} day={calendar.day} />
+              </Suspense>
+            )
+          }
+        >
           {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
         </Button>
       )}
@@ -384,6 +450,18 @@ export default function Home() {
           </span>
           <Icon name="chevron-right" size={20} />
         </a>
+      )}
+
+      {decorReady && calendar && (
+        <Suspense fallback={null}>
+          <Backdrop calendar={calendar} part={part} />
+        </Suspense>
+      )}
+
+      {sheet && (
+        <Suspense fallback={null}>
+          <CalendarSheet entry={sheet} today={calendar} onClose={() => setSheet(null)} />
+        </Suspense>
       )}
 
       {placementPending && later && (

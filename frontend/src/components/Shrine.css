@@ -85,6 +85,91 @@
   inset: 0;
 }
 
+/* Le calendrier d'Akane: the festival's props stand in the picture, over the scene (tools/art/calendrier.py) */
+.shrine__props {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The almanac line, a paper tag at the foot of the picture, left of Kon; it opens the "?" sheet */
+.shrine__almanac {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(57% - 16px);
+  min-height: 44px;
+  padding: 4px 6px 4px 10px;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--outline);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.shrine__almanac:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.shrine__almanac:focus-visible {
+  outline: 3px solid var(--vermilion-light);
+  outline-offset: 2px;
+}
+
+.shrine__almanac-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shrine__almanac-jp {
+  /* The device's mincho, not Akane's: these kanji change every five days and most sit in font slices Home never
+     loads (50 to 100 KB each, docs/qualite-de-service.md). The "?" sheet draws them in Akane's fonts. */
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif CJK JP', 'Noto Serif JP', serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.shrine__almanac-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.shrine__almanac-q {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* Kon's festival greeting: a vermilion rim on his tag */
+.shrine__greeting--fete {
+  border-color: var(--vermilion);
+}
+
 .shrine__greeting {
   position: absolute;
   top: 10px;

@@ -1,0 +1,184 @@
+/* Le calendrier d'Akane: the living session button's decor (components/calendar/Living.jsx). Everything is placed
+   inside the button's own box, under its label, and never sizes it. Only transform and opacity move. */
+.lv {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-button) - var(--border-width));
+  pointer-events: none;
+}
+
+.lv__part,
+.lv-p {
+  position: absolute;
+  display: block;
+  line-height: 0;
+}
+
+.lv__part svg,
+.lv-p svg {
+  display: block;
+}
+
+.lv-p {
+  will-change: transform, opacity;
+}
+
+/* 19 · the branch of the season, from the top right corner; done, one of its flowers lies below it */
+.lv-branch {
+  top: -12px;
+  right: -8px;
+  transform: scale(0.85);
+  transform-origin: 100% 0;
+}
+
+.lv-fallen {
+  right: 22px;
+  bottom: 6px;
+  transform: rotate(24deg);
+}
+
+/* 5 · the sun over paper hills by the hour; done, it has set and the moon is up */
+.lv-sun {
+  right: 10px;
+}
+
+.lv-moon {
+  right: 16px;
+  top: 36px;
+  opacity: 0;
+}
+
+.lv-hills {
+  right: 0;
+  bottom: 0;
+}
+
+.lv--sun.lv--done .lv-sun {
+  transform: translateY(48px);
+}
+
+.lv--sun.lv--done .lv-moon {
+  opacity: 1;
+}
+
+/* 20 · the marumado, a round window on the sky of the hour; done, the moon rises in it */
+.lv-window {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 86px;
+  height: 86px;
+  transform: translateY(-50%) scale(0.72);
+}
+
+.lv-window__sky {
+  position: absolute;
+  inset: 5px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.lv-window__bg {
+  inset: 0;
+}
+
+.lv-window__moon {
+  left: 34px;
+  top: 10px;
+  transform: translateY(46px);
+}
+
+.lv-window__moon--full {
+  left: 22px;
+  top: 8px;
+  transform: translateY(18px);
+}
+
+.lv--done .lv-window__moon {
+  transform: none;
+}
+
+.lv-window__susuki {
+  left: 2px;
+  bottom: 0;
+}
+
+.lv-window__frame {
+  inset: 0;
+}
+
+/* 4 · tōrō nagashi, a lantern on the water; done, it has drifted away, smaller */
+.lv-water {
+  left: 0;
+  bottom: 0;
+}
+
+.lv-toro {
+  right: 8px;
+  bottom: 4px;
+}
+
+.lv--lantern.lv--done .lv-toro {
+  transform: translate(4px, -20px) scale(0.6);
+}
+
+/* 9 · the suzu on its rope; done, it rests in a halo of gold */
+.lv-suzu {
+  right: -6px;
+  top: 0;
+  transform-origin: 50% 0;
+}
+
+.lv-suzu-halo {
+  right: -6px;
+  top: 38px;
+  opacity: 0;
+}
+
+.lv--done .lv-suzu-halo {
+  opacity: 1;
+}
+
+/* 10 · the taiko; done, its two sticks rest crossed on it */
+.lv-taiko {
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translateY(-50%) scale(0.72);
+}
+
+.lv-taiko .lv__part {
+  inset: 0;
+}
+
+/* 15 · Kon's kitsune mask; done, its eyes close in a smile */
+.lv-mask {
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 72px;
+  height: 80px;
+  margin-top: -40px;
+  scale: 0.76;
+  transform-origin: 50% 20%;
+}
+
+.lv-mask .lv__part {
+  inset: 0;
+}
+
+.lv-mask__smile {
+  opacity: 0;
+}
+
+.lv--done .lv-mask__smile {
+  opacity: 1;
+}
+
+.lv--done .lv-mask__open {
+  opacity: 0;
+}

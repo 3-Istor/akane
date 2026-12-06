@@ -1,5 +1,7 @@
-// variant: 'primary' (vermilion) | 'paper' | 'indigo'; size: 'sm' | 'md' | 'lg'
+// variant: 'primary' (vermilion) | 'paper' | 'indigo'; size: 'sm' | 'md' | 'lg'. `decor`: drawn first, under the
+// label (Home's living session button, components/calendar/Living.jsx).
 export default function Button({
+  decor,
   variant = 'primary',
   size = 'md',
   block = false,
@@ -14,6 +16,7 @@ export default function Button({
     .join(' ')
   return (
     <button type={type} className={classes} {...rest}>
+      {decor}
       <span>{children}</span>
       {sub != null && <span className="btn__sub">{sub}</span>}
     </button>

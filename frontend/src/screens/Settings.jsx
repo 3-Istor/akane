@@ -290,6 +290,16 @@ export default function Settings() {
         <MusicPanel />
       </Section>
 
+      <Section id="decor" title={t('settings.decor')}>
+        <Switch
+          id="settings-fete-decor"
+          on={me?.flags?.fete_decor !== false}
+          label={t('calendar.decor')}
+          note={t('calendar.decorNote')}
+          onChange={(on) => me && save('decor', { flags: { fete_decor: on } })}
+        />
+      </Section>
+
       <Section id="reading" title={t('settings.reading')}>
         <Switch
           id="settings-furigana"

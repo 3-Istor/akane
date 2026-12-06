@@ -96,7 +96,7 @@ in turn (words: `POST /api/pitfalls/review-now` with `meaning: true`, 20 slugs a
 place; the twins; a dictation of the missed kanji), what was launched kept for the Paris day in `sessionStorage`
 (`akane.mistakes.done`). Réglages (`#/moi/reglages`, `screens/Settings.jsx`) holds every setting: language (saved with the
 profile), the session cap and new words and readings per day, sounds and music, furigana in stories
-(`akane.furigana.v2`, `readFurigana` in `lib/reader.js`), auto listen, the voice's speed, "Je trace au"; the Labo's
+(`akane.furigana.v2`, `readFurigana` in `lib/reader.js`), auto listen, the voice's speed, "Je trace au", "Décor des fêtes"; the Labo's
 switches stay on their cards in Expériences. Old addresses keep working: `REDIRECTS` in `router.js` (`#/progress` to
 `#/moi`, `#/labo` to `#/moi/experiences`) replaces the hash in place. Every new screen gets a tab in `tabs.js` or is an
 activity on purpose (`TabBar.test.jsx` fails otherwise).
@@ -203,7 +203,7 @@ the next morning a one-minute wake-up before the cards and those words first in 
 words or in the placement, added by the learner three a day from tomorrow with `POST /api/survival/words`; a private
 expedition log, table `expedition_logs`, `GET/POST /api/survival/log`, `DELETE /api/survival/log/{id}`, never shown to
 anyone else; how to switch the game to 日本語). `scripts/dev_server.py --now <ISO time>` fixes the API clock (to see
-the evening vigil or the morning wake-up).
+the evening vigil, the morning wake-up or a festival of le calendrier d'Akane; the time in UTC, with `Z`).
 
 Les kanji (`#/kanji` from Pratiquer, `#/kanji/<char>`, and a sheet from a turned card or a story gloss, "Voir le kanji";
 switch `kanji`, on by default; design `docs/superpowers/specs/2026-12-02-kanji-design.md`) show each of the 546 kanji of
@@ -642,6 +642,37 @@ still under reduced motion; Kon and the residents are drawn still there (`ArtImg
 loops repaints at every frame and cannot be paused, about half the main thread of a mid Android over the map), and its
 loops run as Web Animations (`liftLoops`).
 
+Le calendrier d'Akane (design `docs/superpowers/specs/2026-12-06-calendrier-design.md`, Labo fiche `calendrier`, live,
+no study claimed): the Japanese year on Home. `backend/content/calendrier.json` holds the 24 sekki (season, the
+session button's branch), the 72 kō (names and readings of the NAOJ's 暦Wiki, meanings fr/en), the first day of each
+kō from 冬至 2025 to 冬至 2027 (proposed offline by `tools/calendar/propose_dates.py`, PyEphem, every 5 degrees of the
+Sun in JST), the NAOJ's 暦要項 times of the sekki (`naoj`, each sekki must start on its day), the almanac sheet and 14
+events (shōgatsu from 28 December with Kon's greeting on 1 January, hatsu-uma the first Day of the Horse of February,
+setsubun, hinamatsuri, hanami, kodomo no hi, tsuyu, tanabata, obon, tsukimi, momiji, shichi-go-san, tōji, ōmisoka:
+priority, backdrop, button, greeting, culture texts fr/en with 2 or 3 facts, words with an optional Akane `slug`,
+sources, real dates per year), read at runtime and checked by `app/content/calendrier.py` in the content sync. One
+event a Paris day (a festival beats a season, ōmisoka beats the New Year's decor). `GET /api/home` (v 2) and
+`GET /api/calendar` give the day's sekki, kō, event (`greeting` on its own day only) and `decor`; `GET
+/api/calendar/{key}` an event's "?" sheet or `almanac` (404 unknown). Réglages › Décor › "Décor des fêtes" is the flag
+`fete_decor` of `users.flags` (on by default, not shown in the Labo): off, no props, greeting, festival backdrop or
+button; the line and the sheet stay. On Home: an almanac tag at the bottom left of the shrine's picture (the event,
+else sekki · kō and its meaning, drawn in the device's mincho: its kanji would fetch font slices Home never loads)
+opens `components/calendar/CalendarSheet.jsx` (its chunk, texts `i18n/calendrier.js`; words with `ListenWord`;
+sources linked); Kon's festival greeting in his tag (`withName` of `Shrine.jsx`); the festival's props over the
+picture (`frontend/public/calendrier/kon/<event>.svg`, in the frame of Shrine's CROP, loaded only during it, never
+precached); the backdrop (`components/calendar/Backdrop.jsx`, fixed in `body`: A nuit de lanternes for the evening,
+the night and the lantern festivals, B asanoha and gold clouds for the celebrations, C paper hills of the sekki's
+season by day, hanami and momiji variants; tiles in `frontend/public/calendrier/fond/`); and the living session button
+(`components/calendar/Living.jsx` in `Button`'s `decor` slot: the sekki's branch by day, sun and moon at evening, the
+marumado at night, the floating lantern for tanabata and obon, the suzu for the New Year, shichi-go-san and ōmisoka,
+the taiko for setsubun and Children's Day, Kon's mask for hatsu-uma; rules in `lib/calendar.js`; its start and done
+states, a petal, leaf or snowflake now and then (8 a visit at most, in view only), a press answered at
+`pointerdown` with `sfx` (`suzu` and `taiko` are new), the move to done once a Paris day (`akane.calendar.done`),
+nothing under reduced motion). The session button's sub line is narrower than the button (112 px), always, so the
+decor never moves it. Decor and sheet are lazy chunks (`Decor`, `CalendarSheet`, each drawing its own small chunk),
+mounted once Home rests, never precached (`vite.sw.js`); Home goes without them offline. All drawings are generated by
+`tools/art/calendrier.py` (regenerate, never edit). The browser test's "complete" ignores `[data-decor]` changes.
+
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
@@ -657,7 +688,8 @@ the quarters map's backdrop are pre-rendered by `tools/art/flatten.py` like the 
 Fluidité (design and measures `docs/superpowers/specs/2026-12-05-fluidite-design.md`): Home asks one endpoint,
 `GET /api/home?placement_later=&dojo_audio=` (`app/services/home.py`: me, the corner avatar, retained words, the week,
 the session's counts and story from the same start as the Session screen, the night plan, the scene, the vigil and
-"Et maintenant ?" once the session is done, each as its own endpoint says; `v` versions the shape), sent by a small
+"Et maintenant ?" once the session is done, each as its own endpoint says, and the day's `calendar`; `v` versions the
+shape, 2 since the calendar), sent by a small
 inline script of `index.html` before the app's code (`window.__akaneHome`, same query as `homeQuery` in
 `lib/home.js`, which takes it over). The last answer is kept on the device (`akane.home.<user id>`, Paris day,
 version) and draws Home at once, then the fresh one updates it in place; an answer of another day draws only the
@@ -667,7 +699,7 @@ drawn at once there any more: the html cannot know who is signed in before the a
 An expired SSO (redirect, 401, HTML) reloads the page once. The fonts are served with the app: Shippori Mincho and
 Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships plus the 2,136 jōyō kanji
 (`tools/fonts/joyo.txt`, from KANJIDIC2) by `tools/fonts/subset_fonts.py` (output committed: `frontend/src/fonts/*.woff2`
-in slices latin, kana, kanji1-5 for the app's kanji with their `unicode-range`, kanji6-9 for the other jōyō kanji, each
+in slices latin, kana, kanji1-6 for the app's kanji with their `unicode-range`, kanji7-10 for the other jōyō kanji, each
 declaring one span inside the CJK block (𠮟 apart) and listed first so the app's slices are always tried before them; `theme/fonts.css`, licences
 `OFL-*.txt` also served at `/fonts/`), `font-display: swap`, Shippori Mincho 700 latin preloaded. Any jōyō kanji can be
 written: never write around one in kana. Zen Kaku Gothic New lacks the four 2010 forms 剝塡頰𠮟 (`FACE_GAPS`), and holds
@@ -734,7 +766,11 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   props in `frontend/public/monde/` and `backend/content/monde/art.json`, with `props.py`, `facades.py`, `pnj.py`,
   `objets.py` and `maison.py` beside it; it also rasterizes the house into WebP atlases with `atlas.py`, Chrome by
   Playwright and Pillow, deterministic; `--no-raster` skips them; `flatten.py` after `scenes.py` for Home's flat
-  shrine scenes in `frontend/src/art/flat/`).
+  shrine scenes in `frontend/src/art/flat/`; `calendrier.py` for le calendrier d'Akane's backdrops and Kon's festival
+  props in `frontend/public/calendrier/` and the living session button's parts in `frontend/src/art/calendrier/`).
+- Le calendrier d'Akane's dates: `tools/calendar/propose_dates.py` (PyEphem in a scratch virtualenv, see its
+  docstring) proposes the kō of a year; check the sekki against the NAOJ's 暦要項 before they go into
+  `backend/content/calendrier.json`.
 
 ## How the platform runs this app
 

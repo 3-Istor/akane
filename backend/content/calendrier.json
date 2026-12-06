@@ -1,0 +1,2632 @@
+{
+ "_doc": "Le calendrier d'Akane (docs/superpowers/specs/2026-12-06-calendrier-design.md): the 24 sekki, the 72 kō and the festivals, with real dates per year, read at runtime and checked by app/content/calendrier.py in the content sync. Kō dates: tools/calendar/propose_dates.py (every 5 degrees of the Sun, JST), checked against `naoj` (the NAOJ's 暦要項, the sekki of each year) and a published almanac; festival dates: the sources of each event. Never computed at runtime.",
+ "sekki": [
+  {
+   "id": "risshun",
+   "jp": "立春",
+   "reading": "りっしゅん",
+   "fr": "Début du printemps",
+   "en": "Beginning of spring",
+   "season": "printemps",
+   "branch": "ume"
+  },
+  {
+   "id": "usui",
+   "jp": "雨水",
+   "reading": "うすい",
+   "fr": "Eau de pluie",
+   "en": "Rainwater",
+   "season": "printemps",
+   "branch": "ume"
+  },
+  {
+   "id": "keichitsu",
+   "jp": "啓蟄",
+   "reading": "けいちつ",
+   "fr": "Réveil des insectes",
+   "en": "Insects awaken",
+   "season": "printemps",
+   "branch": "ume"
+  },
+  {
+   "id": "shunbun",
+   "jp": "春分",
+   "reading": "しゅんぶん",
+   "fr": "Équinoxe de printemps",
+   "en": "Spring equinox",
+   "season": "printemps",
+   "branch": "sakura"
+  },
+  {
+   "id": "seimei",
+   "jp": "清明",
+   "reading": "せいめい",
+   "fr": "Pure clarté",
+   "en": "Pure and clear",
+   "season": "printemps",
+   "branch": "sakura"
+  },
+  {
+   "id": "kokuu",
+   "jp": "穀雨",
+   "reading": "こくう",
+   "fr": "Pluie des céréales",
+   "en": "Grain rain",
+   "season": "printemps",
+   "branch": "fuji"
+  },
+  {
+   "id": "rikka",
+   "jp": "立夏",
+   "reading": "りっか",
+   "fr": "Début de l'été",
+   "en": "Beginning of summer",
+   "season": "ete",
+   "branch": "fuji"
+  },
+  {
+   "id": "shoman",
+   "jp": "小満",
+   "reading": "しょうまん",
+   "fr": "Petite abondance",
+   "en": "Lesser ripening",
+   "season": "ete",
+   "branch": "ajisai"
+  },
+  {
+   "id": "boshu",
+   "jp": "芒種",
+   "reading": "ぼうしゅ",
+   "fr": "Grain en épi",
+   "en": "Grain in ear",
+   "season": "ete",
+   "branch": "ajisai"
+  },
+  {
+   "id": "geshi",
+   "jp": "夏至",
+   "reading": "げし",
+   "fr": "Solstice d'été",
+   "en": "Summer solstice",
+   "season": "ete",
+   "branch": "ajisai"
+  },
+  {
+   "id": "shousho",
+   "jp": "小暑",
+   "reading": "しょうしょ",
+   "fr": "Petite chaleur",
+   "en": "Lesser heat",
+   "season": "ete",
+   "branch": "asagao"
+  },
+  {
+   "id": "taisho",
+   "jp": "大暑",
+   "reading": "たいしょ",
+   "fr": "Grande chaleur",
+   "en": "Greater heat",
+   "season": "ete",
+   "branch": "asagao"
+  },
+  {
+   "id": "risshu",
+   "jp": "立秋",
+   "reading": "りっしゅう",
+   "fr": "Début de l'automne",
+   "en": "Beginning of autumn",
+   "season": "automne",
+   "branch": "asagao"
+  },
+  {
+   "id": "shosho",
+   "jp": "処暑",
+   "reading": "しょしょ",
+   "fr": "Fin des chaleurs",
+   "en": "Heat retreats",
+   "season": "automne",
+   "branch": "susuki"
+  },
+  {
+   "id": "hakuro",
+   "jp": "白露",
+   "reading": "はくろ",
+   "fr": "Rosée blanche",
+   "en": "White dew",
+   "season": "automne",
+   "branch": "susuki"
+  },
+  {
+   "id": "shubun",
+   "jp": "秋分",
+   "reading": "しゅうぶん",
+   "fr": "Équinoxe d'automne",
+   "en": "Autumn equinox",
+   "season": "automne",
+   "branch": "susuki"
+  },
+  {
+   "id": "kanro",
+   "jp": "寒露",
+   "reading": "かんろ",
+   "fr": "Rosée froide",
+   "en": "Cold dew",
+   "season": "automne",
+   "branch": "susuki"
+  },
+  {
+   "id": "soko",
+   "jp": "霜降",
+   "reading": "そうこう",
+   "fr": "Descente du givre",
+   "en": "Frost descends",
+   "season": "automne",
+   "branch": "momiji"
+  },
+  {
+   "id": "ritto",
+   "jp": "立冬",
+   "reading": "りっとう",
+   "fr": "Début de l'hiver",
+   "en": "Beginning of winter",
+   "season": "hiver",
+   "branch": "momiji"
+  },
+  {
+   "id": "shosetsu",
+   "jp": "小雪",
+   "reading": "しょうせつ",
+   "fr": "Petite neige",
+   "en": "Lesser snow",
+   "season": "hiver",
+   "branch": "tsubaki"
+  },
+  {
+   "id": "taisetsu",
+   "jp": "大雪",
+   "reading": "たいせつ",
+   "fr": "Grande neige",
+   "en": "Greater snow",
+   "season": "hiver",
+   "branch": "tsubaki"
+  },
+  {
+   "id": "toji",
+   "jp": "冬至",
+   "reading": "とうじ",
+   "fr": "Solstice d'hiver",
+   "en": "Winter solstice",
+   "season": "hiver",
+   "branch": "tsubaki"
+  },
+  {
+   "id": "shokan",
+   "jp": "小寒",
+   "reading": "しょうかん",
+   "fr": "Petit froid",
+   "en": "Lesser cold",
+   "season": "hiver",
+   "branch": "tsubaki"
+  },
+  {
+   "id": "daikan",
+   "jp": "大寒",
+   "reading": "だいかん",
+   "fr": "Grand froid",
+   "en": "Greater cold",
+   "season": "hiver",
+   "branch": "ume"
+  }
+ ],
+ "ko": [
+  {
+   "n": 1,
+   "jp": "東風解凍",
+   "reading": "はるかぜこおりをとく",
+   "fr": "Le vent d'est fait fondre la glace",
+   "en": "East wind melts the ice"
+  },
+  {
+   "n": 2,
+   "jp": "黄鶯睍睆",
+   "reading": "うぐいすなく",
+   "fr": "Les rossignols du Japon chantent",
+   "en": "Bush warblers start singing in the mountains"
+  },
+  {
+   "n": 3,
+   "jp": "魚上氷",
+   "reading": "うおこおりをいずる",
+   "fr": "Les poissons sortent de sous la glace",
+   "en": "Fish emerge from the ice"
+  },
+  {
+   "n": 4,
+   "jp": "土脉潤起",
+   "reading": "つちのしょううるおいおこる",
+   "fr": "La pluie humidifie la terre",
+   "en": "Rain moistens the soil"
+  },
+  {
+   "n": 5,
+   "jp": "霞始靆",
+   "reading": "かすみはじめてたなびく",
+   "fr": "La brume commence à s'étirer",
+   "en": "Mist starts to linger"
+  },
+  {
+   "n": 6,
+   "jp": "草木萌動",
+   "reading": "そうもくめばえいずる",
+   "fr": "L'herbe pousse, les arbres bourgeonnent",
+   "en": "Grass sprouts, trees bud"
+  },
+  {
+   "n": 7,
+   "jp": "蟄虫啓戸",
+   "reading": "すごもりむしとをひらく",
+   "fr": "Les insectes sortent de leur hibernation",
+   "en": "Hibernating insects surface"
+  },
+  {
+   "n": 8,
+   "jp": "桃始笑",
+   "reading": "ももはじめてさく",
+   "fr": "Les pêchers commencent à fleurir",
+   "en": "First peach blossoms"
+  },
+  {
+   "n": 9,
+   "jp": "菜虫化蝶",
+   "reading": "なむしちょうとなる",
+   "fr": "Les chenilles deviennent papillons",
+   "en": "Caterpillars become butterflies"
+  },
+  {
+   "n": 10,
+   "jp": "雀始巣",
+   "reading": "すずめはじめてすくう",
+   "fr": "Les moineaux font leur nid",
+   "en": "Sparrows start to nest"
+  },
+  {
+   "n": 11,
+   "jp": "桜始開",
+   "reading": "さくらはじめてひらく",
+   "fr": "Les cerisiers commencent à fleurir",
+   "en": "First cherry blossoms"
+  },
+  {
+   "n": 12,
+   "jp": "雷乃発声",
+   "reading": "かみなりすなわちこえをはっす",
+   "fr": "Le tonnerre se fait entendre au loin",
+   "en": "Distant thunder"
+  },
+  {
+   "n": 13,
+   "jp": "玄鳥至",
+   "reading": "つばめきたる",
+   "fr": "Les hirondelles reviennent",
+   "en": "Swallows return"
+  },
+  {
+   "n": 14,
+   "jp": "鴻雁北",
+   "reading": "こうがんかえる",
+   "fr": "Les oies sauvages partent vers le nord",
+   "en": "Wild geese fly north"
+  },
+  {
+   "n": 15,
+   "jp": "虹始見",
+   "reading": "にじはじめてあらわる",
+   "fr": "Les premiers arcs-en-ciel",
+   "en": "First rainbows"
+  },
+  {
+   "n": 16,
+   "jp": "葭始生",
+   "reading": "あしはじめてしょうず",
+   "fr": "Les roseaux commencent à pousser",
+   "en": "First reeds sprout"
+  },
+  {
+   "n": 17,
+   "jp": "霜止出苗",
+   "reading": "しもやんでなえいずる",
+   "fr": "Fin du givre, les plants de riz poussent",
+   "en": "Last frost, rice seedlings grow"
+  },
+  {
+   "n": 18,
+   "jp": "牡丹華",
+   "reading": "ぼたんはなさく",
+   "fr": "Les pivoines fleurissent",
+   "en": "Peonies bloom"
+  },
+  {
+   "n": 19,
+   "jp": "蛙始鳴",
+   "reading": "かわずはじめてなく",
+   "fr": "Les grenouilles commencent à chanter",
+   "en": "Frogs start singing"
+  },
+  {
+   "n": 20,
+   "jp": "蚯蚓出",
+   "reading": "みみずいずる",
+   "fr": "Les vers de terre sortent",
+   "en": "Worms surface"
+  },
+  {
+   "n": 21,
+   "jp": "竹笋生",
+   "reading": "たけのこしょうず",
+   "fr": "Les pousses de bambou sortent de terre",
+   "en": "Bamboo shoots sprout"
+  },
+  {
+   "n": 22,
+   "jp": "蚕起食桑",
+   "reading": "かいこおきてくわをはむ",
+   "fr": "Les vers à soie dévorent le mûrier",
+   "en": "Silkworms start feasting on mulberry leaves"
+  },
+  {
+   "n": 23,
+   "jp": "紅花栄",
+   "reading": "べにばなさかう",
+   "fr": "Les carthames fleurissent",
+   "en": "Safflowers bloom"
+  },
+  {
+   "n": 24,
+   "jp": "麦秋至",
+   "reading": "むぎのときいたる",
+   "fr": "Le blé mûrit",
+   "en": "Wheat ripens and is harvested"
+  },
+  {
+   "n": 25,
+   "jp": "蟷螂生",
+   "reading": "かまきりしょうず",
+   "fr": "Les mantes religieuses éclosent",
+   "en": "Praying mantises hatch"
+  },
+  {
+   "n": 26,
+   "jp": "腐草為蛍",
+   "reading": "くされたるくさほたるとなる",
+   "fr": "Les herbes fanées deviennent lucioles",
+   "en": "Rotten grass becomes fireflies"
+  },
+  {
+   "n": 27,
+   "jp": "梅子黄",
+   "reading": "うめのみきばむ",
+   "fr": "Les prunes jaunissent",
+   "en": "Plums turn yellow"
+  },
+  {
+   "n": 28,
+   "jp": "乃東枯",
+   "reading": "なつかれくさかるる",
+   "fr": "La brunelle se fane",
+   "en": "Self-heal withers"
+  },
+  {
+   "n": 29,
+   "jp": "菖蒲華",
+   "reading": "あやめはなさく",
+   "fr": "Les iris fleurissent",
+   "en": "Irises bloom"
+  },
+  {
+   "n": 30,
+   "jp": "半夏生",
+   "reading": "はんげしょうず",
+   "fr": "La pinellia pousse",
+   "en": "Crow-dipper sprouts"
+  },
+  {
+   "n": 31,
+   "jp": "温風至",
+   "reading": "あつかぜいたる",
+   "fr": "Les vents chauds arrivent",
+   "en": "Warm winds blow"
+  },
+  {
+   "n": 32,
+   "jp": "蓮始開",
+   "reading": "はすはじめてひらく",
+   "fr": "Les lotus commencent à fleurir",
+   "en": "First lotus blossoms"
+  },
+  {
+   "n": 33,
+   "jp": "鷹乃学習",
+   "reading": "たかすなわちわざをならう",
+   "fr": "Les jeunes faucons apprennent à voler",
+   "en": "Hawks learn to fly"
+  },
+  {
+   "n": 34,
+   "jp": "桐始結花",
+   "reading": "きりはじめてはなをむすぶ",
+   "fr": "Le paulownia forme ses fruits",
+   "en": "Paulownia trees produce seeds"
+  },
+  {
+   "n": 35,
+   "jp": "土潤溽暑",
+   "reading": "つちうるおうてむしあつし",
+   "fr": "La terre est humide, l'air est lourd",
+   "en": "Earth is damp, air is humid"
+  },
+  {
+   "n": 36,
+   "jp": "大雨時行",
+   "reading": "たいうときどきにふる",
+   "fr": "De grosses pluies tombent parfois",
+   "en": "Great rains sometimes fall"
+  },
+  {
+   "n": 37,
+   "jp": "涼風至",
+   "reading": "すずかぜいたる",
+   "fr": "Les vents frais arrivent",
+   "en": "Cool winds blow"
+  },
+  {
+   "n": 38,
+   "jp": "寒蝉鳴",
+   "reading": "ひぐらしなく",
+   "fr": "Les cigales du soir chantent",
+   "en": "Evening cicadas sing"
+  },
+  {
+   "n": 39,
+   "jp": "蒙霧升降",
+   "reading": "ふかききりまとう",
+   "fr": "Un brouillard épais descend",
+   "en": "Thick fog descends"
+  },
+  {
+   "n": 40,
+   "jp": "綿柎開",
+   "reading": "わたのはなしべひらく",
+   "fr": "Les capsules de coton s'ouvrent",
+   "en": "Cotton flowers bloom"
+  },
+  {
+   "n": 41,
+   "jp": "天地始粛",
+   "reading": "てんちはじめてさむし",
+   "fr": "La chaleur commence à retomber",
+   "en": "Heat starts to die down"
+  },
+  {
+   "n": 42,
+   "jp": "禾乃登",
+   "reading": "こくものすなわちみのる",
+   "fr": "Le riz mûrit",
+   "en": "Rice ripens"
+  },
+  {
+   "n": 43,
+   "jp": "草露白",
+   "reading": "くさのつゆしろし",
+   "fr": "La rosée blanchit l'herbe",
+   "en": "Dew glistens white on grass"
+  },
+  {
+   "n": 44,
+   "jp": "鶺鴒鳴",
+   "reading": "せきれいなく",
+   "fr": "Les bergeronnettes chantent",
+   "en": "Wagtails sing"
+  },
+  {
+   "n": 45,
+   "jp": "玄鳥去",
+   "reading": "つばめさる",
+   "fr": "Les hirondelles s'en vont",
+   "en": "Swallows leave"
+  },
+  {
+   "n": 46,
+   "jp": "雷乃収声",
+   "reading": "かみなりすなわちこえをおさむ",
+   "fr": "Le tonnerre se tait",
+   "en": "Thunder ceases"
+  },
+  {
+   "n": 47,
+   "jp": "蟄虫坏戸",
+   "reading": "むしかくれてとをふさぐ",
+   "fr": "Les insectes se terrent",
+   "en": "Insects hole up underground"
+  },
+  {
+   "n": 48,
+   "jp": "水始涸",
+   "reading": "みずはじめてかるる",
+   "fr": "On assèche les rizières",
+   "en": "Farmers drain fields"
+  },
+  {
+   "n": 49,
+   "jp": "鴻雁来",
+   "reading": "こうがんきたる",
+   "fr": "Les oies sauvages reviennent",
+   "en": "Wild geese return"
+  },
+  {
+   "n": 50,
+   "jp": "菊花開",
+   "reading": "きくのはなひらく",
+   "fr": "Les chrysanthèmes fleurissent",
+   "en": "Chrysanthemums bloom"
+  },
+  {
+   "n": 51,
+   "jp": "蟋蟀在戸",
+   "reading": "きりぎりすとにあり",
+   "fr": "Les grillons chantent près de la porte",
+   "en": "Crickets chirp around the door"
+  },
+  {
+   "n": 52,
+   "jp": "霜始降",
+   "reading": "しもはじめてふる",
+   "fr": "Les premières gelées blanches",
+   "en": "First frost"
+  },
+  {
+   "n": 53,
+   "jp": "霎時施",
+   "reading": "こさめときどきふる",
+   "fr": "De petites pluies tombent parfois",
+   "en": "Light rains sometimes fall"
+  },
+  {
+   "n": 54,
+   "jp": "楓蔦黄",
+   "reading": "もみじつたきばむ",
+   "fr": "Les érables et le lierre se colorent",
+   "en": "Maple leaves and ivy turn yellow"
+  },
+  {
+   "n": 55,
+   "jp": "山茶始開",
+   "reading": "つばきはじめてひらく",
+   "fr": "Les camélias commencent à fleurir",
+   "en": "Camellias bloom"
+  },
+  {
+   "n": 56,
+   "jp": "地始凍",
+   "reading": "ちはじめてこおる",
+   "fr": "La terre commence à geler",
+   "en": "Land starts to freeze"
+  },
+  {
+   "n": 57,
+   "jp": "金盞香",
+   "reading": "きんせんかさく",
+   "fr": "Les narcisses fleurissent",
+   "en": "Daffodils bloom"
+  },
+  {
+   "n": 58,
+   "jp": "虹蔵不見",
+   "reading": "にじかくれてみえず",
+   "fr": "Les arcs-en-ciel se cachent",
+   "en": "Rainbows hide"
+  },
+  {
+   "n": 59,
+   "jp": "朔風払葉",
+   "reading": "きたかぜこのはをはらう",
+   "fr": "Le vent du nord emporte les feuilles",
+   "en": "North wind blows the leaves from the trees"
+  },
+  {
+   "n": 60,
+   "jp": "橘始黄",
+   "reading": "たちばなはじめてきばむ",
+   "fr": "Les mandariniers commencent à jaunir",
+   "en": "Tachibana citrus trees start to turn yellow"
+  },
+  {
+   "n": 61,
+   "jp": "閉塞成冬",
+   "reading": "そらさむくふゆとなる",
+   "fr": "Le froid s'installe, l'hiver commence",
+   "en": "Cold sets in, winter begins"
+  },
+  {
+   "n": 62,
+   "jp": "熊蟄穴",
+   "reading": "くまあなにこもる",
+   "fr": "Les ours se retirent dans leur tanière",
+   "en": "Bears start hibernating in their dens"
+  },
+  {
+   "n": 63,
+   "jp": "鱖魚群",
+   "reading": "さけのうおむらがる",
+   "fr": "Les saumons remontent en bancs",
+   "en": "Salmon gather and swim upstream"
+  },
+  {
+   "n": 64,
+   "jp": "乃東生",
+   "reading": "なつかれくさしょうず",
+   "fr": "La brunelle germe",
+   "en": "Self-heal sprouts"
+  },
+  {
+   "n": 65,
+   "jp": "麋角解",
+   "reading": "さわしかのつのおつる",
+   "fr": "Les cerfs perdent leurs bois",
+   "en": "Deer shed antlers"
+  },
+  {
+   "n": 66,
+   "jp": "雪下出麦",
+   "reading": "ゆきくだりてむぎのびる",
+   "fr": "Le blé pousse sous la neige",
+   "en": "Wheat sprouts under snow"
+  },
+  {
+   "n": 67,
+   "jp": "芹乃栄",
+   "reading": "せりすなわちさかう",
+   "fr": "Le persil japonais pousse en abondance",
+   "en": "Parsley flourishes"
+  },
+  {
+   "n": 68,
+   "jp": "水泉動",
+   "reading": "しみずあたたかをふくむ",
+   "fr": "Les sources se réveillent",
+   "en": "Springs thaw"
+  },
+  {
+   "n": 69,
+   "jp": "雉始雊",
+   "reading": "きじはじめてなく",
+   "fr": "Les faisans commencent à crier",
+   "en": "Pheasants start to call"
+  },
+  {
+   "n": 70,
+   "jp": "款冬華",
+   "reading": "ふきのはなさく",
+   "fr": "Les pétasites fleurissent",
+   "en": "Butterburs bud"
+  },
+  {
+   "n": 71,
+   "jp": "水沢腹堅",
+   "reading": "さわみずこおりつめる",
+   "fr": "La glace s'épaissit sur les marais",
+   "en": "Ice thickens on streams"
+  },
+  {
+   "n": 72,
+   "jp": "鶏始乳",
+   "reading": "にわとりはじめてとやにつく",
+   "fr": "Les poules commencent à couver",
+   "en": "Hens start laying eggs"
+  }
+ ],
+ "ko_dates": [
+  [
+   "2025-12-22",
+   64
+  ],
+  [
+   "2025-12-26",
+   65
+  ],
+  [
+   "2025-12-31",
+   66
+  ],
+  [
+   "2026-01-05",
+   67
+  ],
+  [
+   "2026-01-10",
+   68
+  ],
+  [
+   "2026-01-15",
+   69
+  ],
+  [
+   "2026-01-20",
+   70
+  ],
+  [
+   "2026-01-25",
+   71
+  ],
+  [
+   "2026-01-30",
+   72
+  ],
+  [
+   "2026-02-04",
+   1
+  ],
+  [
+   "2026-02-09",
+   2
+  ],
+  [
+   "2026-02-14",
+   3
+  ],
+  [
+   "2026-02-19",
+   4
+  ],
+  [
+   "2026-02-23",
+   5
+  ],
+  [
+   "2026-02-28",
+   6
+  ],
+  [
+   "2026-03-05",
+   7
+  ],
+  [
+   "2026-03-10",
+   8
+  ],
+  [
+   "2026-03-15",
+   9
+  ],
+  [
+   "2026-03-20",
+   10
+  ],
+  [
+   "2026-03-26",
+   11
+  ],
+  [
+   "2026-03-31",
+   12
+  ],
+  [
+   "2026-04-05",
+   13
+  ],
+  [
+   "2026-04-10",
+   14
+  ],
+  [
+   "2026-04-15",
+   15
+  ],
+  [
+   "2026-04-20",
+   16
+  ],
+  [
+   "2026-04-25",
+   17
+  ],
+  [
+   "2026-04-30",
+   18
+  ],
+  [
+   "2026-05-05",
+   19
+  ],
+  [
+   "2026-05-11",
+   20
+  ],
+  [
+   "2026-05-16",
+   21
+  ],
+  [
+   "2026-05-21",
+   22
+  ],
+  [
+   "2026-05-26",
+   23
+  ],
+  [
+   "2026-05-31",
+   24
+  ],
+  [
+   "2026-06-06",
+   25
+  ],
+  [
+   "2026-06-11",
+   26
+  ],
+  [
+   "2026-06-16",
+   27
+  ],
+  [
+   "2026-06-21",
+   28
+  ],
+  [
+   "2026-06-26",
+   29
+  ],
+  [
+   "2026-07-02",
+   30
+  ],
+  [
+   "2026-07-07",
+   31
+  ],
+  [
+   "2026-07-12",
+   32
+  ],
+  [
+   "2026-07-17",
+   33
+  ],
+  [
+   "2026-07-23",
+   34
+  ],
+  [
+   "2026-07-28",
+   35
+  ],
+  [
+   "2026-08-02",
+   36
+  ],
+  [
+   "2026-08-07",
+   37
+  ],
+  [
+   "2026-08-13",
+   38
+  ],
+  [
+   "2026-08-18",
+   39
+  ],
+  [
+   "2026-08-23",
+   40
+  ],
+  [
+   "2026-08-28",
+   41
+  ],
+  [
+   "2026-09-02",
+   42
+  ],
+  [
+   "2026-09-07",
+   43
+  ],
+  [
+   "2026-09-13",
+   44
+  ],
+  [
+   "2026-09-18",
+   45
+  ],
+  [
+   "2026-09-23",
+   46
+  ],
+  [
+   "2026-09-28",
+   47
+  ],
+  [
+   "2026-10-03",
+   48
+  ],
+  [
+   "2026-10-08",
+   49
+  ],
+  [
+   "2026-10-13",
+   50
+  ],
+  [
+   "2026-10-18",
+   51
+  ],
+  [
+   "2026-10-23",
+   52
+  ],
+  [
+   "2026-10-28",
+   53
+  ],
+  [
+   "2026-11-02",
+   54
+  ],
+  [
+   "2026-11-07",
+   55
+  ],
+  [
+   "2026-11-12",
+   56
+  ],
+  [
+   "2026-11-17",
+   57
+  ],
+  [
+   "2026-11-22",
+   58
+  ],
+  [
+   "2026-11-27",
+   59
+  ],
+  [
+   "2026-12-02",
+   60
+  ],
+  [
+   "2026-12-07",
+   61
+  ],
+  [
+   "2026-12-12",
+   62
+  ],
+  [
+   "2026-12-17",
+   63
+  ],
+  [
+   "2026-12-22",
+   64
+  ],
+  [
+   "2026-12-27",
+   65
+  ],
+  [
+   "2027-01-01",
+   66
+  ],
+  [
+   "2027-01-05",
+   67
+  ],
+  [
+   "2027-01-10",
+   68
+  ],
+  [
+   "2027-01-15",
+   69
+  ],
+  [
+   "2027-01-20",
+   70
+  ],
+  [
+   "2027-01-25",
+   71
+  ],
+  [
+   "2027-01-30",
+   72
+  ],
+  [
+   "2027-02-04",
+   1
+  ],
+  [
+   "2027-02-09",
+   2
+  ],
+  [
+   "2027-02-14",
+   3
+  ],
+  [
+   "2027-02-19",
+   4
+  ],
+  [
+   "2027-02-24",
+   5
+  ],
+  [
+   "2027-03-01",
+   6
+  ],
+  [
+   "2027-03-06",
+   7
+  ],
+  [
+   "2027-03-11",
+   8
+  ],
+  [
+   "2027-03-16",
+   9
+  ],
+  [
+   "2027-03-21",
+   10
+  ],
+  [
+   "2027-03-26",
+   11
+  ],
+  [
+   "2027-03-31",
+   12
+  ],
+  [
+   "2027-04-05",
+   13
+  ],
+  [
+   "2027-04-10",
+   14
+  ],
+  [
+   "2027-04-15",
+   15
+  ],
+  [
+   "2027-04-20",
+   16
+  ],
+  [
+   "2027-04-25",
+   17
+  ],
+  [
+   "2027-04-30",
+   18
+  ],
+  [
+   "2027-05-06",
+   19
+  ],
+  [
+   "2027-05-11",
+   20
+  ],
+  [
+   "2027-05-16",
+   21
+  ],
+  [
+   "2027-05-21",
+   22
+  ],
+  [
+   "2027-05-26",
+   23
+  ],
+  [
+   "2027-06-01",
+   24
+  ],
+  [
+   "2027-06-06",
+   25
+  ],
+  [
+   "2027-06-11",
+   26
+  ],
+  [
+   "2027-06-16",
+   27
+  ],
+  [
+   "2027-06-21",
+   28
+  ],
+  [
+   "2027-06-27",
+   29
+  ],
+  [
+   "2027-07-02",
+   30
+  ],
+  [
+   "2027-07-07",
+   31
+  ],
+  [
+   "2027-07-12",
+   32
+  ],
+  [
+   "2027-07-18",
+   33
+  ],
+  [
+   "2027-07-23",
+   34
+  ],
+  [
+   "2027-07-28",
+   35
+  ],
+  [
+   "2027-08-02",
+   36
+  ],
+  [
+   "2027-08-08",
+   37
+  ],
+  [
+   "2027-08-13",
+   38
+  ],
+  [
+   "2027-08-18",
+   39
+  ],
+  [
+   "2027-08-23",
+   40
+  ],
+  [
+   "2027-08-28",
+   41
+  ],
+  [
+   "2027-09-03",
+   42
+  ],
+  [
+   "2027-09-08",
+   43
+  ],
+  [
+   "2027-09-13",
+   44
+  ],
+  [
+   "2027-09-18",
+   45
+  ],
+  [
+   "2027-09-23",
+   46
+  ],
+  [
+   "2027-09-28",
+   47
+  ],
+  [
+   "2027-10-03",
+   48
+  ],
+  [
+   "2027-10-08",
+   49
+  ],
+  [
+   "2027-10-13",
+   50
+  ],
+  [
+   "2027-10-18",
+   51
+  ],
+  [
+   "2027-10-24",
+   52
+  ],
+  [
+   "2027-10-29",
+   53
+  ],
+  [
+   "2027-11-03",
+   54
+  ],
+  [
+   "2027-11-08",
+   55
+  ],
+  [
+   "2027-11-13",
+   56
+  ],
+  [
+   "2027-11-17",
+   57
+  ],
+  [
+   "2027-11-22",
+   58
+  ],
+  [
+   "2027-11-27",
+   59
+  ],
+  [
+   "2027-12-02",
+   60
+  ],
+  [
+   "2027-12-07",
+   61
+  ],
+  [
+   "2027-12-12",
+   62
+  ],
+  [
+   "2027-12-17",
+   63
+  ],
+  [
+   "2027-12-22",
+   64
+  ],
+  [
+   "2027-12-27",
+   65
+  ],
+  [
+   "2028-01-01",
+   66
+  ]
+ ],
+ "naoj": {
+  "2025": {
+   "toji": "2025-12-22 00:03"
+  },
+  "2026": {
+   "shokan": "2026-01-05 17:23",
+   "daikan": "2026-01-20 10:45",
+   "risshun": "2026-02-04 05:02",
+   "usui": "2026-02-19 00:52",
+   "keichitsu": "2026-03-05 22:59",
+   "shunbun": "2026-03-20 23:46",
+   "seimei": "2026-04-05 03:40",
+   "kokuu": "2026-04-20 10:39",
+   "rikka": "2026-05-05 20:49",
+   "shoman": "2026-05-21 09:37",
+   "boshu": "2026-06-06 00:48",
+   "geshi": "2026-06-21 17:25",
+   "shousho": "2026-07-07 10:57",
+   "taisho": "2026-07-23 04:13",
+   "risshu": "2026-08-07 20:43",
+   "shosho": "2026-08-23 11:19",
+   "hakuro": "2026-09-07 23:41",
+   "shubun": "2026-09-23 09:05",
+   "kanro": "2026-10-08 15:29",
+   "soko": "2026-10-23 18:38",
+   "ritto": "2026-11-07 18:52",
+   "shosetsu": "2026-11-22 16:23",
+   "taisetsu": "2026-12-07 11:53",
+   "toji": "2026-12-22 05:50"
+  },
+  "2027": {
+   "shokan": "2027-01-05 23:10",
+   "daikan": "2027-01-20 16:30",
+   "risshun": "2027-02-04 10:46",
+   "usui": "2027-02-19 06:33",
+   "keichitsu": "2027-03-06 04:40",
+   "shunbun": "2027-03-21 05:25",
+   "seimei": "2027-04-05 09:17",
+   "kokuu": "2027-04-20 16:18",
+   "rikka": "2027-05-06 02:25",
+   "shoman": "2027-05-21 15:18",
+   "boshu": "2027-06-06 06:26",
+   "geshi": "2027-06-21 23:11",
+   "shousho": "2027-07-07 16:37",
+   "taisho": "2027-07-23 10:05",
+   "risshu": "2027-08-08 02:27",
+   "shosho": "2027-08-23 17:14",
+   "hakuro": "2027-09-08 05:28",
+   "shubun": "2027-09-23 15:02",
+   "kanro": "2027-10-08 21:17",
+   "soko": "2027-10-24 00:33",
+   "ritto": "2027-11-08 00:39",
+   "shosetsu": "2027-11-22 22:16",
+   "taisetsu": "2027-12-07 17:38",
+   "toji": "2027-12-22 11:42"
+  }
+ },
+ "almanac": {
+  "what_fr": "L'année traditionnelle se partage en 24 sekki (節気) d'environ quinze jours, fixés par la course du Soleil, et chaque sekki en trois kō (候) d'environ cinq jours : 72 petites saisons.",
+  "what_en": "The traditional year is divided into 24 sekki (節気) of about fifteen days, set by the Sun's course, and each sekki into three kō (候) of about five days: 72 microseasons.",
+  "how_fr": "Les noms des kō décrivent la nature du moment : le vent, les oiseaux, les fleurs, les insectes. Akane affiche ceux du calendrier japonais moderne, tels que les donne l'Observatoire national du Japon.",
+  "how_en": "The names of the kō describe nature at that moment: wind, birds, flowers, insects. Akane shows those of the modern Japanese calendar, as the National Astronomical Observatory of Japan lists them.",
+  "facts": [
+   {
+    "fr": "Les sekki et les noms des kō viennent de Chine ; les kō ne collaient pas toujours au climat japonais et l'astronome Shibukawa Shunkai les a réécrits en 1685.",
+    "en": "The sekki and the names of the kō came from China; the kō did not always fit Japan's climate, and the court astronomer Shibukawa Shunkai rewrote them in 1685."
+   },
+   {
+    "fr": "Le printemps commence à 立春, vers le 4 février, et l'année des sekki finit avec 大寒, le grand froid.",
+    "en": "Spring begins at 立春, around 4 February, and the year of the sekki ends with 大寒, the greater cold."
+   },
+   {
+    "fr": "Les dates des sekki d'Akane sont celles de l'Observatoire ; celles des kō suivent le Soleil tous les 5 degrés et peuvent varier d'un jour selon les almanachs.",
+    "en": "Akane's sekki dates are the Observatory's; those of the kō follow the Sun every 5 degrees and may differ by a day between almanacs."
+   }
+  ],
+  "words": [
+   {
+    "jp": "節気",
+    "reading": "せっき",
+    "fr": "la période solaire",
+    "en": "solar term"
+   },
+   {
+    "jp": "季節",
+    "reading": "きせつ",
+    "fr": "la saison",
+    "en": "season"
+   },
+   {
+    "jp": "春",
+    "reading": "はる",
+    "fr": "le printemps",
+    "en": "spring",
+    "slug": "haru"
+   },
+   {
+    "jp": "冬",
+    "reading": "ふゆ",
+    "fr": "l'hiver",
+    "en": "winter",
+    "slug": "fuyu"
+   }
+  ],
+  "sources": [
+   {
+    "label": "国立天文台 暦Wiki, 七十二候",
+    "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FBCB7BDBDC6F3B8F5.html"
+   },
+   {
+    "label": "nippon.com, Japan's 72 Microseasons",
+    "url": "https://www.nippon.com/en/features/h00124/"
+   },
+   {
+    "label": "国立天文台 暦要項 2026",
+    "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+   },
+   {
+    "label": "国立天文台 暦要項 2027",
+    "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html"
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "shogatsu",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "正月",
+   "reading": "しょうがつ",
+   "name_fr": "Le Nouvel An",
+   "name_en": "New Year",
+   "backdrop": "B",
+   "button": "suzu",
+   "greeting": {
+    "jp": "あけまして おめでとう！",
+    "fr": "Bonne année, {name} !",
+    "en": "Happy New Year, {name}!"
+   },
+   "what_fr": "La plus grande fête de l'année au Japon. Depuis l'adoption du calendrier grégorien, le 1er janvier 1873, le Nouvel An japonais tombe le 1er janvier, et non au Nouvel An lunaire.",
+   "what_en": "The biggest holiday of the Japanese year. Since Japan adopted the Gregorian calendar on 1 January 1873, its New Year falls on 1 January, not at the Lunar New Year.",
+   "how_fr": "On décore l'entrée, on mange l'osechi préparé à l'avance et, dans les trois premiers jours, on se rend au sanctuaire ou au temple : c'est le hatsumōde, la première visite de l'année.",
+   "how_en": "Homes decorate their entrance, eat osechi prepared in advance and, within the first three days, visit a shrine or temple: hatsumōde, the first visit of the year.",
+   "facts": [
+    {
+     "fr": "Des kadomatsu, arrangements de pin et de bambou, encadrent la porte ; on y ajoute une corde décorée (shimekazari) et un kagami-mochi, deux galettes de riz posées l'une sur l'autre.",
+     "en": "Kadomatsu, arrangements of pine and bamboo, stand by the door, with a decorated rope (shimekazari) and a kagami-mochi, two round rice cakes stacked one on the other."
+    },
+    {
+     "fr": "L'osechi se prépare avant le 31 décembre et se mange froid pendant les trois premiers jours.",
+     "en": "Osechi is prepared before 31 December and eaten cold over the first three days."
+    },
+    {
+     "fr": "La période du Nouvel An dure jusqu'au 7 janvier (jusqu'au 15 dans certaines régions) ; le 7, beaucoup mangent le nanakusa-gayu, un gruau aux sept herbes.",
+     "en": "The New Year season runs until 7 January (the 15th in some regions); on the 7th many eat nanakusa-gayu, a rice porridge with seven herbs."
+    }
+   ],
+   "words": [
+    {
+     "jp": "お正月",
+     "reading": "おしょうがつ",
+     "fr": "le Nouvel An",
+     "en": "New Year"
+    },
+    {
+     "jp": "初詣",
+     "reading": "はつもうで",
+     "fr": "la première visite au sanctuaire",
+     "en": "first shrine visit of the year"
+    },
+    {
+     "jp": "門松",
+     "reading": "かどまつ",
+     "fr": "les pins de la porte",
+     "en": "gate pines"
+    },
+    {
+     "jp": "神社",
+     "reading": "じんじゃ",
+     "fr": "sanctuaire shintō",
+     "en": "Shinto shrine",
+     "slug": "jinja"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Shōgatsu",
+     "url": "https://www.nippon.com/en/features/jg00070/shogatsu-japanese-new-year.html"
+    },
+    {
+     "label": "Bibliothèque nationale de la Diète, 日本の暦",
+     "url": "https://www.ndl.go.jp/koyomi/chapter1/s3.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2025-12-28",
+     "end": "2026-01-07",
+     "day": "2026-01-01"
+    },
+    "2027": {
+     "start": "2026-12-28",
+     "end": "2027-01-07",
+     "day": "2027-01-01"
+    },
+    "2028": {
+     "start": "2027-12-28",
+     "end": "2028-01-07",
+     "day": "2028-01-01"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "hatsu_uma",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "初午",
+   "reading": "はつうま",
+   "name_fr": "Hatsu-uma, la fête d'Inari",
+   "name_en": "Hatsu-uma, Inari's festival",
+   "backdrop": "B",
+   "button": "mask",
+   "greeting": {
+    "jp": "きょうは はつうま！",
+    "fr": "C'est hatsu-uma, la fête d'Inari !",
+    "en": "It's hatsu-uma, Inari's festival!"
+   },
+   "what_fr": "Le premier jour du Cheval de février, la grande fête des sanctuaires d'Inari, la divinité du riz et de la prospérité. C'est la fête du sanctuaire de Kon.",
+   "what_en": "The first Day of the Horse in February, the great festival of the shrines of Inari, the deity of rice and prosperity. It is the festival of Kon's own shrine.",
+   "how_fr": "Au Fushimi Inari Taisha de Kyoto, on prie pour la prospérité et l'on rapporte un rameau de cèdre porte-bonheur, le shirushi no sugi. On offre du tofu frit et des inarizushi aux renards de pierre.",
+   "how_en": "At Fushimi Inari Taisha in Kyoto, people pray for prosperity and take home a lucky sprig of cedar, the shirushi no sugi. Fried tofu and inarizushi are offered to the stone foxes.",
+   "facts": [
+    {
+     "fr": "Selon la tradition, la divinité Inari est descendue au Fushimi Inari Taisha un premier jour du Cheval, en 711.",
+     "en": "According to tradition, the deity Inari descended upon Fushimi Inari Taisha on a first Day of the Horse, in 711."
+    },
+    {
+     "fr": "Les renards (kitsune) sont les messagers d'Inari : voilà pourquoi des renards de pierre gardent ses sanctuaires.",
+     "en": "Foxes (kitsune) are Inari's messengers: that is why stone foxes guard Inari shrines."
+    },
+    {
+     "fr": "Les jours suivent un cycle de douze animaux : le Cheval revient tous les douze jours, si bien que hatsu-uma tombe entre le 1er et le 12 février.",
+     "en": "Days follow a cycle of twelve animals: the Horse comes back every twelve days, so hatsu-uma falls between 1 and 12 February."
+    }
+   ],
+   "words": [
+    {
+     "jp": "初午",
+     "reading": "はつうま",
+     "fr": "le premier jour du Cheval",
+     "en": "the first Day of the Horse"
+    },
+    {
+     "jp": "稲荷",
+     "reading": "いなり",
+     "fr": "Inari",
+     "en": "Inari"
+    },
+    {
+     "jp": "きつね",
+     "reading": "きつね",
+     "fr": "le renard",
+     "en": "fox",
+     "slug": "kitsune"
+    },
+    {
+     "jp": "いなりずし",
+     "reading": "いなりずし",
+     "fr": "sushi en poche de tofu frit",
+     "en": "sushi in a fried tofu pouch"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Kyoto City Official Travel Guide",
+     "url": "https://kyoto.travel/en/hidden-gems/horse-year/"
+    },
+    {
+     "label": "Hiragana Times, Fushimi Inari Taisha Hatsuuma Taisai",
+     "url": "https://hiraganatimes.com/highlights/fushimi-inari-taisha-hatsuma-taisai"
+    },
+    {
+     "label": "bestcalendar.jp, 初午",
+     "url": "https://bestcalendar.jp/koyomi/hatsu-uma"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-02-01",
+     "end": "2026-02-01",
+     "day": "2026-02-01"
+    },
+    "2027": {
+     "start": "2027-02-08",
+     "end": "2027-02-08",
+     "day": "2027-02-08"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "setsubun",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "節分",
+   "reading": "せつぶん",
+   "name_fr": "Setsubun, la veille du printemps",
+   "name_en": "Setsubun, the eve of spring",
+   "backdrop": "B",
+   "button": "taiko",
+   "greeting": {
+    "jp": "おには そと！",
+    "fr": "Dehors les oni !",
+    "en": "Demons out!"
+   },
+   "what_fr": "La veille de 立春, le début du printemps de l'ancien calendrier. On chasse les démons (oni) pour bien commencer la saison.",
+   "what_en": "The day before 立春, the start of spring in the old calendar. Demons (oni) are chased away so the season starts well.",
+   "how_fr": "On lance des haricots de soja grillés en criant « Oni wa soto, fuku wa uchi ! » : « Dehors les démons, dedans le bonheur ! ». C'est le mamemaki.",
+   "how_en": "Roasted soybeans are thrown with the cry \"Oni wa soto, fuku wa uchi!\": \"Demons out, luck in!\". This is mamemaki.",
+   "facts": [
+    {
+     "fr": "On mange autant de haricots que son âge, ou un de plus, pour la santé de l'année.",
+     "en": "People eat as many beans as their age, or one more, for good health in the year."
+    },
+    {
+     "fr": "L'ehōmaki : un rouleau de sushi entier, mangé sans parler, tourné vers la direction favorable de l'année. La coutume vient d'Osaka et s'est répandue dans tout le pays dans les années 1990.",
+     "en": "Ehōmaki: a whole sushi roll eaten in silence, facing the year's lucky direction. The custom comes from Osaka and spread nationwide in the 1990s."
+    },
+    {
+     "fr": "Sa date suit 立春 : le plus souvent le 3 février, mais le 2 en 2025.",
+     "en": "Its date follows 立春: usually 3 February, but 2 February in 2025."
+    }
+   ],
+   "words": [
+    {
+     "jp": "節分",
+     "reading": "せつぶん",
+     "fr": "la veille du printemps",
+     "en": "the eve of spring"
+    },
+    {
+     "jp": "鬼",
+     "reading": "おに",
+     "fr": "le démon, l'ogre",
+     "en": "demon, ogre"
+    },
+    {
+     "jp": "豆",
+     "reading": "まめ",
+     "fr": "le haricot",
+     "en": "bean"
+    },
+    {
+     "jp": "福",
+     "reading": "ふく",
+     "fr": "le bonheur, la chance",
+     "en": "good fortune"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Setsubun",
+     "url": "https://www.nippon.com/en/features/jg00013/setsubun-japan%E2%80%99s-bean-throwing-festival.html"
+    },
+    {
+     "label": "国立天文台 暦要項 2026",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+    },
+    {
+     "label": "国立天文台 暦要項 2025",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2025/rekiyou252.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-02-02",
+     "end": "2026-02-03",
+     "day": "2026-02-03"
+    },
+    "2027": {
+     "start": "2027-02-02",
+     "end": "2027-02-03",
+     "day": "2027-02-03"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "hinamatsuri",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "雛祭り",
+   "reading": "ひなまつり",
+   "name_fr": "Hinamatsuri, la fête des poupées",
+   "name_en": "Hinamatsuri, the Doll Festival",
+   "backdrop": "B",
+   "button": "branch",
+   "branch": "momo",
+   "greeting": {
+    "jp": "ひなまつり だね",
+    "fr": "C'est la fête des poupées.",
+    "en": "It's the Doll Festival."
+   },
+   "what_fr": "Le 3 mars, la fête des filles, aussi appelée fête des pêchers (momo no sekku) : on souhaite aux petites filles santé et bonheur.",
+   "what_en": "On 3 March, girls' day, also called the peach festival (momo no sekku): families wish their daughters health and happiness.",
+   "how_fr": "On expose des poupées sur une estrade à gradins couverte de rouge, l'empereur et l'impératrice tout en haut, avec des branches de pêcher en fleur.",
+   "how_en": "Dolls are displayed on a stepped stand covered in red, the emperor and empress at the top, with sprigs of peach blossom.",
+   "facts": [
+    {
+     "fr": "On mange des hina-arare, du chirashi-zushi, une soupe aux palourdes et des hishi-mochi.",
+     "en": "People eat hina-arare, chirashi-zushi, clam soup and hishi-mochi."
+    },
+    {
+     "fr": "On range les poupées vite après la fête : les laisser trop longtemps nuirait, dit-on, au mariage de la fille.",
+     "en": "The dolls are put away soon after the festival: leaving them out too long is said to harm a daughter's chances of marriage."
+    },
+    {
+     "fr": "Dans certaines régions, on confie ses malheurs à des poupées de papier que l'on laisse dériver sur la rivière : les nagashi-hina.",
+     "en": "In some regions, misfortunes are passed to paper dolls set adrift on a river: nagashi-hina."
+    }
+   ],
+   "words": [
+    {
+     "jp": "ひなまつり",
+     "reading": "ひなまつり",
+     "fr": "la fête des poupées",
+     "en": "Doll Festival"
+    },
+    {
+     "jp": "人形",
+     "reading": "にんぎょう",
+     "fr": "la poupée",
+     "en": "doll",
+     "slug": "ningyou"
+    },
+    {
+     "jp": "桃",
+     "reading": "もも",
+     "fr": "le pêcher, la pêche",
+     "en": "peach"
+    },
+    {
+     "jp": "ひなあられ",
+     "reading": "ひなあられ",
+     "fr": "petits biscuits de riz colorés",
+     "en": "colourful rice crackers"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Hinamatsuri",
+     "url": "https://www.nippon.com/en/features/jg00031/hinamatsuri-japan%E2%80%99s-doll-festival.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-02-19",
+     "end": "2026-03-03",
+     "day": "2026-03-03"
+    },
+    "2027": {
+     "start": "2027-02-19",
+     "end": "2027-03-03",
+     "day": "2027-03-03"
+    }
+   }
+  },
+  {
+   "id": "hanami",
+   "kind": "season",
+   "priority": 1,
+   "jp": "花見",
+   "reading": "はなみ",
+   "name_fr": "Hanami, les cerisiers en fleur",
+   "name_en": "Hanami, cherry blossoms",
+   "backdrop": "C-hanami",
+   "button": "branch",
+   "branch": "sakura",
+   "greeting": {
+    "jp": "さくらが さいたよ",
+    "fr": "Les cerisiers ont fleuri.",
+    "en": "The cherry trees are in bloom."
+   },
+   "what_fr": "Le temps des cerisiers en fleur, et l'habitude de pique-niquer sous les arbres pour les admirer.",
+   "what_en": "Cherry blossom time, and the custom of picnicking under the trees to admire them.",
+   "how_fr": "On s'installe sous les cerisiers en famille, entre amis ou entre collègues, avec un repas, et l'on s'y promène le soir quand ils sont illuminés.",
+   "how_en": "Families, friends and coworkers gather under the trees with a meal, and stroll there in the evening when they are lit up.",
+   "facts": [
+    {
+     "fr": "Jusqu'au VIIIe siècle environ, on admirait surtout les pruniers ; les cerisiers sont devenus la fleur du printemps à l'époque de Heian.",
+     "en": "Until around the eighth century, plum blossoms were the ones admired; cherry blossoms became the flower of spring in the Heian period."
+    },
+    {
+     "fr": "Le « front des cerisiers » (sakura zensen) relie sur la carte les lieux où les fleurs doivent s'ouvrir le même jour.",
+     "en": "The cherry blossom front (sakura zensen) links on a map the places where the blossoms are forecast to open on the same day."
+    },
+    {
+     "fr": "À Tokyo, l'Agence météorologique a vu les premières fleurs le 19 mars 2026 et la pleine floraison le 28 ; en moyenne (1991-2020), c'est le 24 et le 31 mars.",
+     "en": "In Tokyo, the Meteorological Agency saw the first blossoms on 19 March 2026 and full bloom on the 28th; on average (1991-2020), the 24th and the 31st of March."
+    }
+   ],
+   "words": [
+    {
+     "jp": "花見",
+     "reading": "はなみ",
+     "fr": "regarder les fleurs",
+     "en": "flower viewing"
+    },
+    {
+     "jp": "桜",
+     "reading": "さくら",
+     "fr": "le cerisier",
+     "en": "cherry tree",
+     "slug": "sakura"
+    },
+    {
+     "jp": "花",
+     "reading": "はな",
+     "fr": "la fleur",
+     "en": "flower",
+     "slug": "hana"
+    },
+    {
+     "jp": "満開",
+     "reading": "まんかい",
+     "fr": "la pleine floraison",
+     "en": "full bloom"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Hanami",
+     "url": "https://www.nippon.com/en/features/jg00010/hanami-flower-viewing.html"
+    },
+    {
+     "label": "気象庁, さくらの満開 2026",
+     "url": "https://www.data.jma.go.jp/tokyo/shosai/news/pdf/2026/sakuramankai2026.pdf"
+    },
+    {
+     "label": "気象庁, さくらの開花 2025 (平年値)",
+     "url": "https://www.jma-net.go.jp/tokyo/shosai/news/pdf/2025/sakurakaika2025.pdf"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-03-19",
+     "end": "2026-04-04",
+     "day": "2026-03-19"
+    },
+    "2027": {
+     "start": "2027-03-24",
+     "end": "2027-04-07",
+     "day": "2027-03-24"
+    }
+   }
+  },
+  {
+   "id": "kodomo",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "こどもの日",
+   "reading": "こどものひ",
+   "name_fr": "Le jour des enfants",
+   "name_en": "Children's Day",
+   "backdrop": "B",
+   "button": "taiko",
+   "greeting": {
+    "jp": "こどもの ひ だよ！",
+    "fr": "C'est le jour des enfants !",
+    "en": "It's Children's Day!"
+   },
+   "what_fr": "Le 5 mai, jour férié depuis 1948. C'est l'ancienne fête des garçons, tango no sekku.",
+   "what_en": "5 May, a national holiday since 1948. It was once boys' day, tango no sekku.",
+   "how_fr": "On hisse des carpes en tissu, les koinobori, et l'on expose dans la maison un casque (kabuto) ou une armure de samouraï.",
+   "how_en": "Cloth carp, koinobori, are flown outside, and a samurai helmet (kabuto) or armour is displayed indoors.",
+   "facts": [
+    {
+     "fr": "Les carpes rappellent une légende chinoise : une carpe remonta un torrent jusqu'aux portes du ciel et devint un dragon. On souhaite aux enfants la même vigueur.",
+     "en": "The carp recall a Chinese legend: a carp swam up a torrent to the gates of heaven and became a dragon. Children are wished the same vigour."
+    },
+    {
+     "fr": "On mange des kashiwa-mochi, gâteaux de riz roulés dans une feuille de chêne, et des chimaki.",
+     "en": "People eat kashiwa-mochi, rice cakes wrapped in an oak leaf, and chimaki."
+    },
+    {
+     "fr": "On met des feuilles d'iris (shōbu) dans le bain pour se donner du courage.",
+     "en": "Iris leaves (shōbu) are put in the bath to build fortitude."
+    }
+   ],
+   "words": [
+    {
+     "jp": "こどもの日",
+     "reading": "こどものひ",
+     "fr": "le jour des enfants",
+     "en": "Children's Day"
+    },
+    {
+     "jp": "こいのぼり",
+     "reading": "こいのぼり",
+     "fr": "les carpes en tissu",
+     "en": "carp streamers"
+    },
+    {
+     "jp": "兜",
+     "reading": "かぶと",
+     "fr": "le casque de samouraï",
+     "en": "samurai helmet",
+     "slug": "kabuto"
+    },
+    {
+     "jp": "鎧",
+     "reading": "よろい",
+     "fr": "l'armure",
+     "en": "armour",
+     "slug": "yoroi"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Boys' Day",
+     "url": "https://www.nippon.com/en/features/jg00052/boys%E2%80%99-day.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-04-20",
+     "end": "2026-05-05",
+     "day": "2026-05-05"
+    },
+    "2027": {
+     "start": "2027-04-20",
+     "end": "2027-05-05",
+     "day": "2027-05-05"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "tsuyu",
+   "kind": "season",
+   "priority": 1,
+   "jp": "梅雨",
+   "reading": "つゆ",
+   "name_fr": "Tsuyu, la saison des pluies",
+   "name_en": "Tsuyu, the rainy season",
+   "backdrop": null,
+   "button": "branch",
+   "branch": "ajisai",
+   "greeting": {
+    "jp": "つゆに はいったね",
+    "fr": "La saison des pluies commence.",
+    "en": "The rainy season has begun."
+   },
+   "what_fr": "La saison des pluies du début de l'été. Dans le Kantō (Tokyo), elle commence en moyenne vers le 7 juin et finit vers le 19 juillet.",
+   "what_en": "The rainy season of early summer. In Kantō (Tokyo), it starts on average around 7 June and ends around 19 July.",
+   "how_fr": "On sort les parapluies, on admire les hortensias (ajisai), et l'on suspend à la fenêtre un teru teru bōzu, une petite poupée de tissu blanc, pour demander le beau temps.",
+   "how_en": "Out come the umbrellas, people admire the hydrangeas (ajisai), and a teru teru bōzu, a little white cloth doll, is hung at the window to ask for fine weather.",
+   "facts": [
+    {
+     "fr": "On l'écrit 梅雨, « pluies des prunes » : c'est l'époque où les prunes mûrissent.",
+     "en": "It is written 梅雨, \"plum rains\": the time when plums ripen."
+    },
+    {
+     "fr": "La couleur des hortensias dépend du sol : plutôt bleus en sol acide, plus roses en sol calcaire.",
+     "en": "Hydrangea colour depends on the soil: blue in acidic soil, pinker in alkaline soil."
+    },
+    {
+     "fr": "L'Agence météorologique annonce chaque année le début et la fin de la saison, région par région ; les dates moyennes sont celles de 1991-2020.",
+     "en": "The Meteorological Agency announces the start and end of the season each year, region by region; the averages are those of 1991-2020."
+    }
+   ],
+   "words": [
+    {
+     "jp": "梅雨",
+     "reading": "つゆ",
+     "fr": "la saison des pluies",
+     "en": "rainy season"
+    },
+    {
+     "jp": "雨",
+     "reading": "あめ",
+     "fr": "la pluie",
+     "en": "rain",
+     "slug": "ame"
+    },
+    {
+     "jp": "傘",
+     "reading": "かさ",
+     "fr": "le parapluie",
+     "en": "umbrella",
+     "slug": "kasa"
+    },
+    {
+     "jp": "あじさい",
+     "reading": "あじさい",
+     "fr": "l'hortensia",
+     "en": "hydrangea"
+    }
+   ],
+   "sources": [
+    {
+     "label": "気象庁, 梅雨入りと梅雨明け (関東甲信)",
+     "url": "https://www.data.jma.go.jp/cpd/baiu/kako_baiu09.html"
+    },
+    {
+     "label": "nippon.com, the rainy season",
+     "url": "https://www.nippon.com/en/articles/-/12917"
+    },
+    {
+     "label": "nippon.com, Teruteru Bōzu",
+     "url": "https://www.nippon.com/en/guide-to-japan/cs00083/"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-06-07",
+     "end": "2026-07-19",
+     "day": "2026-06-07"
+    },
+    "2027": {
+     "start": "2027-06-07",
+     "end": "2027-07-19",
+     "day": "2027-06-07"
+    }
+   }
+  },
+  {
+   "id": "tanabata",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "七夕",
+   "reading": "たなばた",
+   "name_fr": "Tanabata, la fête des étoiles",
+   "name_en": "Tanabata, the Star Festival",
+   "backdrop": "A",
+   "button": "lantern",
+   "greeting": {
+    "jp": "ねがいごとは なに？",
+    "fr": "Et toi, quel est ton vœu ?",
+    "en": "And you, what's your wish?"
+   },
+   "what_fr": "Le 7 juillet, la fête des étoiles venue de Chine : le soir où la tisserande Orihime (Véga) et le bouvier Hikoboshi (Altaïr), séparés par la Voie lactée, peuvent se retrouver.",
+   "what_en": "On 7 July, the Star Festival that came from China: the night when Orihime the weaver (Vega) and Hikoboshi the cowherd (Altair), parted by the Milky Way, may meet.",
+   "how_fr": "On écrit un vœu sur une bande de papier colorée, un tanzaku, que l'on accroche à une branche de bambou.",
+   "how_en": "A wish is written on a strip of coloured paper, a tanzaku, and hung on a bamboo branch.",
+   "facts": [
+    {
+     "fr": "Les deux amants ne se voient qu'une fois par an, de part et d'autre de la Voie lactée, 天の川, « la rivière du ciel ».",
+     "en": "The two lovers meet only once a year, on either side of the Milky Way, 天の川, \"the river of heaven\"."
+    },
+    {
+     "fr": "Sendai, Shōnan Hiratsuka et Anjō ont les trois grandes fêtes de Tanabata.",
+     "en": "Sendai, Shōnan Hiratsuka and Anjō hold the three great Tanabata festivals."
+    },
+    {
+     "fr": "Celles de Sendai et d'Anjō ont lieu début août.",
+     "en": "Those of Sendai and Anjō are held in early August."
+    }
+   ],
+   "words": [
+    {
+     "jp": "七夕",
+     "reading": "たなばた",
+     "fr": "la fête des étoiles",
+     "en": "Star Festival"
+    },
+    {
+     "jp": "星",
+     "reading": "ほし",
+     "fr": "l'étoile",
+     "en": "star",
+     "slug": "hoshi"
+    },
+    {
+     "jp": "天の川",
+     "reading": "あまのがわ",
+     "fr": "la Voie lactée",
+     "en": "Milky Way"
+    },
+    {
+     "jp": "願い",
+     "reading": "ねがい",
+     "fr": "le vœu",
+     "en": "wish"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Tanabata",
+     "url": "https://www.nippon.com/en/features/jg00097/tanabata-star-festival.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-07-01",
+     "end": "2026-07-07",
+     "day": "2026-07-07"
+    },
+    "2027": {
+     "start": "2027-07-01",
+     "end": "2027-07-07",
+     "day": "2027-07-07"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "obon",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "お盆",
+   "reading": "おぼん",
+   "name_fr": "Obon, le retour des ancêtres",
+   "name_en": "Obon, when ancestors return",
+   "backdrop": "A",
+   "button": "lantern",
+   "greeting": {
+    "jp": "おぼん だね",
+    "fr": "C'est obon, le temps des ancêtres.",
+    "en": "It's Obon, the time of the ancestors."
+   },
+   "what_fr": "Du 13 au 16 août dans la plupart du Japon (vers le 15 juillet dans certaines régions), on accueille les esprits des ancêtres qui reviennent à la maison.",
+   "what_en": "From 13 to 16 August in most of Japan (around 15 July in some areas), families welcome the spirits of their ancestors back home.",
+   "how_fr": "Le 13, un petit feu d'accueil (mukaebi) leur montre le chemin ; le 16, un feu d'adieu (okuribi) les raccompagne. Les quartiers dansent le bon-odori.",
+   "how_en": "On the 13th, a welcoming fire (mukaebi) shows them the way; on the 16th, a farewell fire (okuribi) sees them off. Neighbourhoods dance the bon-odori.",
+   "facts": [
+    {
+     "fr": "On pique des bâtonnets dans un concombre et une aubergine : le cheval rapide pour venir vite, la vache lente pour repartir doucement.",
+     "en": "Sticks are pushed into a cucumber and an eggplant: a fast horse to come back quickly, a slow cow to leave slowly."
+    },
+    {
+     "fr": "À Kyoto, le 16 août, de grands feux s'allument sur cinq montagnes : le Gozan no Okuribi.",
+     "en": "In Kyoto, on 16 August, great bonfires are lit on five mountains: the Gozan no Okuribi."
+    },
+    {
+     "fr": "Le bon-odori viendrait de danses bouddhiques pour apaiser les morts ; c'est aujourd'hui une fête de quartier.",
+     "en": "The bon-odori is said to come from Buddhist dances to comfort the dead; today it is a neighbourhood festival."
+    }
+   ],
+   "words": [
+    {
+     "jp": "お盆",
+     "reading": "おぼん",
+     "fr": "obon",
+     "en": "Obon"
+    },
+    {
+     "jp": "盆踊り",
+     "reading": "ぼんおどり",
+     "fr": "la danse d'obon",
+     "en": "Bon dance",
+     "slug": "bonodori"
+    },
+    {
+     "jp": "提灯",
+     "reading": "ちょうちん",
+     "fr": "la lanterne de papier",
+     "en": "paper lantern",
+     "slug": "chouchin"
+    },
+    {
+     "jp": "きゅうり",
+     "reading": "きゅうり",
+     "fr": "le concombre",
+     "en": "cucumber"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Obon",
+     "url": "https://www.nippon.com/en/features/jg00098/obon-a-summer-festival-for-honoring-ancestors.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-08-13",
+     "end": "2026-08-16",
+     "day": "2026-08-13"
+    },
+    "2027": {
+     "start": "2027-08-13",
+     "end": "2027-08-16",
+     "day": "2027-08-13"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "tsukimi",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "月見",
+   "reading": "つきみ",
+   "name_fr": "Tsukimi, la lune d'automne",
+   "name_en": "Tsukimi, the autumn moon",
+   "backdrop": "A",
+   "button": "window",
+   "greeting": {
+    "jp": "おつきみ しよう",
+    "fr": "Viens regarder la lune.",
+    "en": "Come and look at the moon."
+   },
+   "what_fr": "Le jūgoya, la 15e nuit du 8e mois lunaire : la lune du milieu de l'automne (chūshū no meigetsu), réputée la plus belle de l'année.",
+   "what_en": "Jūgoya, the 15th night of the 8th lunar month: the mid-autumn moon (chūshū no meigetsu), held to be the finest of the year.",
+   "how_fr": "On pose près de la fenêtre des boulettes de riz (tsukimi-dango) et des tiges d'herbe de la pampa (susuki), puis on regarde la lune.",
+   "how_en": "Rice dumplings (tsukimi-dango) and stems of pampas grass (susuki) are set out by the window, and people look at the moon.",
+   "facts": [
+    {
+     "fr": "Au Japon, on ne voit pas un visage dans la lune mais un lapin qui pile du riz pour faire des mochi.",
+     "en": "In Japan, people see no face in the moon but a rabbit pounding rice into mochi."
+    },
+    {
+     "fr": "La coutume vient de Chine, sous les Tang ; les aristocrates de Nara et de Heian donnaient des fêtes de lune avec musique et poèmes.",
+     "en": "The custom came from Tang China; Nara and Heian aristocrats held moon parties with music and poetry."
+    },
+    {
+     "fr": "Sa date suit la lune : le 25 septembre en 2026, le 15 en 2027. Ce n'est pas toujours la pleine lune : en 2026, elle vient deux jours plus tard.",
+     "en": "Its date follows the moon: 25 September in 2026, the 15th in 2027. It is not always the full moon: in 2026 that comes two days later."
+    }
+   ],
+   "words": [
+    {
+     "jp": "月見",
+     "reading": "つきみ",
+     "fr": "regarder la lune",
+     "en": "moon viewing"
+    },
+    {
+     "jp": "月",
+     "reading": "つき",
+     "fr": "la lune",
+     "en": "moon",
+     "slug": "tsuki"
+    },
+    {
+     "jp": "満月",
+     "reading": "まんげつ",
+     "fr": "la pleine lune",
+     "en": "full moon"
+    },
+    {
+     "jp": "うさぎ",
+     "reading": "うさぎ",
+     "fr": "le lapin",
+     "en": "rabbit"
+    }
+   ],
+   "sources": [
+    {
+     "label": "国立天文台 暦Wiki, 中秋の名月",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C3E6BDA9A4CECCBEB7EEA4C8A4CF.html"
+    },
+    {
+     "label": "国立天文台 暦要項 2026, 朔弦望",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou263.html"
+    },
+    {
+     "label": "nippon.com, Tsukimi",
+     "url": "https://www.nippon.com/en/features/jg00115/tsukimi-the-japanese-tradition-of-autumn-moon-viewing.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-09-24",
+     "end": "2026-09-26",
+     "day": "2026-09-25"
+    },
+    "2027": {
+     "start": "2027-09-14",
+     "end": "2027-09-16",
+     "day": "2027-09-15"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "momiji",
+   "kind": "season",
+   "priority": 1,
+   "jp": "紅葉",
+   "reading": "もみじ",
+   "name_fr": "Momiji, les feuilles rouges",
+   "name_en": "Momiji, red leaves",
+   "backdrop": "C-momiji",
+   "button": "branch",
+   "branch": "momiji",
+   "greeting": {
+    "jp": "もみじが きれい",
+    "fr": "Les érables sont beaux.",
+    "en": "The maples are beautiful."
+   },
+   "what_fr": "Le temps des feuilles rouges et dorées. Partir les admirer s'appelle momijigari, mot à mot « la chasse aux érables ».",
+   "what_en": "The time of red and golden leaves. Going out to admire them is called momijigari, literally \"maple hunting\".",
+   "how_fr": "On se promène dans les montagnes, les jardins et les temples pour voir les érables (momiji) changer de couleur.",
+   "how_en": "People walk in the mountains, gardens and temples to watch the maples (momiji) change colour.",
+   "facts": [
+    {
+     "fr": "La coutume remonte à l'époque de Heian : les aristocrates de Kyoto allaient chercher les feuilles colorées en montagne ; elle s'est répandue chez tous au XVIIIe siècle.",
+     "en": "The custom goes back to the Heian period: Kyoto aristocrats went to the mountains to find the coloured leaves; it spread to everyone by the eighteenth century."
+    },
+    {
+     "fr": "Le front des érables rouges atteint le Kantō vers la fin novembre, et la côte Pacifique entre début et mi-décembre.",
+     "en": "The red maple front reaches Kantō around the end of November, and the Pacific coast between early and mid-December."
+    },
+    {
+     "fr": "紅葉 se lit kōyō (les couleurs d'automne) ou momiji (l'érable et ses feuilles rouges).",
+     "en": "紅葉 is read kōyō (autumn colours) or momiji (the maple and its red leaves)."
+    }
+   ],
+   "words": [
+    {
+     "jp": "紅葉",
+     "reading": "もみじ",
+     "fr": "l'érable, les feuilles rouges",
+     "en": "maple, red leaves",
+     "slug": "momiji"
+    },
+    {
+     "jp": "秋",
+     "reading": "あき",
+     "fr": "l'automne",
+     "en": "autumn",
+     "slug": "aki"
+    },
+    {
+     "jp": "葉",
+     "reading": "は",
+     "fr": "la feuille",
+     "en": "leaf",
+     "slug": "ha"
+    },
+    {
+     "jp": "山",
+     "reading": "やま",
+     "fr": "la montagne",
+     "en": "mountain",
+     "slug": "yama"
+    }
+   ],
+   "sources": [
+    {
+     "label": "JNTO, Koyo history and culture",
+     "url": "https://www.japan.travel/en/au/experience/autumn-leaves/history-culture-koyo"
+    },
+    {
+     "label": "気象庁, かえでの紅葉日 2020",
+     "url": "https://www.data.jma.go.jp/sakura/data/kaede2020.pdf"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-11-15",
+     "end": "2026-12-05",
+     "day": "2026-11-15"
+    },
+    "2027": {
+     "start": "2027-11-15",
+     "end": "2027-12-05",
+     "day": "2027-11-15"
+    }
+   }
+  },
+  {
+   "id": "shichigosan",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "七五三",
+   "reading": "しちごさん",
+   "name_fr": "Shichi-go-san, la fête des 7, 5 et 3 ans",
+   "name_en": "Shichi-go-san, Seven-Five-Three",
+   "backdrop": "B",
+   "button": "suzu",
+   "greeting": {
+    "jp": "ちとせあめ、どうぞ",
+    "fr": "Un bonbon de mille ans, tiens !",
+    "en": "A thousand-year candy for you!"
+   },
+   "what_fr": "Le 15 novembre, on fête les enfants de 3, 5 et 7 ans et l'on va prier pour leur santé.",
+   "what_en": "On 15 November, children of three, five and seven are celebrated, and families pray for their health.",
+   "how_fr": "Les enfants portent un kimono ; la famille les emmène au sanctuaire ou au temple, souvent un week-end de novembre.",
+   "how_en": "The children wear kimono; the family takes them to a shrine or temple, often on a November weekend.",
+   "facts": [
+    {
+     "fr": "Le plus souvent : garçons et filles de 3 ans, garçons de 5 ans, filles de 7 ans.",
+     "en": "Most often: boys and girls of three, boys of five, girls of seven."
+    },
+    {
+     "fr": "Les enfants reçoivent du chitose-ame, le « bonbon de mille ans », long et étiré : un vœu de longue vie.",
+     "en": "Children receive chitose-ame, \"thousand-year candy\", long and stretched: a wish for a long life."
+    },
+    {
+     "fr": "Son sachet est orné de grues, de tortues, de pins, de bambous et de pruniers, symboles de longévité.",
+     "en": "Its bag is decorated with cranes, turtles, pine, bamboo and plum blossoms, symbols of long life."
+    }
+   ],
+   "words": [
+    {
+     "jp": "七五三",
+     "reading": "しちごさん",
+     "fr": "la fête des 7, 5 et 3 ans",
+     "en": "Seven-Five-Three"
+    },
+    {
+     "jp": "着物",
+     "reading": "きもの",
+     "fr": "le kimono",
+     "en": "kimono",
+     "slug": "kimono"
+    },
+    {
+     "jp": "千歳飴",
+     "reading": "ちとせあめ",
+     "fr": "le bonbon de mille ans",
+     "en": "thousand-year candy"
+    },
+    {
+     "jp": "神社",
+     "reading": "じんじゃ",
+     "fr": "sanctuaire shintō",
+     "en": "Shinto shrine",
+     "slug": "jinja"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Shichi-go-san",
+     "url": "https://www.nippon.com/en/features/jg00043/shichi-go-san.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-11-14",
+     "end": "2026-11-16",
+     "day": "2026-11-15"
+    },
+    "2027": {
+     "start": "2027-11-14",
+     "end": "2027-11-16",
+     "day": "2027-11-15"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "toji",
+   "kind": "festival",
+   "priority": 2,
+   "jp": "冬至",
+   "reading": "とうじ",
+   "name_fr": "Tōji, le solstice d'hiver",
+   "name_en": "Tōji, the winter solstice",
+   "backdrop": null,
+   "button": "sun",
+   "greeting": {
+    "jp": "ゆずゆで ぽかぽか",
+    "fr": "Un bain de yuzu, tout chaud.",
+    "en": "A warm yuzu bath."
+   },
+   "what_fr": "Le solstice d'hiver, le jour le plus court de l'année, et l'un des 24 sekki.",
+   "what_en": "The winter solstice, the shortest day of the year, and one of the 24 sekki.",
+   "how_fr": "On prend un bain aux yuzu (yuzu-yu), des agrumes jaunes et parfumés, et l'on mange du potiron (kabocha).",
+   "how_en": "People take a bath with yuzu (yuzu-yu), fragrant yellow citrus, and eat pumpkin (kabocha).",
+   "facts": [
+    {
+     "fr": "On disait que le parfum du yuzu chasse le « mauvais air » et protège du rhume ; c'est peut-être optimiste, mais le bain chaud active la circulation.",
+     "en": "The scent of yuzu was said to drive away \"bad air\" and prevent colds; that may be optimistic, but the warm bath helps circulation."
+    },
+    {
+     "fr": "Le potiron se garde bien jusqu'à l'hiver, quand les légumes manquaient ; en manger au solstice protégerait du rhume.",
+     "en": "Pumpkin keeps well until winter, when vegetables were scarce; eating it at the solstice is said to ward off colds."
+    },
+    {
+     "fr": "Dès le lendemain, les jours rallongent.",
+     "en": "From the next day on, the days grow longer."
+    }
+   ],
+   "words": [
+    {
+     "jp": "冬至",
+     "reading": "とうじ",
+     "fr": "le solstice d'hiver",
+     "en": "winter solstice"
+    },
+    {
+     "jp": "ゆず",
+     "reading": "ゆず",
+     "fr": "le yuzu",
+     "en": "yuzu"
+    },
+    {
+     "jp": "お風呂",
+     "reading": "おふろ",
+     "fr": "le bain",
+     "en": "bath",
+     "slug": "ofuro"
+    },
+    {
+     "jp": "冬",
+     "reading": "ふゆ",
+     "fr": "l'hiver",
+     "en": "winter",
+     "slug": "fuyu"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Tōji",
+     "url": "https://www.nippon.com/en/articles/-/12930"
+    },
+    {
+     "label": "国立天文台 暦要項 2026",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+    },
+    {
+     "label": "国立天文台 暦要項 2027",
+     "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-12-22",
+     "end": "2026-12-22",
+     "day": "2026-12-22"
+    },
+    "2027": {
+     "start": "2027-12-22",
+     "end": "2027-12-22",
+     "day": "2027-12-22"
+    }
+   },
+   "branch": null
+  },
+  {
+   "id": "omisoka",
+   "kind": "festival",
+   "priority": 3,
+   "jp": "大晦日",
+   "reading": "おおみそか",
+   "name_fr": "Ōmisoka, le dernier jour de l'année",
+   "name_en": "Ōmisoka, New Year's Eve",
+   "backdrop": "A",
+   "button": "suzu",
+   "greeting": {
+    "jp": "よいおとしを",
+    "fr": "Bonne fin d'année, {name}.",
+    "en": "Have a good New Year, {name}."
+   },
+   "what_fr": "Le 31 décembre, le dernier jour de l'année, l'un des plus importants du calendrier japonais.",
+   "what_en": "31 December, the last day of the year, one of the most important dates of the Japanese calendar.",
+   "how_fr": "On mange des toshikoshi soba, les nouilles du passage de l'année, et vers minuit les temples bouddhiques sonnent leur cloche 108 fois : le joya no kane.",
+   "how_en": "People eat toshikoshi soba, the year-crossing noodles, and around midnight Buddhist temples ring their bell 108 times: joya no kane.",
+   "facts": [
+    {
+     "fr": "Les 108 coups de cloche répondent, selon le bouddhisme, aux 108 désirs et tourments humains.",
+     "en": "The 108 strokes answer, in Buddhism, the 108 earthly desires and torments."
+    },
+    {
+     "fr": "Les soba se coupent facilement : on « coupe » ainsi avec les peines de l'année ; longues, elles souhaitent aussi une longue vie.",
+     "en": "Soba break easily: a way to \"cut\" with the year's hardships; long, they also wish a long life."
+    },
+    {
+     "fr": "Beaucoup regardent le Kōhaku de la NHK, un concours de chansons entre l'équipe rouge des femmes et l'équipe blanche des hommes.",
+     "en": "Many watch NHK's Kōhaku, a song contest between a red team of women and a white team of men."
+    }
+   ],
+   "words": [
+    {
+     "jp": "大晦日",
+     "reading": "おおみそか",
+     "fr": "le 31 décembre",
+     "en": "New Year's Eve"
+    },
+    {
+     "jp": "そば",
+     "reading": "そば",
+     "fr": "les nouilles de sarrasin",
+     "en": "buckwheat noodles",
+     "slug": "soba"
+    },
+    {
+     "jp": "除夜の鐘",
+     "reading": "じょやのかね",
+     "fr": "les cloches de la nuit du Nouvel An",
+     "en": "New Year's Eve bell"
+    },
+    {
+     "jp": "寺",
+     "reading": "てら",
+     "fr": "le temple bouddhique",
+     "en": "Buddhist temple",
+     "slug": "tera"
+    }
+   ],
+   "sources": [
+    {
+     "label": "nippon.com, Ōmisoka",
+     "url": "https://www.nippon.com/en/nipponblog/m00060/omisoka-ringing-out-the-year-in-japan.html"
+    }
+   ],
+   "dates": {
+    "2026": {
+     "start": "2026-12-31",
+     "end": "2026-12-31",
+     "day": "2026-12-31"
+    },
+    "2027": {
+     "start": "2027-12-31",
+     "end": "2027-12-31",
+     "day": "2027-12-31"
+    }
+   },
+   "branch": null
+  }
+ ]
+}

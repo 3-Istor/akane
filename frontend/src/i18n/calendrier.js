@@ -1,0 +1,38 @@
+// The texts of the calendar's "?" sheet (components/calendar/CalendarSheet.jsx), kept out of the main chunk: registered
+// by addTexts at the top of that module. Same keys in both languages (i18n.test.js).
+export default {
+  fr: {
+    'calsheet.label': "Le calendrier d'Akane : {name}",
+    'calsheet.close': 'Fermer',
+    'calsheet.loading': 'Kon tourne les pages du calendrier…',
+    'calsheet.error': "Cette page du calendrier n'a pas pu s'ouvrir. Réessaie dans un moment.",
+    'calsheet.span': 'Du {start} au {end}',
+    'calsheet.day': 'Le {day}',
+    'calsheet.today': "Aujourd'hui",
+    'calsheet.sekki': 'Le sekki',
+    'calsheet.ko': 'Le kō',
+    'calsheet.koSpan': 'du {start} au {end}',
+    'calsheet.how': 'Comment on la vit',
+    'calsheet.howAlmanac': 'Les noms',
+    'calsheet.facts': 'Bon à savoir',
+    'calsheet.words': 'Les mots',
+    'calsheet.sources': 'Sources',
+  },
+  en: {
+    'calsheet.label': "Akane's calendar: {name}",
+    'calsheet.close': 'Close',
+    'calsheet.loading': 'Kon is turning the calendar pages…',
+    'calsheet.error': 'This calendar page could not open. Try again in a moment.',
+    'calsheet.span': 'From {start} to {end}',
+    'calsheet.day': 'On {day}',
+    'calsheet.today': 'Today',
+    'calsheet.sekki': 'The sekki',
+    'calsheet.ko': 'The kō',
+    'calsheet.koSpan': 'from {start} to {end}',
+    'calsheet.how': 'How it is lived',
+    'calsheet.howAlmanac': 'The names',
+    'calsheet.facts': 'Good to know',
+    'calsheet.words': 'Words',
+    'calsheet.sources': 'Sources',
+  },
+}

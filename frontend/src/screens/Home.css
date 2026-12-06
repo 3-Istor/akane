@@ -41,6 +41,9 @@
 }
 
 .home__session .btn__sub {
+  /* Narrower than the button, whatever its decor: the calendar's drawings stand in the bands on either side
+     (components/calendar/Living.jsx), and the layout never changes when they come. */
+  max-width: calc(100% - 112px);
   font-family: var(--font-body);
   font-size: 14px;
   text-align: center;
@@ -473,4 +476,16 @@
 .home__extra-seal {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+/* Le calendrier d'Akane: the session button's decor lies under its label (components/calendar/Living.jsx); a soft
+   halo of deep vermilion keeps the label at its contrast wherever a light piece of the decor passes under it. */
+.home__session--living {
+  position: relative;
+}
+
+.home__session--living > span:not(.btn__decor) {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 3px #8e2615, 0 0 8px #8e2615;
 }

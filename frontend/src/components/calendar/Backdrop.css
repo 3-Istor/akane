@@ -1,0 +1,54 @@
+/* Le calendrier d'Akane: Home's backdrop, fixed behind the content (z-index -1, like the seigaiha at the foot of the
+   page), quiet: tiles on the indigo of the page. */
+.home-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-backdrop__layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+/* The stars, the asanoha and the season's marks cover the field, faint. */
+.home-backdrop__layer--stars,
+.home-backdrop__layer--sprinkle {
+  background-size: 400px 400px;
+}
+
+.home-backdrop__layer--asanoha {
+  background-size: 40px 69.28px;
+  opacity: 0.55;
+}
+
+/* The garland and the gold clouds hang just under the shrine's picture (its height is three quarters of its width). */
+.home-backdrop__layer--garland,
+.home-backdrop__layer--clouds {
+  background-repeat: repeat-x;
+  background-position: center calc(min(100vw - 28px, 452px) * 0.75 - 6px);
+}
+
+.home-backdrop__layer--garland {
+  background-size: 400px 64px;
+}
+
+.home-backdrop__layer--clouds {
+  background-size: 600px 90px;
+  opacity: 0.85;
+}
+
+.home-backdrop__layer--milky {
+  background-repeat: repeat-x;
+  background-size: 600px 240px;
+  background-position: center 60px;
+}
+
+/* The hills at the foot of the page. */
+.home-backdrop__layer--hills {
+  background-repeat: repeat-x;
+  background-size: 800px 180px;
+  background-position: center bottom;
+}
