@@ -406,12 +406,6 @@ export default function Home() {
         </p>
       )}
 
-      {me?.level_offer && !offerGone && (
-        <Suspense fallback={null}>
-          <LevelOffer onAnswered={() => setOfferGone(true)} />
-        </Suspense>
-      )}
-
       {/* The omikuji comes with the session, right under its button, above the other cards. */}
       {!showInvite && session?.completed_today && <Omikuji />}
 
@@ -484,6 +478,13 @@ export default function Home() {
           </span>
           <Icon name="chevron-right" size={20} />
         </a>
+      )}
+
+      {/* Last of the cards: its lazy chunk comes after Home is drawn and never pushes another one down (CLS 0). */}
+      {me?.level_offer && !offerGone && (
+        <Suspense fallback={null}>
+          <LevelOffer onAnswered={() => setOfferGone(true)} />
+        </Suspense>
       )}
 
       {decorReady && calendar && (

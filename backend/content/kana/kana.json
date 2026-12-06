@@ -146,7 +146,7 @@
      "r": "sa",
      "audio": "sa",
      "trick_fr": "Une croix sur une courbe : un **sa**ge à la barbe recourbée.",
-     "trick_en": "A cross over a curve: someone **sa**wing a log.",
+     "trick_en": "A cross over a curve: a **sa**lsa dancer's twirl.",
      "look": [
       "ち",
       "き"
@@ -158,7 +158,7 @@
      "r": "shi",
      "audio": "shi",
      "trick_fr": "Une mèche qui tombe : le **chi**gnon s'est défait.",
-     "trick_en": "A single lock of hair: **she** let her hair down.",
+     "trick_en": "A fishing hook: **she** caught a fish.",
      "look": [
       "つ",
       "く"
@@ -215,7 +215,7 @@
      "r": "ta",
      "audio": "ta",
      "trick_fr": "Une croix plantée près de deux cailloux : le **ta**s de pierres qui balise le sentier.",
-     "trick_en": "A cross planted by two stones: a **ta**lly marker on a trail.",
+     "trick_en": "A cross planted by two stones: \"**Ta**-da!\", the trail is marked.",
      "look": [
       "な",
       "に"
@@ -226,7 +226,7 @@
      "k": "ち",
      "r": "chi",
      "audio": "chi",
-     "trick_fr": "Un 5 vu dans un miroir : le **chi**ffre cinq à l'envers.",
+     "trick_fr": "Un 5 vu dans un miroir : on trinque à l'envers, « **tchi**n-tchin ! ».",
      "trick_en": "A 5 seen in a mirror: a **chee**ky backwards five.",
      "look": [
       "さ",
@@ -284,7 +284,7 @@
      "r": "na",
      "audio": "na",
      "trick_fr": "Une croix qui plonge et fait une boucle : le **na**geur saute à l'eau.",
-     "trick_en": "A cross diving into a loop: a **na**val diver hitting the water.",
+     "trick_en": "A cross diving into a loop: \"**Nah**, too cold!\" says the diver, too late.",
      "look": [
       "た",
       "ま"
@@ -353,7 +353,7 @@
      "k": "は",
      "r": "ha",
      "audio": "ha",
-     "trick_fr": "Un poteau et un petit **ha**mac noué à côté.",
+     "trick_fr": "Un poteau et un petit hamac noué à côté, où l'on rit : « **Ha** ha ! ».",
      "trick_en": "A post with a little **ha**mmock tied to it.",
      "look": [
       "ほ",
@@ -365,7 +365,7 @@
      "k": "ひ",
      "r": "hi",
      "audio": "hi",
-     "trick_fr": "Une coupe à deux anses, levée bien haut : c'est **hi**storique !",
+     "trick_fr": "Une coupe à deux anses, levée bien haut : « **Hi**p hip hip, hourra ! ».",
      "trick_en": "A wide cup with two little handles, raised high: **he** won the trophy.",
      "look": [
       "い",
@@ -549,7 +549,7 @@
      "r": "ri",
      "audio": "ri",
      "trick_fr": "Deux **ri**deaux qui tombent, l'un plus long que l'autre.",
-     "trick_en": "Two strands of **ri**ce noodle hanging from chopsticks.",
+     "trick_en": "Two threads hanging off a **ree**l, one longer than the other.",
      "look": [
       "い"
      ],
@@ -583,8 +583,8 @@
      "k": "ろ",
      "r": "ro",
      "audio": "ro",
-     "trick_fr": "Comme る sans la boucle : la **ro**ue a perdu son moyeu.",
-     "trick_en": "Like る without the loop: a **ro**ad with no roundabout.",
+     "trick_fr": "Comme る, mais sa boucle a été **ro**gnée.",
+     "trick_en": "Like る, but its loop got **ro**bbed.",
      "look": [
       "る",
       "そ"
@@ -1413,6 +1413,7 @@
      "audio": "nu",
      "pair": "ぬ",
      "look": [
+      "ス",
       "メ",
       "ネ"
      ],
@@ -1442,8 +1443,8 @@
      "write": true
     }
    ],
-   "note_fr": "ナ est な sans sa boucle. ニ est に sans son poteau. ヌ ressemble à ス avec un trait en plus. ノ est un seul trait, comme une barre oblique.",
-   "note_en": "ナ is な without its loop. ニ is に without its post. ヌ looks like ス with an extra stroke. ノ is a single slash.",
+   "note_fr": "ナ est な sans sa boucle. ニ est に sans son poteau. ヌ ressemble à ス, mais son petit trait croise le premier. ノ est un seul trait, comme une barre oblique.",
+   "note_en": "ナ is な without its loop. ニ is に without its post. ヌ looks like ス, but its short stroke crosses the first one. ノ is a single slash.",
    "words": [
     {
      "jp": "バナナ",
