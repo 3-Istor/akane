@@ -7,5 +7,5 @@ export const PRACTICES = [
   { id: 'dojo', flag: 'ear_dojo', href: '#/dojo', hanko: '耳', title: 'progress.dojo', sub: 'progress.dojoSub' },
   { id: 'jlpt', flag: 'jlpt', href: '#/jlpt', hanko: '試', title: 'jlpt.progressLink', sub: 'jlpt.progressSub' },
   { id: 'scenes', flag: 'speaking', href: '#/scenes', hanko: '言', title: 'scenes.progressLink', sub: 'scenes.progressSub' },
-  { id: 'survival', flag: 'survival', href: '#/survie', hanko: '旅', title: 'survival.homeLink', sub: 'survival.homeLinkSub' },
+  { id: 'survival', flag: 'survival', href: '#/survie', hanko: '旅', title: 'home.survivalLink', sub: 'home.survivalLinkSub' },
 ]

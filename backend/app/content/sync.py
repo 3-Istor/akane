@@ -20,6 +20,7 @@ from app.content import expressions as expressions_content
 from app.content import quartiers as quartiers_content
 from app.content import origins as origins_content
 from app.content import news as news_content
+from app.content import calendrier as calendrier_content
 from app.models import Item, Story
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
@@ -97,6 +98,9 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     # Les nouveautés: the entries stay in their file (read by the app); a broken one stops the release here.
     if (content_dir / "news.json").exists():
         news_content.load(content_dir / "news.json")
+    # Le calendrier d'Akane: sekki, kō and festivals with their dates stay in their file; checked against the words here.
+    if (content_dir / "calendrier.json").exists():
+        calendrier_content.load(content_dir / "calendrier.json", {w.slug: w.jp for w in words})
     report = SyncReport(jlpt_items=len(jlpt))
 
     items = {i.slug: i for i in db.scalars(select(Item))}

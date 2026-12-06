@@ -32,7 +32,7 @@ describe('Session while it loads', () => {
   it('takes the calm end at once when Home said this morning that no card is left', () => {
     const items = {
       'akane.home.last': '1',
-      'akane.home.1': JSON.stringify({ v: 1, user: 1, day: parisDay(), me: {}, session: { reviews: 0, readings: 0, fresh: 0 } }),
+      'akane.home.1': JSON.stringify({ v: 2, user: 1, day: parisDay(), me: {}, session: { reviews: 0, readings: 0, fresh: 0 } }),
     }
     vi.stubGlobal('localStorage', { getItem: (k) => items[k] ?? null, setItem() {}, removeItem() {} })
     const html = renderToStaticMarkup(createElement(Session))

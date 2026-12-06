@@ -25,7 +25,7 @@
   "cls_max": 0.01
  },
  "budgets": {
-  "cold": {"fcp_ms": 700, "ready_ms": 1000, "complete_ms": 1200, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500, "bytes": 665600, "font_bytes": 266240},
+  "cold": {"fcp_ms": 700, "ready_ms": 1000, "complete_ms": 1200, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500, "bytes": 675840, "font_bytes": 266240},
   "warm": {"fcp_ms": 400, "ready_ms": 450, "complete_ms": 600, "cls_max": 0.05, "frame_p95_ms": 50, "busy_ms": 500}
  }
 }

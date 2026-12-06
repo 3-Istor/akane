@@ -280,6 +280,12 @@ Object.assign(RECIPES, {
     tone(c, at, { freq: 392, type: 'triangle', peak: PEAK * 0.4, attack: 0.08, decay: 0.42, filter: 900 })
     tone(c, at + 0.03, { freq: 587.33, type: 'sine', peak: PEAK * 0.2, attack: 0.08, decay: 0.36 })
   },
+  // Le calendrier d'Akane, the living session button: the shrine's suzu shaken (three small bells), the taiko struck.
+  suzu: (c, at) => [0, 0.06, 0.13].forEach((d, i) => bell(c, at + d, 2093 + i * 140, PEAK * 0.3, 0.4)),
+  taiko: (c, at) => {
+    tone(c, at, { freq: 96, to: 62, peak: PEAK * 0.9, attack: 0.004, decay: 0.32, filter: 300 })
+    noise(c, at, { freq: 180, q: 0.8, peak: PEAK * 0.35, decay: 0.06 })
+  },
 })
 
 export const SOUNDS = Object.keys(RECIPES)

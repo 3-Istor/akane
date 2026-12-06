@@ -58,7 +58,7 @@ export default function SurvivalDemo({ onTry }) {
                   <span lang="ja">{l.match.reading}</span> · {l.match[lang]}
                 </span>
               ) : (
-                <span>{t('survival.notInKit')}</span>
+                <span>{t('lab.survivalNotInKit')}</span>
               )}
             </li>
           ))}

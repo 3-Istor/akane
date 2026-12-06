@@ -14,7 +14,11 @@ import { gzipSync } from 'node:zlib'
 //   ALL       every file of the build: what the cache may keep (anything else is dropped once the build is active).
 // The precache's gzip size is checked against budget.json `serviceWorker.precacheGzip` (a build over it fails).
 
-const NOT_PRECACHED_CHUNKS = new Set(['patterns', 'en'])
+// Decor and CalendarSheet: le calendrier d'Akane's decor and "?" sheet, kept by the cache at their first use (decoration,
+// never needed offline: Home draws the plain button without them).
+const NOT_PRECACHED_CHUNKS = new Set(['patterns', 'en', 'Decor', 'CalendarSheet'])
+// The drawings of the living session button, one small chunk each: fetched for the design of the day only.
+const CALENDAR_ART = /\/src\/art\/calendrier\//
 // The SVG of the flattened shrine scenes (tools/art/flatten.py): the page draws their atlases; the SVG is only a
 // fallback, and OFFLINE_SCENE's stands for all of them offline.
 const FLAT_SVG = /\/src\/art\/scene-(?!cuisine|village)[\w-]+\.svg/
@@ -35,6 +39,7 @@ export function swLists(bundle, html, worldPatterns = []) {
     const ids = idsOf(c)
     return (
       NOT_PRECACHED_CHUNKS.has(c.name) ||
+      (ids.length > 0 && ids.every((id) => CALENDAR_ART.test(id))) ||
       ids.some((id) => worldPatterns.some((p) => id.includes(p))) ||
       (ids.length > 0 && ids.every((id) => FLAT_SVG.test(id) && !id.includes(OFFLINE_SVG)))
     )
