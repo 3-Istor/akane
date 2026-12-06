@@ -1,5 +1,5 @@
 {
-  "_doc": "Lectures imposées à VOICEVOX. text : fragment exact du contenu (avec assez de contexte pour ne toucher que la lecture fausse) ; say : ce que le moteur lit à la place, en kana. Le plus long fragment gagne, de gauche à droite. Le contenu affiché ne change pas. Voir tools/voice/README.md, section « Lectures corrigées ».",
+  "_doc": "Lectures imposées à VOICEVOX. text : fragment exact du contenu (avec assez de contexte pour ne toucher que la lecture fausse) ; say : ce que le moteur lit à la place, en kana. Le plus long fragment gagne, de gauche à droite. Le contenu affiché ne change pas. scope « monde » : seulement les répliques du monde (monde_voices.py) ; sans scope, partout. Voir tools/voice/README.md, section « Lectures corrigées ».",
   "overrides": [
     {"text": "雪はあまり降りません", "say": "ゆきはあまりふりません", "note": "降る (tomber, la neige), lu おりません (descendre)"},
     {"text": "雨が降りました", "say": "あめがふりました", "note": "降る (tomber, la pluie), lu おりました ; 電車を降りました reste おりました"},
@@ -16,6 +16,7 @@
     {"text": "10ぷん", "say": "10分", "note": "JLPT n5-li-05, lu ジュウプン ; l'item porte sur ce retard ; 10分 donne ジュップン d'un seul tenant"},
     {"text": "駅まで十分です", "say": "駅まで10分です", "note": "dix minutes (exemple de juppun), le dictionnaire lit 十分 じゅうぶん (assez) ; 10分 évite la coupure ジュッ/プン"},
     {"text": "ここから十分ぐらい", "say": "ここから10分ぐらい", "note": "dix minutes, pas じゅうぶん"},
-    {"text": "バスは十分後", "say": "バスは10分後", "note": "dans dix minutes, pas じゅうぶん ; 三十分後 n'est pas touché"}
+    {"text": "バスは十分後", "say": "バスは10分後", "note": "dans dix minutes, pas じゅうぶん ; 三十分後 n'est pas touché"},
+    {"text": "むかしはね", "say": "むかしわね", "note": "le monde (Obaachan) : la particule は lue ハ dans une ligne toute en kana", "scope": "monde"}
   ]
 }

@@ -437,7 +437,7 @@ export function EndBody({ d, items, onAddWords, onClose }) {
 
 // ---------------------------------------------------------------- the bag
 
-export function Bag({ inventory, items, words, onAddWords, onClose, busy }) {
+export function Bag({ inventory, items, words, secrets, onAddWords, onClose, busy }) {
   const t = useT()
   const first = useRef(null)
   useEffect(() => first.current?.focus(), [])
@@ -496,6 +496,43 @@ export function Bag({ inventory, items, words, onAddWords, onClose, busy }) {
           </Button>
         </div>
       )}
+      {/* Mes découvertes (PR 5): the secrets found, each with its word and its fact; never a total nor a share. */}
+      <section className="monde-discoveries" aria-labelledby="monde-discoveries-title">
+        <h3 id="monde-discoveries-title" className="monde-sheet__ask">
+          <span lang="ja">はっけん</span> · {t('monde.discoveries')}
+        </h3>
+        {(secrets ?? []).length === 0 ? (
+          <p className="monde-sheet__note monde-sheet__note--soft">{t('monde.discoveriesNone')}</p>
+        ) : (
+          <>
+            <ul className="monde-discoveries__list">
+              {secrets.map((d) => (
+                <li key={d.id} className="monde-discoveries__item">
+                  <p className="monde-discoveries__title">
+                    <span lang="ja">{d.title_jp}</span> <span>{d.title_fr}</span>
+                  </p>
+                  {d.word && (
+                    <p className="monde-discoveries__word">
+                      <span lang="ja" className="monde-offer__jp">
+                        {d.word.jp}
+                      </span>
+                      {d.word.reading !== d.word.jp && (
+                        <span lang="ja" className="monde-offer__reading">
+                          {d.word.reading}
+                        </span>
+                      )}
+                      <span className="monde-offer__meaning">{d.word.meaning_fr}</span>
+                      <ListenWord slug={d.word.slug} word={d.word.jp} />
+                    </p>
+                  )}
+                  <p className="monde-discoveries__fact">{d.fact}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="monde-sheet__note monde-sheet__note--soft">{t('monde.discoveriesMore')}</p>
+          </>
+        )}
+      </section>
     </div>
   )
 }

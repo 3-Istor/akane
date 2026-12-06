@@ -18,14 +18,21 @@ Output (frontend/public/audio/monde/):
     ecoute/<key>.m4a  a `listen` step's word: a copy of audio/words/<slug>.m4a under an opaque name (key = salted hash
                       of the quest, the step and the word, `listen_key` in app/content/monde.py), so the app never
                       asks for a file named after the answer; listed in index.json as "ecoute/<key>"
+    manifest.json     {"<npc>/<key>": "<text said>"} for the files whose text sent to the engine is not the line's
+                      own: the corrections of tools/voice/readings.json (`--readings`), applied as akane_voice.py does
+                      (overrides without scope, or with "scope": "monde"). The key stays the hash of the line as shown,
+                      the same as the app's: a correction added or removed regenerates only the files whose said text
+                      changed, under the same name, and make_index.py gives them a new ?v= in audio/versions.json.
 A line naming the player ({name}) is never voiced: no voice can know a name in advance. After a build, rerun
-tools/voice/make_index.py so audio/versions.json knows the new files.
+tools/voice/make_index.py so audio/versions.json knows the new files. `lines` also warns about a particle は or へ
+ending a word in a line written in kana only, that no correction covers: the engine may read it ハ or ヘ.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +48,7 @@ OUT = ROOT / "frontend" / "public" / "audio" / "monde"
 INDEX_VERSION = 1
 NAME = "{name}"
 WORDS = ROOT / "frontend" / "public" / "audio" / "words"
+MANIFEST = "manifest.json"
 LISTEN_SALT = "akane-ecoute-2026"  # the same as app/content/monde.py (test_monde_voices.py checks it)
 
 
@@ -112,13 +120,19 @@ def _step_lines(step: dict) -> list[dict]:
     return out
 
 
-def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None = None) -> list[dict]:
-    """[{npc, key, text, voice, where}] for every line one can voice, once per (npc, key)."""
+def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None = None,
+            overrides: list[dict] | None = None) -> list[dict]:
+    """[{npc, key, text, said, overrides, voice, where, seg}] for every line one can voice, once per (npc, key).
+    `said`: the text sent to the engine, `text` with the readings `overrides` applied."""
     npcs = {p.stem: _read(p) for p in sorted((content / "pnj").glob("*.json"))}
     found: list[tuple[str, dict]] = []
     if quest is None:
         for nid, data in npcs.items():
             found += [(f"pnj/{nid}", i["line"]) for i in data.get("idle", [])]
+        # PR 5: what the secrets say (secrets.json), voiced like any line.
+        if (content / "secrets.json").exists():
+            for sec in _read(content / "secrets.json"):
+                found += [(f"secret/{sec['id']}", s["line"]) for s in sec.get("say", [])]
     for path in sorted((content / "quetes").glob("*.json")):
         if path.name.startswith("_"):
             continue
@@ -140,7 +154,52 @@ def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None =
         if (who, key) in seen:
             continue
         seen.add((who, key))
-        out.append({"npc": who, "key": key, "text": text, "voice": voice, "where": where})
+        said, used = av.apply_readings(text, overrides or [])
+        out.append({"npc": who, "key": key, "text": text, "said": said, "overrides": used, "voice": voice,
+                    "where": where, "seg": [x.get("t", "") for x in line["seg"]]})
+    return out
+
+
+def read_manifest(out: Path) -> dict:
+    path = out / MANIFEST
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def write_manifest(out: Path, manifest: dict) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / MANIFEST
+    if manifest:
+        path.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
+    elif path.is_file():
+        path.unlink()
+
+
+def to_make(out: Path, jobs: list[dict], manifest: dict) -> list[dict]:
+    """The lines whose file is missing, or was said with another text than the one they would be said with now
+    (a file without a manifest entry was said as shown)."""
+    return [j for j in jobs if not (out / j["npc"] / f"{j['key']}.m4a").is_file()
+            or manifest.get(f"{j['npc']}/{j['key']}", j["text"]) != j["said"]]
+
+
+KANA = re.compile(r"^[\u3040-\u30ffー・、。！？「」『』（）…〜～!?.,\s]*$")
+PARTICLE_WORDS = {"こんにちは", "こんばんは"}  # greetings the engine says with わ
+
+
+def particle_warnings(jobs: list[dict]) -> list[str]:
+    """Lines written in kana only where a word ends with the particle は or へ and no correction covers it: the
+    engine may say ハ or ヘ. A warning to listen, never a failure."""
+    out = []
+    for j in jobs:
+        if not KANA.match(j["text"]):
+            continue
+        for t in j.get("seg", []):
+            t = t.strip()
+            if not t or t[-1] not in "はへ" or t in PARTICLE_WORDS:
+                continue
+            if t in j["said"]:  # still said as written
+                out.append(f"{j['npc']}/{j['key']}\t{j['where']}\t{t}\t{j['text']}")
+                break
     return out
 
 
@@ -182,33 +241,57 @@ def synthesize(engine: str, style: int, text: str, voice: dict) -> bytes:
                    headers={"Content-Type": "application/json"})
 
 
+def _overrides(args) -> list[dict]:
+    return av.load_readings(Path(args.readings) if args.readings else None, world=True)
+
+
 def cmd_lines(args) -> int:
-    for j in collect(quest=args.quest, npc=args.npc):
-        print(f"{j['npc']}/{j['key']}\t{j['where']}\t{j['text']}")
+    jobs = collect(quest=args.quest, npc=args.npc, overrides=_overrides(args))
+    for j in jobs:
+        said = f"\t(said {j['said']})" if j["said"] != j["text"] else ""
+        print(f"{j['npc']}/{j['key']}\t{j['where']}\t{j['text']}{said}")
+    warnings = particle_warnings(jobs)
+    if warnings:
+        print(f"warning: {len(warnings)} kana-only lines with a particle は or へ that the engine may read ハ or ヘ "
+              "(listen, then add a correction with scope monde to tools/voice/readings.json):", file=sys.stderr)
+        for w in warnings:
+            print(f"  {w}", file=sys.stderr)
     return 0
 
 
 def cmd_build(args) -> int:
-    jobs = collect(quest=args.quest, npc=args.npc)
-    todo = [j for j in jobs if not (OUT / j["npc"] / f"{j['key']}.m4a").is_file()]
+    jobs = collect(quest=args.quest, npc=args.npc, overrides=_overrides(args))
+    manifest = read_manifest(OUT)
+    todo = to_make(OUT, jobs, manifest)
     print(f"{len(jobs)} lines, {len(todo)} to make")
     if args.dry_run:
         for j in todo:
-            print(f"  {j['npc']}/{j['key']}  {j['text']}")
+            said = f"  (said {j['said']})" if j["said"] != j["text"] else ""
+            print(f"  {j['npc']}/{j['key']}  {j['text']}{said}")
         return 0
     speakers = av.list_speakers(args.engine)
     failed = 0
     for n, j in enumerate(todo, 1):
+        name = f"{j['npc']}/{j['key']}"
         try:
-            wav = synthesize(args.engine, style_id(speakers, j["voice"] or {}), j["text"], j["voice"] or {})
+            wav = synthesize(args.engine, style_id(speakers, j["voice"] or {}), j["said"], j["voice"] or {})
             av.encode_audio(wav, OUT / j["npc"] / j["key"])
+            if j["said"] != j["text"]:
+                manifest[name] = j["said"]
+            else:
+                manifest.pop(name, None)
+            write_manifest(OUT, manifest)
         except Exception as e:  # one line failing never stops the others
             failed += 1
-            print(f"  failed {j['npc']}/{j['key']}: {e}")
+            print(f"  failed {name}: {e}")
         if n % 10 == 0:
             print(f"[{n}/{len(todo)}] failed={failed}")
     copy_listen()
-    index = write_index(OUT, collect())
+    every = collect()
+    # A line gone from the content (or its voice changed: a new key) leaves no entry behind.
+    keys = {f"{j['npc']}/{j['key']}" for j in every}
+    write_manifest(OUT, {k: v for k, v in manifest.items() if k in keys})
+    index = write_index(OUT, every)
     print(f"index.json: {len(index['lines'])} lines, credits {', '.join(index['credits'])}")
     return 1 if failed else 0
 
@@ -233,6 +316,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp = sub.add_parser(name)
         sp.add_argument("--quest")
         sp.add_argument("--npc")
+        sp.add_argument("--readings", default=str(av.DEFAULT_READINGS),
+                        help="pronunciation corrections (default tools/voice/readings.json; '' for none)")
         if name == "build":
             sp.add_argument("--engine", default=av.DEFAULT_ENGINE)
             sp.add_argument("--dry-run", action="store_true")

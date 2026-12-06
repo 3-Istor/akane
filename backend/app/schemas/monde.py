@@ -80,3 +80,10 @@ class WorldSettingsIn(BaseModel):
 class WorldSettingsOut(BaseModel):
     hidden: bool
     house_public: bool
+
+
+class SecretIn(BaseModel):
+    """Where the app stands when the learner touched the secret's prop or inhabitant (taken when reachable)."""
+    zone: str | None = Field(default=None, max_length=40)
+    x: int | None = Field(default=None, ge=0, le=200)
+    y: int | None = Field(default=None, ge=0, le=200)

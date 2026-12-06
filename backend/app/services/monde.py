@@ -15,9 +15,11 @@ Presence of others (PR 4, services/presence.py) reads world_players by (zone, se
 see is {public_name, avatar, zone, x, y, facing, emote, emote_at} and, if its owner opened it, the house's placed
 pieces: never `progress` nor the bag of `world_items`.
 """
+import hashlib
+import math
 import random
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import date as date_, datetime, timedelta, timezone
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
@@ -49,7 +51,7 @@ GO_REACH_SLACK = 3
 ROOM = "maison"  # the learner's house (zones/maison.json)
 # The world's writes, counted in the database (world_actions) so the cap holds whatever pod answers: answers to the
 # quests' steps and layouts of the house, per minute.
-RATE = {"step": 30, "house": 30, "emote": 10}
+RATE = {"step": 30, "house": 30, "emote": 10, "secret": 30}
 RATE_WINDOW = timedelta(minutes=1)
 RATE_KEEP = timedelta(minutes=10)  # rows older than this are of no use: purged, for every learner, at each write
 
@@ -155,6 +157,73 @@ def season(now: datetime) -> str:
     return "printemps" if 3 <= m <= 5 else "ete" if 6 <= m <= 8 else "automne" if 9 <= m <= 11 else "hiver"
 
 
+WEEKDAYS = ("lun", "mar", "mer", "jeu", "ven", "sam", "dim")
+# The village's weather of the day (PR 5), the same for every learner: seeded by the Paris day, a rainy day about
+# one in five (one in three in June, the rainy season), snow on about a third of the winter days. The engine draws
+# it (rain, heavier snow), and a secret waits for it (the rain cat under the kissaten's awning).
+RAIN_SHARE = {"printemps": .2, "ete": .22, "automne": .22}
+JUNE_RAIN = .35
+SNOW_SHARE = .3
+
+
+def weather(now: datetime) -> str:
+    local = now.astimezone(days.PARIS)
+    r = int(hashlib.sha1(f"akane-meteo|{local.date().isoformat()}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+    sea = season(now)
+    if sea == "hiver":
+        return "neige" if r < SNOW_SHARE else "clair"
+    return "pluie" if r < (JUNE_RAIN if local.month == 6 else RAIN_SHARE[sea]) else "clair"
+
+
+SYNODIC = 29.530588853  # days from one new moon to the next
+NEW_MOON = datetime.fromisoformat("2000-01-06T18:14:00+00:00")
+
+
+def moon_age(now: datetime) -> float:
+    """Days since the last new moon (0 to 29.5), the mean synodic month from a known new moon: within half a day of
+    the real phase, enough for a full moon seen from the village."""
+    return ((now - NEW_MOON).total_seconds() / 86400) % SYNODIC
+
+
+def full_moon(now: datetime) -> bool:
+    return abs(moon_age(now) - SYNODIC / 2) <= 1.0
+
+
+def _clock(now: datetime) -> str:
+    return now.astimezone(days.PARIS).strftime("%H:%M")
+
+
+def in_hours(now: datetime, span) -> bool:
+    start, end = span
+    t = _clock(now)
+    return start <= t < end if start < end else (t >= start or t < end)
+
+
+def clock_holds(when: "content.When | None", now: datetime) -> bool:
+    """The conditions on the clock and the sky only (CLOCK_KEYS): what an inhabitant's hours or a prop's `when` read."""
+    if when is None:
+        return True
+    local = now.astimezone(days.PARIS)
+    if when.daypart_in and daypart(now) not in when.daypart_in:
+        return False
+    if when.season_in and season(now) not in when.season_in:
+        return False
+    if when.date_between:
+        today = local.strftime("%m-%d")
+        start, end = when.date_between
+        if not (start <= today <= end if start <= end else (today >= start or today <= end)):
+            return False
+    if when.hours and not in_hours(now, when.hours):
+        return False
+    if when.weekday_in and WEEKDAYS[local.weekday()] not in when.weekday_in:
+        return False
+    if when.weather_in and weather(now) not in when.weather_in:
+        return False
+    if when.full_moon is not None and full_moon(now) != when.full_moon:
+        return False
+    return True
+
+
 # ---------------------------------------------------------------- what the learner has
 
 class Ctx:
@@ -220,16 +289,8 @@ class Ctx:
             return False
         if when.retained_at_least is not None and self.retained() < when.retained_at_least:
             return False
-        if when.daypart_in and daypart(self.now) not in when.daypart_in:
+        if not clock_holds(when, self.now):
             return False
-        if when.season_in and season(self.now) not in when.season_in:
-            return False
-        if when.date_between:
-            today = self.now.astimezone(days.PARIS).strftime("%m-%d")
-            start, end = when.date_between
-            inside = start <= today <= end if start <= end else (today >= start or today <= end)
-            if not inside:
-                return False
         if when.flag and when.flag not in self.flags():
             return False
         if when.not_flag and when.not_flag in self.flags():
@@ -245,6 +306,135 @@ class Ctx:
         return True
 
 
+# ---------------------------------------------------------------- the mist, Kon's tails (PR 5)
+
+# What the retained words bring Kon (bible-lore.md section 7): never lost once reached (progress["kon_best"]).
+KON_BELL, KON_GOLD, KON_SHADOW = 10, 100, 200
+KON_TAILS = ((1000, 4), (500, 3), (250, 2))
+
+
+def area_open(ctx: "Ctx", area: content.Area) -> bool:
+    return DEBUG or ctx.retained() >= area.opens_at
+
+
+def under_mist(ctx: "Ctx", zone: content.Zone, x: float, y: float) -> content.Area | None:
+    """The closed area this tile lies in (nobody walks there yet), or None. Reads the retained words only when the
+    tile is in an area."""
+    area = zone.area_at(x, y)
+    return area if area is not None and not area_open(ctx, area) else None
+
+
+def areas_out(ctx: "Ctx") -> dict:
+    """{zone: {area: {open, left}}}: what the mist still hides and how many retained words lift it."""
+    out = {}
+    for z in content.content().zones.values():
+        if z.areas:
+            out[z.id] = {a.id: {"open": area_open(ctx, a), "left": max(0, a.opens_at - ctx.retained())} for a in z.areas}
+    return out
+
+
+def kon_look(ctx: "Ctx") -> dict:
+    """Kon as the retained words made him: the bell at his neck shines (10), gold rims his ears (100), his shadow has
+    two tails (200), a second tail (250), a third (500), a fourth (1000). The best ever reached is kept: a tail is
+    never lost (the lanterns of the map tell the honest count)."""
+    progress = ctx.progress
+    best = max(int(progress.get("kon_best") or 0), ctx.retained())
+    if best > int(progress.get("kon_best") or 0):
+        ctx.row.progress = {**progress, "kon_best": best}
+    tails = next((n for at, n in KON_TAILS if best >= at), 1)
+    return {"tails": tails, "bell": best >= KON_BELL, "gold": best >= KON_GOLD, "shadow": best >= KON_SHADOW,
+            "next": next((at for at in (KON_BELL, KON_GOLD, KON_SHADOW, 250, 500, 1000) if best < at), None)}
+
+
+# ---------------------------------------------------------------- the requests of the day (PR 5)
+
+DAILY_MAX = 2  # one request of the day, a second once the first is done, never a third
+DAILY_REST = timedelta(days=6)  # a request done is not asked again for this long, while others are there
+# A request of the day is offered even to a beginner: when none has COVERAGE of its words met, the few with the most
+# met words still come (every word of a request is glossed), so the requests never wait for hundreds of cards.
+DAILY_CLOSEST = 3
+
+
+def _offerable(ctx: "Ctx", quest: content.Quest, words: bool = True) -> str | None:
+    """None when the quest may be offered now, else why not: requires, words (with the first unknown one), week.
+    `words=False`: the share of words met is not asked (the requests of the day, see daily_picks)."""
+    if DEBUG:
+        return None
+    if not ctx.holds(quest.requires):
+        return "requires"
+    if not quest.starter and words:
+        words = quest.known_words()
+        known = ctx.card_states(set(words))
+        if words and len(known) < COVERAGE * len(words):
+            return "words"
+        if quest.kind == "main":
+            for other in content.content().quests.values():
+                at = ctx.quest(other.id).get("done_at")
+                if other.kind == "main" and not other.starter and at and \
+                        ctx.now - datetime.fromisoformat(at) < MAIN_EVERY:
+                    return "week"
+    return None
+
+
+def _coverage(ctx: "Ctx", quest: content.Quest) -> float:
+    """The share of the quest's words with a meaning card introduced (1 for a quest with none)."""
+    words = quest.known_words()
+    return len(ctx.card_states(set(words))) / len(words) if words else 1.0
+
+
+def _pressing_slugs(ctx: "Ctx", slugs: set[str]) -> set[str]:
+    """The words among `slugs` whose meaning card is due today or fragile (relearning): a request on them is a
+    meeting in context with the day's cards, never a change to their schedule."""
+    if not slugs:
+        return set()
+    end = datetime.combine(days.today(ctx.now) + timedelta(days=1), datetime.min.time(),
+                           tzinfo=days.PARIS).astimezone(timezone.utc)
+    rows = ctx.db.execute(
+        select(Item.slug).join(Card, Card.item_id == Item.id)
+        .where(Card.user_id == ctx.user.id, Card.kind == srs.MEANING, Item.slug.in_(slugs),
+               (Card.due < end) | (Card.state == 3))
+    ).all()
+    return {r[0] for r in rows}
+
+
+def daily_picks(ctx: "Ctx") -> list[str]:
+    """Today's requests (Paris day): picked by the server, seeded by learner and day, among the daily quests one may
+    be offered, those on words due today or fragile first; the first in the morning, a second once it is done, two
+    at most. Kept in progress["daily"] so a request stays the same all day. A request picked again on a later day
+    starts over (its steps of last time are forgotten)."""
+    world = content.content()
+    today = days.today(ctx.now).isoformat()
+    progress = ctx.progress
+    daily = progress.get("daily") or {}
+    picks = list(daily.get("picks") or []) if daily.get("day") == today else []
+    picks = [q for q in picks if q in world.quests]
+    done_today = [q for q in picks if ctx.quest(q).get("day") == today and ctx.quest(q).get("done_at")]
+    if len(picks) >= DAILY_MAX or len(done_today) < len(picks):
+        return picks
+    last = progress.get("daily_last") or {}
+    pool = [q for q in world.quests.values() if q.kind == "daily" and q.id not in picks and not (
+        last.get(q.id) == today)]
+    pool = [q for q in pool if _offerable(ctx, q, words=False) is None]
+    if not pool:
+        return picks
+    rested = [q for q in pool if not last.get(q.id) or
+              days.today(ctx.now) - date_.fromisoformat(last[q.id]) >= DAILY_REST]
+    pool = rested or pool
+    # Those whose words the learner has met (COVERAGE) first; a beginner who has met too few for any still gets the
+    # DAILY_CLOSEST nearest ones, never nothing.
+    covered = [q for q in pool if _coverage(ctx, q) >= COVERAGE]
+    pool = covered or sorted(pool, key=lambda q: (-_coverage(ctx, q), q.id))[:DAILY_CLOSEST]
+    pressing = _pressing_slugs(ctx, {w for q in pool for w in q.known_words()})
+    preferred = [q for q in pool if pressing & set(q.known_words())] or pool
+    rnd = random.Random(f"{ctx.user.id}|{today}|{len(picks)}")
+    chosen = rnd.choice(sorted(preferred, key=lambda q: q.id))
+    picks.append(chosen.id)
+    quests = dict(progress.get("quests") or {})
+    quests[chosen.id] = {"day": today}  # begins anew
+    ctx.row.progress = {**progress, "daily": {"day": today, "picks": picks}, "quests": quests}
+    return picks
+
+
 def quest_status(ctx: Ctx, quest: content.Quest) -> dict:
     """{status: done | active | open | hidden, step, done, steps_done, soon?}. A quest is offered (`open`) when its
     conditions hold, at least 90 % of its words have a meaning card (the pilot's starters apart: all glossed) and,
@@ -253,27 +443,24 @@ def quest_status(ctx: Ctx, quest: content.Quest) -> dict:
     steps = set(mine.get("steps") or [])
     current = next((s.id for s in quest.steps if s.id not in steps), None)
     out = {"step": current, "done": current is None, "steps_done": [s.id for s in quest.steps if s.id in steps]}
+    if quest.kind == "daily" and not DEBUG:
+        # A request of the day lives for its Paris day only: one begun yesterday and not finished waits for its turn.
+        daily = ctx.progress.get("daily") or {}
+        today = days.today(ctx.now).isoformat()
+        if daily.get("day") != today or quest.id not in (daily.get("picks") or []) or mine.get("day") != today:
+            return {**out, "status": "done"} if current is None else {**out, "status": "hidden", "why": "daily"}
+        out["daily"] = True
     if current is None:
         return {**out, "status": "done"}
     if steps or mine.get("started_at"):
         return {**out, "status": "active"}
-    if DEBUG:
-        return {**out, "status": "open"}
-    if not ctx.holds(quest.requires):
-        return {**out, "status": "hidden", "why": "requires"}
-    if not quest.starter:
-        words = quest.known_words()
-        known = ctx.card_states(set(words))
-        if words and len(known) < COVERAGE * len(words):
-            unknown = [w for w in words if w not in known]
-            return {**out, "status": "hidden", "why": "words", "soon": unknown[0]}
-        if quest.kind == "main":
-            world = content.content()
-            for other in world.quests.values():
-                at = ctx.quest(other.id).get("done_at")
-                if other.kind == "main" and not other.starter and at and \
-                        ctx.now - datetime.fromisoformat(at) < MAIN_EVERY:
-                    return {**out, "status": "hidden", "why": "week"}
+    # A request of the day picked today is there whatever share of its words is met (daily_picks chose it).
+    why = _offerable(ctx, quest, words=quest.kind != "daily")
+    if why == "words":
+        unknown = [w for w in quest.known_words() if w not in ctx.card_states(set(quest.known_words()))]
+        return {**out, "status": "hidden", "why": "words", "soon": unknown[0]}
+    if why:
+        return {**out, "status": "hidden", "why": why}
     return {**out, "status": "open"}
 
 
@@ -313,7 +500,9 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
     if not unlocked(db, user, now):
         return {"locked": True}
     world = content.content()
-    row = _player(db, user, now)
+    # Locked (PostgreSQL's FOR UPDATE): this read may write progress (the requests of the day, Kon's best), and a
+    # step answered at the same moment must not be overwritten by a copy of progress read before it.
+    row = _player(db, user, now, lock=True)
     row.seen_at = now
     profile = db.get(Profile, user.id)
     ctx = Ctx(db, user, row, now)
@@ -324,7 +513,10 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
     for r in rows:
         counts[r.item_id] = counts.get(r.item_id, 0) + 1
     ctx._inventory = counts
+    picks = daily_picks(ctx)
     quests = {q.id: quest_status(ctx, q) for q in world.quests.values()}
+    from app.services import monde_secrets  # the secrets read this module: imported here, not at the top
+
     out = {
         "locked": False,
         "version": world.version,
@@ -340,6 +532,15 @@ def state(db: Session, user: User, now: datetime, lang: str = "fr") -> dict:
         "gifts": gifts,
         "settings": {"hidden": bool(row.hidden), "house_public": bool(row.house_public)},
         "debug": DEBUG,
+        # PR 5: the mist and what lifts it, Kon as the words made him, the requests of the day, the sky of the
+        # village, the secrets found (Mes découvertes).
+        "retained": ctx.retained(),
+        "areas": areas_out(ctx),
+        "kon": kon_look(ctx),
+        "daily": [{"quest": q, "done": quests.get(q, {}).get("status") == "done"} for q in picks],
+        "weather": weather(now),
+        "full_moon": full_moon(now),
+        "secrets": monde_secrets.found_out(db, user, row, lang),
     }
     db.commit()
     return out
@@ -532,6 +733,13 @@ def _zone(zone: content.Zone, lang: str) -> dict:
             item["stall"] = [s.model_dump() for s in p.stall]
         if p.door:
             item["door"] = list(p.door)
+        for k in ("district", "fog", "watch"):
+            if getattr(p, k):
+                item[k] = getattr(p, k)
+        if p.when is not None:
+            item["when"] = p.when.model_dump(exclude_none=True)
+        if p.melt is not None:
+            item["melt"] = list(p.melt)
         props.append(item)
     return {
         "id": zone.id, **_named(zone, lang), "legend": zone.legend, "ground": zone.ground, "props": props,
@@ -541,6 +749,8 @@ def _zone(zone: content.Zone, lang: str) -> dict:
         "spawn": zone.spawn.model_dump(), "ambience": zone.ambience.model_dump(),
         "walkable": sorted(content.WALKABLE),
         "room": zone.room.model_dump() if zone.room else None, "atlas": zone.atlas,
+        "areas": [{"id": a.id, "x": a.x, "y": a.y, "w": a.w, "h": a.h, "opens_at": a.opens_at, **_named(a, lang)}
+                  for a in zone.areas],
     }
 
 
@@ -629,6 +839,10 @@ def content_out(db: Session, user: User, now: datetime, lang: str) -> dict:
                   for s in world.signs.values()},
         "quests": quests,
         "vocab": vocab,
+        # Where the secrets hide, never when nor what they say (POST /api/monde/secrets/{id} tells, once true).
+        "secrets": [{"id": x.id, "zone": x.zone, **{k: getattr(x, k) for k in ("prop", "npc", "place") if getattr(x, k)},
+                     "radius": x.radius, "taps": x.taps, **({"emote": x.emote} if x.emote else {})}
+                    for x in world.secrets.values()],
     }
 
 
@@ -652,6 +866,8 @@ def save_position(db: Session, user: User, now: datetime, zone_id: str, x: int, 
             raise Invalid("No way from here to that tile of that zone")
     if not zone.walkable(x, y):
         raise Invalid("Not a walkable tile")
+    if zone.areas and under_mist(Ctx(db, user, row, now), zone, x, y):
+        raise Invalid("Under the mist: more retained words lift it")
     # A move within a second of the last write is refused (the same tile again, a "still here", never is).
     if (row.zone, row.x, row.y) != (zone_id, x, y) and zone_id == row.zone and \
             now - srs.as_utc(row.updated_at) < POSITION_EVERY:
@@ -796,7 +1012,7 @@ def _take_position(ctx: Ctx, answer) -> None:
     if not all(isinstance(v, int) and not isinstance(v, bool) for v in (x, y)) or zone_id != ctx.row.zone:
         return
     zone = content.content().zones.get(zone_id)
-    if zone is None or not zone.walkable(x, y):
+    if zone is None or not zone.walkable(x, y) or under_mist(ctx, zone, x, y):
         return
     elapsed = max(0.0, (ctx.now - srs.as_utc(ctx.row.updated_at)).total_seconds())
     if abs(x - ctx.row.x) + abs(y - ctx.row.y) > GO_REACH_PER_S * elapsed + GO_REACH_SLACK:
@@ -844,6 +1060,8 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     _throttle(db, user, now, "step")
     row = _player(db, user, now, lock=True)
     ctx = Ctx(db, user, row, now)
+    if quest.kind == "daily":
+        daily_picks(ctx)
     status = quest_status(ctx, quest)
     if status["status"] == "hidden":
         raise NotYet("This quest is not open yet")
@@ -894,7 +1112,15 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
         mine["done_at"] = now.isoformat()
         flags = list(progress.get("flags") or [])
         memories = list(progress.get("memories") or [])
+        # A request of the day comes back on other days: its objects are given the first time only (no hoard).
+        again = quest.kind == "daily" and quest.id in (progress.get("daily_rewarded") or [])
+        if quest.kind == "daily":
+            progress["daily_last"] = {**(progress.get("daily_last") or {}), quest.id: days.today(now).isoformat()}
+            if not again:
+                progress["daily_rewarded"] = sorted({*(progress.get("daily_rewarded") or []), quest.id})
         for r in quest.rewards:
+            if r.item and again:
+                continue
             if r.item:
                 _grant(db, user, r.item, r.n, f"quest:{quest.id}", now)
                 rewards.append({"item": r.item, "n": r.n})

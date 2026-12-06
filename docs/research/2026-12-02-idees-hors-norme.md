@@ -68,7 +68,7 @@ Une remarque sur le profil de Brian, qui traverse tout le document : il est dyso
 
 - **Mécanisme et preuves.** Mazza et al. (2016) : 40 adultes français apprennent 16 mots swahili-français. Ceux qui apprennent le soir, dorment, puis réapprennent le matin se souviennent de 10 mots sur 16 contre 7,5, réapprennent en 3 essais au lieu de 6, et gardent l'avantage à une semaine (15 contre 11) et jusqu'à six mois (https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html).
 - **Domaine d'origine.** Science du sommeil et de la consolidation.
-- **Dans Akane.** Le soir, le sanctuaire passe en lumière de veillée. Une « veillée » de trois minutes, facultative : rappel des mots nouveaux du jour, sans aucun mot nouveau. Le lendemain matin, la séance commence par ces mêmes mots. Kon dort sur la dernière carte et se réveille avec Brian. Les serveurs sont éteints de 1 h à 7 h : la veillée se fait avant, et les réponses partent dès la reprise si besoin.
+- **Dans Akane.** Le soir, le sanctuaire passe en lumière de veillée. Une « veillée » de trois minutes, facultative : rappel des mots nouveaux du jour, sans aucun mot nouveau. Le lendemain matin, la séance commence par ces mêmes mots. Kon dort sur la dernière carte et se réveille avec Brian. Les serveurs sont éteints de 1 h à 6 h : la veillée se fait avant, et les réponses partent dès la reprise si besoin.
 - **Mesure.** Rappel du matin des mots revus en veillée contre des mots du même jour non revus (tirage aléatoire par mot) ; nombre d'essais pour les remettre au vert.
 - **Risque et coût.** Petit. Risque : transformer la veillée en obligation. Elle ne compte pas pour l'objectif 5/7 et n'apparaît que si Brian l'a activée.
 

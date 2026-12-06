@@ -14,12 +14,25 @@ export const sentenceUrl = (storySlug, name) => `${BASE}/stories/${encodeURIComp
 // /audio/versions.json (tools/voice/make_index.py) gives each file a short hash of its content, nested by folder:
 // {"words": {"ame": "1a2b3c4d"}, "stories": {"<slug>": {"01": ...}}, "slow": {...}, "jlpt": {...}, "dojo": {...}}.
 // Every file is played as /audio/<path>.m4a?v=<hash>: a changed file is a new url, fetched at once; an unchanged one
-// stays cached. Loaded once a visit, revalidated (no-cache); until then, or for a file it does not list, the plain url.
+// stays cached. Loaded once a visit, revalidated (no-cache, and the service worker asks the network first); until
+// then, or for a file it does not list, the plain url. A load that fails (no network, a login in the way) is tried
+// again later: by itself after 30 s, then 1, 2 and 4 min, and at a play once that wait is over; never more often.
 let versions = null
 let versionsPromise = null
+let versionsFetcher = null // the fetcher of the last load, for the retries
+let failures = 0 // loads failed in a row
+let failedAt = 0
+let retryTimer = null
+const RETRY_MS = 30 * 1000
+const RETRY_TIMERS = 4 // retries by timer after a failure; then only at a play, every 10 min at most
+const RETRY_MAX_MS = 10 * 60 * 1000
+
+// The wait after `n` failures in a row: 30 s, 1, 2, 4, 8 min, then 10 min.
+export const retryGap = (n) => Math.min(RETRY_MS * 2 ** Math.max(0, n - 1), RETRY_MAX_MS)
 
 export function loadAudioVersions(fetcher = globalThis.fetch) {
   if (versions) return Promise.resolve(versions)
+  versionsFetcher = fetcher
   if (!versionsPromise) {
     versionsPromise = Promise.resolve()
       .then(() => fetcher(`${BASE}/versions.json`, { cache: 'no-cache' }))
@@ -30,9 +43,22 @@ export function loadAudioVersions(fetcher = globalThis.fetch) {
       })
       .then((data) => {
         versions = data && typeof data === 'object' && !Array.isArray(data) ? data : {}
+        failures = 0
+        clearTimeout(retryTimer)
+        retryTimer = null
         return versions
       })
-      .catch(() => null)
+      .catch(() => {
+        failures += 1
+        failedAt = Date.now()
+        if (failures <= RETRY_TIMERS && retryTimer === null && typeof setTimeout === 'function') {
+          retryTimer = setTimeout(() => {
+            retryTimer = null
+            if (!versions) loadAudioVersions(versionsFetcher)
+          }, retryGap(failures))
+        }
+        return null
+      })
       .finally(() => {
         versionsPromise = null
       })
@@ -40,9 +66,21 @@ export function loadAudioVersions(fetcher = globalThis.fetch) {
   return versionsPromise
 }
 
+// At a play: the index is tried again when its last load failed and the wait after it is over (never hammered).
+export function retryAudioVersions(now = Date.now()) {
+  if (versions || versionsPromise || failures === 0 || !versionsFetcher) return
+  if (now - failedAt < retryGap(failures)) return
+  loadAudioVersions(versionsFetcher)
+}
+
 export function resetAudioVersions() {
   versions = null
   versionsPromise = null
+  versionsFetcher = null
+  failures = 0
+  failedAt = 0
+  clearTimeout(retryTimer)
+  retryTimer = null
 }
 
 // '/audio/words/ame.m4a' -> '/audio/words/ame.m4a?v=1a2b3c4d' when versions.json knows the file; else the url as is.
@@ -336,6 +374,7 @@ export function play(url, { onEnd, onError, rate: playRate = 1, src = url, spoke
   handlers = { onEnd, onError }
   current = { url, src, spoken }
   emit(url, 'playing')
+  retryAudioVersions() // this play takes the plain url; the next ones the versioned one
   audio.src = versioned(src)
   applyRate(audio, playRate)
   const started = audio.play()

@@ -82,7 +82,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 | Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
 |---|---|---|---|---|---|---|
-| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 25,0 Ko | 27 Ko |
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 29,2 Ko | 31 Ko |
 | Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
 | Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
 | Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
@@ -95,7 +95,10 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 Monde : 22,5 Ko avant la PR 4 (les voisins), 25,0 Ko après (l'interrogation de la présence, la visite d'une maison,
 leurs mots) ; les feuilles des voisins et leurs styles vont dans leur propre morceau, chargé au premier usage. Budget
-relevé de 25 à 27 Ko pour cela.
+relevé de 25 à 27 Ko pour cela. Le village entier (PR 5) : 29,2 Ko (la brume et ses panneaux, les heures des
+habitants, les secrets, la demande du jour, « Mes découvertes », leurs chaînes fr et en dans `monde/strings.js`, et
+`monde/village.js`, 1,3 Ko) ; l'ambiance sonore (`monde/ambience.js`) est un morceau à part, chargé une fois le monde
+dessiné. Budget relevé de 27 à 31 Ko pour cela, et celui du groupe `monde` de 220 à 232 Ko (220,6 Ko mesurés).
 
 Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
 760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).
@@ -317,13 +320,29 @@ dans le même processus, quelques secondes après (cache mémoire chaud, l'ancie
 
 - Précache à l'installation (six fichiers à la fois ; installé 6 à 7 s après l'ouverture, même à 150 ms) : le premier
   chargement, chaque écran et ce qu'il importe, les dessins ; pas le monde (PixiJS, `src/monde/`), ni les motifs
-  d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas). 572 Ko gzip en
-  181 fichiers, budget `serviceWorker.precacheGzip` 650 Ko. Une nouvelle version ne télécharge que les fichiers dont
+  d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas), sauf celui de
+  `scene-jour` (voir « Sanctuaire hors ligne »). 588 Ko gzip en 184 fichiers (572 Ko en 181 avant ce SVG), budget
+  `serviceWorker.precacheGzip` 650 Ko, inchangé. Une nouvelle version ne télécharge que les fichiers dont
   le nom (le contenu) a changé.
 - `/assets/` : le cache d'abord, sinon le réseau puis gardé (polices et atlas la première fois qu'ils servent ; ceux de
   la visite d'avant l'installation sont signalés par la page, `keep`). Routes statiques (Chrome 123 et plus) : `/api/*`
   au réseau et le JS et le CSS de `/assets/` depuis le cache sans réveiller le script.
-- Index audio et musique, `versions.json` : du cache tout de suite, rafraîchis en arrière-plan.
+- Index audio et musique : du cache tout de suite, rafraîchis en arrière-plan.
+- `versions.json` : le réseau d'abord (revalidé, un 304 quand rien n'a changé), la copie gardée seulement hors ligne,
+  quand le réseau ne répond pas en 4 s ou qu'une page de connexion répond à sa place (la réponse du réseau est quand
+  même gardée pour la fois suivante). Servi du cache d'abord comme les autres index, il avait une visite de retard :
+  la page demandait l'ancien `?v=` d'un fichier audio régénéré jusqu'à la visite suivante. Si son chargement échoue,
+  `lib/audio.js` le retente seul après 30 s, puis 1, 2 et 4 min, et à une lecture une fois ce délai passé (au plus
+  toutes les 10 min ensuite) : jamais à chaque lecture.
+- Sanctuaire hors ligne (`FlatScene.jsx`) : l'atlas d'une scène est gardé la première fois qu'il sert (et celui de la
+  partie du jour suivante est préchauffé). Les précacher tous n'entre pas dans le budget : 16 scènes, de 68 à 82 Ko
+  par atlas 2x et de 96 à 123 Ko en 3x, soit plus de 1,1 Mo pour le seul 2x (WebP, que gzip ne réduit pas), et même
+  les quatre moments d'une saison (environ 290 Ko en 2x) dépasseraient les 62 Ko de marge. Hors ligne, quand l'atlas
+  de l'heure n'a jamais été gardé (l'heure ou la saison a changé depuis la dernière visite), l'Accueil dessine la
+  scène la plus proche dont l'atlas est dans le cache (même moment du jour d'abord, pour que le ciel aille avec le
+  salut, puis la saison la plus proche ; l'une ou l'autre densité), cherchée dans CacheStorage depuis la page ; s'il
+  n'y en a aucune, le SVG de la scène, ou à défaut celui de `scene-jour`, le seul SVG du sanctuaire précaché
+  (12,5 Ko gzip, `OFFLINE_SCENE` dans `vite.sw.js` et `FlatScene.jsx`). Jamais un sanctuaire vide.
 - `/api/*` : jamais touché. Navigations : toujours le réseau (préchargement de navigation), donc le SSO voit chaque
   ouverture, ses redirections et sa page arrivent telles quelles au navigateur ; seule une panne du réseau donne la
   coquille gardée. Rien n'est gardé qui ne soit un 200 de ce site, non redirigé, du type que dit son nom ; la coquille

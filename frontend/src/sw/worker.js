@@ -1,4 +1,4 @@
-/* global self, caches, BUILD, ENTRY, PRECACHE, ALL, SHELL, ASSETS_CACHE, ROUTES, shellCache, staleCaches, staleAssets, routeOf, keepable, isShell, OFFLINE_PAGE */
+/* global self, caches, BUILD, ENTRY, PRECACHE, ALL, SHELL, ASSETS_CACHE, ROUTES, FRESH_WAIT_MS, shellCache, staleCaches, staleAssets, routeOf, keepable, isShell, OFFLINE_PAGE */
 // Akane's service worker (docs/qualite-de-service.md, « Service worker »). vite.sw.js writes /sw.js from this file,
 // the rules of src/sw/rules.js and the build's lists: BUILD (this build's id), ENTRY (its main chunk), PRECACHE (the
 // app shell's files, fetched at install), ALL (every file of the build, kept in the cache while they last).
@@ -113,10 +113,34 @@ async function staleWhileRevalidate(event) {
   return hit || fresh
 }
 
+// versions.json: the network first, revalidated (nginx answers 304 when unchanged), so this visit plays the newest
+// version of every audio file; the stored copy only when the network fails, or has not answered in FRESH_WAIT_MS
+// (the network's answer is still kept for the next time).
+async function networkFirst(event) {
+  const cache = await openAssets()
+  const path = new URL(event.request.url).pathname
+  const fresh = fetch(event.request, { cache: 'no-cache' }).then(async (res) => {
+    if (keepable(path, res)) await cache.put(path, res.clone())
+    return res
+  })
+  event.waitUntil(fresh.catch(() => {}))
+  let timer
+  const late = new Promise((resolve) => {
+    timer = setTimeout(resolve, FRESH_WAIT_MS)
+  })
+  const first = await Promise.race([fresh.catch(() => null), late])
+  clearTimeout(timer)
+  if (first && keepable(path, first)) return first // never a login page answered in its place
+  const hit = await cache.match(path)
+  if (hit) return hit
+  return first || fresh
+}
+
 self.addEventListener('fetch', (event) => {
   const kind = routeOf(event.request, self.location.origin)
   if (kind === 'navigate') event.respondWith(navigate(event))
   else if (kind === 'immutable') event.respondWith(cacheFirst(event))
   else if (kind === 'index') event.respondWith(staleWhileRevalidate(event))
+  else if (kind === 'fresh') event.respondWith(networkFirst(event))
   // 'skip': not answered here, the browser goes to the network as without a worker.
 })

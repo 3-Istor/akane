@@ -133,8 +133,9 @@ def test_content_has_the_zones_and_never_the_right_answer(client, db):
     zone = data["zones"]["sanctuaire"]
     assert len(zone["ground"]) == 30 and all(len(r) == 16 for r in zone["ground"])
     village = data["zones"]["village"]
-    assert (len(village["ground"][0]), len(village["ground"])) == (40, 56)
-    assert {n["npc"] for n in village["npcs"]} == {"kon", "tsuru", "obaachan", "rai", "gensan"}
+    assert (len(village["ground"][0]), len(village["ground"])) == (40, 64)
+    assert {n["npc"] for n in village["npcs"]} == {"kon", "tsuru", "obaachan", "rai", "gensan", "yuki", "mike",
+                                                   "shika", "kero", "kuma"}
     assert {"honden", "torii", "kon", "obaachan", "etal-ringo", "eki"} <= set(data["art"])
     assert data["items"]["ringo-aka"]["word"] == "ringo"
     assert [a["id"] for a in data["signs"]["carrefour"]["arrows"]] == ["eki", "jinja", "ichiba"]
@@ -509,7 +510,9 @@ def test_the_repository_world_is_valid_with_every_word_checked():
     zone = world.zones["sanctuaire"]
     assert (zone.width, zone.height) == (16, 30)
     assert zone.walkable(7, 28) and not zone.walkable(8, 7)
-    assert {"prologue", "pilote-1-aisatsu", "pilote-2-ringo", "pilote-3-isu", "kon-oyatsu"} == set(world.quests)
+    assert {"prologue", "pilote-1-aisatsu", "pilote-2-ringo", "pilote-3-isu", "kon-oyatsu"} < set(world.quests)
+    assert sum(q.kind == "daily" for q in world.quests.values()) >= 10  # PR 5: ten requests of the day to start
+    assert len(world.secrets) == 20  # the twenty secrets of the bible
     assert {s.type for q in world.quests.values() for s in q.steps} == set(content.STEP_TYPES)
     assert content.warnings(world, known) == []
 

@@ -1,0 +1,17 @@
+{
+  "id": "d-mike-jisho",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "じしょ",
+  "title_fr": "Le dictionnaire de Mike",
+  "title_en": "Mike's dictionary",
+  "giver": "mike",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"], "retained_at_least": 200},
+  "words": ["dore", "iie", "mou", "hai", "jisho", "enpitsu", "douzo", "benkyou"],
+  "new_words": [],
+  "steps": [
+    {"id": "ecouter", "type": "listen", "npc": "mike", "word": "jisho", "prompt": [{"who": "mike", "seg": [{"t": "しずかに", "g": "doucement", "ge": "quietly"}, {"t": " "}, {"t": "ね", "g": "n'est-ce pas, hein", "ge": "right?, isn't it"}, {"t": "。"}, {"t": " "}, {"t": "すず", "g": "Suzu, la clochette du sanctuaire", "ge": "Suzu, the shrine's bell", "s": "monde-suzu"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "こえ", "g": "voix", "ge": "voice"}, {"t": "。"}, {"t": " "}, {"t": "どれ", "g": "lequel", "ge": "which one", "s": "dore"}, {"t": " "}, {"t": "ですか", "g": "est-ce ? (poli)", "ge": "is it? (polite)"}, {"t": "？"}], "fr": "Doucement. La voix de Suzu. Lequel est-ce ?", "en": "Quietly. Suzu's voice. Which one?"}], "board": [{"obj": "jisho", "n": 1}, {"obj": "hako", "n": 1}, {"obj": "kaban", "n": 1}], "want": {"obj": "jisho", "count": 1}, "wrong": {"obj": [{"who": "mike", "seg": [{"t": "いいえ", "g": "non", "ge": "no", "s": "iie"}, {"t": "。"}, {"t": " "}, {"t": "もう", "g": "déjà", "ge": "already", "s": "mou"}, {"t": " "}, {"t": "いちど", "g": "une fois (de plus)", "ge": "more time"}, {"t": "。"}], "fr": "Non. Encore une fois.", "en": "No. Once more."}]}, "after": [{"who": "mike", "seg": [{"t": "はい", "g": "oui", "ge": "yes", "s": "hai"}, {"t": "、"}, {"t": "じしょ", "g": "dictionnaire", "ge": "dictionary", "s": "jisho"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}, {"t": " "}, {"t": "ありがとう", "g": "merci (familier)", "ge": "thanks"}, {"t": "ございます", "g": "(politesse)", "ge": "(polite)"}, {"t": "。"}], "fr": "Oui, le dictionnaire. Merci beaucoup.", "en": "Yes, the dictionary. Thank you very much."}, {"who": "mike", "seg": [{"t": "えんぴつ", "g": "crayon", "ge": "pencil", "s": "enpitsu"}, {"t": "、"}, {"t": "どうぞ", "g": "je vous en prie", "ge": "please", "s": "douzo"}, {"t": "。"}, {"t": " "}, {"t": "べんきょう", "g": "étudier", "ge": "study", "s": "benkyou"}, {"t": " "}, {"t": "がんばって", "g": "bon courage (de がんばる)", "ge": "do your best (from がんばる)"}, {"t": "。"}], "fr": "Un crayon, tenez. Bon courage pour vos études.", "en": "A pencil, here. Good luck studying."}]}
+  ],
+  "rewards": [{"item": "enpitsu"}]
+}

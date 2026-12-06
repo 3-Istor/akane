@@ -1,0 +1,18 @@
+{
+  "id": "hiver-3-gensan",
+  "kind": "main",
+  "starter": false,
+  "title_jp": "ひとつめ",
+  "title_fr": "La première des quatre choses",
+  "title_en": "The first of four things",
+  "giver": "gensan",
+  "zone": "village",
+  "requires": {"quests_done": ["hiver-2-yakan"], "season_in": ["hiver"]},
+  "words": ["ii", "shigoto", "ato", "mittsu", "haru", "mata"],
+  "new_words": [],
+  "steps": [
+    {"id": "donner", "type": "give", "npc": "gensan", "obj": "yakan", "count": 1, "prompt": [{"who": "gensan", "seg": [{"t": "うむ", "g": "hm (approbation)", "ge": "hm (approval)"}, {"t": "。"}, {"t": " "}, {"t": "やかん", "g": "bouilloire", "ge": "kettle", "s": "monde-yakan"}, {"t": "？"}], "fr": "Hm. La bouilloire ?", "en": "Hm. The kettle?"}], "wrong": {"obj": [{"who": "gensan", "seg": [{"t": "ふむ", "g": "hum", "ge": "hmm"}, {"t": "…"}, {"t": " "}, {"t": "やかん", "g": "bouilloire", "ge": "kettle", "s": "monde-yakan"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Hum... la bouilloire.", "en": "Hmm... the kettle."}]}, "after": [{"who": "gensan", "seg": [{"t": "よし", "g": "bien, bon", "ge": "right, good"}, {"t": "。"}, {"t": " "}, {"t": "いい", "g": "bon", "ge": "good", "s": "ii"}, {"t": " "}, {"t": "しごと", "g": "travail", "ge": "work", "s": "shigoto"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Bien. Du bon travail.", "en": "Right. Good work."}]},
+    {"id": "fin", "type": "talk", "npc": "kon", "lines": [{"who": "kon", "seg": [{"t": "ひとつめ", "g": "la première", "ge": "the first one"}, {"t": "！"}, {"t": " "}, {"t": "すごい", "g": "génial, incroyable", "ge": "amazing"}, {"t": " "}, {"t": "すごい", "g": "génial, incroyable", "ge": "amazing"}, {"t": "！"}], "fr": "La première ! Génial, génial !", "en": "The first! Amazing!", "pose": "joie"}, {"who": "kon", "seg": [{"t": "あと", "g": "encore, après", "ge": "still, after", "s": "ato"}, {"t": " "}, {"t": "みっつ", "g": "trois", "ge": "three", "s": "mittsu"}, {"t": "。"}, {"t": " "}, {"t": "はる", "g": "printemps", "ge": "spring", "s": "haru"}, {"t": "に", "g": "à, vers, dans", "ge": "to, at, in"}, {"t": " "}, {"t": "また", "g": "encore", "ge": "again", "s": "mata"}, {"t": "！"}], "fr": "Encore trois. À nouveau au printemps !", "en": "Three to go. Again in spring!"}]}
+  ],
+  "rewards": [{"flag": "suzu-une-chose"}]
+}

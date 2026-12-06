@@ -1,0 +1,19 @@
+{
+  "id": "mike",
+  "name_jp": "ミケ",
+  "name_fr": "Mike",
+  "name_en": "Mike",
+  "art": "mike",
+  "register": "poli",
+  "voice": {"speaker": "tsumugi", "style": "ノーマル", "speed": 0.9, "pitch": 0.05},
+  "tics": ["しずかに ね"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "mike", "seg": [{"t": "おはようございます", "g": "bonjour", "ge": "good morning", "s": "ohayougozaimasu"}, {"t": "。"}], "fr": "Bonjour.", "en": "Good morning."}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "mike", "seg": [{"t": "こんにちは", "g": "bonjour", "ge": "hello", "s": "konnichiwa"}, {"t": "。"}], "fr": "Bonjour.", "en": "Hello."}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "mike", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}], "fr": "Bonsoir.", "en": "Good evening."}},
+    {"when": {}, "line": {"who": "mike", "seg": [{"t": "しずかに", "g": "doucement, en silence", "ge": "quietly"}, {"t": " "}, {"t": "ね", "g": "n'est-ce pas, hein", "ge": "right?, isn't it"}, {"t": "。"}], "fr": "Doucement, hein.", "en": "Quietly, now."}},
+    {"when": {}, "line": {"who": "mike", "seg": [{"t": "ここ", "g": "ici", "ge": "here"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "としょかん", "g": "bibliothèque", "ge": "library", "s": "toshokan"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "Ici, c'est la bibliothèque.", "en": "This is the library."}},
+    {"when": {}, "line": {"who": "mike", "seg": [{"t": "かんじ", "g": "kanji", "ge": "kanji", "s": "kanji"}, {"t": "を", "g": "particule de l'objet (lire « o »)", "ge": "object particle (read \"o\")"}, {"t": " "}, {"t": "いっしょに", "g": "ensemble", "ge": "together", "s": "isshoni"}, {"t": " "}, {"t": "べんきょう", "g": "étudier (べんきょう する)", "ge": "study (べんきょう する)", "s": "benkyou"}, {"t": " "}, {"t": "しましょう", "g": "faisons (de する, poli)", "ge": "let's do (from する, polite)"}, {"t": "。"}], "fr": "Étudions les kanji ensemble.", "en": "Let's study kanji together."}},
+    {"when": {}, "line": {"who": "mike", "seg": [{"t": "ここ", "g": "ici", "ge": "here"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "しずか", "g": "calme", "ge": "quiet", "s": "shizuka"}, {"t": "ですね", "g": "n'est-ce pas (poli)", "ge": "isn't it (polite)"}, {"t": "。"}], "fr": "C'est calme ici, n'est-ce pas.", "en": "It's quiet here, isn't it."}}
+  ]
+}

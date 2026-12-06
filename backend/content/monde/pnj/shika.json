@@ -1,0 +1,18 @@
+{
+  "id": "shika",
+  "name_jp": "シカ",
+  "name_fr": "Shika",
+  "name_en": "Shika",
+  "art": "shika",
+  "register": "poli",
+  "voice": {"speaker": "akashi", "style": "ノーマル", "speed": 0.9, "pitch": 0.0},
+  "tics": ["きれいな いろですね"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "shika", "seg": [{"t": "おはようございます", "g": "bonjour", "ge": "good morning", "s": "ohayougozaimasu"}, {"t": "。"}], "fr": "Bonjour.", "en": "Good morning."}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "shika", "seg": [{"t": "こんにちは", "g": "bonjour", "ge": "hello", "s": "konnichiwa"}, {"t": "。"}], "fr": "Bonjour.", "en": "Hello."}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "shika", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}], "fr": "Bonsoir.", "en": "Good evening."}},
+    {"when": {}, "line": {"who": "shika", "seg": [{"t": "きれい", "g": "joli", "ge": "pretty", "s": "kirei"}, {"t": "な", "g": "(relie l'adjectif en な au nom)", "ge": "(links a な adjective to a noun)"}, {"t": " "}, {"t": "いろ", "g": "couleur", "ge": "colour"}, {"t": "ですね", "g": "n'est-ce pas (poli)", "ge": "isn't it (polite)"}, {"t": "。"}], "fr": "Quelle belle couleur, n'est-ce pas.", "en": "What a beautiful colour."}},
+    {"when": {}, "line": {"who": "shika", "seg": [{"t": "あかねいろ", "g": "couleur garance, le rouge du village", "ge": "madder red, the village's colour"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}, {"t": " "}, {"t": "むら", "g": "village", "ge": "village"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "いろ", "g": "couleur", "ge": "colour"}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "C'est le rouge garance. La couleur du village.", "en": "It's madder red. The village's colour."}},
+    {"when": {}, "line": {"who": "shika", "seg": [{"t": "よろしくおねがいします", "g": "enchanté", "ge": "nice to meet you", "s": "yoroshikuonegaishimasu"}, {"t": "。"}], "fr": "Enchanté, je compte sur vous.", "en": "Pleased to meet you."}}
+  ]
+}

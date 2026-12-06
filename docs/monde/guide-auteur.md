@@ -12,6 +12,7 @@ backend/content/monde/
   objets.json          les objets-mots
   panneaux.json        les panneaux qu'on lit (flèches)
   quetes/<id>.json     une quête par fichier (`_modele.json` : le modèle à copier, jamais chargé)
+  secrets.json         les secrets (les 20 de la bible)
 backend/content/packs/monde.json   les mots nouveaux du monde (format du kit survie)
 ```
 
@@ -129,6 +130,45 @@ Avertissements (à lire, non bloquants) : une réplique hors du registre de son 
   dessins de `tools/art/monde/props.py` et `facades.py`), les sorties (`exits` : une case marchable et la case
   d'arrivée dans l'autre zone, jamais sur une sortie de celle-ci). Un habitant ne se tient ni sur l'emprise d'un
   décor, ni caché derrière un grand décor (arbre, maison, torii : le validateur le refuse, déplace l'un ou l'autre).
+
+## Ajouter une demande du jour (20 minutes)
+
+Une quête de `"kind": "daily"` : courte (deux ou trois étapes), après le pilote (`"requires": {"quests_done":
+["pilote-2-ringo"]}`). Le serveur en choisit une par jour (deux au plus), parmi celles dont les conditions tiennent et
+dont 90 % des mots sont connus, en préférant celles sur un mot dû aujourd'hui ; si aucune n'atteint 90 % (un débutant),
+les trois plus proches de ses mots restent proposées (tout y est glosé), pour qu'une demande vienne toujours. Ses
+`rewards` d'objet ne sont donnés que
+la première fois. Si son habitant se tient sous la brume, `requires.retained_at_least` doit être au moins le seuil du
+lieu (le validateur le rappelle).
+
+## Ajouter un secret (15 minutes)
+
+Une ligne de `secrets.json` :
+```json
+{"id": "neko-ame", "title_jp": "あめの ねこ", "title_fr": "Le chat de pluie", "title_en": "The rain cat",
+ "zone": "village", "prop": "neko", "when": {"weather_in": ["pluie"]},
+ "say": [{"line": {"who": "yuki", "seg": [...], "fr": "...", "en": "..."}}],
+ "word": "neko", "fact_fr": "...", "fact_en": "..."}
+```
+- où : une `prop`, un `npc` ou une `place` de la zone (un des trois), à `radius` cases (2 par défaut) ;
+- quand : `when` (toutes les conditions des quêtes, plus `hours` `["20:00", "04:00"]` heure de Paris qui peut passer
+  minuit, `weekday_in` `["lun"]`, `weather_in` `["pluie" | "neige" | "clair"]`, `full_moon`) ;
+- `emote` : l'émote faite juste avant (Shika répond à une `bow`), `taps` : le nombre de touchers (la théière : 3) ;
+- `say` : la première réplique dont le `when` tient (la dernière sans condition) ; `word` : le mot appris (ou
+  `"dynamic": "last_retained"` : Suzu dit le dernier mot retenu du jour) ; `fact_fr`, `fact_en` : le fait.
+Le serveur vérifie tout (`POST /api/monde/secrets/{id}`) ; le navigateur ne sait que où il se cache.
+
+## Un lieu sous la brume, une guirlande, un habitant à ses heures
+
+- `areas` d'une zone : `{id, x, y, w, h, opens_at, name_*, district?}`, un rectangle de cases ouvert à `opens_at`
+  mots retenus ; jamais sur l'arrivée ni une sortie. Son panneau : une prop `{"art": "panneau-brume", "fog": "<area>"}`
+  posée hors de l'aire, visible tant qu'elle est fermée.
+- Une guirlande : `{"art": "guirlande-courte", "district": "<id de quartiers.json>"}` (ou `guirlande`) ; ses lanternes
+  s'allument avec les mots retenus du quartier.
+- `when` d'un habitant ou d'une prop (horloge et ciel seulement) : Kuma à l'aube, le bonhomme de neige l'hiver
+  (`melt` : il fond entre deux dates), le chat les jours de pluie. Un habitant en deux endroits : chacun ses heures.
+- Les dessins des lieux : `tools/art/monde/lieux.py` (façades, petites choses des secrets), les habitants
+  `pnj.py`, les objets `objets.py`.
 
 ## Tester
 

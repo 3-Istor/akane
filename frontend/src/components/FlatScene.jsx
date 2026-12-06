@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../lib/motion.js'
-import Art, { ArtImg, mountModel } from './Art.jsx'
+import Art, { ArtImg, loadArt, mountModel } from './Art.jsx'
 
 // Décor plat, calques vivants (mouvement.md, section 7.2; docs/qualite-de-service.md): a shrine scene of Home drawn
 // from what tools/art/flatten.py pre-rendered: one WebP atlas per density holding the flat background and every
@@ -78,6 +78,61 @@ globalThis.addEventListener?.('resize', () => {
 
 const atlasUrl = (urls, name, density) => urls[`../art/flat/${name}@${density}.webp`] ?? null
 
+// Offline, the atlas of this hour may never have been fetched (the hour or the season changed since the last visit):
+// the shrine is then drawn from the nearest scene whose atlas the service worker kept, the same time of day first
+// (the sky matches the greeting), then the nearest season. Last resort, the SVG of OFFLINE_SCENE, the one shrine
+// picture the service worker precaches (frontend/vite.sw.js): offline Home always shows a shrine.
+export const OFFLINE_SCENE = 'scene-jour'
+const PARTS = ['matin', 'jour', 'soir', 'nuit']
+const SEASONS = ['printemps', 'ete', 'automne', 'hiver']
+const ring = (list, a, b) => {
+  const d = Math.abs(list.indexOf(a) - list.indexOf(b))
+  return Math.min(d, list.length - d)
+}
+function parseScene(name) {
+  const m = /^scene-(?:(printemps|ete|hiver)-)?(matin|jour|soir|nuit)$/.exec(name)
+  return m ? { season: m[1] ?? 'automne', part: m[2] } : null
+}
+const sceneOf = (season, part) => (season === 'automne' ? `scene-${part}` : `scene-${season}-${part}`)
+
+// The other shrine scenes, nearest first: by time of day, then by season (both on their ring).
+export function nearbyScenes(name) {
+  const at = parseScene(name)
+  if (!at) return []
+  const out = []
+  for (const season of SEASONS) for (const part of PARTS) if (season !== at.season || part !== at.part) out.push({ season, part })
+  // At the same distance, the one before (already lived, so more likely kept) comes first.
+  const back = (list, a, b) => (list.indexOf(b) - list.indexOf(a) + list.length) % list.length
+  const key = (s) =>
+    ring(PARTS, s.part, at.part) * 1000 + back(PARTS, s.part, at.part) * 100 + ring(SEASONS, s.season, at.season) * 10 + back(SEASONS, s.season, at.season)
+  return out.sort((a, b) => key(a) - key(b)).map((s) => sceneOf(s.season, s.part))
+}
+
+// The nearest scene (and density) whose atlas is in the service worker's cache, or null: this very scene at the
+// other density first (the one asked for failed), then the others. `has(url)` answers whether a URL is cached
+// (CacheStorage in the page by default).
+export async function cachedScene(name, urls = {}, density = '2x', has = cachedUrl) {
+  const other = density === '3x' ? '2x' : '3x'
+  const own = atlasUrl(urls, name, other)
+  if (hasFlat(name) && own && (await has(own))) return { name, density: other }
+  for (const scene of nearbyScenes(name)) {
+    if (!hasFlat(scene)) continue
+    for (const d of [density, other]) {
+      const url = atlasUrl(urls, scene, d)
+      if (url && (await has(url))) return { name: scene, density: d }
+    }
+  }
+  return null
+}
+
+async function cachedUrl(url) {
+  try {
+    return Boolean(await globalThis.caches?.match(url))
+  } catch {
+    return false
+  }
+}
+
 // The atlas a scene will most likely use on this screen, fetched now, while its layers' chunk is on its way (the
 // stage is the page's width less its margins, 430 px at most). `fetchpriority` low when only warming the cache.
 const warmed = new Set()
@@ -99,36 +154,70 @@ export function warmAtlas(name, { low = false, win = globalThis.window } = {}) {
 
 export default function FlatScene({ name, className = '', viewBox }) {
   const host = useRef(null)
+  const current = useRef(name)
+  current.current = name
+  // What is drawn: this hour's scene, or offline the nearest one whose atlas was kept (its density then fixed).
+  const [drawn, setDrawn] = useState({ for: name, name, density: null })
+  const shown = drawn.for === name ? drawn : { for: name, name, density: null }
   const [model, setModel] = useState(() => {
     warmAtlas(name)
-    return ready.has(name) && atlasUrls ? { ...ready.get(name), urls: atlasUrls } : null
+    return ready.has(name) && atlasUrls ? { ...ready.get(name), urls: atlasUrls, name } : null
   })
   const [failed, setFailed] = useState(false)
+  const [art, setArt] = useState(null) // the SVG drawn once no atlas can be: this scene's, else OFFLINE_SCENE's
+
+  // This scene's atlas cannot be drawn: the nearest kept one, else the SVG.
+  const fallBack = (scene, density, urls) => {
+    cachedScene(scene, urls, density).then((near) => {
+      if (current.current !== scene) return // the hour changed meanwhile
+      if (near) setDrawn({ for: scene, ...near })
+      else setFailed(true)
+    })
+  }
+
   useEffect(() => {
     let ignore = false
     setFailed(false) // another scene (the hour changed): its atlas is tried again
-    if (model?.source && ready.get(name)?.source === model.source) return undefined // drawn from the first render
+    const scene = shown.name
+    if (model?.name === scene && ready.get(scene)?.source === model.source) return undefined // drawn from the first render
     setModel(null)
-    Promise.all([loadModel(name), loadAtlases()]).then(
-      ([m, urls]) => !ignore && setModel({ ...m, urls }),
+    Promise.all([loadModel(scene), loadAtlases()]).then(
+      ([m, urls]) => !ignore && setModel({ ...m, urls, name: scene }),
       () => !ignore && setFailed(true),
     )
     return () => {
       ignore = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name])
+  }, [shown.name])
+
+  // The SVG: this scene's when its chunk can be fetched, else the one the service worker precached.
+  useEffect(() => {
+    if (!failed) return setArt(null)
+    let ignore = false
+    loadArt(name).then(
+      () => !ignore && setArt(name),
+      // OFFLINE_SCENE stands only for a shrine scene; the village square then stays an empty frame.
+      () => !ignore && setArt(parseScene(name) ? OFFLINE_SCENE : null),
+    )
+    return () => {
+      ignore = true
+    }
+  }, [failed, name])
 
   useEffect(() => {
     const el = host.current
-    if (!model || !el || typeof ResizeObserver !== 'function') return undefined
+    if (!model || model.name !== shown.name || !el || typeof ResizeObserver !== 'function') return undefined
+    const scene = shown.name
+    const own = shown.density === null // this hour's scene as picked, not a kept one drawn in its place
     // The stage's width guessed from the window's, read outside any render (the density is a coarse choice): reading
     // a box, or even innerWidth, here would lay out the whole new screen inside a move's render.
     const guess = Math.min(viewportWidth, 480) - 40
-    const density = pickDensity(guess, globalThis.devicePixelRatio || 1, model.frame.width, model.scales)
-    const url = atlasUrl(model.urls, name, density)
+    const density = shown.density ?? pickDensity(guess, globalThis.devicePixelRatio || 1, model.frame.width, model.scales)
+    const url = atlasUrl(model.urls, scene, density)
     if (!url) {
-      setFailed(true) // no atlas for this density: the scene as before (<Art>), never an empty stage
+      if (own) fallBack(scene, density, model.urls) // no atlas for this density: never an empty stage
+      else setFailed(true)
       return undefined
     }
     let live = true
@@ -141,19 +230,20 @@ export default function FlatScene({ name, className = '', viewBox }) {
       lazyPlace: true,
       still: reducedMotion(),
       // An atlas that cannot be loaded (offline before it was kept, a file gone after a release, a login in the way)
-      // leaves the pieces hidden: the scene is drawn as before (<Art>) instead of an empty stage.
+      // leaves the pieces hidden: the nearest kept scene, else the SVG, is drawn instead of an empty stage.
       ready: () => {
         const img = new Image()
         img.src = url
         return img.decode().catch((error) => {
           if (img.complete && img.naturalWidth > 0) return undefined // decoded after all (a spurious rejection)
-          if (live) setFailed(true)
+          if (live && own) fallBack(scene, density, model.urls)
+          else if (live) setFailed(true) // the kept scene failed too
           throw error
         })
       },
       onAlive: () => {
         try {
-          performance.measure(`akane:alive:${name}`, { start: t0, end: performance.now() })
+          performance.measure(`akane:alive:${scene}`, { start: t0, end: performance.now() })
         } catch {
           // no measure in an old browser
         }
@@ -163,9 +253,10 @@ export default function FlatScene({ name, className = '', viewBox }) {
       live = false
       stop()
     }
-  }, [model, name])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [model, shown.name, shown.density])
 
-  if (failed) return <Art name={name} viewBox={viewBox} className={className} decorative />
+  if (failed && art) return <Art name={art} viewBox={viewBox} className={className} decorative />
   return <span ref={host} className={`art art--flat ${className}`.trim()} aria-hidden="true" />
 }
 
