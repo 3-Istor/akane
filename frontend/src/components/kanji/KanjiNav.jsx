@@ -33,13 +33,20 @@ export default function KanjiNav({ word, chars, current, onStep, focus = null, a
     return () => clearTimeout(timer)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const was = useRef(current)
   useEffect(() => {
+    const dir = chars.indexOf(current) - chars.indexOf(was.current)
+    was.current = current
     if (first.current) {
       first.current = false
       return
     }
     setTold(true)
-  }, [current])
+    // A key or a swipe from inside the kanji drawn before (the sheet): what held the focus is gone with it, so the
+    // focus goes to the arrow of the move rather than to the page.
+    const active = document.activeElement
+    if (dir && (!active || active === document.body)) (dir < 0 ? prevRef : nextRef).current?.focus({ preventScroll: true })
+  }, [current]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <nav className="kanji-nav" aria-label={t('kanjiNav.aria', { word })}>
