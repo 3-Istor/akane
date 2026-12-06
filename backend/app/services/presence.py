@@ -13,8 +13,8 @@ A room (your house) is never shared: everyone's house is the zone `maison`, so n
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import exists, select
+from sqlalchemy.orm import Session, aliased
 
 from app.content import monde as content
 from app.models import Profile, User, WorldItem, WorldPlayer
@@ -39,7 +39,9 @@ def _face(name: str | None, nickname: str | None, character: str | None, bandana
 
 def travellers(db: Session, user: User, now: datetime, zone_id: str) -> dict:
     """The other learners seen in this zone in the last 90 s and not travelling discreetly: [{id, name, avatar, x,
-    y, facing, emote, emote_at, house}]. The caller sees them even when hidden. A room shares nobody."""
+    y, facing, emote, emote_at, house}]. The caller sees them even when hidden. A room shares nobody, and nobody is
+    given for a zone the caller is not in (as last saved: the app saves the exit's tile before it draws the next
+    zone), so no one watches a place from afar; that check rides in the same statement."""
     world._guard(db, user, now)
     zone = content.content().zones.get(zone_id)
     if zone is None:
@@ -47,6 +49,8 @@ def travellers(db: Session, user: User, now: datetime, zone_id: str) -> dict:
     out = {"zone": zone_id, "window": int(WINDOW.total_seconds()), "travellers": []}
     if zone.room is not None:
         return out
+    caller = aliased(WorldPlayer)
+    here = exists(select(caller.user_id).where(caller.user_id == user.id, caller.zone == zone_id))
     rows = db.execute(
         select(WorldPlayer.user_id, WorldPlayer.x, WorldPlayer.y, WorldPlayer.facing, WorldPlayer.emote,
                WorldPlayer.emote_at, WorldPlayer.house_public, User.display_name, Profile.nickname,
@@ -54,7 +58,7 @@ def travellers(db: Session, user: User, now: datetime, zone_id: str) -> dict:
         .join(User, User.id == WorldPlayer.user_id)
         .outerjoin(Profile, Profile.user_id == WorldPlayer.user_id)
         .where(WorldPlayer.zone == zone_id, WorldPlayer.seen_at >= now - WINDOW,
-               WorldPlayer.hidden.is_(False), WorldPlayer.user_id != user.id)
+               WorldPlayer.hidden.is_(False), WorldPlayer.user_id != user.id, here)
         .order_by(WorldPlayer.seen_at.desc())
         .limit(LIMIT)
     ).all()

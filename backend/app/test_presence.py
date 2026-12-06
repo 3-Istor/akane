@@ -71,7 +71,17 @@ def test_only_the_same_zone_and_the_last_90_seconds(client, db):
     gone = enter(client, db, "u3", "Rai")
     enter(client, db, "u1", "Brian")
     assert [t["id"] for t in presence(client)] == [gone.id]
+    assert presence(client, "sanctuaire") == []  # a zone one is not in: nobody, never watched from afar
+    me(client, db, sub="u2", name="Aiko")
+    assert presence(client) == []
+    assert presence(client, "sanctuaire") == []  # alone at the shrine
+    brian = me(client, db, sub="u1", name="Brian")
+    row = db.get(WorldPlayer, brian.id)
+    row.zone = "sanctuaire"
+    db.commit()
     assert [t["id"] for t in presence(client, "sanctuaire")] == [shrine.id]
+    row.zone = "village"
+    db.commit()
     row = db.get(WorldPlayer, gone.id)
     row.seen_at = clock["now"] - timedelta(seconds=91)
     db.commit()

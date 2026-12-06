@@ -39,6 +39,12 @@ def params(api):
         soon = datetime.now(timezone.utc) + timedelta(minutes=30)
         db.execute(update(WorldPlayer).where(WorldPlayer.user_id.in_(
             select(User.id).where(User.sub.in_([f"qos-neighbour-{n}" for n in range(0, 24, 2)])))).values(seen_at=soon))
+        # The measured learner stands in the village too (presence gives nobody for a zone one is not in).
+        if db.get(WorldPlayer, uid) is None:
+            db.add(WorldPlayer(user_id=uid, zone="village", x=20, y=12, facing="s", progress={"quests": {}},
+                               seen_at=soon, updated_at=soon))
+        else:
+            db.execute(update(WorldPlayer).where(WorldPlayer.user_id == uid).values(zone="village", x=20, y=12))
         db.commit()
         word = db.scalar(select(Item.slug).join(Card, Card.item_id == Item.id).where(Card.user_id == uid)
                          .order_by(Card.id).limit(1))
