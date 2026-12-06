@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { getMe, saveProfile, updateSettings } from '../api.js'
+import { getMe, request, saveProfile, updateSettings } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Icon from '../components/Icon.jsx'
 import { MusicPanel } from '../components/MusicControl.jsx'
 import { EntryRow, ScreenHead } from '../components/Screen.jsx'
 import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import SpeedControl from '../components/SpeedControl.jsx'
-import { setLanguage, useLanguage, useT } from '../i18n/index.js'
+import { getLanguage, setLanguage, useLanguage, useT } from '../i18n/index.js'
 import { readAutoListen, saveAutoListen } from '../lib/audio.js'
 import { profileBody } from '../lib/avatar.js'
 import { errorMessage } from '../lib/errors.js'
@@ -19,6 +19,61 @@ import './Settings.css'
 // Réglages (Moi › Réglages): every setting of the app on one page, saved where it always was (the account for the
 // language, the session and the sounds; the device for the reading, listening and writing habits). The Labo's test
 // switches stay on each feature's card, in Expériences, with what it is and why.
+
+// Le monde's two settings (the world's switch on only): its words here, not in i18n/ (the main chunk stays as it is).
+const WORLD = {
+  fr: {
+    title: 'Le monde',
+    hidden: 'Voyager discrètement',
+    hiddenNote: 'Dans le village, les autres ne te voient pas ; toi, tu les vois.',
+    house: 'Ouvrir ma maison aux visites',
+    houseNote: "Les voisins voient comment tu l'as arrangée, jamais ton sac, tes quêtes ni tes mots.",
+  },
+  en: {
+    title: 'The world',
+    hidden: 'Travel discreetly',
+    hiddenNote: "In the village, others don't see you; you still see them.",
+    house: 'Open my house to visits',
+    houseNote: 'Neighbours see how you arranged it, never your bag, your quests or your words.',
+  },
+}
+
+// The same calls as monde/api.js, written here so the world's module stays in the world's chunk alone.
+const getWorldSettings = () => request('GET', '/monde/settings')
+const patchWorldSettings = (body) => request('PATCH', '/monde/settings', body)
+
+function WorldSettings({ onError }) {
+  const w = WORLD[getLanguage()] ?? WORLD.fr
+  const [world, setWorld] = useState(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    let ignore = false
+    getWorldSettings()
+      .then((data) => !ignore && setWorld(data))
+      .catch(() => {}) // switched off (403): no section
+    return () => {
+      ignore = true
+    }
+  }, [])
+  if (!world) return null
+  const change = async (body) => {
+    if (busy) return
+    setBusy(true)
+    try {
+      setWorld(await patchWorldSettings(body))
+    } catch (error) {
+      onError(errorMessage(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Section id="monde" title={w.title}>
+      <Switch id="settings-monde-hidden" on={world.hidden} label={w.hidden} note={w.hiddenNote} onChange={(on) => change({ hidden: on })} />
+      <Switch id="settings-monde-house" on={world.house_public} label={w.house} note={w.houseNote} onChange={(on) => change({ house_public: on })} />
+    </Section>
+  )
+}
 
 function Section({ id, title, children }) {
   return (
@@ -269,6 +324,8 @@ export default function Settings() {
           }}
         />
       </Section>
+
+      <WorldSettings onError={setBanner} />
 
       <h2 className="screen-section">{t('settings.tests')}</h2>
       <EntryRow href="#/moi/experiences" hanko="試" title={t('me.experiences')} sub={t('settings.testsSub')} />

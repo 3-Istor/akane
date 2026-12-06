@@ -7,9 +7,11 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.monde import DebugItemIn, HouseIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn
+from app.schemas.monde import (DebugItemIn, EmoteIn, HouseIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn,
+                               WorldSettingsIn, WorldSettingsOut)
 from app.security import current_user
 from app.services import monde as service
+from app.services import presence
 from app.services.clock import get_now
 from app.services.language import get_lang
 
@@ -22,7 +24,7 @@ def _http(error: Exception) -> HTTPException:
     if isinstance(error, service.Locked):
         return HTTPException(status_code=409, detail="The village opens once today's session is done")
     if isinstance(error, service.NotFound):
-        return HTTPException(status_code=404, detail="Unknown quest or step")
+        return HTTPException(status_code=404, detail="Not found")
     if isinstance(error, service.NotYet):
         return HTTPException(status_code=409, detail=str(error) or "An earlier step comes first")
     if isinstance(error, service.TooSoon):
@@ -79,6 +81,52 @@ def put_house(body: HouseIn, user: User = Depends(current_user), db: Session = D
               now: datetime = Depends(get_now)):
     try:
         return service.save_house(db, user, now, [p.model_dump() for p in body.pieces])
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.get("/presence")
+def get_presence(zone: str, user: User = Depends(current_user), db: Session = Depends(get_db),
+                 now: datetime = Depends(get_now)):
+    """The other travellers seen in this zone in the last 90 s (polled every 4 s while the world is on screen)."""
+    try:
+        return presence.travellers(db, user, now, zone)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.post("/emote")
+def post_emote(body: EmoteIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+               now: datetime = Depends(get_now)):
+    try:
+        return presence.emote(db, user, now, body.emote)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.get("/settings", response_model=WorldSettingsOut)
+def get_settings(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    try:
+        return presence.settings(db, user)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.patch("/settings", response_model=WorldSettingsOut)
+def patch_settings(body: WorldSettingsIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+                   now: datetime = Depends(get_now)):
+    try:
+        return presence.save_settings(db, user, now, body.hidden, body.house_public)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.get("/houses/{owner_id}")
+def get_house(owner_id: int, user: User = Depends(current_user), db: Session = Depends(get_db),
+              now: datetime = Depends(get_now)):
+    """A house its owner opened, read only (404 alike when closed or unknown)."""
+    try:
+        return presence.house_visit(db, user, now, owner_id)
     except ERRORS as e:
         raise _http(e)
 

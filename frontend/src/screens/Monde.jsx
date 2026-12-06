@@ -3,7 +3,10 @@
 // here, in the DOM over it: the inhabitants' lines with furigana and glosses, the steps of their quests (choose,
 // read a sign, pick from a stall, give from the bag, listen to Suzu, build a sentence, go somewhere), all judged by
 // the server, the bag, "Aller à…", the lock and the switch; in your house (PR 3) the decoration editor and the card
-// of each object, loaded only there (components/monde/House.jsx). Design: docs/superpowers/specs/2026-12-05-monde.md.
+// of each object, loaded only there (components/monde/House.jsx); and the neighbours (PR 4): the other travellers
+// polled every 4 s while the world is on screen (monde/presence.js), their card, the six emotes, "Voyager
+// discrètement", the house open to visits and the read-only visit of a neighbour's house.
+// Design: docs/superpowers/specs/2026-12-05-monde.md.
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError } from '../api.js'
 import Art from '../components/Art.jsx'
@@ -16,7 +19,8 @@ import { Bag, BuildBody, EndBody, GiveBody, Lines, ListenBody, PickBody, ReadBod
 import { useMondeT as useT } from '../monde/strings.js'
 import { sfx } from '../lib/sfx.js'
 import { daypart as daypartOf, season as seasonOf } from '../lib/universe.js'
-import { debugItem, getMonde, getMondeContent, loadVoiceIndex, postStep, postWords, putHouse, putPosition } from '../monde/api.js'
+import { debugItem, getHouseVisit, getMonde, getMondeContent, getPresence, loadVoiceIndex, patchWorldSettings, postEmote, postStep, postWords, putHouse, putPosition } from '../monde/api.js'
+import { HEARTBEAT_MS, createPoller, freshEmotes, travellerName } from '../monde/presence.js'
 import { keyStep } from '../monde/map.js'
 import { arrived, goTarget, idleLine, marks, opensAtOnce, presentNpcs, soonFor, stepForTarget } from '../monde/quest.js'
 import { go } from '../router.js'
@@ -25,6 +29,15 @@ import './Monde.css'
 export { idleLine }
 
 const SAVE_EVERY_MS = 2000
+// The house's inhabitants whose tile no piece may take: one who lives there, and one who came for a quest until it
+// is done (the server's monde.house_npcs: Gen-san's tile is free after chapter 3).
+export function houseNpcs(npcs, quests = {}) {
+  return (npcs ?? []).filter((n) => !n.during || quests[n.during]?.status !== 'done')
+}
+
+// The neighbours' sheets come with their own chunk, the first time one opens them.
+const NeighboursSheet = lazy(() => import('../components/monde/Neighbours.jsx').then((m) => ({ default: m.NeighboursSheet })))
+const TravellerSheet = lazy(() => import('../components/monde/Neighbours.jsx').then((m) => ({ default: m.TravellerSheet })))
 const HouseEditor = lazy(() => import('../components/monde/House.jsx'))
 const PieceSheet = lazy(() => import('../components/monde/House.jsx').then((m) => ({ default: m.PieceSheet })))
 
@@ -116,6 +129,18 @@ function GoTo({ t, targets, onPick, onClose, credits }) {
   )
 }
 
+// Two paper figures side by side, for the neighbours' button.
+function VoisinsGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="8.5" cy="8" r="3.2" fill="#f3c9a8" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M3.5 19c0-3.6 2.2-6 5-6s5 2.4 5 6z" fill="#c63a22" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <circle cx="16" cy="9.5" r="2.8" fill="#f3c9a8" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M11.8 19.5c.3-3.2 2-5.2 4.2-5.2 2.5 0 4.4 2.2 4.4 5.2z" fill="#3d5a8a" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 // A little cloth bag, for the header's button (drawn here: Icon.jsx lives in the main chunk).
 function BagGlyph() {
   return (
@@ -148,6 +173,16 @@ export default function Monde() {
   const [pieceOpen, setPieceOpen] = useState(null) // an object of the house one touched
   const [giftNote, setGiftNote] = useState(null)
   const [lazyReady, setLazyReady] = useState(0) // the house's sheets mounted (their chunk came)
+  const [visit, setVisit] = useState(null) // a neighbour's house, read only: {owner, room, pieces}
+  const [travellers, setTravellers] = useState([]) // the others here now (GET /api/monde/presence)
+  const [neighboursOpen, setNeighboursOpen] = useState(false)
+  const [travellerOpen, setTravellerOpen] = useState(null) // the id of a traveller one touched
+  const [busyN, setBusyN] = useState('') // emote | hidden | house_public | visit
+  const visitRef = useRef(null)
+  visitRef.current = visit
+  const pollerRef = useRef(null)
+  const tRef = useRef(t)
+  tRef.current = t
   const editRef = useRef(null)
   const stateRef = useRef(null)
   const hostRef = useRef(null)
@@ -198,10 +233,14 @@ export default function Monde() {
   stateRef.current = state
   // The zone as the engine draws it: who stands there is read when one enters it (a quest ending does not make an
   // inhabitant vanish under one's eyes; the next visit shows the change).
+  // Visiting a neighbour: their house (the zone `maison`) with nobody in it but you, drawn with their pieces.
   const zone = useMemo(() => {
+    if (visit && content?.zones?.[visit.room]) return { ...content.zones[visit.room], npcs: [], visit: visit.owner.id }
     const raw = content && zoneId ? content.zones[zoneId] : null
     return raw ? { ...raw, npcs: presentNpcs(raw.npcs, stateRef.current?.quests) } : null
-  }, [content, zoneId])
+  }, [content, zoneId, visit])
+  // The house as the editor checks it: the server's rule for inhabitants' tiles (houseNpcs).
+  const houseZone = zone?.room && !visit && content ? { ...zone, npcs: houseNpcs(content.zones[zone.id]?.npcs, state?.quests) } : zone
   const playerName = state?.player?.name ?? ''
   const items = content?.items ?? {}
   const go_ = state && content ? goTarget(state, content) : null
@@ -331,6 +370,7 @@ export default function Monde() {
   const talkTo = useCallback(
     (target) => {
       setHint(false)
+      if (target.kind === 'traveller') return // walked over to a neighbour: a sign is in "Les voisins"
       if (target.kind === 'npc' || target.kind === 'prop') {
         const found = stepForTarget(state, content, target)
         if (found) {
@@ -363,7 +403,7 @@ export default function Monde() {
   const checkGo = useCallback(
     async (zoneNow, tile, facing = 's') => {
       const target = goTarget(state, content)
-      if (!target || posting.current || !arrived(target, zoneNow, tile)) return false
+      if (visitRef.current || !target || posting.current || !arrived(target, zoneNow, tile)) return false
       posting.current = true
       try {
         // The server judges where one last stood: the arrival is saved first (once more after a second if a move
@@ -374,7 +414,8 @@ export default function Monde() {
         await putPosition(zoneNow, tile[0], tile[1], facing).catch((error) =>
           error instanceof ApiError && error.status === 429 ? new Promise((done) => setTimeout(done, 1100)).then(() => putPosition(zoneNow, tile[0], tile[1], facing)) : null,
         )
-        const res = await postStep(target.quest.id, target.step.id)
+        // Where one stands goes with the step too: the server takes it when reachable, whatever was saved before.
+        const res = await postStep(target.quest.id, target.step.id, { zone: zoneNow, x: tile[0], y: tile[1] })
         if (!res.ok) return
         sfx('ok')
         apply(target.quest.id, res)
@@ -451,15 +492,21 @@ export default function Monde() {
           daypart,
           reduced,
           forceCanvas: forceCanvas(),
-          player: state.player,
+          // In a neighbour's house one comes in by the genkan.
+          player: visitRef.current ? { ...state.player, x: zone.spawn.x, y: zone.spawn.y, facing: zone.spawn.facing ?? 'n' } : state.player,
           callbacks: {
             onArrive: (target) => talkRef.current(target),
             onMoveStart: () => setHint(false),
             onMoveEnd: (p) => {
+              if (visitRef.current) return // a visit is not where one stands: nothing saved
               // A `go` step reached saves the position itself (the server judges it from there).
               Promise.resolve(goRef.current(here, [p.x, p.y], p.facing)).then((handled) => !handled && saveRef.current(p))
             },
-            onExit: (exit) => exitRef.current(exit),
+            onExit: (exit) => (visitRef.current ? leaveRef.current() : exitRef.current(exit)),
+            onTraveller: (id) => {
+              sfx('tap')
+              setTravellerOpen(id)
+            },
             onPiece: (piece) => {
               sfx('tap')
               setPieceOpen(piece)
@@ -477,7 +524,7 @@ export default function Monde() {
         }
         engine = made
         engineRef.current = made
-        if (made.isRoom) made.setPieces(stateRef.current?.house?.pieces ?? [], content.items)
+        if (made.isRoom) made.setPieces(visitRef.current ? visitRef.current.pieces : (stateRef.current?.house?.pieces ?? []), content.items)
         setEngineReady(true)
         if (mainRef.current) mainRef.current.dataset.renderer = made.renderer
         const kon = content.npcs.kon
@@ -490,7 +537,7 @@ export default function Monde() {
             setSaid(`${kon.name_fr} : ${text} (${greet.fr})`)
           }, reduced ? 0 : 900)
         }
-        goRef.current(here, made.tile()) // a `go` step whose place is where one arrives
+        if (!visitRef.current) goRef.current(here, made.tile()) // a `go` step whose place is where one arrives
       })
       .catch(() => !cancelled && setPhase('error'))
     return () => {
@@ -507,6 +554,10 @@ export default function Monde() {
   useEffect(() => {
     const engine = engineRef.current
     if (!engine || !zone || !state || !content) return
+    if (visit) {
+      engine.beacon(null)
+      return
+    }
     const m = marks(state, content, zone)
     for (const n of zone.npcs) engine.mark(n.npc, m.npcs.has(n.npc))
     for (const p of zone.props) if (p.name_jp) engine.markProp(p.id, m.props.has(p.id))
@@ -514,13 +565,140 @@ export default function Monde() {
     if (!target) engine.beacon(null)
     else if (target.zone === zone.id) engine.beacon(target.at ?? null)
     else engine.beacon(zone.exits.find((e) => e.to.zone === target.zone) ?? null)
-  }, [state, content, zone, engineReady])
+  }, [state, content, zone, engineReady, visit])
 
   // The house's objects as saved (the editor draws its own layout while it is open).
   useEffect(() => {
     const engine = engineRef.current
-    if (engine?.isRoom && !editor) engine.setPieces(state?.house?.pieces ?? [], content?.items)
-  }, [state?.house, content, editor, engineReady])
+    if (engine?.isRoom && !editor && !visit) engine.setPieces(state?.house?.pieces ?? [], content?.items)
+  }, [state?.house, content, editor, engineReady, visit])
+
+  // ---------------------------------------------------------------- the neighbours (PR 4)
+  // While the world is on screen in an outdoor zone: the others polled every 4 s (never while the page is hidden,
+  // never in a house), drawn by the engine; their emotes and comings and goings said for a screen reader; and a "je
+  // suis là" every 30 s while one stands still, so the others keep seeing you.
+  useEffect(() => {
+    if (!engineReady || !zone || zone.room || visit) {
+      setTravellers([])
+      return undefined
+    }
+    const shown = new Set()
+    let before = null
+    const name = (tr) => travellerName(tr, tRef.current('monde.traveller'))
+    const poller = createPoller({
+      load: () => getPresence(zone.id),
+      onData: (data) => {
+        const list = data?.travellers ?? []
+        const engine = engineRef.current
+        engine?.setTravellers(list, tRef.current('monde.traveller'))
+        const news = []
+        if (before) {
+          const now = new Set(list.map((tr) => tr.id))
+          for (const tr of list) if (!before.has(tr.id)) news.push(tRef.current('monde.arrivedNeighbour', { name: name(tr) }))
+          for (const [id, tr] of before) if (!now.has(id)) news.push(tRef.current('monde.leftNeighbour', { name: name(tr) }))
+        }
+        for (const e of freshEmotes(list, shown)) {
+          engine?.emote(e.id, e.emote)
+          const tr = list.find((x) => x.id === e.id)
+          news.push(tRef.current('monde.emoteFrom', { name: name(tr), emote: tRef.current(`monde.emote.${e.emote}`) }))
+        }
+        before = new Map(list.map((tr) => [tr.id, tr]))
+        if (news.length) setSaid(news.join(' '))
+        setTravellers(list)
+      },
+    })
+    poller.start()
+    pollerRef.current = poller
+    const beat = window.setInterval(() => {
+      const s = saver.current
+      const engine = engineRef.current
+      if (!engine || document.visibilityState === 'hidden' || s.timer || Date.now() - s.last < HEARTBEAT_MS - 2000) return
+      const [x, y] = engine.tile()
+      s.last = Date.now()
+      putPosition(zone.id, x, y, engine.facing()).catch(() => {})
+    }, HEARTBEAT_MS / 3)
+    return () => {
+      poller.stop()
+      pollerRef.current = null
+      clearInterval(beat)
+    }
+  }, [engineReady, zone, visit])
+
+  const sendEmote = async (kind) => {
+    if (busyN) return
+    setBusyN('emote')
+    try {
+      await postEmote(kind)
+      sfx('tap')
+      engineRef.current?.emote('me', kind)
+      setSaid(t('monde.emoteSent', { name: t(`monde.emote.${kind}`) }))
+      setNeighboursOpen(false)
+      setTravellerOpen(null)
+    } catch (error) {
+      setSaid(error instanceof ApiError && error.status === 429 ? t('monde.emoteTooMany') : t('monde.error'))
+    } finally {
+      setBusyN('')
+    }
+  }
+
+  const changeSetting = async (body) => {
+    const key = Object.keys(body)[0]
+    setBusyN(key)
+    try {
+      const saved = await patchWorldSettings(body)
+      setState((s) => ({ ...s, settings: saved }))
+      sfx('tap')
+    } catch {
+      setSaid(t('monde.error'))
+    } finally {
+      setBusyN('')
+    }
+  }
+
+  const joinTraveller = (tr) => {
+    const at = engineRef.current?.traveller(tr.id)?.tile ?? [tr.x, tr.y]
+    setNeighboursOpen(false)
+    setTravellerOpen(null)
+    engineRef.current?.setInput(true)
+    engineRef.current?.goTo({ kind: 'traveller', id: tr.id, x: at[0], y: at[1] })
+  }
+
+  const visitHouse = async (tr) => {
+    if (busyN) return
+    setBusyN('visit')
+    try {
+      const data = await getHouseVisit(tr.id)
+      // Back where one stood when one leaves.
+      const engine = engineRef.current
+      if (engine) {
+        const [x, y] = engine.tile()
+        setState((s) => ({ ...s, player: { ...s.player, x, y, facing: engine.facing() } }))
+      }
+      clearTimeout(saver.current.timer)
+      saver.current.pending = null
+      setNeighboursOpen(false)
+      setTravellerOpen(null)
+      setDialog(null)
+      sfx('flip')
+      setEngineReady(false)
+      setOpening(true)
+      setVisit(data)
+    } catch (error) {
+      setSaid(error instanceof ApiError && error.status === 404 ? t('monde.visitClosed') : t('monde.error'))
+    } finally {
+      setBusyN('')
+    }
+  }
+
+  const leaveVisit = useCallback(() => {
+    sfx('flip')
+    setPieceOpen(null)
+    setEngineReady(false)
+    setOpening(true)
+    setVisit(null)
+  }, [])
+  const leaveRef = useRef(leaveVisit)
+  leaveRef.current = leaveVisit
 
   // The gifts of the seals, said once when one arrives, then gone.
   useEffect(() => {
@@ -555,8 +733,8 @@ export default function Monde() {
 
   // While a sheet is open the canvas takes no taps and keeps the avatar above the sheet.
   // The first hint, too, keeps the avatar above it (at the foot of the path it would stand under the card).
-  const sheetOpen = Boolean(dialog) || goToOpen || bagOpen || Boolean(editor) || Boolean(pieceOpen)
-  const hintShown = hint && engineReady && !sheetOpen && !zone?.room
+  const sheetOpen = Boolean(dialog) || goToOpen || bagOpen || Boolean(editor) || Boolean(pieceOpen) || neighboursOpen || travellerOpen !== null
+  const hintShown = (hint && engineReady && !sheetOpen && !zone?.room) || (Boolean(visit) && engineReady && !sheetOpen)
   useEffect(() => {
     const engine = engineRef.current
     if (!engine) return undefined
@@ -610,6 +788,8 @@ export default function Monde() {
         setBagOpen(false)
         setEditor(null)
         setPieceOpen(null)
+        setNeighboursOpen(false)
+        setTravellerOpen(null)
         return
       }
       if (sheetOpen || inField(document.activeElement) || e.altKey || e.ctrlKey || e.metaKey) return
@@ -677,6 +857,8 @@ export default function Monde() {
   const speaker = talkLine?.who ?? dialog?.step?.prompt?.[0]?.who ?? dialog?.npc
   const inventory = state?.inventory ?? []
   const waitingWords = (state?.words ?? []).filter((w) => !w.in_reviews).length
+  const visitName = visit ? travellerName(visit.owner, t('monde.traveller')) : ''
+  const openTraveller = travellerOpen !== null ? travellers.find((tr) => tr.id === travellerOpen) : null
   return (
     <main ref={mainRef} className={`monde monde--${daypart} monde--${season}`} aria-busy={!engineReady}>
       <div ref={hostRef} className="monde__canvas" tabIndex={-1} role="img" aria-label={t('monde.canvas')} />
@@ -694,14 +876,20 @@ export default function Monde() {
       )}
 
       <header className="monde__bar">
-        <a href="#/" className="monde__btn" aria-label={t('monde.back')}>
-          <Icon name="chevron-left" size={22} />
-        </a>
+        {visit ? (
+          <button type="button" className="monde__btn" aria-label={t('monde.visitLeave', { name: visitName })} onClick={leaveVisit}>
+            <Icon name="chevron-left" size={22} />
+          </button>
+        ) : (
+          <a href="#/" className="monde__btn" aria-label={t('monde.back')}>
+            <Icon name="chevron-left" size={22} />
+          </a>
+        )}
         <h1 className="monde__title">
           <span lang="ja">{zone?.name_jp ?? 'じんじゃ'}</span>
-          <span className="monde__title-fr">{zone?.name_fr ?? t('monde.title')}</span>
+          <span className="monde__title-fr">{visit ? t('monde.visitTitle', { name: visitName }) : (zone?.name_fr ?? t('monde.title'))}</span>
         </h1>
-        {zone?.room ? (
+        {visit ? null : zone?.room ? (
           <button type="button" className="monde__btn monde__btn--text" onClick={() => setEditor({})} disabled={!engineReady || Boolean(editor)}>
             {t('monde.arrange')}
           </button>
@@ -721,6 +909,22 @@ export default function Monde() {
             {zoomLevel === 'proche' ? '－' : '＋'}
           </span>
         </button>
+        )}
+        {!zone?.room && !visit && (
+          <button
+            type="button"
+            className={`monde__btn monde__voisins${state?.settings?.hidden ? ' is-discreet' : ''}`}
+            aria-label={t('monde.neighboursOpen', { n: travellers.length })}
+            onClick={() => setNeighboursOpen(true)}
+            disabled={!engineReady}
+          >
+            <VoisinsGlyph />
+            {travellers.length > 0 && (
+              <span className="monde__voisins-n" aria-hidden="true">
+                {travellers.length}
+              </span>
+            )}
+          </button>
         )}
         <button type="button" className="monde__btn monde__bag" aria-label={t('monde.bagOpen', { n: inventory.reduce((a, i) => a + i.n, 0) })} onClick={() => setBagOpen(true)} disabled={!engineReady}>
           <BagGlyph />
@@ -759,8 +963,14 @@ export default function Monde() {
 
       {hintShown && (
         <p ref={hintRef} className="monde__hint">
-          {t('monde.hint')}
-          <span className="monde__hint-keys">{t('monde.hintKeys')}</span>
+          {visit ? (
+            t('monde.visitNote', { name: visitName })
+          ) : (
+            <>
+              {t('monde.hint')}
+              <span className="monde__hint-keys">{t('monde.hintKeys')}</span>
+            </>
+          )}
         </p>
       )}
 
@@ -789,7 +999,7 @@ export default function Monde() {
               <HouseEditor
                 engineRef={engineRef}
                 editRef={editRef}
-                zone={zone}
+                zone={houseZone}
                 items={items}
                 pieces={state?.house?.pieces ?? []}
                 quest={editor.quest ? { ...editor, npcJp: npcOf(editor.step.npc)?.name_jp, npcName: npcOf(editor.step.npc)?.name_fr } : null}
@@ -807,10 +1017,14 @@ export default function Monde() {
                 items={items}
                 onClose={() => setPieceOpen(null)}
                 onReady={() => setLazyReady((n) => n + 1)}
-                onMove={() => {
-                  setPieceOpen(null)
-                  setEditor({})
-                }}
+                onMove={
+                  visit
+                    ? null
+                    : () => {
+                        setPieceOpen(null)
+                        setEditor({})
+                      }
+                }
               />
             )}
           </Suspense>
@@ -830,6 +1044,32 @@ export default function Monde() {
               engineRef.current?.goTo(target.kind === 'exit' ? { kind: 'tile', x: target.x, y: target.y } : target)
             }}
           />
+        </div>
+      )}
+
+      {neighboursOpen && (
+        <div ref={sheetRef}>
+          <Suspense fallback={null}>
+          <NeighboursSheet
+            travellers={travellers}
+            settings={state?.settings}
+            busy={busyN}
+            onEmote={sendEmote}
+            onJoin={joinTraveller}
+            onVisit={visitHouse}
+            onSetting={changeSetting}
+            onClose={() => setNeighboursOpen(false)}
+            onReady={() => setLazyReady((n) => n + 1)}
+          />
+          </Suspense>
+        </div>
+      )}
+
+      {travellerOpen !== null && openTraveller && (
+        <div ref={sheetRef}>
+          <Suspense fallback={null}>
+            <TravellerSheet traveller={openTraveller} busy={busyN} onEmote={sendEmote} onJoin={joinTraveller} onVisit={visitHouse} onClose={() => setTravellerOpen(null)} onReady={() => setLazyReady((n) => n + 1)} />
+          </Suspense>
         </div>
       )}
 

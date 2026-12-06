@@ -5,6 +5,9 @@
 // Design: docs/superpowers/specs/2026-12-05-monde.md, sections 4, 10 and 12.
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture, UPDATE_PRIORITY } from 'pixi.js'
 import { avatarCanvases } from './avatar.js'
+import { paintBackdrop } from './backdrop.js'
+import { EMOTES, EMOTE_MS, emotePop, emoteUrl } from './emotes.js'
+import { JUMP_TILES, catchUpSpeed, diffTravellers, tagSlots } from './presence.js'
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
 import { check as checkLayout, tilesOf } from './house.js'
@@ -90,7 +93,7 @@ export async function createEngine(host, options) {
   await app.init({
     resizeTo: host,
     preference: forceCanvas ? ['canvas'] : ['webgl', 'canvas'],
-    background: zone.room ? '#2a1d16' : '#22352b',
+    background: zone.room ? sky(daypart).stops[1] : '#22352b',
     antialias: false,
     resolution: res,
     autoDensity: true,
@@ -137,8 +140,56 @@ export async function createEngine(host, options) {
   const actors = new Container({ sortableChildren: true })
   const glowLayer = new Container()
   const fxLayer = new Container()
-  world.addChild(behindLayer, groundLayer, shadowLayer, actors, glowLayer, fxLayer)
+  const outsideLayer = new Container() // a room's surroundings: the garden, the neighbours, the season falling
+  world.addChild(outsideLayer, behindLayer, groundLayer, shadowLayer, actors, glowLayer, fxLayer)
   app.stage.addChild(world)
+
+  // A room (your house) stands in the village: the sky of the hour fills the screen behind it (stars and the moon at
+  // night), and around the diorama lie the garden, the neighbours' roofs and the shrine's hill (backdrop.js).
+  let skyBack = null
+  if (isRoom) {
+    const s = sky(daypart)
+    skyBack = new Sprite(canvasTexture(8, 256, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h)
+      g.addColorStop(0, s.stops[0])
+      g.addColorStop(1, s.stops[1])
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, w, h)
+    }, made))
+    app.stage.addChildAt(skyBack, 0)
+    if (s.stars) {
+      const starTex = canvasTexture(256, 256, (ctx, w, h) => {
+        const r = seeded(23)
+        ctx.fillStyle = '#fff8dc'
+        for (let i = 0; i < 46; i += 1) {
+          const size = r() < 0.15 ? 2 : 1
+          ctx.globalAlpha = 0.5 + r() * 0.5
+          ctx.fillRect(Math.floor(r() * w), Math.floor(r() * h), size, size)
+        }
+      }, made)
+      const stars = new Sprite(starTex)
+      stars.label = 'stars'
+      app.stage.addChildAt(stars, 1)
+      skyBack.stars = stars
+    }
+    const back = paintBackdrop({ Container, Graphics }, { zoneW, zoneH, season, daypart, exitX: zone.exits?.[0]?.x ?? 1, tile: TILE })
+    const outdoor = light(daypart)
+    for (const child of back.container.children) child.tint = outdoor.scene
+    outsideLayer.addChild(back.container)
+    if (s.stars) {
+      const moon = new Graphics().circle(0, 0, 13).fill({ color: 0xfff3c8 }).circle(6, -4, 11).fill({ color: s.stops[0] })
+      moon.position.set(zoneW * 0.8, -150)
+      outsideLayer.addChildAt(moon, 0)
+    } else {
+      for (const [cx, cy, w] of [[zoneW * 0.22, -150, 70], [zoneW * 0.78, -190, 54]]) {
+        const cloud = new Graphics().ellipse(0, 0, w / 2, 9).fill({ color: 0xffffff, alpha: 0.85 }).ellipse(-w / 6, -7, w / 4, 9).ellipse(w / 7, -9, w / 5, 10).fill({ color: 0xffffff, alpha: 0.85 })
+        cloud.position.set(cx, cy)
+        cloud.tint = outdoor.scene
+        outsideLayer.addChildAt(cloud, 0)
+      }
+    }
+    outsideLayer.lights = back.lights
+  }
 
   const ground = new Sprite(isRoom ? frame('room') ?? Texture.EMPTY : tex(`ground:${zone.id}:${season}`))
   ground.width = zoneW
@@ -250,6 +301,17 @@ export async function createEngine(host, options) {
 
   const swaying = []
   const propMarks = new Map()
+  const outsideHalos = []
+  for (const [lx, ly, r] of outsideLayer.lights ?? []) {
+    const h = new Sprite(haloTex)
+    h.anchor.set(0.5)
+    h.blendMode = 'add'
+    h.position.set(lx, ly)
+    h.width = h.height = r * 2
+    h.alpha = 0.75
+    outsideLayer.addChild(h)
+    outsideHalos.push({ h, phase: lx / 40, base: 0.75 })
+  }
   const occluders = []
   const halos = []
   const propsById = new Map()
@@ -480,12 +542,14 @@ export async function createEngine(host, options) {
   let economy = false
   const parts = []
   const partLayer = new Container()
-  fxLayer.addChild(partLayer)
+  // In a room the season falls outside only: behind the diorama, over the garden and the sky (half as many).
+  if (isRoom) world.addChildAt(partLayer, 1)
+  else fxLayer.addChild(partLayer)
   function buildParticles() {
     partLayer.removeChildren().forEach((c) => c.destroy())
     parts.length = 0
-    if (zone.ambience?.particles === 'none') return
-    const spec = particleSpec(season, daypart, { reduced, economy })
+    if (zone.ambience?.particles === 'none' && !isRoom) return
+    const spec = particleSpec(season, daypart, { reduced, economy: economy || isRoom })
     if (!spec.count) return
     const ptex = particleTexture(spec.kind, made)
     for (let i = 0; i < spec.count; i += 1) {
@@ -711,6 +775,325 @@ export async function createEngine(host, options) {
     return host ? { [piece.id]: host.id } : {}
   }
 
+  // ---------------------------------------------------------------- the other travellers (PR 4)
+  // Paper cut-outs like you: each with their profile's avatar, hopping along the path A* finds between their two
+  // last tiles (faster to catch up, presence.js), turning like a card, breathing and blinking at rest, their public
+  // name on a small paper tag at their feet; they drop in on arrival and fade away when they go home. Their emotes,
+  // and yours, pop over the head for three seconds. They never block anyone's way.
+  const others = new Map() // id -> view
+  const looks = new Map() // "character|hex|accessory" -> Promise<{open, closed} | null>
+  const emoteTex = new Map() // emote id -> Promise<Texture | null>
+  const bubbles = [] // {owner: 'me' | view, sprite, t}
+  const avatarScale = (texRes * 1.5 * 40) / 200
+  function lookOf(a) {
+    const key = `${a?.character ?? 'kon'}|${a?.hex ?? ''}|${a?.accessory ?? ''}`
+    if (!looks.has(key)) {
+      looks.set(key, avatarCanvases(a ?? {}, avatarScale).then((c) => {
+        if (destroyed) return null
+        const out = { open: Texture.from(c.open), closed: Texture.from(c.closed) }
+        made.push(out.open, out.closed)
+        return out
+      }).catch(() => null))
+    }
+    return looks.get(key)
+  }
+  function emoteTexture(id) {
+    if (!emoteTex.has(id)) {
+      const url = emoteUrl(id)
+      emoteTex.set(id, !url ? Promise.resolve(null) : new Promise((resolve) => {
+        const img = new Image()
+        img.onload = () => {
+          if (destroyed) return resolve(null)
+          const t = canvasTexture(96, 96, (ctx) => ctx.drawImage(img, 0, 0, 96, 96), made)
+          resolve(t)
+        }
+        img.onerror = () => resolve(null)
+        img.src = url
+      }))
+    }
+    return emoteTex.get(id)
+  }
+  if (!isRoom) for (const id of EMOTES) emoteTexture(id) // ready before the first one pops
+
+  function nameTag(text) {
+    const g = new Container()
+    const label = new Text({
+      text,
+      style: { fontFamily: '"Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif', fontSize: 10.5, fontWeight: '700', fill: INK },
+      resolution: Math.max(2, res * zoom),
+    })
+    label.anchor.set(0.5, 0)
+    const w = Math.min(96, label.width + 12)
+    if (label.width > 84) label.scale.set(84 / label.width)
+    const bg = new Graphics().roundRect(-w / 2, -1, w, 16, 6).fill({ color: 0xfffaf0, alpha: 0.92 }).stroke({ width: 1.2, color: INK, alpha: 0.8 })
+    g.addChild(bg, label)
+    g.tagW = w
+    return g
+  }
+
+  const tileCenter = ([x, y]) => ({ x: x * TILE + TILE / 2, y: y * TILE + TILE / 2 })
+  const flipOf = (f, current) => (f === 'w' ? -1 : f === 'e' ? 1 : current)
+
+  function makeOther(t, fallbackName) {
+    const c = new Container()
+    const sprite = new Sprite(Texture.EMPTY)
+    sprite.anchor.set(0.5, 232 / 240)
+    sprite.tint = lit.actors
+    sprite.visible = false
+    c.addChild(sprite)
+    c.alpha = 0
+    actors.addChild(c)
+    const shadow = new Sprite(shadowTex)
+    shadow.anchor.set(0.5)
+    shadow.alpha = 0
+    shadowLayer.addChild(shadow)
+    const tag = nameTag(t.name || fallbackName)
+    tag.alpha = 0
+    fxLayer.addChild(tag)
+    const flip = flipOf(t.facing, 1)
+    const v = {
+      id: t.id, c, sprite, shadow, tag, tile: [t.x, t.y], goal: [t.x, t.y], pos: tileCenter([t.x, t.y]), path: [], speed: SPEED,
+      walked: 0, facing: t.facing ?? 's', flip, flipFrom: flip, flipTarget: flip, flipT: 1, appear: 0, leaving: null, jump: null,
+      tex: null, nextBlink: 800 + Math.random() * 3000, blinking: 0, phase: Math.random() * 6, house: Boolean(t.house),
+      name: t.name || fallbackName,
+    }
+    lookOf(t.avatar).then((tex) => {
+      if (!tex || v.gone) return
+      v.tex = tex
+      sprite.texture = tex.open
+      sprite.width = 40
+      sprite.height = 48
+      sprite.visible = true
+      wake()
+    })
+    others.set(t.id, v)
+    return v
+  }
+
+  function dropOther(v) {
+    v.gone = true
+    others.delete(v.id)
+    v.c.destroy({ children: true })
+    v.shadow.destroy()
+    v.tag.destroy({ children: true })
+    for (let i = bubbles.length - 1; i >= 0; i -= 1) {
+      if (bubbles[i].owner === v) {
+        bubbles[i].sprite.destroy()
+        bubbles.splice(i, 1)
+      }
+    }
+  }
+
+  function setOtherFacing(v, f) {
+    const target = flipOf(f, v.flipTarget)
+    if (target !== v.flipTarget) {
+      v.flipFrom = v.flip
+      v.flipTarget = target
+      v.flipT = 0
+    }
+  }
+
+  // Where a neighbour goes next: hop along the way there, or, too far or no way (or under reduced motion), fade out
+  // and in where they are now.
+  function routeOther(v, t) {
+    v.goal = [t.x, t.y]
+    v.facing = t.facing ?? v.facing
+    const from = tileAt(v.pos.x, v.pos.y)
+    const tiles = reduced ? null : findPath(grid, from, v.goal)
+    if (!tiles || tiles.length - 1 > JUMP_TILES) {
+      v.path = []
+      v.jump = { t: 0, to: v.goal }
+      return
+    }
+    const smooth = smoothPath(grid, tiles)
+    v.path = smooth.slice(1).map((tl) => ({ ...tileCenter(tl), tile: tl }))
+    v.speed = catchUpSpeed(tiles.length - 1)
+  }
+
+  function setTravellers(list, fallbackName = '') {
+    if (isRoom) return
+    const known = new Map()
+    for (const [id, v] of others) if (v.leaving === null) known.set(id, { x: v.goal[0], y: v.goal[1] })
+    const d = diffTravellers(known, list)
+    for (const t of d.arrive) {
+      const back = others.get(t.id)
+      if (back) {
+        back.leaving = null // came back before fading away
+        routeOther(back, t)
+      } else makeOther(t, fallbackName)
+    }
+    for (const t of d.move) routeOther(others.get(t.id), t)
+    for (const t of d.stay) {
+      const v = others.get(t.id)
+      v.house = Boolean(t.house)
+      if (!v.path.length && !v.jump) setOtherFacing(v, t.facing)
+    }
+    for (const t of [...d.arrive, ...d.move]) {
+      const v = others.get(t.id)
+      if (v) v.house = Boolean(t.house)
+    }
+    for (const id of d.leave) {
+      const v = others.get(id)
+      if (v && v.leaving === null) v.leaving = 0
+    }
+    wake()
+  }
+
+  function popEmote(ownerId, kind) {
+    const owner = ownerId === 'me' ? 'me' : others.get(ownerId)
+    if (!owner) return
+    emoteTexture(kind).then((tex) => {
+      if (!tex || destroyed || (owner !== 'me' && owner.gone)) return
+      for (let i = bubbles.length - 1; i >= 0; i -= 1) {
+        if (bubbles[i].owner === owner) {
+          bubbles[i].sprite.destroy()
+          bubbles.splice(i, 1)
+        }
+      }
+      const sprite = new Sprite(tex)
+      sprite.anchor.set(0.5, 1)
+      sprite.width = sprite.height = 34
+      sprite.alpha = 0
+      fxLayer.addChild(sprite)
+      bubbles.push({ owner, sprite, t: 0, base: sprite.scale.x })
+      wake()
+    })
+  }
+
+  function updateOthers(dt) {
+    let busy = false
+    for (const v of [...others.values()]) {
+      // Arriving: drops in like a paper figure set down; leaving: fades and rises a little, then is gone.
+      let alpha = 1
+      let lift = 0
+      if (v.appear < 500) {
+        v.appear += dt
+        const k = Math.min(1, v.appear / 500)
+        alpha = k
+        lift = reduced ? 0 : -16 * (1 - k) * (1 - k)
+        busy = true
+      }
+      if (v.leaving !== null) {
+        v.leaving += dt
+        const k = Math.min(1, v.leaving / 800)
+        alpha = Math.min(alpha, 1 - k)
+        lift = reduced ? 0 : -10 * k
+        busy = true
+        if (k >= 1) {
+          dropOther(v)
+          continue
+        }
+      }
+      if (v.jump) {
+        busy = true
+        v.jump.t += dt
+        if (v.jump.t < 180) alpha = Math.min(alpha, 1 - v.jump.t / 180)
+        else {
+          if (!v.jump.moved) {
+            v.jump.moved = true
+            v.pos = tileCenter(v.jump.to)
+            setOtherFacing(v, v.facing)
+          }
+          alpha = Math.min(alpha, Math.min(1, (v.jump.t - 180) / 180))
+          if (v.jump.t >= 360) v.jump = null
+        }
+      }
+      const moving = v.path.length > 0
+      if (moving) {
+        busy = true
+        let budget = (v.speed * TILE * dt) / 1000
+        while (budget > 0 && v.path.length) {
+          const next = v.path[0]
+          const dx = next.x - v.pos.x
+          const dy = next.y - v.pos.y
+          const dist = Math.hypot(dx, dy)
+          if (Math.abs(dx) > 0.5) setOtherFacing(v, dx > 0 ? 'e' : 'w')
+          if (dist <= budget) {
+            v.pos = { x: next.x, y: next.y }
+            v.walked += dist
+            budget -= dist
+            v.path.shift()
+            if (!v.path.length) setOtherFacing(v, v.facing)
+          } else {
+            v.pos = { x: v.pos.x + (dx / dist) * budget, y: v.pos.y + (dy / dist) * budget }
+            v.walked += budget
+            budget = 0
+          }
+        }
+      } else v.walked = Math.round(v.walked / 32) * 32
+      if (v.flipT < 1) {
+        v.flipT = Math.min(1, v.flipT + dt / TURN_MS)
+        v.flip = v.flipFrom + (v.flipTarget - v.flipFrom) * v.flipT
+        busy = true
+      }
+      const h = moving && !reduced ? hop(v.walked) : { y: 0, sx: 1, sy: 1, shadow: 1 }
+      const breathe = !moving && !reduced ? 1 + 0.018 * Math.sin((time / 3600) * Math.PI * 2 + v.phase) : 1
+      const feet = v.pos.y + TILE / 2 - 2
+      v.c.position.set(v.pos.x, feet + h.y + lift)
+      v.c.scale.set(v.flip * h.sx, h.sy * breathe)
+      v.c.zIndex = v.pos.y + TILE / 2
+      v.c.alpha = alpha
+      v.shadow.position.set(v.pos.x, feet)
+      v.shadow.scale.set(h.shadow * (30 / 64), h.shadow * (9 / 24))
+      v.shadow.alpha = alpha
+      v.feet = feet
+      v.tag.position.set(Math.round(v.pos.x), Math.round(feet + 5))
+      v.tag.alpha = alpha
+      if (v.tex && !reduced) {
+        v.nextBlink -= dt
+        if (v.nextBlink <= 0 && v.blinking <= 0) {
+          v.blinking = 130
+          v.sprite.texture = v.tex.closed
+        }
+        if (v.blinking > 0) {
+          v.blinking -= dt
+          if (v.blinking <= 0) {
+            v.sprite.texture = v.tex.open
+            v.nextBlink = 2600 + Math.random() * 4200
+          }
+        }
+      }
+    }
+    // Name tags never cover another name nor a figure in front (presence.js tagSlots): one row lower, else hidden.
+    if (others.size) {
+      const figs = []
+      for (const v of others.values()) figs.push({ id: v.id, x: v.pos.x, feet: v.feet ?? v.pos.y + TILE / 2 - 2, w: v.tag.tagW ?? 60 })
+      const slots = tagSlots(figs, { x: pos.x, feet: me.position.y })
+      for (const v of others.values()) {
+        const dy = slots.get(v.id)
+        v.tag.visible = dy != null
+        if (dy) v.tag.y += dy
+      }
+    }
+    // The emotes' paper tags, over their owner's head.
+    for (let i = bubbles.length - 1; i >= 0; i -= 1) {
+      const b = bubbles[i]
+      b.t += dt
+      busy = true
+      const at = b.owner === 'me' ? { x: pos.x, y: me.position.y } : { x: b.owner.pos.x, y: b.owner.c.position.y }
+      const k = emotePop(b.t, EMOTE_MS, reduced)
+      if (k.alpha <= 0 && b.t >= EMOTE_MS) {
+        b.sprite.destroy()
+        bubbles.splice(i, 1)
+        continue
+      }
+      b.sprite.position.set(at.x + 12, at.y - 50 + k.y)
+      b.sprite.scale.set(b.base * k.scale)
+      b.sprite.alpha = k.alpha
+    }
+    return busy
+  }
+
+  function otherAt(wx, wy) {
+    for (const v of others.values()) {
+      if (v.leaving !== null) continue
+      const fx = v.pos.x
+      const fy = v.pos.y + TILE / 2
+      if (wx > fx - 20 && wx < fx + 20 && wy > fy - 52 && wy < fy + 18) return v
+    }
+    return null
+  }
+
   // ---------------------------------------------------------------- camera
   const cam = { x: pos.x, y: pos.y }
   function cameraTarget() {
@@ -738,6 +1121,14 @@ export async function createEngine(host, options) {
     world.position.set(Math.round(app.screen.width / 2 - cam.x * zoom), Math.round(app.screen.height / 2 - cam.y * zoom))
     vignette.width = app.screen.width
     vignette.height = app.screen.height
+    if (skyBack) {
+      skyBack.width = app.screen.width
+      skyBack.height = app.screen.height
+      if (skyBack.stars) {
+        skyBack.stars.width = Math.max(app.screen.width, app.screen.height)
+        skyBack.stars.height = skyBack.stars.width
+      }
+    }
   }
   {
     const t = cameraTarget()
@@ -824,7 +1215,7 @@ export async function createEngine(host, options) {
 
   function goTo(target) {
     if (!inputOn) return false
-    if (target.kind === 'npc') {
+    if (target.kind === 'npc' || target.kind === 'traveller') {
       const found = approach(grid, tile, [[target.x, target.y]], { side: 3 })
       if (!found) return false
       return walk(found.path, { face: found.face, target })
@@ -909,6 +1300,11 @@ export async function createEngine(host, options) {
     tap(wx, wy)
   }
   function tap(wx, wy) {
+    const other = isRoom ? null : otherAt(wx, wy)
+    if (other) {
+      callbacks.onTraveller?.(other.id)
+      return
+    }
     const hit = isRoom ? pieceUnder(wx, wy) : null
     if (hit) {
       const v = pieceViews.get(hit.id)
@@ -1093,6 +1489,8 @@ export async function createEngine(host, options) {
       }
     }
 
+    if (others.size || bubbles.length) busy = updateOthers(dt) || busy
+
     for (const { b, s, sx } of birds) {
       if (birdStep(b, dt, { x: pos.x, y: pos.y + TILE / 2 }, Math.random)) busy = true
       s.visible = b.state !== 'away'
@@ -1115,6 +1513,7 @@ export async function createEngine(host, options) {
         if (m.m.x < -200) m.m.x = zoneW + 200
       }
       for (const h of halos) h.h.alpha = h.base * (0.86 + 0.1 * Math.sin(time / 300 + h.phase) + 0.04 * Math.sin(time / 71 + h.phase))
+      for (const h of outsideHalos) h.h.alpha = h.base * (0.88 + 0.12 * Math.sin(time / 900 + h.phase))
     }
     // The house: wisps of steam over a cup or a pot, a piece that hops a little when touched.
     for (const f of pieceFx) {
@@ -1272,6 +1671,14 @@ export async function createEngine(host, options) {
       wake()
     },
     isRoom,
+    // The other travellers of this zone as GET /api/monde/presence gives them; the name for one with none.
+    setTravellers,
+    // A paper emote over a head: 'me' or a traveller's id.
+    emote: popEmote,
+    traveller: (id) => {
+      const v = others.get(id)
+      return v ? { id: v.id, name: v.name, house: v.house, tile: tileAt(v.pos.x, v.pos.y) } : null
+    },
     tile: () => [...tile],
     zoneId: zone.id,
     facing: () => facing,

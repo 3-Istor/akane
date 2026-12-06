@@ -1,0 +1,182 @@
+/* Le monde, les voisins: the sheets (their own chunk). */
+.monde-neighbours__sub {
+  margin: 12px 0 6px;
+  font: 700 14px var(--font-body);
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.monde-emotes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-emote {
+  width: 100%;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+  transition: transform var(--dur-instant, 80ms) var(--ease-out, ease-out);
+}
+
+.monde-emote img {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-3deg);
+}
+
+.monde-emote:nth-child(even) img,
+.monde-emotes li:nth-child(even) .monde-emote img {
+  transform: rotate(3deg);
+}
+
+.monde-emote:active {
+  transform: translate(1px, 1px) scale(0.96);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.monde-emote:disabled {
+  opacity: 0.6;
+}
+
+.monde-neighbours__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monde-neighbour {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line, rgba(15, 24, 48, 0.18));
+}
+
+.monde-neighbour__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.monde-neighbour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.monde-chip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border: var(--border);
+  border-radius: 20px;
+  background: var(--warm-white);
+  color: var(--ink);
+  box-shadow: var(--shadow-small);
+  font: 700 14px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.monde-chip--house {
+  background: #e5efe1;
+}
+
+.monde-toggle {
+  margin-top: 12px;
+}
+
+.monde-toggle__switch {
+  width: 100%;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 16px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.monde-toggle__knob {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border: var(--border);
+  border-radius: 13px;
+  background: var(--paper);
+  transition: background var(--dur-short, 160ms);
+}
+
+.monde-toggle__knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--outline);
+  border-radius: 50%;
+  background: var(--warm-white);
+  transition: transform var(--dur-short, 160ms) var(--ease-spring, ease-out);
+}
+
+.monde-toggle__switch[aria-checked='true'] .monde-toggle__knob {
+  background: var(--vermilion);
+}
+
+.monde-toggle__switch[aria-checked='true'] .monde-toggle__knob::after {
+  transform: translateX(20px);
+}
+
+.monde-toggle__note {
+  margin: 0 0 0 58px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.monde-neighbours__place a {
+  font-weight: 700;
+  color: var(--vermilion-ink, var(--vermilion));
+}
+
+.monde-traveller__body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.monde-traveller__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monde-emote,
+  .monde-toggle__knob,
+  .monde-toggle__knob::after {
+    transition: none;
+  }
+}

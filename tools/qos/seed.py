@@ -80,6 +80,36 @@ def seed_heavy(db, uid: int, now: datetime) -> None:
     db.commit()
 
 
+NEIGHBOURS = 24  # other learners in the world, for GET /api/monde/presence and a house visit
+
+
+def seed_neighbours(db, now: datetime) -> None:
+    """Le monde's neighbours: 24 learners with a profile and a world_players row in the village (half of them seen long
+    ago, so the presence's index has stale rows to skip), the first with an open house of six pieces. Idempotent."""
+    from app.models import Profile, User, WorldItem, WorldPlayer
+
+    if db.scalar(select(User.id).where(User.sub == "qos-neighbour-0")) is not None:
+        return
+    rnd = random.Random(2)
+    characters = ["kon", "ken", "yuki", "mike", "shika", "kero"]
+    for n in range(NEIGHBOURS):
+        user = User(sub=f"qos-neighbour-{n}", display_name=f"Voisin {n}")
+        db.add(user)
+        db.flush()
+        db.add(Profile(user_id=user.id, nickname=f"Voisin {n}", character=characters[n % len(characters)],
+                       bandana="indigo", accessory=None))
+        seen = now - timedelta(seconds=rnd.randint(0, 60)) if n % 2 == 0 else now - timedelta(days=rnd.randint(1, 30))
+        db.add(WorldPlayer(user_id=user.id, zone="village", x=15 + n % 10, y=8 + n // 10, facing="s",
+                           progress={"quests": {}}, house_public=n == 0, seen_at=seen, updated_at=seen,
+                           emote="wave" if n == 2 else None, emote_at=now if n == 2 else None))
+        if n == 0:
+            for item, x, y in (("tsukue", 2, 2), ("isu-aka", 2, 3), ("yunomi", 3, 2), ("chouchin", 1, 0),
+                               ("teeburu", 6, 5), ("tana", 7, 2)):
+                db.add(WorldItem(user_id=user.id, item_id=item, source="qos", acquired_at=now, room="maison", x=x,
+                                 y=y, rot=0))
+    db.commit()
+
+
 def main() -> int:
     import dev_server
     from app.database import SessionLocal
@@ -90,6 +120,7 @@ def main() -> int:
     dev_server.seed()
     with SessionLocal() as db:
         uid = db.scalar(select(User.id).where(User.sub == dev_server.DEV_CLAIMS["sub"]))
+        seed_neighbours(db, datetime.now(timezone.utc))
         if db.scalar(select(func.count(ReviewLog.id)).where(ReviewLog.user_id == uid)) > HEAVY_REVIEWS:
             print(f"heavy dataset already there (user {uid})")
             return 0

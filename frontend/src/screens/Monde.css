@@ -84,8 +84,25 @@
 }
 
 .monde__title-fr {
+  max-width: 100%;
+  overflow: hidden;
   font: 600 12px var(--font-body);
   color: var(--ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Six buttons at 390 px: a little less air around the title. */
+@media (max-width: 420px) {
+  .monde__bar {
+    gap: 6px;
+  }
+  .monde__title {
+    padding: 4px 4px;
+  }
+  .monde__btn--text {
+    padding: 0 9px;
+  }
 }
 
 .monde__hint {
@@ -1296,4 +1313,29 @@
   .monde-gift {
     animation: none;
   }
+}
+
+/* ---------------------------------------------------------------- les voisins (PR 4) */
+.monde__voisins {
+  position: relative;
+  padding: 0 8px;
+}
+
+.monde__voisins.is-discreet svg {
+  opacity: 0.45;
+}
+
+.monde__voisins-n {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1.5px solid var(--outline);
+  border-radius: 10px;
+  background: var(--indigo, #1d2a4a);
+  color: var(--warm-white);
+  font: 700 12px/17px var(--font-body);
+  text-align: center;
 }

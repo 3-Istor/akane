@@ -33,6 +33,10 @@ from app.services import srs  # noqa: E402
 from app.services.users import get_or_create_user  # noqa: E402
 
 DEV_CLAIMS = {"sub": "dev-brian", "given_name": "Brian"}
+# --second-user: a browser carrying the cookie akane_dev_user=aiko is Aiko, a second learner (two browser contexts
+# then see each other walk in the world). Any other browser stays Brian.
+SECOND_CLAIMS = {"sub": "dev-aiko", "given_name": "Aiko"}
+SECOND_COOKIE = "akane_dev_user"
 
 
 def migrate() -> None:
@@ -71,15 +75,28 @@ def seed() -> None:
         db.commit()
 
 
-def session_done(now: datetime | None) -> None:
+def session_done(now: datetime | None, claims: dict = DEV_CLAIMS) -> None:
     from app.services import days
 
     today = days.today(now or datetime.now(timezone.utc))
     with SessionLocal() as db:
-        user = get_or_create_user(db, DEV_CLAIMS["sub"], DEV_CLAIMS["given_name"])
+        user = get_or_create_user(db, claims["sub"], claims["given_name"])
         if not db.scalar(select(DayLog.id).where(DayLog.user_id == user.id, DayLog.day == today)):
             db.add(DayLog(user_id=user.id, day=today))
             db.commit()
+
+
+def second_user(now: datetime | None) -> None:
+    """Aiko: placement done, a profile of her own (another character and bandana), today's session done."""
+    from app.models import Profile
+
+    with SessionLocal() as db:
+        user = get_or_create_user(db, SECOND_CLAIMS["sub"], SECOND_CLAIMS["given_name"])
+        user.placement_done = True
+        if db.get(Profile, user.id) is None:
+            db.add(Profile(user_id=user.id, nickname="Aiko", character="mike", bandana="sakura", accessory="sensu"))
+        db.commit()
+    session_done(now, SECOND_CLAIMS)
 
 
 def night_plan(now: datetime | None) -> None:
@@ -160,6 +177,8 @@ def main() -> None:
     # Le monde for an author: every quest open whatever its conditions, and #/monde?give=<object> puts an object in
     # the bag (POST /api/monde/debug/items). See docs/monde/guide-auteur.md.
     parser.add_argument("--monde-debug", action="store_true")
+    # A second learner, Aiko, for the browsers that carry the cookie akane_dev_user=aiko (see SECOND_CLAIMS).
+    parser.add_argument("--second-user", action="store_true")
     args = parser.parse_args()
     if args.monde_debug:
         from app.services import monde as monde_service
@@ -172,7 +191,16 @@ def main() -> None:
         session_done(args.now)
     if args.night_plan:
         night_plan(args.now)
-    app.dependency_overrides[current_claims] = lambda: DEV_CLAIMS
+    if args.second_user:
+        second_user(args.now)
+        from fastapi import Request
+
+        def claims(request: Request) -> dict:
+            return SECOND_CLAIMS if request.cookies.get(SECOND_COOKIE) == "aiko" else DEV_CLAIMS
+
+        app.dependency_overrides[current_claims] = claims
+    else:
+        app.dependency_overrides[current_claims] = lambda: DEV_CLAIMS
     if args.now is not None:
         from app.services.clock import get_now
 

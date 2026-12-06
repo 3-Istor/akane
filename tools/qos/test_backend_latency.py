@@ -26,15 +26,32 @@ def params(api):
     from sqlalchemy import select
 
     from app.database import SessionLocal
-    from app.models import Card, Item, User
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import update
+
+    from app.models import Card, Item, User, WorldPlayer
 
     with SessionLocal() as db:
         uid = db.scalar(select(User.id).where(User.sub == "dev-brian"))
+        neighbour = db.scalar(select(User.id).where(User.sub == "qos-neighbour-0"))
+        # The world's neighbours seen "now" for the whole measure (half of them; the others stay long gone).
+        soon = datetime.now(timezone.utc) + timedelta(minutes=30)
+        db.execute(update(WorldPlayer).where(WorldPlayer.user_id.in_(
+            select(User.id).where(User.sub.in_([f"qos-neighbour-{n}" for n in range(0, 24, 2)])))).values(seen_at=soon))
+        # The measured learner stands in the village too (presence gives nobody for a zone one is not in).
+        if db.get(WorldPlayer, uid) is None:
+            db.add(WorldPlayer(user_id=uid, zone="village", x=20, y=12, facing="s", progress={"quests": {}},
+                               seen_at=soon, updated_at=soon))
+        else:
+            db.execute(update(WorldPlayer).where(WorldPlayer.user_id == uid).values(zone="village", x=20, y=12))
+        db.commit()
         word = db.scalar(select(Item.slug).join(Card, Card.item_id == Item.id).where(Card.user_id == uid)
                          .order_by(Card.id).limit(1))
     twins = api.get("/api/twins").json()["groups"]
     return {
         "uid": uid,
+        "neighbour": neighbour,
         "word": word,
         "story": api.get("/api/stories").json()[0]["slug"],
         "scene": api.get("/api/scenes").json()["scenes"][0]["slug"],

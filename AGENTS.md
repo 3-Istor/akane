@@ -439,6 +439,29 @@ judged within two tiles of its place from the last saved position (the app saves
 and house layouts are capped at 30 a minute each in the database (table `world_actions`, migration `0033` chained on
 `0032`, 429; counted under a lock of the learner's users row, rows older than 10 minutes purged for everyone at each
 write). Events `monde_place`. `GET /api/monde` adds `house` and `gifts`.
+Le monde, les voisins (PR 4 of the same design): the other learners in the same outdoor zone, polled every 4 s
+(`GET /api/monde/presence?zone=`, `app/services/presence.py`: one indexed query on world_players (zone, seen_at)
+joined to users and profiles, nothing written; `monde/presence.js` stops while the page is hidden and the screen is
+off, and a "je suis là" `PUT /api/monde/position` every 30 s at rest keeps one seen), each shown only if seen in the
+last 90 s and not travelling discreetly, only to a learner whose saved position is in that zone, never in a house (everyone's house is the zone `maison`), and only as `{id,
+name, avatar, x, y, facing, emote, emote_at, house}` (the village's public name, never an `@`): never quests, bag,
+words or mistakes. The engine draws them as paper cut-outs with their profile's avatar and a name tag (one row lower, else hidden, when it would cover another name or a figure in front: `tagSlots` in `monde/presence.js`), hopping along
+the A* path between their two last tiles (faster to catch up, a fade over 28 tiles or under reduced motion), dropping
+in on arrival and fading out when they go home. Six fixed emotes (`monde/emotes.js`: wave, bow, heart, laugh,
+surprise, sleepy; paper tags popping over the head for 3 s; `POST /api/monde/emote`, 10 a minute in `world_actions`,
+event `monde_emote`; no free text: the sheet links to la place). "Les voisins" (header button, `components/monde/
+Neighbours.jsx`, its own chunk): the emotes, who is here (walk over, visit their house), "Voyager discrètement"
+(invisible to others, who stay visible to you) and "Ouvrir ma maison aux visites", `GET/PATCH /api/monde/settings`
+(`world_players.hidden`, `house_public`, off by default; also in Réglages while the switch is on); touching a
+traveller opens their card (their village card, visit, emotes). `GET /api/monde/houses/{id}`: a house its owner
+opened, read only (owner's public name and avatar, placed pieces only; 404 alike when closed, unknown or switched
+off; event `monde_visit`): one walks in at the genkan, objects say their names, nothing is saved, the way out leads
+back where one stood. No migration (the columns are there since `0028`). The house stands in the village
+(`monde/backdrop.js`: the sky of the hour, the shrine's hill, the neighbours' roofs lit at night, the garden and the
+season falling behind the diorama); an inhabitant who came for a quest (`during`) frees his tile once it is done
+(`monde.house_npcs`, `houseNpcs` in `Monde.jsx`); a `go` step may carry `{zone, x, y}`, taken when walkable and
+reachable from the last saved position. `scripts/dev_server.py --second-user`: a browser with the cookie
+`akane_dev_user=aiko` is a second learner (`tools/monde/voisins_deux_navigateurs.py` plays two browsers).
 
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
@@ -529,6 +552,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
   (fixed user, SQLite in `/tmp/akane-dev.db`), then `cd frontend && npx vite`. Never deployed.
   `--port` picks the backend port (point vite at it with `BACKEND_HOST=http://127.0.0.1:<port>`), and
   `ADMIN_USER_IDS=1` (the fixed user on a fresh database) shows it the Labo's dashboard.
+  `--second-user` adds a second learner (Aiko) for the browsers carrying the cookie `akane_dev_user=aiko`.
 - Service levels (`docs/qualite-de-service.md`): `make qos` (`qos-backend`: p95 latency and SQL statements of every
   `/api` GET plus `POST /api/session/start` on the heavy dataset of `tools/qos/seed.py`, budgets in
   `tools/qos/backend-budget.json`, a new GET endpoint needs its line; `qos-browser`: Home in Chrome at CPU x4 and Fast
