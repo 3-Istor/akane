@@ -118,10 +118,11 @@ téléphone de 4 Go ou moins, `maison@3x` 73 Ko (2048 x 992 px) sinon, bien sous
 **Les épisodes** (6 décembre, `docs/superpowers/specs/2026-12-06-episodes-design.md`) : le lecteur `Episode` fait
 13,6 Ko et la liste `Episodes` 3,6 Ko, sous le budget par défaut d'un écran nouveau (40 Ko), sans ligne à part dans
 `budget.json` ; aucune dépendance ni image nouvelle (le décor reprend les SVG du monde, `frontend/public/monde/`, hors
-du précache du service worker). Le chunk principal passe de 148,5 à 149,7 Ko (budget 150 Ko inchangé) : les chaînes
-des épisodes sont dans `i18n/fr.js` comme toutes les chaînes de l'interface (le français reste dans le chunk
-principal). Il ne reste que 0,3 Ko de marge : la prochaine PR qui ajoute des chaînes devra relever ce budget ou
-sortir des chaînes d'activité dans leur morceau (comme `monde/strings.js`). L'animation ne touche que `transform` et
+du précache du service worker). Le chunk principal passe de 148,5 à 149,2 Ko (budget 150 Ko inchangé) : les chaînes
+des deux écrans sont dans `i18n/episodes.js`, chargé avec eux et ajouté aux dictionnaires par `addTexts`
+(`i18n/index.js`) ; seules restent au chunk principal la fiche du Labo, la carte de Lire et l'étiquette de « Et
+maintenant ? » (une première version les y mettait toutes : 149,7 Ko, 0,3 Ko de marge). La prochaine PR qui ajoute des
+chaînes d'un écran à part les met de même dans son morceau. L'animation ne touche que `transform` et
 `opacity` ; les boucles (respiration, clignement, queue, halos, neige) passent par `liftLoops` et s'arrêtent hors de
 la vue et page cachée. Côté serveur : `GET /api/episodes` 3 requêtes, p95 9 à 13 ms ; `GET /api/episodes/{id}` 4
 requêtes, p95 15 ms (budgets 50 ms, 6 requêtes). L'Accueil séance faite gagne au plus 3 requêtes (la règle « épisode »

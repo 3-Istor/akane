@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import { getEpisodes } from '../api.js'
 import Banner from '../components/Banner.jsx'
 import Icon from '../components/Icon.jsx'
-import { getLanguage, useT } from '../i18n/index.js'
+import episodesTexts from '../i18n/episodes.js'
+import { addTexts, getLanguage, useT } from '../i18n/index.js'
 import { formatDay, waitWords } from '../lib/episode.js'
 import { errorMessage } from '../lib/errors.js'
 import './Episodes.css'
+
+addTexts(episodesTexts)
 
 // Le fil de Kon (docs/superpowers/specs/2026-12-06-episodes-design.md): the season's arc and its episodes, under Lire.
 // Seen ones are watched again whenever; the next new one says why it waits; the later ones keep their story.

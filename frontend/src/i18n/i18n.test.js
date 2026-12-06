@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import en from './en.js'
+import episodes from './episodes.js'
 import fr from './fr.js'
-import { deviceLanguage, effectiveLanguage, getLanguage, pluralForm, setLanguage, t } from './index.js'
+import { addTexts, deviceLanguage, effectiveLanguage, getLanguage, has, pluralForm, setLanguage, t } from './index.js'
 
 // A key and its plural forms are one entry: {placeholders} are compared over all its forms
 // (English "once" and "{n} times" against French "{n} fois").
@@ -35,8 +36,18 @@ describe('dictionaries', () => {
     }
   })
 
+  it('the lazy parts have the same keys and placeholders, never a key of the main dictionaries', () => {
+    for (const part of [episodes]) {
+      expect(Object.keys(part.en).sort()).toEqual(Object.keys(part.fr).sort())
+      const a = entries(part.fr)
+      const b = entries(part.en)
+      for (const key of Object.keys(a)) expect([key, [...b[key]].sort()]).toEqual([key, [...a[key]].sort()])
+      for (const key of Object.keys(part.fr)) expect([key, key in fr]).toEqual([key, false])
+    }
+  })
+
   it('never use an em dash and are never empty', () => {
-    for (const dict of [fr, en]) {
+    for (const dict of [fr, en, episodes.fr, episodes.en]) {
       for (const [key, value] of Object.entries(dict)) {
         expect([key, value.includes('—')]).toEqual([key, false])
         expect(value.trim(), key).not.toBe('')
@@ -61,6 +72,15 @@ describe('t', () => {
     expect(t('count.reviews', { n: 1 })).toBe('1 review')
     expect(t('common.times', { n: 1 })).toBe('once')
     expect(pluralForm('fr', 1)).toBe('one')
+  })
+
+  it('reads the texts a lazy screen adds, in its language', () => {
+    expect(has('episodes.title')).toBe(false)
+    addTexts(episodes)
+    expect(t('episodes.episodeN', { n: 2 })).toBe('Épisode 2')
+    setLanguage('en')
+    expect(t('episodes.episodeN', { n: 2 })).toBe(episodes.en['episodes.episodeN'].replace('{n}', '2'))
+    setLanguage('fr')
   })
 
   it('falls back to the key when it is unknown', () => {

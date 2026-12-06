@@ -6,7 +6,8 @@ import Kana from '../components/Kana.jsx'
 import ListenWord from '../components/ListenWord.jsx'
 import SoundToggle from '../components/SoundToggle.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
-import { getLanguage, useT } from '../i18n/index.js'
+import episodesTexts from '../i18n/episodes.js'
+import { addTexts, getLanguage, useT } from '../i18n/index.js'
 import { playSpoken, readAutoListen, stop } from '../lib/audio.js'
 import {
   actorBox, fadeOf, flakes, keepPunctuation, formatDay, lightsShow, lineAudio, OFFSTAGE, plain, propBox, speakerOf, stageAt, steps,
@@ -18,6 +19,8 @@ import { liftLoops, reducedMotion } from '../lib/motion.js'
 import { readFurigana, saveFurigana } from '../lib/reader.js'
 import { sfx } from '../lib/sfx.js'
 import './Episode.css'
+
+addTexts(episodesTexts)
 
 // Le lecteur d'épisodes (docs/superpowers/specs/2026-12-06-episodes-design.md): a paper theatre on top (the decor
 // of the world's drawings, the inhabitants breathing, blinking and bouncing as they speak), the speech bubble below
