@@ -83,6 +83,10 @@ class SessionOut(BaseModel):
     new: list[CardOut]
     story: StoryBrief | None
     completed_today: bool
+    # Cards answered today that the day's session does not serve again (the screen resumes after them).
+    done_today: int = 0
+    # The week as POST /api/session/complete gives it, once the day is recorded: the end screen on any device.
+    week: "WeekOut | None" = None
 
 
 class ReviewIn(BaseModel):
@@ -122,6 +126,9 @@ class WeekOut(BaseModel):
     done: int
     goal: int
     unlocked: list[AchievementBrief] = []
+
+
+SessionOut.model_rebuild()  # its `week` names WeekOut, defined above
 
 
 class PlacementItemOut(BaseModel):

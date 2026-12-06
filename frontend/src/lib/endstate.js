@@ -6,6 +6,7 @@ import { parisDay } from './vigil.js'
 
 const STORY_PREFIX = 'akane.story.end.'
 const SESSION_PREFIX = 'akane.session.done.'
+const STEPS_PREFIX = 'akane.session.steps.'
 
 function store(storage) {
   try {
@@ -84,6 +85,41 @@ export function saveSessionDone(week, { storage, day } = {}) {
 export function readSessionDone({ storage, day } = {}) {
   const value = read(storage, sessionDoneKey(day))
   return value && Array.isArray(value.days) ? value : null
+}
+
+// The steps of the day's session after the cards that were put off or passed in this tab today ("Plus tard" in Kon's
+// notebook, the twins' "Pas maintenant"): coming back to the session does not ask them again. The server already
+// knows a lesson given or a round played; this only keeps what it cannot know.
+const STEPS = ['kon', 'twins']
+
+export const sessionStepsKey = (day = parisDay()) => `${STEPS_PREFIX}${day}`
+
+export function readSessionSteps({ storage, day } = {}) {
+  const s = store(storage)
+  if (!s) return []
+  try {
+    const value = JSON.parse(s.getItem(sessionStepsKey(day)) ?? '[]')
+    return Array.isArray(value) ? value.filter((step) => STEPS.includes(step)) : []
+  } catch {
+    return []
+  }
+}
+
+export function saveSessionStep(step, { storage, day } = {}) {
+  if (!STEPS.includes(step)) return
+  const steps = readSessionSteps({ storage, day })
+  if (steps.includes(step)) return
+  const s = store(storage)
+  if (!s) return
+  try {
+    for (let i = s.length - 1; i >= 0; i -= 1) {
+      const name = s.key(i)
+      if (name?.startsWith(STEPS_PREFIX) && name !== sessionStepsKey(day)) s.removeItem(name)
+    }
+    s.setItem(sessionStepsKey(day), JSON.stringify([...steps, step]))
+  } catch {
+    // Full or refused: the step is simply offered again.
+  }
 }
 
 // Which face of a story finished today to show. From the story list (or any plain link) it opens on its text, to
