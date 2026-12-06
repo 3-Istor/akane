@@ -1,4 +1,8 @@
-// L'expédition survie (Labo flag survival): helpers of the survival screen.
+// L'expédition survie (Labo flag survival): helpers of the survival screen, and its texts (i18n/survival.js).
+import { addTexts } from '../i18n/index.js'
+import texts from '../i18n/survival.js'
+
+addTexts(texts)
 
 export const LOG_WORD_MAX = 20
 export const LOG_NOTE_MAX = 200

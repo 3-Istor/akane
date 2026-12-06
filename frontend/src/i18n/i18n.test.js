@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import en from './en.js'
 import atelier from './atelier.js'
 import calendrier from './calendrier.js'
+import carnet from './carnet.js'
 import ecrire from './ecrire.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
@@ -14,6 +15,7 @@ import origins from './origins.js'
 import placement from './placement.js'
 import quartiers from './quartiers.js'
 import story from './story.js'
+import survival from './survival.js'
 import { addTexts, deviceLanguage, effectiveLanguage, getLanguage, has, pluralForm, setLanguage, t } from './index.js'
 
 // A key and its plural forms are one entry: {placeholders} are compared over all its forms
@@ -31,6 +33,8 @@ function entries(dict) {
 // The lazy parts: the module that registers each (addTexts, at the top of its module), and the only files that may read
 // its keys (that module and what it imports, all outside the main chunk).
 const PARTS = [
+  { texts: survival, by: 'lib/survival.js', readers: /^(lib\/survival\.js|screens\/Survival\.jsx)$/ },
+  { texts: carnet, by: 'lib/carnet.js', readers: /^(lib\/carnet\.js|screens\/(Carnet|KonExtra)\.jsx)$/ },
   { texts: calendrier, by: 'components/calendar/CalendarSheet.jsx', readers: /^components\/calendar\/CalendarSheet\.jsx$/ },
   { texts: atelier, by: 'components/atelier/AtelierLesson.jsx', readers: /^(components\/atelier\/\w+\.jsx|screens\/Atelier\.jsx|lib\/atelier\.js)$/ },
   {
