@@ -15,6 +15,7 @@ from app.content.monde_check import vocab as monde_vocab
 from app.content.schema import load_stories, load_words
 from app.content import twins as twins_content
 from app.content import quartiers as quartiers_content
+from app.content import origins as origins_content
 from app.models import Item, Story
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
@@ -74,6 +75,11 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     if (content_dir / "quartiers.json").exists():
         themes = _themes_of(content_dir / "words")
         quartiers_content.load(content_dir, themes, {s.slug for s in stories})
+    # Pourquoi ce kanji, pourquoi ce mot: the origins stay in their file; checked against the kanji and the words here.
+    origins_file = content_dir / "kanji" / "origins.json"
+    if origins_file.exists():
+        kanji_chars = set(json.loads((content_dir / "kanji" / "kanji.json").read_text(encoding="utf-8"))["kanji"])
+        origins_content.load(origins_file, kanji_chars, {w.slug for w in words})
     report = SyncReport(jlpt_items=len(jlpt))
 
     items = {i.slug: i for i in db.scalars(select(Item))}

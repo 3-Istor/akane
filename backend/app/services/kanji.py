@@ -12,6 +12,7 @@ from app.schemas.kanji import KanjiBrief, KanjiListOut, KanjiOut
 from app.services import srs
 from app.services.events import flags_of
 from app.services.language import pick
+from app.services.origins import kanji_origin
 
 MAX_CHOICES = 4
 
@@ -133,4 +134,5 @@ def get_kanji(db: Session, user: User, ch: str, lang: str) -> KanjiOut | None:
     return KanjiOut(
         char=ch, meaning=pick(k["meaning_fr"], k["meaning_en"], lang), on=k["on"], kun=k["kun"],
         strokes=k["strokes"], components=components, words=words, families=families, met=ch in met, guess=guess,
+        origin=kanji_origin(ch, lang),
     )
