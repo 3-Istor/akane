@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getMe } from '../../api.js'
 import { useT } from '../../i18n/index.js'
+import { useKanjiSteps, wordKanji } from '../../lib/kanjiNav.js'
 import { flagsOf } from '../../lib/labo.js'
 import { track } from '../../lib/track.js'
 import Icon from '../Icon.jsx'
+import KanjiNav from './LazyKanjiNav.jsx'
 import KanjiView from './LazyKanjiView.jsx'
 import './Kanji.css'
 
@@ -23,15 +25,16 @@ export function useKanjiFlag() {
   return on
 }
 
-// "Voir le kanji": one button per kanji of a word, for the back of a card or a story's gloss.
-export function KanjiButtons({ chars, onOpen, className = '' }) {
+// "Voir le kanji": one button per kanji of a word, for the back of a card or a story's gloss. `onOpen(char, word)`
+// gets the word too, so the sheet can go from one of its kanji to the next.
+export function KanjiButtons({ chars, onOpen, word = null, className = '' }) {
   const t = useT()
   if (!chars.length) return null
   return (
     <div className={`kanji-buttons ${className}`.trim()}>
       <span className="kanji-buttons__label">{t('kanji.see')}</span>
       {chars.map((c) => (
-        <button key={c} type="button" className="kanji-buttons__btn" lang="ja" aria-label={t('kanji.seeAria', { char: c })} onClick={() => onOpen(c)}>
+        <button key={c} type="button" className="kanji-buttons__btn" lang="ja" aria-label={t('kanji.seeAria', { char: c })} onClick={() => onOpen(c, word)}>
           {c}
         </button>
       ))}
@@ -62,8 +65,9 @@ export function cycleFocus(panel, event) {
 // while the sheet is open (no focus, no screen reader, no click), and Tab goes round inside the sheet.
 // Escape or the close button closes it and gives the focus back to what opened it, or to `returnTo` when
 // that is gone (the story's gloss closes on a tap in the sheet). Keys typed inside never reach the screen
-// underneath (the session rates cards with 1 to 4).
-export default function KanjiSheet({ char, from, onClose, returnTo = null }) {
+// underneath (the session rates cards with 1 to 4). Opened from a word of several kanji (`word`, 先生), the arrows
+// above the kanji, the arrow keys and a horizontal swipe go from one of its kanji to the next without closing.
+export default function KanjiSheet({ char, from, onClose, returnTo = null, word = null }) {
   const t = useT()
   const [current, setCurrent] = useState(char)
   const [trail, setTrail] = useState([])
@@ -101,6 +105,9 @@ export default function KanjiSheet({ char, from, onClose, returnTo = null }) {
     setCurrent(trail.at(-1))
     setTrail((tr) => tr.slice(0, -1))
   }
+  // The word's kanji, while one of them is shown (not a component or a family member opened from it).
+  const chars = trail.length === 0 ? wordKanji(word, current) : null
+  const steps = useKanjiSteps(chars, current, setCurrent)
 
   return createPortal(
     <div
@@ -109,11 +116,20 @@ export default function KanjiSheet({ char, from, onClose, returnTo = null }) {
       onKeyDown={(e) => {
         e.stopPropagation()
         if (e.key === 'Escape') onClose()
+        steps.onKeyDown?.(e)
         cycleFocus(panelRef.current, e)
       }}
     >
       <div className="kanji-sheet__scrim" onClick={onClose} aria-hidden="true" />
-      <div ref={panelRef} className="kanji-sheet__panel" role="dialog" aria-modal="true" aria-label={t('kanji.sheetAria', { char: current })}>
+      <div
+        ref={panelRef}
+        className="kanji-sheet__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('kanji.sheetAria', { char: current })}
+        onTouchStart={steps.onTouchStart}
+        onTouchEnd={steps.onTouchEnd}
+      >
         <div className="kanji-sheet__bar">
           {trail.length > 0 ? (
             <button type="button" className="kanji-ctl kanji-ctl--quiet" onClick={goBack}>
@@ -128,6 +144,7 @@ export default function KanjiSheet({ char, from, onClose, returnTo = null }) {
             <Icon name="close" size={22} />
           </button>
         </div>
+        {chars && <KanjiNav word={word} chars={chars} current={current} onStep={setCurrent} />}
         <KanjiView key={current} char={current} onOpen={open} />
       </div>
     </div>,

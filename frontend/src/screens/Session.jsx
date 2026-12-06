@@ -545,9 +545,9 @@ export default function Session() {
             hintCode={hint?.code ?? null}
             checking={checking}
             keyboard={typingDefault}
-            onKanji={kanjiOn ? setKanji : null}
+            onKanji={kanjiOn ? (char, word) => setKanji({ char, word }) : null}
           />
-          {kanji && <KanjiSheet char={kanji} from="review" onClose={() => setKanji(null)} />}
+          {kanji && <KanjiSheet char={kanji.char} word={kanji.word} from="review" onClose={() => setKanji(null)} />}
           {revealed && (
             <div className="session__ratings" role="group" aria-label={t('session.howDidItGo')}>
               {RATINGS.map((r) => (

@@ -1,0 +1,59 @@
+/* From one kanji of a word to the next (KanjiNav.jsx): the word on top, "1 / 2", two arrows of 44 px. */
+.kanji-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 4px;
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: var(--radius-button);
+}
+
+.kanji-nav__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.kanji-nav__arrow[aria-disabled='true'] {
+  color: rgb(27 27 31 / 0.3);
+  border-color: rgb(27 27 31 / 0.2);
+  cursor: default;
+}
+
+.kanji-nav__word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.kanji-nav__jp {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgb(27 27 31 / 0.45);
+}
+
+.kanji-nav__here {
+  color: var(--vermilion);
+}
+
+.kanji-nav__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
