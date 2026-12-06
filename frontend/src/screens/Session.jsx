@@ -25,7 +25,8 @@ import { errorMessage, offlineReview, sessionExpired } from '../lib/errors.js'
 import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { playSpoken, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
 import { inkDrop } from '../lib/motion.js'
-import { readSessionDone, saveSessionDone } from '../lib/endstate.js'
+import { readSessionDone, readSessionSteps, saveSessionDone, saveSessionStep } from '../lib/endstate.js'
+import { answeredToday, progressOf, resumeSession } from '../lib/sessionResume.js'
 import SpeedControl from '../components/SpeedControl.jsx'
 import {
   answerOnReveal,
@@ -108,6 +109,7 @@ export default function Session() {
   const t = useT()
   const [phase, setPhase] = useState('loading') // loading | failed | cards | end | done
   const [cards, setCards] = useState([])
+  const [before, setBefore] = useState(0) // cards answered today before this visit: the session resumes after them
   const [story, setStory] = useState(null)
   const [completedToday, setCompletedToday] = useState(false)
   const [index, setIndex] = useState(0)
@@ -137,6 +139,8 @@ export default function Session() {
   const [kon, setKon] = useState(null)
   // Les jumeaux (Labo): at most one round a day, after the cards (and Kon's notebook), before the story.
   const [twins, setTwins] = useState(null)
+  // Steps after the cards put off or passed in this tab today, not offered again when coming back.
+  const [passed] = useState(() => readSessionSteps())
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)
@@ -153,24 +157,22 @@ export default function Session() {
     startSession()
       .then((data) => {
         if (ignore) return
-        const all = [...(data.due ?? []), ...(data.new ?? [])]
-        setCards(all)
+        // The server gives what is left of the day's session: coming back (back, a reload, another device)
+        // resumes it, never with a card answered today that FSRS does not want again today.
+        const resumed = resumeSession(data, readSessionDone())
+        setCards(resumed.cards)
+        setBefore(resumed.before)
         setStory(data.story ?? null)
-        setCompletedToday(Boolean(data.completed_today))
+        setCompletedToday(resumed.completedToday)
         setIndex(0)
         setRevealed(false)
         setPeek(false)
         setTyping(typingDefault)
         setAnswer(null)
         setBanner('')
-        // Done today in this tab (then the story, and back): the end of the day's session as it was.
-        const done = all.length === 0 ? readSessionDone() : null
-        if (done) {
-          setWeek(done)
-          setPhase('done')
-          return
-        }
-        setPhase(all.length > 0 ? 'cards' : 'end')
+        // Done today (then the story, and back; or on another device): the end of the day's session as it was.
+        if (resumed.week) setWeek(resumed.week)
+        setPhase(resumed.phase)
       })
       .catch((error) => {
         if (ignore) return
@@ -205,15 +207,25 @@ export default function Session() {
       .then((data) => !ignore && setWake(data?.morning?.length ? data.morning : null))
       .catch(() => {})
     getKonMistake()
-      .then((data) => !ignore && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
+      .then((data) => !ignore && !passed.includes('kon') && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
       .catch(() => {})
     getTwinsToday()
-      .then((data) => !ignore && setTwins(isTwinRound(data?.round) ? data.round : null))
+      .then((data) => !ignore && !passed.includes('twins') && setTwins(isTwinRound(data?.round) ? data.round : null))
       .catch(() => {})
     return () => {
       ignore = true
     }
-  }, [])
+  }, [passed])
+
+  const konDone = () => {
+    saveSessionStep('kon')
+    setKon(null)
+  }
+
+  const twinsDone = () => {
+    saveSessionStep('twins')
+    setTwins(null)
+  }
 
   const wakeUp = () => {
     setWake(null)
@@ -405,7 +417,8 @@ export default function Session() {
   const preselected = revealed ? preselectAfterHint(answer?.verdict, Boolean(answer?.firstTyped)) : null
 
   const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
-  const showKon = Boolean(kon) && !showWake && phase === 'end' && cards.length > 0
+  const answered = answeredToday(before, cards.length)
+  const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
 
   const onKeyDown = (event) => {
@@ -448,6 +461,7 @@ export default function Session() {
 
   const card = cards[index]
   const total = cards.length
+  const progress = progressOf(before, index, total)
 
   return (
     <main className={`session${phase === 'cards' ? '' : ' session--calm'}`} ref={screenRef} tabIndex={-1} onKeyDown={onKeyDown}>
@@ -464,8 +478,8 @@ export default function Session() {
           <h1 className="session__title-fr">{t('session.title')}</h1>
         </div>
         {phase === 'cards' && !showWake && (
-          <span className="session__count" aria-label={t('session.cardOf', { n: index + 1, total })}>
-            {index + 1} / {total}
+          <span className="session__count" aria-label={t('session.cardOf', { n: progress.position, total: progress.total })}>
+            {progress.position} / {progress.total}
           </span>
         )}
         <MusicControl tone="indigo" />
@@ -479,7 +493,7 @@ export default function Session() {
           mistake={kon}
           judge={(typed, via) => postKonLesson(kon.answer_id, typed, via)}
           doneLabel={t('kon.continue')}
-          onDone={() => setKon(null)}
+          onDone={konDone}
         />
       )}
 
@@ -487,13 +501,13 @@ export default function Session() {
         <TwinsRound
           round={twins}
           submit={(answers) => postTwinRound(twins.key, 'session', answers)}
-          onDone={() => setTwins(null)}
-          onLater={() => setTwins(null)}
+          onDone={twinsDone}
+          onLater={twinsDone}
         />
       )}
 
       {phase === 'cards' && !showWake && (
-        <KonTrail total={total} done={index} current={index} label={t('session.trail')} mood={mood} beat={beat} />
+        <KonTrail total={progress.total} done={progress.done} current={progress.done} label={t('session.trail')} mood={mood} beat={beat} />
       )}
 
       <Banner action={<ReloadButton message={banner} />}>{banner}</Banner>
@@ -572,7 +586,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && total === 0 && !showWake && !showTwins && (
+      {phase === 'end' && answered === 0 && !showWake && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -589,12 +603,12 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && total > 0 && !showWake && !showKon && !showTwins && (
+      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />
             <p className="session__calm-title">{t('session.allDone')}</p>
-            <p className="muted">{t('session.reviewed', { n: total })}</p>
+            <p className="muted">{t('session.reviewed', { n: answered })}</p>
           </div>
           {story ? (
             <>

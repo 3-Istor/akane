@@ -301,3 +301,154 @@ def test_words_looked_up_often_come_first_among_new_words(client, as_user, db):
     db.commit()
     new = [c["item"]["slug"] for c in client.post("/api/session/start").json()["new"]]
     assert new == ["w7", "w1", "w2"]
+
+
+# ---------------------------------------------------------------- resuming the day's session
+
+
+def test_start_again_resumes_without_the_cards_answered_today(client, as_user, db):
+    as_user()
+    make_items(db, 6)
+    client.get("/api/me")
+    me(db).new_per_day = 6
+    db.commit()
+    first = client.post("/api/session/start").json()
+    ids = [c["card_id"] for c in first["new"]]
+    assert first["done_today"] == 0 and first["week"] is None
+    # Good, Hard and Easy on three new words, "again" on a fourth: the learning steps of Good and Hard are minutes.
+    for cid, rating in zip(ids, (3, 2, 4, 1)):
+        assert client.post("/api/reviews", json={"card_id": cid, "rating": rating}).status_code == 200
+
+    # Back, a reload or another device half an hour later: every learning step is due again.
+    set_now(NOW + timedelta(minutes=30))
+    again = client.post("/api/session/start").json()
+
+    served = [c["card_id"] for c in again["due"] + again["new"]]
+    assert again["new"] == []  # today's new words are not introduced twice
+    # Not the three answered Good, Hard or Easy; the "again" one comes back as before, then the two not yet answered.
+    assert set(served) == {ids[3], ids[4], ids[5]}
+    assert again["done_today"] == 3
+    assert again["completed_today"] is False
+
+
+def test_a_card_answered_again_then_good_today_is_done(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 1})
+    set_now(NOW + timedelta(minutes=5))
+    assert [c["card_id"] for c in client.post("/api/session/start").json()["due"]] == [cid]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})
+
+    set_now(NOW + timedelta(minutes=40))
+    body = client.post("/api/session/start").json()
+
+    assert body["due"] == [] and body["new"] == []
+    assert body["done_today"] == 1
+
+
+def test_cards_answered_today_come_back_the_next_day_when_due(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    me(db).new_per_day = 1
+    db.commit()
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})  # a learning step of minutes
+
+    set_now(NOW + timedelta(days=1))
+    body = client.post("/api/session/start").json()
+
+    assert cid in [c["card_id"] for c in body["due"]]
+    assert body["done_today"] == 0
+
+
+def test_review_now_brings_back_a_card_answered_today(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})
+    set_now(NOW + timedelta(minutes=30))
+    assert client.post("/api/session/start").json()["due"] == []
+
+    # Mes erreurs: "Réviser mes erreurs" makes it due now on purpose.
+    assert client.post("/api/pitfalls/review-now", json={"item_slugs": ["w1"], "meaning": True}).status_code == 200
+    body = client.post("/api/session/start").json()
+
+    assert [c["card_id"] for c in body["due"]] == [cid]
+
+
+def test_start_after_the_day_is_recorded_gives_the_week(client, as_user, db):
+    as_user()
+    make_items(db, 2)
+    client.get("/api/me")
+    me(db).new_per_day = 2
+    db.commit()
+    for c in client.post("/api/session/start").json()["new"]:
+        client.post("/api/reviews", json={"card_id": c["card_id"], "rating": 3})
+    week = client.post("/api/session/complete").json()
+
+    set_now(NOW + timedelta(minutes=20))
+    body = client.post("/api/session/start").json()
+
+    assert body["due"] == [] and body["new"] == []
+    assert body["completed_today"] is True and body["done_today"] == 2
+    assert body["week"] == {k: week[k] for k in ("days", "done", "goal")} | {"unlocked": []}
+
+
+def test_home_counts_only_what_is_left_of_the_session(client, as_user, db):
+    as_user()
+    make_items(db, 3)
+    client.get("/api/me")
+    u = me(db)
+    u.new_per_day, u.placement_done = 3, True
+    db.commit()
+    ids = [c["card_id"] for c in client.post("/api/session/start").json()["new"]]
+    client.post("/api/reviews", json={"card_id": ids[0], "rating": 3})
+
+    set_now(NOW + timedelta(minutes=30))
+    session = client.get("/api/home").json()["session"]
+
+    assert (session["fresh"], session["reviews"]) == (2, 0)  # the word answered Good is not counted again
+
+
+def test_a_lapse_comes_back_today_until_it_is_answered_without_again(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 4})  # straight to review, due in days
+    set_now(NOW + timedelta(days=30))
+    assert [c["card_id"] for c in client.post("/api/session/start").json()["due"]] == [cid]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 1})  # a lapse: relearning, minutes
+    me(db).session_due_cap = 30
+    db.commit()
+
+    set_now(NOW + timedelta(days=30, minutes=20))
+    body = client.post("/api/session/start").json()
+    assert [c["card_id"] for c in body["due"]] == [cid] and body["done_today"] == 0
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})
+
+    set_now(NOW + timedelta(days=30, minutes=40))
+    body = client.post("/api/session/start").json()
+    assert body["due"] == [] and body["done_today"] == 1
+
+
+def test_the_day_resumed_ends_at_paris_midnight(client, as_user, db):
+    as_user()
+    make_items(db, 1)
+    client.get("/api/me")
+    me(db).new_per_day = 1
+    db.commit()
+    late = datetime(2026, 12, 2, 22, 50, tzinfo=timezone.utc)  # 23:50 in Paris
+    set_now(late)
+    cid = client.post("/api/session/start").json()["new"][0]["card_id"]
+    client.post("/api/reviews", json={"card_id": cid, "rating": 3})  # a step of minutes, due before midnight
+    set_now(late + timedelta(minutes=5))
+    assert client.post("/api/session/start").json()["due"] == []
+
+    set_now(late + timedelta(minutes=20))  # 00:10 in Paris, the next day
+    body = client.post("/api/session/start").json()
+    assert cid in [c["card_id"] for c in body["due"]] and body["done_today"] == 0

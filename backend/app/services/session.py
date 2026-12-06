@@ -108,7 +108,8 @@ _R_DECAY = srs.scheduler().parameters[20]
 _R_FACTOR = 0.9 ** (-1 / _R_DECAY) - 1
 
 
-def _due_cards(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
+def _due_cards(db: Session, user: User, now: datetime, lang: str = FR,
+               skip: set[int] = frozenset()) -> list[CardOut]:
     rows = db.execute(
         select(Card, Item)
         .join(Item, Item.id == Card.item_id)
@@ -116,6 +117,8 @@ def _due_cards(db: Session, user: User, now: datetime, lang: str = FR) -> list[C
         .order_by(Card.due, Card.id)
         .limit(DUE_FETCH)
     ).all()
+    # Answered today and not wanted again today (see `TodayReviews.done`): the day's session goes on without them.
+    rows = [r for r in rows if r[0].id not in skip]
     # The most at risk first: lowest retrievability, then the most overdue.
     rows.sort(key=lambda r: (_recall(r[0], now), srs.as_utc(r[0].due), r[0].id))
     # Never the meaning and the reading of a word on the same day: meaning first.
@@ -215,19 +218,49 @@ def due_cap(user: User) -> int | None:
     return cap if cap > 0 else None
 
 
+# A review's `due_after` and the card's due, compared with this slack (a database may round microseconds).
+_SAME_DUE = timedelta(seconds=1)
+
+
+class TodayReviews:
+    """The cards answered today (Paris day), read once per start from review_logs.
+
+    `served`: answered today and not introduced today, they count against the day's cap.
+    `done`: answered today, last answer of the day not "again", and not made due again since (Mes erreurs'
+    `review-now` moves a card's due): the day's session never serves them again today, so leaving it (back, a
+    reload, another device) and coming back resumes where it was. FSRS still has them in a learning step of a few
+    minutes: a step reviewed tomorrow instead of later today is a late review, which FSRS-6 takes into account. A card
+    whose last answer today was "again" stays out of `done` and comes back once due, as it always did."""
+
+    def __init__(self, db: Session, user: User, now: datetime):
+        since = now - timedelta(days=2)  # slack; exact on Paris dates below
+        today = days.today(now)
+        rows = db.execute(
+            select(ReviewLog.card_id, ReviewLog.reviewed_at, ReviewLog.id, ReviewLog.rating, ReviewLog.due_after,
+                   Card.introduced_at, Card.due)
+            .join(Card, Card.id == ReviewLog.card_id)
+            .where(ReviewLog.user_id == user.id, ReviewLog.reviewed_at >= since)
+        ).all()
+        last: dict[int, tuple] = {}
+        self.served: set[int] = set()
+        for cid, at, log_id, rating, due_after, intro, due in rows:
+            if days.today(srs.as_utc(at)) != today:
+                continue
+            if intro is None or days.today(srs.as_utc(intro)) != today:
+                self.served.add(cid)
+            key = (srs.as_utc(at), log_id)
+            if cid not in last or key > last[cid][0]:
+                last[cid] = (key, rating, due_after, due)
+        self.done: set[int] = {
+            cid for cid, (_, rating, due_after, due) in last.items()
+            if rating != 1 and due_after is not None and abs(srs.as_utc(due) - srs.as_utc(due_after)) <= _SAME_DUE
+        }
+        self.answered: set[int] = set(last)
+
+
 def _served_today(db: Session, user: User, now: datetime) -> set[int]:
     """Cards already reviewed today (Paris day) that were not introduced today: they count against the cap."""
-    since = now - timedelta(days=2)  # slack; exact on Paris dates below
-    today = days.today(now)
-    rows = db.execute(
-        select(ReviewLog.card_id, ReviewLog.reviewed_at, Card.introduced_at)
-        .join(Card, Card.id == ReviewLog.card_id)
-        .where(ReviewLog.user_id == user.id, ReviewLog.reviewed_at >= since)
-    ).all()
-    return {
-        cid for cid, at, intro in rows
-        if days.today(srs.as_utc(at)) == today and (intro is None or days.today(srs.as_utc(intro)) != today)
-    }
+    return TodayReviews(db, user, now).served
 
 
 def _introduced_today_ids(db: Session, user: User, now: datetime) -> set[int]:
@@ -258,31 +291,49 @@ def cap_due(cards: list[CardOut], cap: int | None, served: set[int], fresh: set[
     return out
 
 
-def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR) -> list[CardOut]:
+def _ordered_due(db: Session, user: User, now: datetime, lang: str = FR,
+                 today: TodayReviews | None = None) -> list[CardOut]:
+    today = today if today is not None else TodayReviews(db, user, now)
     # La veillée (Labo): last night's vigil words come first in the morning; the night plan's focus before them.
     # Les quartiers: "Raviver" puts the due cards of that district next today (never a card that is not due).
     # Mon bilan: the words looked up again and again in stories come next (lookups.pressing_first).
-    due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang))
+    due = lookups.pressing_first(db, user, now, _due_cards(db, user, now, lang, skip=today.done))
     due = quarters.revive_first(db, user, now, due)
     ordered = night.focus_first(db, user, now, vigil.morning_first(db, user, now, due))
     cap = due_cap(user)
     if cap is None:
         return ordered
-    return cap_due(ordered, cap, _served_today(db, user, now), _introduced_today_ids(db, user, now))
+    return cap_due(ordered, cap, today.served, _introduced_today_ids(db, user, now))
 
 
-def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
+def _session_out(db: Session, user: User, now: datetime, due: list[CardOut], new: list[CardOut],
+                 today: TodayReviews, lang: str) -> SessionOut:
+    """The day's session as it stands: what is left to answer, how many cards were answered today and are done, and
+    the week when the day is already recorded (the end screen, on any device)."""
+    queued = {c.card_id for c in due} | {c.card_id for c in new}
+    completed = completed_on(db, user, days.today(now))
     return SessionOut(
-        due=_ordered_due(db, user, now, lang),
-        new=[],
+        due=due,
+        new=new,
         story=_next_story(db, user, lang),
-        completed_today=completed_on(db, user, days.today(now)),
+        completed_today=completed,
+        done_today=len(today.answered - queued),
+        week=week_out(db, user, now) if completed else None,
     )
 
 
+def start_session_without_new(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
+    today = TodayReviews(db, user, now)
+    return _session_out(db, user, now, _ordered_due(db, user, now, lang, today), [], today, lang)
+
+
 def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> SessionOut:
+    """Idempotent for the Paris day: called again (back, a reload, Home, another device), it gives what is left of
+    the day's session, never a card answered today that FSRS does not want again today, and creates today's new
+    cards only once (the quota counts those introduced today)."""
     night.mark_started(db, user, now)
-    due = _ordered_due(db, user, now, lang)
+    today = TodayReviews(db, user, now)
+    due = _ordered_due(db, user, now, lang, today)
 
     pairs = _new_meaning_cards(db, user, now) + _new_reading_cards(db, user, now)
     new: list[CardOut] = []
@@ -296,12 +347,7 @@ def start_session(db: Session, user: User, now: datetime, lang: str = FR) -> Ses
             db.rollback()
             return start_session_without_new(db, user, now, lang)
 
-    return SessionOut(
-        due=due,
-        new=new,
-        story=_next_story(db, user, lang),
-        completed_today=completed_on(db, user, days.today(now)),
-    )
+    return _session_out(db, user, now, due, new, today, lang)
 
 
 def solid_count(db: Session, user: User, kind: str | None = None) -> int:
