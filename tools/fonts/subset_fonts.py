@@ -9,12 +9,15 @@ committed. Needs fontTools and brotli, in a scratch virtualenv (not dependencies
     /tmp/fonts-venv/bin/python -I tools/fonts/subset_fonts.py --src /tmp/akane-fonts   # downloads, then builds
 
 Each face (family and weight) becomes a few files: `latin` (Latin, punctuation, symbols: what French or English text
-draws), `kana` (CJK punctuation, kana, fullwidth forms) and `kanji1` to `kanji5` (the kanji of the content and the interface, the interface's and the most
-frequent first). Their @font-face rules carry the unicode-range of
-the characters each file really holds, so a screen downloads only what it draws, and text the app does not ship
-(a learner's message in the village with a rare kanji) falls back to the device's fonts.
+draws), `kana` (CJK punctuation, kana, fullwidth forms), `kanji1` to `kanji5` (the kanji of the content and the
+interface, the interface's and the most frequent first) and `kanji6` on (the other jōyō kanji of `joyo.txt`, most
+frequent first, 250 a file). Every face holds the 2,136 jōyō kanji, so a writer (a person or an agent) never has to
+avoid one. Their @font-face rules carry the unicode-range of the characters each file really holds, so a screen
+downloads only what it draws: the jōyō slices only on a screen that draws one of their kanji. Text beyond them (a
+learner's message in the village with a rare kanji) falls back to the device's fonts.
 
-Rerun it when content brings new characters: `tools/fonts/test_fonts.py` (in `make check`) fails until then.
+Rerun it when content brings new characters: `tools/fonts/test_fonts.py` (in `make check`) fails until then, and
+whenever a jōyō kanji is missing.
 Writes frontend/src/fonts/*.woff2, frontend/src/fonts/chars.json, frontend/src/theme/fonts.css and the licences
 (frontend/src/fonts/OFL-*.txt, frontend/public/fonts/OFL-*.txt).
 """
@@ -32,6 +35,7 @@ OUT_DIR = ROOT / "frontend" / "src" / "fonts"
 CSS = ROOT / "frontend" / "src" / "theme" / "fonts.css"
 CHARS = OUT_DIR / "chars.json"
 PUBLIC = ROOT / "frontend" / "public" / "fonts"
+JOYO = Path(__file__).resolve().parent / "joyo.txt"
 
 # google/fonts at a fixed commit: the same files every run.
 COMMIT = "4662aa00aa3cbe69de11428b65ead922c2ab9683"
@@ -55,8 +59,15 @@ FACES = [
 ]
 LICENCES = ["shipporimincho/OFL.txt", "zenkakugothicnew/OFL.txt"]
 
-# Sizes of the kanji slices (the last one takes the rest): a slice of 250 kanji of Shippori Mincho weighs ~45 kB.
+# Sizes of the kanji slices of the app (the last one takes the rest): a slice of 250 kanji of Shippori Mincho weighs
+# ~45 kB. Then the jōyō kanji the app does not use yet, JOYO_SLICE at a time.
 KANJI_SLICES = (250, 250, 300, 300)
+JOYO_SLICE = 250
+
+# The 2010 jōyō list made four traditional forms official that Zen Kaku Gothic New does not draw (Shippori Mincho draws
+# them). The forms in everyday use, which every face draws, go in the fonts too, so a writer can use them there.
+JOYO_FORMS = {"剝": "剥", "塡": "填", "頰": "頬", "𠮟": "叱"}
+FACE_GAPS = {"Zen Kaku Gothic New": "".join(JOYO_FORMS)}
 
 # Always in `base`, whatever the content says today: what a learner types or the interface may grow into.
 BASE_RANGES = [
@@ -91,13 +102,29 @@ def source_files(root: Path = ROOT) -> list[Path]:
     return out
 
 
-def collect(root: Path = ROOT) -> tuple[set[int], set[int]]:
-    """(base, kanji) code points the fonts must hold."""
+def joyo() -> list[int]:
+    """The 2,136 jōyō kanji, in the order of joyo.txt (most frequent first)."""
+    text = "".join(line for line in JOYO.read_text(encoding="utf-8").splitlines() if not line.startswith("#"))
+    return [ord(c) for c in text if not c.isspace()]
+
+
+def joyo_and_forms() -> list[int]:
+    """The jōyō kanji, then the everyday forms of the four a face lacks (JOYO_FORMS)."""
+    return joyo() + [ord(c) for c in JOYO_FORMS.values()]
+
+
+def used_chars(root: Path = ROOT) -> set[int]:
     used: set[int] = set()
     for p in source_files(root):
         used |= {ord(c) for c in p.read_text(encoding="utf-8")}
+    return used
+
+
+def collect(root: Path = ROOT) -> tuple[set[int], set[int]]:
+    """(base, kanji) code points the fonts must hold: what the app ships, and every jōyō kanji."""
+    used = used_chars(root)
     base = {cp for lo, hi in BASE_RANGES for cp in range(lo, hi + 1)}
-    kanji = {cp for cp in used if is_kanji(cp)}
+    kanji = {cp for cp in used if is_kanji(cp)} | set(joyo_and_forms())
     # Other non-ASCII characters the app uses (·, ★, ▶...); emoji and control marks stay with the device's fonts.
     base |= {cp for cp in used if cp > 0x7F and not is_kanji(cp) and cp < 0x1F000 and chr(cp).isprintable()}
     return base, kanji
@@ -106,7 +133,12 @@ def collect(root: Path = ROOT) -> tuple[set[int], set[int]]:
 def kanji_slices(kanji: set[int], root: Path = ROOT) -> list[list[int]]:
     """The kanji cut in slices, as Google Fonts does, so a screen fetches only the slices it draws: first the kanji
     of the interface (hanko, labels: Home's own) with the most frequent ones of the content, then the others by
-    frequency. Deterministic: frequency, then code point."""
+    frequency; then the jōyō kanji the app does not use, in the order of joyo.txt. Deterministic: frequency, then
+    code point."""
+    app = {cp for cp in used_chars(root) if is_kanji(cp)} & kanji
+    # By code point, so each of these slices covers one span (see build).
+    extra = sorted(cp for cp in joyo_and_forms() if cp in kanji and cp not in app)
+    kanji = app
     freq: dict[int, int] = {}
     for p in sorted((root / "backend" / "content").rglob("*.json")):
         for c in p.read_text(encoding="utf-8"):
@@ -123,7 +155,29 @@ def kanji_slices(kanji: set[int], root: Path = ROOT) -> list[list[int]]:
         slices.append(order[start:start + size])
         start += size
     slices.append(order[start:])
-    return [s for s in slices if s]
+    slices = [s for s in slices if s]
+    slices += [extra[i:i + JOYO_SLICE] for i in range(0, len(extra), JOYO_SLICE)]
+    return slices
+
+
+def app_slice_count(root: Path = ROOT) -> int:
+    """How many of kanji_slices are the app's own (the others are the jōyō slices)."""
+    app = {cp for cp in used_chars(root) if is_kanji(cp)}
+    n, total = 0, len(app)
+    for size in KANJI_SLICES:
+        if total <= 0:
+            return n
+        n, total = n + 1, total - size
+    return n + (1 if total > 0 else 0)
+
+
+def span_range(cps) -> str:
+    """The unicode-range of a jōyō slice: one span over its kanji of the CJK Unified Ideographs block, and the others
+    (𠮟, U+20B9F) one by one, so the span never reaches emoji, hangul or fullwidth forms, which would fetch the file for
+    nothing."""
+    block = [cp for cp in cps if 0x4E00 <= cp <= 0x9FFF]
+    parts = [f"U+{min(block):X}-{max(block):X}"] if block else []
+    return ", ".join(parts + [f"U+{cp:X}" for cp in sorted(set(cps) - set(block))])
 
 
 def ranges(cps) -> str:
@@ -173,10 +227,17 @@ def build(src: Path) -> None:
     for old in OUT_DIR.glob("*.woff2"):
         old.unlink()
     rules = []
+    lacking_by_face = {}
     for family, weight, name, _ in FACES:
         cmap = set(TTFont(src / name)["cmap"].getBestCmap())
+        lacking = "".join(chr(cp) for cp in joyo() if cp not in cmap)
+        if lacking != FACE_GAPS.get(family, ""):
+            raise SystemExit(f"{name} lacks the jōyō kanji {lacking!r}, FACE_GAPS says {FACE_GAPS.get(family, '')!r}")
         latin = {cp for cp in base if cp < 0x2E80}
-        parts = [("latin", latin), ("kana", base - latin)] + [(f"kanji{n}", set(sl)) for n, sl in enumerate(kanji_slices(kanji), start=1)]
+        slices = kanji_slices(kanji)
+        own = app_slice_count()
+        parts = [("latin", latin), ("kana", base - latin)] + [(f"kanji{n}", set(sl)) for n, sl in enumerate(slices, start=1)]
+        lacking_by_face[f"{family} {weight}"] = "".join(chr(cp) for cp in joyo() if cp not in cmap)
         for part, cps in parts:
             held = cps & cmap
             options = subset.Options()
@@ -193,14 +254,21 @@ def build(src: Path) -> None:
             out = OUT_DIR / f"{slug(family)}-{weight}-{part}.woff2"
             font.flavor = "woff2"
             font.save(out)
-            rules.append((family, weight, out.name, ranges(held), out.stat().st_size))
+            # A jōyō slice declares the whole span of its code points: one short range instead of hundreds (the first
+            # load carries this CSS). Its rule comes before the others, and the browser tries the last rule first, so a
+            # kanji of the app's slices never fetches it; a kanji in the span that no file holds (a rare one in a
+            # village message) fetches it for nothing, then falls back to the device's fonts.
+            span = part.startswith("kanji") and int(part[5:]) > own and held
+            urange = span_range(held) if span else ranges(held)
+            rules.append((family, weight, out.name, urange, out.stat().st_size, bool(span)))
             print(f"{out.name}: {len(held)} glyphs, {out.stat().st_size / 1024:.0f} kB", file=sys.stderr)
     css = [
         "/* Built by tools/fonts/subset_fonts.py: never edit by hand. Shippori Mincho and Zen Kaku Gothic New, SIL Open",
         "   Font License 1.1 (frontend/src/fonts/OFL-*.txt), cut down to the characters Akane shows; each file is",
-        "   fetched only when a character of its unicode-range is drawn. */",
+        "   fetched only when a character of its unicode-range is drawn. The jōyō slices (first) declare a span: the",
+        "   browser tries the last rule first, so the app's own slices are always asked before them. */",
     ]
-    for family, weight, file, urange, _ in rules:
+    for family, weight, file, urange, _, _ in sorted(rules, key=lambda r: not r[5]):
         css += [
             "@font-face {",
             f"  font-family: '{family}';",
@@ -212,7 +280,8 @@ def build(src: Path) -> None:
             "}",
         ]
     CSS.write_text("\n".join(css) + "\n", encoding="utf-8")
-    CHARS.write_text(json.dumps({"base": "".join(map(chr, sorted(base))), "kanji": "".join(map(chr, sorted(kanji)))},
+    CHARS.write_text(json.dumps({"base": "".join(map(chr, sorted(base))), "kanji": "".join(map(chr, sorted(kanji))),
+                                 "joyo_lacking": lacking_by_face},
                                 ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     # The licence goes with the fonts: in the sources, and served beside them (/fonts/OFL-*.txt).
     PUBLIC.mkdir(parents=True, exist_ok=True)

@@ -106,7 +106,15 @@ View Transitions the screen simply changes. L'ouverture (`lib/opening.js`): `ind
 slide apart on the first opening of the Paris day on Home (`akane.opened`, about 700 ms, a tap or key ends it), else the
 paper fades in 240 ms; without JavaScript it is never drawn, and if the code never comes it fades by itself after 10 s. Small things: lists rise in once per visit (`.stagger`, `firstVisit`), an ink drop under the
 FSRS buttons (`inkDrop`), a soft shake on a wrong choice, switches that spring, the shrine paused when out of sight
-(`pauseOffscreen`).
+(`pauseOffscreen`). Dessins vivants (`docs/qualite-de-service.md`, "Dessins vivants"): the art of `tools/art/` animates
+inside its SVG, which Chrome repaints on the main thread at every frame, and an endless CSS animation fires
+`animationiteration`, which React listens to at its root (a main-thread frame at each loop). So `<Art>` splits a living
+picture once per visit (`lib/artLayers.js`) into still images painted once and one small image per moving part, each
+replaying the picture's own keyframes with `element.animate()` (transform and opacity, the compositor alone), paused out
+of sight and while the page is hidden, still under reduced motion; `still` draws it once (lists and repeated pictures:
+companions, avatars but the profile's and a neighbour's big one, `live`, stickers, the list's tellers); `ArtImg` is
+always still. Endless CSS loops in a component go through `liftLoops` (`lib/motion.js`: each paper lantern wherever it hangs, the omikuji box, the map of
+the districts). The browser test of Home keeps the main thread at rest under 500 ms per 3 s (`busy_ms`).
 
 The village (`#/village`, a part of Moi, design in `docs/superpowers/specs/2026-12-02-village-place-design.md`; the
 profile, `#/profil`, is your card in the village; both light the Moi tab). It has three parts: the
@@ -466,8 +474,9 @@ walking to the district tapped; lanterns retained since the last visit (`akane.m
 the action, the word of the district, the curiosity, the words by state linking to Mon bilan). Small secrets kept on
 the device (`akane.map.found`): three taps on the camphor tree, Suzu at night, the market's tanuki once its first ring
 is retained. "Voir en liste" gives a table sortable by what to revive. Paused out of sight and under a district's sheet,
-still under reduced motion; Kon and the residents are drawn still there (`ArtImg` `still`: an SVG image that loops
-repaints at every frame and cannot be paused, about half the main thread of a mid Android over the map).
+still under reduced motion; Kon and the residents are drawn still there (`ArtImg`, always still: an SVG image that
+loops repaints at every frame and cannot be paused, about half the main thread of a mid Android over the map), and its
+loops run as Web Animations (`liftLoops`).
 
 Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every screen but Home is its own chunk, declared
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
@@ -485,10 +494,14 @@ shrine and the session button until the fresh one comes, and every block comes a
 Once a second learner opens Home on a device (`akane.home.shared`), the kept Home is dropped and none is kept or
 drawn at once there any more: the html cannot know who is signed in before the answer comes.
 An expired SSO (redirect, 401, HTML) reloads the page once. The fonts are served with the app: Shippori Mincho and
-Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships by `tools/fonts/subset_fonts.py` (output
-committed: `frontend/src/fonts/*.woff2` in slices latin, kana, kanji1-5 with their `unicode-range`,
-`theme/fonts.css`, licences `OFL-*.txt` also served at `/fonts/`), `font-display: swap`, Shippori Mincho 700 latin
-preloaded; `tools/fonts/test_fonts.py` fails when content brings a character the fonts lack: rerun the tool.
+Zen Kaku Gothic New (SIL OFL 1.1) cut down to the characters Akane ships plus the 2,136 jōyō kanji
+(`tools/fonts/joyo.txt`, from KANJIDIC2) by `tools/fonts/subset_fonts.py` (output committed: `frontend/src/fonts/*.woff2`
+in slices latin, kana, kanji1-5 for the app's kanji with their `unicode-range`, kanji6-9 for the other jōyō kanji, each
+declaring one span inside the CJK block (𠮟 apart) and listed first so the app's slices are always tried before them; `theme/fonts.css`, licences
+`OFL-*.txt` also served at `/fonts/`), `font-display: swap`, Shippori Mincho 700 latin preloaded. Any jōyō kanji can be
+written: never write around one in kana. Zen Kaku Gothic New lacks the four 2010 forms 剝塡頰𠮟 (`FACE_GAPS`), and holds
+剥填頬叱. `tools/fonts/test_fonts.py` fails when content brings a character the fonts lack or a jōyō kanji is missing:
+rerun the tool.
 Tes pièges shows 10 entries per list, then 20 more at a time. GETs of one path made while one is on its
 way share it (`request` in `api.js`, each caller with its own parsed copy; a write, any other method, ends the
 sharing so a GET asked after it gets its own request).

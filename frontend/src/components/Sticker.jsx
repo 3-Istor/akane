@@ -7,7 +7,7 @@ export default function Sticker({ id, size = 96, decorative = false, className =
   const a11y = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': t('place.sticker', { label: t(`sticker.${id}`) }) }
   return (
     <span className={`sticker ${className}`.trim()} style={{ width: size, height: size }} {...a11y}>
-      <Art name={`sticker-${id}`} decorative />
+      <Art name={`sticker-${id}`} decorative still />
     </span>
   )
 }

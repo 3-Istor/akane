@@ -260,6 +260,7 @@ export default function Profile() {
           <section className="profile__hero" aria-label={t('profile.avatar')}>
             <Avatar
               size={160}
+              live
               character={draft.character}
               bandana={draft.bandana}
               hex={hex}
@@ -305,7 +306,7 @@ export default function Profile() {
               {unlockedFirst(catalog.characters).map((c) => (
                 <Tile key={c.id} entry={c} selected={draft.character === c.id} onPick={() => pick('character', c.id)}>
                   <span className="tile__character" style={{ '--bandana': hex }}>
-                    <Art name={`avatar-${c.id}`} decorative />
+                    <Art name={`avatar-${c.id}`} decorative still />
                   </span>
                 </Tile>
               ))}
@@ -325,7 +326,7 @@ export default function Profile() {
               </Tile>
               {unlockedFirst(catalog.accessories).map((a) => (
                 <Tile key={a.id} entry={a} selected={draft.accessory === a.id} onPick={() => pick('accessory', a.id)}>
-                  <Art name={`acc-${a.id}`} className="tile__acc" decorative />
+                  <Art name={`acc-${a.id}`} className="tile__acc" decorative still />
                 </Tile>
               ))}
             </Picker>

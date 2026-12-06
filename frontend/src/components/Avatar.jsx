@@ -7,7 +7,8 @@ import './Avatar.css'
 // behind, the character (inlined so its neck cloth takes --bandana), and the accessory centred on
 // the character's anchor for its slot. The scene is an image; the character must stay inline. size: 40 | 64 | 160 (width in px; height is 1.2 times).
 // `label` exposes it to screen readers; without it, it is decorative. `bare`: no frame and no scene, the
-// character standing on whatever is behind (the village square).
+// character standing on whatever is behind (the village square). `live`: the character breathes and blinks (one big
+// avatar on a screen); otherwise it is drawn still, as avatars come by the dozen (village, lists, the corner of Home).
 export default function Avatar({
   character = 'kon',
   bandana = 'vermillon',
@@ -18,6 +19,7 @@ export default function Avatar({
   label,
   now,
   bare = false,
+  live = false,
   className = '',
 }) {
   // background null: no scene, plain paper (the picker's small tiles).
@@ -32,10 +34,10 @@ export default function Avatar({
       {...a11y}
     >
       {scene && <ArtImg name={scene} viewBox={sceneCrop(scene)} className="avatar__scene" />}
-      <Art name={`avatar-${character}`} className="avatar__character" decorative />
+      <Art name={`avatar-${character}`} className="avatar__character" decorative still={!live} tint={live ? (hex ?? bandanaHex(bandana)) : undefined} />
       {place && (
         <span className="avatar__acc" style={place}>
-          <Art name={`acc-${accessory}`} decorative />
+          <Art name={`acc-${accessory}`} decorative still />
         </span>
       )}
     </span>

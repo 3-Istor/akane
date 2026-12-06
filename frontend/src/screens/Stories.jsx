@@ -102,7 +102,7 @@ export default function Stories() {
                 className={`card stories__item${story.read ? ' stories__item--read' : ''}`}
               >
                 <span className={`stories__teller stories__teller--${companionForTheme(story.theme).id}`} aria-hidden="true">
-                  <Art name={companionForTheme(story.theme).art} decorative />
+                  <Art name={companionForTheme(story.theme).art} decorative still />
                 </span>
                 <span className="stories__meta">
                   {t('stories.meta', { theme: themeLabel(story.theme), level: story.level })}

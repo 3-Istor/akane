@@ -131,6 +131,13 @@ def visit(browser, base, warm):
     page.goto(base + "/#/", wait_until="commit")
     page.wait_for_function("window.__m && window.__m.ready", timeout=30_000)
     page.wait_for_timeout(BUDGET["settle_ms"])  # late shifts, the prefetch of the next screens
+    # Main-thread work of Home at rest (the shrine, Kon and the lanterns living): before the frame sample, whose
+    # requestAnimationFrame loop would itself make a main-thread frame at every vsync.
+    cdp.send("Performance.enable")
+    task = lambda: next(x["value"] for x in cdp.send("Performance.getMetrics")["metrics"] if x["name"] == "TaskDuration")  # noqa: E731
+    t0 = task()
+    page.wait_for_timeout(BUDGET["busy_sample_ms"])
+    busy = (task() - t0) * 1000
     frames = page.evaluate(FRAMES, BUDGET["frames_sample_ms"])
     m = page.evaluate("window.__m")
     ctx.close()
@@ -142,6 +149,7 @@ def visit(browser, base, warm):
         "api": sorted({u.split("?")[0] for u in urls if u.startswith("/api/")}),
         "urls": urls,
         "frame_p95": frames[int(0.95 * (len(frames) - 1))] if frames else 0,
+        "busy": busy,
     }
 
 
@@ -165,7 +173,7 @@ def med(runs, key):
 @pytest.mark.parametrize("kind", ["cold", "warm"])
 def test_browser_home_render_within_budget(visits, kind):
     runs, budget = visits[kind], BUDGET["budgets"][kind]
-    measured = {k: med(runs, k) for k in ("fcp", "ready", "complete", "cls", "frame_p95")}
+    measured = {k: med(runs, k) for k in ("fcp", "ready", "complete", "cls", "frame_p95", "busy")}
     measured["cls_max"] = max(r["cls"] for r in runs)
     for k in ("fcp", "ready", "complete"):
         RESULTS.append({"name": f"browser Home {kind} {k} (median of {len(runs)})", "url": "/#/", "runs": len(runs),
@@ -179,6 +187,9 @@ def test_browser_home_render_within_budget(visits, kind):
              if measured[k] > budget[f"{k}_ms"]]
     if measured["cls_max"] > budget["cls_max"]:
         fails.append(f"CLS {measured['cls_max']:.3f} > {budget['cls_max']}")
+    if measured["busy"] > budget["busy_ms"]:
+        fails.append(f"main thread busy {measured['busy']:.0f} ms per {BUDGET['busy_sample_ms']} ms at rest "
+                     f"> {budget['busy_ms']} ms (an animation repainting at every frame?)")
     if measured["frame_p95"] > budget["frame_p95_ms"]:
         fails.append(f"frame time p95 {measured['frame_p95']:.0f} ms > {budget['frame_p95_ms']} ms")
     if kind == "cold":

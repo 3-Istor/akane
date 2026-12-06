@@ -44,6 +44,9 @@ Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serv
   - premier rendu : First Contentful Paint ;
   - Accueil prêt : bouton de séance et carte de progression dans le DOM ;
   - Accueil complet : dernier changement dans `<main>` (la réponse fraîche de `/api/home` en place) ;
+  - fil principal à l'arrêt : `TaskDuration` (CDP `Performance.getMetrics`) pendant 3 s, Accueil immobile, juste
+    après les 3 s d'attente et avant l'échantillon des images (dont la boucle `requestAnimationFrame` ferait elle-même
+    une image du fil principal à chaque vsync) ;
   - images : intervalles entre `requestAnimationFrame` pendant 2 s, Accueil immobile (animations du sanctuaire).
 - Ce qui n'est pas mesuré : le SSO, Cloudflare, le réveil des pods, un vrai téléphone (voir l'audit).
 
@@ -62,12 +65,12 @@ de la place pour grandir un peu.
 |---|---|---|
 | Chunk principal `index-*.js` (gzip) | 135,9 Ko | 150 Ko |
 | JS du premier chargement | 135,9 Ko | 150 Ko |
-| CSS du premier chargement | 14,8 Ko | 18 Ko |
+| CSS du premier chargement (15,5 Ko avec les polices des kanji usuels, 2026-12-06) | 14,8 Ko | 18 Ko |
 | `index.html` (avec le papier d'ouverture) | 1,9 Ko | 3 Ko |
 | Police préchargée (Shippori Mincho 700 latin) | 33,7 Ko | 40 Ko |
 | **Total du premier chargement** (HTML, JS, CSS, police préchargée) | **186,4 Ko**, 4 fichiers | **210 Ko**, 6 fichiers |
-| Toutes les polices livrées (49 fichiers) | 2 017 Ko | 2 300 Ko |
-| Plus gros fichier de police | 70,4 Ko | 85 Ko |
+| Toutes les polices livrées (77 fichiers, les 2 136 kanji usuels compris, 2026-12-06) | 3 383 Ko | 3 900 Ko |
+| Plus gros fichier de police | 70,6 Ko | 85 Ko |
 
 Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apporte pas (budget : +20 %, au moins
 +3 Ko ; un écran nouveau a 40 Ko).
@@ -116,6 +119,7 @@ téléphone de 4 Go ou moins, `maison@3x` 73 Ko (2048 x 992 px) sinon, bien sous
 | Octets d'une visite froide (avec le préchargement des écrans suivants) | | 469 à 505 Ko | 467 Ko | 650 Ko |
 | dont polices | 284 Ko (séance faite) | 181 Ko | 181 Ko | 260 Ko |
 | Images : p95 des intervalles, Accueil immobile | | 17 à 33 ms | 17 ms | 50 ms |
+| Fil principal occupé à l'arrêt, par 3 s (froid et chaud) | | 42 et 46 ms (avant : 1,4 à 2,1 s) | | 500 ms |
 | Appels `/api` de l'Accueil | 1 | `/api/home` seul | `/api/home` (plus `/api/events`, `/api/time`) |
 
 Variance : sur la CI, les 5 visites d'un passage sont à ±5 % de leur médiane (prêt à froid : 514 à 562 ms ; à
@@ -209,6 +213,62 @@ leurs données lourdes. Pas d'environnement de staging nécessaire.
    phrase qui dit pourquoi. Un budget n'est jamais relevé pour faire passer une CI rouge sans comprendre.
 5. **Baisser un budget** quand une optimisation gagne nettement, pour garder le gain.
 
+## Dessins vivants (2026-12-06)
+
+Les dessins de `tools/art/` (Kon, les compagnons, les avatars, les scènes) bougent à l'intérieur de leur SVG
+(animations CSS sur des groupes SVG : clignement, souffle, queue, oreille, lanternes, feuilles, brume). Chrome ne
+confie pas ces animations au compositeur : à chaque image, il repeint tout le dessin et son cadre sur le fil
+principal ; un SVG animé affiché en `<img>` ne peut même pas être mis en pause par la page. Deuxième cause, trouvée
+en mesurant : une animation CSS sans fin émet `animationiteration` à chaque tour, et React écoute cet événement à sa
+racine ; Chrome fait alors une image du fil principal (le style de toutes les animations) chaque fois qu'une boucle
+revient, même jouée par le compositeur. Avec trente boucles de durées différentes, cela fait plusieurs images par
+seconde.
+
+Ce qui est fait :
+
+- `components/Art.jsx` et `lib/artLayers.js` : un dessin vivant est découpé une fois par visite, dans la page, en
+  images fixes (ce qui ne bouge pas, peint une fois, dans l'ordre de peinture) et une petite image par partie qui
+  bouge, dans une boîte HTML à elle ; chaque partie rejoue les images clés du dessin lui-même (lues dans son
+  `<style>`, aucune génératrice changée) avec `element.animate()`, en `transform` et `opacity` sur son propre calque :
+  le compositeur les joue seul, aucun événement. Une partie dans une autre (l'oreille dans le corps qui respire)
+  bouge avec elle. Pause hors de l'écran (IntersectionObserver) et onglet caché ; rien ne bouge sous
+  `prefers-reduced-motion`. Le dessin fixe reste affiché jusqu'à ce que les morceaux soient décodés, puis sert de
+  cale de taille.
+- `still` : immobile là où les dessins sont nombreux ou en liste (compagnons de Moi, avatars du village, de la place,
+  des idées et du coin de l'Accueil, tuiles du profil, autocollants, conteurs de la liste des histoires). `ArtImg`
+  est toujours immobile. Vivants : le sanctuaire de l'Accueil avec Kon, le conteur du jour (séance, histoire), la
+  scène de l'histoire et celle du village, Kon seul sur un écran (réactions comprises, `once`), le grand avatar du
+  profil et d'un voisin (`live`).
+- `liftLoops` (`lib/motion.js`) : les boucles CSS déjà composées (chaque lanterne de papier, où qu'elle pende, boîte de l'omikuji, carte des quartiers :
+  souffle, scintillement, brume, particules) sont remplacées par la même animation Web (mêmes images clés, même
+  moment) ; les classes de pause (`is-paused`, `is-covered`) et l'onglet caché les figent comme avant.
+- La lueur d'une lanterne de la semaine est un petit SVG à part derrière elle, animé en `opacity`.
+
+Mesures (390×844, CPU ×4, build de production, `scripts/dev_server.py --seed`, médiane de 2 passages ; fil principal
+occupé pendant 3 s à l'arrêt, sans boucle `requestAnimationFrame` de mesure) :
+
+| Écran | Avant | Après |
+|---|---|---|
+| Accueil | 1 453 à 2 070 ms | 16 à 42 ms |
+| Séance (début) | 47 ms | 17 ms |
+| Histoire (lecture, scène et conteur) | 453 ms | 21 ms |
+| Moi (carte des quartiers, lanternes) | 681 ms | 8 ms |
+| Village | 2 135 à 2 229 ms | 26 ms |
+| Profil | 2 407 à 2 478 ms | 17 ms |
+| Carte des quartiers en plein écran | 282 ms | 31 ms |
+
+Aucune frame longue (Long Animation Frame de 50 ms ou plus) avant comme après ; les images du profil passent de 98 à
+121 par 2 s. Le test navigateur de l'Accueil garde la mesure (`busy_ms`, 500 ms par 3 s, la cible).
+
+Pour un nouveau dessin : `<Art>` vit par défaut ; `still` dans une liste ou là où il y en a plusieurs ; jamais
+d'animation CSS sans fin dans la page sans `liftLoops` (ou `element.animate()`) autour.
+
 Relèvements faits :
 
 - 5 décembre 2026, écran `Me` de 9 à 20 Ko : la carte des quartiers du sanctuaire (PR #44) s'affiche en tête de l'onglet Moi, son code y est donc chargé (16,9 Ko mesurés).
+- 6 décembre 2026, toutes les polices livrées de 2 300 à 3 900 Ko : chaque police tient désormais les 2 136 kanji
+  usuels (`tools/fonts/joyo.txt`), pour qu'aucun texte n'ait à contourner un kanji absent (染め物屋, 川と丘 étaient
+  écrits en kana). 961 kanji de plus, en 4 tranches par police (3 383 Ko mesurés, 77 fichiers). Ce que télécharge un
+  écran ne change pas : chaque tranche des kanji usuels déclare une seule plage et n'est demandée que si l'écran
+  dessine l'un de ses kanji ; l'Accueil à froid télécharge 179,4 Ko de polices (179,3 Ko avant), Moi 544 Ko (553 Ko),
+  une histoire 446 Ko (446 Ko). Le CSS du premier chargement passe de 14,8 à 15,5 Ko, dans son budget.

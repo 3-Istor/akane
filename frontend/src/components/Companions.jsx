@@ -21,7 +21,7 @@ export default function Companions({ stories }) {
         {cast.map((c) => (
           <li key={c.id} className={`companions__item${c.met ? '' : ' companions__item--unknown'}`}>
             <span className="companions__portrait" aria-hidden="true">
-              <Art name={c.art} decorative />
+              <Art name={c.art} decorative still />
             </span>
             {c.met ? (
               <span className="companions__text">

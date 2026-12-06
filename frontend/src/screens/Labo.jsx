@@ -23,6 +23,7 @@ import VigilDemo from '../components/labo/VigilDemo.jsx'
 import WritingDemo from '../components/labo/WritingDemo.jsx'
 import { has, useT } from '../i18n/index.js'
 import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio, withMusic } from '../lib/features.js'
+import { liftLoops } from '../lib/motion.js'
 import { loadTracks } from '../lib/music.js'
 import { loadIndex } from '../lib/dojo.js'
 import { flagsOf, readVotes, saveVotes, VOTES } from '../lib/labo.js'
@@ -56,8 +57,11 @@ const CROP = '150 250 960 540'
 function Hero({ counts }) {
   const t = useT()
   const part = daypart()
+  // The flask's bob as a Web Animation (motion.js, liftLoops); the lanterns lift their own.
+  const stage = useRef(null)
+  useEffect(() => liftLoops(stage.current), [])
   return (
-    <header className="labo-hero">
+    <header className="labo-hero" ref={stage}>
       <div className={`labo-hero__stage labo-hero__stage--${part}`}>
         <ArtImg name={sceneName(season(), part)} viewBox={CROP} className="labo-hero__scene" />
         <div className="labo-hero__lanterns" aria-hidden="true">
