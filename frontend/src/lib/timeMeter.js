@@ -16,6 +16,7 @@ const MAX_STEP_MS = 2_000 // a late tick (a busy phone) never counts more than t
 export const ROUTE_ACTIVITY = {
   session: 'session',
   story: 'story',
+  episode: 'story',
   writing: 'writing',
   writingDictation: 'writing',
   writingSentence: 'writing',

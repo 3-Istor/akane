@@ -65,3 +65,14 @@ proposed by `python3 tools/content/tiers.py --propose`; edit `tier` by hand and 
 the next proposal. Checked by `app/content/quartiers.py` and the sync: known word in its own theme, one row per word,
 known curiosity words and stories, every theme a district, no em dash. Read at runtime. Design:
 `docs/superpowers/specs/2026-12-05-quartiers.md`.
+
+## Les épisodes
+
+`episodes/arcs.json` (the arcs: `{id, season, title_jp, title_reading, title_fr, title_en, line_fr, line_en, episodes}`)
+and `episodes/<id>.json` (one episode: `{id, arc, starter?, opens?, quest?, title_*, summary_fr, summary_en, words,
+new_words, scenes: [{id, caption_fr, caption_en, decor: {time, season, weather, ground, props: [{id, art, x, z, scale?,
+flip?, lit?, name?}]}, cast: [{who, x, facing}], beats: [{id?, stage?: [moves], line? | choose?}]}]}`). Lines are the
+world's format (`{who, seg, fr, en, pose?}`), inhabitants and drawings the world's. Checked by
+`app/content/episodes.py` and the sync: words known and declared, at most 2 new words of the `monde` pack, every
+segment a word or glossed, a speaker on stage, known decor and quest, a right option per choice, no em dash.
+`make episodes-check LINES=1` lists the lines to review. Design: `docs/superpowers/specs/2026-12-06-episodes-design.md`.

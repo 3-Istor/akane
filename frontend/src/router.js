@@ -42,6 +42,9 @@ const ROUTES = [
   { name: 'bilanView', pattern: /^\/bilan\/(familles|mots|journal)$/, keys: ['view'] },
   { name: 'bilanWord', pattern: /^\/bilan\/mot\/([^/]+)$/, keys: ['slug'] },
   { name: 'monde', pattern: /^\/monde$/ },
+  // Les épisodes: the list under Lire, the player an activity (docs/superpowers/specs/2026-12-06-episodes-design.md).
+  { name: 'episodes', pattern: /^\/episodes$/ },
+  { name: 'episode', pattern: /^\/episodes\/([^/]+)$/, keys: ['id'] },
   { name: 'quartiers', pattern: /^\/quartiers$/ },
   // Le carnet de Kon (under Moi) and its petit plus (an activity, without the bar).
   { name: 'carnet', pattern: /^\/carnet$/ },

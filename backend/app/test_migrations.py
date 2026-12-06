@@ -588,14 +588,38 @@ def test_monde_objects_migration_adds_world_items_and_downgrades(tmp_path, monke
     assert applied_revision(db_path) == head_revision()
 
 
+def test_episodes_migration_adds_episode_views_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0033) never reads the new table; one row per learner and episode."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0033")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0034")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(episode_views)")}
+        assert cols == {"id", "user_id", "episode_id", "started_at", "finished_at", "played_at", "plays"}
+        c.execute("INSERT INTO episode_views (user_id, episode_id, started_at, plays) VALUES (1, 'hiver-1', '2026-12-06', 1)")
+        with pytest.raises(sqlite3.IntegrityError):
+            c.execute("INSERT INTO episode_views (user_id, episode_id, started_at, plays) "
+                      "VALUES (1, 'hiver-1', '2026-12-07', 1)")
+    downgrade_to(db_path, monkeypatch, "0033")
+    with sqlite3.connect(db_path) as c:
+        assert "episode_views" not in {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
-    numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes)."""
+    numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes; 0034 les
+    épisodes)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0033"]
+    assert script.get_heads() == ["0034"]
+    assert script.get_revision("0034").down_revision == "0033"
     assert script.get_revision("0033").down_revision == "0032"
     assert script.get_revision("0032").down_revision == "0030"
     assert script.get_revision("0030").down_revision == "0029"

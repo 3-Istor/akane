@@ -117,6 +117,22 @@ de la maison (pièce, vues de la fenêtre, meubles) sont un atlas WebP : `maison
 téléphone de 4 Go ou moins, `maison@3x` 73 Ko (2048 x 992 px) sinon, bien sous la limite de 1,5 Mo de la conception
 (vérifiée par `backend/app/test_house.py`).
 
+**Les épisodes** (6 décembre, `docs/superpowers/specs/2026-12-06-episodes-design.md`) : le lecteur `Episode` fait
+13,6 Ko et la liste `Episodes` 3,6 Ko, sous le budget par défaut d'un écran nouveau (40 Ko), sans ligne à part dans
+`budget.json` ; aucune dépendance ni image nouvelle (le décor reprend les SVG du monde, `frontend/public/monde/`, hors
+du précache du service worker). Le chunk principal passe de 148,5 à 149,2 Ko (budget 150 Ko inchangé) : les chaînes
+des deux écrans sont dans `i18n/episodes.js`, chargé avec eux et ajouté aux dictionnaires par `addTexts`
+(`i18n/index.js`) ; seules restent au chunk principal la fiche du Labo, la carte de Lire et l'étiquette de « Et
+maintenant ? » (une première version les y mettait toutes : 149,7 Ko, 0,3 Ko de marge). La prochaine PR qui ajoute des
+chaînes d'un écran à part les met de même dans son morceau. L'animation ne touche que `transform` et
+`opacity` ; les boucles (respiration, clignement, queue, halos, neige) passent par `liftLoops` et s'arrêtent hors de
+la vue et page cachée. Côté serveur : `GET /api/episodes` 3 requêtes, p95 9 à 13 ms ; `GET /api/episodes/{id}` 4
+requêtes, p95 15 ms (budgets 50 ms, 6 requêtes). L'Accueil séance faite gagne au plus 3 requêtes (la règle « épisode »
+de « Et maintenant ? ») : 52 mesurées pour un budget de 73. L'Accueil dans Chrome (CPU x4, Fast 4G, machine chargée)
+dépasse ses budgets « complete » à froid et à chaud avec et sans la PR (à froid 1 264 ms avec, 1 574 ms sur `main` ; à
+chaud 681 ms avec, 728 ms sur `main`, mêmes conditions) : dû à la charge de la machine, pas aux épisodes, qui ne
+chargent rien sur l'Accueil.
+
 ### Accueil dans le navigateur (`tools/qos/browser-budget.json`)
 
 | Mesure (médiane de 5) | Fluidité, machine calme | Ici (6 passages) | CI | Budget |

@@ -23,7 +23,7 @@ describe('TabBar', () => {
   })
 
   it('knows every route: a tab or, on purpose, none', () => {
-    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'konExtra', 'notFound']
+    const activities = ['session', 'story', 'placement', 'dojo', 'jlptTest', 'jlptDrill', 'jlptListening', 'vigil', 'scene', 'monde', 'konExtra', 'episode', 'notFound']
     for (const route of ROUTE_NAMES) expect([route, tabFor(route) !== null || activities.includes(route)]).toEqual([route, true])
   })
 })

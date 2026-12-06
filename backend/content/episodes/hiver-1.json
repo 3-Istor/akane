@@ -1,0 +1,1543 @@
+{
+ "id": "hiver-1",
+ "arc": "hiver",
+ "starter": true,
+ "quest": "prologue",
+ "title_jp": "雪の駅",
+ "title_reading": "ゆきのえき",
+ "title_fr": "La gare sous la neige",
+ "title_en": "The station in the snow",
+ "summary_fr": "Le soir de ton arrivée, il neige sur la petite gare d'Akane. Kon devait t'attendre sur le quai...",
+ "summary_en": "On the evening you arrive, snow falls on Akane's little station. Kon was meant to wait for you on the platform...",
+ "words": [
+  "eki",
+  "chouchin",
+  "gomennasai",
+  "osoi",
+  "hajimemashite",
+  "boku",
+  "samui",
+  "hito",
+  "kyou",
+  "ii",
+  "ocha",
+  "douzo",
+  "arigatougozaimasu",
+  "doushite",
+  "sayounara",
+  "mou",
+  "kaeru-rentrer",
+  "mata",
+  "ashita",
+  "jinja",
+  "isshoni",
+  "iku",
+  "kitsune",
+  "tsuku-arriver",
+  "ie",
+  "iu",
+  "demo",
+  "aki",
+  "kanashii",
+  "daijoubu",
+  "oishii",
+  "taberu",
+  "oyasuminasai",
+  "neru",
+  "kurai"
+ ],
+ "new_words": [
+  "monde-suzu"
+ ],
+ "scenes": [
+  {
+   "id": "gare",
+   "caption_fr": "Le soir tombe sur la petite gare d'Akane. Il neige. Ton train vient de repartir.",
+   "caption_en": "Evening falls on Akane's little station. It is snowing. Your train has just left.",
+   "decor": {
+    "time": "soir",
+    "season": "hiver",
+    "weather": "neige",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "sugi-1",
+      "art": "sugi",
+      "x": 4,
+      "z": 0,
+      "scale": 0.8
+     },
+     {
+      "id": "gare",
+      "art": "eki",
+      "x": 52,
+      "z": 0,
+      "name": {
+       "seg": [
+        {
+         "t": "駅",
+         "r": "えき",
+         "g": "gare",
+         "ge": "station",
+         "s": "eki"
+        }
+       ],
+       "fr": "la gare",
+       "en": "the station"
+      }
+     },
+     {
+      "id": "fumikiri",
+      "art": "fumikiri",
+      "x": 95,
+      "z": 0
+     },
+     {
+      "id": "lanterne-1",
+      "art": "lanterne",
+      "x": 12,
+      "z": 1,
+      "name": {
+       "seg": [
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        }
+       ],
+       "fr": "la lanterne en papier",
+       "en": "the paper lantern"
+      }
+     },
+     {
+      "id": "banc",
+      "art": "banc",
+      "x": 86,
+      "z": 1
+     }
+    ]
+   },
+   "cast": [],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 34
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "コン",
+        "g": "le cri de Kon",
+        "ge": "Kon's call"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "コン",
+        "g": "le cri de Kon",
+        "ge": "Kon's call"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Kon ! Kon !",
+      "en": "Kon! Kon!",
+      "pose": "surpris"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "ごめんなさい",
+        "g": "désolé",
+        "ge": "sorry",
+        "s": "gomennasai"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "おそく",
+        "g": "tard (forme de 遅い)",
+        "ge": "late (a form of 遅い)",
+        "s": "osoi"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "なった",
+        "g": "c'est devenu",
+        "ge": "it became"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Pardon ! Je suis en retard !",
+      "en": "Sorry! I'm late!"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "はじめまして",
+        "g": "enchanté (première rencontre)",
+        "ge": "nice to meet you (first meeting)",
+        "s": "hajimemashite"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "僕",
+        "r": "ぼく",
+        "g": "je ; moi (masculin, familier)",
+        "ge": "I; me (masculine, casual)",
+        "s": "boku"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "コン",
+        "g": "Kon",
+        "ge": "Kon"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Enchanté ! Moi, c'est Kon.",
+      "en": "Nice to meet you! I'm Kon.",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "ようこそ",
+        "g": "bienvenue",
+        "ge": "welcome"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "あかね",
+        "g": "Akane (le nom du village)",
+        "ge": "Akane (the village's name)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "むら",
+        "g": "village",
+        "ge": "village"
+       },
+       {
+        "t": "へ",
+        "g": "vers (lire « e »)",
+        "ge": "toward (read \"e\")"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Bienvenue au village d'Akane !",
+      "en": "Welcome to Akane village!"
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "rai",
+       "enter": "e",
+       "x": 72,
+       "facing": "w"
+      }
+     ],
+     "line": {
+      "who": "rai",
+      "seg": [
+       {
+        "t": "寒い",
+        "r": "さむい",
+        "g": "froid (temps)",
+        "ge": "cold (weather)",
+        "s": "samui"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "寒い",
+        "r": "さむい",
+        "g": "froid (temps)",
+        "ge": "cold (weather)",
+        "s": "samui"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Quel froid, quel froid !",
+      "en": "So cold, so cold!"
+     }
+    },
+    {
+     "line": {
+      "who": "rai",
+      "seg": [
+       {
+        "t": "あれ",
+        "g": "tiens ? (surprise)",
+        "ge": "huh? (surprise)"
+       },
+       {
+        "t": "？"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "コン",
+        "g": "Kon",
+        "ge": "Kon"
+       },
+       {
+        "t": "？"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "その",
+        "g": "ce, cette (près de toi)",
+        "ge": "that (near you)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "人",
+        "r": "ひと",
+        "g": "personne ; gens",
+        "ge": "person; people",
+        "s": "hito"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Tiens ? Kon ? Et cette personne ?",
+      "en": "Huh? Kon? And who's this?"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "今日",
+        "r": "きょう",
+        "g": "aujourd'hui",
+        "ge": "today",
+        "s": "kyou"
+       },
+       {
+        "t": "から",
+        "g": "depuis, à partir de",
+        "ge": "from, since"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "むら",
+        "g": "village",
+        "ge": "village"
+       },
+       {
+        "t": "の",
+        "g": "de (relie deux noms)",
+        "ge": "of, 's (links two nouns)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "人",
+        "r": "ひと",
+        "g": "personne ; gens",
+        "ge": "person; people",
+        "s": "hito"
+       },
+       {
+        "t": "だよ",
+        "g": "c'est (familier)",
+        "ge": "it is (casual)"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Une personne du village, à partir d'aujourd'hui !",
+      "en": "Someone from the village, from today on!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "rai",
+      "seg": [
+       {
+        "t": "いい",
+        "g": "bon ; bien",
+        "ge": "good; fine",
+        "s": "ii"
+       },
+       {
+        "t": "ね",
+        "g": "(n'est-ce pas ?)",
+        "ge": "(right?)"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "僕",
+        "r": "ぼく",
+        "g": "je ; moi (masculin, familier)",
+        "ge": "I; me (masculine, casual)",
+        "s": "boku"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ライ",
+        "g": "Rai",
+        "ge": "Rai"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "よろしく",
+        "g": "ravi, je compte sur toi",
+        "ge": "nice to meet you"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Super ! Moi, c'est Rai. Ravi de te connaître !",
+      "en": "Great! I'm Rai. Nice to meet you!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "rai",
+      "seg": [
+       {
+        "t": "はい",
+        "g": "tiens (en donnant)",
+        "ge": "here (handing over)"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "お茶",
+        "r": "おちゃ",
+        "g": "thé",
+        "ge": "tea",
+        "s": "ocha"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "どうぞ",
+        "g": "je vous en prie ; servez-vous",
+        "ge": "please (go ahead); help yourself",
+        "s": "douzo"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Tiens, du thé. Je t'en prie !",
+      "en": "Here, some tea. Go ahead!"
+     }
+    },
+    {
+     "id": "merci",
+     "choose": {
+      "options": [
+       {
+        "id": "arigatou",
+        "seg": [
+         {
+          "t": "ありがとうございます",
+          "g": "merci (poli)",
+          "ge": "thank you (polite)",
+          "s": "arigatougozaimasu"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Merci beaucoup !",
+        "en": "Thank you very much!",
+        "ok": true,
+        "reply": [
+         {
+          "who": "rai",
+          "seg": [
+           {
+            "t": "いえいえ",
+            "g": "je t'en prie, de rien",
+            "ge": "not at all"
+           },
+           {
+            "t": "！"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "寒い",
+            "r": "さむい",
+            "g": "froid (temps)",
+            "ge": "cold (weather)",
+            "s": "samui"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "から",
+            "g": "parce que",
+            "ge": "because"
+           },
+           {
+            "t": "ね",
+            "g": "(n'est-ce pas ?)",
+            "ge": "(right?)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "De rien ! Il fait froid, alors.",
+          "en": "Not at all! It's cold, after all.",
+          "pose": "joie"
+         }
+        ]
+       },
+       {
+        "id": "gomen",
+        "seg": [
+         {
+          "t": "ごめんなさい",
+          "g": "désolé",
+          "ge": "sorry",
+          "s": "gomennasai"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Pardon.",
+        "en": "Sorry.",
+        "ok": false,
+        "reply": [
+         {
+          "who": "rai",
+          "seg": [
+           {
+            "t": "え",
+            "g": "hein ?",
+            "ge": "huh?"
+           },
+           {
+            "t": "？"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "どうして",
+            "g": "pourquoi",
+            "ge": "why",
+            "s": "doushite"
+           },
+           {
+            "t": "？"
+           }
+          ],
+          "fr": "Hein ? Pourquoi ?",
+          "en": "Huh? Why?",
+          "pose": "surpris"
+         }
+        ]
+       },
+       {
+        "id": "sayonara",
+        "seg": [
+         {
+          "t": "さようなら",
+          "g": "au revoir",
+          "ge": "goodbye",
+          "s": "sayounara"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Au revoir.",
+        "en": "Goodbye.",
+        "ok": false,
+        "reply": [
+         {
+          "who": "rai",
+          "seg": [
+           {
+            "t": "え",
+            "g": "hein ?",
+            "ge": "huh?"
+           },
+           {
+            "t": "？"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "もう",
+            "g": "déjà ; encore (un de plus)",
+            "ge": "already; more (one more)",
+            "s": "mou"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "帰る",
+            "r": "かえる",
+            "g": "rentrer (chez soi)",
+            "ge": "to go home; to return",
+            "s": "kaeru-rentrer"
+           },
+           {
+            "t": "の",
+            "g": "(question douce)",
+            "ge": "(soft question)"
+           },
+           {
+            "t": "？"
+           }
+          ],
+          "fr": "Hein ? Tu rentres déjà ?",
+          "en": "Huh? Going home already?",
+          "pose": "surpris"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "line": {
+      "who": "rai",
+      "seg": [
+       {
+        "t": "じゃあ",
+        "g": "bon, alors",
+        "ge": "well then"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "また",
+        "g": "encore ; de nouveau",
+        "ge": "again",
+        "s": "mata"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "明日",
+        "r": "あした",
+        "g": "demain",
+        "ge": "tomorrow",
+        "s": "ashita"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Bon, à demain !",
+      "en": "Well then, see you tomorrow!"
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "rai",
+       "exit": "e"
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "神社",
+        "r": "じんじゃ",
+        "g": "sanctuaire shinto",
+        "ge": "Shinto shrine",
+        "s": "jinja"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "あっち",
+        "g": "par là-bas",
+        "ge": "over there"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一緒に",
+        "r": "いっしょに",
+        "g": "ensemble",
+        "ge": "together",
+        "s": "isshoni"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "いこう",
+        "g": "allons-y (forme de 行く)",
+        "ge": "let's go (a form of 行く)",
+        "s": "iku"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Le sanctuaire, c'est par là-bas. Allons-y ensemble !",
+      "en": "The shrine is over there. Let's go together!",
+      "pose": "joie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sanctuaire",
+   "caption_fr": "En haut de l'escalier de pierre, le sanctuaire d'Inari, sous la neige. Il fait nuit.",
+   "caption_en": "At the top of the stone steps, the Inari shrine, under the snow. Night has fallen.",
+   "decor": {
+    "time": "nuit",
+    "season": "hiver",
+    "weather": "neige",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "sugi-1",
+      "art": "sugi",
+      "x": 5,
+      "z": 0,
+      "scale": 0.9
+     },
+     {
+      "id": "honden",
+      "art": "honden",
+      "x": 58,
+      "z": 0,
+      "scale": 0.95,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "神社",
+         "r": "じんじゃ",
+         "g": "sanctuaire shinto",
+         "ge": "Shinto shrine",
+         "s": "jinja"
+        }
+       ],
+       "fr": "le sanctuaire",
+       "en": "the shrine"
+      }
+     },
+     {
+      "id": "sugi-2",
+      "art": "sugi",
+      "x": 97,
+      "z": 0,
+      "scale": 0.8,
+      "flip": true
+     },
+     {
+      "id": "kitsune-1",
+      "art": "kitsune",
+      "x": 22,
+      "z": 1,
+      "name": {
+       "seg": [
+        {
+         "t": "きつね",
+         "g": "renard",
+         "ge": "fox",
+         "s": "kitsune"
+        }
+       ],
+       "fr": "un renard (de pierre)",
+       "en": "a (stone) fox"
+      }
+     },
+     {
+      "id": "kitsune-2",
+      "art": "kitsune",
+      "x": 92,
+      "z": 1,
+      "flip": true
+     },
+     {
+      "id": "lanterne-1",
+      "art": "lanterne",
+      "x": 9,
+      "z": 2,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        }
+       ],
+       "fr": "la lanterne en papier",
+       "en": "the paper lantern"
+      }
+     },
+     {
+      "id": "lanterne-2",
+      "art": "lanterne",
+      "x": 80,
+      "z": 2,
+      "lit": false
+     }
+    ]
+   },
+   "cast": [],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 30
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "着いた",
+        "r": "ついた",
+        "g": "on est arrivés (forme de 着く)",
+        "ge": "we're here (a form of 着く)",
+        "s": "tsuku-arriver"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "On y est !",
+      "en": "We're here!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "ここ",
+        "g": "ici",
+        "ge": "here"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "僕",
+        "r": "ぼく",
+        "g": "je ; moi (masculin, familier)",
+        "ge": "I; me (masculine, casual)",
+        "s": "boku"
+       },
+       {
+        "t": "の",
+        "g": "de (relie deux noms)",
+        "ge": "of, 's (links two nouns)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "家",
+        "r": "いえ",
+        "g": "maison",
+        "ge": "house; home",
+        "s": "ie"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "いなり",
+        "g": "Inari (le kami des renards)",
+        "ge": "Inari (the foxes' kami)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "神社",
+        "r": "じんじゃ",
+        "g": "sanctuaire shinto",
+        "ge": "Shinto shrine",
+        "s": "jinja"
+       },
+       {
+        "t": "だよ",
+        "g": "c'est (familier)",
+        "ge": "it is (casual)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Ici, c'est chez moi. Le sanctuaire d'Inari.",
+      "en": "This is my home. The Inari shrine."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "あれ",
+        "g": "ça, là-bas",
+        "ge": "that (over there)"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette (mot nouveau)",
+        "ge": "Suzu, the bell (new word)",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Là-bas, c'est Suzu, la clochette.",
+      "en": "That's Suzu, the bell."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ことば",
+        "g": "les mots",
+        "ge": "words"
+       },
+       {
+        "t": "を",
+        "g": "particule de l'objet (lire « o »)",
+        "ge": "object particle (read \"o\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "言う",
+        "r": "いう",
+        "g": "dire",
+        "ge": "to say",
+        "s": "iu"
+       },
+       {
+        "t": "よ",
+        "g": "(je te le dis)",
+        "ge": "(I tell you)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Suzu, elle dit les mots.",
+      "en": "Suzu says the words."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "でも",
+        "g": "mais",
+        "ge": "but",
+        "s": "demo"
+       },
+       {
+        "t": "…"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "秋",
+        "r": "あき",
+        "g": "automne",
+        "ge": "fall; autumn",
+        "s": "aki"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu)",
+        "ge": "at, in (time, place)"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "われた",
+        "g": "s'est fendue",
+        "ge": "cracked"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Mais... à l'automne, Suzu s'est fendue.",
+      "en": "But... in the autumn, Suzu cracked.",
+      "pose": "triste"
+     }
+    },
+    {
+     "id": "consoler",
+     "choose": {
+      "prompt": {
+       "who": "kon",
+       "seg": [
+        {
+         "t": "鈴",
+         "r": "すず",
+         "g": "Suzu, la clochette",
+         "ge": "Suzu, the bell",
+         "s": "monde-suzu"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "t": "悲しい",
+         "r": "かなしい",
+         "g": "triste",
+         "ge": "sad",
+         "s": "kanashii"
+        },
+        {
+         "t": "…"
+        }
+       ],
+       "fr": "Suzu est triste...",
+       "en": "Suzu is sad...",
+       "pose": "triste"
+      },
+      "options": [
+       {
+        "id": "daijoubu",
+        "seg": [
+         {
+          "t": "大丈夫",
+          "r": "だいじょうぶ",
+          "g": "pas de souci ; ça va",
+          "ge": "all right; OK",
+          "s": "daijoubu"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Ça ira.",
+        "en": "It'll be all right.",
+        "ok": true,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "…"
+           },
+           {
+            "t": "うん",
+            "g": "oui (familier)",
+            "ge": "yeah"
+           },
+           {
+            "t": "！"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "大丈夫",
+            "r": "だいじょうぶ",
+            "g": "pas de souci ; ça va",
+            "ge": "all right; OK",
+            "s": "daijoubu"
+           },
+           {
+            "t": "！"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "僕",
+            "r": "ぼく",
+            "g": "je ; moi (masculin, familier)",
+            "ge": "I; me (masculine, casual)",
+            "s": "boku"
+           },
+           {
+            "t": "と",
+            "g": "et, avec",
+            "ge": "and, with"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "きみ",
+            "g": "toi (familier)",
+            "ge": "you (casual)"
+           },
+           {
+            "t": "が",
+            "g": "particule du sujet",
+            "ge": "subject particle"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "いる",
+            "g": "il y a (une personne)",
+            "ge": "there is (someone)"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "... Oui ! Ça ira ! Il y a toi et moi !",
+          "en": "... Yeah! It'll be all right! There's you and me!",
+          "pose": "joie"
+         }
+        ]
+       },
+       {
+        "id": "oishii",
+        "seg": [
+         {
+          "t": "おいしい",
+          "g": "délicieux ; bon",
+          "ge": "delicious; tasty",
+          "s": "oishii"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "C'est bon !",
+        "en": "Tasty!",
+        "ok": false,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "え",
+            "g": "hein ?",
+            "ge": "huh?"
+           },
+           {
+            "t": "？"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "鈴",
+            "r": "すず",
+            "g": "Suzu, la clochette",
+            "ge": "Suzu, the bell",
+            "s": "monde-suzu"
+           },
+           {
+            "t": "は",
+            "g": "particule du thème (lire « wa »)",
+            "ge": "topic particle (read \"wa\")"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "食べない",
+            "r": "たべない",
+            "g": "ne mange pas (forme de 食べる)",
+            "ge": "don't eat (a form of 食べる)",
+            "s": "taberu"
+           },
+           {
+            "t": "よ",
+            "g": "(je te le dis)",
+            "ge": "(I tell you)"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Hein ? Suzu, ça ne se mange pas !",
+          "en": "Huh? You don't eat Suzu!",
+          "pose": "surpris"
+         }
+        ]
+       },
+       {
+        "id": "oyasumi",
+        "seg": [
+         {
+          "t": "おやすみなさい",
+          "g": "bonne nuit",
+          "ge": "good night",
+          "s": "oyasuminasai"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Bonne nuit.",
+        "en": "Good night.",
+        "ok": false,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "え",
+            "g": "hein ?",
+            "ge": "huh?"
+           },
+           {
+            "t": "？"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "まだ",
+            "g": "pas encore",
+            "ge": "not yet"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "寝ないで",
+            "r": "ねないで",
+            "g": "ne dors pas (forme de 寝る)",
+            "ge": "don't sleep (a form of 寝る)",
+            "s": "neru"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Hein ? Ne t'endors pas encore !",
+          "en": "Huh? Don't fall asleep yet!",
+          "pose": "surpris"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "facing": "w"
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "あれ",
+        "g": "hein ? (surprise)",
+        "ge": "huh? (surprise)"
+       },
+       {
+        "t": "？"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "提灯",
+        "r": "ちょうちん",
+        "g": "lanterne en papier",
+        "ge": "paper lantern",
+        "s": "chouchin"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": "…"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "暗い",
+        "r": "くらい",
+        "g": "sombre",
+        "ge": "dark",
+        "s": "kurai"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Hein ? Les lanternes... sont sombres.",
+      "en": "Huh? The lanterns... they're dark.",
+      "pose": "surpris"
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "facing": "e"
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "今日",
+        "r": "きょう",
+        "g": "aujourd'hui",
+        "ge": "today",
+        "s": "kyou"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "もう",
+        "g": "déjà ; encore (un de plus)",
+        "ge": "already; more (one more)",
+        "s": "mou"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "遅い",
+        "r": "おそい",
+        "g": "lent ; tardif",
+        "ge": "slow; late",
+        "s": "osoi"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "また",
+        "g": "encore ; de nouveau",
+        "ge": "again",
+        "s": "mata"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "明日",
+        "r": "あした",
+        "g": "demain",
+        "ge": "tomorrow",
+        "s": "ashita"
+       },
+       {
+        "t": "ね",
+        "g": "(n'est-ce pas ?)",
+        "ge": "(right?)"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "おやすみなさい",
+        "g": "bonne nuit",
+        "ge": "good night",
+        "s": "oyasuminasai"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Il est déjà tard, ce soir. À demain, hein. Bonne nuit !",
+      "en": "It's already late tonight. See you tomorrow. Good night!"
+     }
+    }
+   ]
+  }
+ ]
+}

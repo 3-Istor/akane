@@ -21,7 +21,7 @@ from app.models import (
     DayLog, EarTrial, Event, ExpeditionLog, JlptAttempt, JlptResponse, ScenePractice, Story, StoryRead, TwinRound,
     User, WritingChar,
 )
-from app.services import days, scenes, twins, vigil, writing
+from app.services import days, episodes, scenes, twins, vigil, writing
 from app.services import session as _session  # noqa: F401  first: jlpt and night import each other through it
 from app.services import jlpt
 from app.services.events import add_event, flags_of
@@ -46,7 +46,7 @@ DISCOVER: dict[str, tuple[str, set[str], set[str]]] = {
 }
 NOT_TRYING = {"lab_open", "lab_vote", "lab_toggle", SHOWN, CLICK, DISMISS}
 
-USEFUL = ("vigil", "twins", "write", "scene", "kanji_missed", "dojo", "jlpt_first", "jlpt_retest")
+USEFUL = ("vigil", "episode", "twins", "write", "scene", "kanji_missed", "dojo", "jlpt_first", "jlpt_retest")
 IDS = set(USEFUL) | {f"try_{f}" for f in DISCOVER}
 
 
@@ -72,6 +72,16 @@ def _vigil(db, user, now, lang, flags, ctx):
     if not status["available"]:
         return None
     return _out("vigil", "useful", "vigil", "#/veillee", {"n": len(status["words"])})
+
+
+def _episode(db, user, now, lang, flags, ctx):
+    # A new episode of the lore, in its turn (one a week at most): its own switch, checked by new_episode.
+    if not flags["episodes"]:
+        return None
+    found = episodes.new_episode(db, user, now)
+    if found is None:
+        return None
+    return _out("episode", "useful", "episodes", f"#/episodes/{found['id']}", {"title": found["title_jp"]})
 
 
 def _twins(db, user, now, lang, flags, ctx):
@@ -155,7 +165,7 @@ def _jlpt(db, user, now, lang, flags, ctx):
     return _out("jlpt_retest", "useful", "jlpt", "#/jlpt", {"n": since.days})
 
 
-RULES = (_vigil, _twins, _write, _scene, _kanji_missed, _dojo, _jlpt)
+RULES = (_vigil, _episode, _twins, _write, _scene, _kanji_missed, _dojo, _jlpt)
 
 
 # ------------------------------------------------------------------ discover
