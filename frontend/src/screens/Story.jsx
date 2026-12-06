@@ -22,6 +22,7 @@ import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
+import { WordOrigin } from '../components/origins/LazyOrigin.jsx'
 import { useWritingFlag } from '../components/writing/MissedKanji.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
 import {
@@ -113,7 +114,7 @@ function Gloss({ gloss, popRef, onKanji, onClose }) {
       className={`gloss${place ? ' gloss--placed' : ''}${place?.above ? ' gloss--above' : ''}`}
       style={place ? { left: place.left, top: place.top } : undefined}
       onClick={(event) => {
-        if (!event.target.closest?.('button')) onClose()
+        if (!event.target.closest?.('button, a, details')) onClose()
       }}
     >
       <button type="button" className="gloss__close" aria-label={t('story.glossClose')} onClick={onClose}>
@@ -131,7 +132,8 @@ function Gloss({ gloss, popRef, onKanji, onClose }) {
         </p>
       )}
       <p className="gloss__fr">{segment.g}</p>
-      {chars.length > 0 && <KanjiButtons chars={chars} onOpen={onKanji} className="gloss__kanji" />}
+      {chars.length > 0 && <KanjiButtons chars={chars} word={segment.t} onOpen={onKanji} className="gloss__kanji" />}
+      <WordOrigin slug={segment.s} className="gloss__origin" />
     </div>
   )
 }
@@ -1042,7 +1044,7 @@ export default function Story({ slug }) {
               <Gloss
                 gloss={gloss}
                 popRef={popRef}
-                onKanji={kanjiOn ? (char) => setKanji({ char, anchor: gloss.anchor }) : null}
+                onKanji={kanjiOn ? (char, word) => setKanji({ char, word, anchor: gloss.anchor }) : null}
                 onClose={() => {
                   gloss.anchor?.focus({ preventScroll: true })
                   setGloss(null)
@@ -1051,7 +1053,7 @@ export default function Story({ slug }) {
               />
             )}
             {kanji && (
-              <KanjiSheet char={kanji.char} from="story" returnTo={kanji.anchor} onClose={() => setKanji(null)} />
+              <KanjiSheet char={kanji.char} word={kanji.word} from="story" returnTo={kanji.anchor} onClose={() => setKanji(null)} />
             )}
           </div>
           {phase === 'reading' && (

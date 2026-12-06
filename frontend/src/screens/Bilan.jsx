@@ -7,6 +7,7 @@ import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import { BarChart, LineChart, RateBar, StackedBarChart, StageBar } from '../components/bilan/Charts.jsx'
+import { WordOrigin } from '../components/origins/LazyOrigin.jsx'
 import { useT } from '../i18n/index.js'
 import {
   adviceText,
@@ -29,6 +30,7 @@ import {
   VIEWS,
 } from '../lib/bilan.js'
 import { errorMessage } from '../lib/errors.js'
+import { kanjiHref } from '../lib/kanjiNav.js'
 import { formatDay, RETENTION_TARGET } from '../lib/stats.js'
 import { track } from '../lib/track.js'
 import './Bilan.css'
@@ -720,10 +722,11 @@ function Word({ slug }) {
           </ul>
         )}
         <Todo>{todo}</Todo>
+        <WordOrigin slug={w.slug} className="bilan__origin" />
         {w.kanji && (
           <p className="bilan__links">
             {kanjiOf(w.jp).map((c) => (
-              <a key={c} className="link-action" href={`#/kanji/${encodeURIComponent(c)}`}>
+              <a key={c} className="link-action" href={kanjiHref(c, w.jp)}>
                 {t('bilan.word.kanji', { c })}
               </a>
             ))}

@@ -63,6 +63,27 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
 - KRADFILE et RADKFILE (EDRDG) ne sont pas utilisés : leur liste plate de radicaux se lit moins bien que la
   décomposition structurée de KanjiVG.
 
+## Wiktionary (étymologies)
+
+- Wiktionnaire anglais (https://en.wiktionary.org), licence CC BY-SA 4.0, lu hors ligne à travers l'extraction
+  Wiktextract publiée par kaikki.org (https://kaikki.org) : `tools/kanji/origins.py` télécharge (une requête à la
+  fois, en cache dans `tools/kanji/.origins-cache/`, ignoré par git) la section « Glyph origin » des entrées chinoises
+  de chaque kanji (et de sa forme ancienne pour un shinjitai), l'entrée japonaise du caractère (kokuji, kyūjitai) et
+  l'étymologie japonaise de chaque mot ; les extraits bruts, avec leur page, vont dans `tools/kanji/origins-raw.json`.
+- Usage : `backend/content/kanji/origins.json`, des explications courtes en français et en anglais (« Pourquoi ce
+  kanji ? », « Pourquoi ce mot ? ») écrites à la main avec Claude à partir de ces extraits : une œuvre dérivée, sous
+  CC BY-SA 4.0. Chaque entrée garde sa page source (`src`) ; quand la source dit que l'explication traditionnelle (le
+  Shuowen, une étymologie populaire) est discutée ou fausse, le texte le dit ; sans source sûre, pas d'entrée.
+- Attribution visible sous chaque explication, partout où elle s'affiche (page et fiche d'un kanji, dos d'une carte,
+  glose d'une histoire, Mon bilan) : « Adapté du Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org · Voir la
+  source », avec un lien vers la licence et un lien vers la page d'où vient le texte (pour un shinjitai expliqué par
+  sa forme ancienne, la page de cette forme : 氣 pour 気). « Adapté » dit que le texte a été modifié.
+- Les extraits bruts `tools/kanji/origins-raw.json` (environ 500 Ko, coupés à 900 caractères par texte) sont dans le
+  dépôt sous la même licence CC BY-SA 4.0, chacun avec sa page source : ce sont les pièces de travail qui permettent
+  de relire chaque explication contre sa source (`tools/kanji/README.md`).
+- Les caractères des explications restent dans les polices servies (`tools/fonts/test_fonts.py`) : une forme ancienne
+  rare (學, 驛) est décrite en mots plutôt que dessinée.
+
 ## Mots-clés des composants
 
 Les mots-clés français et anglais des 356 composants (`backend/content/kanji/meanings.json`) sont originaux, écrits

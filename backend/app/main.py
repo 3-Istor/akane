@@ -10,6 +10,7 @@ from app.routers import (
     admin, dojo, events, jlpt, lookups, me, pitfalls, placement, profile, session, stats, stories, village,
 )
 from app.routers import kanji
+from app.routers import origins
 from app.routers import kon, night, survival, vigil, writing
 from app.routers import twins
 from app.routers import atelier
@@ -60,6 +61,7 @@ app.include_router(dojo.router)
 app.include_router(jlpt.router)
 app.include_router(village.router)
 app.include_router(kanji.router)
+app.include_router(origins.router)
 app.include_router(kon.router)
 app.include_router(vigil.router)
 app.include_router(survival.router)

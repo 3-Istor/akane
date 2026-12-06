@@ -213,7 +213,24 @@ sound alike with honest counts (each kanji by its main on reading), the stroke o
 `frontend/src/lib/kanji.js`, no score), and Kon asks the reading of a new kanji of a known family first.
 `backend/content/kanji/kanji.json` is built offline by `tools/kanji/build_kanji.py` from KanjiVG (CC BY-SA 3.0) and
 KANJIDIC2 (EDRDG, CC BY-SA 4.0), never edited by hand, read at runtime; the credit to both must stay visible.
-`GET /api/kanji`, `GET /api/kanji/{char}`; no table.
+`GET /api/kanji`, `GET /api/kanji/{char}`; no table. Pourquoi ce kanji, pourquoi ce mot: the real history of a kanji
+(pictogram, ideogram, compound 会意, phono-semantic 形声 with the part giving the sound, phonetic loan 仮借) and of a
+compound word (先生, "born before"), short fr/en texts written by hand from the English Wiktionary (CC BY-SA 4.0) in
+`backend/content/kanji/origins.json` (each entry with its source page `src`; the traditional explanation said to be
+disputed when the source says so; no entry without a reliable source; only characters the fonts hold), raw extracts
+fetched offline by `tools/kanji/origins.py` (kaikki.org, cached, one request at a time) into
+`tools/kanji/origins-raw.json`, validated by `app/content/origins.py` and the content sync (known kanji and words).
+Shown folded and labelled as history, never as a mnemonic (`components/origins/Origin.jsx`, its own chunk, texts in
+`i18n/origins.js`), with the credit "Adapté du Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org", linking the licence and the page
+the text comes from (a shinjitai explained through its older form links that form's page), which must stay visible
+(the raw extracts stay in the repo under the same licence): on a kanji page and in the kanji sheet (`origin` of `GET /api/kanji/{char}`), and on a word (card
+back, story gloss, Mon bilan's word page) when it has one (`GET /api/origins/words`: the slugs; `GET
+/api/origins/words/{slug}`, 404 without). Opened from a word of several kanji (`KanjiButtons` passes the word), the
+kanji sheet goes from one of its kanji to the next without closing: the word on top with "1 / 2", two arrows of 44 px
+(`components/kanji/KanjiNav.jsx`, its own chunk, texts in `i18n/kanjinav.js`; at an end the arrow stays focusable,
+`aria-disabled`), the keys ← →, a horizontal swipe (never on the tracing pad), the kanji told in a polite live region
+(`lib/kanjiNav.js`); the same on a kanji page reached from a word, `#/kanji/<char>?mot=<word>` (Mon bilan's links),
+the address replaced in place and the arrow used keeping the focus.
 
 Écrire pour de vrai (`#/ecrire`, `#/ecrire/dictee?kanji=`, `#/ecrire/phrase?story=&mode=copy|french`, from Pratiquer, the
 kanji screens and a story's end; switch `writing`, on by default; design `docs/superpowers/specs/2026-12-03-ecrire-design.md`)

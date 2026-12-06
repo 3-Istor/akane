@@ -72,3 +72,31 @@ class KanjiOut(BaseModel):
     families: list[FamilyOut]
     met: bool
     guess: GuessOut | None  # Kon asks the reading first: a new kanji of a family already met (switch `kanji`)
+    origin: "KanjiOriginOut | None" = None  # Pourquoi ce kanji ? (origins.json), None when the source has nothing sure
+
+
+# Pourquoi ce kanji, pourquoi ce mot (backend/content/kanji/origins.json): history from Wiktionary, never a mnemonic.
+class OriginPartOut(BaseModel):
+    char: str
+    role: Literal["meaning", "sound", "form"]
+    meaning: str
+
+
+class KanjiOriginOut(BaseModel):
+    type: Literal["pictogram", "ideogram", "compound", "phono_semantic", "loan"]
+    parts: list[OriginPartOut]
+    text: str
+    variant: str | None  # the older form the explanation is about (晝 for 昼)
+    src: str  # the Wiktionary page
+
+
+class WordOriginOut(BaseModel):
+    slug: str
+    literal: str | None  # 先生: "né avant"
+    text: str
+    src: str
+
+
+class OriginIndexOut(BaseModel):
+    words: list[str]  # the slugs of the words with an explanation
+KanjiOut.model_rebuild()

@@ -432,6 +432,19 @@ export function getKanji(char, now = Date.now()) {
 }
 export const clearKanjiCache = () => kanjiCache.clear()
 
+// Pourquoi ce mot ? -> {words: [slug]}: the words with an explanation of their origin (Wiktionary). Asked once per
+// visit (the list only changes with a release); a failure is not kept.
+let originIndex = null
+export function getWordOriginIndex() {
+  originIndex ??= request('GET', '/origins/words').catch((e) => {
+    originIndex = null
+    throw e
+  })
+  return originIndex
+}
+// -> {slug, literal: string|null, text, src}; 404 when the word has no explanation
+export const getWordOrigin = (slug) => request('GET', `/origins/words/${encodeURIComponent(slug)}`)
+
 // Écrire pour de vrai (switch `writing`; 403 when off).
 // -> {sentences: [{id, story_slug, story_title, text, tokens: [{t, r, accept_kana}], fr}]}: short sentences of read stories.
 export const getWritingSentences = (story) =>

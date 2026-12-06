@@ -8,6 +8,8 @@ import ecrire from './ecrire.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
 import labo from './labo.js'
+import kanjinav from './kanjinav.js'
+import origins from './origins.js'
 import placement from './placement.js'
 import quartiers from './quartiers.js'
 import story from './story.js'
@@ -36,6 +38,8 @@ const PARTS = [
   },
   { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
   { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
+  { texts: kanjinav, by: 'components/kanji/KanjiNav.jsx', readers: /^components\/kanji\/KanjiNav\.jsx$/ },
+  { texts: origins, by: 'components/origins/Origin.jsx', readers: /^components\/origins\/Origin\.jsx$/ },
   { texts: placement, by: 'screens/Placement.jsx', readers: /^screens\/Placement\.jsx$/ },
   { texts: quartiers, by: 'components/quartiers/QuartersMap.jsx', readers: /^(components\/quartiers\/\w+\.jsx|lib\/quartiers\.js|screens\/Quartiers\.jsx)$/ },
   { texts: story, by: 'screens/Story.jsx', readers: /^screens\/Story\.jsx$/ },

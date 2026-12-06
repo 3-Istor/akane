@@ -4,6 +4,7 @@ import Banner from '../components/Banner.jsx'
 import Icon from '../components/Icon.jsx'
 import { useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
 import Credits from '../components/kanji/Credits.jsx'
+import KanjiNav from '../components/kanji/LazyKanjiNav.jsx'
 import KanjiView from '../components/kanji/LazyKanjiView.jsx'
 import MissedKanji, { useWritingFlag, useWritingMisses } from '../components/writing/MissedKanji.jsx'
 import '../components/writing/Writing.css'
@@ -11,6 +12,7 @@ import '../components/kanji/Kanji.css'
 import { addTexts, useT } from '../i18n/index.js'
 import ecrire from '../i18n/ecrire.js'
 import { errorMessage } from '../lib/errors.js'
+import { kanjiHref, useKanjiSteps, wordFromHash, wordKanji } from '../lib/kanjiNav.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
 
@@ -125,17 +127,34 @@ function List() {
   )
 }
 
+// Reached from a word (#/kanji/生?mot=先生), the page goes from one of its kanji to the next in place: the address is
+// replaced (the browser's back still leaves the word's kanji at once), and the arrow used keeps the focus.
+let stepped = null // 'prev' | 'next': the arrow that drew this page, for its focus and the live region
+
 function Detail({ char }) {
   const t = useT()
   const writing = useWritingFlag()
+  const [word] = useState(() => wordFromHash(window.location.hash))
+  const chars = wordKanji(word, char)
+  const [arrived] = useState(() => {
+    const dir = stepped
+    stepped = null
+    return dir
+  })
+  const step = (c, dir) => {
+    stepped = dir < 0 ? 'prev' : 'next'
+    window.location.replace(kanjiHref(c, word))
+  }
+  const steps = useKanjiSteps(chars, char, step)
   useEffect(() => {
     const from = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('from') ?? 'list'
     track('kanji_open', { feature: 'kanji', props: { from } })
   }, [char])
   return (
-    <main className="kanji-screen kanji-screen--detail">
+    <main className="kanji-screen kanji-screen--detail" onKeyDown={steps.onKeyDown}>
       <Header back="#/kanji" label={t('kanji.backList')} />
-      <div className="kanji-screen__paper">
+      <div className="kanji-screen__paper" onTouchStart={steps.onTouchStart} onTouchEnd={steps.onTouchEnd}>
+        {chars && <KanjiNav word={word} chars={chars} current={char} onStep={step} focus={arrived} announce={Boolean(arrived)} />}
         <KanjiView char={char} onOpen={(c) => go(`/kanji/${encodeURIComponent(c)}`)} />
       </div>
       {writing && (

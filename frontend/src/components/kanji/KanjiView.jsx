@@ -11,6 +11,7 @@ import { useAudioState } from '../SpeakerButton.jsx'
 import { playSequence, playSpoken, stop, wordUrl } from '../../lib/audio.js'
 import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
 import { sfx, sfxVerdict } from '../../lib/sfx.js'
+import { KanjiOrigin } from '../origins/Origin.jsx'
 import Credits from './Credits.jsx'
 import StrokePlayer from './StrokePlayer.jsx'
 import TracePad from './TracePad.jsx'
@@ -332,6 +333,9 @@ export default function KanjiView({ char, onOpen, compact = false, titleId }) {
         </h2>
         <Components items={data.components} onOpen={onOpen} />
       </section>
+
+      {/* Pourquoi ce kanji ? History from Wiktionary, folded: kept apart from any mnemonic. */}
+      <KanjiOrigin origin={data.origin} />
 
       {!compact && (
         <section className="kanji-section" aria-labelledby={`words-${data.char}`}>
