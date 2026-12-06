@@ -16,7 +16,7 @@
   "routes": {"stories": "#/stories", "practice": "#/pratiquer", "me": "#/moi", "home": "#/"},
   "at_rest": {"me": "#/moi", "village": "#/village"},
   "render_ms": 100,
-  "worst_frame_ms": 400,
+  "worst_frame_ms": 300,
   "busy_ms": 500
  },
  "budgets": {

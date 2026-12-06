@@ -448,7 +448,9 @@ Ce qui coûtait, trouvé au profileur et à la trace de Chrome, et ce qui est fa
   qui visaient le `svg` de ces dessins visent aussi l'`img`.
 - **Le bas des écrans dans l'image du glissé.** `components/AfterMove.jsx` : ce qui est sous le pli (Moi : rétention,
   compagnons, recherches, les 14 jours ; Lire : les histoires après les 6 premières ; le village : ses listes) est
-  dessiné une fois le glissé fini, une partie par tâche, avec sa hauteur gardée.
+  dessiné une fois le glissé fini, une partie par tâche, avec sa hauteur gardée. Un écran rouvert plus bas (un onglet
+  défilé, le retour d'une histoire vers Lire) le dessine tout de suite : le défilement gardé doit pouvoir s'y poser
+  et l'œil y est (`opensAtTop` de `router.js`).
 - **Des mises en page forcées dans le rendu.** `focusScreen` (le focus du titre pour les lecteurs d'écran) forçait le
   style et la mise en page de tout le nouvel écran dans le rappel (65 à 87 ms) : il est fait au début du glissé.
   `FlatScene` lisait `clientWidth` et `innerWidth` (36 à 38 ms chacun, à chaque retour sur l'Accueil) : la largeur
@@ -458,8 +460,9 @@ Ce qui coûtait, trouvé au profileur et à la trace de Chrome, et ce qui est fa
   du rappel (4 `fetch` pour Moi, 37 à 55 ms) : quand une réponse gardée est déjà affichée, elles partent après le
   glissé.
 - **Le contexte audio.** Le premier appui d'une visite créait le contexte Web Audio (40 à 70 ms à CPU ×4) ; sur la
-  barre d'onglets, il est créé 700 ms plus tard (Chrome laisse démarrer un contexte après un geste antérieur ; iOS le
-  réveille au prochain appui).
+  barre d'onglets, il est créé 700 ms plus tard là où un contexte peut démarrer après un geste antérieur (Chrome,
+  Firefox). WebKit (Safari, tout navigateur d'iOS) ne le laisse démarrer que dans le geste même : il y est créé sur
+  l'appui comme avant (`startsOnlyInGesture` de `lib/sfx.js`), sinon les sons attendaient un second appui.
 
 ### Moi, la carte des quartiers
 
@@ -492,7 +495,7 @@ Moi ou au village attend son chunk (`warmRouteArt`), jamais par le préchargemen
 | Place du village : vivante après | 405 à 744 ms | 122 à 262 ms |
 | Moi et carte plein écran au repos, par 3 s | 6 à 20 ms | 2 à 45 ms (inchangé ; 380 à 990 ms avec la carte par quartiers avant le correctif de `liftLoops`) |
 | Octets : place / fond de carte (3x) | SVG 6 et 5 Ko gzip | WebP 66 et 89 Ko, une fois (le service worker les garde) |
-| Précache du service worker | 577,7 Ko | 568,6 Ko (les SVG aplatis n'y sont plus) |
+| Précache du service worker | 577,7 Ko | 568,6 Ko (les SVG aplatis n'y sont plus, sauf ceux de la place et de la carte, gardés pour le hors-ligne : 6 et 5 Ko) |
 
 Parité visuelle (captures à 390 px, ×3, mouvement réduit, avant/après) : place du village, 2,3 % des pixels à plus de
 40 sur 255 (bords anti-crénelés et lanternes), PSNR 26 dB ; carte, 3,4 %, PSNR 22 dB (les lanternes et la lueur,
@@ -511,11 +514,14 @@ profil identiques à l'œil. Rien n'est décalé.
 ### Budgets et tests ajoutés
 
 - `tools/qos/browser-budget.json`, `tabs` : rendu avant le glissé, médiane de 4 tours par onglet, **100 ms** (avant :
-  110 à 260 ms ; après : 5 à 97 ms) ; pire image de l'appui à 1,2 s après, médiane, **400 ms** (135 à 233 ms mesurés
-  sur la machine chargée) ; Moi et le village au repos, **500 ms** par 3 s, comme l'Accueil (le défaut de `liftLoops`
+  110 à 260 ms ; après : 5 à 97 ms) ; pire image de l'appui à 1,2 s après, médiane, **300 ms** (135 à 233 ms mesurés
+  sur la machine chargée, 64 à 193 ms au calme) ; Moi et le village au repos, **500 ms** par 3 s, comme l'Accueil (le défaut de `liftLoops`
   le dépasse). Le même test vérifie que la place est dessinée par son atlas et le fond de la carte par son WebP.
-- `frontend/budget.json`, `flatAtlases` : le plus gros atlas **140 Ko** (120 Ko mesurés), tous les atlas
+- `frontend/budget.json`, `flatAtlases` : le plus gros atlas **128 Ko** (120 Ko mesurés), tous les atlas
   **3 400 Ko** (3 172 Ko, 36 fichiers).
+- Chunk principal : 149,4 Ko avant la revue, 150,1 Ko après la fusion des épisodes (#54), **146,7 Ko** une fois les
+  textes de quatre écrans sortis du chunk principal comme ceux des épisodes (`i18n/labo.js`, `placement.js`,
+  `quartiers.js`, `story.js`, `addTexts`) ; budget inchangé (150 Ko).
 - Aucun budget existant relevé. Les budgets de l'Accueil ont été dépassés pendant cette passe, avant comme après le
   changement (la machine chargée : prêt à chaud 319 à 456 ms avant, 396 à 546 ms après, en alternance) ; la CI fait
   foi.
