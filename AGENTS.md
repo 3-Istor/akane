@@ -443,7 +443,7 @@ Le monde, les voisins (PR 4 of the same design): the other learners in the same 
 (`GET /api/monde/presence?zone=`, `app/services/presence.py`: one indexed query on world_players (zone, seen_at)
 joined to users and profiles, nothing written; `monde/presence.js` stops while the page is hidden and the screen is
 off, and a "je suis là" `PUT /api/monde/position` every 30 s at rest keeps one seen), each shown only if seen in the
-last 90 s and not travelling discreetly, never in a house (everyone's house is the zone `maison`), and only as `{id,
+last 90 s and not travelling discreetly, only to a learner whose saved position is in that zone, never in a house (everyone's house is the zone `maison`), and only as `{id,
 name, avatar, x, y, facing, emote, emote_at, house}` (the village's public name, never an `@`): never quests, bag,
 words or mistakes. The engine draws them as paper cut-outs with their profile's avatar and a name tag, hopping along
 the A* path between their two last tiles (faster to catch up, a fade over 28 tiles or under reduced motion), dropping
