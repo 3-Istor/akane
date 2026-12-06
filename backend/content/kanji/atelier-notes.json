@@ -38,8 +38,8 @@
       "en": "A piece of drawing shared by 魚, 色, 角 and 成, with no shared meaning."
     },
     "⺕": {
-      "fr": "Une forme de main, devenue un simple dessin dans 雪, 事 et 当.",
-      "en": "A hand shape, now a mere drawing in 雪, 事 and 当."
+      "fr": "Souvent une main à l'origine ; dans 雪, 事 et 当, un simple dessin.",
+      "en": "Often a hand at first; in 雪, 事 and 当, a mere drawing."
     },
     "𠦝": {
       "fr": "Un bloc rare, sans sens utile pour lire 朝, 幹 et 乾.",
@@ -98,8 +98,8 @@
         {
           "kind": "lookalike",
           "with": "曰",
-          "fr": "Dans 書 et 曲, ce n'est pas le soleil mais 曰, plus large et plus plat, qui veut dire « dire ».",
-          "en": "In 書 and 曲, it is not the sun but 曰, wider and flatter, which means \"to say\"."
+          "fr": "Dans 書 et 曲, la forme est 曰, plus large et plus plate : ni soleil ni parole, ici un simple dessin (dans 書, il remplace un ancien 者).",
+          "en": "In 書 and 曲 the shape is 曰, wider and flatter: neither sun nor speech here, just a drawing (in 書 it replaced an older 者)."
         },
         {
           "kind": "lookalike",
@@ -236,8 +236,8 @@
       "traps": [
         {
           "kind": "sound",
-          "fr": "Dans 字 (caractère), le 子 du dessous donne le son ジ ; le toit n'aide pas à deviner.",
-          "en": "In 字 (character), the 子 underneath gives the sound ジ; the roof does not help you guess."
+          "fr": "Dans 字 (caractère), le 子 du dessous donne le son (シ, devenu ジ) ; le toit n'aide pas à deviner.",
+          "en": "In 字 (character), the 子 underneath gives the sound (シ, turned ジ); the roof does not help you guess."
         }
       ],
       "clear": [
@@ -321,8 +321,8 @@
         },
         {
           "kind": "drift",
-          "fr": "Dans 赤, 走 et 去, ce n'est qu'une forme : ne cherche pas la terre.",
-          "en": "In 赤, 走 and 去 it is just a shape: do not look for earth."
+          "fr": "Dans 赤, 走 et 去, ce 土 était à l'origine une personne (大 ou 夭) : la terre n'y est qu'une image pour retenir la forme.",
+          "en": "In 赤, 走 and 去, this 土 was once a person (大 or 夭): earth there is only a picture to remember the shape."
         }
       ],
       "clear": [
@@ -513,8 +513,8 @@
       "traps": [
         {
           "kind": "drift",
-          "fr": "Dans 思 (penser), le 田 était à l'origine une tête, pas un champ ; dans 果 (fruit), c'est le fruit sur l'arbre.",
-          "en": "In 思 (to think), the 田 was once a head, not a field; in 果 (fruit), it is the fruit on the tree."
+          "fr": "Dans 思 (penser), le 田 vient sans doute d'un ancien dessin du haut du crâne, pas d'un champ ; dans 果 (fruit), c'est le fruit sur l'arbre.",
+          "en": "In 思 (to think), the 田 most likely comes from an old drawing of the top of the skull, not a field; in 果 (fruit), it is the fruit on the tree."
         }
       ],
       "clear": [
@@ -527,20 +527,22 @@
       ]
     },
     "厶": {
-      "trick_fr": "Un petit coude replié, comme quand on montre « moi ».",
-      "trick_en": "A small bent elbow, as when pointing at \"me\".",
+      "trick_fr": "Un petit nez pointu : au Japon, on montre son nez du doigt pour dire « moi ».",
+      "trick_en": "A small pointed nose: in Japan you point at your nose to say \"me\".",
       "traps": [
         {
           "kind": "drift",
-          "fr": "厶 porte rarement un sens : dans 台, 去 ou 公, ce n'est qu'une forme. Apprends à le repérer, pas à le traduire.",
-          "en": "厶 rarely carries a meaning: in 台, 去 or 公 it is just a shape. Learn to spot it, not to translate it."
+          "fr": "厶 porte rarement un sens : dans 台, 去 ou 弁, ce n'est qu'une forme. Dans 私 et 公, il voulait dire « à soi ».",
+          "en": "厶 rarely carries a meaning: in 台, 去 or 弁 it is just a shape. In 私 and 公 it meant \"one's own\"."
         }
       ],
-      "clear": [],
+      "clear": [
+        "私",
+        "公"
+      ],
       "opaque": [
         "台",
         "去",
-        "公",
         "弁"
       ]
     },
@@ -737,8 +739,8 @@
       ]
     },
     "八": {
-      "origin_fr": "Deux traits qui s'écartent : partager. Le nombre huit est venu ensuite.",
-      "origin_en": "Two strokes parting: to divide. The number eight came later.",
+      "origin_fr": "Deux traits qui s'écartent. On l'explique depuis longtemps par « séparer » (comme dans 分), mais les plus anciennes inscriptions l'emploient déjà pour huit.",
+      "origin_en": "Two strokes moving apart. It has long been explained as \"to divide\" (as in 分), but the oldest inscriptions already use it for eight.",
       "trick_fr": "Deux traits qui s'écartent, comme une part qu'on sépare en deux.",
       "trick_en": "Two strokes moving apart, like a share split in two.",
       "traps": [],
@@ -866,15 +868,15 @@
       "opaque": []
     },
     "寺": {
-      "origin_fr": "Le temple bouddhiste.",
-      "origin_en": "A Buddhist temple.",
+      "origin_fr": "Au départ, un bureau de l'administration ; le sens de temple bouddhiste est venu plus tard.",
+      "origin_en": "At first a government office; the meaning Buddhist temple came later.",
       "trick_fr": "De la terre 土 au-dessus d'un pouce 寸 : on bâtit le temple à la main.",
       "trick_en": "Earth 土 above a thumb 寸: the temple is built by hand.",
       "traps": [
         {
           "kind": "sound",
-          "fr": "Dans 時, 持, 待, 特 et 侍, 寺 n'apporte pas le temple : il donne un son, ジ ou proche (タイ, トク). Le sens vient de l'autre partie.",
-          "en": "In 時, 持, 待, 特 and 侍, 寺 brings no temple: it gives a sound, ジ or close (タイ, トク). The meaning comes from the other part."
+          "fr": "Dans 時, 持, 待, 特 et 侍, 寺 n'apporte pas le temple : il donne un son, ジ ou proche (タイ, トク). Le sens, quand il se devine, vient de l'autre partie.",
+          "en": "In 時, 持, 待, 特 and 侍, 寺 brings no temple: it gives a sound, ジ or close (タイ, トク). The meaning, when it can be guessed, comes from the other part."
         }
       ],
       "clear": [],
@@ -887,8 +889,8 @@
       ]
     },
     "工": {
-      "origin_fr": "Un outil d'artisan, une équerre.",
-      "origin_en": "A craftsman's tool, a square.",
+      "origin_fr": "Un outil d'artisan, peut-être une équerre.",
+      "origin_en": "A craftsman's tool, perhaps a square.",
       "trick_fr": "Une poutre en I, l'outil de base du charpentier.",
       "trick_en": "An I-beam, the carpenter's basic tool.",
       "traps": [
@@ -954,8 +956,8 @@
         },
         {
           "kind": "sound",
-          "fr": "Dans 迷 (s'égarer), 米 donne le son メイ.",
-          "en": "In 迷 (to get lost), 米 gives the sound メイ."
+          "fr": "Dans 迷 (s'égarer), 米 donne le son : ベイ ou マイ, devenu メイ.",
+          "en": "In 迷 (to get lost), 米 gives the sound: ベイ or マイ, turned メイ."
         }
       ],
       "clear": [
@@ -998,8 +1000,8 @@
       "traps": [
         {
           "kind": "sound",
-          "fr": "Dans 暑, 緒, 煮 et 箸, 者 donne un son (ショ, シャ ou proche) ; le sens vient de 日, 糸, 灬 ou 竹.",
-          "en": "In 暑, 緒, 煮 and 箸, 者 gives a sound (ショ, シャ or close); the meaning comes from 日, 糸, 灬 or 竹."
+          "fr": "Dans 暑, 緒, 煮 et 箸, 者 donne un son (ショ, シャ, チョ) ; le sens vient de 日, 糸, 灬 ou 竹.",
+          "en": "In 暑, 緒, 煮 and 箸, 者 gives a sound (ショ, シャ, チョ); the meaning comes from 日, 糸, 灬 or 竹."
         }
       ],
       "clear": [],
@@ -1172,8 +1174,8 @@
       "traps": [
         {
           "kind": "sound",
-          "fr": "Dans 彼, 疲 et 波, 皮 donne le son ヒ ou ハ ; le sens vient de l'autre partie.",
-          "en": "In 彼, 疲 and 波, 皮 gives the sound ヒ or ハ; the meaning comes from the other part."
+          "fr": "Dans 彼, 疲 et 波, 皮 donne le son ヒ ou ハ ; le sens, quand il se devine, vient de l'autre partie.",
+          "en": "In 彼, 疲 and 波, 皮 gives the sound ヒ or ハ; the meaning, when it can be guessed, comes from the other part."
         }
       ],
       "clear": [],
@@ -1195,8 +1197,8 @@
       "opaque": []
     },
     "力": {
-      "origin_fr": "Un bras qui force.",
-      "origin_en": "An arm straining.",
+      "origin_fr": "Un bras qui force, ou selon d'autres une charrue : la force.",
+      "origin_en": "An arm straining, or for some a plough: strength.",
       "trick_fr": "Un bras qui fait saillir son biceps.",
       "trick_en": "An arm flexing its biceps.",
       "traps": [],
@@ -1224,8 +1226,8 @@
       "traps": [
         {
           "kind": "sound",
-          "fr": "乍 sert surtout de son : サク dans 昨 et 作, サ dans 酢.",
-          "en": "乍 mostly serves as a sound: サク in 昨 and 作, サ in 酢."
+          "fr": "乍 sert surtout de son : サク dans 昨, 作 et 酢.",
+          "en": "乍 mostly serves as a sound: サク in 昨, 作 and 酢."
         }
       ],
       "clear": [],
@@ -1243,8 +1245,8 @@
       "traps": [
         {
           "kind": "drift",
-          "fr": "Dans 旅 (voyage) et 族 (tribu), ce 方 est la hampe d'un drapeau : le groupe qui suit la bannière.",
-          "en": "In 旅 (journey) and 族 (tribe), this 方 is a flagpole: the group following the banner."
+          "fr": "Dans 旅 (voyage) et 族 (tribu), ce n'est pas 方 : avec le trait du dessus, c'était un drapeau sur sa hampe, et le groupe qui suit la bannière.",
+          "en": "In 旅 (journey) and 族 (tribe) it is not 方: with the stroke on top it was a flag on its pole, and the group following the banner."
         }
       ],
       "clear": [],
