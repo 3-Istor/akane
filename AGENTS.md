@@ -477,6 +477,25 @@ season falling behind the diorama); an inhabitant who came for a quest (`during`
 reachable from the last saved position. `scripts/dev_server.py --second-user`: a browser with the cookie
 `akane_dev_user=aiko` is a second learner (`tools/monde/voisins_deux_navigateurs.py` plays two browsers).
 
+Le monde, le village entier (PR 5 of the same design, no migration: the new state lives in `world_players.progress`):
+the village zone (40 x 64) has the kissaten, the workshop, the little school, the dye house, the river and the bamboo
+hill under the mist (zone `areas`: rectangles opened at `opens_at` retained words, `retained.py`'s count: 50, 100,
+150, 200, 200, 250, and the onsen path at 350; nobody walks there, 422 on the server, blocked in `map.js`; the sign
+「もう すこし」 is a prop with `fog`), new inhabitants Yuki, Mike, Shika, Kero, Kuma, an inhabitant or a prop with
+`when` (clock and sky only: `hours` in Paris time, `weekday_in`, `weather_in`, `full_moon`, plus the old ones), Kon as
+the words made him (`GET /api/monde` `kon`: bell 10, gold ears 100, two-tailed shadow 200, tails at 250, 500, 1000,
+never lost: `progress.kon_best`), the requests of the day (quests `daily`, ten; `daily` in the state; picked by the
+server for the Paris day, words due or relearning first, those with 90 % of their words met else the three closest
+(a beginner gets one too), a second once the first is done, never a third, not again
+for six days, objects the first time only), garlands lit by `GET /api/map` (a prop's `district`), the 20 secrets of
+the bible (`content/monde/secrets.json`, `POST /api/monde/secrets/{id}` `{zone, x, y}` -> `{found: false}` or the
+secret, judged on Paris time, place, mist, an emote within 30 s; found ones in `progress.secrets`, shown as "Mes
+découvertes" in the bag; 30 a minute in `world_actions`; event `monde_secret`), the village's weather of the day
+(`weather`, seeded by the Paris day: rain, snow) and the full moon, the first winter arc (`hiver-1-suzu`,
+`hiver-2-yakan`, `hiver-3-gensan`, main quests, one a week), and the ambience (`monde/ambience.js`, its own chunk:
+wind, river, rain, birds, cicadas, crickets, fūrin, synthesized, silent under the Japanese audio or with sounds off,
+switch in "Aller à…", `akane.monde.ambience`). Art in `tools/art/monde/lieux.py`.
+
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
 themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story

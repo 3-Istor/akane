@@ -1,0 +1,18 @@
+{
+  "id": "d-gensan-chouchin",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "ちょうちん",
+  "title_fr": "Les lanternes de Gen-san",
+  "title_en": "Gen-san's lanterns",
+  "giver": "gensan",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": ["chouchin", "futatsu", "hana", "ii", "shigoto", "washi", "motsu"],
+  "new_words": [],
+  "steps": [
+    {"id": "prendre", "type": "pick", "npc": "gensan", "prompt": [{"who": "gensan", "seg": [{"t": "てつだって", "g": "aide-moi (de てつだう)", "ge": "help me (from てつだう)"}, {"t": "。"}, {"t": " "}, {"t": "ちょうちん", "g": "lanterne en papier", "ge": "paper lantern", "s": "chouchin"}, {"t": "を", "g": "particule de l'objet (lire « o »)", "ge": "object particle (read \"o\")"}, {"t": " "}, {"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": "。"}], "fr": "Aide-moi. Deux lanternes.", "en": "Help me. Two lanterns."}], "board": [{"obj": "chouchin", "n": 4}, {"obj": "hana", "n": 2}], "want": {"obj": "chouchin", "count": 2}, "wrong": {"obj": [{"who": "gensan", "seg": [{"t": "ふむ", "g": "hum", "ge": "hmm"}, {"t": "…"}, {"t": " "}, {"t": "それ", "g": "cela", "ge": "that"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "はな", "g": "fleur", "ge": "flower", "s": "hana"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Hum... ça, c'est une fleur.", "en": "Hmm... that's a flower."}], "count": [{"who": "gensan", "seg": [{"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Deux.", "en": "Two."}]}, "after": [{"who": "gensan", "seg": [{"t": "うむ", "g": "hm (approbation)", "ge": "hm (approval)"}, {"t": "。"}], "fr": "Hm.", "en": "Hm."}]},
+    {"id": "donner", "type": "give", "npc": "gensan", "obj": "chouchin", "count": 2, "prompt": [{"who": "gensan", "seg": [{"t": "よし", "g": "bien, bon", "ge": "right, good"}, {"t": "。"}, {"t": " "}, {"t": "ここ", "g": "ici", "ge": "here"}, {"t": "に", "g": "à, vers, dans", "ge": "to, at, in"}, {"t": "。"}], "fr": "Bien. Ici.", "en": "Right. Here."}], "wrong": {"obj": [{"who": "gensan", "seg": [{"t": "ちょうちん", "g": "lanterne en papier", "ge": "paper lantern", "s": "chouchin"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Les lanternes.", "en": "The lanterns."}], "count": [{"who": "gensan", "seg": [{"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}], "fr": "Deux.", "en": "Two."}]}, "after": [{"who": "gensan", "seg": [{"t": "いい", "g": "bon", "ge": "good", "s": "ii"}, {"t": " "}, {"t": "しごと", "g": "travail", "ge": "work", "s": "shigoto"}, {"t": "だ", "g": "c'est (familier)", "ge": "it is (casual)"}, {"t": "。"}, {"t": " "}, {"t": "この", "g": "ce ... -ci", "ge": "this ..."}, {"t": " "}, {"t": "わし", "g": "papier japonais traditionnel", "ge": "washi", "s": "washi"}, {"t": "、"}, {"t": "もって", "g": "prends (de もつ)", "ge": "take (from もつ)", "s": "motsu"}, {"t": " "}, {"t": "いって", "g": "va (de いく ; もって いく : emporter)", "ge": "go (from いく; もって いく: take along)"}, {"t": "。"}], "fr": "Du bon travail. Ce papier washi, emporte-le.", "en": "Good work. This washi paper, take it."}]}
+  ],
+  "rewards": [{"item": "washi"}]
+}

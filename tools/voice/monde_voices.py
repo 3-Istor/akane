@@ -129,6 +129,10 @@ def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None =
     if quest is None:
         for nid, data in npcs.items():
             found += [(f"pnj/{nid}", i["line"]) for i in data.get("idle", [])]
+        # PR 5: what the secrets say (secrets.json), voiced like any line.
+        if (content / "secrets.json").exists():
+            for sec in _read(content / "secrets.json"):
+                found += [(f"secret/{sec['id']}", s["line"]) for s in sec.get("say", [])]
     for path in sorted((content / "quetes").glob("*.json")):
         if path.name.startswith("_"):
             continue

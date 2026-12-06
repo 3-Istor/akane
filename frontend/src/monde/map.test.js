@@ -102,3 +102,14 @@ describe('helpers', () => {
     expect(keyStep('Enter')).toBeNull()
   })
 })
+
+describe('the mist (PR 5)', () => {
+  it('blocks every tile of an area still under the mist', () => {
+    const zone = { ground: ['.....', '.....', '.....'], legend: { '.': 'herbe' }, walkable: ['herbe'], fog: [{ x: 1, y: 0, w: 2, h: 2 }] }
+    const grid = buildGrid(zone)
+    expect(isWalkable(grid, 1, 0)).toBe(false)
+    expect(isWalkable(grid, 2, 1)).toBe(false)
+    expect(isWalkable(grid, 3, 1)).toBe(true)
+    expect(isWalkable(grid, 1, 2)).toBe(true)
+  })
+})

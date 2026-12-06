@@ -1,0 +1,18 @@
+{
+  "id": "d-kon-michi",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "えきは どこ？",
+  "title_fr": "Kon cherche la gare",
+  "title_en": "Kon looks for the station",
+  "giver": "kon",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": ["michi", "eki", "doko", "ema", "jinja", "ichiba"],
+  "new_words": [],
+  "steps": [
+    {"id": "place", "type": "go", "zone": "village", "place": "carrefour", "prompt": [{"who": "kon", "seg": [{"t": "みち", "g": "chemin", "ge": "road", "s": "michi"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "ひょうしき", "g": "panneau (indicateur)", "ge": "signpost"}, {"t": " "}, {"t": "まで", "g": "jusqu'à", "ge": "until, as far as"}, {"t": " "}, {"t": "いこう", "g": "allons (de いく)", "ge": "let's go (from いく)"}, {"t": "！"}], "fr": "Allons jusqu'au panneau du chemin !", "en": "Let's go to the signpost!"}]},
+    {"id": "lire", "type": "read", "npc": "kon", "prop": "fleches", "sign": "carrefour", "prompt": [{"who": "kon", "seg": [{"t": "えき", "g": "gare", "ge": "station", "s": "eki"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "どこ", "g": "où", "ge": "where", "s": "doko"}, {"t": "？"}], "fr": "La gare, c'est où ?", "en": "Where's the station?"}], "answers": [{"id": "eki", "ok": true, "reply": [{"who": "kon", "seg": [{"t": "そう", "g": "oui, c'est ça", "ge": "that's right"}, {"t": "！"}, {"t": " "}, {"t": "えき", "g": "gare", "ge": "station", "s": "eki"}, {"t": "！"}, {"t": " "}, {"t": "すごい", "g": "génial, incroyable", "ge": "amazing"}, {"t": " "}, {"t": "すごい", "g": "génial, incroyable", "ge": "amazing"}, {"t": "！"}], "fr": "Oui ! La gare ! Génial, génial !", "en": "Yes! The station! Amazing!", "pose": "joie"}, {"who": "kon", "seg": [{"t": "えま", "g": "plaquette votive en bois", "ge": "votive plaque", "s": "ema"}, {"t": "、"}, {"t": "あげる", "g": "je te donne (de あげる)", "ge": "I give you (from あげる)"}, {"t": "！"}], "fr": "Je te donne un ema !", "en": "Here's an ema for you!"}]}, {"id": "jinja", "reply": [{"who": "kon", "seg": [{"t": "それ", "g": "cela", "ge": "that"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "じんじゃ", "g": "sanctuaire shinto", "ge": "Shinto shrine", "s": "jinja"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier, j'insiste)", "ge": "it is (casual, emphasis)"}, {"t": "。"}], "fr": "Ça, c'est le sanctuaire.", "en": "That's the shrine."}]}, {"id": "ichiba", "reply": [{"who": "kon", "seg": [{"t": "それ", "g": "cela", "ge": "that"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "いちば", "g": "marché", "ge": "market", "s": "ichiba"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier, j'insiste)", "ge": "it is (casual, emphasis)"}, {"t": "。"}], "fr": "Ça, c'est le marché.", "en": "That's the market."}]}]}
+  ],
+  "rewards": [{"item": "ema"}]
+}

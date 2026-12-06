@@ -22,9 +22,17 @@ CAST = {
     "gensan": (lambda p: kit.gen(p, False, lantern=True), "#6b4a2e", "#4a321d", [[36.6, 27, 26]]),
     "tsuru": (lambda p: cast2.tsuru(p, False), "#2a3a63", "#1d2a4a", []),
     "rai": (lambda p: cast2.rai(p, False), "#4f7d43", "#3a5e31", []),
+    # PR 5: the inhabitants of the places the retained words open.
+    "yuki": (lambda p: kit.yuki(p, False, bowl=True), "#2a3a63", "#1d2a4a", []),
+    "mike": (lambda p: cast2.mike(p, False), "#8a5f3c", "#6b4a2e", []),
+    "shika": (lambda p: cast2.shika(p, False), "#b8452e", "#8f3220", []),
+    "kero": (lambda p: cast2.kero(p, False), "#3f6f84", "#2c5466", []),
+    "kuma": (lambda p: cast2.kuma(p, False), "#5a4a3a", "#3f3428", []),
 }
 LABELS = {"obaachan": "Obaachan, la grand-mère tanuki, sa louche à la main", "gensan": "Gen-san, le hibou lanternier",
-          "tsuru": "Tsuru, la grue postière", "rai": "Rai, le panda roux livreur de bentō"}
+          "tsuru": "Tsuru, la grue postière", "rai": "Rai, le panda roux livreur de bentō",
+          "yuki": "Yuki, la lapine du kissaten, son bol de matcha", "mike": "Mike, la chatte bibliothécaire",
+          "shika": "Shika, le cerf teinturier", "kero": "Kero, la grenouille passeur", "kuma": "Kuma, l'ours pêcheur"}
 BLINK = '<style>.bl{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.1)}</style>'
 
 

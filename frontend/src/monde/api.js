@@ -22,6 +22,9 @@ export const postEmote = (emote) => request('POST', '/monde/emote', { emote })
 export const getWorldSettings = () => request('GET', '/monde/settings')
 export const patchWorldSettings = (body) => request('PATCH', '/monde/settings', body)
 export const getHouseVisit = (id) => request('GET', `/monde/houses/${encodeURIComponent(id)}`)
+// PR 5: a secret touched, asked where one stands -> {found: false} or {found: true, first, secret: {id, title_jp,
+// title_fr, line, word, fact, said?}} (the server checks the hour of Paris, the place, the mist, an emote).
+export const postSecret = (id, where) => request('POST', `/monde/secrets/${encodeURIComponent(id)}`, where ?? {})
 // The dev server's --monde-debug only: an object in the bag (#/monde?give=<id>).
 export const debugItem = (item) => request('POST', '/monde/debug/items', { item })
 

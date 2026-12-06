@@ -61,6 +61,48 @@
       "freq_rank": 20004,
       "tags": [],
       "group": "village"
+    },
+    {
+      "slug": "monde-kaeru",
+      "jp": "かえる",
+      "reading": "かえる",
+      "meaning_fr": "grenouille",
+      "meaning_en": "frog",
+      "pos": "nom",
+      "example_jp": "かわに かえるが います。",
+      "example_fr": "Il y a une grenouille dans la rivière.",
+      "example_en": "There is a frog in the river.",
+      "freq_rank": 20005,
+      "tags": [],
+      "group": "village"
+    },
+    {
+      "slug": "monde-yakan",
+      "jp": "やかん",
+      "reading": "やかん",
+      "meaning_fr": "bouilloire",
+      "meaning_en": "kettle",
+      "pos": "nom",
+      "example_jp": "やかんで おゆを わかします。",
+      "example_fr": "On fait bouillir l'eau dans la bouilloire.",
+      "example_en": "We boil water in the kettle.",
+      "freq_rank": 20006,
+      "tags": [],
+      "group": "village"
+    },
+    {
+      "slug": "monde-donguri",
+      "jp": "どんぐり",
+      "reading": "どんぐり",
+      "meaning_fr": "gland (du chêne)",
+      "meaning_en": "acorn",
+      "pos": "nom",
+      "example_jp": "りすが どんぐりを かくしました。",
+      "example_fr": "L'écureuil a caché des glands.",
+      "example_en": "The squirrel hid some acorns.",
+      "freq_rank": 20007,
+      "tags": [],
+      "group": "village"
     }
   ]
 }

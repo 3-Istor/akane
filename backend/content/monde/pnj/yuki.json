@@ -1,0 +1,20 @@
+{
+  "id": "yuki",
+  "name_jp": "ユキ",
+  "name_fr": "Yuki",
+  "name_en": "Yuki",
+  "art": "yuki",
+  "register": "poli",
+  "voice": {"speaker": "tsumugi", "style": "ノーマル", "speed": 0.95, "pitch": 0.0},
+  "tics": ["いらっしゃいませ", "どうぞ", "ごゆっくり どうぞ", "ふふ", "おいしいですよ", "また きて くださいね"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "yuki", "seg": [{"t": "おはようございます", "g": "bonjour", "ge": "good morning", "s": "ohayougozaimasu"}, {"t": "。"}], "fr": "Bonjour.", "en": "Good morning."}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "yuki", "seg": [{"t": "こんにちは", "g": "bonjour", "ge": "hello", "s": "konnichiwa"}, {"t": "。"}], "fr": "Bonjour.", "en": "Hello."}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "yuki", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "。"}], "fr": "Bonsoir.", "en": "Good evening."}},
+    {"when": {}, "line": {"who": "yuki", "seg": [{"t": "いらっしゃいませ", "g": "bienvenue", "ge": "welcome", "s": "irasshaimase"}, {"t": "。"}], "fr": "Bienvenue.", "en": "Welcome."}},
+    {"when": {}, "line": {"who": "yuki", "seg": [{"t": "ごゆっくり", "g": "prenez votre temps (formule de service)", "ge": "take your time (a set phrase)"}, {"t": " "}, {"t": "どうぞ", "g": "je vous en prie", "ge": "please", "s": "douzo"}, {"t": "。"}], "fr": "Prenez votre temps, je vous en prie.", "en": "Please, take your time."}},
+    {"when": {}, "line": {"who": "yuki", "seg": [{"t": "ふふ", "g": "hi hi (petit rire)", "ge": "hehe (soft laugh)"}, {"t": "。"}, {"t": " "}, {"t": "おちゃ", "g": "thé", "ge": "tea", "s": "ocha"}, {"t": "、"}, {"t": "おいしい", "g": "délicieux", "ge": "delicious", "s": "oishii"}, {"t": "ですよ", "g": "c'est (poli, j'insiste)", "ge": "it is (polite, emphasis)"}, {"t": "。"}], "fr": "Hi hi. Le thé est délicieux, vous savez.", "en": "Hehe. The tea is delicious, you know."}},
+    {"when": {}, "line": {"who": "yuki", "seg": [{"t": "いつか", "g": "un jour", "ge": "someday", "s": "itsu"}, {"t": " "}, {"t": "きょうと", "g": "Kyoto (la ville)", "ge": "Kyoto (the city)"}, {"t": "へ", "g": "vers (lire « e »)", "ge": "toward (read \"e\")"}, {"t": " "}, {"t": "いきたい", "g": "je voudrais aller (de いく)", "ge": "I'd like to go (from いく)"}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "Un jour, je voudrais aller à Kyoto.", "en": "Someday I'd like to go to Kyoto."}},
+    {"when": {}, "line": {"who": "yuki", "seg": [{"t": "また", "g": "encore", "ge": "again", "s": "mata"}, {"t": " "}, {"t": "きて", "g": "venez (de くる)", "ge": "come (from くる)"}, {"t": " "}, {"t": "くださいね", "g": "s'il vous plaît, hein (poli)", "ge": "please (polite)"}, {"t": "。"}], "fr": "Revenez, n'est-ce pas.", "en": "Do come again."}}
+  ]
+}

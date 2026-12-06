@@ -80,7 +80,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 | Écran | Aujourd'hui | Budget | | Écran | Aujourd'hui | Budget |
 |---|---|---|---|---|---|---|
-| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 25,0 Ko | 27 Ko |
+| Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 29,2 Ko | 31 Ko |
 | Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
 | Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
 | Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
@@ -93,7 +93,10 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 
 Monde : 22,5 Ko avant la PR 4 (les voisins), 25,0 Ko après (l'interrogation de la présence, la visite d'une maison,
 leurs mots) ; les feuilles des voisins et leurs styles vont dans leur propre morceau, chargé au premier usage. Budget
-relevé de 25 à 27 Ko pour cela.
+relevé de 25 à 27 Ko pour cela. Le village entier (PR 5) : 29,2 Ko (la brume et ses panneaux, les heures des
+habitants, les secrets, la demande du jour, « Mes découvertes », leurs chaînes fr et en dans `monde/strings.js`, et
+`monde/village.js`, 1,3 Ko) ; l'ambiance sonore (`monde/ambience.js`) est un morceau à part, chargé une fois le monde
+dessiné. Budget relevé de 27 à 31 Ko pour cela, et celui du groupe `monde` de 220 à 232 Ko (220,6 Ko mesurés).
 
 Autres chunks paresseux : 40 Ko chacun au plus, sauf `patterns` (le reconnaisseur d'écriture, 708 Ko, budget
 760 Ko), `en` (le dictionnaire anglais, 30,4 Ko, budget 36 Ko) et `engine` (le moteur du monde, budget 120 Ko).

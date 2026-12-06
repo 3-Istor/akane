@@ -80,7 +80,7 @@ def test_readings_fix_the_said_text_never_the_line_nor_its_key():
     assert lecon["said"] == "むかしわね、みどりも「あお」だったのよ。"
     assert lecon["overrides"] == ["むかしはね"]
     changed = {k for k, j in jobs.items() if j["said"] != j["text"]}
-    assert {jobs[k]["npc"] for k in changed} == {"obaachan"} and len(changed) == 2
+    assert {jobs[k]["npc"] for k in changed} == {"obaachan"} and len(changed) == 3  # her lesson, idle, kettle
     # The lessons' audio never sees a correction scoped to the world.
     assert "むかしはね" not in {o["text"] for o in mv.av.load_readings(mv.av.DEFAULT_READINGS)}
 
@@ -91,10 +91,10 @@ def test_a_rerun_regenerates_only_the_lines_whose_said_text_changed(tmp_path):
         (tmp_path / j["npc"]).mkdir(exist_ok=True)
         (tmp_path / j["npc"] / f"{j['key']}.m4a").write_bytes(b"x")
     todo = mv.to_make(tmp_path, jobs, {})
-    assert sorted(j["said"] for j in todo) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…"])
+    assert sorted(j["said"] for j in todo) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…", "むかしわね…このやかんにははなしがあるのよ。"])
     manifest = {f"{j['npc']}/{j['key']}": j["said"] for j in todo}
     assert mv.to_make(tmp_path, jobs, manifest) == []
-    # The correction taken away: the same two are said as shown again.
+    # The correction taken away: the same three are said as shown again.
     assert {j["key"] for j in mv.to_make(tmp_path, mv.collect(), manifest)} == {j["key"] for j in todo}
     # A missing file is always made.
     (tmp_path / jobs[0]["npc"] / f"{jobs[0]['key']}.m4a").unlink()
@@ -120,12 +120,12 @@ def test_build_says_the_corrected_text_and_keeps_it_in_the_manifest(tmp_path, mo
     assert mv.main(["build", "--npc", "obaachan", "--readings", str(readings)]) == 0
     assert "むかしわね…" in said and "むかしはね…" not in said
     manifest = mv.read_manifest(tmp_path)
-    assert sorted(manifest.values()) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…"])
+    assert sorted(manifest.values()) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…", "むかしわね…このやかんにははなしがあるのよ。"])
     said.clear()
     assert mv.main(["build", "--npc", "obaachan", "--readings", str(readings)]) == 0
     assert said == []  # nothing new
     assert mv.main(["build", "--npc", "obaachan", "--readings", ""]) == 0
-    assert sorted(said) == sorted(["むかしはね、みどりも「あお」だったのよ。", "むかしはね…"])
+    assert sorted(said) == sorted(["むかしはね、みどりも「あお」だったのよ。", "むかしはね…", "むかしはね…このやかんにははなしがあるのよ。"])
     assert mv.read_manifest(tmp_path) == {}
     assert not (tmp_path / mv.MANIFEST).exists()
     # An entry of a line the content no longer has is dropped at the next build.

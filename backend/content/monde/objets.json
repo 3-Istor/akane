@@ -495,5 +495,181 @@
   "art": "denki",
   "place": "floor",
   "seal": "oiseau-de-nuit"
+ },
+ {
+  "id": "origami",
+  "word": "origami",
+  "seg": [
+   {
+    "t": "おりがみ",
+    "g": "papier plié",
+    "ge": "folded paper",
+    "s": "origami"
+   }
+  ],
+  "fr": "une grue en papier",
+  "en": "a paper crane",
+  "art": "origami",
+  "place": "table"
+ },
+ {
+  "id": "onigiri",
+  "word": "onigiri",
+  "seg": [
+   {
+    "t": "おにぎり",
+    "g": "boule de riz",
+    "ge": "rice ball",
+    "s": "onigiri"
+   }
+  ],
+  "fr": "une boule de riz",
+  "en": "a rice ball",
+  "art": "onigiri",
+  "place": "table"
+ },
+ {
+  "id": "bentou",
+  "word": "bentou",
+  "seg": [
+   {
+    "t": "べんとう",
+    "g": "bentō, repas en boîte",
+    "ge": "boxed lunch",
+    "s": "bentou"
+   }
+  ],
+  "fr": "une boîte à bentō",
+  "en": "a bento box",
+  "art": "bentou",
+  "place": "table"
+ },
+ {
+  "id": "washi",
+  "word": "washi",
+  "seg": [
+   {
+    "t": "わし",
+    "g": "papier japonais",
+    "ge": "Japanese paper",
+    "s": "washi"
+   }
+  ],
+  "fr": "du papier washi",
+  "en": "some washi paper",
+  "art": "washi",
+  "place": "table"
+ },
+ {
+  "id": "ema",
+  "word": "ema",
+  "seg": [
+   {
+    "t": "えま",
+    "g": "plaque de vœux",
+    "ge": "votive plaque",
+    "s": "ema"
+   }
+  ],
+  "fr": "une plaque ema",
+  "en": "an ema plaque",
+  "art": "ema",
+  "place": "wall"
+ },
+ {
+  "id": "chawan",
+  "word": "chawan",
+  "seg": [
+   {
+    "t": "ちゃわん",
+    "g": "bol",
+    "ge": "bowl",
+    "s": "chawan"
+   }
+  ],
+  "fr": "un bol de matcha",
+  "en": "a bowl of matcha",
+  "art": "chawan",
+  "place": "table"
+ },
+ {
+  "id": "enpitsu",
+  "word": "enpitsu",
+  "seg": [
+   {
+    "t": "えんぴつ",
+    "g": "crayon",
+    "ge": "pencil",
+    "s": "enpitsu"
+   }
+  ],
+  "fr": "un crayon",
+  "en": "a pencil",
+  "art": "enpitsu",
+  "place": "table"
+ },
+ {
+  "id": "obi",
+  "word": "obi",
+  "seg": [
+   {
+    "t": "おび",
+    "g": "ceinture de kimono",
+    "ge": "kimono sash",
+    "s": "obi"
+   }
+  ],
+  "fr": "une ceinture obi teinte",
+  "en": "a dyed obi sash",
+  "art": "obi",
+  "place": "wall"
+ },
+ {
+  "id": "ishi",
+  "word": "ishi",
+  "seg": [
+   {
+    "t": "いし",
+    "g": "pierre",
+    "ge": "stone",
+    "s": "ishi"
+   }
+  ],
+  "fr": "une jolie pierre de rivière",
+  "en": "a pretty river stone",
+  "art": "ishi",
+  "place": "table"
+ },
+ {
+  "id": "kitte",
+  "word": "kitte",
+  "seg": [
+   {
+    "t": "きって",
+    "g": "timbre",
+    "ge": "stamp",
+    "s": "kitte"
+   }
+  ],
+  "fr": "un timbre",
+  "en": "a stamp",
+  "art": "kitte",
+  "place": "table"
+ },
+ {
+  "id": "yakan",
+  "word": "monde-yakan",
+  "seg": [
+   {
+    "t": "やかん",
+    "g": "bouilloire (mot nouveau)",
+    "ge": "kettle (new word)",
+    "s": "monde-yakan"
+   }
+  ],
+  "fr": "la vieille bouilloire de cuivre",
+  "en": "the old copper kettle",
+  "art": "yakan",
+  "place": "table"
  }
 ]

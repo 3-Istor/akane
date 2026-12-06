@@ -20,6 +20,8 @@ export function buildGrid(zone) {
   }
   for (const prop of zone.props ?? []) for (const [x, y] of prop.solid ?? []) block(x, y)
   for (const npc of zone.npcs ?? []) block(npc.x, npc.y)
+  // The mist (PR 5): nobody walks in an area the retained words have not opened yet.
+  for (const a of zone.fog ?? []) for (let y = a.y; y < a.y + a.h; y += 1) for (let x = a.x; x < a.x + a.w; x += 1) block(x, y)
   return { w, h, walk }
 }
 

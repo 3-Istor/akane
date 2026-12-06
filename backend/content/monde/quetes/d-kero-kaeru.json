@@ -1,0 +1,18 @@
+{
+  "id": "d-kero-kaeru",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "ぼくは なに？",
+  "title_fr": "Kero et le mot かえる",
+  "title_en": "Kero and the word かえる",
+  "giver": "kero",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"], "retained_at_least": 150},
+  "words": ["boku", "nani", "sakana", "tori", "demo", "kaeru-rentrer", "ishi"],
+  "new_words": ["monde-kaeru"],
+  "steps": [
+    {"id": "devinette", "type": "choose", "npc": "kero", "prompt": [{"who": "kero", "seg": [{"t": "ケロケロ", "g": "cro cro (le chant de Kero)", "ge": "ribbit (Kero's song)"}, {"t": "！"}, {"t": " "}, {"t": "ぼく", "g": "je", "ge": "I", "s": "boku"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "なに", "g": "quoi", "ge": "what", "s": "nani"}, {"t": "？"}], "fr": "Cro cro ! Je suis quoi ?", "en": "Ribbit! What am I?"}], "options": [{"id": "kaeru", "seg": [{"t": "かえる", "g": "grenouille (mot nouveau)", "ge": "frog (new word)", "s": "monde-kaeru"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "Une grenouille.", "en": "A frog.", "ok": true, "reply": [{"who": "kero", "seg": [{"t": "そう", "g": "oui, c'est ça", "ge": "that's right"}, {"t": "！"}, {"t": " "}, {"t": "かえる", "g": "grenouille", "ge": "frog", "s": "monde-kaeru"}, {"t": "！"}], "fr": "Oui ! Une grenouille !", "en": "Yes! A frog!", "pose": "joie"}]}, {"id": "sakana", "seg": [{"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "Un poisson.", "en": "A fish.", "reply": [{"who": "kero", "seg": [{"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "！"}, {"t": " "}, {"t": "ケロケロ", "g": "cro cro (le chant de Kero)", "ge": "ribbit (Kero's song)"}, {"t": "！"}], "fr": "Mais non ! Cro cro !", "en": "Nope! Ribbit!"}]}, {"id": "tori", "seg": [{"t": "とり", "g": "oiseau", "ge": "bird", "s": "tori"}, {"t": " "}, {"t": "です", "g": "c'est (poli)", "ge": "it is (polite)"}, {"t": "。"}], "fr": "Un oiseau.", "en": "A bird.", "reply": [{"who": "kero", "seg": [{"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "！"}, {"t": " "}, {"t": "ケロケロ", "g": "cro cro (le chant de Kero)", "ge": "ribbit (Kero's song)"}, {"t": "！"}], "fr": "Mais non ! Cro cro !", "en": "Nope! Ribbit!"}]}]},
+    {"id": "jeu", "type": "talk", "npc": "kero", "lines": [{"who": "kero", "seg": [{"t": "でも", "g": "mais", "ge": "but", "s": "demo"}, {"t": "、"}, {"t": "「"}, {"t": "かえる", "g": "rentrer (chez soi)", "ge": "to go home", "s": "kaeru-rentrer"}, {"t": "」"}, {"t": "も", "g": "aussi", "ge": "too, also"}, {"t": " "}, {"t": "かえる", "g": "rentrer", "ge": "go home", "s": "kaeru-rentrer"}, {"t": " "}, {"t": "だよ", "g": "c'est (familier, j'insiste)", "ge": "it is (casual, emphasis)"}, {"t": "。"}], "fr": "Mais « かえる », c'est aussi rentrer chez soi.", "en": "But かえる also means to go home."}, {"who": "kero", "seg": [{"t": "ぶじ", "g": "sain et sauf", "ge": "safely"}, {"t": "に", "g": "à, vers, dans", "ge": "to, at, in"}, {"t": " "}, {"t": "かえる", "g": "rentrer", "ge": "go home", "s": "kaeru-rentrer"}, {"t": "！"}, {"t": " "}, {"t": "この", "g": "ce ... -ci", "ge": "this ..."}, {"t": " "}, {"t": "いし", "g": "pierre", "ge": "stone", "s": "ishi"}, {"t": "、"}, {"t": "あげる", "g": "je te donne (de あげる)", "ge": "I give you (from あげる)"}, {"t": "！"}], "fr": "Rentrer sain et sauf ! Cette pierre, je te la donne !", "en": "Home safe and sound! Here, this stone's for you!", "pose": "joie"}]}
+  ],
+  "rewards": [{"item": "ishi"}]
+}
