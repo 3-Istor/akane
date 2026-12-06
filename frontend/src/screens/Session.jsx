@@ -457,8 +457,9 @@ export default function Session() {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
     // Letters, digits and Enter typed in the reading field belong to the field.
     if (isTextEntry(event.target)) return
-    // Enter or Space on a speaker button plays it instead of rating the card.
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.speaker')) return
+    // Enter or Space on a speaker button plays it, on the voice's speed or "Écoute automatique" chooses it,
+    // instead of rating the card.
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('.speaker, .speed, .session__auto')) return
     const onCardOrScreen = event.target === event.currentTarget || event.target === cardRef.current
     if (stamped) {
       if (event.key === ' ' || event.key === 'Enter' || /^[1-4]$/.test(event.key)) {
