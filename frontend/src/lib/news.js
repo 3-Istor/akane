@@ -22,16 +22,16 @@ export function formatNewsDay(day, lang = 'fr') {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)
 }
 
-// The offers an entry may carry (`action`, checked by app/content/news.py against the same ids). Each one is drawn only
-// when the account allows it, and only when its own screen is in this build: `routeName(href)` (the router's
-// parsePath(href).name) must be exactly `route`, so a catch-all or a redirect never draws it. level_offer comes with
-// the beginners' path (branch `debutants`): GET /api/me says `level_offer: true` when the offer stands; until that
-// field is exactly true and a route named `bienvenue` exists, the action is never drawn.
+// The offers an entry may carry (`action`, checked by app/content/news.py against the same ids). Each one is a button
+// drawn only when the account allows it and its screen is in this build: `routeName(href)` (the router's
+// parsePath(href).name) must be exactly `route`, so a catch-all or a redirect never draws it.
+// level_offer: the beginners' gentle offer (GET /api/me `level_offer: true`), answered as Home's card answers it
+// (settleLevelOffer of lib/kanaApi.js: POST /api/me/level-offer {action: accept}, then "Où en es-tu ?" on #/placement).
 export const ACTIONS = {
   level_offer: {
     label: 'news.action.level_offer',
-    href: '#/bienvenue',
-    route: 'bienvenue',
+    href: '#/placement',
+    route: 'placement',
     available: (me) => me?.level_offer === true,
   },
 }
@@ -43,10 +43,18 @@ export function actionFor(entry, me, routeName = () => null) {
   return action
 }
 
-// After POST /api/news/seen: Home's kept answer forgets its count, so going back to Home does not show the line again
-// until the fresh answer says so.
+// Home's kept answer (lib/home.js) with its `me` patched, so going back to Home does not draw what is gone (the news
+// line once the screen is opened, the offer once answered) until the fresh answer says so.
+export function patchKeptHomeMe(patch, storage) {
+  const kept = readHomeCache(undefined, storage)
+  const me = kept?.data?.me
+  if (!me || Object.entries(patch).every(([k, v]) => me[k] === v)) return
+  saveHomeCache({ ...kept.data, me: { ...me, ...patch } }, storage)
+}
+
+// After POST /api/news/seen.
 export function forgetHomeCount(storage) {
   const kept = readHomeCache(undefined, storage)
   if (!kept?.data?.me?.news_unseen) return
-  saveHomeCache({ ...kept.data, me: { ...kept.data.me, news_unseen: 0 } }, storage)
+  patchKeptHomeMe({ news_unseen: 0 }, storage)
 }

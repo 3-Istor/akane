@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { parsePath } from '../router.js'
-import { ACTIONS, actionFor, byVersion, formatNewsDay, KINDS } from './news.js'
+import { ACTIONS, actionFor, byVersion, formatNewsDay, KINDS, patchKeptHomeMe } from './news.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const NEWS = JSON.parse(readFileSync(join(here, '../../../backend/content/news.json'), 'utf8'))
@@ -48,24 +48,34 @@ describe('formatNewsDay', () => {
 describe('actionFor', () => {
   const entry = { action: 'level_offer' }
   const named = (name) => () => name
-  it('draws level_offer only when GET /api/me offers it and its own screen exists', () => {
-    expect(actionFor(entry, { level_offer: true }, named('bienvenue'))?.href).toBe('#/bienvenue')
-    expect(actionFor(entry, { level_offer: false }, named('bienvenue'))).toBeNull()
-    expect(actionFor(entry, { level_offer: 'accepted' }, named('bienvenue'))).toBeNull()
-    expect(actionFor(entry, {}, named('bienvenue'))).toBeNull()
-    expect(actionFor(entry, null, named('bienvenue'))).toBeNull()
+  it('draws level_offer only when GET /api/me says level_offer: true and the placement screen exists', () => {
+    expect(actionFor(entry, { level_offer: true }, named('placement'))?.label).toBe('news.action.level_offer')
+    expect(actionFor(entry, { level_offer: false }, named('placement'))).toBeNull()
+    expect(actionFor(entry, { level_offer: 'accepted' }, named('placement'))).toBeNull()
+    expect(actionFor(entry, {}, named('placement'))).toBeNull()
+    expect(actionFor(entry, null, named('placement'))).toBeNull()
     expect(actionFor(entry, { level_offer: true }, named('notFound'))).toBeNull()
     expect(actionFor(entry, { level_offer: true }, named('home'))).toBeNull()
     expect(actionFor(entry, { level_offer: true })).toBeNull()
   })
-  it("stays hidden with this build's router until a route named bienvenue lands", () => {
-    const name = (href) => parsePath(href).name
-    if (name('#/bienvenue') !== 'bienvenue') expect(actionFor(entry, { level_offer: true }, name)).toBeNull()
-    else expect(actionFor(entry, { level_offer: true }, name)).not.toBeNull()
+  it("is drawn with this build's router", () => {
+    expect(actionFor(entry, { level_offer: true }, (href) => parsePath(href).name)).not.toBeNull()
   })
   it('ignores an unknown action or none', () => {
-    expect(actionFor({ action: 'nope' }, { level_offer: true }, named('bienvenue'))).toBeNull()
-    expect(actionFor({ action: 'toString' }, { level_offer: true }, named('bienvenue'))).toBeNull()
-    expect(actionFor({}, { level_offer: true }, named('bienvenue'))).toBeNull()
+    expect(actionFor({ action: 'nope' }, { level_offer: true }, named('placement'))).toBeNull()
+    expect(actionFor({ action: 'toString' }, { level_offer: true }, named('placement'))).toBeNull()
+    expect(actionFor({}, { level_offer: true }, named('placement'))).toBeNull()
+  })
+})
+
+describe('patchKeptHomeMe', () => {
+  const store = () => {
+    const m = new Map()
+    return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }
+  }
+  it('patches the kept me and leaves a missing answer alone', () => {
+    const s = store()
+    patchKeptHomeMe({ level_offer: false }, s)
+    expect(s.m.size).toBe(0)
   })
 })

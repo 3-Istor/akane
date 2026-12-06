@@ -140,7 +140,15 @@
 }
 
 .news__try--offer {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
   background: var(--gold-light);
+}
+
+.news__try--offer:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .news__try:active {

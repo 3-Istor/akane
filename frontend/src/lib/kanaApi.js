@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getMe, peekKept, request } from '../api.js'
 import { play } from './audio.js'
+import { go } from '../router.js'
 
 export const getKanaToday = () => request('GET', '/kana')
 export const getKanaTable = () => request('GET', '/kana/table')
@@ -10,6 +11,19 @@ export const getKanaCheck = () => request('GET', '/kana/check')
 export const postKanaCheck = (read) => request('POST', '/kana/check', { read })
 export const putLevel = (level) => request('PUT', '/me/level', { level })
 export const answerLevelOffer = (action) => request('POST', '/me/level-offer', { action })
+
+// The gentle offer's answer, the same from Home's card (components/debut/LevelOffer.jsx) and from Les nouveautés: the
+// server keeps it (a failed call at worst brings the offer back on the next visit), `onAnswered` drops it from the
+// screen, and accepting goes on to "Où en es-tu ?" at the top of #/placement.
+export async function settleLevelOffer(action, onAnswered) {
+  try {
+    await answerLevelOffer(action)
+  } catch {
+    // at worst it comes back on the next visit
+  }
+  onAnswered?.()
+  if (action === 'accept') go('/placement')
+}
 
 export function answerKana(answer) {
   const out = request('POST', '/kana/answers', answer)

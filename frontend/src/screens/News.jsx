@@ -8,7 +8,8 @@ import { addTexts, getLanguage, useT } from '../i18n/index.js'
 import texts from '../i18n/news.js'
 import { errorMessage } from '../lib/errors.js'
 import { firstVisit } from '../lib/motion.js'
-import { actionFor, byVersion, forgetHomeCount, formatNewsDay } from '../lib/news.js'
+import { settleLevelOffer } from '../lib/kanaApi.js'
+import { actionFor, byVersion, forgetHomeCount, formatNewsDay, patchKeptHomeMe } from '../lib/news.js'
 import { parsePath } from '../router.js'
 import './News.css'
 
@@ -51,7 +52,7 @@ function LabSwitch({ id, on, busy, failed, onChange }) {
   )
 }
 
-export function Entry({ entry, me, flag, onFlag }) {
+export function Entry({ entry, me, flag, onFlag, onAction, acting }) {
   const t = useT()
   const action = actionFor(entry, me, routeName)
   const link = entry.link && routeExists(entry.link) ? entry.link : null
@@ -74,10 +75,15 @@ export function Entry({ entry, me, flag, onFlag }) {
             </a>
           )}
           {action && (
-            <a href={action.href} className="news__try news__try--offer">
+            <button
+              type="button"
+              className="news__try news__try--offer"
+              disabled={acting}
+              onClick={() => onAction?.(entry.action)}
+            >
               {t(action.label)}
               <Icon name="chevron-right" size={18} />
-            </a>
+            </button>
           )}
         </div>
       )}
@@ -129,6 +135,18 @@ export default function News() {
     }
   }
 
+  // level_offer: answered as Home's card answers it; the offer leaves this screen and Home's kept answer at once.
+  const [acting, setActing] = useState(false)
+  const onAction = async (id) => {
+    if (id !== 'level_offer' || acting) return
+    setActing(true)
+    await settleLevelOffer('accept', () => {
+      patchKeptHomeMe({ level_offer: false })
+      setMe((m) => (m ? { ...m, level_offer: false } : m))
+    })
+    setActing(false)
+  }
+
   const flagOf = (id) => (me?.flags && id in me.flags ? { on: me.flags[id] === true, ...(pending[id] ?? {}) } : null)
   const lang = getLanguage()
   const blocks = byVersion(news?.entries)
@@ -159,7 +177,15 @@ export default function News() {
               <span className="news__version-day">{formatNewsDay(block.date, lang)}</span>
             </h2>
             {block.entries.map((entry) => (
-              <Entry key={entry.id} entry={entry} me={me} flag={entry.labo ? flagOf(entry.labo) : null} onFlag={onFlag} />
+              <Entry
+                key={entry.id}
+                entry={entry}
+                me={me}
+                flag={entry.labo ? flagOf(entry.labo) : null}
+                onFlag={onFlag}
+                onAction={onAction}
+                acting={acting}
+              />
             ))}
           </section>
         ))}

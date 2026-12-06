@@ -43,4 +43,10 @@ describe('Entry', () => {
     expect(out).not.toContain('Pour toi')
     expect(out).not.toContain('Indiquer mon vrai niveau')
   })
+
+  it('offers to tell the real level as a button when GET /api/me says level_offer: true', () => {
+    const out = html({ entry: { ...ENTRY, link: null, labo: null, action: 'level_offer' }, me: { level_offer: true } })
+    expect(out).toContain('Indiquer mon vrai niveau')
+    expect(out).toMatch(/<button[^>]*news__try--offer/)
+  })
 })

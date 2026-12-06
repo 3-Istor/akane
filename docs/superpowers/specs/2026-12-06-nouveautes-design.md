@@ -47,7 +47,7 @@ son écran.
 
 ## Serveur
 
-- `users.news_seen` (JSON, la liste des ids vus ; migration `0037` chaînée sur `0036`, additive, l'ancienne version
+- `users.news_seen` (JSON, la liste des ids vus ; migration `0038` chaînée sur `0037` (les débutants), additive, l'ancienne version
   ne la lit pas). Une liste d'ids plutôt qu'une date « vu jusqu'au » : plusieurs versions sortent le même jour, et une
   entrée ajoutée après coup pour une version déjà vue doit compter comme nouvelle.
 - Une entrée datée du jour de création du compte ou avant ne compte jamais comme nouvelle : un nouveau venu n'est pas
@@ -71,14 +71,11 @@ réapparaisse pas en revenant. Mesure : `make qos-browser`, CLS 0 (voir la PR).
 ## Actions
 
 Registre `ACTIONS` dans `lib/news.js` (front) et `app/content/news.py` (ids permis). `level_offer` (« Indiquer mon vrai
-niveau ») vient du parcours débutants (branche `debutants`) : son `GET /api/me` dit `level_offer: true` quand l'offre
-tient. L'action n'est dessinée que si ce champ vaut exactement `true` et que le routeur a une route nommée
-`bienvenue` pour `#/bienvenue` (un repli, une redirection ou une autre route ne suffisent pas). État de `debutants` au
-6 décembre : pas de route `#/bienvenue` ; l'offre s'accepte par `POST /api/me/level-offer {action: accept}`, qui ouvre
-l'écran d'arrivée. Quand la branche arrive : faire de l'action un bouton qui appelle cette route (ou ajouter
-`#/bienvenue` qui le fait), ajuster `ACTIONS.level_offer`, et ajouter l'entrée du parcours débutants avec
-`action: "level_offer"`. Les deux branches ont une migration `0037` chaînée sur `0036` : la seconde à arriver se
-rechaîne sur la première.
+niveau ») est l'offre douce des débutants : un bouton dessiné seulement quand `GET /api/me` dit `level_offer: true` (et
+que le routeur a bien l'écran `placement`). Il répond comme la carte de l'accueil (`components/debut/LevelOffer.jsx`),
+par la même fonction `settleLevelOffer` de `lib/kanaApi.js` : `POST /api/me/level-offer {action: accept}`, puis
+« Où en es-tu ? » en haut de `#/placement`. L'offre quitte l'écran et la réponse gardée de l'accueil
+(`patchKeptHomeMe`). L'entrée 0.30.0 « Débuter avec les kana » la porte.
 
 ## Processus de version
 

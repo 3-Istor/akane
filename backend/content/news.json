@@ -13,6 +13,18 @@
       "link": "#/"
     },
     {
+      "id": "debutants",
+      "date": "2026-12-06",
+      "version": "0.30.0",
+      "kind": "nouveau",
+      "title_fr": "Débuter avec les kana",
+      "title_en": "Starting with kana",
+      "text_fr": "« Où en es-tu ? » demande ton niveau à l'arrivée. Si tu lis un peu les hiragana, un test de deux minutes trouve lesquels ; le chemin des kana apprend le reste, rangée par rangée, avec une astuce par kana. Sous un mot, le rōmaji ne montre que les kana pas encore lus, et s'efface à mesure. Le tableau des kana est sous Pratiquer. Si tu as peu révisé, tu peux aussi indiquer ton vrai niveau : tes cartes restent.",
+      "text_en": "\"Where are you at?\" asks your level when you arrive. If you read some hiragana, a two-minute check finds which; the kana path teaches the rest, row by row, with a trick for each kana. Under a word, rōmaji shows only the kana not read yet, and fades as you go. The kana table is under Practice. If you have reviewed little, you can also tell your real level: your cards stay.",
+      "link": "#/kana/tableau",
+      "action": "level_offer"
+    },
+    {
       "id": "nouveautes",
       "date": "2026-12-06",
       "version": "0.30.0",
