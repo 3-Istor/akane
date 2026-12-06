@@ -283,7 +283,11 @@ def cmd_build(args) -> int:
         if n % 10 == 0:
             print(f"[{n}/{len(todo)}] failed={failed}")
     copy_listen()
-    index = write_index(OUT, collect())
+    every = collect()
+    # A line gone from the content (or its voice changed: a new key) leaves no entry behind.
+    keys = {f"{j['npc']}/{j['key']}" for j in every}
+    write_manifest(OUT, {k: v for k, v in manifest.items() if k in keys})
+    index = write_index(OUT, every)
     print(f"index.json: {len(index['lines'])} lines, credits {', '.join(index['credits'])}")
     return 1 if failed else 0
 

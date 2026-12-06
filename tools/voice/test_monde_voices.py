@@ -128,6 +128,10 @@ def test_build_says_the_corrected_text_and_keeps_it_in_the_manifest(tmp_path, mo
     assert sorted(said) == sorted(["むかしはね、みどりも「あお」だったのよ。", "むかしはね…"])
     assert mv.read_manifest(tmp_path) == {}
     assert not (tmp_path / mv.MANIFEST).exists()
+    # An entry of a line the content no longer has is dropped at the next build.
+    mv.write_manifest(tmp_path, {"obaachan/000000000000": "むかしわね"})
+    assert mv.main(["build", "--npc", "obaachan", "--readings", ""]) == 0
+    assert not (tmp_path / mv.MANIFEST).exists()
 
 
 def test_particles_in_kana_only_lines_are_flagged_unless_corrected():
