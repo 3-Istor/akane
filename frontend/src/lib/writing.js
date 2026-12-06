@@ -254,9 +254,13 @@ export function loadRecognizer() {
 // ---------------------------------------------------------------- écrire, pas à pas
 
 // The steps of one written item by its stage (server: new, learning, review) and kind: traces over the shadow of
-// the characters, then writings from memory. A sentence has up to 12 squares: one copy is enough.
+// the characters, then writings from memory. A sentence has up to 12 squares: one copy is enough. Écrire, le parcours
+// (docs/superpowers/specs/2026-12-06-ecrire-parcours-design.md): a kanji alone is one square, traced twice with its
+// stroke order shown; an expression (up to 12 squares) twice over its shadow, once from memory.
 export const WRITING_STEPS = {
+  kanji: { new: { trace: 2, recall: 2 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
   word: { new: { trace: 3, recall: 2 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
+  expression: { new: { trace: 2, recall: 1 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
   sentence: { new: { trace: 1, recall: 1 }, learning: { trace: 0, recall: 1 }, review: { trace: 0, recall: 1 } },
 }
 

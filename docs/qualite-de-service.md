@@ -85,7 +85,7 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 | Labo | 58,3 Ko | 70 Ko | | Monde (l'écran seul) | 29,2 Ko | 31 Ko |
 | Session | 43,2 Ko | 52 Ko | | Practice | 12,0 Ko | 16 Ko |
 | Story | 40,9 Ko | 50 Ko | | JlptDrill | 10,2 Ko | 14 Ko |
-| Writing | 33,0 Ko | 40 Ko | | Bilan | 9,1 Ko | 13 Ko |
+| Writing | 40,2 Ko | 48 Ko | | Bilan | 9,1 Ko | 13 Ko |
 | Mistakes | 21,8 Ko | 27 Ko | | Jlpt, JlptTest, Scenes | 8,4 à 8,5 Ko | 12 Ko |
 | Settings | 20,2 Ko | 25 Ko | | Villager, Twins | 8,0 et 7,6 Ko | 11 Ko |
 | Kanji | 19,0 Ko | 23 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
@@ -301,6 +301,10 @@ d'animation CSS sans fin dans la page sans `liftLoops` (ou `element.animate()`) 
 
 Relèvements faits :
 
+- 6 décembre 2026, écran `Writing` de 40 à 48 Ko : Écrire, le parcours (kanji un par un avec l'ordre des traits,
+  expressions, le parcours du jour) ajoute trois vues, le lecteur d'ordre des traits et les textes `i18n/ecrire.js`
+  (40,2 Ko mesurés, +21 %). Le créneau du jour (`WritingSlot`) est un chunk à part, chargé par la séance seulement
+  quand il y a un créneau.
 - 5 décembre 2026, écran `Me` de 9 à 20 Ko : la carte des quartiers du sanctuaire (PR #44) s'affiche en tête de l'onglet Moi, son code y est donc chargé (16,9 Ko mesurés).
 - 6 décembre 2026, toutes les polices livrées de 2 300 à 3 900 Ko : chaque police tient désormais les 2 136 kanji
   usuels (`tools/fonts/joyo.txt`), pour qu'aucun texte n'ait à contourner un kanji absent (染め物屋, 川と丘 étaient

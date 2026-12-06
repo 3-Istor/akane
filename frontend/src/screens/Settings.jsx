@@ -6,7 +6,8 @@ import { MusicPanel } from '../components/MusicControl.jsx'
 import { EntryRow, ScreenHead } from '../components/Screen.jsx'
 import { toggleSound, useSoundEnabled } from '../components/SoundToggle.jsx'
 import SpeedControl from '../components/SpeedControl.jsx'
-import { getLanguage, setLanguage, useLanguage, useT } from '../i18n/index.js'
+import { addTexts, getLanguage, setLanguage, useLanguage, useT } from '../i18n/index.js'
+import ecrire from '../i18n/ecrire.js'
 import { readAutoListen, saveAutoListen } from '../lib/audio.js'
 import { profileBody } from '../lib/avatar.js'
 import { errorMessage } from '../lib/errors.js'
@@ -14,7 +15,10 @@ import { loadProfile } from '../lib/profile.js'
 import { readFurigana, saveFurigana } from '../lib/reader.js'
 import { clampSetting } from '../lib/review.js'
 import { INPUTS, readInput, saveInput } from '../lib/writing.js'
+import { MINUTES as WRITING_MINUTES } from '../lib/writingPath.js'
 import './Settings.css'
+
+addTexts(ecrire)
 
 // Réglages (Moi › Réglages): every setting of the app on one page, saved where it always was (the account for the
 // language, the session and the sounds; the device for the reading, listening and writing habits). The Labo's test
@@ -230,6 +234,7 @@ export default function Settings() {
   }
 
   const cap = me ? (me.session_due_cap ?? 60) : null
+  const writingMinutes = me ? (me.writing_minutes ?? 15) : null
 
   return (
     <main className="settings">
@@ -323,6 +328,20 @@ export default function Settings() {
             saveInput(value)
           }}
         />
+        <h3 id="settings-writing-minutes" className="settings__sub">
+          {t('ecrire.settings.minutes')}
+        </h3>
+        <Choices
+          labelledBy="settings-writing-minutes"
+          describedBy="settings-writing-minutes-note"
+          options={WRITING_MINUTES.map((n) => ({ value: n, label: n ? t('ecrire.settings.n', { n }) : t('ecrire.settings.never') }))}
+          value={writingMinutes}
+          onPick={(value) => value !== writingMinutes && save('writingMinutes', { writing_minutes: value })}
+          disabled={busy === 'writingMinutes' || writingMinutes === null}
+        />
+        <p id="settings-writing-minutes-note" className="settings__note">
+          {t('ecrire.settings.note')}
+        </p>
       </Section>
 
       <WorldSettings onError={setBanner} />

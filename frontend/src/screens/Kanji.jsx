@@ -8,10 +8,14 @@ import KanjiView from '../components/kanji/LazyKanjiView.jsx'
 import MissedKanji, { useWritingFlag, useWritingMisses } from '../components/writing/MissedKanji.jsx'
 import '../components/writing/Writing.css'
 import '../components/kanji/Kanji.css'
-import { useT } from '../i18n/index.js'
+import { addTexts, useT } from '../i18n/index.js'
+import ecrire from '../i18n/ecrire.js'
 import { errorMessage } from '../lib/errors.js'
 import { track } from '../lib/track.js'
 import { go } from '../router.js'
+
+// "Écrire ce kanji seul" (Écrire, le parcours).
+addTexts(ecrire)
 
 function Header({ back, label }) {
   const t = useT()
@@ -135,9 +139,14 @@ function Detail({ char }) {
         <KanjiView char={char} onOpen={(c) => go(`/kanji/${encodeURIComponent(c)}`)} />
       </div>
       {writing && (
-        <a href={`#/ecrire/dictee?kanji=${encodeURIComponent(char)}`} className="btn btn--paper btn--md btn--block">
-          <span>{t('writing.kanjiLink')}</span>
-        </a>
+        <>
+          <a href={`#/ecrire/kanji?char=${encodeURIComponent(char)}`} className="btn btn--paper btn--md btn--block">
+            <span>{t('ecrire.kanji.link')}</span>
+          </a>
+          <a href={`#/ecrire/dictee?kanji=${encodeURIComponent(char)}`} className="btn btn--paper btn--md btn--block">
+            <span>{t('writing.kanjiLink')}</span>
+          </a>
+        </>
       )}
     </main>
   )
