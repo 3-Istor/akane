@@ -1,0 +1,700 @@
+/* Le lecteur d'épisodes: a paper theatre (the world's drawings on a sky of the hour) above a paper speech bubble.
+   Only transform and opacity move; the endless loops (breath, blink, tail, halos, snow) become Web Animations held
+   still out of sight (liftLoops in Episode.jsx); under reduced motion none of them run. */
+.episode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+}
+
+.episode--message {
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.episode__message {
+  margin: var(--space-5) 0 0;
+  color: var(--paper);
+}
+
+.episode__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.episode__back,
+.episode__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  color: var(--paper);
+  background: none;
+  border: none;
+  border-radius: var(--radius-button);
+}
+
+.episode__tool {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.episode__tool.is-on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.episode__back:focus-visible,
+.episode__tool:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.episode__titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.episode__n {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--on-indigo-muted);
+}
+
+.episode__title {
+  view-transition-name: screen-title;
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--paper);
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------- the stage */
+
+.ep-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  background: #1d2b57;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout paint;
+}
+
+.ep-sky,
+.ep-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ep-stage--matin .ep-sky { background: linear-gradient(#f2c49b, #f7e5cb 50%, #dce7ea); }
+.ep-stage--jour .ep-sky { background: linear-gradient(#86b8dc, #cfe5f0 55%, #eef3ef); }
+.ep-stage--soir .ep-sky { background: linear-gradient(#26345f 0%, #6d5586 34%, #d98f69 62%, #f1c08e 78%); }
+.ep-stage--nuit .ep-sky { background: linear-gradient(#0c1430, #1a2850 55%, #2a3a6a); }
+
+.ep-hill {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ep-hill--far { top: 50%; height: 50%; background: #8a9bb8; }
+.ep-hill--near { top: 60%; height: 50%; left: -10%; right: -40%; background: #6f86a8; }
+.ep-stage--soir .ep-hill--far { background: #5b5a86; }
+.ep-stage--soir .ep-hill--near { background: #484a78; }
+.ep-stage--nuit .ep-hill--far { background: #24315c; }
+.ep-stage--nuit .ep-hill--near { background: #1c2850; }
+
+.ep-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66%;
+  bottom: 0;
+  pointer-events: none;
+  background: #c9b48a;
+  box-shadow: inset 0 3px 0 rgba(15, 24, 48, 0.18);
+}
+
+.ep-stage--neige .ep-ground { background: linear-gradient(#f4f6f8, #e2e8ee); }
+.ep-stage--herbe .ep-ground { background: #9cbf73; }
+.ep-stage--paves .ep-ground { background: #c8c2b4; }
+
+.ep-tint {
+  z-index: 5;
+  mix-blend-mode: multiply;
+}
+
+.ep-stage--soir .ep-tint { background: rgba(110, 80, 140, 0.18); }
+.ep-stage--nuit .ep-tint { background: rgba(28, 40, 96, 0.45); }
+
+.ep-prop {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+}
+
+.ep-prop__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ep-prop__img--flip {
+  transform: scaleX(-1);
+}
+
+.ep-prop--named {
+  cursor: pointer;
+}
+
+.ep-prop--named:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ep-halo {
+  position: absolute;
+  z-index: 6;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 226, 160, 0.95) 0, rgba(255, 190, 100, 0.45) 30%, rgba(255, 170, 80, 0) 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: ep-glow 3.6s ease-in-out infinite alternate;
+}
+
+/* An inhabitant: a slot as wide as the stage slides across it, the figure inside stands on its feet. */
+.ep-slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 700ms var(--ease-in-out);
+}
+
+.ep-actor {
+  position: absolute;
+}
+
+.ep-actor--enter {
+  animation: ep-enter 700ms var(--ease-out) both;
+}
+
+.ep-actor--fade-in {
+  animation: ep-fade-in 120ms linear both;
+}
+
+.ep-actor--exit {
+  animation: ep-fade-out 700ms var(--ease-in) both;
+}
+
+.ep-figure,
+.ep-turn,
+.ep-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 96%;
+}
+
+.ep-turn {
+  transition: transform 160ms var(--ease-in-out);
+}
+
+.ep-turn--west {
+  transform: scaleX(-1);
+}
+
+.ep-body {
+  animation: ep-breathe 3.2s ease-in-out infinite;
+}
+
+.ep-sprite,
+.ep-tail,
+.ep-blink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ep-tail {
+  animation: ep-wag 2.4s ease-in-out infinite;
+}
+
+.ep-blink {
+  opacity: 0;
+  animation: ep-blink 5.2s linear infinite;
+}
+
+.is-talking .ep-figure {
+  animation: ep-talk 340ms ease-in-out 4;
+}
+
+.is-talking.ep-pose--joie .ep-figure {
+  animation: ep-jump 560ms var(--ease-out) 1, ep-talk 340ms ease-in-out 560ms 3;
+}
+
+.is-talking.ep-pose--surpris .ep-figure {
+  animation: ep-start 380ms var(--ease-out) 1, ep-talk 340ms ease-in-out 380ms 3;
+}
+
+.is-talking.ep-pose--triste .ep-figure {
+  animation: ep-droop 420ms var(--ease-out) both;
+}
+
+.ep-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.ep-flake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--size, 3px);
+  animation: ep-fall 8s linear infinite;
+}
+
+.ep-flake::before {
+  content: '';
+  display: block;
+  width: var(--size, 3px);
+  height: var(--size, 3px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* A named thing of the set, touched: its word on a paper tag at the top of the stage. */
+.ep-look {
+  position: absolute;
+  z-index: 8;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 92%;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-small);
+  animation: ep-fade-in 160ms linear both;
+}
+
+.ep-look__jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+}
+
+.ep-look__fr {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- the bubble */
+
+.ep-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 200px;
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.ep-bubble--intro,
+.ep-bubble--end {
+  cursor: default;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.ep-bubble__scene {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ep-caption {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  font-style: italic;
+  animation: ep-fade-in 240ms linear both;
+}
+
+.ep-name {
+  position: absolute;
+  top: -15px;
+  left: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 12px;
+  color: var(--warm-white);
+  background: var(--name, var(--vermilion));
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 15px;
+  transform: rotate(-2deg);
+}
+
+.ep-name__fr {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.ep-name--kon { --name: #c63a22; }
+.ep-name--rai { --name: #a4532a; }
+.ep-name--tsuru { --name: #2e3f70; }
+.ep-name--obaachan { --name: #5d7a3a; }
+.ep-name--gensan { --name: #6b4e2e; }
+
+.ep-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  animation: ep-fade-in 200ms linear both;
+}
+
+.ep-line__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.ep-line__jp {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-jp);
+  font-size: 22px;
+  line-height: 2;
+}
+
+.ep-line__voice {
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.ep-line__tr {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.ep-gloss {
+  position: relative;
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3);
+  background: var(--warm-white);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  cursor: default;
+}
+
+.ep-gloss__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ep-gloss__word {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ep-gloss__reading {
+  font-family: var(--font-jp);
+  color: var(--ink-soft);
+}
+
+.ep-gloss__meaning {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+
+.ep-gloss__close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  font-size: 22px;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+}
+
+.ep-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ep-choice__ask {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ep-choice__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ep-choice__opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 6px var(--space-4);
+  text-align: left;
+}
+
+.ep-choice__jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+}
+
+.ep-choice__tr {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.ep-bubble__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.ep-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+}
+
+.ep-nav--tr {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.ep-nav--tr.is-on {
+  border-color: var(--ink-soft);
+}
+
+.ep-nav--next {
+  margin-left: auto;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border-color: var(--outline);
+}
+
+.ep-nav:disabled {
+  opacity: 0.4;
+}
+
+.ep-nav:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ep-intro__arc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.ep-intro__fr,
+.ep-end__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ep-intro__summary,
+.ep-end__next {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ep-intro__wait,
+.ep-end__wait {
+  margin: 0;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.ep-intro__look,
+.ep-end__credits {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@keyframes ep-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.018); }
+}
+
+@keyframes ep-blink {
+  0%, 95% { opacity: 0; }
+  95.5%, 98% { opacity: 1; }
+  98.5%, 100% { opacity: 0; }
+}
+
+@keyframes ep-wag {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes ep-talk {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4%); }
+}
+
+@keyframes ep-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.05, 0.94); }
+  55% { transform: translateY(-16%) scale(0.97, 1.04); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes ep-start {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-9%) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes ep-droop {
+  to { transform: translateY(3%) rotate(-4deg); }
+}
+
+@keyframes ep-enter {
+  from { transform: translateX(var(--from)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes ep-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ep-fade-out {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ep-glow {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
+}
+
+@keyframes ep-fall {
+  from { transform: translate3d(0, -6%, 0); }
+  to { transform: translate3d(var(--drift, 8px), 100%, 0); }
+}
+
+.episode--still .ep-body,
+.episode--still .ep-tail,
+.episode--still .ep-blink,
+.episode--still .ep-halo,
+.episode--still .ep-actor .ep-figure,
+.episode--still .ep-actor--exit {
+  animation: none;
+}
+
+.episode--still .ep-slot,
+.episode--still .ep-turn {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-body,
+  .ep-tail,
+  .ep-blink,
+  .ep-halo,
+  .is-talking .ep-figure,
+  .ep-flake,
+  .ep-actor--enter,
+  .ep-actor--exit {
+    animation: none;
+  }
+
+  .ep-snow {
+    display: none;
+  }
+
+  .ep-slot,
+  .ep-turn {
+    transition: none;
+  }
+
+  .ep-caption,
+  .ep-line,
+  .ep-look {
+    animation-duration: 120ms;
+  }
+}

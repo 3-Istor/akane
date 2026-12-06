@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Le monde's voices: every line of the inhabitants (backend/content/monde/pnj/ and quetes/) said by its speaker's
+"""Le monde's voices: every line of the inhabitants (backend/content/monde/pnj/ and quetes/, and the lore's episodes of
+backend/content/episodes/, docs/superpowers/specs/2026-12-06-episodes-design.md) said by its speaker's
 VOICEVOX voice (a voice id of dojo_voices.py), with the speaker's speed, pitch and intonation (pnj/<id>.json `voice`, bible-lore.md section 4).
 
 Dev tool, standard library only, run on the workstation with a local VOICEVOX engine, like akane_voice.py:
 
-    python3 tools/voice/monde_voices.py lines [--quest ID] [--npc ID]     # what would be said, with each file key
-    python3 tools/voice/monde_voices.py build [--quest ID] [--npc ID] [--engine URL] [--dry-run]
+    python3 tools/voice/monde_voices.py lines [--quest ID] [--episode ID] [--npc ID]   # what would be said, with keys
+    python3 tools/voice/monde_voices.py build [--quest ID] [--episode ID] [--npc ID] [--engine URL] [--dry-run]
     python3 tools/voice/monde_voices.py index                             # rewrite index.json from the files
     python3 tools/voice/monde_voices.py listen                            # copy the `listen` steps' words, no engine
 
@@ -18,7 +19,8 @@ Output (frontend/public/audio/monde/):
     ecoute/<key>.m4a  a `listen` step's word: a copy of audio/words/<slug>.m4a under an opaque name (key = salted hash
                       of the quest, the step and the word, `listen_key` in app/content/monde.py), so the app never
                       asks for a file named after the answer; listed in index.json as "ecoute/<key>"
-A line naming the player ({name}) is never voiced: no voice can know a name in advance. After a build, rerun
+An episode's line has the same key as the same line said by the same inhabitant in a quest: one file for both.
+A line naming the player ({name}) is never voiced: no voice can know a name in advance, nor one of punctuation alone. After a build, rerun
 tools/voice/make_index.py so audio/versions.json knows the new files.
 """
 from __future__ import annotations
@@ -37,6 +39,8 @@ BY_ID = {v["id"]: v for v in VOICES}
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "backend" / "content" / "monde"
+EPISODES = ROOT / "backend" / "content" / "episodes"
+PUNCT = set("。、？！?!.,…「」『』・ 　〜ー~")
 OUT = ROOT / "frontend" / "public" / "audio" / "monde"
 INDEX_VERSION = 1
 NAME = "{name}"
@@ -112,14 +116,32 @@ def _step_lines(step: dict) -> list[dict]:
     return out
 
 
-def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None = None) -> list[dict]:
-    """[{npc, key, text, voice, where}] for every line one can voice, once per (npc, key)."""
+def episode_lines(ep: dict) -> list[tuple[str, dict]]:
+    """(where, line) of an episode: each beat's line, each choice's prompt and replies (app/content/episodes.py)."""
+    out = []
+    for scene in ep["scenes"]:
+        for i, beat in enumerate(scene["beats"]):
+            where = f"{ep['id']}/{scene['id']}/{beat.get('id') or i}"
+            if beat.get("line"):
+                out.append((where, beat["line"]))
+            choose = beat.get("choose")
+            if choose:
+                if choose.get("prompt"):
+                    out.append((where, choose["prompt"]))
+                out += [(where, r) for o in choose["options"] for r in o["reply"]]
+    return out
+
+
+def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None = None, episode: str | None = None,
+            episodes: Path = EPISODES) -> list[dict]:
+    """[{npc, key, text, voice, where}] for every line one can voice, once per (npc, key): the inhabitants' idle
+    lines, the quests' and the episodes' (only a quest's with `quest`, only an episode's with `episode`)."""
     npcs = {p.stem: _read(p) for p in sorted((content / "pnj").glob("*.json"))}
     found: list[tuple[str, dict]] = []
-    if quest is None:
+    if quest is None and episode is None:
         for nid, data in npcs.items():
             found += [(f"pnj/{nid}", i["line"]) for i in data.get("idle", [])]
-    for path in sorted((content / "quetes").glob("*.json")):
+    for path in sorted((content / "quetes").glob("*.json")) if episode is None else []:
         if path.name.startswith("_"):
             continue
         q = _read(path)
@@ -127,13 +149,20 @@ def collect(content: Path = CONTENT, quest: str | None = None, npc: str | None =
             continue
         for step in q["steps"]:
             found += [(f"{q['id']}/{step['id']}", line) for line in _step_lines(step)]
+    for path in sorted(episodes.glob("*.json")) if quest is None and episodes.is_dir() else []:
+        if path.name == "arcs.json" or path.name.startswith("_"):
+            continue
+        ep = _read(path)
+        if episode and ep["id"] != episode:
+            continue
+        found += episode_lines(ep)
     out, seen = [], set()
     for where, line in found:
         who = line["who"]
         if npc and who != npc:
             continue
         text = spoken(line)
-        if not text or who not in npcs:
+        if not text or all(c in PUNCT for c in text) or who not in npcs:
             continue
         voice = npcs[who].get("voice")
         key = audio_key(voice, text)
@@ -183,13 +212,13 @@ def synthesize(engine: str, style: int, text: str, voice: dict) -> bytes:
 
 
 def cmd_lines(args) -> int:
-    for j in collect(quest=args.quest, npc=args.npc):
+    for j in collect(quest=args.quest, npc=args.npc, episode=args.episode):
         print(f"{j['npc']}/{j['key']}\t{j['where']}\t{j['text']}")
     return 0
 
 
 def cmd_build(args) -> int:
-    jobs = collect(quest=args.quest, npc=args.npc)
+    jobs = collect(quest=args.quest, npc=args.npc, episode=args.episode)
     todo = [j for j in jobs if not (OUT / j["npc"] / f"{j['key']}.m4a").is_file()]
     print(f"{len(jobs)} lines, {len(todo)} to make")
     if args.dry_run:
@@ -232,6 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name in ("lines", "build"):
         sp = sub.add_parser(name)
         sp.add_argument("--quest")
+        sp.add_argument("--episode")
         sp.add_argument("--npc")
         if name == "build":
             sp.add_argument("--engine", default=av.DEFAULT_ENGINE)

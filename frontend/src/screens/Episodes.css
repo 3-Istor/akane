@@ -1,0 +1,204 @@
+/* Le fil de Kon: the season's arc on the indigo page, each episode a paper card; the later ones folded shut. */
+.episodes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.episodes__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.episodes__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  color: var(--paper);
+  border-radius: var(--radius-button);
+}
+
+.episodes__back:focus-visible,
+.episodes__item:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.episodes__hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--warm-white);
+  background: var(--vermilion);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  transform: rotate(-4deg);
+}
+
+.episodes__head-text {
+  min-width: 0;
+}
+
+.episodes__kicker {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-indigo-muted);
+}
+
+.episodes__title {
+  view-transition-name: screen-title;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--paper);
+}
+
+.episodes__intro,
+.episodes__arc-line {
+  margin: 0;
+  color: var(--on-indigo-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.episodes__arc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.episodes__arc-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: var(--space-2) 0 0;
+  color: var(--paper);
+}
+
+.episodes__arc-jp {
+  font-family: var(--font-jp);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.episodes__arc-jp rt,
+.episodes__jp rt {
+  font-size: 0.45em;
+  font-weight: 500;
+}
+
+.episodes__arc-fr {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--on-indigo-muted);
+}
+
+.episodes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.episodes__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.episodes__item--open {
+  box-shadow: 0 0 0 3px var(--gold), var(--shadow-card);
+}
+
+.episodes__n {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.episodes__badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1.5px solid currentColor;
+}
+
+.episodes__badge--open {
+  color: var(--vermilion);
+}
+
+.episodes__badge--done,
+.episodes__badge--seen {
+  color: var(--ink-soft);
+}
+
+.episodes__jp {
+  font-family: var(--font-jp);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.episodes__fr {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.episodes__summary {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.episodes__wait {
+  margin-top: var(--space-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.episodes__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  align-self: flex-end;
+  margin-top: var(--space-1);
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.episodes__item--later {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0.7;
+}
+
+.episodes__closed {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  color: var(--ink-soft);
+}

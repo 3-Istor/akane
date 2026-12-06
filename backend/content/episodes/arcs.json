@@ -1,0 +1,16 @@
+[
+ {
+  "id": "hiver",
+  "season": "hiver",
+  "title_jp": "割れた鈴",
+  "title_reading": "われたすず",
+  "title_fr": "La voix fendue",
+  "title_en": "The cracked voice",
+  "line_fr": "Suzu, la clochette du sanctuaire, s'est fendue : les lanternes du village ne s'allument plus.",
+  "line_en": "Suzu, the shrine's bell, has cracked: the village lanterns no longer light.",
+  "episodes": [
+   "hiver-1",
+   "hiver-2"
+  ]
+ }
+]

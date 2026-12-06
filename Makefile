@@ -1,4 +1,4 @@
-.PHONY: install check monde-check migrate migration qos qos-db qos-backend qos-browser
+.PHONY: install check monde-check episodes-check migrate migration qos qos-db qos-backend qos-browser
 
 # Agents run each command in a fresh shell, so use the venv's python directly.
 PYTHON := $(if $(wildcard backend/.venv/bin/python),.venv/bin/python,python3)
@@ -16,6 +16,11 @@ check:
 # `make monde-check LINES=1` also lists every line, to have the Japanese reviewed.
 monde-check:
 	cd backend && $(PYTHON) -m app.content.monde_check $(if $(LINES),--lines,)
+
+# The lore's episodes (backend/content/episodes/): the same checks as the content sync, the register warnings, and
+# with LINES=1 every line and choice to have the Japanese reviewed.
+episodes-check:
+	cd backend && $(PYTHON) -m app.content.episodes $(if $(LINES),--lines,)
 
 migrate:
 	docker compose run --rm migrate

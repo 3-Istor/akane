@@ -125,6 +125,7 @@ NEW_FLAGS = {**NEW_FLAGS, "twins": True}  # test_twins.py
 NEW_FLAGS = {**NEW_FLAGS, "speaking": True}  # test_scenes.py
 NEW_FLAGS = {**NEW_FLAGS, "monde": True}  # test_monde.py
 NEW_FLAGS = {**NEW_FLAGS, "kon_notebook": True, "kon_extra": True}  # test_carnet.py
+NEW_FLAGS = {**NEW_FLAGS, "episodes": True}  # test_episodes.py
 
 
 def test_me_has_default_flags_and_is_admin(client, db):

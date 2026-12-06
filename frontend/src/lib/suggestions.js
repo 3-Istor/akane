@@ -5,7 +5,7 @@
 
 export const SUGGESTION_FEATURE = 'suggestions' // the `feature` of suggestion_shown / suggestion_click
 
-export const USEFUL_IDS = ['vigil', 'twins', 'write', 'scene', 'kanji_missed', 'dojo', 'jlpt_first', 'jlpt_retest']
+export const USEFUL_IDS = ['vigil', 'episode', 'twins', 'write', 'scene', 'kanji_missed', 'dojo', 'jlpt_first', 'jlpt_retest']
 export const DISCOVER_FEATURES = ['kanji', 'twins', 'writing', 'speaking', 'jlpt', 'survival', 'ear_dojo']
 
 // The words of one suggestion, as i18n keys and their values; null for an id this version does not know

@@ -23,6 +23,8 @@ const Bilan = screen(() => import('./screens/Bilan.jsx'))
 const Carnet = screen(() => import('./screens/Carnet.jsx'))
 const KonExtra = screen(() => import('./screens/KonExtra.jsx'))
 const Dojo = screen(() => import('./screens/Dojo.jsx'))
+const Episode = screen(() => import('./screens/Episode.jsx'))
+const Episodes = screen(() => import('./screens/Episodes.jsx'))
 const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
 const JlptDrill = screen(() => import('./screens/JlptDrill.jsx'))
 const JlptTest = screen(() => import('./screens/JlptTest.jsx'))
@@ -94,6 +96,8 @@ export const ROUTE_SCREENS = {
   quartiers: Quartiers,
   carnet: Carnet,
   konExtra: KonExtra,
+  episodes: Episodes,
+  episode: Episode,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -198,6 +202,8 @@ function Screen({ name, params }) {
   if (name === 'quartiers') return <Quartiers />
   if (name === 'carnet') return <Carnet />
   if (name === 'konExtra') return <KonExtra />
+  if (name === 'episodes') return <Episodes />
+  if (name === 'episode') return <Episode key={params.id} id={params.id} />
   return <NotFound />
 }
 
