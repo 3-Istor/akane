@@ -503,4 +503,8 @@ profil identiques à l'œil. Rien n'est décalé.
 - Aucun budget existant relevé. Les budgets de l'Accueil ont été dépassés pendant cette passe, avant comme après le
   changement (la machine chargée : prêt à chaud 319 à 456 ms avant, 396 à 546 ms après, en alternance) ; la CI fait
   foi.
+- Machine redevenue calme (après la fusion de `main`, en alternance) : Accueil froid 316 / 635 / 854 ms avant, 276 /
+  592 / 756 ms après (premier rendu / prêt / complet) ; chaud 216 / 302 / 495 ms avant, 240 / 325 / 530 ms après.
+  `make qos` passe en entier : onglets Lire 14, Pratiquer 10, Moi 17, Accueil 44 ms ; pire image 64 à 193 ms ; Moi et
+  village au repos 9 et 35 ms par 3 s.
 
