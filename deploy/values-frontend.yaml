@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: ghcr.io/3-istor/akane/frontend
   # Built by the repo's first CI run; Image Updater then writes released versions.
-  tag: "0.26.0"
+  tag: "0.27.0"
 service:
   enabled: true
   type: ClusterIP
