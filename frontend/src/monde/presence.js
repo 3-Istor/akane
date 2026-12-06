@@ -115,3 +115,38 @@ export const JUMP_TILES = 28
 
 // The name under a neighbour, never empty (the server gives none when the account's name looks like an address).
 export const travellerName = (t, fallback) => (t?.name && String(t.name).trim()) || fallback
+
+// Name tags that never cover a name or a figure in front of them: each figure (`figures`: [{id, x, feet, w}], `w`
+// its tag's width; `me`: {x, feet} or null, the player, who has no tag) from the front (lower on screen) to the
+// back; a tag sits at the feet, else one row lower when that is free, else it is hidden (the one behind gives way;
+// touching the figure still shows the name on its card). Map id -> offset in px, or null when hidden.
+export const TAG_H = 16
+export const TAG_GAP = 17
+const BODY = { half: 15, up: 46 }
+export function tagSlots(figures, me = null) {
+  const out = new Map()
+  const boxes = [] // [x0, y0, x1, y1] already taken: tags placed and bodies in front
+  const hit = (a) => boxes.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1])
+  const body = (f) => [f.x - BODY.half, f.feet - BODY.up, f.x + BODY.half, f.feet]
+  const all = [...figures].sort((a, b) => b.feet - a.feet || String(a.id).localeCompare(String(b.id)))
+  let meDone = !me
+  for (const f of all) {
+    if (!meDone && me.feet > f.feet) {
+      boxes.push(body(me))
+      meDone = true
+    }
+    let slot = null
+    for (const dy of [0, TAG_GAP]) {
+      const y = f.feet + 5 + dy
+      const box = [f.x - f.w / 2, y, f.x + f.w / 2, y + TAG_H]
+      if (!hit(box)) {
+        slot = dy
+        boxes.push(box)
+        break
+      }
+    }
+    out.set(f.id, slot)
+    boxes.push(body(f))
+  }
+  return out
+}

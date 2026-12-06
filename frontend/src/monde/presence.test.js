@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EMOTES, emotePop, emoteSvg, emoteUrl } from './emotes.js'
-import { catchUpSpeed, createPoller, diffTravellers, freshEmotes, travellerName } from './presence.js'
+import { catchUpSpeed, createPoller, diffTravellers, freshEmotes, tagSlots, travellerName } from './presence.js'
 
 function fakeDoc() {
   const listeners = new Set()
@@ -155,5 +155,24 @@ describe('the six emotes', () => {
     const still = emotePop(200, 3000, true)
     expect(still.scale).toBe(1)
     expect(still.y).toBe(0)
+  })
+})
+
+describe('tagSlots', () => {
+  it('keeps every tag at the feet when nobody is near', () => {
+    const s = tagSlots([{ id: 1, x: 100, feet: 100, w: 50 }, { id: 2, x: 300, feet: 100, w: 50 }], { x: 200, feet: 300 })
+    expect([...s.values()]).toEqual([0, 0])
+  })
+  it('puts the second of two neighbours side by side one row lower', () => {
+    const s = tagSlots([{ id: 1, x: 100, feet: 100, w: 60 }, { id: 2, x: 132, feet: 100, w: 60 }])
+    expect(s.get(1)).toBe(0)
+    expect(s.get(2)).toBe(17)
+  })
+  it('hides the tag of the one behind when it would cover the figure in front', () => {
+    // Aiko stands one tile in front of Brian: his tag would sit on her head.
+    const s = tagSlots([{ id: 'brian', x: 100, feet: 100, w: 50 }], { x: 100, feet: 132 })
+    expect(s.get('brian')).toBe(null)
+    // In front of the player, a tag stays where it is.
+    expect(tagSlots([{ id: 'brian', x: 100, feet: 132, w: 50 }], { x: 100, feet: 100 }).get('brian')).toBe(0)
   })
 })

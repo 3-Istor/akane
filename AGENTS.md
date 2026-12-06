@@ -445,7 +445,7 @@ joined to users and profiles, nothing written; `monde/presence.js` stops while t
 off, and a "je suis là" `PUT /api/monde/position` every 30 s at rest keeps one seen), each shown only if seen in the
 last 90 s and not travelling discreetly, only to a learner whose saved position is in that zone, never in a house (everyone's house is the zone `maison`), and only as `{id,
 name, avatar, x, y, facing, emote, emote_at, house}` (the village's public name, never an `@`): never quests, bag,
-words or mistakes. The engine draws them as paper cut-outs with their profile's avatar and a name tag, hopping along
+words or mistakes. The engine draws them as paper cut-outs with their profile's avatar and a name tag (one row lower, else hidden, when it would cover another name or a figure in front: `tagSlots` in `monde/presence.js`), hopping along
 the A* path between their two last tiles (faster to catch up, a fade over 28 tiles or under reduced motion), dropping
 in on arrival and fading out when they go home. Six fixed emotes (`monde/emotes.js`: wave, bow, heart, laugh,
 surprise, sleepy; paper tags popping over the head for 3 s; `POST /api/monde/emote`, 10 a minute in `world_actions`,

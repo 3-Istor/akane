@@ -7,7 +7,7 @@ import { Application, Assets, Container, Graphics, Sprite, Text, Texture, UPDATE
 import { avatarCanvases } from './avatar.js'
 import { paintBackdrop } from './backdrop.js'
 import { EMOTES, EMOTE_MS, emotePop, emoteUrl } from './emotes.js'
-import { JUMP_TILES, catchUpSpeed, diffTravellers } from './presence.js'
+import { JUMP_TILES, catchUpSpeed, diffTravellers, tagSlots } from './presence.js'
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
 import { check as checkLayout, tilesOf } from './house.js'
@@ -827,6 +827,7 @@ export async function createEngine(host, options) {
     if (label.width > 84) label.scale.set(84 / label.width)
     const bg = new Graphics().roundRect(-w / 2, -1, w, 16, 6).fill({ color: 0xfffaf0, alpha: 0.92 }).stroke({ width: 1.2, color: INK, alpha: 0.8 })
     g.addChild(bg, label)
+    g.tagW = w
     return g
   }
 
@@ -1035,6 +1036,7 @@ export async function createEngine(host, options) {
       v.shadow.position.set(v.pos.x, feet)
       v.shadow.scale.set(h.shadow * (30 / 64), h.shadow * (9 / 24))
       v.shadow.alpha = alpha
+      v.feet = feet
       v.tag.position.set(Math.round(v.pos.x), Math.round(feet + 5))
       v.tag.alpha = alpha
       if (v.tex && !reduced) {
@@ -1050,6 +1052,17 @@ export async function createEngine(host, options) {
             v.nextBlink = 2600 + Math.random() * 4200
           }
         }
+      }
+    }
+    // Name tags never cover another name nor a figure in front (presence.js tagSlots): one row lower, else hidden.
+    if (others.size) {
+      const figs = []
+      for (const v of others.values()) figs.push({ id: v.id, x: v.pos.x, feet: v.feet ?? v.pos.y + TILE / 2 - 2, w: v.tag.tagW ?? 60 })
+      const slots = tagSlots(figs, { x: pos.x, feet: me.position.y })
+      for (const v of others.values()) {
+        const dy = slots.get(v.id)
+        v.tag.visible = dy != null
+        if (dy) v.tag.y += dy
       }
     }
     // The emotes' paper tags, over their owner's head.
