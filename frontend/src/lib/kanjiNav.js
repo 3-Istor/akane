@@ -1,7 +1,9 @@
 // From one kanji of a word to the next (先生: 先 then 生), in the kanji sheet and on a kanji page reached from a word
 // (#/kanji/<char>?mot=<word>). Pure: the component (components/kanji/KanjiNav.jsx) draws it.
 import { useRef } from 'react'
-import { kanjiIn } from './kanji.js'
+
+// The kanji of a text, each once, in order (as kanjiIn of lib/kanji.js, which this small module does not pull in).
+const kanjiIn = (text) => [...new Set([...(text ?? '')].filter((ch) => /[一-鿿㐀-䶿]/.test(ch)))]
 
 // The word's kanji in order, each once; null when there is nothing to move between (one kanji, or `char` not in it).
 export function wordKanji(word, char) {
