@@ -135,7 +135,9 @@ def visit(browser, site, warm):
         page.goto(base + "/#/", wait_until="networkidle")
         page.wait_for_timeout(BUDGET["settle_ms"])
         page.wait_for_function(WAIT_SW, timeout=45_000)  # installed: the app shell is in its cache
-        page.goto("about:blank")
+        # Another site in between (localhost, not 127.0.0.1): a new renderer whose memory cache is empty, as when
+        # the app is opened again hours later; the disk cache and the service worker's stay.
+        page.goto(base.replace("127.0.0.1", "localhost") + "/__qos/blank")
         page.wait_for_timeout(300)
     before = len(served_paths(site))
     sizes, urls = {}, []

@@ -9,7 +9,8 @@ times, real 404s under /audio/ and /music/, the SPA fallback and /api/ proxied. 
 HTTP/2 behind Cloudflare, and no 304 on index.html (under 3 KB).
 QOS_SERVE_LOG=<file>: every path asked is appended to it (the browser test checks that a warm visit fetches no JS or
 CSS from the server). GET /__qos/login/on (and /off): from then on every request answers a redirect to a login page,
-as an expired SSO does, the login page itself served as HTML from /__login (the service worker's test).
+as an expired SSO does, the login page itself served as HTML from /__login (the service worker's test). /__qos/blank:
+an empty page, opened at http://localhost:<port> between the visits of a warm measure.
 """
 import gzip
 import http.server
@@ -83,6 +84,8 @@ def make_handler(root: str, backend: str, log_path: str | None = None):
             self.do_GET()
 
         def do_GET(self):
+            if self.path == "/__qos/blank":  # a page of "another site" (localhost) between two visits
+                return self.send(200, b"<!doctype html><title>blank</title>", "text/html", [("Cache-Control", "no-store")])
             if self.path.startswith("/__qos/login/"):
                 state["login"] = self.path.endswith("/on")
                 return self.send(200, b"ok", "text/plain", [("Cache-Control", "no-store")])

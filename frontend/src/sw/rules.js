@@ -24,6 +24,15 @@ export const INDEXES = new Set([
   '/music/index.json',
 ])
 
+// The same rules for the browser itself (static routing, Chrome 123 and later), checked before the fetch handler:
+// the API always from the network, the app's code (named by content) from the cache when there, else the network.
+// Fonts and the scenes' atlases still go through the fetch handler, which keeps them the first time they are used.
+export const ROUTES = [
+  { condition: { urlPattern: { pathname: '/api/*' } }, source: 'network' },
+  { condition: { urlPattern: { pathname: '/assets/*.js' } }, source: 'cache' },
+  { condition: { urlPattern: { pathname: '/assets/*.css' } }, source: 'cache' },
+]
+
 // -> 'skip' (the browser's own way), 'navigate', 'immutable', 'index'.
 export function routeOf(request, origin) {
   if (request.method !== 'GET') return 'skip'

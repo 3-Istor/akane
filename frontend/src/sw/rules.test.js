@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ASSETS_CACHE, expectedType, isShell, keepable, routeOf, shellCache, staleAssets, staleCaches } from './rules.js'
+import { ASSETS_CACHE, ROUTES, expectedType, isShell, keepable, routeOf, shellCache, staleAssets, staleCaches } from './rules.js'
 
 const ORIGIN = 'https://akane-akane.3istor.com'
 const req = (path, { method = 'GET', mode = 'cors' } = {}) => ({ url: path.startsWith('http') ? path : ORIGIN + path, method, mode })
@@ -64,5 +64,13 @@ describe('the caches of a build', () => {
   it('drops the other builds’ shells and the files gone from the build', () => {
     expect(staleCaches([ASSETS_CACHE, shellCache('old'), shellCache('new'), 'other'], 'new')).toEqual([shellCache('old')])
     expect(staleAssets([`${ORIGIN}/assets/a.js`, `${ORIGIN}/assets/b.js`], ['/assets/a.js'])).toEqual([`${ORIGIN}/assets/b.js`])
+  })
+})
+
+describe('ROUTES (static routing)', () => {
+  it('sends the API to the network and only the app’s code to the cache', () => {
+    expect(ROUTES[0]).toEqual({ condition: { urlPattern: { pathname: '/api/*' } }, source: 'network' })
+    const cached = ROUTES.filter((r) => r.source === 'cache').map((r) => r.condition.urlPattern.pathname)
+    expect(cached).toEqual(['/assets/*.js', '/assets/*.css'])
   })
 })

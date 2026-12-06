@@ -36,18 +36,23 @@ export default function Shrine({ name, corner }) {
 
   // The scene of the next part of the day comes from the cache when its hour comes (fetched once, kept a year). Not on
   // a first visit (no service worker yet): that one already fetches the app.
-  useEffect(
-    () =>
-      whenIdle(() => {
+  useEffect(() => {
+    let cancel = () => {}
+    const timer = window.setTimeout(() => {
+      cancel = whenIdle(() => {
         if (!globalThis.navigator?.serviceWorker?.controller) return
         const now = daypart()
         for (let h = 1; h <= 9; h++) {
           const later = new Date(Date.now() + h * 3600 * 1000)
           if (daypart(later) !== now) return warmAtlas(sceneName(season(later), daypart(later)), { low: true })
         }
-      }, 8000),
-    [],
-  )
+      }, 8000)
+    }, 5000)
+    return () => {
+      window.clearTimeout(timer)
+      cancel()
+    }
+  }, [])
 
   // The light changes if the app stays open across an hour boundary.
   useEffect(() => {

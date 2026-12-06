@@ -14,6 +14,17 @@ const CHECK_GAP_MS = 30 * 60 * 1000
 // A quiet moment to reload into a new version: on a tab's own screen.
 export const quietRoute = (routeName) => depthOf(routeName) === 0
 
+// The app's fonts and images fetched so far in this visit (/assets/*.woff2, *.webp).
+export function usedFiles(win = globalThis.window) {
+  try {
+    return [...new Set(win.performance.getEntriesByType('resource').map((e) => new URL(e.name).pathname))].filter((p) =>
+      /^\/assets\/[^/]+\.(woff2|webp)$/.test(p),
+    )
+  } catch {
+    return []
+  }
+}
+
 function askVersion(worker) {
   return new Promise((resolve) => {
     if (typeof MessageChannel !== 'function') return resolve(null)
@@ -75,6 +86,8 @@ export function startServiceWorker({ currentRoute, entry, nav = globalThis.navig
   sw.register('/sw.js', { updateViaCache: 'none' })
     .then((r) => {
       reg = r
+      // The fonts and pictures this visit used before the worker was there: it keeps them for the next opening.
+      sw.ready.then((ready) => ready.active?.postMessage({ type: 'keep', paths: usedFiles(win) })).catch(() => {})
       consider(r.waiting)
       r.addEventListener('updatefound', () => {
         const next = r.installing
