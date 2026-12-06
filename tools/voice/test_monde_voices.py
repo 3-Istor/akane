@@ -67,3 +67,83 @@ def test_listen_audio_has_the_opaque_key_the_app_sends(tmp_path):
         (words / f"{j['word']}.m4a").write_bytes(b"m4a")
     assert mv.copy_listen(tmp_path / "out", words) == len(jobs)
     assert all((tmp_path / "out" / "ecoute" / f"{j['key']}.m4a").read_bytes() == b"m4a" for j in jobs.values())
+
+
+# ------------------------------------------------------------- readings.json in the world
+
+def test_readings_fix_the_said_text_never_the_line_nor_its_key():
+    ov = mv.av.load_readings(mv.av.DEFAULT_READINGS, world=True)
+    jobs = {(j["npc"], j["key"]): j for j in mv.collect(overrides=ov)}
+    plain = {(j["npc"], j["key"]): j for j in mv.collect()}
+    assert jobs.keys() == plain.keys()  # the key is the hash of the line as shown: the app's
+    lecon = next(j for j in jobs.values() if j["text"] == "むかしはね、みどりも「あお」だったのよ。")
+    assert lecon["said"] == "むかしわね、みどりも「あお」だったのよ。"
+    assert lecon["overrides"] == ["むかしはね"]
+    changed = {k for k, j in jobs.items() if j["said"] != j["text"]}
+    assert {jobs[k]["npc"] for k in changed} == {"obaachan"} and len(changed) == 2
+    # The lessons' audio never sees a correction scoped to the world.
+    assert "むかしはね" not in {o["text"] for o in mv.av.load_readings(mv.av.DEFAULT_READINGS)}
+
+
+def test_a_rerun_regenerates_only_the_lines_whose_said_text_changed(tmp_path):
+    jobs = mv.collect(overrides=[{"text": "むかしはね", "say": "むかしわね"}])
+    for j in jobs:  # every file made before the correction, said as shown
+        (tmp_path / j["npc"]).mkdir(exist_ok=True)
+        (tmp_path / j["npc"] / f"{j['key']}.m4a").write_bytes(b"x")
+    todo = mv.to_make(tmp_path, jobs, {})
+    assert sorted(j["said"] for j in todo) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…"])
+    manifest = {f"{j['npc']}/{j['key']}": j["said"] for j in todo}
+    assert mv.to_make(tmp_path, jobs, manifest) == []
+    # The correction taken away: the same two are said as shown again.
+    assert {j["key"] for j in mv.to_make(tmp_path, mv.collect(), manifest)} == {j["key"] for j in todo}
+    # A missing file is always made.
+    (tmp_path / jobs[0]["npc"] / f"{jobs[0]['key']}.m4a").unlink()
+    assert jobs[0] in mv.to_make(tmp_path, jobs, manifest)
+
+
+def test_build_says_the_corrected_text_and_keeps_it_in_the_manifest(tmp_path, monkeypatch, capsys):
+    said = []
+    monkeypatch.setattr(mv, "OUT", tmp_path)
+    monkeypatch.setattr(mv.av, "list_speakers", lambda engine: [])
+    monkeypatch.setattr(mv, "style_id", lambda speakers, voice: 1)
+    monkeypatch.setattr(mv, "synthesize", lambda engine, style, text, voice: said.append(text) or b"wav")
+    monkeypatch.setattr(mv, "copy_listen", lambda: 0)
+
+    def encode(wav, stem):
+        stem.parent.mkdir(parents=True, exist_ok=True)
+        stem.with_suffix(".m4a").write_bytes(wav)
+
+    monkeypatch.setattr(mv.av, "encode_audio", encode)
+    readings = tmp_path / "r.json"
+    readings.write_text(json.dumps({"overrides": [{"text": "むかしはね", "say": "むかしわね", "scope": "monde"}]}),
+                        encoding="utf-8")
+    assert mv.main(["build", "--npc", "obaachan", "--readings", str(readings)]) == 0
+    assert "むかしわね…" in said and "むかしはね…" not in said
+    manifest = mv.read_manifest(tmp_path)
+    assert sorted(manifest.values()) == sorted(["むかしわね、みどりも「あお」だったのよ。", "むかしわね…"])
+    said.clear()
+    assert mv.main(["build", "--npc", "obaachan", "--readings", str(readings)]) == 0
+    assert said == []  # nothing new
+    assert mv.main(["build", "--npc", "obaachan", "--readings", ""]) == 0
+    assert sorted(said) == sorted(["むかしはね、みどりも「あお」だったのよ。", "むかしはね…"])
+    assert mv.read_manifest(tmp_path) == {}
+    assert not (tmp_path / mv.MANIFEST).exists()
+
+
+def test_particles_in_kana_only_lines_are_flagged_unless_corrected():
+    def job(text, seg, said=None):
+        return {"npc": "kon", "key": "k", "where": "q/s", "text": text, "said": said or text, "seg": seg}
+
+    assert mv.particle_warnings([job("ぼくはコン。", ["ぼくは", " ", "コン", "。"])])
+    assert mv.particle_warnings([job("むらへいこう！", ["むら", "へ", " ", "いこう", "！"])])
+    assert not mv.particle_warnings([job("むかしはね…", ["むかしは", " ", "ね", "…"], "むかしわね…")])
+    assert not mv.particle_warnings([job("こんにちは！", ["こんにちは", "！"])])
+    assert not mv.particle_warnings([job("駅はどこ？", ["駅は", " ", "どこ", "？"])])  # kanji: the engine parses it
+    assert not mv.particle_warnings([job("はな", ["はな"])])
+
+
+def test_lines_warns_about_particles_without_failing(capsys):
+    assert mv.main(["lines", "--npc", "kon"]) == 0
+    err = capsys.readouterr().err
+    assert "warning:" in err and "ぼくはコン。" in err
+    assert "むかしは" not in err

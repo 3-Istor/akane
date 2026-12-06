@@ -294,3 +294,18 @@ def test_readings_command_lists_the_files_of_each_override(tmp_path, capsys):
     r = tmp_path / "r.json"
     r.write_text(json.dumps({"overrides": [{"text": "存在しない", "say": "そんざいしない"}]}), encoding="utf-8")
     assert av.main(["readings", "--readings", str(r)]) == 1
+
+
+def test_a_correction_scoped_to_the_world_never_touches_the_lessons(tmp_path):
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"overrides": [{"text": "雨", "say": "あめ"},
+                                           {"text": "むかしはね", "say": "むかしわね", "scope": "monde"}]}),
+                 encoding="utf-8")
+    assert [o["text"] for o in av.load_readings(p)] == ["雨"]
+    assert sorted(o["text"] for o in av.load_readings(p, world=True)) == ["むかしはね", "雨"]
+    p.write_text(json.dumps({"overrides": [{"text": "雨", "say": "あめ", "scope": "lune"}]}), encoding="utf-8")
+    try:
+        av.load_readings(p)
+    except RuntimeError:
+        return
+    raise AssertionError("an unknown scope must be refused")

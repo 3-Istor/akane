@@ -421,8 +421,10 @@ a word without its slug); `LINES=1` lists every line for review. Table `world_it
 `room`/`x`/`y`/`rot` for the house of PR 3; private), migration `0032` chained on `0030`. Events
 `monde_quest_done`, `monde_words` (server). Voices: `tools/voice/monde_voices.py` (one file per line,
 `audio/monde/<npc>/<key>.m4a`, key = hash of voice and text, the same as `audio_key` in `app/content/monde.py`;
-`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶; `tools/voice/prompt-monde.md` makes
-them on the workstation, rerun as is when lines are added: only new keys are built). The world's own strings live in
+`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶; `readings.json` applies to the text
+said, never to the key, entries with `"scope": "monde"` only there, `manifest.json` keeps the text said when it differs so
+a rerun redoes only the files a correction changes; `lines` warns about a particle は or へ in a kana-only line;
+`tools/voice/prompt-monde.md` reruns it on the workstation for new or changed lines). The world's own strings live in
 `frontend/src/monde/strings.js` (its chunk), not in `i18n/`. `scripts/dev_server.py --monde-debug` opens every quest
 and `#/monde?give=<id>` puts an object in the bag. `POST /api/monde/debug/items` answers 404 elsewhere (a module flag
 set by the dev server, `app.services.monde.DEBUG`, never a setting: no environment variable turns it on). An inhabitant
