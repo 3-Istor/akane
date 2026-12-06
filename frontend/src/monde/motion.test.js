@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampCamera, follow, hop, light, makeFpsWatch, particles, seeded, turn, zoomFor } from './motion.js'
+import { LISIERE_DIM, clampCamera, dimColor, follow, hop, light, lisiereRect, lisiereWanted, makeFpsWatch, outsideZone, particles, seeded, turn, zoomFor } from './motion.js'
 
 describe('hop', () => {
   it('rises and lands once a tile', () => {
@@ -125,5 +125,27 @@ describe('the house', () => {
     expect(steam(0).alpha).toBeCloseTo(0)
     expect(steam(1200).y).toBeCloseTo(-7)
     expect(steam(1200).alpha).toBeCloseTo(0.55)
+  })
+})
+
+describe('la lisière', () => {
+  it('is drawn on a screen in landscape only, never in a room', () => {
+    expect(lisiereWanted(1440, 900)).toBe(true)
+    expect(lisiereWanted(1024, 768)).toBe(true)
+    expect(lisiereWanted(390, 844)).toBe(false)
+    expect(lisiereWanted(1440, 900, true)).toBe(false)
+  })
+  it('dims the light of the hour channel by channel', () => {
+    expect(dimColor(0xffffff, 0.5)).toBe(0x808080)
+    expect(dimColor(0x7a86b4, 1)).toBe(0x7a86b4)
+    expect(dimColor(light('jour').scene, LISIERE_DIM)).toBeLessThan(0xffffff)
+  })
+  it('covers the view with a margin', () => {
+    expect(lisiereRect(100, 200, 400, 300, 10)).toEqual({ x: -110, y: 40, w: 420, h: 320 })
+  })
+  it('knows a point outside the zone', () => {
+    expect(outsideZone(-1, 5, 512, 960)).toBe(true)
+    expect(outsideZone(512, 5, 512, 960)).toBe(true)
+    expect(outsideZone(10, 959, 512, 960)).toBe(false)
   })
 })
