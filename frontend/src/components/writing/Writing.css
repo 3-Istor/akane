@@ -616,7 +616,13 @@
 }
 
 .writing-path__blank {
-  color: var(--vermilion);
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0 0.05em;
+  vertical-align: -0.1em;
+  border: 2px solid var(--vermilion);
+  border-radius: 2px;
 }
 
 .writing-path__note {

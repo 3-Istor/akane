@@ -31,11 +31,11 @@ export function targetOf(item, round = 0) {
   }
 }
 
-// A word of the learner's with the kanji hidden: 「□語」.
+// A word of the learner's with the kanji hidden behind an empty square (drawn in CSS: the fonts carry no box glyph).
 function Hidden({ jp, char }) {
   return (
     <span lang="ja" className="writing-path__hidden">
-      {[...jp].map((c, i) => (c === char ? <span key={i} className="writing-path__blank" aria-label="?">□</span> : c))}
+      {[...jp].map((c, i) => (c === char ? <span key={i} className="writing-path__blank" role="img" aria-label="?" /> : c))}
     </span>
   )
 }
