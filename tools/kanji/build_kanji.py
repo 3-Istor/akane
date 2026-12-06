@@ -15,6 +15,7 @@ that still need one.
 
     python3 tools/kanji/build_kanji.py --kanjivg /tmp/kanjivg/kanji [--missing]
     python3 tools/kanji/build_kanji.py --refamily   # count the families of kanji.json again
+    python3 tools/kanji/build_kanji.py --groups --kanjivg /tmp/kanjivg/kanji   # the strokes of each component
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORDS_DIR = ROOT / "backend" / "content" / "words"
 OUT_DIR = ROOT / "backend" / "content" / "kanji"
-KVG = "{http://kanjivg.tagaini.net}"
+KVG_NAMESPACES = ("{http://kanjivg.tagaini.net}", "{https://kanjivg.tagaini.net/}")
 JOYO_GRADES = {1, 2, 3, 4, 5, 6, 8}
 
 
@@ -132,36 +133,85 @@ def path_points(d: str) -> list[tuple[float, float]]:
 
 # ---------------------------------------------------------------- KanjiVG
 
+def _kvg(el, name: str) -> str | None:
+    """A kvg: attribute, whichever namespace the file declares (http://kanjivg.tagaini.net in older releases,
+    https://kanjivg.tagaini.net/ in newer ones)."""
+    for ns in KVG_NAMESPACES:
+        value = el.get(f"{ns}{name}")
+        if value is not None:
+            return value
+    return None
+
+
 def parse_kanjivg(svg: str) -> dict:
-    """{strokes: [d...], components: [{c, original?, phon}], phon: str | None} for one KanjiVG file.
+    """{strokes, components: [{c, original?, phon, s}], phon, inner} for one KanjiVG file.
 
     Components are the top-level groups of the kanji that name an element; the pieces of a split
-    component (kvg:part) are merged. An atomic kanji has no components."""
+    component (kvg:part) are merged. `s` lists the indices (from 0) of the strokes each component draws, so a
+    screen can colour it inside the kanji (l'atelier des composants). `inner`: the code points of every element named at
+    any depth, and of the full forms of variants, so a quiz never offers 語 as a kanji without 口. An atomic kanji has no components."""
+    svg_ns = "{http://www.w3.org/2000/svg}"
     root = ET.fromstring(svg)
-    paths_group = next(g for g in root.iter("{http://www.w3.org/2000/svg}g")
+    paths_group = next(g for g in root.iter(f"{svg_ns}g")
                        if g.get("id", "").startswith("kvg:StrokePaths"))
     kanji_group = next(iter(paths_group))
-    strokes = [p.get("d") for p in kanji_group.iter("{http://www.w3.org/2000/svg}path")]
+    paths = list(kanji_group.iter(f"{svg_ns}path"))
+    strokes = [p.get("d") for p in paths]
+    index = {id(p): i for i, p in enumerate(paths)}
     components: list[dict] = []
-    seen: set[str] = set()
+    by_char: dict[str, dict] = {}
     phon = None
-    for g in kanji_group.iter("{http://www.w3.org/2000/svg}g"):
-        if g.get(f"{KVG}phon") and phon is None:
-            phon = g.get(f"{KVG}phon")
+    inner: list[str] = []
+    for g in kanji_group.iter(f"{svg_ns}g"):
+        if _kvg(g, "phon") and phon is None:
+            phon = _kvg(g, "phon")
+        if g is not kanji_group:
+            for name in (_kvg(g, "element"), _kvg(g, "original")):
+                if name and len(name) == 1 and name not in inner:
+                    inner.append(name)
     children = [g for g in kanji_group if g.tag.endswith("g")]
-    named = [g for g in children if g.get(f"{KVG}element")]
+    named = [g for g in children if _kvg(g, "element")]
     # A kanji drawn as a single named group of everything is atomic too.
-    if not (len(named) == 1 and len(children) == 1 and len(list(named[0].iter("{http://www.w3.org/2000/svg}path"))) == len(strokes)):
+    if not (len(named) == 1 and len(children) == 1 and len(list(named[0].iter(f"{svg_ns}path"))) == len(strokes)):
         for g in named:
-            c = g.get(f"{KVG}element")
-            if len(c) != 1 or c in seen:  # KanjiVG names a few shapes with codes (CDP-...): no character to show
+            c = _kvg(g, "element")
+            if len(c) != 1:  # KanjiVG names a few shapes with codes (CDP-...): no character to show
                 continue
-            seen.add(c)
-            comp = {"c": c, "phon": bool(g.get(f"{KVG}phon"))}
-            if g.get(f"{KVG}original") and g.get(f"{KVG}original") != c:
-                comp["original"] = g.get(f"{KVG}original")
+            own = [index[id(p)] for p in g.iter(f"{svg_ns}path")]
+            if c in by_char:  # the second part of a split component
+                by_char[c]["s"] = sorted(by_char[c]["s"] + own)
+                continue
+            comp = {"c": c, "phon": bool(_kvg(g, "phon"))}
+            original = _kvg(g, "original")
+            if original and original != c:
+                comp["original"] = original
+            comp["s"] = own
+            by_char[c] = comp
             components.append(comp)
-    return {"strokes": strokes, "components": components, "phon": phon}
+    # Code points, not characters: these are never shown, so the font subsetter must not count them as text.
+    return {"strokes": strokes, "components": components, "phon": phon, "inner": [ord(c) for c in inner]}
+
+
+def add_groups(data: dict, kvg_dir: Path) -> list[str]:
+    """Write the stroke indices of each component (`s`) into an existing kanji.json, from KanjiVG alone (no
+    KANJIDIC2). A kanji whose strokes or components differ from the KanjiVG at hand keeps no `s` (its screen falls
+    back to a plain highlight): the kanji left so are returned."""
+    left = []
+    for c, k in data["kanji"].items():
+        f = kanjivg_file(kvg_dir, c)
+        kv = parse_kanjivg(f.read_text(encoding="utf-8")) if f.exists() else None
+        same = (kv is not None and kv["strokes"] == k["strokes"]
+                and [x["c"] for x in kv["components"]] == [x["c"] for x in k["components"]])
+        for comp, new in zip(k["components"], kv["components"] if same else [None] * len(k["components"])):
+            if new is None:
+                comp.pop("s", None)
+            else:
+                comp["s"] = new["s"]
+        if kv is not None:
+            k["inner"] = kv["inner"]
+        if not same:
+            left.append(c)
+    return left
 
 
 def kanjivg_file(directory: Path, ch: str) -> Path:
@@ -308,6 +358,7 @@ def build(words: list[dict], kvg_dir: Path, dic: dict) -> dict:
             "strokes": [s for s in kv["strokes"] if path_points(s)],
             "components": kv["components"],
             "phon": kv["phon"],
+            "inner": kv["inner"],
         }
     return {"kanji": kanji}
 
@@ -338,6 +389,8 @@ def main(argv=None) -> int:
     ap.add_argument("--kanjivg", type=Path, help="the kanji/ folder of a KanjiVG clone")
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--missing", action="store_true", help="list the components without a keyword, and stop")
+    ap.add_argument("--groups", action="store_true",
+                    help="write the stroke indices of each component into the existing kanji.json (KanjiVG only)")
     ap.add_argument("--refamily", action="store_true",
                     help="count the families of the existing kanji.json again (no KanjiVG or KANJIDIC2 needed)")
     args = ap.parse_args(argv)
@@ -350,6 +403,13 @@ def main(argv=None) -> int:
         return 0
     if args.kanjivg is None:
         ap.error("--kanjivg is required (or --refamily)")
+    if args.groups:
+        data = json.loads(out.read_text(encoding="utf-8"))
+        left = add_groups(data, args.kanjivg)
+        out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"stroke groups for {len(data['kanji']) - len(left)} kanji -> {out}"
+              + (f"; none for {' '.join(left)} (KanjiVG differs)" if left else ""))
+        return 0
 
     words = [w for f in sorted(WORDS_DIR.glob("*.json")) for w in json.loads(f.read_text(encoding="utf-8"))]
     meanings_file = args.out / "meanings.json"

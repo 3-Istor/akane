@@ -134,8 +134,9 @@ describe('session steps put off today', () => {
     saveSessionStep('kon', { storage, day: '2026-12-06' })
     saveSessionStep('kon', { storage, day: '2026-12-06' })
     saveSessionStep('twins', { storage, day: '2026-12-06' })
+    saveSessionStep('atelier', { storage, day: '2026-12-06' })
     saveSessionStep('story', { storage, day: '2026-12-06' })
-    expect(readSessionSteps({ storage, day: '2026-12-06' })).toEqual(['kon', 'twins'])
+    expect(readSessionSteps({ storage, day: '2026-12-06' })).toEqual(['kon', 'twins', 'atelier'])
   })
 
   it('forgets them the next day', () => {

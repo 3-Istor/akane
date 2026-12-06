@@ -67,6 +67,9 @@ describe('expectsEnd', () => {
     expect(expectsEnd({ slot: { started: true } })).toBe(true)
     expect(expectsEnd({ steps: ['kon'] })).toBe(true)
   })
+  it("expects the end on a reload during the atelier's lesson, a step after the cards", () => {
+    expect(expectsEnd({ steps: ['atelier'] })).toBe(true)
+  })
   it("reads today's Home: no card left is the end, cards left (even on a recorded day) are cards", () => {
     expect(expectsEnd({ home: home({ reviews: 0, readings: 0, fresh: 0, completed_today: false }) })).toBe(true)
     expect(expectsEnd({ home: home({ reviews: 1, readings: 0, fresh: 0, completed_today: true }) })).toBe(false)

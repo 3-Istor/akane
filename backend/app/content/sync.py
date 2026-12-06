@@ -13,6 +13,8 @@ from app.content.monde import load as load_monde
 from app.content.episodes import load as load_episodes
 from app.content.monde_check import vocab as monde_vocab
 from app.content.schema import load_stories, load_words
+from app.content import atelier as atelier_content
+from app.content import kanji as kanji_content
 from app.content import twins as twins_content
 from app.content import expressions as expressions_content
 from app.content import quartiers as quartiers_content
@@ -71,6 +73,13 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
     if (content_dir / "twins.json").exists():
         twins_content.load(content_dir / "twins.json", {w.slug for w in words})
+    # L'atelier des composants: its path must be the one tools/kanji/build_atelier.py writes from kanji.json, and its
+    # hand-written notes must name components and kanji of that path.
+    kanji_dir = content_dir / "kanji"
+    if (kanji_dir / "atelier.json").exists():
+        kc = kanji_content.load(kanji_dir / "kanji.json", kanji_dir / "meanings.json", kanji_dir / "keywords.json")
+        atelier_content.load(kanji_dir / "atelier.json", kanji_dir / "atelier-notes.json", kc,
+                             kanji_dir / "atelier-stories.json")
     # Écrire, le parcours: the expressions to write stay in their file (read by the app); checked here.
     if (content_dir / "writing" / "expressions.json").exists():
         expressions_content.load(content_dir / "writing" / "expressions.json")

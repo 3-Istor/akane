@@ -19,7 +19,7 @@ from app.models import (
 )
 from app.schemas.events import SERVER_EVENTS, EventName
 from app.schemas.night import FIXED_BLOCKS, PlanIn
-from app.services import bilan, days, events, findings, kana, srs
+from app.services import atelier, bilan, days, events, findings, kana, srs
 from app.services.jlpt import weakest_section
 from app.services.language import FR, pick
 
@@ -318,6 +318,9 @@ def build_digest(db: Session, user: User, now: datetime) -> dict:
         "bilan": bilan.digest_part(db, user, now),
         # Le petit plus de Kon: practice FSRS never sees (no review, no card moved), so the night knows it happened.
         "extra": extra_digest(db, user, now),
+        # L'atelier des composants: components learned on the path, those due, the next lesson (characters only);
+        # null when the learner switched it off.
+        "atelier": atelier.digest(db, user, now) if flags["atelier"] else None,
     }
 
 

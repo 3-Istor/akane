@@ -502,6 +502,55 @@ class TwinRound(Base):
     correct: Mapped[int] = mapped_column(Integer)
     answers: Mapped[list] = mapped_column(JSON, default=list)  # [{kind, target, chosen}]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class ComponentProgress(Base):
+    """L'atelier des composants: where one learner is with one kanji component (氵, 木...), learned in a lesson. A small
+    expanding calendar of its own (1, 3, 7, 14, 30 days; a miss: 1 day), apart from FSRS: no card changes."""
+
+    __tablename__ = "component_progress"
+    __table_args__ = (UniqueConstraint("user_id", "component", name="uq_component_progress_user_id_component"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    component: Mapped[str] = mapped_column(String(8))
+    step: Mapped[int] = mapped_column(Integer, default=0)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    learned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class ComponentRound(Base):
+    """One lesson or review round of l'atelier des composants, in the session or on demand, judged by the server."""
+
+    __tablename__ = "component_rounds"
+    __table_args__ = (Index("ix_component_rounds_user_id_created_at", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    component: Mapped[str] = mapped_column(String(8))
+    kind: Mapped[str] = mapped_column(String(8))  # "lesson" or "review"
+    source: Mapped[str] = mapped_column(String(8))  # "session" or "practice"
+    total: Mapped[int] = mapped_column(Integer)
+    correct: Mapped[int] = mapped_column(Integer)
+    answers: Mapped[list] = mapped_column(JSON, default=list)  # [{id, kind, chosen, ok}]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class KanjiStory(Base):
+    """L'atelier des composants: a learner's own memory story for one kanji, shown to them instead of Akane's. Private:
+    never shown to anyone else, never sent to the night digest."""
+
+    __tablename__ = "kanji_stories"
+    __table_args__ = (UniqueConstraint("user_id", "kanji", name="uq_kanji_stories_user_id_kanji"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    kanji: Mapped[str] = mapped_column(String(4))
+    text: Mapped[str] = mapped_column(String(200))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class ScenePractice(Base):
     """Parler pour de vrai: the learner's last self-rating of one task of a scene (no FSRS), and how many tries."""
 

@@ -23,6 +23,7 @@ class ComponentOut(BaseModel):
     original: str | None  # the full form of a variant (氵 is 水)
     phonetic: bool  # KanjiVG marks it as the element that gives the sound
     page: str | None  # the kanji of Akane with its own page (the component, or its full form), if any
+    lesson: bool = False  # l'atelier des composants has a lesson on it (switch `atelier` on)
 
 
 class KanjiWordOut(BaseModel):

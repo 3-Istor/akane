@@ -7,6 +7,7 @@ import { readSlot, slotInPhase, slotOpen } from '../lib/writingPath.js'
 import { readHomeCache } from '../lib/home.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
+import SessionAtelier, { useSessionAtelier } from '../components/atelier/SessionAtelier.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -153,6 +154,9 @@ export default function Session() {
   const [writing, setWriting] = useState(null)
   // Steps after the cards put off or passed in this tab today, not offered again when coming back.
   const [passed] = useState(() => readSessionSteps())
+  // L'atelier des composants (Labo): at most one lesson or review round a day, after the twins. The server knows a
+  // lesson played or put off ("Pas aujourd'hui"), so coming back never offers it twice.
+  const [atelier, closeAtelier] = useSessionAtelier()
   // While loading, the screen is laid out as it will most likely be once the answer comes, so nothing moves:
   // the cards' layout (the sun behind the card, a card-sized sheet), or the calm end when this device knows no
   // card is left today (the day recorded, the writing slot begun, a step after the cards passed, Home's counts at 0).
@@ -452,6 +456,11 @@ export default function Session() {
   const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
   const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
+  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && !showWriting && phase === 'end'
+  // A reload during the lesson is a step after the cards: the screen waits for it in the calm layout.
+  useEffect(() => {
+    if (showAtelier) saveSessionStep('atelier')
+  }, [showAtelier])
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -547,6 +556,8 @@ export default function Session() {
         </Suspense>
       )}
 
+      {showAtelier && <SessionAtelier round={atelier} onClose={closeAtelier} />}
+
       {phase === 'cards' && !showWake && (
         <KonTrail total={progress.total} done={progress.done} current={progress.done} label={t('session.trail')} mood={mood} beat={beat} />
       )}
@@ -641,7 +652,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showWriting && (
+      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -658,7 +669,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showWriting && (
+      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />
