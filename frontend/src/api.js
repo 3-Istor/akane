@@ -459,6 +459,12 @@ export const postWritingAttempt = (exercise, chars) => request('POST', '/writing
 export const postWritingReview = (key, rating, shadow) => request('POST', '/writing/reviews', { key, rating, shadow })
 // -> {kanji: [{char, misses, attempts, meaning}], kana: [{char, misses, attempts}]}: missed often, private.
 export const getWritingMisses = () => request('GET', '/writing/misses')
+// Écrire, le parcours: the day's slot (the cards due, then new kanji, an expression, a sentence) and its parts.
+export const getWritingToday = () => request('GET', '/writing/today')
+// The session's slot is over for this Paris day, on every device (action: skip | elsewhere | stop | done | budget).
+export const closeWritingSlot = (action) => request('POST', '/writing/today/close', { action })
+export const getWritingKanji = (char) => request('GET', `/writing/kanji${char ? `?char=${encodeURIComponent(char)}` : ''}`)
+export const getWritingExpressions = () => request('GET', '/writing/expressions')
 // Les jumeaux (Labo switch `twins`). -> {round: {key, origin, yours, hook, words, questions} | null}
 export const getTwinsToday = () => request('GET', '/twins/today')
 // -> {groups: [{key, origin, yours, words: [{slug, jp, reading, meaning}], step, due, due_now}], waiting} (403: off)

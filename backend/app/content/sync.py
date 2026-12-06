@@ -14,6 +14,7 @@ from app.content.episodes import load as load_episodes
 from app.content.monde_check import vocab as monde_vocab
 from app.content.schema import load_stories, load_words
 from app.content import twins as twins_content
+from app.content import expressions as expressions_content
 from app.content import quartiers as quartiers_content
 from app.content import origins as origins_content
 from app.models import Item, Story
@@ -71,6 +72,9 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
     if (content_dir / "twins.json").exists():
         twins_content.load(content_dir / "twins.json", {w.slug for w in words})
+    # Écrire, le parcours: the expressions to write stay in their file (read by the app); checked here.
+    if (content_dir / "writing" / "expressions.json").exists():
+        expressions_content.load(content_dir / "writing" / "expressions.json")
     # Les quartiers (districts and the rings of their words) stay in their files; checked against the words here.
     if (content_dir / "quartiers.json").exists():
         themes = _themes_of(content_dir / "words")
