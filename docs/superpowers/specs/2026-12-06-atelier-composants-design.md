@@ -178,8 +178,8 @@ Tout sous l'interrupteur `atelier` (403 éteint, sauf `today` qui répond `{roun
 Le chemin a la forme `{"paliers": [{"n", "components": [...]}]}`, celle que lit le parcours d'écriture de la PR #62
 (`writing_path._atelier_paliers`).
 
-Budgets de service (`tools/qos/backend-budget.json`, jeu lourd, PostgreSQL) : `today` 32 ms au p95 pour un budget de
-100, le tour d'un composant 25 ms (100), la vue d'ensemble 11 ms (50).
+Budgets de service (`tools/qos/backend-budget.json`, jeu lourd, PostgreSQL) : `today` 24 ms au p95 pour un budget de
+100, le tour d'un composant 29 ms (100), la vue d'ensemble 10 ms (50).
 
 ## Le résumé de nuit
 

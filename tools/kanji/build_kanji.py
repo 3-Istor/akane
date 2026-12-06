@@ -148,8 +148,8 @@ def parse_kanjivg(svg: str) -> dict:
 
     Components are the top-level groups of the kanji that name an element; the pieces of a split
     component (kvg:part) are merged. `s` lists the indices (from 0) of the strokes each component draws, so a
-    screen can colour it inside the kanji (l'atelier des composants). `inner`: every element named at any depth, and
-    the full forms of variants, so a quiz never offers 語 as a kanji without 口. An atomic kanji has no components."""
+    screen can colour it inside the kanji (l'atelier des composants). `inner`: the code points of every element named at
+    any depth, and of the full forms of variants, so a quiz never offers 語 as a kanji without 口. An atomic kanji has no components."""
     svg_ns = "{http://www.w3.org/2000/svg}"
     root = ET.fromstring(svg)
     paths_group = next(g for g in root.iter(f"{svg_ns}g")
@@ -188,7 +188,8 @@ def parse_kanjivg(svg: str) -> dict:
             comp["s"] = own
             by_char[c] = comp
             components.append(comp)
-    return {"strokes": strokes, "components": components, "phon": phon, "inner": "".join(inner)}
+    # Code points, not characters: these are never shown, so the font subsetter must not count them as text.
+    return {"strokes": strokes, "components": components, "phon": phon, "inner": [ord(c) for c in inner]}
 
 
 def add_groups(data: dict, kvg_dir: Path) -> list[str]:

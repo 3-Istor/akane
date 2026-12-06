@@ -169,7 +169,7 @@ def questions(at, kc, c: str, seed: str, kind: str, known: set[str], user_id: in
     forms = {c, note.get("from")} - {None}
     # Never a kanji that holds the component at any depth (語 holds 口 inside 言), nor the component itself.
     others = [ch for ch in kc.kanji if ch not in mine and ch not in forms and kc.kanji[ch]["components"]
-              and not forms & set(kc.kanji[ch].get("inner", ""))]
+              and not forms & {chr(cp) for cp in kc.kanji[ch].get("inner", [])}]
     used: set[str] = set()
     out = []
     for n, q in enumerate(PLAN[kind]):

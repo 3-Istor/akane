@@ -121,14 +121,14 @@ def test_a_spot_question_never_offers_a_kanji_holding_the_component_deeper():
         for q in service.questions(at, kc, "口", str(seed), "review", set(), 1, "fr"):
             if q["kind"] == "spot":
                 for ch in (x["id"] for x in q["choices"] if x["id"] != q["_answer"]):
-                    assert "口" not in kc.kanji[ch].get("inner", ""), ch  # never 語 (口 inside 言)
+                    assert ord("口") not in kc.kanji[ch].get("inner", []), ch  # never 語 (口 inside 言)
 
 
 def test_a_lookalike_makes_a_distractor_and_a_guess_says_why():
     at, kc = atelier_content.content(), kanji_content.content()
     qs = service.questions(at, kc, "氵", "2026-12-06", "lesson", set(), 1, "fr")
     spots = [q for q in qs if q["kind"] == "spot"]
-    assert all(any("冫" in kc.kanji[x["id"]].get("inner", "") for x in q["choices"]) for q in spots)  # 冷 or 冬
+    assert all(any(ord("冫") in kc.kanji[x["id"]].get("inner", []) for x in q["choices"]) for q in spots)  # 冷 or 冬
     guess = next(q for q in qs if q["kind"] == "guess")
     assert guess["_why"]["verdict"] == "clear"  # 海, 池... follow their water
     assert guess["prompt"] not in [k for k in service.shown_kanji(at, "氵", set())]  # a kanji not shown before
