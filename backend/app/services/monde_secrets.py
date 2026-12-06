@@ -18,6 +18,10 @@ from app.services import days, events, monde, srs
 from app.services.language import pick
 
 EMOTE_WITHIN = timedelta(seconds=30)
+# The world locks at midnight until the new day's session is done; Suzu speaks from 00:00 to 00:15 (bible section 9,
+# secret 16). So for a learner whose session of the day just ended is done, the secrets stay reachable this long after
+# midnight (the world already open on the screen), and "the last word retained of the day" reads that day.
+MIDNIGHT_GRACE = "00:15"
 
 
 def _target(sec: content.Secret, zone: content.Zone, now: datetime) -> tuple[float, float] | None:
@@ -33,8 +37,12 @@ def _target(sec: content.Secret, zone: content.Zone, now: datetime) -> tuple[flo
 
 
 def _last_retained(db: Session, user: User, now: datetime, lang: str) -> dict | None:
-    """The last word retained today (Paris), what Suzu says at midnight: a meaning card that became solid today."""
-    start = datetime.combine(days.today(now), datetime.min.time(), tzinfo=days.PARIS).astimezone(timezone.utc)
+    """The last word retained in the day (Paris), what Suzu says at midnight: a meaning card that became solid that
+    day. Just after midnight (MIDNIGHT_GRACE) the day is the one that just ended (and these few minutes)."""
+    day = days.today(now)
+    if _just_after_midnight(now):
+        day -= timedelta(days=1)
+    start = datetime.combine(day, datetime.min.time(), tzinfo=days.PARIS).astimezone(timezone.utc)
     row = db.execute(
         select(Item.slug, Item.jp, Item.reading, Item.meaning_fr, Item.meaning_en).join(Card, Card.item_id == Item.id)
         .where(Card.user_id == user.id, Card.kind == srs.MEANING, Card.verified.is_(True),
@@ -74,9 +82,22 @@ def found_out(db: Session, user: User, row: WorldPlayer, lang: str) -> list[dict
     return sorted(cards, key=lambda c: c["found_at"], reverse=True)
 
 
+def _just_after_midnight(now: datetime) -> bool:
+    return now.astimezone(days.PARIS).strftime("%H:%M") < MIDNIGHT_GRACE
+
+
+def _guard(db: Session, user: User, now: datetime) -> None:
+    """The world's guard, with the minutes after midnight for a learner whose session of the ended day is done."""
+    try:
+        monde._guard(db, user, now)
+    except monde.Locked:
+        if not (_just_after_midnight(now) and monde.completed_on(db, user, days.today(now) - timedelta(days=1))):
+            raise
+
+
 def find(db: Session, user: User, now: datetime, secret_id: str, where, lang: str) -> dict:
     """POST /api/monde/secrets/{id}: {found: false} when it is not there now, else {found: true, first, secret}."""
-    monde._guard(db, user, now)
+    _guard(db, user, now)
     world = content.content()
     sec = world.secrets.get(secret_id)
     if sec is None:

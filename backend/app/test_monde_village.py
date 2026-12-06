@@ -315,11 +315,12 @@ def test_suzu_says_the_last_word_retained_today_at_midnight(client, synced):
     walk_to(client, "sanctuaire", 7, 6)
     assert secret(client, "suzu-minuit", 7, 6, "sanctuaire").json() == {"found": False}
     clock["now"] = datetime(2026, 12, 7, 23, 5, tzinfo=timezone.utc)  # 00:05 in Paris, the next day
-    session_done(synced, user)
-    card.last_review = clock["now"]
-    synced.commit()
+    # The new day's session is not done: the world is open still these few minutes for yesterday's, and Suzu says
+    # the last word retained in the day that just ended.
     res = secret(client, "suzu-minuit", 7, 6, "sanctuaire").json()
     assert res["found"] and res["secret"]["said"]["slug"] == "neko" and res["secret"]["word"] is None
+    clock["now"] = datetime(2026, 12, 7, 23, 20, tzinfo=timezone.utc)  # 00:20: locked until today's session
+    assert secret(client, "suzu-minuit", 7, 6, "sanctuaire").status_code == 409
     assert synced.query(Card).filter_by(user_id=user.id).count() == 1  # nothing written to the reviews
 
 
