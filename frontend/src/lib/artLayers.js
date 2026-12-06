@@ -238,7 +238,14 @@ function cssUrl(svgText) {
 // picture. `css`: the picture's original <style> text; `vars`: CSS variables the picture reads from the page
 // (`--bandana`), written into the pieces since an image does not inherit them; `once`: one-shot moves play once.
 // Returns null when there is nothing to move.
-export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverride } = {}) {
+//
+// `sweeps` (offline, tools/art/flatten.py: « décor plat, calques vivants »): the box each moving part of the root
+// sweeps over its whole animation, in the picture's units (a Map from element to box). The still elements of the root
+// then sink as low as they can: an element goes under every moving part that never covers it, so the picture becomes
+// one flat background and a few small pieces over the parts that do pass under them, the painting order kept wherever
+// two things overlap. Elements and parts outside the frame are dropped. `raw`: pieces keep their SVG text
+// (`svg`) instead of a data URL, for the offline rasteriser.
+export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverride, sweeps = null, raw = false } = {}) {
   const { keyframes, rules } = parseArtStyle(css)
   if (!rules.size) return null
   const byName = new Map(keyframes.map(parseKeyframes).filter(Boolean).map((k) => [k.name, k]))
@@ -338,7 +345,8 @@ export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverri
     const svgText =
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[box.x, box.y, box.width, box.height].map(round).join(' ')}"` +
       ` width="${round(box.width)}" height="${round(box.height)}">${head}${markup}</svg>`
-    return { src: cssUrl(svgText), box: { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) } }
+    const at = { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) }
+    return raw ? { svg: svgText, box: at } : { src: cssUrl(svgText), box: at }
   }
 
   // A group's layers in its own coordinates. `limit`: the frame of the whole picture (root group only).
@@ -398,6 +406,81 @@ export function splitArt(svg, css, { vars = {}, once = false, frame: frameOverri
     }
   }
 
-  const root = layers(svg, (m) => m, frame)
+  // The root with its still elements sunk under the moving parts that never cover them (see `sweeps` above).
+  function flatLayers() {
+    const all = items(svg)
+    const boxOf = (el) => {
+      try {
+        const b = pad(mapBox(rel(svg, el), el.getBBox()))
+        return b.width > 0 && b.height > 0 ? b : null
+      } catch {
+        return null
+      }
+    }
+    const moves = []
+    const placed = [] // {el, box, layer}: layer j is drawn above moves[j - 1] and under moves[j]
+    for (const item of all) {
+      if (item.move) {
+        const sweep = sweeps.get(item.move) ?? null
+        if (sweep && !overlaps(sweep, frame)) continue // never seen in the frame
+        moves.push({ el: item.move, sweep })
+        continue
+      }
+      for (const el of item.still) {
+        const box = boxOf(el)
+        if (box && !overlaps(box, frame)) continue
+        // Unmeasurable: kept where it was, over every part before it.
+        let layer = box ? 0 : moves.length
+        if (box) {
+          moves.forEach((m, j) => {
+            if (!m.sweep || overlaps(m.sweep, box)) layer = j + 1
+          })
+          for (const p of placed) if (p.layer > layer && (!p.box || overlaps(p.box, box))) layer = p.layer
+        }
+        placed.push({ el, box, layer })
+      }
+    }
+    const out = []
+    for (let j = 0; j <= moves.length; j++) {
+      // A layer's elements in clusters that do not touch one another: one image each, so a few things spread over
+      // the frame do not make a whole frame of transparent pixels. Clusters never overlap, so their order is free.
+      for (const cluster of clusters(placed.filter((p) => p.layer === j))) {
+        const u = unionBox(cluster.map((p) => p.box ?? frame))
+        const box = u && pad(u, frame)
+        if (box && box.width > 0 && box.height > 0) {
+          out.push({ still: image(stillMarkup(svg, cluster.map((p) => p.el)), box) })
+        }
+      }
+      if (j < moves.length) out.push({ move: part(svg, moves[j].el) })
+    }
+    return out
+  }
+
+  const root = sweeps ? flatLayers() : layers(svg, (m) => m, frame)
   return { frame, layers: root, pieces }
+}
+
+// Groups items {box} whose boxes overlap, directly or through others (an item without a box touches everything),
+// each group in the items' order.
+export function clusters(items) {
+  const parent = items.map((_, i) => i)
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])))
+  for (let i = 0; i < items.length; i++) {
+    for (let k = 0; k < i; k++) {
+      const a = items[i].box
+      const b = items[k].box
+      if (!a || !b || overlaps(a, b)) parent[find(i)] = find(k)
+    }
+  }
+  const groups = new Map()
+  items.forEach((item, i) => {
+    const root = find(i)
+    if (!groups.has(root)) groups.set(root, [])
+    groups.get(root).push(item)
+  })
+  return [...groups.values()]
+}
+
+export function overlaps(a, b) {
+  return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
 }

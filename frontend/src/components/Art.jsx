@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fitFrame, splitArt, stillCss } from '../lib/artLayers.js'
 import { reducedMotion } from '../lib/motion.js'
 import './Art.css'
@@ -42,21 +42,48 @@ export function useArt(name) {
 export const stillSvg = (svg) => svg.replace(/animation:[^;}"]*/g, 'animation:none')
 const styleOf = (svg) => /<style>([\s\S]*?)<\/style>/.exec(svg)?.[1] ?? ''
 
+// A measure in the page's performance timeline (QoS tests and the console read it); never in the way.
+function mark(label, start) {
+  try {
+    performance.measure(label, { start, end: performance.now() })
+  } catch {
+    // an old browser: no measure
+  }
+}
+
 // The pieces of each living picture (lib/artLayers.js), split once per visit.
 const models = new Map()
-function buildLayers(doc, layers, moves) {
+
+// A still piece: its own image (a data URL made in the page), or a region of a pre-rendered atlas (the flat scenes,
+// `atlas` = {url, density, size}): a box painting that region of the atlas, scaled exactly to the piece's box.
+function buildLayers(doc, layers, moves, atlas) {
   const frag = doc.createDocumentFragment()
   for (const layer of layers) {
     if (layer.still) {
-      const img = doc.createElement('img')
-      img.className = 'art__piece'
-      img.alt = ''
-      img.draggable = false
-      img.decoding = 'async'
       const { x, y, width, height } = layer.still.box
-      Object.assign(img.style, { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` })
-      img.src = layer.still.src
-      frag.appendChild(img)
+      const box = { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` }
+      const at = atlas && layer.still.at?.[atlas.density]
+      if (at) {
+        const piece = doc.createElement('div')
+        piece.className = 'art__piece'
+        const sx = at[2] / width
+        const sy = at[3] / height
+        Object.assign(piece.style, box, {
+          backgroundImage: `url("${atlas.url}")`,
+          backgroundSize: `${atlas.size[0] / sx}px ${atlas.size[1] / sy}px`,
+          backgroundPosition: `${-at[0] / sx}px ${-at[1] / sy}px`,
+        })
+        frag.appendChild(piece)
+      } else if (layer.still.src) {
+        const img = doc.createElement('img')
+        img.className = 'art__piece'
+        img.alt = ''
+        img.draggable = false
+        img.decoding = 'async'
+        Object.assign(img.style, box)
+        img.src = layer.still.src
+        frag.appendChild(img)
+      }
     } else {
       const part = doc.createElement('div')
       part.className = 'art__part'
@@ -65,7 +92,7 @@ function buildLayers(doc, layers, moves) {
       move.className = 'art__move'
       move.style.transformOrigin = `${layer.move.origin[0]}px ${layer.move.origin[1]}px`
       if (layer.move.web) moves.push([move, layer.move.web])
-      move.appendChild(buildLayers(doc, layer.move.layers, moves))
+      move.appendChild(buildLayers(doc, layer.move.layers, moves, atlas))
       part.appendChild(move)
       frag.appendChild(part)
     }
@@ -73,27 +100,11 @@ function buildLayers(doc, layers, moves) {
   return frag
 }
 
-// Turns a still inline picture into its living version: still images painted once and the moving parts in boxes of
-// their own that the compositor moves (transform, opacity). Paused out of sight or while the page is hidden (motion.js);
-// never under reduced motion. Returns the cleanup.
-function bringToLife(host, { name, css, once, viewBox }) {
-  const svg = host.querySelector(':scope > svg')
-  if (!svg || typeof ResizeObserver !== 'function' || typeof svg.getBBox !== 'function' || typeof svg.animate !== 'function') {
-    return () => {}
-  }
-  const bandana = css.includes('var(--bandana') ? getComputedStyle(host).getPropertyValue('--bandana').trim() : ''
-  const key = `${name}|${viewBox ?? ''}|${once ? 1 : 0}|${bandana}`
-  let model = models.get(key)
-  if (model === undefined) {
-    try {
-      model = splitArt(svg, css, { once, vars: bandana ? { '--bandana': bandana } : {} })
-    } catch {
-      model = null // a picture we cannot split stays still
-    }
-    models.set(key, model)
-  }
-  if (!model) return () => {}
-
+// Draws a split picture (`model`: frame and layers) in `host`, over the box `target()` gives (in the host's layout
+// pixels), and plays its moves on the compositor once `ready` resolves (every image decoded), paused out of sight or
+// while the page is hidden; `still`: no move at all (reduced motion). `onAlive` runs when the pieces are shown.
+// Returns the cleanup.
+export function mountModel(host, model, { target, observe, ready, atlas, still = false, onAlive = () => {}, onDead = () => {} }) {
   const doc = host.ownerDocument
   const clip = doc.createElement('span')
   clip.className = 'art__clip'
@@ -106,33 +117,22 @@ function bringToLife(host, { name, css, once, viewBox }) {
   root.className = 'art__part'
   root.style.transform = `translate(${-frame.x}px,${-frame.y}px)`
   const moves = []
-  root.appendChild(buildLayers(doc, model.layers, moves))
+  root.appendChild(buildLayers(doc, model.layers, moves, atlas))
   stage.appendChild(root)
   clip.appendChild(stage)
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
   host.appendChild(clip)
 
   const place = () => {
-    // Where the still picture is drawn in its host (an <svg> has no offsetLeft): in layout pixels, so a scaled
-    // ancestor (a View Transition, a zoom) does not change the result.
-    const box = svg.getBoundingClientRect()
-    const hb = host.getBoundingClientRect()
-    const k = hb.width ? host.offsetWidth / hb.width : 1
-    const width = box.width * k
-    const height = box.height * k
-    const fit = fitFrame(width, height, frame.width, frame.height)
+    const box = target()
+    const fit = box && fitFrame(box.width, box.height, frame.width, frame.height)
     if (!fit) return
-    Object.assign(clip.style, {
-      left: `${(box.left - hb.left) * k - host.clientLeft}px`,
-      top: `${(box.top - hb.top) * k - host.clientTop}px`,
-      width: `${width}px`,
-      height: `${height}px`,
-    })
+    Object.assign(clip.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
     stage.style.transform = `translate(${fit.x}px,${fit.y}px) scale(${fit.s})`
   }
   place()
   const ro = new ResizeObserver(place)
-  ro.observe(svg)
+  ro.observe(observe)
 
   // The moves start once the pieces are shown (an animation started on a hidden element stays on the main thread in
   // Chrome), and pause while the picture is out of sight or the page hidden.
@@ -154,19 +154,12 @@ function bringToLife(host, { name, css, once, viewBox }) {
   io?.observe(host)
   doc.addEventListener('visibilitychange', apply)
 
-  // The still picture stays until every piece is ready, so nothing blinks out; a piece that cannot be drawn keeps the
-  // still picture for good.
   let tick = 0
-  const ready = (img) =>
-    img.decode
-      ? img.decode()
-      : img.complete
-        ? Promise.resolve()
-        : new Promise((ok, ko) => Object.assign(img, { onload: ok, onerror: ko }))
-  const imgs = [...clip.querySelectorAll('img')]
-  Promise.all(imgs.map(ready)).then(() => {
+  ready(clip).then(() => {
     if (!live) return
+    onAlive()
     host.classList.add('art--alive')
+    if (still) return
     tick = requestAnimationFrame(() => {
       if (!live) return
       try {
@@ -176,6 +169,7 @@ function bringToLife(host, { name, css, once, viewBox }) {
         for (const a of anims) a.cancel()
         anims = []
         host.classList.remove('art--alive')
+        onDead()
         return
       }
       apply()
@@ -193,6 +187,70 @@ function bringToLife(host, { name, css, once, viewBox }) {
   }
 }
 
+const decodeImg = (img) =>
+  img.decode
+    ? img.decode()
+    : img.complete
+      ? Promise.resolve()
+      : new Promise((ok, ko) => Object.assign(img, { onload: ok, onerror: ko }))
+
+// Turns a still inline picture into its living version: still images painted once and the moving parts in boxes of
+// their own that the compositor moves (transform, opacity). Paused out of sight or while the page is hidden (motion.js);
+// never under reduced motion. Returns the cleanup.
+function bringToLife(host, { name, css, once, viewBox }) {
+  const svg = host.querySelector(':scope > svg')
+  if (!svg || typeof ResizeObserver !== 'function' || typeof svg.getBBox !== 'function' || typeof svg.animate !== 'function') {
+    return () => {}
+  }
+  const bandana = css.includes('var(--bandana') ? getComputedStyle(host).getPropertyValue('--bandana').trim() : ''
+  const key = `${name}|${viewBox ?? ''}|${once ? 1 : 0}|${bandana}`
+  let model = models.get(key)
+  if (model === undefined) {
+    const t0 = performance.now()
+    try {
+      model = splitArt(svg, css, { once, vars: bandana ? { '--bandana': bandana } : {} })
+    } catch {
+      model = null // a picture we cannot split stays still
+    }
+    models.set(key, model)
+    mark(`akane:split:${name}`, t0)
+  }
+  if (!model) return () => {}
+  const t1 = performance.now()
+  return mountModel(host, model, {
+    observe: svg,
+    // Where the still picture is drawn in its host (an <svg> has no offsetLeft): in layout pixels, so a scaled
+    // ancestor (a View Transition, a zoom) does not change the result.
+    target: () => {
+      const box = svg.getBoundingClientRect()
+      const hb = host.getBoundingClientRect()
+      const k = hb.width ? host.offsetWidth / hb.width : 1
+      return {
+        left: (box.left - hb.left) * k - host.clientLeft,
+        top: (box.top - hb.top) * k - host.clientTop,
+        width: box.width * k,
+        height: box.height * k,
+      }
+    },
+    // The still picture stays until every piece is ready, so nothing blinks out; a piece that cannot be drawn keeps
+    // the still picture for good.
+    ready: (clip) => Promise.all([...clip.querySelectorAll('img')].map(decodeImg)),
+    onAlive: () => mark(`akane:alive:${name}`, t1),
+  })
+}
+
+// Waits for a quiet moment of the main thread (at most `timeout` ms), so splitting a picture never delays the first
+// paint of a screen: the still picture is shown meanwhile.
+export function whenIdle(fn, timeout = 600) {
+  const w = globalThis.window
+  if (typeof w?.requestIdleCallback === 'function') {
+    const id = w.requestIdleCallback(fn, { timeout })
+    return () => w.cancelIdleCallback(id)
+  }
+  const id = setTimeout(fn, 50)
+  return () => clearTimeout(id)
+}
+
 // `still`: drawn once, never moving (lists, grids, small repeated pictures). Otherwise the picture lives: its own loops
 // play on the compositor, paused out of sight, still under reduced motion.
 // `once`: one-shot moves (hop, sparkle, stamp) play a single time instead of looping.
@@ -207,9 +265,19 @@ export default function Art({ name, className = '', once = false, decorative = f
   if (svg && label) svg = svg.replace(/aria-label="[^"]*"/, `aria-label="${label.replace(/"/g, '&quot;')}"`)
   const classes = ['art', className].filter(Boolean).join(' ')
 
-  useLayoutEffect(() => {
+  // Split after the still picture is painted, in an idle moment (60 to 90 ms for a shrine scene at CPU x4: never on the
+  // way of a screen's first paint).
+  useEffect(() => {
     if (still || !raw || !host.current || reducedMotion()) return undefined
-    return bringToLife(host.current, { name, css: styleOf(raw), once, viewBox })
+    const el = host.current
+    let stop = () => {}
+    const cancel = whenIdle(() => {
+      stop = bringToLife(el, { name, css: styleOf(raw), once, viewBox })
+    })
+    return () => {
+      cancel()
+      stop()
+    }
   }, [svg, still, once, name, viewBox, raw, tint])
 
   // The markup is our own static files, never user input.

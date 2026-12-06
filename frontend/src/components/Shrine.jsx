@@ -3,6 +3,8 @@ import { useT } from '../i18n/index.js'
 import { pauseOffscreen } from '../lib/motion.js'
 import { daypart, FACTS, GREETINGS, nextFact, sceneName, season } from '../lib/universe.js'
 import Art from './Art.jsx'
+import { whenIdle } from './Art.jsx'
+import FlatScene, { hasFlat, warmAtlas } from './FlatScene.jsx'
 import './Shrine.css'
 
 // The shrine at the top of the home screen, lit for the time of day. Tapping it makes Kon call out
@@ -29,6 +31,19 @@ export default function Shrine({ name, corner }) {
   // repainted for no one (mouvement.md, section 7).
   useEffect(() => pauseOffscreen(stage.current), [])
 
+  // The scene of the next part of the day comes from the cache when its hour comes (fetched once, kept a year).
+  useEffect(
+    () =>
+      whenIdle(() => {
+        const now = daypart()
+        for (let h = 1; h <= 9; h++) {
+          const later = new Date(Date.now() + h * 3600 * 1000)
+          if (daypart(later) !== now) return warmAtlas(sceneName(season(later), daypart(later)), { low: true })
+        }
+      }, 8000),
+    [],
+  )
+
   // The light changes if the app stays open across an hour boundary.
   useEffect(() => {
     const id = setInterval(() => {
@@ -47,7 +62,11 @@ export default function Shrine({ name, corner }) {
   return (
     <section ref={stage} className={`shrine shrine--${part} shrine--${time}${corner ? ' shrine--corner' : ''}`} aria-label={t('shrine.label')}>
       <button type="button" className="shrine__stage" onClick={tap} aria-label={t('shrine.tap')}>
-        <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
+        {hasFlat(sceneName(time, part)) ? (
+          <FlatScene name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" />
+        ) : (
+          <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
+        )}
         <span className="shrine__greeting">
           <span lang="ja" className="shrine__greeting-jp">
             {greeting.jp}
