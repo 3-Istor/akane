@@ -1,0 +1,18 @@
+{
+  "id": "d-rai-kaban",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "わすれもの",
+  "title_fr": "L'oubli de Rai",
+  "title_en": "Rai's forgotten thing",
+  "giver": "rai",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": ["dore", "mou", "boku", "kaban", "bentou", "douzo"],
+  "new_words": [],
+  "steps": [
+    {"id": "oubli", "type": "talk", "npc": "rai", "lines": [{"who": "rai", "seg": [{"t": "あっ", "g": "ah !", "ge": "oh!"}, {"t": "！"}, {"t": " "}, {"t": "わすれもの", "g": "un objet oublié (de わすれる)", "ge": "something forgotten (from わすれる)"}, {"t": "！"}], "fr": "Ah ! J'ai oublié quelque chose !", "en": "Oh! I forgot something!", "pose": "triste"}]},
+    {"id": "ecouter", "type": "listen", "npc": "rai", "word": "kaban", "prompt": [{"who": "rai", "seg": [{"t": "すず", "g": "Suzu, la clochette du sanctuaire", "ge": "Suzu, the shrine's bell", "s": "monde-suzu"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "こえ", "g": "voix", "ge": "voice"}, {"t": "を", "g": "particule de l'objet (lire « o »)", "ge": "object particle (read \"o\")"}, {"t": " "}, {"t": "きいて", "g": "écoute (de きく)", "ge": "listen (from きく)"}, {"t": "！"}, {"t": " "}, {"t": "どれ", "g": "lequel", "ge": "which one", "s": "dore"}, {"t": "？"}], "fr": "Écoute la voix de Suzu ! Lequel ?", "en": "Listen to Suzu's voice! Which one?"}], "board": [{"obj": "kasa", "n": 1}, {"obj": "kaban", "n": 1}, {"obj": "hako", "n": 1}], "want": {"obj": "kaban", "count": 1}, "wrong": {"obj": [{"who": "rai", "seg": [{"t": "ちがう", "g": "ce n'est pas ça (de ちがう)", "ge": "that's not it (from ちがう)"}, {"t": "！"}, {"t": " "}, {"t": "もう", "g": "déjà", "ge": "already", "s": "mou"}, {"t": " "}, {"t": "いっかい", "g": "une fois (de plus)", "ge": "more time"}, {"t": "！"}], "fr": "Non ! Encore une fois !", "en": "No! Once more!"}]}, "after": [{"who": "rai", "seg": [{"t": "それ", "g": "cela", "ge": "that"}, {"t": "！"}, {"t": " "}, {"t": "ぼく", "g": "je", "ge": "I", "s": "boku"}, {"t": "の", "g": "de (possession)", "ge": "'s, of"}, {"t": " "}, {"t": "かばん", "g": "sac", "ge": "bag", "s": "kaban"}, {"t": "！"}, {"t": " "}, {"t": "ありがとう", "g": "merci (familier)", "ge": "thanks"}, {"t": "！"}], "fr": "Ça ! Mon sac ! Merci !", "en": "That's it! My bag! Thanks!", "pose": "joie"}, {"who": "rai", "seg": [{"t": "べんとう", "g": "panier-repas", "ge": "boxed lunch", "s": "bentou"}, {"t": "、"}, {"t": "どうぞ", "g": "je vous en prie", "ge": "please", "s": "douzo"}, {"t": "！"}], "fr": "Un bentō, tiens !", "en": "A bento, here!"}]}
+  ],
+  "rewards": [{"item": "bentou"}]
+}

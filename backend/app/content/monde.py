@@ -81,6 +81,24 @@ class When(_Strict):
     not_flag: str | None = None
     has_item: str | None = None
     word_state: WordState | None = None
+    # PR 5: the hour (Paris, "HH:MM", start included, end excluded, may wrap over midnight), the day of the week, the
+    # village's weather of the day (services/monde.py `weather`) and the full moon (within a day of it).
+    hours: tuple[str, str] | None = None
+    weekday_in: list[Literal["lun", "mar", "mer", "jeu", "ven", "sam", "dim"]] | None = None
+    weather_in: list[Literal["clair", "pluie", "neige"]] | None = None
+    full_moon: bool | None = None
+
+    @field_validator("hours")
+    @classmethod
+    def _hours(cls, v):
+        if v is None:
+            return v
+        for h in v:
+            if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", h):
+                raise ValueError(f"hours: HH:MM, not {h!r}")
+        if v[0] == v[1]:
+            raise ValueError("hours: an empty span")
+        return v
 
     @field_validator("date_between")
     @classmethod
@@ -100,6 +118,13 @@ class When(_Strict):
     def only_time(self) -> bool:
         """True when the only conditions are the hour and the season (what a check can try every case of)."""
         return all(getattr(self, k) is None for k in type(self).model_fields if k not in ("daypart_in", "season_in"))
+
+    def only_clock(self) -> bool:
+        """True when it reads nothing but the clock and the sky (the browser can tell it: an inhabitant's hours)."""
+        return all(getattr(self, k) is None for k in type(self).model_fields if k not in CLOCK_KEYS)
+
+
+CLOCK_KEYS = ("daypart_in", "season_in", "date_between", "hours", "weekday_in", "weather_in", "full_moon")
 
 
 class Idle(_Strict):
@@ -371,6 +396,14 @@ class Prop(_Strict):
     sign: str | None = None  # a sign of panneaux.json, read with its arrows
     stall: list[Stock] | None = None  # what the stall shows (decor; a `pick` step brings its own board)
     door: tuple[int, int] | None = None  # a house one enters: the exit tile a touch on it walks to
+    # PR 5: shown only while this holds (the clock and the sky only: the snowman in winter, the rain cat); a garland
+    # lit by a district's retained words (GET /api/map); the mist's sign of an area, shown while it is closed; the
+    # snowman shrinking between two dates ("MM-DD"); a stone fox that turns toward you at night.
+    when: When | None = None
+    district: str | None = None
+    fog: str | None = None
+    melt: tuple[str, str] | None = None
+    watch: bool = False
 
     _id = field_validator("id")(_check_slug)
     _x = field_validator("x", "y")(_half)
@@ -391,6 +424,7 @@ class NpcAt(_Strict):
     quest: str | None = None
     during: str | None = None  # there only while this quest is offered or begun (Gen-san at your house)
     away_during: str | None = None  # away while this quest is begun (Gen-san is at your house then)
+    when: When | None = None  # there only at these hours (Rai on the square at noon, Kuma at dawn): clock keys only
 
 
 class Place(_Strict):
@@ -422,6 +456,26 @@ class Exit(_Strict):
     requires: When = Field(default_factory=When)
 
 
+class Area(_Strict):
+    """A part of a zone under the mist (霧) until the learner has retained `opens_at` words (bible-lore.md section 7):
+    nobody walks there, nobody there can be talked to, and its sign says 「もう すこし」. A rectangle of tiles."""
+    id: str
+    x: int
+    y: int
+    w: int = Field(ge=1)
+    h: int = Field(ge=1)
+    opens_at: int = Field(ge=1, le=5000)
+    name_jp: str
+    name_fr: str
+    name_en: str
+    district: str | None = None
+
+    _id = field_validator("id")(_check_slug)
+
+    def holds(self, x: float, y: float) -> bool:
+        return self.x <= x < self.x + self.w and self.y <= y < self.y + self.h
+
+
 class Room(_Strict):
     """A house one decorates (PR 3): the floor is the walkable tiles, the wall the `mur` tiles; `window` are wall
     tiles nothing hangs on, `keep_free` floor tiles nothing stands on (the doorway)."""
@@ -450,6 +504,7 @@ class Zone(_Strict):
     ambience: Ambience = Field(default_factory=Ambience)
     room: Room | None = None
     atlas: str | None = None  # drawn from a WebP atlas (frontend/public/monde/<atlas>@<n>x.json), not SVG files
+    areas: list[Area] = Field(default_factory=list)  # PR 5: the mist, lifted by retained words
 
     _id = field_validator("id")(_check_slug)
 
@@ -469,8 +524,9 @@ class Zone(_Strict):
     def blocked(self) -> set[tuple[int, int]]:
         """Tiles nobody can stand on: props' footprints and inhabitants (those always there; one who comes only
         during a quest blocks nothing for the checks)."""
-        out = {t for p in self.props for t in p.solid_tiles()}
-        out |= {(n.x, n.y) for n in self.npcs if not n.during}
+        # A prop that comes and goes (`when`) or the mist's sign (`fog`, gone once the area opens) blocks nothing here.
+        out = {t for p in self.props if p.when is None and p.fog is None for t in p.solid_tiles()}
+        out |= {(n.x, n.y) for n in self.npcs if not n.during and not n.when}
         return out
 
     def walkable(self, x: int, y: int) -> bool:
@@ -479,8 +535,59 @@ class Zone(_Strict):
     def place(self, place_id: str) -> Place | None:
         return next((p for p in self.places if p.id == place_id), None)
 
+    def area_at(self, x: float, y: float) -> "Area | None":
+        """The area under the mist this tile belongs to (open or not), or None."""
+        return next((a for a in self.areas if a.holds(x, y)), None)
+
+    def area(self, area_id: str) -> "Area | None":
+        return next((a for a in self.areas if a.id == area_id), None)
+
+    def npc_spots(self, npc: str) -> list["NpcAt"]:
+        return [n for n in self.npcs if n.npc == npc]
+
     def prop(self, prop_id: str) -> Prop | None:
         return next((p for p in self.props if p.id == prop_id), None)
+
+
+EMOTES = ("wave", "bow", "heart", "laugh", "surprise", "sleepy")  # monde/emotes.js, services/presence.py
+
+
+class Saying(_Strict):
+    when: When = Field(default_factory=When)
+    line: Line
+
+
+class Secret(_Strict):
+    """One of the 20 small secrets of the bible (bible-lore.md section 9), in secrets.json: where it hides (a prop, an
+    inhabitant or a place of a zone, within `radius` tiles), when (`when`, checked by the server on Paris time), an
+    emote made just before (Shika bows back), how many taps the app waits for (the tanuki teapot winks at the third),
+    what is said then (the first `say` whose `when` holds), the word or the fact it teaches. `dynamic`: the line is
+    followed by something of the learner's own (Suzu at midnight says the last word retained today)."""
+    id: str
+    title_jp: str
+    title_fr: str
+    title_en: str
+    zone: str
+    prop: str | None = None
+    npc: str | None = None
+    place: str | None = None
+    radius: int = Field(default=2, ge=1, le=6)
+    when: When = Field(default_factory=When)
+    emote: Literal["wave", "bow", "heart", "laugh", "surprise", "sleepy"] | None = None
+    taps: int = Field(default=1, ge=1, le=5)
+    say: list[Saying] = Field(min_length=1)
+    word: str | None = None
+    fact_fr: str = Field(min_length=1, max_length=240)
+    fact_en: str = Field(min_length=1, max_length=240)
+    dynamic: Literal["last_retained"] | None = None
+
+    _id = field_validator("id")(_check_slug)
+
+    @model_validator(mode="after")
+    def _one_target(self):
+        if sum(x is not None for x in (self.prop, self.npc, self.place)) != 1:
+            raise ValueError(f"secret {self.id!r}: one of prop, npc, place")
+        return self
 
 
 class Monde(_Strict):
@@ -491,6 +598,7 @@ class Monde(_Strict):
     signs: dict[str, Sign]
     art: dict[str, dict]
     version: str
+    secrets: dict[str, Secret] = Field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- what a line says (voices, checks)
@@ -550,8 +658,57 @@ def _hidden_behind(zone: Zone, x: int, y: int, art: dict[str, dict]) -> str | No
     return None
 
 
+def _check_areas(zone: Zone, districts: set[str] | None) -> list[str]:
+    """The mist (PR 5): areas in the zone, apart from one another, never over the spawn nor an exit; a prop's `fog`
+    names an area of the zone and stands outside it; `when` of props and inhabitants reads the clock only; an
+    inhabitant stands at most once at a time (two spots: each with its hours)."""
+    where = f"monde zone [{zone.id}]"
+    errors = []
+    seen = set()
+    for a in zone.areas:
+        if a.id in seen:
+            errors.append(f"{where}: duplicate area {a.id!r}")
+        seen.add(a.id)
+        if a.x < 0 or a.y < 0 or a.x + a.w > zone.width or a.y + a.h > zone.height:
+            errors.append(f"{where}: area {a.id!r} out of the zone")
+        if districts is not None and a.district and a.district not in districts:
+            errors.append(f"{where}: area {a.id!r}: unknown district {a.district!r}")
+        for b in zone.areas:
+            if b.id < a.id and not (a.x + a.w <= b.x or b.x + b.w <= a.x or a.y + a.h <= b.y or b.y + b.h <= a.y):
+                errors.append(f"{where}: areas {b.id!r} and {a.id!r} overlap")
+        if a.holds(zone.spawn.x, zone.spawn.y):
+            errors.append(f"{where}: the spawn is under the mist of {a.id!r}")
+        for e in zone.exits:
+            if a.holds(e.x, e.y):
+                errors.append(f"{where}: an exit ({e.x}, {e.y}) is under the mist of {a.id!r}")
+    for p in zone.props:
+        if p.fog is not None:
+            area = zone.area(p.fog)
+            if area is None:
+                errors.append(f"{where}: prop {p.id!r}: unknown area {p.fog!r}")
+            elif area.holds(p.x, p.y):
+                errors.append(f"{where}: prop {p.id!r}: the mist's sign stands outside its area {p.fog!r}")
+        if p.when is not None and not p.when.only_clock():
+            errors.append(f"{where}: prop {p.id!r}: `when` reads the clock and the sky only")
+        if districts is not None and p.district and p.district not in districts:
+            errors.append(f"{where}: prop {p.id!r}: unknown district {p.district!r}")
+        if p.melt is not None:
+            for d in p.melt:
+                if not re.fullmatch(r"\d\d-\d\d", d):
+                    errors.append(f"{where}: prop {p.id!r}: melt dates are MM-DD")
+    by_npc: dict[str, list[NpcAt]] = {}
+    for n in zone.npcs:
+        by_npc.setdefault(n.npc, []).append(n)
+        if n.when is not None and not n.when.only_clock():
+            errors.append(f"{where}: {n.npc!r}: `when` reads the clock and the sky only")
+    for npc, spots in by_npc.items():
+        if len(spots) > 1 and sum(1 for n in spots if n.when is None and not n.during) > 1:
+            errors.append(f"{where}: {npc!r} stands in two places at once (give each spot its hours)")
+    return errors
+
+
 def check_zone(zone: Zone, art: dict[str, dict], npcs: set[str], quests: set[str], signs: set[str] = frozenset(),
-               items: set[str] = frozenset()) -> list[str]:
+               items: set[str] = frozenset(), districts: set[str] | None = None) -> list[str]:
     where = f"monde zone [{zone.id}]"
     errors: list[str] = []
     widths = {len(r) for r in zone.ground}
@@ -616,6 +773,7 @@ def check_zone(zone: Zone, art: dict[str, dict], npcs: set[str], quests: set[str
         for q in (n.during, n.away_during):
             if q is not None and q not in quests:
                 errors.append(f"{where}: {n.npc!r}: unknown quest {q!r}")
+    errors += _check_areas(zone, districts)
     if zone.room is not None:
         for x, y in zone.room.window:
             if zone.material(x, y) != WALL:
@@ -729,6 +887,8 @@ def all_lines(world: "Monde") -> list[tuple[str, Line]]:
     out = []
     for n in world.npcs.values():
         out += [(f"pnj/{n.id}", i.line) for i in n.idle]
+    for sec in world.secrets.values():
+        out += [(f"secret/{sec.id}", s.line) for s in sec.say]
     for q in world.quests.values():
         for s in q.steps:
             out += [(f"{q.id}/{s.id}", line) for line in _lines_of_step(s)]
@@ -888,6 +1048,55 @@ def check_quest(q: Quest, world: dict, vocab: dict | None, pack: set[str] | None
     for r in q.rewards:
         if r.item and r.item not in items:
             errors.append(f"{where}: rewards an unknown object {r.item!r}")
+    # The mist (PR 5): a quest that needs someone, or a place, under the mist asks for the words that lift it.
+    need = q.requires.retained_at_least or 0
+    for s in q.steps:
+        opens = None
+        if s.npc is not None:
+            spots = [(z, n) for z in zones.values() for n in z.npc_spots(s.npc)]
+            under = [z.area_at(n.x, n.y) for z, n in spots]
+            if spots and all(under):
+                opens = min(a.opens_at for a in under)
+        if s.type == "go" and s.place and s.zone in zones:
+            pl = zones[s.zone].place(s.place)
+            area = zones[s.zone].area_at(pl.x, pl.y) if pl else None
+            if area:
+                opens = max(opens or 0, area.opens_at)
+        if opens and need < opens:
+            errors.append(f"{where} step [{s.id}]: under the mist until {opens} words retained: "
+                          f"requires retained_at_least {opens}")
+    return errors
+
+
+def check_secret(sec: Secret, world: dict, vocab: dict | None, flags_given: set[str]) -> list[str]:
+    zones, npcs, quests, items = (world[k] for k in ("zones", "npcs", "quests", "items"))
+    where = f"monde secret [{sec.id}]"
+    errors = []
+    zone = zones.get(sec.zone)
+    if zone is None:
+        return [f"{where}: unknown zone {sec.zone!r}"]
+    if sec.prop is not None and zone.prop(sec.prop) is None:
+        errors.append(f"{where}: unknown prop {sec.prop!r} in {sec.zone!r}")
+    if sec.npc is not None and not zone.npc_spots(sec.npc):
+        errors.append(f"{where}: {sec.npc!r} never stands in {sec.zone!r}")
+    if sec.place is not None and zone.place(sec.place) is None:
+        errors.append(f"{where}: unknown place {sec.place!r} in {sec.zone!r}")
+    errors += _check_when(sec.when, f"{where} when", quests, items, flags_given, vocab)
+    for s in sec.say:
+        errors += _check_when(s.when, f"{where} say", quests, items, flags_given, vocab)
+        if s.line.who not in npcs:
+            errors.append(f"{where}: a line of an unknown inhabitant {s.line.who!r}")
+    if not any(not s.when.model_dump(exclude_none=True) for s in sec.say):
+        errors.append(f"{where}: the last `say` has no condition (something is always said)")
+    if sec.word is not None and vocab is not None and sec.word not in vocab:
+        errors.append(f"{where}: unknown word {sec.word!r}")
+    if sec.word is None and sec.dynamic is None:
+        errors.append(f"{where}: a secret teaches a word (word) or says one of the learner's (dynamic)")
+    for seg in (x for s in sec.say for x in s.line.seg):
+        if seg.s and vocab is not None and seg.s not in vocab:
+            errors.append(f"{where}: segment {seg.t!r}: unknown word {seg.s!r}")
+        if not seg.s and not seg.g and not is_punct(seg.t):
+            errors.append(f"{where}: segment {seg.t!r} is neither a word (s) nor glossed (g)")
     return errors
 
 
@@ -946,6 +1155,14 @@ def _segments(world_lines) -> list:
     return out
 
 
+def _districts(directory: Path) -> set[str] | None:
+    """The districts of the map (backend/content/quartiers.json, beside monde/): a garland or an area names one."""
+    path = Path(directory).parent / "quartiers.json"
+    if not path.exists():
+        return None
+    return {d["id"] for d in _read(path)["districts"]}
+
+
 def load(directory: Path = MONDE_DIR, word_slugs=None, pack_slugs: set[str] | None = None) -> Monde:
     """Read and check the whole world. `word_slugs`: the words every `s` may name (a set of slugs, or a dict
     slug -> (jp, reading)), Akane's and the packs'; `pack_slugs`: the `monde` pack's. Without them (at runtime) the
@@ -980,9 +1197,17 @@ def load(directory: Path = MONDE_DIR, word_slugs=None, pack_slugs: set[str] | No
             if sign.id in signs:
                 raise ContentError(f"monde panneaux.json: duplicate id {sign.id!r}")
             signs[sign.id] = sign
+    secrets: dict[str, Secret] = {}
+    if (directory / "secrets.json").exists():
+        for i, data in enumerate(_read(directory / "secrets.json")):
+            sec = _model(Secret, data, f"secrets.json[{i}]")
+            if sec.id in secrets:
+                raise ContentError(f"monde secrets.json: duplicate id {sec.id!r}")
+            secrets[sec.id] = sec
+    districts = _districts(directory)
     errors: list[str] = []
     for z in zones.values():
-        errors += check_zone(z, art, set(npcs), set(quests), set(signs), set(items))
+        errors += check_zone(z, art, set(npcs), set(quests), set(signs), set(items), districts)
     errors += _check_exits(zones)
     for z in zones.values():
         for e in z.exits:
@@ -1014,6 +1239,8 @@ def load(directory: Path = MONDE_DIR, word_slugs=None, pack_slugs: set[str] | No
                 if r.item:
                     given[r.item] = given.get(r.item, 0) + r.n
         errors += check_quest(q, world, vocab, pack_slugs, flags_given, given)
+    for sec in secrets.values():
+        errors += check_secret(sec, world, vocab, flags_given)
     if vocab is not None:
         segs = _segments(i.line for n in npcs.values() for i in n.idle)
         segs += [s for o in items.values() for s in o.seg]
@@ -1030,7 +1257,7 @@ def load(directory: Path = MONDE_DIR, word_slugs=None, pack_slugs: set[str] | No
     for path in sorted(directory.rglob("*.json")):
         digest.update(path.read_bytes())
     return Monde(zones=zones, npcs=npcs, quests=quests, items=items, signs=signs, art=art,
-                 version=digest.hexdigest()[:12])
+                 version=digest.hexdigest()[:12], secrets=secrets)
 
 
 @lru_cache(maxsize=1)

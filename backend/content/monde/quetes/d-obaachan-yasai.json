@@ -1,0 +1,18 @@
+{
+  "id": "d-obaachan-yasai",
+  "kind": "daily",
+  "starter": false,
+  "title_jp": "やさい ふたつ",
+  "title_fr": "Deux légumes pour Obaachan",
+  "title_en": "Two vegetables for Obaachan",
+  "giver": "obaachan",
+  "zone": "village",
+  "requires": {"quests_done": ["pilote-2-ringo"]},
+  "words": ["yasai", "futatsu", "sakana", "ii", "onigiri", "douzo", "takusan"],
+  "new_words": [],
+  "steps": [
+    {"id": "prendre", "type": "pick", "npc": "obaachan", "prop": "etal-yasai", "prompt": [{"who": "obaachan", "seg": [{"t": "よいしょ", "g": "hop là", "ge": "heave-ho"}, {"t": "。"}, {"t": " "}, {"t": "やさい", "g": "légume", "ge": "vegetable", "s": "yasai"}, {"t": "を", "g": "particule de l'objet (lire « o »)", "ge": "object particle (read \"o\")"}, {"t": " "}, {"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": " "}, {"t": "とって", "g": "prends (de とる)", "ge": "take (from とる)"}, {"t": " "}, {"t": "ね", "g": "n'est-ce pas, hein", "ge": "right?, isn't it"}, {"t": "。"}], "fr": "Hop là. Prends deux légumes, d'accord ?", "en": "Heave-ho. Take two vegetables, OK?"}], "board": [{"obj": "yasai", "n": 4}, {"obj": "sakana", "n": 3}], "want": {"obj": "yasai", "count": 2}, "wrong": {"obj": [{"who": "obaachan", "seg": [{"t": "あらあら", "g": "oh là là", "ge": "oh my"}, {"t": "、"}, {"t": "それ", "g": "cela", "ge": "that"}, {"t": "は", "g": "particule du thème (lire « wa »)", "ge": "topic particle (read \"wa\")"}, {"t": " "}, {"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Oh là là, ça c'est du poisson.", "en": "Oh my, that's fish."}], "count": [{"who": "obaachan", "seg": [{"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Deux, hein.", "en": "Two, dear."}]}, "after": [{"who": "obaachan", "seg": [{"t": "ありがとう", "g": "merci (familier)", "ge": "thanks"}, {"t": "。"}], "fr": "Merci.", "en": "Thank you."}]},
+    {"id": "donner", "type": "give", "npc": "obaachan", "obj": "yasai", "count": 2, "prompt": [{"who": "obaachan", "seg": [{"t": "その", "g": "ce ... -là", "ge": "that ..."}, {"t": " "}, {"t": "やさい", "g": "légume", "ge": "vegetable", "s": "yasai"}, {"t": "、"}, {"t": "ちょうだい", "g": "donne-moi (familier, doux)", "ge": "give me (casual, gentle)"}, {"t": "。"}], "fr": "Ces légumes, donne-les-moi.", "en": "Those vegetables, give them here."}], "wrong": {"obj": [{"who": "obaachan", "seg": [{"t": "やさい", "g": "légume", "ge": "vegetable", "s": "yasai"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Les légumes, mon petit.", "en": "The vegetables, dear."}], "count": [{"who": "obaachan", "seg": [{"t": "ふたつ", "g": "deux", "ge": "two", "s": "futatsu"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "。"}], "fr": "Deux, hein.", "en": "Two, dear."}]}, "after": [{"who": "obaachan", "seg": [{"t": "いい", "g": "bon", "ge": "good", "s": "ii"}, {"t": " "}, {"t": "こ", "g": "enfant", "ge": "child"}, {"t": " "}, {"t": "いい", "g": "bon", "ge": "good", "s": "ii"}, {"t": " "}, {"t": "こ", "g": "enfant", "ge": "child"}, {"t": "。"}, {"t": " "}, {"t": "おにぎり", "g": "boule de riz", "ge": "rice ball", "s": "onigiri"}, {"t": "、"}, {"t": "どうぞ", "g": "je vous en prie", "ge": "please", "s": "douzo"}, {"t": "。"}, {"t": " "}, {"t": "たくさん", "g": "beaucoup", "ge": "a lot", "s": "takusan"}, {"t": " "}, {"t": "たべてね", "g": "mange, hein (de たべる)", "ge": "eat up (from たべる)"}, {"t": "。"}], "fr": "Que tu es gentil. Une boule de riz, tiens. Mange bien.", "en": "Good child. A rice ball, here. Eat up.", "pose": "joie"}]}
+  ],
+  "rewards": [{"item": "onigiri"}]
+}
