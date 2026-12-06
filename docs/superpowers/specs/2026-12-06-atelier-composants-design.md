@@ -150,8 +150,8 @@ séance) : trois tables neuves, que la version précédente ne lit jamais.
 
 ## Dans la séance, et à la demande
 
-- **Dans la séance** : au plus **une leçon ou une révision par jour de Paris**, après les cartes, le carnet de Kon et
-  les jumeaux, avant la fin. Une révision due passe d'abord (la plus ancienne), sinon la leçon suivante du chemin, dans
+- **Dans la séance** : au plus **une leçon ou une révision par jour de Paris**, après les cartes, le carnet de Kon,
+  les jumeaux et le créneau d'écriture (PR #62), avant la fin. Une révision due passe d'abord (la plus ancienne), sinon la leçon suivante du chemin, dans
   l'ordre, pour tout le monde. « Pas aujourd'hui » (`POST /api/atelier/later`) la remet au lendemain sans toucher au
   calendrier. Le crochet dans `Session.jsx` tient en quelques lignes (`components/atelier/SessionAtelier.jsx` : le
   `GET /api/atelier/today`, la leçon chargée dans son propre morceau seulement quand il y en a une), pour ne pas gêner
