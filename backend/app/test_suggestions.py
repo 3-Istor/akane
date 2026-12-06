@@ -35,9 +35,9 @@ def me(client, db, sub="u1", name="Brian", flags=None):
     app.dependency_overrides[current_claims] = lambda: {"sub": sub, "given_name": name}
     client.get("/api/me")
     user = db.query(User).filter_by(sub=sub).one()
-    if flags is not None:
-        user.flags = flags
-        db.commit()
+    # The episodes' rule has its own tests (test_episodes.py): off here, so these keep to the other rules.
+    user.flags = {"episodes": False, **(flags or {})}
+    db.commit()
     return user
 
 

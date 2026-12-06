@@ -15,6 +15,7 @@ const TAB_OF = {
   survival: 'practice',
 
   stories: 'stories',
+  episodes: 'stories',
 
   practice: 'practice',
   mistakes: 'practice',

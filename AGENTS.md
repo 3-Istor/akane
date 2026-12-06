@@ -496,6 +496,32 @@ découvertes" in the bag; 30 a minute in `world_actions`; event `monde_secret`),
 wind, river, rain, birds, cicadas, crickets, fūrin, synthesized, silent under the Japanese audio or with sounds off,
 switch in "Aller à…", `akane.monde.ambience`). Art in `tools/art/monde/lieux.py`.
 
+Les épisodes (`#/episodes` under Lire, from its card "Le fil de Kon", and `#/episodes/<id>`, an activity; switch
+`episodes`, on by default, Labo fiche "en test"; design `docs/superpowers/specs/2026-12-06-episodes-design.md`, texts
+`bible-lore.md`): the lore told as small paper theatre plays, one arc per real season of 4 to 6 episodes
+(`backend/content/episodes/arcs.json` and `<id>.json`: scenes with a caption, a decor of the world's drawings of
+`backend/content/monde/art.json` at `x` per cent and depth `z`, lit or not, named or not, a cast of the world's
+inhabitants, beats that are a line in the world's format and/or stage moves (enter, exit, walk, turn, a prop lit), or
+a `choose` judged by the server), validated by `app/content/episodes.py` and the content sync (known and declared
+words, 2 new words of the `monde` pack at most, a segment a word or glossed, a speaker on stage, a known decor, a right
+option, a known world quest in `quest`), read at runtime; `make episodes-check` (`LINES=1` for the lines to review).
+A new episode is begun once the day's session is done, the previous one of its arc finished, none begun for the first
+time in the last 7 Paris days, in its arc's season, from its `opens` day if any; the words never hold one back (each is
+glossed with its reading in the player, so a beginner follows the weekly rhythm); a begun one is replayed whenever. The player (`screens/Episode.jsx`, logic
+in `lib/episode.js`): the stage of 320 x 240 units (sky of the hour, hills, ground of the season, props, the
+inhabitants breathing, blinking, Kon's tail wagging, the speaker bouncing or posing `joie` / `triste` / `surpris`,
+halos at dusk and night, snow), only transform and opacity, the endless loops lifted by `liftLoops`, none under reduced
+motion; the bubble below (name tag, furigana as Réglages say and fading as in stories, a gloss per word, the voice when
+made, "Traduire"); one tap, Enter or → a beat, ← back. Voices: the world's keys (`audio_key`), made by
+`tools/voice/monde_voices.py` (`--episode ID`), a line of punctuation alone never voiced; the credits at the end when a
+line is voiced. `GET /api/episodes`, `GET /api/episodes/{id}` (never the right option; 409 before its time),
+`POST /api/episodes/{id}/start` (409 for a new one out of its turn), `POST /api/episodes/{id}/choices/{beat}`
+(`{answer}` -> `{ok, reply, answer?}`, the right option after two misses in the play, counted by the server),
+`POST /api/episodes/{id}/finish` (409 until every choice of the play is settled), all 403 when
+switched off; server events `episode_start`, `episode_choice`, `episode_finish`; "Et maintenant ?" offers a new one
+(useful rule `episode`). Table `episode_views` (one row per learner and episode: started, last played, finished,
+plays; private), migration `0034` chained on `0033`. No FSRS rating, no points.
+
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
 themes of `words/` as districts around the square (`backend/content/quartiers.json`: name, resident and line, the story
@@ -539,7 +565,8 @@ Load performance (`docs/superpowers/specs/2026-12-03-perf-design.md`): every scr
 in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the first route is preloaded before the first
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
-French stays in the main chunk. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+French stays in the main chunk, except the strings of a lazy screen kept in `i18n/<name>.js` (`{fr, en}`, same keys,
+registered by `addTexts` at the top of the screen's module, checked by `i18n.test.js`; `i18n/episodes.js`). nginx serves files compressed at build time (`gzip_static`, Dockerfile).
 Fluidité (design and measures `docs/superpowers/specs/2026-12-05-fluidite-design.md`): Home asks one endpoint,
 `GET /api/home?placement_later=&dojo_audio=` (`app/services/home.py`: me, the corner avatar, retained words, the week,
 the session's counts and story from the same start as the Session screen, the night plan, the scene, the vigil and
@@ -592,6 +619,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 
 - First time: `make install` (backend venv in `backend/.venv`, frontend `node_modules`)
 - The world's content: `make monde-check` (and `LINES=1` for the lines to review).
+- The lore's episodes: `make episodes-check` (and `LINES=1` for every line and choice to review).
 - Check everything: `make check` (backend tests, the tests of `tools/kanji`, `tools/voice` and `tools/fonts`, then frontend build). Run it
   before calling a task done, and show its output.
 - One test: `cd backend && .venv/bin/python -m pytest app/test_main.py::test_health_check -q`

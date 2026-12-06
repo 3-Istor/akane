@@ -2089,4 +2089,13 @@ export default {
   'lab.kon_extra.what': "After your session, five more minutes on the words Kon noticed: reading, meaning, listening, a story sentence. No rating: your real reviews do not move.",
   'lab.kon_extra.why': "Like Anki's preview mode: practise more without bending the spaced repetition calendar. Kon knows tonight that you practised.",
   'lab.kon_extra.where': "On Home once the session is done, and in Kon's notebook.",
+  'stories.episodesLink': "Kon's thread",
+  'stories.episodesSub': "The episodes: Kon, Suzu and the village, one a week",
+  'next.episode.text': "A new episode of Kon's thread is waiting: {title}.",
+  'next.episode.button': "Watch the episode",
+  'lab.episodes.name': "The episodes",
+  'lab.episodes.what': "Akane's lore in small animated paper-cut episodes: Kon, Suzu the cracked bell and the villagers. A new episode each week at most, after your session, with furigana, a gloss on tap and each character's voice.",
+  'lab.episodes.line': "An episode of Kon's thread is waiting in Read.",
+  'lab.episodes.why': "A series with recurring characters recycles its words from one episode to the next: you meet them in context again and again, and you want to know what happens next.",
+  'lab.episodes.where': "In the Read tab, under the scenes: “Kon's thread”.",
 }

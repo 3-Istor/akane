@@ -39,7 +39,7 @@ describe('flagsOf', () => {
     Object.assign(on, { writing: true })
     on.twins = true
     Object.assign(on, { kon_learns: true, vigil: true, survival: true, night_plan: true, kanji: true, speaking: true, monde: true })
-    Object.assign(on, { kon_notebook: true, kon_extra: true })
+    Object.assign(on, { kon_notebook: true, kon_extra: true, episodes: true })
     expect(flagsOf(null)).toEqual(on)
     expect(flagsOf({ display_name: 'A' })).toEqual(on)
     expect(flagsOf({ flags: { golden: false, mystery: false } })).toEqual({ ...on, golden: false, mystery: false })

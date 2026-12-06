@@ -108,6 +108,8 @@ export const FEATURES = [
   // Le carnet de Kon and its petit plus: both need la boucle de nuit (an admin's choice, the night_plan switch on).
   f('kon_notebook', 'test', '帳', { href: '#/carnet', source: S.olm }),
   f('kon_extra', 'test', '足', { href: '#/carnet/plus', source: S.preview }),
+  // Les épisodes: a series with recurring characters recycles its words from one episode to the next.
+  f('episodes', 'test', '幕', { href: '#/episodes', source: S.lee }),
   // Coming
   f('ear_dojo', 'soon', '耳', { href: '#/dojo', demo: 'dojo', source: S.uchihara, flag: true }),
   f('village', 'live', '村', { href: '#/village' }),

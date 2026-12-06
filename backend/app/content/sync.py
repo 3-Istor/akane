@@ -10,6 +10,7 @@ from app.content.jlpt import load_bank, load_listening
 from app.content.packs import item_data, load_packs
 from app.content.scenes import load as load_scenes
 from app.content.monde import load as load_monde
+from app.content.episodes import load as load_episodes
 from app.content.monde_check import vocab as monde_vocab
 from app.content.schema import load_stories, load_words
 from app.content import twins as twins_content
@@ -61,7 +62,11 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     packs = load_packs(content_dir / "packs", {w.slug for w in words}, {w.freq_rank for w in words})
     # Le monde (zones, inhabitants, objects, quests) stays in its files too; a broken one stops the release here.
     if (content_dir / "monde").exists():
-        load_monde(content_dir / "monde", *monde_vocab(words, packs))
+        known, monde_pack = monde_vocab(words, packs)
+        world = load_monde(content_dir / "monde", known, monde_pack)
+        # Les épisodes (the lore's arcs) stay in their files too, checked against the words and the world here.
+        if (content_dir / "episodes").exists():
+            load_episodes(content_dir / "episodes", world, known, monde_pack)
     # Les jumeaux written by hand stay in their file (read by the app); checked against the words here.
     if (content_dir / "twins.json").exists():
         twins_content.load(content_dir / "twins.json", {w.slug for w in words})

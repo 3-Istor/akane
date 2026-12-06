@@ -2090,4 +2090,13 @@ export default {
   'lab.kon_extra.what': "Après ta séance, cinq minutes de plus sur les mots que Kon a remarqués : lecture, sens, écoute, une phrase d'histoire. Sans note : tes vraies révisions ne bougent pas.",
   'lab.kon_extra.why': "Comme l'aperçu d'Anki : pratiquer en plus sans fausser le calendrier de la répétition espacée. Kon sait cette nuit que tu as pratiqué.",
   'lab.kon_extra.where': "Sur l'accueil une fois la séance faite, et dans le carnet de Kon.",
+  'stories.episodesLink': "Le fil de Kon",
+  'stories.episodesSub': "Les épisodes : Kon, Suzu et le village, un par semaine",
+  'next.episode.text': "Un nouvel épisode du fil de Kon t'attend : {title}.",
+  'next.episode.button': "Regarder l'épisode",
+  'lab.episodes.name': "Les épisodes",
+  'lab.episodes.what': "La lore d'Akane en petits épisodes animés de papier découpé : Kon, Suzu la clochette fendue et les habitants du village. Un nouvel épisode par semaine au plus, après ta séance, avec furigana, glose au toucher et la voix de chaque personnage.",
+  'lab.episodes.line': "Un épisode du fil de Kon t'attend dans Lire.",
+  'lab.episodes.why': "Une série aux personnages récurrents recycle ses mots d'un épisode à l'autre : on les rencontre en contexte, encore et encore, et on a envie de connaître la suite.",
+  'lab.episodes.where': "Dans l'onglet Lire, sous les scènes : « Le fil de Kon ».",
 }

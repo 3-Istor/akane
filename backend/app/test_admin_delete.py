@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 
 from app.database import Base
 from app.models import (
-    Achievement, AnswerLog, Card, DayLog, EarTrial, EarWord, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
+    Achievement, AnswerLog, Card, DayLog, EarTrial, EarWord, EpisodeView, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
     JlptResponse, LookupLog, Message, NightPlan, NightTrace, Profile, Reaction, ReviewLog, ScenePractice, Story,
     StoryAnswer, StoryRead, TimeSpent, TwinGroup, TwinRound, User, Vigil, WorldAction, WorldItem, WorldPlayer, WritingCard, WritingChar,
 )
@@ -80,6 +80,7 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
                   x=2, y=2, rot=0),
         WorldAction(user_id=uid, kind="step", created_at=NOW),
         WorldAction(user_id=uid, kind="emote", created_at=NOW),
+        EpisodeView(user_id=uid, episode_id="hiver-1", started_at=NOW, finished_at=NOW, plays=2),
     ])
     db.commit()
 
@@ -96,7 +97,7 @@ def test_every_table_owned_by_a_user_is_in_this_test():
     covered = {"cards", "review_logs", "answer_logs", "lookup_logs", "story_answers", "profiles", "events",
                "ear_trials", "jlpt_attempts", "jlpt_responses", "messages", "reactions", "ideas", "idea_votes",
                "vigils", "expedition_logs", "night_plans", "night_traces", "writing_chars", "writing_cards",
-               "twin_groups", "twin_rounds", "scene_practice", "ear_words", "time_spent", "world_players", "world_items", "world_actions", "achievements", "story_reads",
+               "twin_groups", "twin_rounds", "scene_practice", "ear_words", "time_spent", "world_players", "world_items", "world_actions", "episode_views", "achievements", "story_reads",
                "day_logs"}
     assert {t.name for t, _ in user_columns()} == covered
 

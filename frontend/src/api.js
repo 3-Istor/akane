@@ -458,6 +458,16 @@ export const postTwinRound = (key, source, answers) => request('POST', '/twins/r
 // -> {on, scenes: [{slug, icon, jp, title, place, tasks, done, stuck, stories: [{slug, title}]}],
 //     suggestion: {scene, title, story_slug, story_title} | null}
 export const getScenes = () => request('GET', '/scenes')
+// Les épisodes (docs/superpowers/specs/2026-12-06-episodes-design.md).
+// -> {arcs: [{id, season, title_jp, title_fr, line_fr, episodes: [{id, n, status, wait?, title_jp?, ...}]}], session_done}
+export const getEpisodes = () => request('GET', '/episodes')
+// -> {id, n, arc, title_jp, title_fr, summary_fr, status, cast, scenes: [{id, caption, decor, cast, beats}], fade, next}
+export const getEpisode = (id) => request('GET', `/episodes/${encodeURIComponent(id)}`)
+export const startEpisode = (id) => request('POST', `/episodes/${encodeURIComponent(id)}/start`)
+// -> {ok, reply: [line], answer?}: the right option's id after two misses
+export const chooseInEpisode = (id, beat, answer, attempt) =>
+  request('POST', `/episodes/${encodeURIComponent(id)}/choices/${encodeURIComponent(beat)}`, { answer, attempt })
+export const finishEpisode = (id) => request('POST', `/episodes/${encodeURIComponent(id)}/finish`)
 // -> the scene with role, tip and items: [{id, prompt, cue, answers, distractors, words, note, last, tries}]
 export const getScene = (slug) => request('GET', `/scenes/${encodeURIComponent(slug)}`)
 // rating: 'easy' | 'hesitated' | 'stuck'; mode: 'tiles' | 'typing'. No FSRS change.

@@ -27,7 +27,7 @@ FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
     "kanji": True, "writing": True, "twins": True, "speaking": True, "monde": True,
-    "kon_notebook": True, "kon_extra": True,
+    "kon_notebook": True, "kon_extra": True, "episodes": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

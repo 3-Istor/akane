@@ -47,6 +47,18 @@ function notify() {
   for (const fn of listeners) fn()
 }
 
+// Texts of a lazy screen (`{fr: {...}, en: {...}}`), added when its chunk loads so they stay out of the main chunk
+// (i18n/episodes.js). Kept apart from the dictionaries: the English one may land after them.
+const PARTS = { fr: {}, en: {} }
+export function addTexts(part) {
+  for (const lang of LANGUAGES) Object.assign(PARTS[lang], part?.[lang] ?? {})
+}
+
+function lookup(lang, name) {
+  const dict = DICTIONARIES[lang] ?? DICTIONARIES.fr
+  return dict[name] ?? PARTS[lang]?.[name]
+}
+
 // For tests and tools that have the dictionary at hand: no fetch.
 export function registerDictionary(lang, dict) {
   DICTIONARIES[lang] = dict
@@ -111,21 +123,19 @@ export function pluralForm(lang, n) {
 }
 
 export function has(key, lang = language) {
-  const dict = DICTIONARIES[lang] ?? DICTIONARIES.fr
-  return key in dict || `${key}_one` in dict
+  return lookup(lang, key) !== undefined || lookup(lang, `${key}_one`) !== undefined
 }
 
 // t('home.reviews', {n: 3}) -> "3 révisions". With a number `n`, the key's _one or _other form is
 // used when it exists. {name} placeholders are filled from vars. A missing key falls back to French,
 // then to the key itself.
 export function t(key, vars, lang = language) {
-  const dict = DICTIONARIES[lang] ?? DICTIONARIES.fr
   let name = key
   if (vars && typeof vars.n === 'number') {
     const form = `${key}_${pluralForm(lang, vars.n)}`
-    if (form in dict) name = form
+    if (lookup(lang, form) !== undefined) name = form
   }
-  const text = dict[name] ?? DICTIONARIES.fr[name] ?? key
+  const text = lookup(lang, name) ?? lookup('fr', name) ?? key
   if (!vars) return text
   return text.replace(/\{(\w+)\}/g, (match, v) => (v in vars ? String(vars[v]) : match))
 }

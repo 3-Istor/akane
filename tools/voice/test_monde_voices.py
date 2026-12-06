@@ -151,3 +151,27 @@ def test_lines_warns_about_particles_without_failing(capsys):
     err = capsys.readouterr().err
     assert "warning:" in err and "ぼくはコン。" in err
     assert "むかしは" not in err
+
+
+def test_every_episode_line_has_the_key_the_app_sends():
+    from app.content import episodes, monde as content
+
+    world = content.content()
+    keys = {(j["npc"], j["key"]) for j in mv.collect()}
+    lines = [line for ep in episodes.content().episodes.values() for line in ep.lines()]
+    assert len(lines) > 40
+    for line in lines:
+        text = content.spoken(line)
+        if not text or content.is_punct(text):
+            assert all(j["text"] != text for j in mv.collect()), text  # punctuation alone is never voiced
+            continue
+        assert (line.who, content.audio_key(line.who, world.npcs[line.who].voice, text)) in keys, text
+
+
+def test_one_episode_alone(capsys):
+    jobs = mv.collect(episode="hiver-1")
+    assert jobs and all(j["where"].startswith("hiver-1/") for j in jobs)
+    assert {j["npc"] for j in jobs} == {"kon", "rai"}
+    assert not any(j["where"].startswith("hiver-1/") for j in mv.collect(quest="prologue"))
+    assert mv.main(["build", "--episode", "hiver-2", "--dry-run"]) == 0
+    assert "lines" in capsys.readouterr().out

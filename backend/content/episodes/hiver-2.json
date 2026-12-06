@@ -1,0 +1,1687 @@
+{
+ "id": "hiver-2",
+ "arc": "hiver",
+ "quest": "hiver-1-suzu",
+ "title_jp": "暗い提灯",
+ "title_reading": "くらいちょうちん",
+ "title_fr": "Les lanternes éteintes",
+ "title_en": "The dark lanterns",
+ "summary_fr": "Le lendemain soir, la place du village reste dans le noir. Tsuru, Obaachan et Kon s'inquiètent, et Gen-san arrive avec une idée.",
+ "summary_en": "The next evening, the village square stays dark. Tsuru, Obaachan and Kon are worried, and Gen-san comes with an idea.",
+ "words": [
+  "ki",
+  "ie",
+  "chouchin",
+  "konbanwa",
+  "samui",
+  "kurai",
+  "maiban",
+  "mukashi",
+  "yoru",
+  "akarui",
+  "miru",
+  "oishii",
+  "taberu",
+  "hontouni",
+  "demo",
+  "yottsu",
+  "fuyu",
+  "hitotsu",
+  "haru",
+  "natsu",
+  "aki",
+  "nani",
+  "ashita",
+  "iu",
+  "shiru",
+  "oboeru",
+  "hai",
+  "douzo",
+  "yuki",
+  "kirei",
+  "eki",
+  "ii",
+  "ocha",
+  "mainichi",
+  "sukoshi",
+  "isshoni",
+  "ganbaru"
+ ],
+ "new_words": [],
+ "scenes": [
+  {
+   "id": "place",
+   "caption_fr": "Le lendemain soir, sur la place du village. Les lanternes ne s'allument pas.",
+   "caption_en": "The next evening, on the village square. The lanterns do not light.",
+   "decor": {
+    "time": "soir",
+    "season": "hiver",
+    "weather": "clair",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "camphrier",
+      "art": "kusunoki",
+      "x": 14,
+      "z": 0,
+      "scale": 0.85,
+      "name": {
+       "seg": [
+        {
+         "t": "木",
+         "r": "き",
+         "g": "arbre ; bois",
+         "ge": "tree; wood",
+         "s": "ki"
+        }
+       ],
+       "fr": "un arbre (le camphrier)",
+       "en": "a tree (the camphor tree)"
+      }
+     },
+     {
+      "id": "maison",
+      "art": "machiya",
+      "x": 56,
+      "z": 0,
+      "scale": 0.95,
+      "name": {
+       "seg": [
+        {
+         "t": "家",
+         "r": "いえ",
+         "g": "maison",
+         "ge": "house; home",
+         "s": "ie"
+        }
+       ],
+       "fr": "une maison",
+       "en": "a house"
+      }
+     },
+     {
+      "id": "panneau",
+      "art": "keijiban",
+      "x": 88,
+      "z": 0
+     },
+     {
+      "id": "lanterne-1",
+      "art": "lanterne",
+      "x": 34,
+      "z": 1,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        }
+       ],
+       "fr": "la lanterne en papier",
+       "en": "the paper lantern"
+      }
+     },
+     {
+      "id": "lanterne-2",
+      "art": "lanterne",
+      "x": 96,
+      "z": 2,
+      "lit": false
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "obaachan",
+     "x": 52,
+     "facing": "w"
+    },
+    {
+     "who": "tsuru",
+     "x": 76,
+     "facing": "w"
+    }
+   ],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 24
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "こんばんは",
+        "g": "bonsoir",
+        "ge": "good evening",
+        "s": "konbanwa"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Bonsoir !",
+      "en": "Good evening!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "tsuru",
+      "seg": [
+       {
+        "t": "こんばんは",
+        "g": "bonsoir",
+        "ge": "good evening",
+        "s": "konbanwa"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "寒い",
+        "r": "さむい",
+        "g": "froid (temps)",
+        "ge": "cold (weather)",
+        "s": "samui"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ですね",
+        "g": "c'est, n'est-ce pas (poli)",
+        "ge": "it is, isn't it (polite)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Bonsoir. Il fait froid, n'est-ce pas.",
+      "en": "Good evening. It's cold, isn't it."
+     }
+    },
+    {
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "あらあら",
+        "g": "oh là là",
+        "ge": "oh my"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "暗い",
+        "r": "くらい",
+        "g": "sombre",
+        "ge": "dark",
+        "s": "kurai"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ねえ",
+        "g": "(hein, dis donc)",
+        "ge": "(isn't it, my)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Oh là là, qu'il fait sombre.",
+      "en": "Oh my, how dark it is."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "提灯",
+        "r": "ちょうちん",
+        "g": "lanterne en papier",
+        "ge": "paper lantern",
+        "s": "chouchin"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "つかない",
+        "g": "ne s'allument pas (forme de つく)",
+        "ge": "won't light (a form of つく)"
+       },
+       {
+        "t": "…"
+       }
+      ],
+      "fr": "Les lanternes ne s'allument pas...",
+      "en": "The lanterns won't light...",
+      "pose": "triste"
+     }
+    },
+    {
+     "line": {
+      "who": "tsuru",
+      "seg": [
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "われて",
+        "g": "s'est fendue, et",
+        "ge": "cracked, and"
+       },
+       {
+        "t": "から",
+        "g": "depuis, à partir de",
+        "ge": "from, since"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "毎晩",
+        "r": "まいばん",
+        "g": "tous les soirs",
+        "ge": "every evening",
+        "s": "maiban"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "暗い",
+        "r": "くらい",
+        "g": "sombre",
+        "ge": "dark",
+        "s": "kurai"
+       },
+       {
+        "t": "です",
+        "g": "c'est (poli)",
+        "ge": "it is (polite)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Depuis que Suzu s'est fendue, il fait sombre tous les soirs.",
+      "en": "Since Suzu cracked, it has been dark every evening."
+     }
+    },
+    {
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "昔",
+        "r": "むかし",
+        "g": "autrefois",
+        "ge": "long ago; in the old days",
+        "s": "mukashi"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ね",
+        "g": "(tu sais)",
+        "ge": "(you know)"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "夜",
+        "r": "よる",
+        "g": "nuit ; soir",
+        "ge": "night; evening",
+        "s": "yoru"
+       },
+       {
+        "t": "も",
+        "g": "aussi",
+        "ge": "also, too"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "明るかった",
+        "r": "あかるかった",
+        "g": "était clair (passé de 明るい)",
+        "ge": "was bright (past of 明るい)",
+        "s": "akarui"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "のよ",
+        "g": "(tu sais)",
+        "ge": "(you know)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Autrefois, tu sais, même la nuit, c'était clair.",
+      "en": "In the old days, you know, even the night was bright."
+     }
+    },
+    {
+     "id": "sombre",
+     "choose": {
+      "prompt": {
+       "who": "kon",
+       "seg": [
+        {
+         "t": "ねえ",
+         "g": "dis",
+         "ge": "hey"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "t": "明るい",
+         "r": "あかるい",
+         "g": "lumineux ; gai",
+         "ge": "bright; cheerful",
+         "s": "akarui"
+        },
+        {
+         "t": "？"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "暗い",
+         "r": "くらい",
+         "g": "sombre",
+         "ge": "dark",
+         "s": "kurai"
+        },
+        {
+         "t": "？"
+        }
+       ],
+       "fr": "Dis, les lanternes, elles sont claires ? Ou sombres ?",
+       "en": "Hey, are the lanterns bright? Or dark?"
+      },
+      "options": [
+       {
+        "id": "kurai",
+        "seg": [
+         {
+          "t": "暗い",
+          "r": "くらい",
+          "g": "sombre",
+          "ge": "dark",
+          "s": "kurai"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Sombres.",
+        "en": "Dark.",
+        "ok": true,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "うん",
+            "g": "oui (familier)",
+            "ge": "yeah"
+           },
+           {
+            "t": "…"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "暗い",
+            "r": "くらい",
+            "g": "sombre",
+            "ge": "dark",
+            "s": "kurai"
+           },
+           {
+            "t": "ね",
+            "g": "(n'est-ce pas ?)",
+            "ge": "(right?)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Oui... elles sont sombres.",
+          "en": "Yeah... they're dark.",
+          "pose": "triste"
+         }
+        ]
+       },
+       {
+        "id": "akarui",
+        "seg": [
+         {
+          "t": "明るい",
+          "r": "あかるい",
+          "g": "lumineux ; gai",
+          "ge": "bright; cheerful",
+          "s": "akarui"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Claires.",
+        "en": "Bright.",
+        "ok": false,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "ううん",
+            "g": "mais non (familier)",
+            "ge": "nope"
+           },
+           {
+            "t": "、"
+           },
+           {
+            "t": "よく",
+            "g": "bien",
+            "ge": "carefully"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "見て",
+            "r": "みて",
+            "g": "regarde (forme de 見る)",
+            "ge": "look (a form of 見る)",
+            "s": "miru"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Mais non, regarde bien !",
+          "en": "Nope, look carefully!",
+          "pose": "surpris"
+         }
+        ]
+       },
+       {
+        "id": "oishii",
+        "seg": [
+         {
+          "t": "おいしい",
+          "g": "délicieux ; bon",
+          "ge": "delicious; tasty",
+          "s": "oishii"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "C'est bon.",
+        "en": "Tasty.",
+        "ok": false,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "え",
+            "g": "hein ?",
+            "ge": "huh?"
+           },
+           {
+            "t": "？"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "提灯",
+            "r": "ちょうちん",
+            "g": "lanterne en papier",
+            "ge": "paper lantern",
+            "s": "chouchin"
+           },
+           {
+            "t": "は",
+            "g": "particule du thème (lire « wa »)",
+            "ge": "topic particle (read \"wa\")"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "食べない",
+            "r": "たべない",
+            "g": "ne mange pas (forme de 食べる)",
+            "ge": "don't eat (a form of 食べる)",
+            "s": "taberu"
+           },
+           {
+            "t": "よ",
+            "g": "(je te le dis)",
+            "ge": "(I tell you)"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Hein ? Les lanternes, ça ne se mange pas !",
+          "en": "Huh? You don't eat lanterns!",
+          "pose": "surpris"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "gensan",
+       "enter": "e",
+       "x": 90,
+       "facing": "w"
+      }
+     ],
+     "line": {
+      "who": "gensan",
+      "seg": [
+       {
+        "t": "うむ",
+        "g": "hm (oui)",
+        "ge": "hm (yes)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Hm.",
+      "en": "Hm."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "げんさん",
+        "g": "Gen-san",
+        "ge": "Gen-san"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Gen-san !",
+      "en": "Gen-san!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "gensan",
+      "seg": [
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "を",
+        "g": "particule de l'objet (lire « o »)",
+        "ge": "object particle (read \"o\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "なおす",
+        "g": "réparer",
+        "ge": "to mend"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Je vais réparer Suzu.",
+      "en": "I will mend Suzu."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "本当に",
+        "r": "ほんとうに",
+        "g": "vraiment",
+        "ge": "really; truly",
+        "s": "hontouni"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Vraiment ?",
+      "en": "Really?",
+      "pose": "surpris"
+     }
+    },
+    {
+     "line": {
+      "who": "gensan",
+      "seg": [
+       {
+        "t": "でも",
+        "g": "mais",
+        "ge": "but",
+        "s": "demo"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "四つ",
+        "r": "よっつ",
+        "g": "quatre (objets)",
+        "ge": "four (things)",
+        "s": "yottsu"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "いる",
+        "g": "il faut, j'ai besoin (要る)",
+        "ge": "I need (要る)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Mais il me faut quatre choses.",
+      "en": "But I need four things."
+     }
+    },
+    {
+     "line": {
+      "who": "gensan",
+      "seg": [
+       {
+        "t": "冬",
+        "r": "ふゆ",
+        "g": "hiver",
+        "ge": "winter",
+        "s": "fuyu"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu)",
+        "ge": "at, in (time, place)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "春",
+        "r": "はる",
+        "g": "printemps",
+        "ge": "spring",
+        "s": "haru"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu)",
+        "ge": "at, in (time, place)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "夏",
+        "r": "なつ",
+        "g": "été",
+        "ge": "summer",
+        "s": "natsu"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu)",
+        "ge": "at, in (time, place)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "秋",
+        "r": "あき",
+        "g": "automne",
+        "ge": "fall; autumn",
+        "s": "aki"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu)",
+        "ge": "at, in (time, place)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Une en hiver. Une au printemps. Une en été. Une en automne.",
+      "en": "One in winter. One in spring. One in summer. One in autumn."
+     }
+    },
+    {
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "あらあら",
+        "g": "oh là là",
+        "ge": "oh my"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "冬",
+        "r": "ふゆ",
+        "g": "hiver",
+        "ge": "winter",
+        "s": "fuyu"
+       },
+       {
+        "t": "の",
+        "g": "de (relie deux noms)",
+        "ge": "of, 's (links two nouns)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "何",
+        "r": "なに",
+        "g": "quoi ; que",
+        "ge": "what",
+        "s": "nani"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Oh là là. Et celle de l'hiver, c'est quoi ?",
+      "en": "Oh my. And the winter one, what is it?",
+      "pose": "surpris"
+     }
+    },
+    {
+     "line": {
+      "who": "gensan",
+      "seg": [
+       {
+        "t": "ふむ",
+        "g": "hmm (il réfléchit)",
+        "ge": "hmm (thinking)"
+       },
+       {
+        "t": "…"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "明日",
+        "r": "あした",
+        "g": "demain",
+        "ge": "tomorrow",
+        "s": "ashita"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "言う",
+        "r": "いう",
+        "g": "dire",
+        "ge": "to say",
+        "s": "iu"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Hmm... je le dirai demain.",
+      "en": "Hmm... I'll tell you tomorrow."
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "gensan",
+       "exit": "e"
+      },
+      {
+       "who": "obaachan",
+       "facing": "e"
+      }
+     ],
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "…"
+       }
+      ],
+      "fr": "...",
+      "en": "..."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lanterne",
+   "caption_fr": "Plus tard, devant le panneau de la place. Tsuru n'est pas encore rentrée.",
+   "caption_en": "Later, by the square's notice board. Tsuru has not gone home yet.",
+   "decor": {
+    "time": "nuit",
+    "season": "hiver",
+    "weather": "neige",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "maison",
+      "art": "machiya",
+      "x": 30,
+      "z": 0,
+      "scale": 0.95
+     },
+     {
+      "id": "panneau",
+      "art": "keijiban",
+      "x": 74,
+      "z": 0,
+      "scale": 1.2
+     },
+     {
+      "id": "lanterne-1",
+      "art": "lanterne",
+      "x": 52,
+      "z": 1,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        }
+       ],
+       "fr": "la lanterne en papier",
+       "en": "the paper lantern"
+      }
+     },
+     {
+      "id": "lanterne-2",
+      "art": "lanterne",
+      "x": 6,
+      "z": 2,
+      "lit": false
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "kon",
+     "x": 30,
+     "facing": "e"
+    },
+    {
+     "who": "tsuru",
+     "x": 72,
+     "facing": "w"
+    }
+   ],
+   "beats": [
+    {
+     "line": {
+      "who": "tsuru",
+      "seg": [
+       {
+        "t": "コンさん",
+        "g": "monsieur Kon (poli)",
+        "ge": "Mr Kon (polite)"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "知って",
+        "r": "しって",
+        "g": "connaître (forme de 知る)",
+        "ge": "know (a form of 知る)",
+        "s": "shiru"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "いますか",
+        "g": "(est-ce que vous..., poli)",
+        "ge": "(do you...?, polite)"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Monsieur Kon, vous savez ?",
+      "en": "Mr Kon, do you know?"
+     }
+    },
+    {
+     "line": {
+      "who": "tsuru",
+      "seg": [
+       {
+        "t": "ことば",
+        "g": "un mot",
+        "ge": "a word"
+       },
+       {
+        "t": "を",
+        "g": "particule de l'objet (lire « o »)",
+        "ge": "object particle (read \"o\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "覚える",
+        "r": "おぼえる",
+        "g": "retenir ; apprendre par cœur",
+        "ge": "to remember; to memorize",
+        "s": "oboeru"
+       },
+       {
+        "t": "と",
+        "g": "quand",
+        "ge": "when"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "提灯",
+        "r": "ちょうちん",
+        "g": "lanterne en papier",
+        "ge": "paper lantern",
+        "s": "chouchin"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一つ",
+        "r": "ひとつ",
+        "g": "un (objet)",
+        "ge": "one (thing)",
+        "s": "hitotsu"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "つきます",
+        "g": "s'allume (poli)",
+        "ge": "lights up (polite)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Quand on retient un mot, une lanterne s'allume.",
+      "en": "When you learn a word by heart, a lantern lights up."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "ことば",
+        "g": "les mots",
+        "ge": "words"
+       },
+       {
+        "t": "で",
+        "g": "avec, par (le moyen)",
+        "ge": "with, by (the means)"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Avec des mots ?",
+      "en": "With words?",
+      "pose": "surpris"
+     }
+    },
+    {
+     "id": "un-mot",
+     "choose": {
+      "prompt": {
+       "who": "tsuru",
+       "seg": [
+        {
+         "t": "はい",
+         "g": "oui",
+         "ge": "yes",
+         "s": "hai"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "ことば",
+         "g": "un mot",
+         "ge": "a word"
+        },
+        {
+         "t": "を",
+         "g": "particule de l'objet (lire « o »)",
+         "ge": "object particle (read \"o\")"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "一つ",
+         "r": "ひとつ",
+         "g": "un (objet)",
+         "ge": "one (thing)",
+         "s": "hitotsu"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "t": "どうぞ",
+         "g": "je vous en prie ; servez-vous",
+         "ge": "please (go ahead); help yourself",
+         "s": "douzo"
+        },
+        {
+         "t": "。"
+        }
+       ],
+       "fr": "Oui. Un mot, je vous en prie.",
+       "en": "Yes. One word, please."
+      },
+      "options": [
+       {
+        "id": "yuki",
+        "seg": [
+         {
+          "t": "雪",
+          "r": "ゆき",
+          "g": "neige",
+          "ge": "snow",
+          "s": "yuki"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Neige.",
+        "en": "Snow.",
+        "ok": true,
+        "reply": [
+         {
+          "who": "tsuru",
+          "seg": [
+           {
+            "t": "雪",
+            "r": "ゆき",
+            "g": "neige",
+            "ge": "snow",
+            "s": "yuki"
+           },
+           {
+            "t": "。"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "きれい",
+            "g": "joli ; propre",
+            "ge": "pretty; clean",
+            "s": "kirei"
+           },
+           {
+            "t": "な",
+            "g": "(adjectif en な)",
+            "ge": "(na-adjective)"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "ことば",
+            "g": "mot",
+            "ge": "word"
+           },
+           {
+            "t": "です",
+            "g": "c'est (poli)",
+            "ge": "it is (polite)"
+           },
+           {
+            "t": "ね",
+            "g": "(n'est-ce pas ?)",
+            "ge": "(right?)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Neige. C'est un joli mot.",
+          "en": "Snow. What a pretty word."
+         }
+        ]
+       },
+       {
+        "id": "eki",
+        "seg": [
+         {
+          "t": "駅",
+          "r": "えき",
+          "g": "gare",
+          "ge": "station",
+          "s": "eki"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Gare.",
+        "en": "Station.",
+        "ok": true,
+        "reply": [
+         {
+          "who": "tsuru",
+          "seg": [
+           {
+            "t": "駅",
+            "r": "えき",
+            "g": "gare",
+            "ge": "station",
+            "s": "eki"
+           },
+           {
+            "t": "。"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "いい",
+            "g": "bon ; bien",
+            "ge": "good; fine",
+            "s": "ii"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "ことば",
+            "g": "mot",
+            "ge": "word"
+           },
+           {
+            "t": "です",
+            "g": "c'est (poli)",
+            "ge": "it is (polite)"
+           },
+           {
+            "t": "ね",
+            "g": "(n'est-ce pas ?)",
+            "ge": "(right?)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Gare. C'est un bon mot.",
+          "en": "Station. That's a good word."
+         }
+        ]
+       },
+       {
+        "id": "ocha",
+        "seg": [
+         {
+          "t": "お茶",
+          "r": "おちゃ",
+          "g": "thé",
+          "ge": "tea",
+          "s": "ocha"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Thé.",
+        "en": "Tea.",
+        "ok": true,
+        "reply": [
+         {
+          "who": "tsuru",
+          "seg": [
+           {
+            "t": "お茶",
+            "r": "おちゃ",
+            "g": "thé",
+            "ge": "tea",
+            "s": "ocha"
+           },
+           {
+            "t": "。"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "あたたかい",
+            "g": "chaleureux, qui réchauffe",
+            "ge": "warm, heartwarming"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "ことば",
+            "g": "mot",
+            "ge": "word"
+           },
+           {
+            "t": "です",
+            "g": "c'est (poli)",
+            "ge": "it is (polite)"
+           },
+           {
+            "t": "ね",
+            "g": "(n'est-ce pas ?)",
+            "ge": "(right?)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Thé. C'est un mot qui réchauffe.",
+          "en": "Tea. That's a warm word."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "stage": [
+      {
+       "prop": "lanterne-1",
+       "lit": true
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "あ",
+        "g": "ah",
+        "ge": "oh"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ついた",
+        "g": "s'est allumée (forme de つく)",
+        "ge": "it lit up (a form of つく)"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "提灯",
+        "r": "ちょうちん",
+        "g": "lanterne en papier",
+        "ge": "paper lantern",
+        "s": "chouchin"
+       },
+       {
+        "t": "が",
+        "g": "particule du sujet",
+        "ge": "subject particle"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ついた",
+        "g": "s'est allumée",
+        "ge": "it lit up"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Ah ! Elle s'allume ! La lanterne s'est allumée !",
+      "en": "Oh! It lit up! The lantern lit up!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "tsuru",
+      "seg": [
+       {
+        "t": "毎日",
+        "r": "まいにち",
+        "g": "tous les jours",
+        "ge": "every day",
+        "s": "mainichi"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "少し",
+        "r": "すこし",
+        "g": "un peu",
+        "ge": "a little",
+        "s": "sukoshi"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ずつ",
+        "g": "à la fois, peu à peu",
+        "ge": "at a time"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ていねいに",
+        "g": "avec soin",
+        "ge": "carefully"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "覚えましょう",
+        "r": "おぼえましょう",
+        "g": "retenons (forme polie de 覚える)",
+        "ge": "let's learn (polite form of 覚える)",
+        "s": "oboeru"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Chaque jour, un peu à la fois. Retenons-les avec soin.",
+      "en": "Every day, a little at a time. Let's learn them carefully."
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "x": 40
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "一緒に",
+        "r": "いっしょに",
+        "g": "ensemble",
+        "ge": "together",
+        "s": "isshoni"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "頑張ろう",
+        "r": "がんばろう",
+        "g": "faisons de notre mieux (forme de 頑張る)",
+        "ge": "let's do our best (a form of 頑張る)",
+        "s": "ganbaru"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Faisons de notre mieux ensemble !",
+      "en": "Let's do our best together!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "明日",
+        "r": "あした",
+        "g": "demain",
+        "ge": "tomorrow",
+        "s": "ashita"
+       },
+       {
+        "t": "も",
+        "g": "aussi",
+        "ge": "also, too"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "ことば",
+        "g": "des mots",
+        "ge": "words"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "覚えよう",
+        "r": "おぼえよう",
+        "g": "retenons (forme de 覚える)",
+        "ge": "let's learn (a form of 覚える)",
+        "s": "oboeru"
+       },
+       {
+        "t": "ね",
+        "g": "(n'est-ce pas ?)",
+        "ge": "(right?)"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Demain aussi, retenons des mots !",
+      "en": "Tomorrow too, let's learn some words!"
+     }
+    }
+   ]
+  }
+ ]
+}
