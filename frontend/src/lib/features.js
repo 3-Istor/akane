@@ -45,6 +45,8 @@ const S = {
     url: 'https://cehhs.utk.edu/tpte/wp-content/uploads/sites/23/2024/07/cskinner-vita.pdf',
   },
   roediger: { label: 'Roediger & Karpicke, 2006', url: 'https://pubmed.ncbi.nlm.nih.gov/16507066/' },
+  // Écrire, le parcours: handwriting helps recall the form of kanji, typing their reading (a pilot): kept short, dosed.
+  sugaya: { label: 'Sugaya, 2025', url: 'https://doi.org/10.19022/jlem.32.1_84' },
   // Les jumeaux: interleaving helps most on highly similar categories; similar new words learned in blocks hurt.
   interleaving: { label: 'Memory & Cognition, 2016', url: 'https://doi.org/10.3758/s13421-016-0615-x' },
   waller: { label: 'Waller et al., CogSci', url: 'https://escholarship.org/uc/item/85r106kk' },
@@ -108,7 +110,7 @@ export const FEATURES = [
   f('night_plan', 'test', '備', { href: '#/', source: S.bastani }),
   f('kanji', 'test', '漢', { href: '#/kanji', demo: 'kanji', source: S.phonetic }),
   // Écrire pour de vrai: its source is listed in docs/research/idees-recherche.md (ajout du 03/12/2026).
-  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: [S.skinner, S.roediger] }),
+  f('writing', 'test', '書', { href: '#/ecrire', demo: 'writing', source: [S.skinner, S.roediger, S.sugaya] }),
   f('twins', 'test', '双', { href: '#/jumeaux', demo: 'twins', source: [S.interleaving, S.waller] }),
   f('atelier', 'test', '部', { href: '#/atelier', source: [S.xu, S.tamaoka, S.toyoda, S.flaherty] }),
   // Parler pour de vrai: the Claude button only opens a link in the learner's own account (no AI call by the app).

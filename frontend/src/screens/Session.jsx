@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { checkReview, completeSession, getMe, logLookup, review, startSession } from '../api.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
+import { getWritingToday } from '../api.js'
+import { slotInPhase, slotOpen } from '../lib/writingPath.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
 import SessionAtelier, { useSessionAtelier } from '../components/atelier/SessionAtelier.jsx'
@@ -49,6 +51,11 @@ import KanjiSheet from '../components/kanji/KanjiSheet.jsx'
 import { flagsOf } from '../lib/labo.js'
 import ReviewCard, { canPeek } from './ReviewCard.jsx'
 import './Session.css'
+
+// Écrire, le parcours (docs/superpowers/specs/2026-12-06-ecrire-parcours-design.md): the day's writing slot, its own
+// chunk, fetched only when there is one today.
+const loadWritingSlot = () => import('../components/writing/WritingSlot.jsx')
+const WritingSlot = lazy(loadWritingSlot)
 
 const STAMP_IN_MS = 400
 const STAMP_HOLD_MS = 900
@@ -140,6 +147,8 @@ export default function Session() {
   const [kon, setKon] = useState(null)
   // Les jumeaux (Labo): at most one round a day, after the cards (and Kon's notebook), before the story.
   const [twins, setTwins] = useState(null)
+  // Écrire, le parcours: the day's writing slot after the cards, Kon and the twins, before the end; always skippable.
+  const [writing, setWriting] = useState(null)
   // Steps after the cards put off or passed in this tab today, not offered again when coming back.
   const [passed] = useState(() => readSessionSteps())
   // L'atelier des composants (Labo): at most one lesson or review round a day, after the twins. The server knows a
@@ -215,6 +224,13 @@ export default function Session() {
       .catch(() => {})
     getTwinsToday()
       .then((data) => !ignore && !passed.includes('twins') && setTwins(isTwinRound(data?.round) ? data.round : null))
+      .catch(() => {})
+    getWritingToday()
+      .then((data) => {
+        if (ignore || !slotOpen(data)) return
+        // Shown only once its chunk is here: offline or a failed load, the session ends as before.
+        return loadWritingSlot().then(() => !ignore && setWriting(data))
+      })
       .catch(() => {})
     return () => {
       ignore = true
@@ -424,7 +440,8 @@ export default function Session() {
   const answered = answeredToday(before, cards.length)
   const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
-  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && phase === 'end'
+  const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
+  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && !showWriting && phase === 'end'
 
   const onKeyDown = (event) => {
     if (showWake || phase !== 'cards' || event.altKey || event.ctrlKey || event.metaKey) return
@@ -511,6 +528,12 @@ export default function Session() {
         />
       )}
 
+      {showWriting && (
+        <Suspense fallback={<p className="session__calm muted">{t('session.preparing')}</p>}>
+          <WritingSlot slot={writing} mode="session" onDone={() => setWriting(null)} />
+        </Suspense>
+      )}
+
       {showAtelier && <SessionAtelier round={atelier} onClose={closeAtelier} />}
 
       {phase === 'cards' && !showWake && (
@@ -593,7 +616,7 @@ export default function Session() {
         </>
       )}
 
-      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showAtelier && (
+      {phase === 'end' && answered === 0 && !showWake && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />
@@ -610,7 +633,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showAtelier && (
+      {phase === 'end' && answered > 0 && !showWake && !showKon && !showTwins && !showWriting && !showAtelier && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-correct" className="session__kon" once decorative />
@@ -636,7 +659,7 @@ export default function Session() {
         </div>
       )}
 
-      {phase === 'done' && week && (
+      {phase === 'done' && week && !showWriting && (
         <div className="session__stack">
           <div className="session__calm">
             <Art name="kon-done" className="session__kon" decorative />

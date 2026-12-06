@@ -145,9 +145,8 @@ Comme les jumeaux, à part de FSRS (aucune carte touchée) : table `component_pr
 composant : `step`, `due`, `learned_at`), paliers de 1, 3, 7, 14 et 30 jours. Un tour sans faute monte d'un palier (la
 première fois : 3 jours) ; une erreur ramène à 1 jour. Chaque leçon ou tour est gardé dans `component_rounds`
 (`kind` lesson, review ou skip, `source` session ou practice, les réponses jugées), événement serveur `atelier_round`.
-Migration `0036` (`component_progress`, `component_rounds`, `kanji_stories`) : trois tables neuves, que la version
-précédente ne lit jamais. Numérotée après le `0035` du parcours d'écriture (PR #62) ; chaînée sur `0034` tant que ce
-dernier n'est pas sur main, à rechaîner sur `0035` quand il arrive (une ligne, et le test de la chaîne).
+Migration `0036` (`component_progress`, `component_rounds`, `kanji_stories`), chaînée sur `0035` (écrire dans la
+séance) : trois tables neuves, que la version précédente ne lit jamais.
 
 ## Dans la séance, et à la demande
 

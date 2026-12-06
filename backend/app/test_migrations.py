@@ -610,17 +610,34 @@ def test_episodes_migration_adds_episode_views_and_downgrades(tmp_path, monkeypa
     assert applied_revision(db_path) == head_revision()
 
 
+def test_writing_minutes_migration_adds_a_column_with_its_default(tmp_path, monkeypatch):
+    """Écrire, le parcours: additive, the previous release (at 0034) never reads it; 15 minutes for every learner."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0034")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 0, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0035")
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT writing_minutes FROM users").fetchone() == (15,)
+    downgrade_to(db_path, monkeypatch, "0034")
+    with sqlite3.connect(db_path) as c:
+        assert "writing_minutes" not in {r[1] for r in c.execute("PRAGMA table_info(users)")}
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
 def test_migrations_form_one_ordered_chain():
     """One head, and each revision revises the one numbered just before it (0017 sound effects, 0018 jumeaux,
     0019 écrire pour de vrai, 0020 parler pour de vrai, 0021 écrire pas à pas, 0022 traces de la boucle de nuit,
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
     numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes; 0034 les
-    épisodes; 0036 l'atelier des composants, numbered after the 0035 of an open branch and chained on 0034 until it
-    lands)."""
+    épisodes; 0035 écrire dans la séance; 0036 l'atelier des composants)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
     assert script.get_heads() == ["0036"]
-    assert script.get_revision("0036").down_revision == "0034"
+    assert script.get_revision("0036").down_revision == "0035"
+    assert script.get_revision("0035").down_revision == "0034"
     assert script.get_revision("0034").down_revision == "0033"
     assert script.get_revision("0033").down_revision == "0032"
     assert script.get_revision("0032").down_revision == "0030"
@@ -649,9 +666,9 @@ def test_0030_adds_the_map_focus_column(tmp_path, monkeypatch):
 
 
 def test_atelier_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
-    """Additive: the previous release (at 0034) never reads the new tables."""
+    """Additive: the previous release (at 0035) never reads the new tables."""
     db_path = tmp_path / "app.db"
-    upgrade_to(db_path, monkeypatch, "0034")
+    upgrade_to(db_path, monkeypatch, "0035")
     upgrade_to(db_path, monkeypatch, "0036")
     with sqlite3.connect(db_path) as c:
         cols = {r[1] for r in c.execute("PRAGMA table_info(component_progress)")}
@@ -660,7 +677,7 @@ def test_atelier_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch)
         assert {"user_id", "component", "kind", "source", "total", "correct", "answers", "created_at"} <= cols
         cols = {r[1] for r in c.execute("PRAGMA table_info(kanji_stories)")}
         assert {"user_id", "kanji", "text", "updated_at"} <= cols
-    downgrade_to(db_path, monkeypatch, "0034")
+    downgrade_to(db_path, monkeypatch, "0035")
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert not {"component_progress", "component_rounds", "kanji_stories"} & tables and "episode_views" in tables

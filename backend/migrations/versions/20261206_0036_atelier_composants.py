@@ -2,11 +2,10 @@
 the learner's own memory stories for kanji (docs/superpowers/specs/2026-12-06-atelier-composants-design.md)
 
 Revision ID: 0036
-Revises: 0034
+Revises: 0035
 Create Date: 2026-12-06
 
-New tables only: the previous release never reads them. Numbered 0036 after the 0035 of the writing path (PR #62,
-branch ecrire-parcours); chained on 0034 while that one is not on main: rechain on 0035 once it lands.
+New tables only: the previous release never reads them. Chained onto 0035 (écrire dans la séance).
 """
 from typing import Sequence, Union
 
@@ -14,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "0036"
-down_revision: Union[str, Sequence[str], None] = "0034"
+down_revision: Union[str, Sequence[str], None] = "0035"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

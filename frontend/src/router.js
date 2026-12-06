@@ -34,6 +34,9 @@ const ROUTES = [
   { name: 'writing', pattern: /^\/ecrire$/ },
   { name: 'writingDictation', pattern: /^\/ecrire\/dictee$/ },
   { name: 'writingSentence', pattern: /^\/ecrire\/phrase$/ },
+  { name: 'writingPath', pattern: /^\/ecrire\/parcours$/ },
+  { name: 'writingKanji', pattern: /^\/ecrire\/kanji$/ },
+  { name: 'writingExpressions', pattern: /^\/ecrire\/expressions$/ },
   { name: 'twins', pattern: /^\/jumeaux$/ },
   { name: 'twin', pattern: /^\/jumeaux\/([^/]+)$/, keys: ['key'] },
   // L'atelier des composants: the path under Pratiquer, a lesson an activity (docs/superpowers/specs/2026-12-06-atelier-composants-design.md).

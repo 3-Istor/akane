@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import en from './en.js'
 import atelier from './atelier.js'
+import ecrire from './ecrire.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
 import labo from './labo.js'
@@ -28,6 +29,11 @@ function entries(dict) {
 // its keys (that module and what it imports, all outside the main chunk).
 const PARTS = [
   { texts: atelier, by: 'components/atelier/AtelierLesson.jsx', readers: /^(components\/atelier\/\w+\.jsx|screens\/Atelier\.jsx|lib\/atelier\.js)$/ },
+  {
+    texts: ecrire,
+    by: 'components/writing/PathItem.jsx',
+    readers: /^(components\/writing\/(PathItem|WritingSlot)\.jsx|screens\/(Writing|Settings|Kanji)\.jsx)$/,
+  },
   { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
   { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
   { texts: placement, by: 'screens/Placement.jsx', readers: /^screens\/Placement\.jsx$/ },

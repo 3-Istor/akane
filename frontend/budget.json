@@ -47,7 +47,7 @@
   "Vigil": 7168,
   "Village": 10240,
   "Villager": 11264,
-  "Writing": 40960
+  "Writing": 49152
  },
  "lazyChunks": {
   "default": 40960,

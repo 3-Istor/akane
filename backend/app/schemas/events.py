@@ -12,7 +12,7 @@ EventName = Literal[
     "night_plan_seen", "night_plan_block", "night_plan_start",
     "carnet_open", "kon_extra_start", "kon_extra_done",
     "kanji_open", "kanji_trace", "kanji_guess",
-    "writing_open", "writing_done",
+    "writing_open", "writing_done", "writing_slot",
     "twins_open", "twins_round",
     "atelier_open", "atelier_round",
     "scene_rate", "scene_claude",
@@ -21,8 +21,9 @@ EventName = Literal[
     "monde_open", "monde_step",
 ]
 # Written by the server only (judged or checked there), never accepted from POST /api/events: Le carnet de Kon's
-# "Ça ne me parle pas" on a finding, and each answer of Le petit plus de Kon.
-SERVER_EVENTS = ("night_finding_disagree", "kon_extra_answer")
+# "Ça ne me parle pas" on a finding, each answer of Le petit plus de Kon, and the session's writing slot closed for
+# the day (Écrire, le parcours).
+SERVER_EVENTS = ("night_finding_disagree", "kon_extra_answer", "writing_slot_close")
 # The test switches and their defaults.
 FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,

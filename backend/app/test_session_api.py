@@ -214,6 +214,7 @@ def test_settings_bounds(client, as_user, db):
         "language": None, "is_admin": False, "ai_plan": False, "flags": {k: True for k in FLAGS},
         "sound_effects": True,
         "session_due_cap": 60,
+        "writing_minutes": 15,
     }
 
     ok = client.patch("/api/me/settings", json={"new_per_day": 12})
