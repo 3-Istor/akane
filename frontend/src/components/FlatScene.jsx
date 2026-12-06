@@ -89,6 +89,7 @@ export default function FlatScene({ name, className = '', viewBox }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let ignore = false
+    setFailed(false) // another scene (the hour changed): its atlas is tried again
     if (model?.source && ready.get(name)?.source === model.source) return undefined // drawn from the first render
     setModel(null)
     Promise.all([loadModel(name), loadAtlases()]).then(
@@ -106,17 +107,27 @@ export default function FlatScene({ name, className = '', viewBox }) {
     if (!model || !el || typeof ResizeObserver !== 'function') return undefined
     const density = pickDensity(el.clientWidth || 340, globalThis.devicePixelRatio || 1, model.frame.width)
     const url = atlasUrl(model.urls, name, density)
-    if (!url) return undefined
+    if (!url) {
+      setFailed(true) // no atlas for this density: the scene as before (<Art>), never an empty stage
+      return undefined
+    }
+    let live = true
     const t0 = performance.now()
-    return mountModel(el, model, {
+    const stop = mountModel(el, model, {
       observe: el,
       target: () => ({ left: 0, top: 0, width: el.clientWidth, height: el.clientHeight }),
       atlas: { url, density, size: model.atlases[density] },
       still: reducedMotion(),
+      // An atlas that cannot be loaded (offline before it was kept, a file gone after a release, a login in the way)
+      // leaves the pieces hidden: the scene is drawn as before (<Art>) instead of an empty stage.
       ready: () => {
         const img = new Image()
         img.src = url
-        return img.decode()
+        return img.decode().catch((error) => {
+          if (img.complete && img.naturalWidth > 0) return undefined // decoded after all (a spurious rejection)
+          if (live) setFailed(true)
+          throw error
+        })
       },
       onAlive: () => {
         try {
@@ -126,6 +137,10 @@ export default function FlatScene({ name, className = '', viewBox }) {
         }
       },
     })
+    return () => {
+      live = false
+      stop()
+    }
   }, [model, name])
 
   if (failed) return <Art name={name} viewBox={viewBox} className={className} decorative />
