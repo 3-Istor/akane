@@ -4,7 +4,7 @@ import Art, { ArtImg } from './Art.jsx'
 import './Avatar.css'
 
 // The learner's avatar, composed from layers in a 200x240 frame: the background scene cropped
-// behind, the character (inlined so its neck cloth takes --bandana), and the accessory centred on
+// behind, the character (its neck cloth takes --bandana), and the accessory centred on
 // the character's anchor for its slot. The scene is an image; a still character too, its --bandana written in (Art `vars`). size: 40 | 64 | 160 (width in px; height is 1.2 times).
 // `label` exposes it to screen readers; without it, it is decorative. `bare`: no frame and no scene, the
 // character standing on whatever is behind (the village square). `live`: the character breathes and blinks (one big

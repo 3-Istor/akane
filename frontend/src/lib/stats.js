@@ -17,15 +17,19 @@ export function parseDay(iso) {
 }
 
 // "2026-11-30" -> "30 novembre" / "November 30" ("1er décembre" in French), via Intl.
+// Made once: building an Intl.DateTimeFormat costs about 0.2 ms (CPU x4: a village of 60 dates spent 11 ms on them).
+const FORMATS = {}
+const dateFormat = (locale, options) => (FORMATS[locale] ??= new Intl.DateTimeFormat(locale, options))
+
 export function formatDay(iso, lang = getLanguage()) {
   const d = parseDay(iso)
   if (!d) return ''
   const date = new Date(Date.UTC(d.year, d.month - 1, d.day))
   if (lang === 'fr') {
-    const month = new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(date)
+    const month = dateFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(date)
     return `${d.day === 1 ? '1er' : d.day} ${month}`
   }
-  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date)
+  return dateFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date)
 }
 
 // per_day [{day, reviews}] (oldest first, the last one is today) -> bars with heights in [0, 1].
