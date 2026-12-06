@@ -20,7 +20,8 @@ import { track } from '../lib/track.js'
 import { go } from '../router.js'
 
 // The day's slot, the same chunk as the session's (Écrire, le parcours).
-const WritingSlot = lazy(() => import('../components/writing/WritingSlot.jsx'))
+const loadWritingSlot = () => import('../components/writing/WritingSlot.jsx')
+const WritingSlot = lazy(loadWritingSlot)
 
 const WORDS_PER_ROUND = 6
 
@@ -409,8 +410,9 @@ function Path() {
     if (!on) return undefined
     let ignore = false
     track('writing_open', { feature: 'writing', props: { exercise: 'path' } })
-    getWritingToday()
-      .then((body) => !ignore && setSlot(body))
+    // The slot is drawn once its chunk is here (no error boundary: a failed load says so in the banner).
+    Promise.all([getWritingToday(), loadWritingSlot()])
+      .then(([body]) => !ignore && setSlot(body))
       .catch((e) => !ignore && setBanner(errorMessage(e)))
     return () => {
       ignore = true

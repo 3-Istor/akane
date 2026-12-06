@@ -8,7 +8,7 @@ import StrokePlayer from '../kanji/StrokePlayer.jsx'
 import Exercise from './Exercise.jsx'
 import '../kanji/Kanji.css'
 import './Writing.css'
-import { addTexts, useT } from '../../i18n/index.js'
+import { addTexts, getLanguage, useT } from '../../i18n/index.js'
 import ecrire from '../../i18n/ecrire.js'
 import { wordUrl } from '../../lib/audio.js'
 
@@ -33,9 +33,12 @@ export function targetOf(item, round = 0) {
 
 // A word of the learner's with the kanji hidden behind an empty square (drawn in CSS: the fonts carry no box glyph).
 function Hidden({ jp, char }) {
+  const t = useT()
   return (
     <span lang="ja" className="writing-path__hidden">
-      {[...jp].map((c, i) => (c === char ? <span key={i} className="writing-path__blank" role="img" aria-label="?" /> : c))}
+      {[...jp].map((c, i) =>
+        c === char ? <span key={i} className="writing-path__blank" role="img" aria-label={t('ecrire.kanji.blank')} lang={getLanguage()} /> : c,
+      )}
     </span>
   )
 }
