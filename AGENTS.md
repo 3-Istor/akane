@@ -66,7 +66,8 @@ generated offline by `tools/voice/` into `frontend/public/audio/` and served by 
 regenerates only the files they change, `akane_voice.py readings` and `build --dry-run` list them,
 `tools/voice/prompt-corrections.md` reruns them on the workstation; files keep their names and nginx caches `/audio/`
 a week, so `make_index.py` also writes `audio/versions.json`, 8 hex of each `.m4a`'s sha256 nested by folder, dojo and
-slow included, revalidated at each visit, and `play` in `lib/audio.js` asks for `<url>?v=<hash>`: rerun it after any
+slow included, revalidated at each visit (the service worker asks the network first; a failed load is retried after
+30 s, 1, 2, 4 min and at a play once that wait is over), and `play` in `lib/audio.js` asks for `<url>?v=<hash>`: rerun it after any
 audio is copied in, `lib/audio.versions.test.js` checks it against the files); the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
@@ -157,8 +158,9 @@ account name cut at the "@": never an e-mail address; retained words and, apart,
 
 Le cap JLPT (`#/jlpt`, entry from Pratiquer and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
 short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the
-standard error is under 0.40 or the report is settled, the range and status words unchanged by 1 to 3 more answers all
-right or all wrong, which ends most tests at 25 or 26; one answer per item and test, unique index of migration `0025`
+standard error is under 0.40 or the report is settled, the range and status words, overall and of each section,
+unchanged by 1 to 3 more answers all right or all wrong on the items the test would still ask (`askable_items`: at the
+ends of the bank, its easiest or hardest items, never items at the estimate), which ends most tests at 25 to 27; one answer per item and test, unique index of migration `0025`
 chained on `0024`, a second tap answered with the test as it stands and ignored by the buttons) over an original item bank in
 `backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
 sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
@@ -419,7 +421,10 @@ a word without its slug); `LINES=1` lists every line for review. Table `world_it
 `room`/`x`/`y`/`rot` for the house of PR 3; private), migration `0032` chained on `0030`. Events
 `monde_quest_done`, `monde_words` (server). Voices: `tools/voice/monde_voices.py` (one file per line,
 `audio/monde/<npc>/<key>.m4a`, key = hash of voice and text, the same as `audio_key` in `app/content/monde.py`;
-`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶). The world's own strings live in
+`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶; `readings.json` applies to the text
+said, never to the key, entries with `"scope": "monde"` only there, `manifest.json` keeps the text said when it differs so
+a rerun redoes only the files a correction changes; `lines` warns about a particle は or へ in a kana-only line;
+`tools/voice/prompt-monde.md` reruns it on the workstation for new or changed lines). The world's own strings live in
 `frontend/src/monde/strings.js` (its chunk), not in `i18n/`. `scripts/dev_server.py --monde-debug` opens every quest
 and `#/monde?give=<id>` puts an object in the bag. `POST /api/monde/debug/items` answers 404 elsewhere (a module flag
 set by the dev server, `app.services.monde.DEBUG`, never a setting: no environment variable turns it on). An inhabitant
@@ -471,6 +476,50 @@ season falling behind the diorama); an inhabitant who came for a quest (`during`
 (`monde.house_npcs`, `houseNpcs` in `Monde.jsx`); a `go` step may carry `{zone, x, y}`, taken when walkable and
 reachable from the last saved position. `scripts/dev_server.py --second-user`: a browser with the cookie
 `akane_dev_user=aiko` is a second learner (`tools/monde/voisins_deux_navigateurs.py` plays two browsers).
+
+Le monde, le village entier (PR 5 of the same design, no migration: the new state lives in `world_players.progress`):
+the village zone (40 x 64) has the kissaten, the workshop, the little school, the dye house, the river and the bamboo
+hill under the mist (zone `areas`: rectangles opened at `opens_at` retained words, `retained.py`'s count: 50, 100,
+150, 200, 200, 250, and the onsen path at 350; nobody walks there, 422 on the server, blocked in `map.js`; the sign
+「もう すこし」 is a prop with `fog`), new inhabitants Yuki, Mike, Shika, Kero, Kuma, an inhabitant or a prop with
+`when` (clock and sky only: `hours` in Paris time, `weekday_in`, `weather_in`, `full_moon`, plus the old ones), Kon as
+the words made him (`GET /api/monde` `kon`: bell 10, gold ears 100, two-tailed shadow 200, tails at 250, 500, 1000,
+never lost: `progress.kon_best`), the requests of the day (quests `daily`, ten; `daily` in the state; picked by the
+server for the Paris day, words due or relearning first, those with 90 % of their words met else the three closest
+(a beginner gets one too), a second once the first is done, never a third, not again
+for six days, objects the first time only), garlands lit by `GET /api/map` (a prop's `district`), the 20 secrets of
+the bible (`content/monde/secrets.json`, `POST /api/monde/secrets/{id}` `{zone, x, y}` -> `{found: false}` or the
+secret, judged on Paris time, place, mist, an emote within 30 s; found ones in `progress.secrets`, shown as "Mes
+découvertes" in the bag; 30 a minute in `world_actions`; event `monde_secret`), the village's weather of the day
+(`weather`, seeded by the Paris day: rain, snow) and the full moon, the first winter arc (`hiver-1-suzu`,
+`hiver-2-yakan`, `hiver-3-gensan`, main quests, one a week), and the ambience (`monde/ambience.js`, its own chunk:
+wind, river, rain, birds, cicadas, crickets, fūrin, synthesized, silent under the Japanese audio or with sounds off,
+switch in "Aller à…", `akane.monde.ambience`). Art in `tools/art/monde/lieux.py`.
+
+Les épisodes (`#/episodes` under Lire, from its card "Le fil de Kon", and `#/episodes/<id>`, an activity; switch
+`episodes`, on by default, Labo fiche "en test"; design `docs/superpowers/specs/2026-12-06-episodes-design.md`, texts
+`bible-lore.md`): the lore told as small paper theatre plays, one arc per real season of 4 to 6 episodes
+(`backend/content/episodes/arcs.json` and `<id>.json`: scenes with a caption, a decor of the world's drawings of
+`backend/content/monde/art.json` at `x` per cent and depth `z`, lit or not, named or not, a cast of the world's
+inhabitants, beats that are a line in the world's format and/or stage moves (enter, exit, walk, turn, a prop lit), or
+a `choose` judged by the server), validated by `app/content/episodes.py` and the content sync (known and declared
+words, 2 new words of the `monde` pack at most, a segment a word or glossed, a speaker on stage, a known decor, a right
+option, a known world quest in `quest`), read at runtime; `make episodes-check` (`LINES=1` for the lines to review).
+A new episode is begun once the day's session is done, the previous one of its arc finished, none begun for the first
+time in the last 7 Paris days, in its arc's season, from its `opens` day if any, and with 90 % of its words having a
+meaning card (the arc's `starter` apart); a begun one is replayed whenever. The player (`screens/Episode.jsx`, logic
+in `lib/episode.js`): the stage of 320 x 240 units (sky of the hour, hills, ground of the season, props, the
+inhabitants breathing, blinking, Kon's tail wagging, the speaker bouncing or posing `joie` / `triste` / `surpris`,
+halos at dusk and night, snow), only transform and opacity, the endless loops lifted by `liftLoops`, none under reduced
+motion; the bubble below (name tag, furigana as Réglages say and fading as in stories, a gloss per word, the voice when
+made, "Traduire"); one tap, Enter or → a beat, ← back. Voices: the world's keys (`audio_key`), made by
+`tools/voice/monde_voices.py` (`--episode ID`), a line of punctuation alone never voiced; the credits at the end when a
+line is voiced. `GET /api/episodes`, `GET /api/episodes/{id}` (never the right option; 409 before its time),
+`POST /api/episodes/{id}/start` (409 for a new one out of its turn), `POST /api/episodes/{id}/choices/{beat}`
+(`{answer, attempt}` -> `{ok, reply, answer?}` after two misses), `POST /api/episodes/{id}/finish`, all 403 when
+switched off; server events `episode_start`, `episode_choice`, `episode_finish`; "Et maintenant ?" offers a new one
+(useful rule `episode`). Table `episode_views` (one row per learner and episode: started, finished, plays; private),
+migration `0035` chained on `0033`. No FSRS rating, no points.
 
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12
@@ -541,9 +590,11 @@ sharing so a GET asked after it gets its own request).
 Fluidité, deuxième passe (same design note and `docs/qualite-de-service.md`, « Service worker »): a hand-written service
 worker, `frontend/src/sw/` (`rules.js` pure and tested, `worker.js`) written to `dist/sw.js` by `frontend/vite.sw.js`
 with the build's lists (served `no-cache` by nginx): it precaches the app shell (first load, every screen and its
-imports, art chunks; never the world nor PixiJS, the handwriting patterns, the English dictionary or the shrine SVGs;
+imports, art chunks; never the world nor PixiJS, the handwriting patterns, the English dictionary or the shrine SVGs
+but `scene-jour`'s, drawn offline when no atlas of a shrine scene was kept: `FlatScene` first draws the nearest scene
+whose atlas is in the cache, same time of day first;
 budget `serviceWorker.precacheGzip` of `budget.json`), serves `/assets/` cache first, the audio and music indexes stale
-while revalidating, and never touches `/api/*` nor keeps a navigation: an opening always goes to the network (the SSO
+while revalidating but `versions.json` network first (4 s, then the kept copy), and never touches `/api/*` nor keeps a navigation: an opening always goes to the network (the SSO
 sees it, its redirects and login page pass as they are; nothing redirected or of another type than its name says is
 ever kept), and only a failed network gets the stored shell (Home from its local cache, "Pas de connexion"). Updates
 (`lib/sw.js`, its own chunk, registered once Home is drawn and its next screens fetched, production only): a new worker
@@ -566,6 +617,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 
 - First time: `make install` (backend venv in `backend/.venv`, frontend `node_modules`)
 - The world's content: `make monde-check` (and `LINES=1` for the lines to review).
+- The lore's episodes: `make episodes-check` (and `LINES=1` for every line and choice to review).
 - Check everything: `make check` (backend tests, the tests of `tools/kanji`, `tools/voice` and `tools/fonts`, then frontend build). Run it
   before calling a task done, and show its output.
 - One test: `cd backend && .venv/bin/python -m pytest app/test_main.py::test_health_check -q`
@@ -617,7 +669,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 - `GET /health` must answer 200 quickly and without authentication. Monitoring
   and release checks call it.
 - Pods are stateless, and by default they are scaled to zero from 01:00 to
-  07:00 Europe/Paris (`offhours` in `deploy/*.yaml`). Files written in a
+  06:00 Europe/Paris (`offhours` in `deploy/*.yaml`). Files written in a
   container are lost, so keep data in PostgreSQL. Do not rely on in-process
   timers or background loops.
 - Logs go to stdout as JSON, one line per event, with the request's

@@ -31,15 +31,6 @@ export function steps(episode) {
   return out
 }
 
-// The voices' credits of an episode's cast (tools/voice/dojo_voices.py), shown when one of its lines has a voice.
-export const VOICE_CREDITS = {
-  metan: '四国めたん', zundamon: 'ずんだもん', tsumugi: '春日部つむぎ', takehiro: '玄野武宏', kotarou: '白上虎太郎', akashi: '雀松朱司',
-}
-export function voiceCredits(cast) {
-  const names = new Set(Object.values(cast ?? {}).map((c) => VOICE_CREDITS[c.voice]).filter(Boolean))
-  return [...names].map((n) => `VOICEVOX:${n}`)
-}
-
 // The stage of a scene once its beats up to `upto` (included) have played: who stands where, facing where, who just
 // came in or is on the way out (`motion`: 'enter-w' | 'enter-e' | 'exit-w' | 'exit-e' | null, for the beat `upto`
 // only), and which props are lit.

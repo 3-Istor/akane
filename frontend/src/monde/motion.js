@@ -57,11 +57,14 @@ export function zoomFor(level, screenW, screenH, zoneW, zoneH) {
 }
 
 // The season's particles: kind, how many (at most 60, none under reduced motion), and their motion.
-export function particles(season, daypart, { reduced = false, economy = false } = {}) {
+// The village's weather of the day (GET /api/monde `weather`, PR 5): rain falls in streaks, snow falls thicker.
+export function particles(season, daypart, { reduced = false, economy = false, weather = 'clair' } = {}) {
   if (reduced) return { kind: 'none', count: 0 }
   const night = daypart === 'nuit' || daypart === 'soir'
   let spec
-  if (season === 'hiver') spec = { kind: 'snow', count: 56, fall: [14, 30], sway: 10, colors: [0xffffff, 0xf2f6fa] }
+  if (weather === 'pluie') spec = { kind: 'rain', count: 60, fall: [520, 640], sway: 0, colors: [0xd6e4ec, 0xbcd0dc] }
+  else if (weather === 'neige') spec = { kind: 'snow', count: 60, fall: [22, 40], sway: 14, colors: [0xffffff, 0xf2f6fa] }
+  else if (season === 'hiver') spec = { kind: 'snow', count: 56, fall: [14, 30], sway: 10, colors: [0xffffff, 0xf2f6fa] }
   else if (season === 'printemps') spec = { kind: 'petal', count: 26, fall: [12, 22], sway: 26, colors: [0xf4b6c2, 0xf9dbe2, 0xee9fb0] }
   else if (season === 'automne') spec = { kind: 'leaf', count: 18, fall: [16, 26], sway: 30, colors: [0xc63a22, 0xe2632f, 0xe98a3a, 0xb8301c] }
   else if (night) spec = { kind: 'firefly', count: 22, fall: [-4, 4], sway: 14, colors: [0xfff3a0] }

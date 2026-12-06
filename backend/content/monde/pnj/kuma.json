@@ -1,0 +1,15 @@
+{
+  "id": "kuma",
+  "name_jp": "クマ",
+  "name_fr": "Kuma",
+  "name_en": "Kuma",
+  "art": "kuma",
+  "register": "bref",
+  "voice": {"speaker": "takehiro", "style": "ノーマル", "speed": 0.85, "pitch": -0.08},
+  "tics": ["さかな", "さむい なあ"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "kuma", "seg": [{"t": "…"}, {"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "good morning (between friends)"}, {"t": "。"}], "fr": "... Bonjour.", "en": "... Morning."}},
+    {"when": {}, "line": {"who": "kuma", "seg": [{"t": "さかな", "g": "poisson", "ge": "fish", "s": "sakana"}, {"t": "。"}], "fr": "Du poisson.", "en": "Fish."}},
+    {"when": {}, "line": {"who": "kuma", "seg": [{"t": "さむい", "g": "froid", "ge": "cold", "s": "samui"}, {"t": " "}, {"t": "なあ", "g": "(pour soi)", "ge": "(to oneself)"}, {"t": "。"}], "fr": "Il fait froid...", "en": "Cold, huh."}}
+  ]
+}

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { loadAudioVersions, loadSlowIndex, play, playSpoken, resetAudioVersions, resetSlowIndex, setRate, stop, versioned } from './audio.js'
+import { loadAudioVersions, loadSlowIndex, play, playSpoken, resetAudioVersions, resetSlowIndex, retryGap, setRate, stop, versioned } from './audio.js'
 
 class FakeAudio {
   static last = null
@@ -84,6 +84,61 @@ describe('playing with versions', () => {
     play('/audio/words/ame.m4a')
     expect(FakeAudio.last.src).toBe('/audio/words/ame.m4a')
     expect(await loadAudioVersions(async () => json(VERSIONS))).toEqual(VERSIONS)
+  })
+})
+
+describe('retrying versions.json after a failed load', () => {
+  const missing = async () => ({ ok: false, headers: { get: () => '' } })
+  afterEach(() => vi.useRealTimers())
+
+  it('waits 30 s, then twice as long, up to 10 min', () => {
+    expect([1, 2, 3, 4, 5, 6, 9].map(retryGap)).toEqual([30000, 60000, 120000, 240000, 480000, 600000, 600000])
+  })
+
+  it('tries again by itself after a short wait, then stops once loaded', async () => {
+    vi.useFakeTimers()
+    let ok = false
+    const fetcher = vi.fn(async () => (ok ? json(VERSIONS) : missing()))
+    expect(await loadAudioVersions(fetcher)).toBeNull()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    await vi.advanceTimersByTimeAsync(29000)
+    expect(fetcher).toHaveBeenCalledTimes(1) // not hammered
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(fetcher).toHaveBeenCalledTimes(2) // failed again: next in 1 min
+    ok = true
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(fetcher).toHaveBeenCalledTimes(3)
+    play('/audio/jlpt/n5-li-01.m4a')
+    expect(FakeAudio.last.src).toBe('/audio/jlpt/n5-li-01.m4a?v=deadbeef')
+    await vi.advanceTimersByTimeAsync(3600000)
+    expect(fetcher).toHaveBeenCalledTimes(3)
+  })
+
+  it('tries again at a play once the wait is over, never at every play', async () => {
+    vi.useFakeTimers()
+    let ok = false
+    const fetcher = vi.fn(async () => (ok ? json(VERSIONS) : missing()))
+    await loadAudioVersions(fetcher)
+    for (let i = 0; i < 4; i += 1) await vi.advanceTimersByTimeAsync(retryGap(i + 1)) // the timer's four retries
+    expect(fetcher).toHaveBeenCalledTimes(5)
+    await vi.advanceTimersByTimeAsync(3600000)
+    expect(fetcher).toHaveBeenCalledTimes(5) // no more timers
+    ok = true
+    play('/audio/words/ame.m4a')
+    expect(FakeAudio.last.src).toBe('/audio/words/ame.m4a') // this play: the plain url, while the index loads
+    await vi.advanceTimersByTimeAsync(0)
+    expect(fetcher).toHaveBeenCalledTimes(6)
+    play('/audio/words/ame.m4a')
+    expect(FakeAudio.last.src).toBe('/audio/words/ame.m4a?v=1a2b3c4d')
+  })
+
+  it('never at a play before the wait is over', async () => {
+    vi.useFakeTimers()
+    const fetcher = vi.fn(missing)
+    await loadAudioVersions(fetcher)
+    for (let i = 0; i < 5; i += 1) play('/audio/words/ame.m4a')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(fetcher).toHaveBeenCalledTimes(1)
   })
 })
 

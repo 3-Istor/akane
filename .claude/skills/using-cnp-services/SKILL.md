@@ -100,7 +100,7 @@ and verification suites: [reference/releases.md](reference/releases.md).
 ## Off-hours
 
 - `offhours.enabled: true` in both values files scales the app to zero from
-  `sleepAt` to `wakeAt` (01:00 to 07:00 Europe/Paris). The database stays up.
+  `sleepAt` to `wakeAt` (01:00 to 06:00 Europe/Paris). The database stays up.
 - A visitor during that window sees a sleeping page. A sync from the CMP wakes
   the app early.
 - Work that must run on a schedule cannot live in the pod. Ask the platform

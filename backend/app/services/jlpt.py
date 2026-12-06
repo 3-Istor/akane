@@ -209,7 +209,8 @@ def answer_test(
         return test_out(db, _own_attempt(db, user, attempt_id), lang)
     responses = _responses(db, attempt)
     state = _state(attempt, responses)
-    following = None if cat.should_stop(state.responses) else cat.next_item(bank(), state)
+    items = bank()
+    following = None if cat.should_stop(state.responses, cat.askable_items(items, state)) else cat.next_item(items, state)
     if following is None:
         result = result_of(responses)
         attempt.finished_at = now

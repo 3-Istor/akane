@@ -1339,3 +1339,135 @@
   font: 700 12px/17px var(--font-body);
   text-align: center;
 }
+
+/* ---------------------------------------------------------------- PR 5: le village entier */
+
+/* The request of the day: a paper tag under the header, a tap walks to whoever asks. */
+.monde-daily {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 420px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border: var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warm-white) 94%, transparent);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  animation: monde-rise-center 260ms var(--ease-paper, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.monde-daily__mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--vermilion, #c63a22);
+  color: var(--warm-white, #fffaf0);
+  font-weight: 700;
+}
+
+.monde-daily__jp,
+.monde-daily__fr {
+  white-space: nowrap;
+}
+
+.monde-daily__jp {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.monde-daily__fr {
+  color: var(--ink-soft);
+}
+
+.monde-goto__ambience {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--warm-white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.monde-secret__word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 12px;
+}
+
+.monde-secret__label {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.monde-secret__jp {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.monde-secret__reading {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.monde-discoveries {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.monde-discoveries__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.monde-discoveries__item {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warm-white) 70%, transparent);
+}
+
+.monde-discoveries__title,
+.monde-discoveries__word,
+.monde-discoveries__fact {
+  margin: 2px 0;
+}
+
+.monde-discoveries__title span[lang='ja'] {
+  font-weight: 700;
+}
+
+.monde-discoveries__word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.monde-discoveries__fact {
+  font-size: 13px;
+  color: var(--ink-soft);
+}

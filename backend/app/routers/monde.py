@@ -7,11 +7,11 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.monde import (DebugItemIn, EmoteIn, HouseIn, PositionIn, PositionOut, StepIn, StepOut, WordsIn,
-                               WorldSettingsIn, WorldSettingsOut)
+from app.schemas.monde import (DebugItemIn, EmoteIn, HouseIn, PositionIn, PositionOut, SecretIn, StepIn, StepOut,
+                               WordsIn, WorldSettingsIn, WorldSettingsOut)
 from app.security import current_user
 from app.services import monde as service
-from app.services import presence
+from app.services import monde_secrets, presence
 from app.services.clock import get_now
 from app.services.language import get_lang
 
@@ -127,6 +127,17 @@ def get_house(owner_id: int, user: User = Depends(current_user), db: Session = D
     """A house its owner opened, read only (404 alike when closed or unknown)."""
     try:
         return presence.house_visit(db, user, now, owner_id)
+    except ERRORS as e:
+        raise _http(e)
+
+
+@router.post("/secrets/{secret_id}")
+def post_secret(secret_id: str, body: SecretIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+                now: datetime = Depends(get_now), lang: str = Depends(get_lang)):
+    """A secret touched: {found: false} when it is not there now (Paris time, where one stands, the mist), else what
+    it says and teaches; the first time, it joins Mes découvertes."""
+    try:
+        return monde_secrets.find(db, user, now, secret_id, body.model_dump(), lang)
     except ERRORS as e:
         raise _http(e)
 

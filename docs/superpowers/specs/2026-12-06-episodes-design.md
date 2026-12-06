@@ -51,8 +51,8 @@ Pas de minuteur, pas de score : un épisode se lit à son rythme, un toucher par
   quête faite, une quête ne suppose jamais un épisode vu. Le lien est déclaratif et léger, du côté des épisodes
   seulement : un épisode peut nommer la quête du monde qui prolonge son arc (`quest`, un identifiant de
   `backend/content/monde/quetes/`, vérifié par la synchro quand le fichier existe), et sa fin propose alors « Le
-  vivre au village » quand le monde est allumé. Les quêtes du premier arc d'hiver (branche `monde-village`) pourront
-  poser le drapeau inverse plus tard (`requires.flag` d'un épisode vu) : ce n'est pas fait ici, pour ne pas toucher
+  vivre au village » (`#/monde`) quand le monde est allumé. Épisode 1 : `prologue` ; épisode 2 : `hiver-1-suzu`. Les quêtes d'hiver du monde (`hiver-1-suzu`,
+  `hiver-2-yakan`, `hiver-3-gensan`) pourront avoir le lien inverse plus tard (une condition « épisode vu » ajoutée aux conditions du monde) : ce n'est pas fait ici, pour ne pas toucher
   aux fichiers du monde.
 - **Labo** : interrupteur `episodes` (allumé par défaut, comme les autres tests), fiche « en test » ; éteint, la carte
   disparaît de Lire et l'API répond 403.
@@ -162,20 +162,22 @@ backend/content/episodes/
 | POST | `/api/episodes/{id}/finish` | fini |
 
 Tous 403 quand l'interrupteur `episodes` est éteint. Table `episode_views` (`user_id`, `episode_id`, `started_at`,
-`finished_at`, `plays` ; unique par voyageur et épisode), migration `0034` chaînée sur `0033` : une table nouvelle que
+`finished_at`, `plays` ; unique par voyageur et épisode), migration `0035` chaînée sur `0033` (numérotée après la `0034` qu'une autre branche pouvait ajouter) : une table nouvelle que
 la version précédente ne lit pas. `test_admin_delete.py` y ajoute sa ligne.
 
 ## 9. Le premier arc d'hiver, « La voix fendue »
 
-| # | Titre | Ce qui arrive | Mots nouveaux |
-|---|---|---|---|
-| 1 | 雪の駅 (La gare sous la neige) | Le voyageur arrive au crépuscule ; Kon, en retard, l'accueille ; Rai lui offre un thé ; au sanctuaire, Suzu est fendue. | すず |
-| 2 | 暗い提灯 (Les lanternes éteintes) | Le soir, les lanternes ne s'allument plus ; Tsuru explique qu'un mot retenu en rallume une ; Gen-san veut refondre Suzu, mais il lui faut quatre choses. | (aucun) |
-| 3 | お正月 (Le Nouvel An), ouvre le 31/12 | Hatsumōde au sanctuaire, mochi chez Obaachan (souvenir : histoires 11 et 19), la cloche du temple qui sonne 108 fois. | à écrire |
-| 4 | 古いやかん (La vieille bouilloire) | Gen-san dit la chose de l'hiver : un vieux cuivre. Obaachan a une bouilloire, mais elle « a une histoire ». | à écrire |
-| 5 | ひとつ目 (La première) | Obaachan donne la bouilloire ; la première des quatre choses est à l'atelier ; une lettre jamais envoyée apparaît. | à écrire |
+| # | Titre | Ce qui arrive | Mots nouveaux | Quête du monde liée |
+|---|---|---|---|---|
+| 1 | 雪の駅 (La gare sous la neige) | Le voyageur arrive au crépuscule ; Kon, en retard, l'accueille ; Rai lui offre un thé ; au sanctuaire, Suzu est fendue. | すず | `prologue` |
+| 2 | 暗い提灯 (Les lanternes éteintes) | Le soir, les lanternes ne s'allument plus ; Gen-san veut réparer Suzu, mais il lui faut quatre choses, une par saison ; Tsuru explique qu'un mot retenu rallume une lanterne. | (aucun) | `hiver-1-suzu` |
+| 3 | お正月 (Le Nouvel An), `opens` 12-31 | Hatsumōde au sanctuaire avec Yuki, mochi chez Obaachan (souvenirs : histoires 11 et 19), la cloche du temple voisin qui sonne 108 fois. | à écrire | aucune |
+| 4 | 古いやかん (La vieille bouilloire) | Gen-san dit la chose de l'hiver : une vieille bouilloire. Celle d'Obaachan « a une histoire » ; elle la donne pour Suzu. | やかん (`monde-yakan`, déjà au pack) | `hiver-2-yakan` |
+| 5 | 一つ目 (La première) | La bouilloire arrive à l'atelier : la première des quatre choses ; « あと 三つ。春に また！ » ; dans l'atelier, une lettre jamais envoyée. | à écrire | `hiver-3-gensan` |
 
-Les épisodes 1 et 2 sont écrits dans cette PR ; 3 à 5 suivront, un par semaine, relus avant publication.
+Les épisodes 1 et 2 sont écrits dans cette PR ; 3 à 5 suivront, un par semaine, relus avant publication. Ils
+racontent ce que les quêtes d'hiver du monde (`hiver-1-suzu`, `hiver-2-yakan`, `hiver-3-gensan`) font jouer, avec les
+mêmes faits et les mêmes répliques-clés (« すずを なおす », « よっつ いる », « ふるい やかん »), sans en dépendre.
 
 ## 10. Ce qui n'est pas fait (et pourquoi)
 

@@ -304,7 +304,7 @@ def test_listen_never_names_its_answer(client, synced):
     db = synced
     ready(client, db)
     data = client.get("/api/monde/content").json()
-    listen = next(s for q in data["quests"].values() for s in q["steps"] if s["type"] == "listen")
+    listen = next(s for s in data["quests"]["kon-oyatsu"]["steps"] if s["type"] == "listen")
     assert "word" not in listen and listen["whisper"] == "さかな"
     assert listen["sound"] == content.listen_key("kon-oyatsu", "ecouter", "sakana") and "sakana" not in listen["sound"]
     assert set(listen) == {"id", "type", "npc", "prompt", "board", "sound", "whisper"}  # the board, never which one

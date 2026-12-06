@@ -4,7 +4,7 @@ Date : 2026-12-02. Statut : recommandation, rien n'est implémenté.
 
 ## Question
 
-Brian et quelques amis utilisent Akane. Le propriétaire veut savoir quelles fonctions sont utilisées, et si leur usage va avec la progression (rétention, mots solides). Contraintes : une poignée d'utilisateurs, vie privée entre amis, pas de service de plus à payer, pods endormis de 01:00 à 07:00, bloqueurs de pub.
+Brian et quelques amis utilisent Akane. Le propriétaire veut savoir quelles fonctions sont utilisées, et si leur usage va avec la progression (rétention, mots solides). Contraintes : une poignée d'utilisateurs, vie privée entre amis, pas de service de plus à payer, pods endormis de 01:00 à 06:00, bloqueurs de pub.
 
 ## Verdict
 
@@ -164,7 +164,7 @@ Page `/admin/usage` (écran React) alimentée par `GET /api/admin/usage?weeks=12
 - Pas de géolocalisation, pas de stockage d'IP (même hachée).
 - Pas de streak, de points ni de classement dérivés de ces données : Akane n'en a pas, et ce n'est pas le but.
 - Pas de nouvel appel à un modèle : tout est calculé en SQL.
-- Pas de timer ni de boucle d'agrégation dans le pod (les pods dorment de 01:00 à 07:00).
+- Pas de timer ni de boucle d'agrégation dans le pod (les pods dorment de 01:00 à 06:00).
 - Pas de valeur libre dans `props`, pas d'identifiant utilisateur ni de pseudo en label Prometheus.
 - Pas de dépendance de plus : `fetch` et `navigator.sendBeacon` suffisent.
 

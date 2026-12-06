@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { actorBox, fadeOf, keepPunctuation, flakes, flatten, steps, voiceCredits, formatDay, lightsShow, lineAudio, plain, propBox, speakerOf, stageAt, waitWords } from './episode.js'
+import { actorBox, fadeOf, keepPunctuation, flakes, flatten, steps, formatDay, lightsShow, lineAudio, plain, propBox, speakerOf, stageAt, waitWords } from './episode.js'
 
 const scene = {
   cast: [{ who: 'tsuru', x: 70, facing: 'w' }],
@@ -48,11 +48,6 @@ describe('the rest', () => {
       ['caption', 0, -1], ['beat', 0, 0], ['beat', 0, 1], ['caption', 1, -1], ['beat', 1, 0],
     ])
     expect(stageAt(scene, -1).actors.map((a) => a.who)).toEqual(['tsuru'])
-  })
-
-  it('credits each voice once', () => {
-    expect(voiceCredits({ kon: { voice: 'zundamon' }, rai: { voice: 'kotarou' }, tsuru: { voice: 'metan' }, o: { voice: 'metan' } }))
-      .toEqual(['VOICEVOX:ずんだもん', 'VOICEVOX:白上虎太郎', 'VOICEVOX:四国めたん'])
   })
 
   it('places a prop on its depth, mirrored when flipped, with its halos', () => {

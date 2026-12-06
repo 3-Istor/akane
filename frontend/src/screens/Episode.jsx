@@ -10,9 +10,10 @@ import { getLanguage, useT } from '../i18n/index.js'
 import { playSpoken, readAutoListen, stop } from '../lib/audio.js'
 import {
   actorBox, fadeOf, flakes, keepPunctuation, formatDay, lightsShow, lineAudio, OFFSTAGE, plain, propBox, speakerOf, stageAt, steps,
-  voiceCredits, waitWords,
+  waitWords,
 } from '../lib/episode.js'
 import { errorMessage } from '../lib/errors.js'
+import { useKept } from '../lib/kept.js'
 import { liftLoops, reducedMotion } from '../lib/motion.js'
 import { readFurigana, saveFurigana } from '../lib/reader.js'
 import { sfx } from '../lib/sfx.js'
@@ -28,7 +29,12 @@ function loadAudioIndex() {
   if (!audioIndex) {
     audioIndex = fetch('/audio/monde/index.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : { lines: [] }))
-      .then((d) => new Set(Array.isArray(d?.lines) ? d.lines : []))
+      .then((d) => {
+        // The lines voiced, and the credits of the world's voices (tools/voice/monde_voices.py writes both).
+        const set = new Set(Array.isArray(d?.lines) ? d.lines : [])
+        set.credits = Array.isArray(d?.credits) ? d.credits.filter((c) => typeof c === 'string') : []
+        return set
+      })
       .catch(() => new Set())
   }
   return audioIndex
@@ -302,6 +308,8 @@ export default function Episode({ id }) {
   const [next, setNext] = useState(null)
   const still = useMemo(() => reducedMotion(), [])
   const bubble = useRef(null)
+  const account = useKept('/me')
+  const monde = account.data?.flags?.monde !== false
 
   useEffect(() => {
     let ignore = false
@@ -409,13 +417,13 @@ export default function Episode({ id }) {
 
   const castName = (who) => ep.cast[who]?.name_jp ?? who
   const sceneNo = step ? step.scene + 1 : 1
-  // The voices' credits, when at least one line of this episode is voiced (they must stay visible then).
+  // The world's voices' credits, when at least one line of this episode is voiced (they must stay visible then).
   const voiced = Boolean(audioSet) && list.some((x) => {
     const b = x.beat
     const lines = [b?.line, b?.choose?.prompt, ...(Object.values(answers).flatMap((a) => a.reply ?? []))]
     return lines.some((l) => lineAudio(l, audioSet))
   })
-  const credits = voiced ? voiceCredits(ep.cast) : []
+  const credits = voiced ? (audioSet.credits ?? []).map((c) => `VOICEVOX:${c}`) : []
 
   return (
     <main className={`episode${still ? ' episode--still' : ''}`}>
@@ -541,6 +549,10 @@ export default function Episode({ id }) {
             <a href={`#/episodes/${encodeURIComponent(next.id)}`} className="btn btn--primary btn--md btn--block">
               {t('episodes.episodeN', { n: next.n })} · {t('episodes.play')}
             </a>
+          )}
+          {ep.quest && monde && (
+            // The world's quest that carries this part of the arc on (its own screen says when it is closed or off).
+            <a href="#/monde" className="btn btn--paper btn--md btn--block">{t('episode.toWorld')}</a>
           )}
           <button type="button" className="btn btn--paper btn--md btn--block" onClick={begin}>{t('episode.replay')}</button>
           <a href="#/episodes" className="btn btn--paper btn--md btn--block">{t('episode.toList')}</a>

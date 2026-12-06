@@ -1,0 +1,19 @@
+{
+  "id": "kero",
+  "name_jp": "ケロ",
+  "name_fr": "Kero",
+  "name_en": "Kero",
+  "art": "kero",
+  "register": "familier",
+  "voice": {"speaker": "kotarou", "style": "ふつう", "speed": 1.0, "pitch": 0.08},
+  "tics": ["ケロケロ", "のって のって！"],
+  "idle": [
+    {"when": {"daypart_in": ["matin"]}, "line": {"who": "kero", "seg": [{"t": "おはよう", "g": "bonjour (le matin, entre proches)", "ge": "good morning (between friends)"}, {"t": "！"}], "fr": "Salut, bonjour !", "en": "Morning!"}},
+    {"when": {"daypart_in": ["jour"]}, "line": {"who": "kero", "seg": [{"t": "こんにちは", "g": "bonjour", "ge": "hello", "s": "konnichiwa"}, {"t": "！"}], "fr": "Salut !", "en": "Hi!"}},
+    {"when": {"daypart_in": ["soir", "nuit"]}, "line": {"who": "kero", "seg": [{"t": "こんばんは", "g": "bonsoir", "ge": "good evening", "s": "konbanwa"}, {"t": "！"}], "fr": "Bonsoir !", "en": "Evening!"}},
+    {"when": {}, "line": {"who": "kero", "seg": [{"t": "ケロケロ", "g": "cro cro (le chant de Kero)", "ge": "ribbit (Kero's song)"}, {"t": "！"}], "fr": "Cro cro !", "en": "Ribbit!"}},
+    {"when": {}, "line": {"who": "kero", "seg": [{"t": "のって", "g": "monte (de のる)", "ge": "get on (from のる)"}, {"t": " "}, {"t": "のって", "g": "monte", "ge": "get on"}, {"t": "！"}], "fr": "Monte, monte !", "en": "Hop on, hop on!"}},
+    {"when": {}, "line": {"who": "kero", "seg": [{"t": "かわ", "g": "rivière", "ge": "river", "s": "kawa"}, {"t": "、"}, {"t": "きもちいい", "g": "agréable", "ge": "nice, pleasant"}, {"t": " "}, {"t": "よ", "g": "(j'insiste, doux)", "ge": "(gentle emphasis)"}, {"t": "！"}], "fr": "La rivière, c'est agréable !", "en": "The river feels nice!"}},
+    {"when": {}, "line": {"who": "kero", "seg": [{"t": "はし", "g": "pont", "ge": "bridge", "s": "hashi-pont"}, {"t": "を", "g": "particule de l'objet (lire « o »)", "ge": "object particle (read \"o\")"}, {"t": " "}, {"t": "わたろう", "g": "traversons (de わたる)", "ge": "let's cross (from わたる)"}, {"t": "！"}], "fr": "Traversons le pont !", "en": "Let's cross the bridge!"}}
+  ]
+}

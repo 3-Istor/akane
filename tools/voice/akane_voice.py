@@ -185,8 +185,13 @@ def encode_audio(wav: bytes, dest_noext: Path) -> Path:
 
 # ------------------------------------------------------------- readings
 
-def load_readings(path: Path | None) -> list[dict]:
-    """The overrides of readings.json ({"overrides": [{"text", "say", "note"?}]}), longest fragment first.
+SCOPES = ("monde",)  # an override with "scope": "monde" fixes only the world's lines (monde_voices.py)
+
+
+def load_readings(path: Path | None, world: bool = False) -> list[dict]:
+    """The overrides of readings.json ({"overrides": [{"text", "say", "note"?, "scope"?}]}), longest fragment first.
+    Without `scope` an override applies to every text (the lessons' audio here and the world's lines); with
+    "scope": "monde", only to the world's lines (`world=True`, monde_voices.py).
 
     Only the text sent to the engine changes; the content, the manifest's "text" and the app stay as they are.
     """
@@ -202,8 +207,12 @@ def load_readings(path: Path | None) -> list[dict]:
             raise RuntimeError(f"{path}: duplicate override {text}")
         if text == say:
             raise RuntimeError(f"{path}: override {text} changes nothing")
+        scope = o.get("scope")
+        if scope is not None and scope not in SCOPES:
+            raise RuntimeError(f"{path}: unknown scope {scope!r} in {text}")
         seen.add(text)
-        out.append({"text": text, "say": say})
+        if scope is None or world:
+            out.append({"text": text, "say": say})
     return sorted(out, key=lambda o: -len(o["text"]))
 
 

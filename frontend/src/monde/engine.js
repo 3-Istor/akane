@@ -35,6 +35,14 @@ const radial = (stops) => (ctx, w, h) => {
 }
 
 function particleTexture(kind, made) {
+  if (kind === 'rain')
+    return canvasTexture(4, 24, (ctx) => {
+      const g = ctx.createLinearGradient(0, 0, 0, 24)
+      g.addColorStop(0, 'rgba(255,255,255,0)')
+      g.addColorStop(1, 'rgba(255,255,255,.9)')
+      ctx.fillStyle = g
+      ctx.fillRect(1, 0, 2, 24)
+    }, made)
   if (kind === 'snow') return canvasTexture(16, 16, radial([[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(255,255,255,.95)'], [1, 'rgba(255,255,255,0)']]), made)
   if (kind === 'firefly' || kind === 'mote') return canvasTexture(24, 24, radial([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,.8)'], [1, 'rgba(255,255,255,0)']]), made)
   if (kind === 'petal')
@@ -73,6 +81,9 @@ export function renderResolution(nav = globalThis.navigator, dpr = globalThis.de
 
 export async function createEngine(host, options) {
   const { zone, art, season, daypart, reduced = false, player: start, callbacks = {}, forceCanvas = false } = options
+  // PR 5: Kon as the retained words made him ({tails, bell, gold, shadow}) and the village's weather of the day.
+  const konLook = options.kon ?? null
+  const weather = options.weather ?? 'clair'
   const grid = buildGrid(zone)
   const baseWalk = grid.walk.slice() // the room's own walls and floor, before its furniture blocks tiles
   const zoneW = grid.w * TILE
@@ -123,6 +134,7 @@ export async function createEngine(host, options) {
     sources.push({ alias: `npc:${id}`, src: `${BASE}${id}.svg`, data: { resolution: texRes * 1.5 } })
     if (meta.parts?.tail) sources.push({ alias: `npc:${id}:tail`, src: `${BASE}${meta.parts.tail}.svg`, data: { resolution: texRes * 1.5 } })
     if (meta.parts?.blink) sources.push({ alias: `npc:${id}:blink`, src: `${BASE}${meta.parts.blink}.svg`, data: { resolution: texRes * 1.5 } })
+    if (meta.parts?.gold && id === 'kon' && konLook?.gold) sources.push({ alias: `npc:${id}:gold`, src: `${BASE}${meta.parts.gold}.svg`, data: { resolution: texRes * 1.5 } })
   }
   const [textures, avatar] = await Promise.all([
     Assets.load(sources),
@@ -315,12 +327,13 @@ export async function createEngine(host, options) {
   const occluders = []
   const halos = []
   const propsById = new Map()
+  const watchers = [] // the stone foxes that turn toward you at night (a secret)
   for (const p of zone.props) {
     const meta = art[p.art]
     if (!meta) continue
     const s = new Sprite(tex(`art:${p.art}`))
-    s.width = meta.w
-    s.height = meta.h
+    s.width = meta.w * (p.scale ?? 1)
+    s.height = meta.h * (p.scale ?? 1)
     s.anchor.set(meta.anchor[0] / meta.w, meta.anchor[1] / meta.h)
     const wx = p.x * TILE + TILE / 2
     const wy = p.y * TILE + TILE
@@ -329,7 +342,9 @@ export async function createEngine(host, options) {
     s.zIndex = wy
     s.tint = lit.scene
     actors.addChild(s)
-    propsById.set(p.id, { prop: p, sprite: s })
+    const own = []
+    propsById.set(p.id, { prop: p, sprite: s, halos: own })
+    if (p.watch) watchers.push({ s, x: wx, sx: s.scale.x })
     // Tall drawings (torii, the hall, trees) turn see-through while the avatar is behind them.
     if (meta.h >= 60) {
       const left = wx - (p.flip ? meta.w - meta.anchor[0] : meta.anchor[0])
@@ -343,10 +358,14 @@ export async function createEngine(host, options) {
       h.blendMode = 'add'
       h.position.set(wx + dx, wy - meta.anchor[1] + ly)
       h.width = h.height = r * 2
-      h.alpha = lit.halo
-      h.visible = lit.halo > 0
+      // A district's garland stays dark until GET /api/map says how many of its lanterns are lit.
+      const base = p.district ? 0 : lit.halo
+      h.alpha = base
+      h.visible = base > 0
       glowLayer.addChild(h)
-      halos.push({ h, phase: rnd() * 6, base: lit.halo })
+      const halo = { h, phase: rnd() * 6, base }
+      halos.push(halo)
+      own.push(halo)
     }
   }
 
@@ -377,12 +396,63 @@ export async function createEngine(host, options) {
       tail.tint = lit.actors
       c.addChild(tail)
     }
+    // Kon's extra tails (250, 500, 1000 retained words): the same tail, fanned behind the first.
+    const extraTails = []
+    if (tail && n.npc === 'kon' && konLook?.tails > 1) {
+      for (let k = 1; k < konLook.tails; k += 1) {
+        const t2 = new Sprite(tail.texture)
+        t2.width = meta.w
+        t2.height = meta.h
+        t2.anchor.copyFrom(tail.anchor)
+        t2.position.copyFrom(tail.position)
+        t2.tint = lit.actors
+        const off = (k % 2 ? -1 : 1) * 0.36 * Math.ceil(k / 2)
+        t2.rotation = off
+        c.addChildAt(t2, 0)
+        extraTails.push({ s: t2, off })
+      }
+    }
     const body = new Sprite(tex(`npc:${n.npc}`))
     body.width = meta.w
     body.height = meta.h
     body.anchor.set(meta.anchor[0] / meta.w, meta.anchor[1] / meta.h)
     body.tint = lit.actors
     c.addChild(body)
+    if (n.npc === 'kon' && konLook) {
+      if (konLook.gold && textures['npc:kon:gold']) {
+        const gold = new Sprite(textures['npc:kon:gold'])
+        gold.width = meta.w
+        gold.height = meta.h
+        gold.anchor.copyFrom(body.anchor)
+        c.addChild(gold)
+      }
+      if (konLook.bell && meta.parts?.bell) {
+        const b = new Sprite(haloTex)
+        b.anchor.set(0.5)
+        b.blendMode = 'add'
+        b.width = b.height = 16
+        b.alpha = 0.75
+        b.position.set(meta.parts.bell[0] - meta.anchor[0], meta.parts.bell[1] - meta.anchor[1])
+        c.addChild(b)
+        halos.push({ h: b, phase: 1, base: 0.75 })
+      }
+      // His shadow with two tails (200): two tails' shadows lying on the ground behind him.
+      if (konLook.shadow && tail) {
+        for (const off of [-0.5, 0.35]) {
+          const sh = new Sprite(tail.texture)
+          sh.anchor.copyFrom(tail.anchor)
+          sh.width = meta.w
+          sh.height = meta.h * 0.42
+          sh.scale.y *= -1
+          sh.rotation = off
+          sh.tint = INK
+          sh.alpha = 0.16
+          sh.position.set(wx + (n.facing === 'e' ? -1 : 1) * 2, wy - 1)
+          if (n.facing === 'e') sh.scale.x *= -1
+          shadowLayer.addChild(sh)
+        }
+      }
+    }
     if (n.facing === 'e') c.scale.x = -1
     actors.addChild(c)
     for (const [lx, ly, r] of meta.lights ?? []) {
@@ -397,7 +467,7 @@ export async function createEngine(host, options) {
       glowLayer.addChild(h)
       halos.push({ h, phase: rnd() * 6, base: lit.halo })
     }
-    npcs.push({ ...n, c, body, tail, baseSY: body.scale.y, open: body.texture, blink: textures[`npc:${n.npc}:blink`] ?? null, nextBlink: 1500 + rnd() * 3000, react: null, mark: null, bubble: null })
+    npcs.push({ ...n, c, body, tail, extraTails, baseSY: body.scale.y, open: body.texture, blink: textures[`npc:${n.npc}:blink`] ?? null, nextBlink: 1500 + rnd() * 3000, react: null, mark: null, bubble: null })
   }
 
   // A few sparrows on the grass by day (birds.js): decoration, never under reduced motion.
@@ -533,6 +603,35 @@ export async function createEngine(host, options) {
       mists.push({ m, speed: (reduced ? 0 : 4 + rnd() * 5) * (i % 2 ? 1 : -1) })
     }
   }
+  // The mist (霧, PR 5) over the areas the retained words have not opened yet: a veil of paper white and soft
+  // clouds drifting on it, above everything in the area (one sees the shapes, never the details), never a padlock.
+  const fogAreas = zone.fog ?? []
+  const fogClouds = []
+  if (fogAreas.length) {
+    const cloudTex = canvasTexture(128, 64, radial([[0, 'rgba(250,247,240,.95)'], [0.6, 'rgba(250,247,240,.7)'], [1, 'rgba(250,247,240,0)']]), made)
+    const fr = seeded(31)
+    for (const a of fogAreas) {
+      const x0 = a.x * TILE
+      const y0 = a.y * TILE
+      const veil = new Graphics().roundRect(x0 - 6, y0 - 10, a.w * TILE + 12, a.h * TILE + 16, 22).fill({ color: 0xf6f1e6, alpha: 0.8 })
+      veil.tint = lit.scene
+      fxLayer.addChild(veil)
+      const n = Math.min(22, Math.max(3, Math.round((a.w * a.h) / 10)))
+      for (let i = 0; i < n; i += 1) {
+        const c = new Sprite(cloudTex)
+        c.anchor.set(0.5)
+        c.width = 110 + fr() * 90
+        c.height = 46 + fr() * 30
+        c.position.set(x0 + fr() * a.w * TILE, y0 + fr() * a.h * TILE)
+        c.alpha = 0.55 + fr() * 0.35
+        c.tint = lit.scene
+        fxLayer.addChild(c)
+        fogClouds.push({ c, a, speed: (reduced ? 0 : 3 + fr() * 4) * (i % 2 ? 1 : -1) })
+      }
+    }
+  }
+  const fogAt = (x, y) => fogAreas.find((a) => x >= a.x && x < a.x + a.w && y >= a.y && y < a.y + a.h) ?? null
+
   const vignetteTex = canvasTexture(256, 256, radial([[0.45, 'rgba(15,24,48,0)'], [1, 'rgba(15,24,48,1)']]), made)
   const vignette = new Sprite(vignetteTex)
   vignette.alpha = lit.vignette
@@ -549,13 +648,21 @@ export async function createEngine(host, options) {
     partLayer.removeChildren().forEach((c) => c.destroy())
     parts.length = 0
     if (zone.ambience?.particles === 'none' && !isRoom) return
-    const spec = particleSpec(season, daypart, { reduced, economy: economy || isRoom })
+    const spec = particleSpec(season, daypart, { reduced, economy: economy || isRoom, weather: isRoom ? 'clair' : weather })
     if (!spec.count) return
     const ptex = particleTexture(spec.kind, made)
     for (let i = 0; i < spec.count; i += 1) {
       const s = new Sprite(ptex)
       s.anchor.set(0.5)
       s.tint = spec.colors[i % spec.colors.length]
+      if (spec.kind === 'rain') {
+        s.width = 1.4
+        s.height = 12 + rnd() * 8
+        s.alpha = 0.55
+        partLayer.addChild(s)
+        parts.push({ s, kind: spec.kind, x: rnd(), y: rnd(), vy: spec.fall[0] + rnd() * (spec.fall[1] - spec.fall[0]), sway: 0, phase: rnd() * 6, spin: 0 })
+        continue
+      }
       const size = spec.kind === 'snow' ? 2 + rnd() * 3 : spec.kind === 'firefly' ? 7 + rnd() * 6 : spec.kind === 'mote' ? 4 + rnd() * 3 : 6 + rnd() * 3
       s.width = s.height = size
       if (spec.kind === 'firefly' || spec.kind === 'mote') s.blendMode = 'add'
@@ -1229,7 +1336,7 @@ export async function createEngine(host, options) {
     const goal = nearestWalkable(grid, target.x, target.y, 3)
     if (!goal) return false
     const tiles = findPath(grid, tile, goal)
-    return walk(tiles, target.kind === 'place' ? { target } : null)
+    return walk(tiles, target.kind === 'place' || target.kind === 'fog' ? { target } : null)
   }
 
   // Next to an inhabitant: talk to them (Enter or Space).
@@ -1240,7 +1347,7 @@ export async function createEngine(host, options) {
       // Next to a named prop (the stall, the sign): open it.
       for (const { prop } of propsById.values()) {
         if (!prop.name_jp) continue
-        const near = prop.solid.find((t) => isNextTo(tile, t))
+        const near = footprint(prop).find((t) => isNextTo(tile, t))
         if (near) {
           setFacing(facingToward(tile, near))
           wake()
@@ -1299,6 +1406,15 @@ export async function createEngine(host, options) {
     const [wx, wy] = toWorld(e)
     tap(wx, wy)
   }
+  // A named prop with no solid tile (the rain cat, Kero's boat) is touched on its own tile.
+  const footprint = (prop) => (prop.solid?.length ? prop.solid : [[Math.floor(prop.x), Math.floor(prop.y)]])
+  // The mist's sign of an area: touched on its tile, it says what lifts the mist.
+  function fogSign(x, y) {
+    for (const { prop } of propsById.values()) {
+      if (prop.fog && Math.floor(prop.x) === x && Math.floor(prop.y) === y) return fogAreas.find((a) => a.id === prop.fog) ?? null
+    }
+    return null
+  }
   function tap(wx, wy) {
     const other = isRoom ? null : otherAt(wx, wy)
     if (other) {
@@ -1313,6 +1429,12 @@ export async function createEngine(host, options) {
       callbacks.onPiece?.(hit)
       return
     }
+    const [fx, fy] = tileAt(wx, wy)
+    const fogged = fogAt(fx, fy) ?? fogSign(fx, fy)
+    if (fogged) {
+      callbacks.onFog?.(fogged)
+      return
+    }
     for (const n of npcs) {
       const cx = n.x * TILE + TILE / 2
       const by = n.y * TILE + TILE
@@ -1324,7 +1446,7 @@ export async function createEngine(host, options) {
     const [tx, ty] = tileAt(wx, wy)
     for (const { prop } of propsById.values()) {
       if (!prop.name_jp) continue
-      if (prop.solid.some(([x, y]) => x === tx && y === ty)) {
+      if (footprint(prop).some(([x, y]) => x === tx && y === ty)) {
         goTo({ kind: 'prop', ...prop })
         return
       }
@@ -1448,6 +1570,7 @@ export async function createEngine(host, options) {
     for (const n of npcs) {
       if (!reduced) {
         if (n.tail) n.tail.rotation = 0.1 * Math.sin((time / 1700) * Math.PI * 2) + (n.react?.kind === 'happy' ? 0.18 * Math.sin(time / 60) : 0)
+        for (const t2 of n.extraTails) t2.s.rotation = t2.off + 0.08 * Math.sin((time / 1900) * Math.PI * 2 + t2.off * 3)
         n.body.scale.y = n.baseSY * (1 + 0.016 * Math.sin((time / 3400) * Math.PI * 2))
         n.nextBlink -= dt
         if (n.blink && n.nextBlink <= 0) {
@@ -1507,6 +1630,11 @@ export async function createEngine(host, options) {
         if (w.s.x > w.row.to * TILE) w.s.x = w.row.from * TILE
         w.s.alpha = 0.5 * Math.max(0, Math.sin(time / 900 + w.phase))
       }
+      for (const f of fogClouds) {
+        f.c.x += (f.speed * dt) / 1000
+        if (f.c.x > (f.a.x + f.a.w) * TILE + 40) f.c.x = f.a.x * TILE - 40
+        if (f.c.x < f.a.x * TILE - 40) f.c.x = (f.a.x + f.a.w) * TILE + 40
+      }
       for (const m of mists) {
         m.m.x += (m.speed * dt) / 1000
         if (m.m.x > zoneW + 200) m.m.x = -200
@@ -1534,6 +1662,14 @@ export async function createEngine(host, options) {
     if (beacon.visible) {
       if (!reduced) beacon.scale.set(1 + 0.1 * Math.sin(time / 300))
       busy = busy || !reduced
+    }
+    // The stone foxes look your way at night (a secret of the bible).
+    if (daypart === 'nuit') {
+      for (const w of watchers) {
+        const toward = Math.abs(pos.x - w.x) < TILE * 5 ? Math.sign(pos.x - w.x) || 1 : Math.sign(w.sx)
+        const want = Math.abs(w.sx) * toward
+        if (w.s.scale.x !== want) w.s.scale.x = want
+      }
     }
     for (const m of propMarks.values()) m.position.y = m.baseY + (reduced ? 0 : Math.sin(time / 380) * 2.5)
     if (marker.visible) {
@@ -1692,6 +1828,21 @@ export async function createEngine(host, options) {
     beacon(at) {
       beacon.visible = Boolean(at)
       if (at) beacon.position.set(at.x * TILE + TILE / 2, at.y * TILE + TILE / 2)
+      wake()
+    },
+    // The garlands of the districts (PR 5): {prop id: lanterns lit}, from GET /api/map. Lit ones glow (softly by
+    // day, fully in the evening), the others stay dark: one lantern per share of the district's retained words.
+    setGarlands(lanterns) {
+      for (const [id, n] of Object.entries(lanterns ?? {})) {
+        const found = propsById.get(id)
+        if (!found) continue
+        found.halos.forEach((halo, i) => {
+          const on = i < n
+          halo.base = on ? Math.max(lit.halo, 0.32) : 0
+          halo.h.visible = on
+          halo.h.alpha = halo.base
+        })
+      }
       wake()
     },
     // The "!" over a prop that opens a step (the stall, the sign).

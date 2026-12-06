@@ -522,6 +522,18 @@ def kon_parts():
     return clean(body), clean(blink), clean(tail)
 
 
+def kon_gold():
+    """The gold rims of Kon's ears (variant A of kit.py: the same outlines), laid over him once 100 words are
+    retained (bible-lore.md section 7). Nothing else: the engine draws it above the body."""
+    left = "M58 76 C52 54 50 32 54 12 C70 22 84 36 92 54"
+    right = kit.mirror(left)
+    o = ""
+    for d in (left, right):
+        o += f'<path d="{d}" fill="none" stroke="{GOLDD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+        o += f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return o
+
+
 # id: (drawer, world w, world h, anchor in world px, seasonal, sway degrees, lights [x, y, radius])
 PROPS = {
     "honden": (honden, 256, 160, (128, 156), True, 0, [[51.5, 104.5, 46], [204.5, 104.5, 46]]),
@@ -747,11 +759,17 @@ ROOM_OBJECTS = {
     "ringo-aka": (14, 14, (7, 13), 0, {}), "ringo-ao": (14, 14, (7, 13), 0, {}),
     "kago-ringo": (30, 30, (15, 28), 5, {}), "noren": (60, 40, (30, 20), 0, {}),
     "sakana": (22, 22, (11, 20), 0, {}), "yasai": (20, 20, (10, 19), 0, {}), "furoshiki": (24, 24, (12, 22), 0, {}),
+    # PR 5: the gifts of the requests of the day and of the winter arc
+    "origami": (18, 18, (9, 17), 0, {}), "onigiri": (16, 16, (8, 15), 0, {}), "bentou": (22, 22, (11, 20), 0, {}),
+    "washi": (22, 22, (11, 20), 0, {}), "ema": (28, 28, (14, 14), 0, {}), "chawan": (18, 18, (9, 17), 0, {}),
+    "enpitsu": (18, 18, (9, 17), 0, {}), "obi": (36, 36, (18, 18), 0, {}), "ishi": (14, 14, (7, 13), 0, {}),
+    "kitte": (14, 14, (7, 13), 0, {}), "yakan": (24, 24, (12, 22), 0, {}),
 }
 
 
 def main(only=None, raster=True):
     import facades
+    import lieux
     import maison
     import objets
     import pnj
@@ -763,8 +781,8 @@ def main(only=None, raster=True):
     if only and os.path.exists(META):
         with open(META, encoding="utf-8") as fh:
             meta = json.load(fh)
-    labels = {**LABELS, **props.LABELS, **facades.LABELS}
-    for art, (fn, w, h, anchor, seasonal, sway, lights) in {**PROPS, **props.PROPS, **facades.FACADES}.items():
+    labels = {**LABELS, **props.LABELS, **facades.LABELS, **lieux.LABELS}
+    for art, (fn, w, h, anchor, seasonal, sway, lights) in {**PROPS, **props.PROPS, **facades.FACADES, **lieux.LIEUX}.items():
         if only and art not in only:
             continue
         for season in (SEASONS if seasonal else (None,)):
@@ -776,8 +794,11 @@ def main(only=None, raster=True):
     write("kon.svg", vb + body + "</svg>\n")
     write("kon-blink.svg", vb + blink + "</svg>\n")
     write("kon-tail.svg", vb + tail + "</svg>\n")
+    write("kon-or.svg", vb + kon_gold() + "</svg>\n")
+    # PR 5: the gold rims of his ears (100 retained words) laid over him, the bell at his neck that shines (10).
     meta["kon"] = {"w": 40, "h": 48, "anchor": [20, 46], "seasonal": False, "sway": 0, "lights": [],
-                   "parts": {"tail": "kon-tail", "blink": "kon-blink", "pivot": [23, 44.4]}}
+                   "parts": {"tail": "kon-tail", "blink": "kon-blink", "pivot": [23, 44.4], "gold": "kon-or",
+                             "bell": [20, 33.2]}}
     for npc in pnj.CAST:
         if only and npc not in only:
             continue

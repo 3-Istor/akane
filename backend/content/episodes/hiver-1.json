@@ -2,6 +2,7 @@
  "id": "hiver-1",
  "arc": "hiver",
  "starter": true,
+ "quest": "prologue",
  "title_jp": "雪の駅",
  "title_reading": "ゆきのえき",
  "title_fr": "La gare sous la neige",
