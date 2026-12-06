@@ -197,7 +197,7 @@ export default function FlatScene({ name, className = '', viewBox }) {
     let ignore = false
     loadArt(name).then(
       () => !ignore && setArt(name),
-      // OFFLINE_SCENE stands only for a shrine scene; the village square then stays an empty frame.
+      // OFFLINE_SCENE stands only for a shrine scene (the village square's SVG is precached: vite.sw.js).
       () => !ignore && setArt(parseScene(name) ? OFFLINE_SCENE : null),
     )
     return () => {

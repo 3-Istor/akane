@@ -33,14 +33,16 @@ describe('swLists (vite.sw.js)', () => {
   const html = '<link rel="preload" href="/assets/shippori-latin-i.woff2" as="font">'
   const lists = swLists(bundle, html, ['/src/monde/', '/src/screens/Monde.jsx', '/node_modules/pixi.js/'])
 
-  it('precaches the app shell, never the world, the patterns or the SVG of the flattened pictures', () => {
+  it('precaches the app shell, never the world, the patterns or the SVG of the flattened shrine scenes', () => {
     expect(lists.precache).toEqual(
       [
         '/assets/index-a.js',
         '/assets/Me-b.js',
+        '/assets/quartiers-bg-l.js', // offline before the atlas was kept: the SVG rather than an empty frame
         '/assets/quartiers-bg-m.js',
         '/assets/scene-cuisine-g.js',
         '/assets/scene-jour-k.js', // OFFLINE_SCENE: the shrine offline when no atlas was ever kept
+        '/assets/scene-village-k.js', // as the quarters map's backdrop
         '/assets/index-a.css',
         '/assets/Me-b.css',
         '/assets/shippori-latin-i.woff2',

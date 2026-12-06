@@ -7,16 +7,17 @@ import { gzipSync } from 'node:zlib'
 // src/sw/rules.js and the worker of src/sw/worker.js, with this build's lists.
 //   PRECACHE  the app shell, fetched when the worker installs: the first load (JS, CSS, preloaded font), every
 //             screen and what it imports, the art chunks; not the game world (PixiJS and src/monde/, the `monde`
-//             group of budget.json), the handwriting patterns, the English dictionary nor the SVG of the flattened
-//             pictures (shrine scenes, village square, quarters map: their atlases are drawn) but OFFLINE_SCENE's:
-//             those are kept the first time they are used.
+//             group of budget.json), the handwriting patterns, the English dictionary nor the SVG of the shrine
+//             scenes (their atlases are drawn) but OFFLINE_SCENE's: those are kept the first time they are used.
+//             The SVG of the village square and the quarters map's backdrop (6 and 5 KB gzip) stay precached:
+//             offline, before their atlas was ever kept, they are drawn instead of an empty frame.
 //   ALL       every file of the build: what the cache may keep (anything else is dropped once the build is active).
 // The precache's gzip size is checked against budget.json `serviceWorker.precacheGzip` (a build over it fails).
 
 const NOT_PRECACHED_CHUNKS = new Set(['patterns', 'en'])
-// The SVG of the flattened pictures (tools/art/flatten.py: the shrine scenes, the village square, the quarters map's
-// backdrop): the page draws their atlases; the SVG is only a fallback.
-const FLAT_SVG = /\/src\/art\/(scene-(?!cuisine)[\w-]+|quartiers-bg)\.svg/
+// The SVG of the flattened shrine scenes (tools/art/flatten.py): the page draws their atlases; the SVG is only a
+// fallback, and OFFLINE_SCENE's stands for all of them offline.
+const FLAT_SVG = /\/src\/art\/scene-(?!cuisine|village)[\w-]+\.svg/
 // The one shrine SVG precached (12 KB gzip): offline, Home draws it when no atlas of a shrine scene was ever kept
 // (FlatScene.jsx, OFFLINE_SCENE). Never an empty shrine.
 export const OFFLINE_SCENE = 'scene-jour'
