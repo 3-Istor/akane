@@ -165,7 +165,8 @@ export function createAmbience() {
     const on = audible() ? 1 : 0
     const t = ctx.currentTime
     master.gain.cancelScheduledValues(t)
-    master.gain.setTargetAtTime(on * LEVEL, t, 0.6)
+    // In slowly, out at once (the Japanese audio starting, the sounds switched off: hushed within a tenth of a second).
+    master.gain.setTargetAtTime(on * LEVEL, t, on ? 0.6 : 0.03)
     layers.wind.gain.gain.setTargetAtTime(m.wind * 0.9, t, 1.5)
     layers.river.gain.gain.setTargetAtTime(m.river * 0.8, t, 1.2)
     layers.rain.gain.gain.setTargetAtTime(m.rain * 0.7, t, 1.5)
