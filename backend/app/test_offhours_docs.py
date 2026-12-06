@@ -2,6 +2,8 @@
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -10,6 +12,8 @@ def _hour(cron: str) -> str:
     return f"{int(hour):02d}:{int(minute):02d}"
 
 
+@pytest.mark.skipif(not (ROOT / "deploy" / "values-backend.yaml").exists() or not (ROOT / "AGENTS.md").exists(),
+                    reason="the repository root is not here (CI runs the backend tests in its own image)")
 def test_agents_md_gives_the_offhours_window_of_the_deploy_values():
     windows = set()
     for name in ("values-backend.yaml", "values-frontend.yaml"):
