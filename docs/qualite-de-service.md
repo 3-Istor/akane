@@ -16,6 +16,7 @@ arrière (l'ancien Mon bilan, l'ancienne cascade de l'Accueil, un écran qui emb
 | Poids du build (premier chargement, écrans, chunks, polices, monde) | `frontend/budget.json` | `frontend/vite.budget.js` (greffon Vite) | chaque `vite build` : `make check`, l'image Docker, la CI |
 | Latence p95 et requêtes SQL par endpoint | `tools/qos/backend-budget.json` | `tools/qos/test_backend_latency.py` | `make qos-backend`, job `qos` |
 | Accueil dans Chrome (rendu, CLS, octets, images) | `tools/qos/browser-budget.json` | `tools/qos/test_browser_home.py` | `make qos-browser`, job `qos` |
+| Précache du service worker | `frontend/budget.json` (`serviceWorker`) | `frontend/vite.sw.js` | chaque `vite build` |
 
 Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serve.py` (le build servi comme nginx),
 `tools/qos/conftest.py` (client, compteur SQL, tableau en fin de test).
@@ -40,7 +41,9 @@ Les autres pièces : `tools/qos/seed.py` (les données lourdes), `tools/qos/serv
   de cache de `nginx.conf.template`, `/api` relayé), le backend de dev sur les données lourdes, Chrome piloté par
   Playwright : 390×844, mobile, **CPU ×4, « Fast 4G »** (40 ms, 9 Mb/s descendant, 1,5 Mb/s montant). Une visite de
   chauffe non comptée, puis 5 visites froides (contexte neuf) et 5 chaudes (seconde visite du même contexte, le cas
-  de tous les jours). Les budgets portent sur la **médiane** des 5 visites, sauf le CLS (le pire des 5).
+  de tous les jours ; depuis le 6 décembre, une fois le service worker installé et en passant par une page d'un autre
+  site, `http://localhost:<port>/__qos/blank`, entre les deux : un nouveau processus, cache mémoire vide, comme une
+  réouverture quelques heures plus tard ; avant, `about:blank` gardait le cache mémoire du processus). Les budgets portent sur la **médiane** des 5 visites, sauf le CLS (le pire des 5).
   - premier rendu : First Contentful Paint ;
   - Accueil prêt : bouton de séance et carte de progression dans le DOM ;
   - Accueil complet : dernier changement dans `<main>` (la réponse fraîche de `/api/home` en place) ;
@@ -272,3 +275,98 @@ Relèvements faits :
   écran ne change pas : chaque tranche des kanji usuels déclare une seule plage et n'est demandée que si l'écran
   dessine l'un de ses kanji ; l'Accueil à froid télécharge 179,4 Ko de polices (179,3 Ko avant), Moi 544 Ko (553 Ko),
   une histoire 446 Ko (446 Ko). Le CSS du premier chargement passe de 14,8 à 15,5 Ko, dans son budget.
+
+## Fluidité, deuxième passe (2026-12-06) : service worker, onglets préchargés, décor plat
+
+Mesures locales (390×844, CPU ×4, build de production servi par `serve.py`, base lourde, médianes de 5 visites, 7
+pour les visites chaudes ; script de mesure hors dépôt, mêmes réglages que `test_browser_home.py`, plus un profil
+lent : 150 ms d'aller-retour, 1,6 Mb/s). « Chaude » : seconde ouverture avec un processus neuf (voir « Conditions de
+mesure »). « Pire image » : la plus longue Long Animation Frame de la visite.
+
+| Accueil | Fast 4G, avant | Fast 4G, après | 150 ms, avant | 150 ms, après |
+|---|---|---|---|---|
+| Froid : premier rendu / prêt / complet | 308 / 624 / 867 ms | 288 / 601 / 716 ms | 776 / 1 678 / 2 255 ms | 760 / 1 695 / 2 198 ms |
+| Froid : pire image | 386 ms | 160 ms | 539 ms | 525 ms |
+| Chaud : premier rendu / prêt / complet | 256 / 384 / 662 ms | 236 / 300 / 470 ms | 372 / 510 / 796 ms | 348 / 420 / 603 ms |
+| Chaud : pire image | 372 ms | 141 ms | 337 ms | 132 ms |
+| Découpe du sanctuaire sur le fil principal | 58 à 91 ms, avant le premier rendu | aucune | | |
+| JS et CSS demandés au serveur, visite chaude | 0 (cache HTTP) | 0 (service worker) | | |
+| Hors ligne | page d'erreur de Chrome | l'Accueil de la dernière visite, « Pas de connexion » | | |
+
+Le test de la CI (`make qos-browser`, ici) : froid 280 / 612 / 863 ms, 624 Ko ; chaud 220 / 279 / 464 ms ; les cinq
+tests passent. Revers mesurés : à 150 ms et 1,6 Mb/s, à la toute première visite, le sanctuaire n'apparaît qu'avec
+son atlas (1,8 s après le montage, le temps de 115 Ko ; avant, le SVG de 12 Ko gzip, 0,2 s) ; une seconde visite
+dans le même processus, quelques secondes après (cache mémoire chaud, l'ancienne visite chaude du test), est 40 à
+60 ms plus lente avec le service worker (son démarrage sur la navigation) ; la visite froide pèse 624 Ko au lieu de
+490 (l'atlas, les données des onglets), sous son budget de 650 Ko.
+
+### Service worker
+
+`frontend/src/sw/` : `rules.js` (règles pures, testées) et `worker.js`, assemblés par `frontend/vite.sw.js` en
+`dist/sw.js` avec les listes du build (servi `no-cache`, par nginx comme par `serve.py`). Écrit à la main plutôt que
+`vite-plugin-pwa` : aucune dépendance (le `package-lock.json` n'est pas versionné), et les règles du SSO sont à nous.
+
+- Précache à l'installation (six fichiers à la fois ; installé 6 à 7 s après l'ouverture, même à 150 ms) : le premier
+  chargement, chaque écran et ce qu'il importe, les dessins ; pas le monde (PixiJS, `src/monde/`), ni les motifs
+  d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas). 572 Ko gzip en
+  181 fichiers, budget `serviceWorker.precacheGzip` 650 Ko. Une nouvelle version ne télécharge que les fichiers dont
+  le nom (le contenu) a changé.
+- `/assets/` : le cache d'abord, sinon le réseau puis gardé (polices et atlas la première fois qu'ils servent ; ceux de
+  la visite d'avant l'installation sont signalés par la page, `keep`). Routes statiques (Chrome 123 et plus) : `/api/*`
+  au réseau et le JS et le CSS de `/assets/` depuis le cache sans réveiller le script.
+- Index audio et musique, `versions.json` : du cache tout de suite, rafraîchis en arrière-plan.
+- `/api/*` : jamais touché. Navigations : toujours le réseau (préchargement de navigation), donc le SSO voit chaque
+  ouverture, ses redirections et sa page arrivent telles quelles au navigateur ; seule une panne du réseau donne la
+  coquille gardée. Rien n'est gardé qui ne soit un 200 de ce site, non redirigé, du type que dit son nom ; la coquille
+  est vérifiée (`#root` et le papier d'ouverture) avant d'être gardée.
+- Mises à jour (`lib/sw.js`) : un nouveau worker attend ; la page l'active tout de suite quand elle est déjà de cette
+  version (même chunk principal), sinon quand elle revient au premier plan sur l'écran d'un onglet, puis se recharge
+  là ; jamais pendant une séance, une histoire, un exercice. Vérifié au retour au premier plan, toutes les 30 min au
+  plus. Hors ligne, un chunk manquant ne recharge plus la page (`reloadOnce`).
+- Pour retirer le service worker : publier un `sw.js` qui vide les caches `akane-*` et se désinscrit
+  (`self.registration.unregister()`), puis retirer l'enregistrement de `App.jsx`.
+
+Tests : `test_browser_warm_visit_fetches_no_code` (aucun `.js` ni `.css` n'atteint `serve.py` pendant une visite
+chaude, `QOS_SERVE_LOG`) et `test_browser_service_worker_offline_and_behind_the_login` (hors ligne, l'Accueil
+s'ouvre depuis la coquille ; `GET /__qos/login/on` fait répondre à `serve.py` une redirection vers une page HTML de
+connexion : l'ouverture y arrive, et aucune page autre que l'appli n'est gardée).
+
+### Onglets préchargés
+
+`api.js` garde 10 minutes en mémoire les réponses de `/me`, `/stats`, `/stories` et `/map` (`KEPT_PATHS`), effacées à
+toute écriture sauf `/events` et `/time`. L'Accueil au repos les demande (`prefetchTabs`, après l'Accueil prêt, ce que
+le test vérifie ; `/me` vient avec `GET /api/home`) ; un passage à un onglet attend son chunk et ses données 400 ms au
+plus (`setRoutePreparer`) ; `useKept` les dessine tout de suite et ne redessine la réponse fraîche qu'après le glissé
+(`afterNavigation`) et seulement si elle a changé. Mes erreurs n'est pas préchargé (cinq requêtes, dont l'analyse de
+Mon bilan, coûteuse à froid pour le serveur). La carte des quartiers de Moi (des centaines de lanternes) se dessine à la
+fin du glissé, plus dans son rappel.
+
+| Onglets (Fast 4G, 2 passages) | avant | après |
+|---|---|---|
+| Lire : contenu affiché / pire image / images de plus de 50 ms | 157 à 177 ms / 133 à 167 ms / 2 à 4 | 171 à 175 ms / 167 ms / 2 |
+| Moi : contenu affiché / pire image / images de plus de 50 ms | 220 à 365 ms / 300 à 317 ms / 7 | 268 à 302 ms / 250 à 283 ms / 4 |
+
+Dans Moi, avant : le rappel de la transition (206 ms, écran figé avant le glissé), puis pendant le glissé une image de
+274 ms (la carte arrivée du réseau) et deux de 107 et 112 ms. Après : le même rappel, aucune image longue pendant le
+glissé, la carte dessinée à sa fin (191 ms). Le rappel lui-même (le rendu de l'écran, 160 à 210 ms ici à CPU ×4) reste.
+
+### Décor plat du sanctuaire
+
+`tools/art/flatten.py` (voir `tools/art/README.md`) : 16 scènes, un atlas WebP par densité (2x à 0,72 px par unité,
+69 à 80 Ko ; 3x à 1 px par unité, 94 à 120 Ko) et leurs calques (`src/art/flat/`). Comparaison avec l'ancien dessin,
+mouvement réduit (tout immobile), 1020 × 765 px : écarts seulement sur les bords anti-crénelés (2,3 % des pixels à plus
+de 40 sur 255, PSNR 27 dB), aucun décalage ; à l'œil, identique. `Art` découpe les autres dessins vivants dans un
+moment calme (`requestIdleCallback`) au lieu de `useLayoutEffect` : le dessin immobile s'affiche d'abord.
+
+### Boucles
+
+`liftLoops` met aussi ses boucles en pause hors de l'écran (les lanternes de la semaine, partout). L'onde du
+haut-parleur pendant la lecture, le battement du tambour du dojo et le pouls de l'indice du tracé des kanji passent
+en animations Web. La lanterne de chargement du monde est dans `screens/Monde.*`, laissée à la branche du monde.
+
+### Ce que seul un vrai téléphone dira
+
+Le coût du démarrage du service worker sur un Android moyen ; si Chrome y garde le cache HTTP d'un jour à l'autre (le
+gain chaud mesuré ici suppose que non) ; les routes statiques ; la mise à jour au retour au premier plan derrière
+Cloudflare et Keycloak (une session expirée pendant l'installation : l'installation échoue et recommence à la visite
+suivante) ; le rendu des atlas à 2,75× (entre les deux densités).
