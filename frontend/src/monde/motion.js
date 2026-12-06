@@ -189,7 +189,8 @@ export function dimColor(color, k) {
 }
 
 // The rectangle (world px) the wood must cover around the camera, a margin beyond the view on each side.
-export function lisiereRect(camX, camY, viewW, viewH, margin = 32) {
+export const LISIERE_MARGIN = 32 // world px laid beyond the view on each side
+export function lisiereRect(camX, camY, viewW, viewH, margin = LISIERE_MARGIN) {
   return { x: camX - viewW / 2 - margin, y: camY - viewH / 2 - margin, w: viewW + 2 * margin, h: viewH + 2 * margin }
 }
 

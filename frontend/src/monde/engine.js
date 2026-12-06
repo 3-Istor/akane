@@ -11,7 +11,7 @@ import { JUMP_TILES, catchUpSpeed, diffTravellers, tagSlots } from './presence.j
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
 import { check as checkLayout, tilesOf } from './house.js'
-import { LISIERE_DIM, LISIERE_TILE, SPEED, TURN_MS, atlasScale, clampCamera, dimColor, follow, lisiereRect, lisiereWanted, outsideZone, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
+import { LISIERE_DIM, LISIERE_MARGIN, LISIERE_TILE, SPEED, TURN_MS, atlasScale, clampCamera, dimColor, follow, lisiereWanted, outsideZone, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -225,7 +225,10 @@ export async function createEngine(host, options) {
     const alias = `lisiere:${season}`
     Assets.load({ alias, src: `${BASE}lisiere-${season}.svg`, data: { resolution: Math.min(2, texRes) } })
       .then((texture) => {
-        if (destroyed) return
+        if (destroyed) {
+          Assets.unload(alias).catch(() => {}) // left while it loaded: nothing else holds it
+          return
+        }
         lisiereAlias = alias
         const tiles = new Container()
         // The zone lifted like a sheet of paper over the wood: a soft shadow falling down-right, then an ink rim.
@@ -244,17 +247,25 @@ export async function createEngine(host, options) {
   }
 
   // The wood's tiles over the view: one sprite per grid cell it touches, outside the zone only, re-laid only when the
-  // view enters other cells.
-  let lisiereKey = ''
+  // view enters other cells (four numbers compared: nothing allocated on a frame where the camera moves). Hidden while
+  // the screen is in portrait (a tablet turned back): its sprites and texture wait for the next landscape.
+  const laid = [NaN, NaN, NaN, NaN]
   function layLisiere() {
-    const r = lisiereRect(cam.x, cam.y, app.screen.width / zoom, app.screen.height / zoom)
-    const x0 = Math.floor(r.x / LISIERE_TILE)
-    const y0 = Math.floor(r.y / LISIERE_TILE)
-    const x1 = Math.floor((r.x + r.w) / LISIERE_TILE)
-    const y1 = Math.floor((r.y + r.h) / LISIERE_TILE)
-    const key = `${x0},${y0},${x1},${y1}`
-    if (key === lisiereKey) return
-    lisiereKey = key
+    const shown = lisiereWanted(app.screen.width, app.screen.height, isRoom)
+    lisiereLayer.visible = shown
+    if (!shown) return
+    const vw = app.screen.width / zoom
+    const vh = app.screen.height / zoom
+    const m = LISIERE_MARGIN
+    const x0 = Math.floor((cam.x - vw / 2 - m) / LISIERE_TILE)
+    const y0 = Math.floor((cam.y - vh / 2 - m) / LISIERE_TILE)
+    const x1 = Math.floor((cam.x + vw / 2 + m) / LISIERE_TILE)
+    const y1 = Math.floor((cam.y + vh / 2 + m) / LISIERE_TILE)
+    if (x0 === laid[0] && y0 === laid[1] && x1 === laid[2] && y1 === laid[3]) return
+    laid[0] = x0
+    laid[1] = y0
+    laid[2] = x1
+    laid[3] = y1
     const { tiles, texture, tint } = lisiere
     let n = 0
     for (let ty = y0; ty <= y1; ty += 1) {
@@ -265,12 +276,12 @@ export async function createEngine(host, options) {
         if (!sprite) {
           sprite = new Sprite(texture)
           sprite.tint = tint
+          sprite.width = LISIERE_TILE
+          sprite.height = LISIERE_TILE
           tiles.addChild(sprite)
         }
         sprite.visible = true
         sprite.position.set(tx * LISIERE_TILE, ty * LISIERE_TILE)
-        sprite.width = LISIERE_TILE
-        sprite.height = LISIERE_TILE
         n += 1
       }
     }
