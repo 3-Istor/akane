@@ -329,6 +329,9 @@ def digest(db: Session, user_id: int, now: datetime) -> dict:
 # ------------------------------------------------------------------ the plan
 
 def _check_against_content(db: Session, user: User, plan: PlanIn) -> None:
+    if "focus_reviews" in plan.blocks and not plan.focus_item_ids:
+        raise PlanRejected("focus_reviews needs focus_item_ids: up to 8 ids from due.fragile, confusions, "
+                           "close_to_retained or new_candidates")
     ids = set(plan.focus_item_ids)
     if ids:
         known = set(db.scalars(select(Item.id).where(Item.id.in_(ids))))
