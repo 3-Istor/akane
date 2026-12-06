@@ -1,0 +1,128 @@
+/* Débutants: "Où en es-tu ?", the kana check, the gentle offer, the rōmaji crutch and the soft gate. */
+.onboarding,
+.kana-check {
+  display: grid;
+  gap: var(--space-3, 12px);
+}
+.onboarding__title {
+  font-family: var(--font-jp);
+  font-size: 1.5rem;
+  margin: 0;
+}
+.onboarding__levels {
+  display: grid;
+  gap: 10px;
+}
+.onboarding__levels .btn {
+  justify-content: flex-start;
+  text-align: left;
+}
+.onboarding__jlpt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kana-choice {
+  display: grid;
+  gap: 12px;
+}
+.kana-choice__card {
+  text-align: center;
+}
+.kana-choice__q {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.kana-choice__prompt {
+  margin: 4px 0;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  text-align: center;
+  font-family: var(--font-jp);
+}
+.kana-choice__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.kana-choice__option {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.kana-choice__extra {
+  justify-self: center;
+}
+
+.level-offer__title {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.level-offer__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.romaji-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.review-card__romaji {
+  align-self: center;
+  align-items: center;
+  margin-top: var(--space-2);
+}
+.romaji-hint__btn {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  min-height: var(--touch-min);
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--warm-white);
+  color: var(--ink-soft);
+}
+.romaji-hint__btn[aria-pressed='true'] {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+.romaji-hint__line {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.romaji-hint__latn {
+  font-style: italic;
+  color: var(--indigo);
+}
+
+.soft-gate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warm-white);
+  color: var(--ink);
+  border: var(--border);
+  font-size: 0.92rem;
+}
+.soft-gate a {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+.soft-gate__seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--vermilion);
+  color: #fff;
+  font-weight: 700;
+}

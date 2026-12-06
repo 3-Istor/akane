@@ -273,7 +273,9 @@ def test_repository_audio_needs_only_the_overridden_files():
     """Against the audio in the repo: what a rerun would regenerate is exactly what readings.json changes."""
     audio = av.DEFAULT_CONTENT.parents[1] / "frontend" / "public" / "audio"
     ov = av.load_readings(av.DEFAULT_READINGS)
-    for out, speed, pause, scale, kinds in ((audio, av.DEFAULT_SPEED, None, None, [None]),
+    # Le chemin des kana: its sounds count once they were made on the workstation (tools/voice/prompt-kana.md).
+    main_kinds = ["words", "examples", "stories", "jlpt"] + (["kana"] if (audio / "kana" / "index.json").exists() else [])
+    for out, speed, pause, scale, kinds in ((audio, av.DEFAULT_SPEED, None, None, main_kinds),
                                            (audio / av.SLOW_DIR, av.SLOW_SPEED, av.SLOW_PAUSE, av.SLOW_PAUSE_SCALE,
                                             ["words", "stories"])):
         files = av.load_manifest(out / "manifest.json").get("files", {})
@@ -309,3 +311,13 @@ def test_a_correction_scoped_to_the_world_never_touches_the_lessons(tmp_path):
     except RuntimeError:
         return
     raise AssertionError("an unknown scope must be refused")
+
+
+def test_repository_kana_become_one_file_per_sound():
+    jobs = av.collect_jobs(av.DEFAULT_CONTENT, "kana")
+    keys = [j["key"] for j in jobs]
+    assert len(keys) == len(set(keys)) and "kana/a" in keys and "kana/kya" in keys and "kana/wo" in keys
+    by_key = {j["key"]: j["text"] for j in jobs}
+    assert by_key["kana/shi"] == "し" and by_key["kana/di"] == "ぢ"
+    assert all(len(j["text"]) <= 2 for j in jobs)
+    assert not any(j["key"].startswith("kana/") for j in av.collect_jobs(av.DEFAULT_CONTENT, "words"))

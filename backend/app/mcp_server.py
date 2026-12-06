@@ -137,7 +137,10 @@ def get_learner_digest(user_id: int, ctx: Context) -> str:
     `bilan`: weak word families, leech ids, looked up but not retained [id, n], kanji_gap (sound known, kanji not
     yet), slow and golden item ids, cal sure/guess [n, ok], ms median time of right answers by card kind;
     `extra`: answers of Le petit plus de Kon over 3 days (practice FSRS never sees) {n, ok, items [id, n, ok]}, or null;
-    `atelier`: kanji components learned in L'atelier des composants {learned, total, due [components], next}, or null.
+    `atelier`: kanji components learned in L'atelier des composants {learned, total, due [components], next}, or null;
+    `kana`: a beginner on le chemin des kana {level, read, hira and kata {rows_done, rows, kana_read, kana},
+    hiragana_done, due, lapses_14d}, or null for a learner who reads kana (then plan words as usual; a beginner's new
+    words are only those written with kana they read, the app filters them).
     Keys: r reading, k card kind (m meaning, r reading), s stability in days, n count, ok success rate."""
     _tool_caller(ctx)
     with open_db() as db:

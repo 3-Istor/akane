@@ -22,6 +22,7 @@ import { errorMessage, sessionExpired } from '../lib/errors.js'
 import { placePopover } from '../lib/popover.js'
 import { kanjiIn } from '../lib/kanji.js'
 import KanjiSheet, { KanjiButtons, useKanjiFlag } from '../components/kanji/KanjiSheet.jsx'
+import { Romaji as RomajiHint } from '../components/debut/Lazy.jsx'
 import { WordOrigin } from '../components/origins/LazyOrigin.jsx'
 import { useWritingFlag } from '../components/writing/MissedKanji.jsx'
 import { fadeByIndex, huntIndexes, isGone, rangeSet, sentenceRange } from '../lib/lire.js'
@@ -131,6 +132,8 @@ function Gloss({ gloss, popRef, onKanji, onClose }) {
           {segment.r}
         </p>
       )}
+      {/* Débutants: the rōmaji crutch, only for a learner on le chemin des kana (a tap shows it). */}
+      <RomajiHint text={segment.r || segment.t} particle={!segment.g && /^[はへを]$/.test(segment.t)} className="gloss__romaji" />
       <p className="gloss__fr">{segment.g}</p>
       {chars.length > 0 && <KanjiButtons chars={chars} word={segment.t} onOpen={onKanji} className="gloss__kanji" />}
       <WordOrigin slug={segment.s} className="gloss__origin" />

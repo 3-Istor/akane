@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.content.schema import has_kanji
 from app.models import Card, DayLog, EarWord, Item, LookupLog, ReviewLog, Story, StoryRead, User
 from app.schemas.learning import CardOut, ItemOut, ReviewOut, SessionOut, StoryBrief, WeekOut
-from app.services import achievements, answers, days, lookups, night, reading_aids, retained, srs, twins, vigil
+from app.services import achievements, answers, days, kana_path, lookups, night, reading_aids, retained, srs, twins, vigil
 from app.services import map as quarters
 from app.services.language import FR, item_fields, pick
 
@@ -144,6 +144,12 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
     first = db.scalars(
         select(Item).where(Item.id.in_(focus), Item.id.not_in(has_card), Item.kind == "word")
     ).all() if focus else []
+    # Le chemin des kana: a learner on it is given only words written with kana they read (kana_path.readable_word).
+    readable = None
+    if kana_path.on_path(user):
+        read, hira_done = kana_path.readable_filter(db, user)
+        readable = lambda i: kana_path.readable_word(i, read, hira_done)  # noqa: E731
+        first = [i for i in first if readable(i)]
     first = sorted(first, key=lambda i: focus.index(i.id))[:quota]
     # Mon bilan: then the words looked up again and again in stories lately, still within the quota.
     if quota > len(first):
@@ -152,19 +158,23 @@ def _new_meaning_cards(db: Session, user: User, now: datetime) -> list[tuple[Car
         if pressing:
             found = {i.id: i for i in db.scalars(
                 select(Item).where(Item.id.in_(pressing), Item.id.not_in(has_card), Item.kind == "word"))}
-            first += [found[i] for i in pressing if i in found][: quota - len(first)]
+            first += [found[i] for i in pressing if i in found and (readable is None or readable(found[i]))][
+                : quota - len(first)]
     items = list(first)
     if quota > len(first):
-        candidates = db.scalars(
+        query = (
             # Words of a themed pack (kind "pack") come only when the learner adds them.
             select(Item)
             .where(Item.id.not_in(has_card), Item.id.not_in([i.id for i in first]), Item.kind == "word")
             .order_by(Item.freq_rank)
-            .limit(quota - len(first) + TWIN_SLACK)
-        ).all()
+        )
+        if readable is None:
+            candidates = db.scalars(query.limit(quota - len(first) + TWIN_SLACK)).all()
+        else:
+            candidates = [i for i in db.scalars(query) if readable(i)][: quota - len(first) + TWIN_SLACK]
         # Les quartiers: "Découvrir des mots d'ici" puts that district's unseen words first, still within the quota.
         candidates = [c for c in quarters.discover_first(db, user, now, list(candidates), has_card)
-                      if c.id not in {i.id for i in first}]
+                      if c.id not in {i.id for i in first} and (readable is None or readable(c))]
         # Les jumeaux: never two look-alike words as new words on the same day.
         items += twins.spread_new_words(db, user, now, first, list(candidates), quota - len(first))
     return [(srs.new_card(user.id, item.id, now, kind=srs.MEANING), item) for item in items]

@@ -18,9 +18,13 @@ Python 3.10+, bibliothèque standard uniquement. Si `ffmpeg` est installé, les 
 4. Écouter, comparer, choisir un style.
 5. Lancer la génération complète, de préférence la nuit :
    `python3 tools/voice/akane_voice.py build --style 3 --out ~/akane-audio --workers 2`
-   Options : `--only words|examples|stories|jlpt`, `--limit N` (test rapide), `--speed`, `--pause`.
+   Options : `--only words|examples|stories|jlpt|kana`, `--limit N` (test rapide), `--speed`, `--pause`.
    `--only jlpt` lit les scripts d'écoute du cap JLPT (`backend/content/jlpt/listening/`) et écrit
    `jlpt/<id>.m4a` ; le mode d'emploi pour la workstation est dans `tools/voice/prompt-jlpt.md`.
+   `--only kana` fait dire chaque son du chemin des kana (`backend/content/kana/kana.json`, un fichier par son, dit
+   depuis son hiragana ; un katakana partage le fichier de son hiragana) dans `kana/<nom>.m4a` ; `make_index.py`
+   écrit `kana/index.json` (les sons présents), sans lequel l'appli n'affiche aucun bouton de son. Le mode d'emploi
+   pour la workstation est dans `tools/voice/prompt-kana.md`.
 
 Volume : environ 706 mots, environ 560 exemples et environ 120 phrases d'histoires, soit près de 1400 fichiers. Sur un RTX 5080 cela devrait se compter en dizaines de minutes à quelques heures selon le moteur ; la progression et l'ETA s'affichent tous les 25 fichiers.
 

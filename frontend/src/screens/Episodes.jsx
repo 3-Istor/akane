@@ -7,6 +7,7 @@ import { addTexts, getLanguage, useT } from '../i18n/index.js'
 import { formatDay, waitWords } from '../lib/episode.js'
 import { errorMessage } from '../lib/errors.js'
 import './Episodes.css'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 addTexts(episodesTexts)
 
@@ -48,6 +49,7 @@ export default function Episodes() {
           <h1 className="episodes__title">{t('episodes.title')}</h1>
         </div>
       </header>
+      <SoftGate />
       <Banner>{error}</Banner>
       <p className="episodes__intro">{t('episodes.intro')}</p>
       {off && (

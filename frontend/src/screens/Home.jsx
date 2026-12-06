@@ -29,6 +29,9 @@ import { daypart } from '../lib/universe.js'
 import './Home.css'
 import './Vigil.css'
 
+// Débutants: the gentle offer to tell one's real level, in its own chunk (only an account with little history sees it).
+const LevelOffer = lazy(() => import('../components/debut/LevelOffer.jsx'))
+
 // Le calendrier d'Akane (docs/superpowers/specs/2026-12-06-calendrier-design.md): the living session button and the
 // backdrop come in one lazy chunk once Home is drawn; the "?" sheet in its own, when asked for.
 // Neither is precached: offline (or a chunk gone after a release), Home simply goes without them.
@@ -70,6 +73,14 @@ function sessionSummary(session) {
   if (parts.length === 0) return t(session.completed_today ? 'home.reviewIfYouLike' : 'home.nothingDue')
   // The label already says the day is done: the summary offers more.
   return session.completed_today ? t('home.moreIfYouLike', { list: parts.join(' · ') }) : parts.join(' · ')
+}
+
+// The kana path's button: the new kana and the reviews waiting.
+function kanaSummary(kana) {
+  const parts = []
+  if (kana.fresh) parts.push(t('home.kanaNew', { n: kana.fresh }))
+  if (kana.due) parts.push(t('count.reviews', { n: kana.due }))
+  return parts.join(' · ')
 }
 
 // The mystery of the day: a curiosity question whose answer hides in today's story (Lire mieux).
@@ -295,6 +306,12 @@ export default function Home() {
     setAttempt((n) => n + 1) // the session starts now: the fresh answer carries it
   }
 
+  // Le chemin des kana: while the hiragana are not all read, the day's session is the kana's.
+  const kana = home?.kana ?? null
+  const kanaDay = Boolean(kana && !kana.hiragana_done)
+  // The kana first while there are some to learn or review today; then the day's words, as for everyone.
+  const kanaFirst = kanaDay && (kana.due > 0 || kana.fresh > 0)
+  const [offerGone, setOfferGone] = useState(false)
   const calendar = home?.calendar ?? null
   const decorEvent = calendar?.decor ? calendar.event : null
   const part = daypart()
@@ -362,8 +379,8 @@ export default function Home() {
           size="lg"
           block
           className="home__session"
-          sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)}
-          onClick={() => go('/session')}
+          sub={sessionFailed ? t('home.cardsLater') : kanaFirst && !session?.completed_today ? kanaSummary(kana) : sessionSummary(session)}
+          onClick={() => go(kanaFirst ? '/kana' : '/session')}
           decor={
             decorReady &&
             calendar && (
@@ -373,8 +390,20 @@ export default function Home() {
             )
           }
         >
-          {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
+          {t(session?.completed_today ? 'home.doneToday' : kanaFirst ? 'home.kanaSession' : 'home.session')}
         </Button>
+      )}
+
+      {!showInvite && kana && (kanaDay || kana.due > 0 || kana.fresh > 0) && (
+        <p className="home__kana">
+          {kanaDay ? (
+            t('home.kanaRows', { n: kana.hira.rows_done, total: kana.hira.rows })
+          ) : (
+            <a href="#/kana" className="link-action">
+              {t('home.kanaKata')}
+            </a>
+          )}
+        </p>
       )}
 
       {/* The omikuji comes with the session, right under its button, above the other cards. */}
@@ -449,6 +478,13 @@ export default function Home() {
           </span>
           <Icon name="chevron-right" size={20} />
         </a>
+      )}
+
+      {/* Last of the cards: its lazy chunk comes after Home is drawn and never pushes another one down (CLS 0). */}
+      {me?.level_offer && !offerGone && (
+        <Suspense fallback={null}>
+          <LevelOffer onAnswered={() => setOfferGone(true)} />
+        </Suspense>
       )}
 
       {decorReady && calendar && (

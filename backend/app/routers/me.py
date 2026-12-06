@@ -1,22 +1,47 @@
-from fastapi import APIRouter, Depends
+from datetime import datetime
+
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas.learning import MeOut, SettingsIn
+from app.schemas.learning import LevelIn, LevelOfferIn, MeOut, SettingsIn
 from app.security import current_user
-from app.services import users
+from app.services import kana_path, users
+from app.services.clock import get_now
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
 
-def _me(user: User) -> MeOut:
-    return users.me_out(user)
+def _me(user: User, db: Session | None = None) -> MeOut:
+    return users.me_out(user, db)
 
 
 @router.get("", response_model=MeOut)
-def get_me(user: User = Depends(current_user)):
-    return _me(user)
+def get_me(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return _me(user, db)
+
+
+@router.put("/level", response_model=MeOut)
+def put_level(body: LevelIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+              now: datetime = Depends(get_now)):
+    """"Où en es-tu ?": answered once, by a new account or one that accepted the offer (409 otherwise)."""
+    try:
+        kana_path.set_level(db, user, body.level, now)
+    except kana_path.LevelRefused:
+        raise HTTPException(status_code=409, detail="The level was already given")
+    return _me(user, db)
+
+
+@router.post("/level-offer", response_model=MeOut)
+def post_level_offer(body: LevelOfferIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """The gentle offer to an existing account with little history: accept (the onboarding and a placement redo,
+    keeping every card) or dismiss (never shown again). 409 when it is not offered."""
+    try:
+        kana_path.answer_offer(db, user, body.action)
+    except kana_path.LevelRefused:
+        raise HTTPException(status_code=409, detail="No level offer for this account")
+    return _me(user, db)
 
 
 @router.patch("/settings", response_model=MeOut)
@@ -34,4 +59,4 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
     if body.writing_minutes is not None:
         user.writing_minutes = body.writing_minutes
     db.commit()
-    return _me(user)
+    return _me(user, db)

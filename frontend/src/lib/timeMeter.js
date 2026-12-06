@@ -15,6 +15,7 @@ const MAX_STEP_MS = 2_000 // a late tick (a busy phone) never counts more than t
 // The activity of each route, in one place. Anything else (Home, Progress, the village, the Labo, Mon bilan...) is "other".
 export const ROUTE_ACTIVITY = {
   session: 'session',
+  kana: 'session', // le chemin des kana is a beginner's day of session
   story: 'story',
   episode: 'story',
   writing: 'writing',

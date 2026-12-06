@@ -3,6 +3,7 @@ import { chooseInEpisode, finishEpisode, getEpisode, startEpisode } from '../api
 import { ChoiceVerdict, choiceClass, choiceState } from '../components/Choice.jsx'
 import Icon from '../components/Icon.jsx'
 import Kana from '../components/Kana.jsx'
+import { Romaji as RomajiHint } from '../components/debut/Lazy.jsx'
 import ListenWord from '../components/ListenWord.jsx'
 import SoundToggle from '../components/SoundToggle.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
@@ -232,6 +233,7 @@ export function Line({ line, fade, furigana, showTr, audioSet, t, id }) {
             {gloss.r && <span lang="ja" className="ep-gloss__reading">{gloss.r}</span>}
             {gloss.s && <ListenWord slug={gloss.s} word={gloss.t} />}
           </p>
+          <RomajiHint text={gloss.r || gloss.t} className="ep-gloss__romaji" />
           <p className="ep-gloss__meaning">{gloss.g}</p>
           <button type="button" className="ep-gloss__close" aria-label={t('episode.glossClose')} onClick={() => setOpen(-1)}>
             ×

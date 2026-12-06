@@ -20,6 +20,7 @@ import {
 import { formatDay } from '../lib/stats.js'
 import { go } from '../router.js'
 import './Jlpt.css'
+import { Gate as SoftGate } from '../components/debut/Lazy.jsx'
 
 function TestAction({ overview }) {
   const t = useT()
@@ -208,6 +209,7 @@ export default function Jlpt() {
           <h1 className="jlpt__title-fr">{t('jlpt.title')}</h1>
         </div>
       </header>
+      <SoftGate />
 
       <section className="jlpt-hero" aria-label={t('jlpt.pathLabel')}>
         <div className="jlpt-hero__lanterns" aria-hidden="true">

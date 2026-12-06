@@ -236,3 +236,13 @@ Recherche du 30/11/2026. Toutes les sources ont été consultées ; pilotes et m
 - **Astuces** : chez des adultes apprenant le japonais, l'« analyse en composants » (découper le kanji en composants qui ont un sens et retenir une petite histoire qui les relie) a donné une rétention nettement meilleure que l'apprentissage du kanji en entier, en milieu japonais comme à l'étranger (Flaherty et Noguchi, *Effectiveness of different approaches to kanji education with second language learners*, JALT Journal 20(2), 1998, https://jalt-publications.org/jj/articles/2769-effectiveness-different-approaches-kanji-education-second-language-learners ; 30 kanji, petits groupes).
 - **Solidité** : bonne pour le regroupement chez les débutants (une étude contrôlée, en chinois) ; corrélationnelle pour Tamaoka et Yamada et pour Toyoda ; une petite étude pour les histoires.
 - **Pour Brian** : demandé par lui (il n'a jamais étudié les composants : on part du tout début, quel que soit son placement).
+
+---
+
+## Ajout du 06/12/2026 : le chemin des kana (débutants)
+
+- **Dans l'app** : un écran d'arrivée « Où en es-tu ? », un test des kana de deux minutes, puis le chemin des kana (`#/kana`, `docs/superpowers/specs/2026-12-06-debutants-design.md`) : les hiragana ligne par ligne, chacun avec une astuce image et son en français ; les katakana ensuite, enseignés par contraste avec leur hiragana et avec des mots d'emprunt, sans astuce.
+- **Preuve** : des moyens mnémotechniques image et son font apprendre les hiragana bien plus vite que la répétition, à des adultes anglophones (Quackenbush et Ohso, *Hiragana in 48 minutes*, 1983, présenté dans Matsunaga 2003). Chez des apprenants de langue maternelle à écriture latine, les moyens mnémotechniques aident surtout le rappel différé des hiragana (Matsunaga, 2003). Pour les katakana, des astuces classiques n'ont montré aucun bénéfice, que l'écriture maternelle soit latine ou non (Matsunaga, 2009).
+- Sources : Matsunaga, *Effects of mnemonics on immediate and delayed recalls of hiragana by learners of Japanese as a foreign language*, 世界の日本語教育 13, 2003, https://jpf.repo.nii.ac.jp/record/337/files/Sekai13_matsunaga.pdf ; Matsunaga, *Retention of katakana as foreign scripts: the effects of mnemonics and spatial ability*, Journal of the National Council of Less Commonly Taught Languages 6, 85-112, 2009, https://doaj.org/article/af5ca5db2c014ed2aa0b0dbf67be6406
+- **Solidité** : moyenne (petits groupes, des étudiants) ; les astuces d'Akane sont écrites pour un francophone, jamais copiées de séries publiées.
+- **Pour Brian** : demandé par lui pour un ami qui a tout oublié, même les hiragana.

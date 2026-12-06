@@ -64,9 +64,18 @@ def delete_user(db: Session, user_id: int) -> bool:
     return True
 
 
-def me_out(user: User) -> MeOut:
-    """GET /api/me, and the `me` of GET /api/home."""
+def me_out(user: User, db: Session | None = None) -> MeOut:
+    """GET /api/me, and the `me` of GET /api/home. With `db`, the débutants' fields that read the database (the
+    offer's history and the kana read); without, they keep their defaults."""
+    from app.services import kana_path
+
+    path = kana_path.on_path(user)
     return MeOut(
+        kana_level=kana_path.effective_level(user),
+        kana_path=path,
+        needs_onboarding=kana_path.needs_onboarding(user),
+        level_offer=kana_path.offer_eligible(db, user) if db is not None else False,
+        hiragana_done=(not path) or (db is not None and kana_path.hiragana_done(kana_path.known(db, user))),
         display_name=user.display_name,
         new_per_day=user.new_per_day,
         reading_per_day=user.reading_per_day,
