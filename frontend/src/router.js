@@ -171,6 +171,8 @@ let moving = null // the View Transition being played, if any
 
 // Runs `fn` once the move being played has ended (at once when none is): a screen's fresh data is drawn after the
 // slide, never in the middle of it (a long frame mid-slide).
+export const isNavigating = () => moving !== null
+
 export function afterNavigation(fn) {
   if (!moving) return fn()
   moving.finished.catch(() => {}).finally(() => fn())

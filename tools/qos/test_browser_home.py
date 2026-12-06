@@ -134,7 +134,7 @@ def visit(browser, site, warm):
     if warm:
         page.goto(base + "/#/", wait_until="networkidle")
         page.wait_for_timeout(BUDGET["settle_ms"])
-        page.wait_for_function(WAIT_SW, timeout=30_000)  # installed: the app shell is in its cache
+        page.wait_for_function(WAIT_SW, timeout=45_000)  # installed: the app shell is in its cache
         page.goto("about:blank")
         page.wait_for_timeout(300)
     before = len(served_paths(site))

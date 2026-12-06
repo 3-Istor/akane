@@ -26,7 +26,7 @@ import {
 import { sfx } from '../../lib/sfx.js'
 import { formatDay } from '../../lib/stats.js'
 import { daypart, season } from '../../lib/universe.js'
-import { afterNavigation, go } from '../../router.js'
+import { afterNavigation, go, isNavigating } from '../../router.js'
 import { ArtImg } from '../Art.jsx'
 import Banner from '../Banner.jsx'
 import Button from '../Button.jsx'
@@ -243,6 +243,12 @@ export default function QuartersMap({ full = false }) {
   const [first] = useState(() => peekKept('/map'))
   const [map, setMap] = useState(() => first?.data ?? null)
   const shownV = useRef(first?.v ?? 0)
+  // Its hundreds of lanterns are drawn once the move into Moi has ended, never inside it (the slide would wait for them).
+  const [hold, setHold] = useState(isNavigating)
+  useEffect(() => {
+    if (hold) afterNavigation(() => setHold(false))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [seen] = useState(() => readSeen())
@@ -289,9 +295,9 @@ export default function QuartersMap({ full = false }) {
     if (delta?.lit.length) sfx('lantern', { gesture: false })
   }, [map, delta])
 
-  useEffect(() => pauseOffscreen(frame.current), [map])
+  useEffect(() => pauseOffscreen(frame.current), [map, hold])
   // The loops (breath, flicker, mist, particles) as Web Animations: no main-thread frame at each loop (motion.js).
-  useEffect(() => liftLoops(frame.current), [map])
+  useEffect(() => liftLoops(frame.current), [map, hold])
 
   useEffect(() => {
     const el = frame.current
@@ -299,7 +305,7 @@ export default function QuartersMap({ full = false }) {
     const ro = new ResizeObserver(([entry]) => setScale((entry?.contentRect?.width || W) / W))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [map])
+  }, [map, hold])
 
   const delays = useMemo(() => (reduced || !delta ? {} : lightingDelays(delta.lit)), [delta, reduced])
   const byId = useMemo(() => Object.fromEntries((map?.districts ?? []).map((d) => [d.id, d])), [map])
@@ -358,9 +364,9 @@ export default function QuartersMap({ full = false }) {
     setSecret({ id: 'tanuki', text: t('map.secret.tanuki') })
   }
 
-  if (!map) {
+  if (!map || hold) {
     return (
-      <section className={`qmap-wrap${full ? ' qmap-wrap--full' : ''}`} aria-busy={error ? undefined : 'true'} aria-label={t('map.title')}>
+      <section className={`qmap-wrap${full ? ' qmap-wrap--full' : ''}`} aria-busy={error && !hold ? undefined : 'true'} aria-label={t('map.title')}>
         <Banner
           action={
             <Button variant="paper" size="sm" onClick={() => setAttempt((n) => n + 1)}>
@@ -368,9 +374,9 @@ export default function QuartersMap({ full = false }) {
             </Button>
           }
         >
-          {error}
+          {hold ? '' : error}
         </Banner>
-        {!error && (
+        {(!error || hold) && (
           <div className="qmap qmap--loading">
             <p className="muted qmap__loading">{t('map.loading')}</p>
           </div>

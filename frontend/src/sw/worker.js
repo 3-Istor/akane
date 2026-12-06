@@ -7,14 +7,23 @@
 // to (lib/sw.js) when the page is already this build's code, or at a quiet moment on a tab's own screen (then the
 // page reloads, never in the middle of a session, a story or a writing exercise).
 
+// Files fetched at once while installing: a phone far from the server (150 ms a round trip) would take half a
+// minute for 180 files one by one.
+const PARALLEL = 6
+
 async function precache() {
   const cache = await caches.open(ASSETS_CACHE)
-  for (const path of PRECACHE) {
-    if (await cache.match(path)) continue // same name, same content: kept from an earlier build
+  const queue = [...PRECACHE]
+  const one = async (path) => {
+    if (await cache.match(path)) return // same name, same content: kept from an earlier build (or an install cut short)
     const res = await fetch(path, { credentials: 'same-origin', redirect: 'error' })
     if (!keepable(path, res)) throw new Error(`precache: ${path} ${res.status}`)
     await cache.put(path, res)
   }
+  const lane = async () => {
+    while (queue.length) await one(queue.shift())
+  }
+  await Promise.all(Array.from({ length: PARALLEL }, lane))
   // The shell of this build, checked to be the app's own page (never a login page answered in its place).
   const res = await fetch(SHELL, { credentials: 'same-origin', redirect: 'error', cache: 'no-cache' })
   const html = res.ok && keepable(SHELL, res) ? await res.clone().text() : ''
