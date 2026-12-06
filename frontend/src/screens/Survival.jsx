@@ -250,7 +250,7 @@ function Log() {
                           <span lang="ja">{w.match.reading}</span> · {w.match.meaning_fr}
                         </>
                       ) : (
-                        t('survival.notInKit')
+                        t('lab.survivalNotInKit')
                       )}
                     </span>
                   </li>

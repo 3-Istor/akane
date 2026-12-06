@@ -89,6 +89,19 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
 Les mots-clés français et anglais des 356 composants (`backend/content/kanji/meanings.json`) sont originaux, écrits
 avec Claude.
 
+## Le calendrier d'Akane
+
+- `backend/content/calendrier.json` : les 24 sekki, les 72 kō et 14 fêtes, avec leurs dates de 2026 et 2027.
+- Dates des sekki : le 暦要項 de l'Observatoire national du Japon (国立天文台), recopiées dans le fichier (`naoj`) et
+  vérifiées par la synchro du contenu. Dates des kō : proposées hors ligne par `tools/calendar/propose_dates.py`
+  (PyEphem, le Soleil tous les 5 degrés, heure du Japon), comparées au 暦要項 et à un almanach publié.
+- Noms et lectures des kō : la liste moderne du 暦Wiki de l'Observatoire ; leurs sens anglais d'après « Japan's 72
+  Microseasons » de nippon.com, les sens français écrits pour Akane.
+- Fêtes : des textes courts écrits pour Akane d'après les sources nommées dans chaque fiche (nippon.com, site officiel
+  du tourisme de Kyoto, JNTO, Agence météorologique du Japon, Bibliothèque nationale de la Diète). Aucun texte n'est
+  copié ; chaque fiche garde ses URL (`sources`), montrées sous la fiche « ? ».
+- Dessins (fonds, accessoires de Kon, bouton de séance) : originaux, générés par `tools/art/calendrier.py`.
+
 ## Polices
 
 - Shippori Mincho (titres et caractères japonais, © 2021 The Shippori Mincho Project Authors) et Zen Kaku Gothic

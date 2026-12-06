@@ -30,6 +30,8 @@ FLAGS = {
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
     "kanji": True, "writing": True, "twins": True, "speaking": True, "monde": True,
     "kon_notebook": True, "kon_extra": True, "episodes": True, "atelier": True,
+    # Not a Labo test: Réglages "Décor des fêtes" (le calendrier d'Akane), the festivals' decor on Home.
+    "fete_decor": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

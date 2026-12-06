@@ -33,14 +33,25 @@
 }
 
 .home__session {
+  /* The right band (72 px) is kept for the calendar's drawings (components/calendar/Living.jsx), always, so the label
+     never moves when they come and nothing is ever drawn under it. */
+  position: relative;
   margin-right: 6px;
   width: calc(100% - 6px);
   min-height: 96px;
-  font-size: 24px;
+  padding: 10px 76px 10px 14px;
+  font-size: clamp(20px, 6.2vw, 24px);
   font-family: var(--font-jp);
 }
 
+.home__session > span:not(.btn__decor) {
+  position: relative;
+  z-index: 1;
+}
+
 .home__session .btn__sub {
+  /* Warm white, not paper: 5.0:1 on the vermilion (paper was 4.4:1 at 14 px) */
+  color: var(--warm-white);
   font-family: var(--font-body);
   font-size: 14px;
   text-align: center;

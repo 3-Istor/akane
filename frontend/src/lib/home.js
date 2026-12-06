@@ -8,7 +8,7 @@ import { ApiError } from '../api.js'
 import { getLanguage } from '../i18n/index.js'
 import { parisDay } from './vigil.js'
 
-export const HOME_VERSION = 1 // the `v` of GET /api/home this app reads
+export const HOME_VERSION = 2 // the `v` of GET /api/home this app reads (2: `calendar`)
 export const CACHE_PREFIX = 'akane.home.'
 export const LAST_KEY = 'akane.home.last'
 // Set once a second learner opened Home on this device (a shared phone): the html knows nobody before the answer

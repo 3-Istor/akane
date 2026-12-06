@@ -31,8 +31,14 @@ export function reaction(fact, who, first) {
   return fact === null || fact === 'locked' ? first : nextFact(fact)
 }
 
-// `corner`: a link shown at the top right (the avatar), outside the button so it is not nested.
-export default function Shrine({ name, corner, world = 'off' }) {
+// A festival greeting with the learner's name in its {name}, or without it ("Bonne année, {name} !" -> "Bonne année !").
+export const withName = (text, name) => (name ? text.replace('{name}', name) : text.replace(/,? ?\{name\}/, ''))
+
+// `corner`: a link shown at the top right (the avatar), outside the button so it is not nested. Le calendrier d'Akane:
+// `almanac`, the day's line at the bottom left; `greeting`, Kon's festival greeting ({jp, text}, on the festival's own
+// day only), in place of the hour's; `props`, the festival whose props (tools/art/calendrier.py) stand in the picture,
+// an image fetched only during it.
+export default function Shrine({ name, corner, world = 'off', almanac = null, greeting = null, props = null }) {
   const t = useT()
   const [part, setPart] = useState(daypart)
   const [time, setTime] = useState(season)
@@ -74,7 +80,7 @@ export default function Shrine({ name, corner, world = 'off' }) {
     return () => clearInterval(id)
   }, [])
 
-  const greeting = GREETINGS[part]
+  const hour = GREETINGS[part]
   const tap = () => {
     setFact((i) => reaction(i, 'kon', first.current))
     setCalls((n) => n + 1)
@@ -91,13 +97,14 @@ export default function Shrine({ name, corner, world = 'off' }) {
       ) : (
         <Art name={sceneName(time, part)} viewBox={CROP} className="shrine__scene" decorative />
       )}
-      <span className="shrine__greeting">
+      {props && <img className="shrine__props" src={`/calendrier/kon/${props}.svg`} alt="" decoding="async" />}
+      <span className={greeting ? 'shrine__greeting shrine__greeting--fete' : 'shrine__greeting'}>
         <span lang="ja" className="shrine__greeting-jp">
-          {greeting.jp}
+          {greeting ? greeting.jp : hour.jp}
         </span>
         <span className="shrine__greeting-fr">
-          {t(`greeting.${part}`)}
-          {name ? `, ${name}` : ''}
+          {greeting ? withName(greeting.text, name) : t(`greeting.${part}`)}
+          {!greeting && name ? `, ${name}` : ''}
         </span>
       </span>
       {calls > 0 && (
@@ -135,6 +142,7 @@ export default function Shrine({ name, corner, world = 'off' }) {
             aria-label={t('shrine.tap')}
           />
         )}
+        {almanac}
       </div>
       {corner && <div className="shrine__corner">{corner}</div>}
       {fact !== null && (

@@ -1,0 +1,231 @@
+/* Le calendrier d'Akane: the "?" sheet, a page of washi rising from the bottom */
+.cal-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cal-sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 24 48 / 0.6);
+}
+
+.cal-sheet__panel {
+  position: relative;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  animation: cal-sheet-rise var(--dur-medium) var(--ease-paper);
+}
+
+@keyframes cal-sheet-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-sheet__panel {
+    animation-name: cal-sheet-fade;
+  }
+
+  @keyframes cal-sheet-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.cal-sheet__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cal-sheet__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--vermilion);
+  color: var(--warm-white);
+  border-radius: 4px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 20px;
+  transform: rotate(-6deg);
+}
+
+.cal-sheet__close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  color: var(--ink);
+  background: var(--warm-white);
+  border: var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cal-sheet__close:focus-visible,
+.cal-sheet__sources a:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.cal-sheet__wait {
+  margin: var(--space-4) 0;
+  color: var(--ink-soft);
+}
+
+.cal-sheet__body p {
+  margin: 0 0 var(--space-2);
+  line-height: 1.55;
+}
+
+.cal-sheet__head {
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.cal-sheet__jp {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--vermilion);
+}
+
+.cal-sheet__jp rt {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.cal-sheet__name {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.cal-sheet__dates {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.cal-sheet__today {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  background: var(--warm-white);
+  border: 2px dashed var(--ink-muted);
+  border-radius: 12px;
+}
+
+.cal-sheet__today dt {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.cal-sheet__today dd {
+  margin: 0;
+}
+
+.cal-sheet__today [lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 700;
+}
+
+.cal-sheet__reading {
+  font-size: 13px;
+  font-weight: 400 !important;
+  color: var(--ink-soft);
+}
+
+.cal-sheet__what {
+  font-size: 17px;
+}
+
+.cal-sheet__h {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.cal-sheet__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.5;
+}
+
+.cal-sheet__words {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-sheet__words li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+}
+
+.cal-sheet__word {
+  flex-shrink: 0;
+  min-width: 5em;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.cal-sheet__word rt {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.cal-sheet__meaning {
+  flex: 1;
+  color: var(--ink-soft);
+}
+
+.cal-sheet__sources {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+}
+
+.cal-sheet__sources a {
+  display: inline-block;
+  padding: 11px 0;
+  color: var(--ink);
+  font-weight: 700;
+}
