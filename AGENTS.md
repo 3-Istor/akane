@@ -66,7 +66,8 @@ generated offline by `tools/voice/` into `frontend/public/audio/` and served by 
 regenerates only the files they change, `akane_voice.py readings` and `build --dry-run` list them,
 `tools/voice/prompt-corrections.md` reruns them on the workstation; files keep their names and nginx caches `/audio/`
 a week, so `make_index.py` also writes `audio/versions.json`, 8 hex of each `.m4a`'s sha256 nested by folder, dojo and
-slow included, revalidated at each visit, and `play` in `lib/audio.js` asks for `<url>?v=<hash>`: rerun it after any
+slow included, revalidated at each visit (the service worker asks the network first; a failed load is retried after
+30 s, 1, 2, 4 min and at a play once that wait is over), and `play` in `lib/audio.js` asks for `<url>?v=<hash>`: rerun it after any
 audio is copied in, `lib/audio.versions.test.js` checks it against the files); the credit "VOICEVOX:四国めたん" must stay visible in the app. Its world: Kon the fox at an
 Inari shrine lit for the time of day, paper lanterns for the week, a daily omikuji once the session
 is done (`components/Omikuji.jsx`, "Tirer mon papier" / "Draw my fortune", one line saying what it is; on Home right under
@@ -157,8 +158,9 @@ account name cut at the "@": never an e-mail address; retained words and, apart,
 
 Le cap JLPT (`#/jlpt`, entry from Pratiquer and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
 short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the
-standard error is under 0.40 or the report is settled, the range and status words unchanged by 1 to 3 more answers all
-right or all wrong, which ends most tests at 25 or 26; one answer per item and test, unique index of migration `0025`
+standard error is under 0.40 or the report is settled, the range and status words, overall and of each section,
+unchanged by 1 to 3 more answers all right or all wrong on the items the test would still ask (`askable_items`: at the
+ends of the bank, its easiest or hardest items, never items at the estimate), which ends most tests at 25 to 27; one answer per item and test, unique index of migration `0025`
 chained on `0024`, a second tap answered with the test as it stands and ignored by the buttons) over an original item bank in
 `backend/content/jlpt/items/` (N5, N4, N3; schema and checks in `backend/app/content/jlpt.py`, validated by the content
 sync, read from the files at runtime), always as a range per section, never a score; tests are kept in `jlpt_attempts`
@@ -419,7 +421,8 @@ a word without its slug); `LINES=1` lists every line for review. Table `world_it
 `room`/`x`/`y`/`rot` for the house of PR 3; private), migration `0032` chained on `0030`. Events
 `monde_quest_done`, `monde_words` (server). Voices: `tools/voice/monde_voices.py` (one file per line,
 `audio/monde/<npc>/<key>.m4a`, key = hash of voice and text, the same as `audio_key` in `app/content/monde.py`;
-`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶). The world's own strings live in
+`index.json` lists the lines and credits, shown in "Aller à…"; no file, no ▶; `tools/voice/prompt-monde.md` makes
+them on the workstation, rerun as is when lines are added: only new keys are built). The world's own strings live in
 `frontend/src/monde/strings.js` (its chunk), not in `i18n/`. `scripts/dev_server.py --monde-debug` opens every quest
 and `#/monde?give=<id>` puts an object in the bag. `POST /api/monde/debug/items` answers 404 elsewhere (a module flag
 set by the dev server, `app.services.monde.DEBUG`, never a setting: no environment variable turns it on). An inhabitant
@@ -541,9 +544,11 @@ sharing so a GET asked after it gets its own request).
 Fluidité, deuxième passe (same design note and `docs/qualite-de-service.md`, « Service worker »): a hand-written service
 worker, `frontend/src/sw/` (`rules.js` pure and tested, `worker.js`) written to `dist/sw.js` by `frontend/vite.sw.js`
 with the build's lists (served `no-cache` by nginx): it precaches the app shell (first load, every screen and its
-imports, art chunks; never the world nor PixiJS, the handwriting patterns, the English dictionary or the shrine SVGs;
+imports, art chunks; never the world nor PixiJS, the handwriting patterns, the English dictionary or the shrine SVGs
+but `scene-jour`'s, drawn offline when no atlas of a shrine scene was kept: `FlatScene` first draws the nearest scene
+whose atlas is in the cache, same time of day first;
 budget `serviceWorker.precacheGzip` of `budget.json`), serves `/assets/` cache first, the audio and music indexes stale
-while revalidating, and never touches `/api/*` nor keeps a navigation: an opening always goes to the network (the SSO
+while revalidating but `versions.json` network first (4 s, then the kept copy), and never touches `/api/*` nor keeps a navigation: an opening always goes to the network (the SSO
 sees it, its redirects and login page pass as they are; nothing redirected or of another type than its name says is
 ever kept), and only a failed network gets the stored shell (Home from its local cache, "Pas de connexion"). Updates
 (`lib/sw.js`, its own chunk, registered once Home is drawn and its next screens fetched, production only): a new worker
@@ -617,7 +622,7 @@ A CNP app made from the FastAPI + React template: a FastAPI backend, a React
 - `GET /health` must answer 200 quickly and without authentication. Monitoring
   and release checks call it.
 - Pods are stateless, and by default they are scaled to zero from 01:00 to
-  07:00 Europe/Paris (`offhours` in `deploy/*.yaml`). Files written in a
+  06:00 Europe/Paris (`offhours` in `deploy/*.yaml`). Files written in a
   container are lost, so keep data in PostgreSQL. Do not rely on in-process
   timers or background loops.
 - Logs go to stdout as JSON, one line per event, with the request's

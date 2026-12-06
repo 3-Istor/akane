@@ -315,13 +315,29 @@ dans le même processus, quelques secondes après (cache mémoire chaud, l'ancie
 
 - Précache à l'installation (six fichiers à la fois ; installé 6 à 7 s après l'ouverture, même à 150 ms) : le premier
   chargement, chaque écran et ce qu'il importe, les dessins ; pas le monde (PixiJS, `src/monde/`), ni les motifs
-  d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas). 572 Ko gzip en
-  181 fichiers, budget `serviceWorker.precacheGzip` 650 Ko. Une nouvelle version ne télécharge que les fichiers dont
+  d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas), sauf celui de
+  `scene-jour` (voir « Sanctuaire hors ligne »). 588 Ko gzip en 184 fichiers (572 Ko en 181 avant ce SVG), budget
+  `serviceWorker.precacheGzip` 650 Ko, inchangé. Une nouvelle version ne télécharge que les fichiers dont
   le nom (le contenu) a changé.
 - `/assets/` : le cache d'abord, sinon le réseau puis gardé (polices et atlas la première fois qu'ils servent ; ceux de
   la visite d'avant l'installation sont signalés par la page, `keep`). Routes statiques (Chrome 123 et plus) : `/api/*`
   au réseau et le JS et le CSS de `/assets/` depuis le cache sans réveiller le script.
-- Index audio et musique, `versions.json` : du cache tout de suite, rafraîchis en arrière-plan.
+- Index audio et musique : du cache tout de suite, rafraîchis en arrière-plan.
+- `versions.json` : le réseau d'abord (revalidé, un 304 quand rien n'a changé), la copie gardée seulement hors ligne,
+  quand le réseau ne répond pas en 4 s ou qu'une page de connexion répond à sa place (la réponse du réseau est quand
+  même gardée pour la fois suivante). Servi du cache d'abord comme les autres index, il avait une visite de retard :
+  la page demandait l'ancien `?v=` d'un fichier audio régénéré jusqu'à la visite suivante. Si son chargement échoue,
+  `lib/audio.js` le retente seul après 30 s, puis 1, 2 et 4 min, et à une lecture une fois ce délai passé (au plus
+  toutes les 10 min ensuite) : jamais à chaque lecture.
+- Sanctuaire hors ligne (`FlatScene.jsx`) : l'atlas d'une scène est gardé la première fois qu'il sert (et celui de la
+  partie du jour suivante est préchauffé). Les précacher tous n'entre pas dans le budget : 16 scènes, de 68 à 82 Ko
+  par atlas 2x et de 96 à 123 Ko en 3x, soit plus de 1,1 Mo pour le seul 2x (WebP, que gzip ne réduit pas), et même
+  les quatre moments d'une saison (environ 290 Ko en 2x) dépasseraient les 62 Ko de marge. Hors ligne, quand l'atlas
+  de l'heure n'a jamais été gardé (l'heure ou la saison a changé depuis la dernière visite), l'Accueil dessine la
+  scène la plus proche dont l'atlas est dans le cache (même moment du jour d'abord, pour que le ciel aille avec le
+  salut, puis la saison la plus proche ; l'une ou l'autre densité), cherchée dans CacheStorage depuis la page ; s'il
+  n'y en a aucune, le SVG de la scène, ou à défaut celui de `scene-jour`, le seul SVG du sanctuaire précaché
+  (12,5 Ko gzip, `OFFLINE_SCENE` dans `vite.sw.js` et `FlatScene.jsx`). Jamais un sanctuaire vide.
 - `/api/*` : jamais touché. Navigations : toujours le réseau (préchargement de navigation), donc le SSO voit chaque
   ouverture, ses redirections et sa page arrivent telles quelles au navigateur ; seule une panne du réseau donne la
   coquille gardée. Rien n'est gardé qui ne soit un 200 de ce site, non redirigé, du type que dit son nom ; la coquille
