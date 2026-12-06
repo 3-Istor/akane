@@ -520,6 +520,7 @@ body.paper-ground {
 
 .story__transport {
   display: flex;
+  flex-wrap: wrap; /* the speed goes under the buttons when the line is too short (320 px), never cut */
   align-items: center;
   gap: 6px;
 }
