@@ -28,7 +28,7 @@ Reprise : relancer la même commande. Les fichiers dont le hash (texte + style +
 
 ## Lectures corrigées
 
-VOICEVOX lit parfois un kanji de travers (降りません lu おりません, 辛い lu つらい, 源さん lu みなもとさん…). `tools/voice/readings.json` impose la bonne lecture : chaque entrée `{"text", "say", "note"}` remplace un fragment exact du contenu (`text`, avec assez de contexte pour ne toucher que la lecture fausse : `雨が降りました`, pas `降り`, pour que `電車を降りました` reste おりました) par ce que le moteur doit lire (`say`, en kana). Au même endroit, le fragment le plus long gagne, de gauche à droite. Cela vaut pour les exemples, les phrases d'histoires, les scripts JLPT et la variante lente ; les mots sont déjà envoyés en kana (champ `reading`). Le contenu affiché ne change jamais.
+VOICEVOX lit parfois un kanji de travers (降りません lu おりません, 辛い lu つらい, 源さん lu みなもとさん…). `tools/voice/readings.json` impose la bonne lecture : chaque entrée `{"text", "say", "note"}` remplace un fragment exact du contenu (`text`, avec assez de contexte pour ne toucher que la lecture fausse : `雨が降りました`, pas `降り`, pour que `電車を降りました` reste おりました) par ce que le moteur doit lire (`say`, en kana). Au même endroit, le fragment le plus long gagne, de gauche à droite. Cela vaut pour les exemples, les phrases d'histoires, les scripts JLPT, la variante lente et les répliques du monde (`monde_voices.py`) ; les mots sont déjà envoyés en kana (champ `reading`). Une entrée avec `"scope": "monde"` ne vaut que pour les répliques du monde (une particule は lue ハ dans une ligne toute en kana, par exemple `むかしはね` -> `むかしわね`) : `akane_voice.py` l'ignore. Le contenu affiché ne change jamais.
 
 Le hash de chaque fichier porte sur le texte envoyé au moteur : un `build` relancé ne régénère que les fichiers dont une correction change le texte, les autres gardent leur hash. Le manifeste garde `text` (le texte affiché) et ajoute `spoken` quand il diffère.
 
@@ -86,6 +86,17 @@ Les noms de fichiers ne changent pas d'une génération à l'autre, et nginx les
 Voix et crédits (conditions à relire avant publication) : VOICEVOX:四国めたん, VOICEVOX:ずんだもん (https://zunko.jp/con_ongen_kiyaku.html), VOICEVOX:春日部つむぎ (https://tsumugi-official.studio.site/rule), VOICEVOX:玄野武宏, VOICEVOX:白上虎太郎, VOICEVOX:雀松朱司 (VirVox Project, https://www.virvoxproject.com/voicevoxの利用規約). Ces liens sont ceux des fichiers `policy.md` de VOICEVOX (dépôt voicevox_resource), vérifiés le 2026-12-02 : crédit `VOICEVOX:<nom>`, usage commercial et non commercial permis. 青山龍星 est écarté : ses conditions exigent l'accord préalable de ななはぴ dès qu'une entreprise est impliquée. L'écran du dojo affiche les crédits des voix présentes dans `index.json`.
 
 Tant que `frontend/public/audio/dojo/index.json` n'existe pas, le dojo dit que les voix arrivent. Le prompt à coller dans Claude Code sur la workstation : `tools/voice/prompt-dojo.md`.
+
+## Voix du monde
+
+`monde_voices.py` fait dire chaque réplique des habitants du monde (`backend/content/monde/pnj/` et `quetes/`) par la voix VOICEVOX de son habitant (champ `voice` de `pnj/<id>.json` : une voix de `VOICES` de `dojo_voices.py`, avec vitesse, hauteur et intonation).
+
+- `python3 tools/voice/monde_voices.py lines [--npc ID] [--quest ID]` : les répliques, leur fichier `<habitant>/<clé>`, leur texte et, quand une correction s'applique, le texte dit (`said`). Sur la sortie d'erreur, un avertissement (jamais un échec) liste les répliques toutes en kana où un mot finit par la particule は ou へ sans correction : le moteur peut les lire ハ ou ヘ, à vérifier avec la lecture de `/audio_query`.
+- `python3 tools/voice/monde_voices.py build [--npc ID] [--quest ID] [--dry-run]` : écrit `frontend/public/audio/monde/<habitant>/<clé>.m4a` (clé : hachage de la voix et du texte, la même que `audio_key` de `app/content/monde.py`), recopie les mots des étapes « écoute » dans `ecoute/` et réécrit `index.json`. Les corrections de `readings.json` (sans `scope` ou `scope` `monde`, `--readings` pour un autre fichier, `--readings ''` pour aucune) changent le texte envoyé au moteur, jamais la clé : elle reste le hachage de la réplique affichée, celle que l'appli calcule. `manifest.json` garde le texte dit des fichiers dont il diffère du texte affiché. Un fichier présent et dit avec le bon texte est sauté : relancer reprend, ne fabrique que les répliques nouvelles et refait sous le même nom celles dont une correction change le texte dit (`make_index.py` leur donne alors une nouvelle version). Une réplique avec `{name}` n'est jamais dite.
+- `python3 tools/voice/monde_voices.py index` : réécrit `index.json` (les répliques que le contenu a encore et dont le fichier existe, et les crédits).
+- Ensuite, toujours `python3 tools/voice/make_index.py` (`versions.json`).
+
+Le prompt à coller dans Claude Code sur la workstation, à relancer tel quel quand de nouvelles répliques sont écrites : `tools/voice/prompt-monde.md` (branche `audio-monde`).
 
 ## Tests
 

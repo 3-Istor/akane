@@ -24,7 +24,7 @@
 - L'accueil montre alors une petite carte calme « La veillée de Kon · 3 min, si tu veux », avec « Pas ce soir » qui la range jusqu'au lendemain (sur l'appareil). Aucune notification, aucun rappel, rien si la séance n'est pas faite.
 - `#/veillee` : on feuillette les mots, recto puis verso (lecture, sens, audio), sans note. À la fin, Kon s'endort : « On les revoit demain matin ». `POST /api/vigil` enregistre la veillée (table `vigils`, une par apprenant et par jour, avec les ids des mots) et un événement `vigil_done`.
 - Le lendemain : `GET /api/vigil` renvoie `morning` (les mots de la veillée d'hier) tant que la séance du jour n'est pas faite et que le réveil n'a pas eu lieu. La séance commence par un « réveil » d'une minute : les mêmes mots feuilletés, avant les cartes ; `POST /api/vigil/morning` le marque fait (événement `vigil_wake`). Et `POST /api/session/start` place en tête les cartes dues de ces mots : c'est le « réapprendre le matin » de l'étude.
-- Les serveurs dorment de 1 h à 7 h : la veillée se fait avant 1 h, ce qui va avec « le soir ».
+- Les serveurs dorment de 1 h à 6 h : la veillée se fait avant 1 h, ce qui va avec « le soir ».
 
 **Mesure (plus tard).** L'étude compare des mots revus en veillée à des mots du même jour non revus ; un tirage par mot privera Brian d'une partie de la veillée, donc il n'est pas fait dans ce premier test. Les ids gardés dans `vigils` permettent de comparer après coup le rappel du matin aux jours sans veillée.
 
