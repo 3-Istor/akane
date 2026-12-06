@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getVillage } from '../api.js'
 import Art from '../components/Art.jsx'
+import AfterMove from '../components/AfterMove.jsx'
+import FlatScene, { hasFlat, preloadScene } from '../components/FlatScene.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
@@ -15,6 +17,11 @@ import './Village.css'
 // Activity shown before "Voir plus".
 const FIRST = 12
 
+// The square's backdrop, pre-rendered (tools/art/flatten.py): its layers and atlas asked for as soon as this screen's
+// code runs, so the square is drawn with the screen. Without them, the SVG as before.
+const SCENE = 'scene-village'
+preloadScene(SCENE)
+
 // The village square: everyone's avatar standing on the paving, each one a door to their card.
 function Square({ learners }) {
   const t = useT()
@@ -22,7 +29,11 @@ function Square({ learners }) {
   const standing = learners.slice(0, spots.length)
   return (
     <section className="square" aria-label={t('village.scene', { n: learners.length })}>
-      <Art name="scene-village" className="square__scene" decorative />
+      {hasFlat(SCENE) ? (
+        <FlatScene name={SCENE} className="square__scene" />
+      ) : (
+        <Art name={SCENE} className="square__scene" decorative />
+      )}
       {standing.map((l, i) => (
         <a
           key={l.id}
@@ -170,47 +181,50 @@ export default function Village() {
             </section>
           )}
 
-          <section aria-labelledby="village-learners" className="village__section">
-            <h2 id="village-learners" className="village__heading">
-              {t('village.learners')}
-            </h2>
-            <p className="village__note">{t('village.noRanking')}</p>
-            <ul className="village__list">
-              {data.learners
-                .filter((l) => !l.me)
-                .map((l) => (
-                  <Learner key={l.id} learner={l} last={lastOf.get(l.id)} />
-                ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="village-recent" className="village__section">
-            <h2 id="village-recent" className="village__heading">
-              {t('village.recent')}
-            </h2>
-            {data.activity.length === 0 ? (
-              <p className="muted">{t('village.empty')}</p>
-            ) : (
-              <ul className="card activity-list">
-                {(all ? data.activity : data.activity.slice(0, FIRST)).map((a) =>
-                  byId.has(a.user_id) ? (
-                    <ActivityItem
-                      key={a.id}
-                      activity={a}
-                      person={byId.get(a.user_id)}
-                      me={data.me}
-                      onError={() => setBanner(t('village.reactFailed'))}
-                    />
-                  ) : null,
-                )}
+          {/* The lists below the square: drawn in a task of their own, after the move into the village (AfterMove). */}
+          <AfterMove minHeight={800} always>
+            <section aria-labelledby="village-learners" className="village__section">
+              <h2 id="village-learners" className="village__heading">
+                {t('village.learners')}
+              </h2>
+              <p className="village__note">{t('village.noRanking')}</p>
+              <ul className="village__list">
+                {data.learners
+                  .filter((l) => !l.me)
+                  .map((l) => (
+                    <Learner key={l.id} learner={l} last={lastOf.get(l.id)} />
+                  ))}
               </ul>
-            )}
-            {!all && data.activity.length > FIRST && (
-              <Button variant="indigo" size="sm" onClick={() => setAll(true)}>
-                {t('village.more')}
-              </Button>
-            )}
-          </section>
+            </section>
+
+            <section aria-labelledby="village-recent" className="village__section">
+              <h2 id="village-recent" className="village__heading">
+                {t('village.recent')}
+              </h2>
+              {data.activity.length === 0 ? (
+                <p className="muted">{t('village.empty')}</p>
+              ) : (
+                <ul className="card activity-list">
+                  {(all ? data.activity : data.activity.slice(0, FIRST)).map((a) =>
+                    byId.has(a.user_id) ? (
+                      <ActivityItem
+                        key={a.id}
+                        activity={a}
+                        person={byId.get(a.user_id)}
+                        me={data.me}
+                        onError={() => setBanner(t('village.reactFailed'))}
+                      />
+                    ) : null,
+                  )}
+                </ul>
+              )}
+              {!all && data.activity.length > FIRST && (
+                <Button variant="indigo" size="sm" onClick={() => setAll(true)}>
+                  {t('village.more')}
+                </Button>
+              )}
+            </section>
+          </AfterMove>
         </>
       )}
     </main>

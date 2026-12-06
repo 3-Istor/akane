@@ -110,9 +110,19 @@ function hush() {
 const UNLOCK_EVENTS = ['pointerdown', 'touchend', 'keydown']
 const unlockTargets = new WeakSet()
 
-export function unlockAudio() {
+// Making the context costs 40 to 70 ms at CPU x4: on a tap of the tab bar (no sound follows it) it is made once the
+// move has had its moment (Chrome lets a context start after any earlier gesture of the page; iOS wakes it at the
+// next tap, which finds it suspended).
+const LATER_MS = 700
+let later = 0
+
+export function unlockAudio(event) {
   if (!enabled) return false
   if (ctx && ctx.state === 'running') return true
+  if (!ctx && event?.target?.closest?.('.tabbar')) {
+    if (!later) later = setTimeout(() => ((later = 0), unlockAudio()), LATER_MS)
+    return false
+  }
   try {
     const c = context()
     if (!c) return false
@@ -134,6 +144,8 @@ export function installUnlock(target = globalThis.document) {
 
 // For the tests: forget the context and read the stored setting again.
 export function resetSfx() {
+  clearTimeout(later)
+  later = 0
   hush()
   unsubscribeAudio?.()
   unsubscribeAudio = null

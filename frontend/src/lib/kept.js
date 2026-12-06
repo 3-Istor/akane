@@ -9,9 +9,13 @@ export function useKept(path, attempt = 0) {
     const k = peekKept(path)
     return { data: k?.data ?? null, v: k?.v ?? 0, error: null }
   })
+  const shown = state.data !== null
   useEffect(() => {
     let ignore = false
-    getKept(path).then(
+    // A kept answer is on screen: its refresh is asked once the move has ended, not inside the move's render (a fetch
+    // costs a few ms of the main thread each; Fluidité, troisième passe). Nothing on screen: asked at once.
+    const ask = (fn) => (shown ? afterNavigation(() => !ignore && fn()) : fn())
+    ask(() => getKept(path).then(
       ({ data, v }) => {
         if (ignore) return
         afterNavigation(() => {
@@ -19,10 +23,11 @@ export function useKept(path, attempt = 0) {
         })
       },
       (error) => !ignore && setState((s) => ({ ...s, error })),
-    )
+    ))
     return () => {
       ignore = true
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, attempt])
   return state
 }

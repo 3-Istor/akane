@@ -13,6 +13,11 @@
   "totalBytes": 3993600,
   "largestFileBytes": 87040
  },
+ "flatAtlases": {
+  "_doc": "WebP atlases of tools/art/flatten.py (shrine scenes, village square, quarters map), as stored: 36 files, 3 172 KB, the largest 120 KB (2026-12-06, troisième passe).",
+  "totalBytes": 3481600,
+  "largestFileBytes": 143360
+ },
  "screens": {
   "default": 40960,
   "Admin": 20480,

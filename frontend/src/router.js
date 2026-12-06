@@ -165,6 +165,15 @@ export function focusScreen(doc = globalThis.document) {
   target.focus?.({ preventScroll: true })
 }
 
+// A measure in the page's performance timeline (the QoS tab test reads them); never in the way.
+function measure(name, start, end) {
+  try {
+    performance.measure(name, { start, end })
+  } catch {
+    // an old browser: no measure
+  }
+}
+
 // The move being played: an older one ending (skipped by a fast second tap) never clears the newer one's kind.
 let navToken = 0
 let moving = null // the View Transition being played, if any
@@ -221,12 +230,14 @@ function onHashChange() {
     oldMain.style.viewTransitionName = 'activity'
     named.push(oldMain)
   }
+  const t0 = performance.now()
   const update = async () => {
     await prepare(matchRoute(to))
+    const t1 = performance.now()
     clearNames(named)
     flushSync(notify)
     placeScroll(to, back)
-    focusScreen()
+    measure('akane:nav-render', t1, performance.now()) // the new screen's render: the slide waits for it
     if (named.length && tapped) {
       const main = document.querySelector('#root > main')
       if (main) {
@@ -254,6 +265,14 @@ function onHashChange() {
     return
   }
   moving = transition
+  // The focus once the slide has started: focusing asks the browser for the new screen's style and layout at once,
+  // which the frame of the snapshot computes anyway (docs/qualite-de-service.md, troisième passe).
+  transition.ready
+    .then(() => measure('akane:nav-ready', t0, performance.now()))
+    .catch(() => {})
+    .finally(() => {
+      if (token === navToken) focusScreen()
+    })
   transition.finished
     .catch(() => {})
     .finally(() => {

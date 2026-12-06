@@ -27,6 +27,8 @@ const bundle = {
   'assets/index.css': { type: 'asset', fileName: 'assets/index.css', source: 'body{}' },
   'assets/font-latin.woff2': { type: 'asset', fileName: 'assets/font-latin.woff2', source: new Uint8Array(1200) },
   'assets/font-kana.woff2': { type: 'asset', fileName: 'assets/font-kana.woff2', source: new Uint8Array(800) },
+  'assets/scene-nuit@3x-a1.webp': { type: 'asset', fileName: 'assets/scene-nuit@3x-a1.webp', source: new Uint8Array(900) },
+  'assets/quartiers-bg@2x-b2.webp': { type: 'asset', fileName: 'assets/quartiers-bg@2x-b2.webp', source: new Uint8Array(300) },
 }
 const html = '<link rel="preload" href="/assets/font-latin.woff2" as="font"><script src="/assets/index.js"></script>'
 const groups = { monde: ['/src/screens/Monde.jsx', '/node_modules/pixi.js/'] }
@@ -52,6 +54,12 @@ describe('size budget', () => {
     expect(m.fonts).toEqual({ totalBytes: 2000, largestFileBytes: 1200, files: 2 })
   })
 
+  it('counts the atlases of the flat pictures and checks the largest', () => {
+    expect(m.flatAtlases).toEqual({ totalBytes: 1200, largestFileBytes: 900, files: 2 })
+    const budget = { initial: {}, screens: { default: 1e6 }, lazyChunks: { default: 1e6 }, fonts: {}, flatAtlases: { largestFileBytes: 800 } }
+    expect(checkBudget(m, budget)).toEqual(['flat atlases largestFileBytes: 0.9 KB > budget 0.8 KB'])
+  })
+
   it('names what is over budget and what slipped into the first load', () => {
     const budget = {
       initial: { totalBytes: 10 },
@@ -73,6 +81,7 @@ describe('size budget', () => {
     expect(budgetFile.initial.totalBytes).toBeGreaterThan(0)
     expect(budgetFile.screens.default).toBeGreaterThan(0)
     expect(budgetFile.lazyChunks.default).toBeGreaterThan(0)
+    expect(budgetFile.flatAtlases.largestFileBytes).toBeGreaterThan(0)
     expect(budgetFile.neverInFirstLoad).toContain('/src/screens/Monde.jsx')
   })
 })

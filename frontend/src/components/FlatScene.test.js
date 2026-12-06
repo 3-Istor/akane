@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { endless, pickDensity } from './FlatScene.jsx'
+import { endless, FLAT_FRAMES, pickDensity } from './FlatScene.jsx'
 
 const ART = join(dirname(fileURLToPath(import.meta.url)), '../art')
 const FLAT = join(ART, 'flat')
@@ -66,6 +66,43 @@ describe('the flat shrine scenes (tools/art/flatten.py)', () => {
   })
 })
 
+describe('the other flat pictures: the village square and the quarters map', () => {
+  const sha = (name) => createHash('sha256').update(readFileSync(join(ART, `${name}.svg`))).digest('hex')
+
+  it('are made from the SVG as it is now, with the frame and densities the page expects', () => {
+    for (const [name, frame] of Object.entries(FLAT_FRAMES)) {
+      const model = JSON.parse(readFileSync(join(FLAT, `${name}.json`), 'utf8'))
+      expect(model.source, `${name}.svg changed: run cd tools/art && python3 flatten.py ${name}`).toBe(sha(name))
+      expect(model.frame.width).toBe(frame.width)
+      expect(model.scales).toEqual(frame.scales)
+      const viewBox = /viewBox="([^"]+)"/.exec(readFileSync(join(ART, `${name}.svg`), 'utf8'))[1].split(' ').map(Number)
+      expect([model.frame.x, model.frame.y, model.frame.width, model.frame.height]).toEqual(viewBox)
+      for (const density of ['2x', '3x']) {
+        const size = webpSize(readFileSync(join(FLAT, `${name}@${density}.webp`)))
+        expect(size).toEqual(model.atlases[density])
+        if (model.still) expect(size).toEqual([Math.round(frame.width * frame.scales[density]), Math.round(model.frame.height * frame.scales[density])])
+      }
+    }
+  })
+
+  it('splits the square into a flat background and its moving parts; the map backdrop is one still picture', () => {
+    const village = JSON.parse(readFileSync(join(FLAT, 'scene-village.json'), 'utf8'))
+    expect(village.layers[0].still.box).toEqual(village.frame)
+    expect(village.layers.some((l) => l.move)).toBe(true)
+    for (const density of ['2x', '3x']) {
+      const size = village.atlases[density]
+      for (const p of pieces(village.layers)) {
+        const [x, y, w, h] = p.at[density]
+        expect(x + w).toBeLessThanOrEqual(size[0])
+        expect(y + h).toBeLessThanOrEqual(size[1])
+      }
+    }
+    const map = JSON.parse(readFileSync(join(FLAT, 'quartiers-bg.json'), 'utf8'))
+    expect(map.still).toBe(true)
+    expect(map.layers).toBeUndefined()
+  })
+})
+
 describe('endless and pickDensity', () => {
   it('reads back the endless moves JSON cannot hold', () => {
     const layers = [{ move: { web: { options: { iterations: 'Infinity' } }, layers: [{ move: { web: { options: { iterations: 1 } }, layers: [] } }] } }]
@@ -78,5 +115,12 @@ describe('endless and pickDensity', () => {
     expect(pickDensity(340, 3, 960)).toBe('3x')
     expect(pickDensity(340, 2, 960)).toBe('2x')
     expect(pickDensity(430, 2, 960)).toBe('3x')
+  })
+
+  it('takes the 3x atlas of another picture above 1.1 times its 2x density', () => {
+    const { width, scales } = FLAT_FRAMES['scene-village']
+    expect(pickDensity(340, 2, width, scales)).toBe('2x')
+    expect(pickDensity(340, 3, width, scales)).toBe('3x')
+    expect(pickDensity(340, 2.75, width, scales)).toBe('3x')
   })
 })

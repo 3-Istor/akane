@@ -103,8 +103,9 @@ function buildLayers(doc, layers, moves, atlas) {
 // Draws a split picture (`model`: frame and layers) in `host`, over the box `target()` gives (in the host's layout
 // pixels), and plays its moves on the compositor once `ready` resolves (every image decoded), paused out of sight or
 // while the page is hidden; `still`: no move at all (reduced motion). `onAlive` runs when the pieces are shown.
+// `positioned`: the host is known to be positioned (no style read).
 // Returns the cleanup.
-export function mountModel(host, model, { target, observe, ready, atlas, still = false, onAlive = () => {}, onDead = () => {} }) {
+export function mountModel(host, model, { target, observe, ready, atlas, still = false, positioned = false, lazyPlace = false, onAlive = () => {}, onDead = () => {} }) {
   const doc = host.ownerDocument
   const clip = doc.createElement('span')
   clip.className = 'art__clip'
@@ -120,7 +121,7 @@ export function mountModel(host, model, { target, observe, ready, atlas, still =
   root.appendChild(buildLayers(doc, model.layers, moves, atlas))
   stage.appendChild(root)
   clip.appendChild(stage)
-  if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
+  if (!positioned && getComputedStyle(host).position === 'static') host.style.position = 'relative'
   host.appendChild(clip)
 
   const place = () => {
@@ -130,7 +131,9 @@ export function mountModel(host, model, { target, observe, ready, atlas, still =
     Object.assign(clip.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
     stage.style.transform = `translate(${fit.x}px,${fit.y}px) scale(${fit.s})`
   }
-  place()
+  // `lazyPlace`: placed by the observer's first call, after the frame's layout and before its paint, rather than now
+  // (reading the box now would lay out the whole new screen inside a move's render: Fluidité, troisième passe).
+  if (!lazyPlace) place()
   const ro = new ResizeObserver(place)
   ro.observe(observe)
 
@@ -256,9 +259,30 @@ export function whenIdle(fn, timeout = 600) {
 // `once`: one-shot moves (hop, sparkle, stamp) play a single time instead of looping.
 // `decorative`: hidden from screen readers when the text around already says it.
 // `tint`: the value of --bandana around a living avatar, so the picture is split again when it changes.
-export default function Art({ name, className = '', once = false, decorative = false, viewBox, label, still = false, tint }) {
+// A still picture as an image (Fluidité, troisième passe): its SVG parsed once per page and shared by every copy
+// (24 tellers of the stories, dozens of avatars in the village), instead of hundreds of inline nodes each to style and
+// lay out inside a screen's first frame. `vars`: the page's CSS variables it reads (an avatar's --bandana), written
+// into the picture since an image does not inherit them. -> a data URL, or null while the SVG is not loaded.
+const stillUrls = new Map()
+export function stillUrl(raw, { name, viewBox, vars }) {
+  const key = `${name}|${viewBox ?? ''}|${vars ? JSON.stringify(vars) : ''}`
+  let url = stillUrls.get(key)
+  if (!url) {
+    let text = raw.replace(/<style>[\s\S]*?<\/style>/, (st) => `<style>${stillCss(st.slice(7, -8))}</style>`)
+    if (viewBox) text = text.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`)
+    for (const [k, v] of Object.entries(vars ?? {})) if (v) text = text.replaceAll(new RegExp(`var\\(${k}(,[^)]*)?\\)`, 'g'), v)
+    url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(stillSvg(text))}`
+    stillUrls.set(key, url)
+  }
+  return url
+}
+
+const labelOf = (svg) => /aria-label="([^"]*)"/.exec(svg)?.[1] ?? ''
+
+export default function Art({ name, className = '', once = false, decorative = false, viewBox, label, still = false, tint, vars }) {
   const raw = useArt(name)
   const host = useRef(null)
+  const asImage = still && typeof document !== 'undefined'
   let svg = raw ? raw.replace(/<style>[\s\S]*?<\/style>/, (s) => `<style>${stillCss(s.slice(7, -8))}</style>`) : ''
   if (svg && viewBox) svg = svg.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`)
   if (svg && decorative) svg = svg.replace('role="img"', 'aria-hidden="true" focusable="false"').replace(/ aria-label="[^"]*"/, '')
@@ -268,7 +292,7 @@ export default function Art({ name, className = '', once = false, decorative = f
   // Split after the still picture is painted, in an idle moment (60 to 90 ms for a shrine scene at CPU x4: never on the
   // way of a screen's first paint).
   useEffect(() => {
-    if (still || !raw || !host.current || reducedMotion()) return undefined
+    if (still || asImage || !raw || !host.current || reducedMotion()) return undefined
     const el = host.current
     let stop = () => {}
     const cancel = whenIdle(() => {
@@ -280,6 +304,14 @@ export default function Art({ name, className = '', once = false, decorative = f
     }
   }, [svg, still, once, name, viewBox, raw, tint])
 
+  if (asImage) {
+    const alt = decorative ? '' : (label ?? labelOf(raw))
+    return (
+      <span ref={host} className={classes} {...(decorative ? { 'aria-hidden': true } : {})}>
+        {raw && <img src={stillUrl(raw, { name, viewBox, vars })} alt={alt} draggable="false" />}
+      </span>
+    )
+  }
   // The markup is our own static files, never user input.
   return <span ref={host} className={classes} dangerouslySetInnerHTML={{ __html: svg }} />
 }

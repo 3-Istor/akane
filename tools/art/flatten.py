@@ -1,7 +1,8 @@
-"""Décor plat, calques vivants: the shrine scenes of Home, pre-rendered (mouvement.md, section 7.2).
+"""Décor plat, calques vivants: the shrine scenes of Home, the village square and the quarters map, pre-rendered
+(mouvement.md, section 7.2; docs/qualite-de-service.md, "Fluidité, troisième passe").
 
-    cd tools/art && python3 flatten.py            # every shrine scene (after scenes.py)
-    python3 flatten.py scene-hiver-matin           # one scene
+    cd tools/art && python3 flatten.py            # every flattened picture (after scenes.py, village.py, quartiers.py)
+    python3 flatten.py scene-hiver-matin           # one picture
 
 For each `frontend/src/art/scene-<saison>-<heure>.svg` drawn by Home (the 16 shrine scenes, in the crop of
 `components/Shrine.jsx`), Chrome splits the picture as `lib/artLayers.js` does in the page (the same code, run here),
@@ -18,6 +19,11 @@ density, written to `frontend/src/art/flat/`:
 The page then draws no SVG and measures nothing on Home: images decoded off the main thread, moves played by the
 compositor. Deterministic for a given Chrome and Pillow (same pictures, same bytes). Needs Playwright, Chrome and
 Pillow with WebP.
+
+The village square (`scene-village`, the backdrop of Village.jsx, whole: 780 x 460 units shown about 340 px wide) is
+split the same way, at its own densities (`scales` in its JSON). The quarters map's backdrop (`quartiers-bg`, top of
+Moi, 390 x 800 units shown about 360 px wide) does not move: it is one picture per density (`still` in the JSON, no
+layers), shown as an <img> by FlatScene.jsx's FlatImage; the lanterns, Kon and the secrets stay live over it.
 """
 import base64
 import hashlib
@@ -36,6 +42,13 @@ OUT = ART / "flat"
 LAYERS_JS = ROOT / "frontend" / "src" / "lib" / "artLayers.js"
 CROP = (150, 90, 960, 720)  # components/Shrine.jsx
 SCALES = {"2x": 0.72, "3x": 1.0}
+# The other pictures: their frame (the whole picture) and the device pixels per unit of each density, for a stage of
+# about 340 px (village square) or 360 px (quarters map) on a 2x and a 3x phone. `still`: nothing moves, one picture.
+OTHERS = {
+    "scene-village": {"crop": (0, 0, 780, 460), "scales": {"2x": 0.9, "3x": 1.3}},
+    # Soft washes and paper grain only: quality 80 is the same to the eye and 40 % lighter than 90.
+    "quartiers-bg": {"crop": (0, 0, 390, 800), "scales": {"2x": 1.85, "3x": 2.75}, "still": True, "quality": 80},
+}
 GUTTER = 2  # transparent pixels between pieces of an atlas, so a scaled piece never bleeds its neighbour's edge
 QUALITY = 90
 ENCODE = dict(quality=QUALITY, method=6)
@@ -44,6 +57,14 @@ SAMPLES = 240
 
 def shrine_scenes():
     return sorted(p.stem for p in ART.glob("scene-*.svg") if p.stem not in ("scene-cuisine", "scene-village"))
+
+
+def settings(name):
+    """(crop, scales, still) of a picture."""
+    other = OTHERS.get(name)
+    if other:
+        return other["crop"], other["scales"], other.get("still", False)
+    return CROP, SCALES, False
 
 
 PAGE = """<!doctype html><html><head><style>html,body{margin:0;background:transparent}
@@ -146,10 +167,44 @@ def pack(sizes):
     return pos, (used_w, y + row)
 
 
+def encode(image, quality=QUALITY):
+    buf = io.BytesIO()
+    image.save(buf, "WEBP", **dict(ENCODE, quality=quality))
+    return buf.getvalue()
+
+
+def flatten_still(page, name, svg_text, crop, scales):
+    """A picture where nothing moves: one WebP per density, the whole frame."""
+    atlases = {}
+    for density, scale in scales.items():
+        w, h = int(crop[2] * scale + 0.5), int(crop[3] * scale + 0.5)  # as Math.round in FlatScene.jsx
+        data = page.evaluate(RASTER, [svg_text, w, h])
+        image = Image.open(io.BytesIO(base64.b64decode(data.split(",", 1)[1]))).convert("RGBA")
+        raw = encode(image, OTHERS[name].get("quality", QUALITY))
+        (OUT / f"{name}@{density}.webp").write_bytes(raw)
+        atlases[density] = {"size": [w, h], "bytes": len(raw)}
+    out = {
+        "_doc": "Written by tools/art/flatten.py from the SVG of the same name; never edited by hand.",
+        "source": hashlib.sha256(svg_text.encode("utf-8")).hexdigest(),
+        "still": True,
+        "frame": {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]},
+        "scales": scales,
+        "atlases": {d: a["size"] for d, a in atlases.items()},
+    }
+    (OUT / f"{name}.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{name}: still, " + ", ".join(f"{d} {a['size'][0]}x{a['size'][1]} {a['bytes'] / 1024:.1f} KB"
+                                       for d, a in atlases.items()))
+
+
 def flatten(page, name):
     svg_text = (ART / f"{name}.svg").read_text(encoding="utf-8")
-    crop = " ".join(str(v) for v in CROP)
+    crop_box, scales, still = settings(name)
+    if still:
+        return flatten_still(page, name, svg_text, crop_box, scales)
+    crop = " ".join(str(v) for v in crop_box)
     inline = re.sub(r'viewBox="[^"]*"', f'viewBox="{crop}"', svg_text, count=1)
+    page.evaluate("([w, h]) => { const host = document.querySelector('#host'); host.style.width = w + 'px';"
+                  " host.style.height = h + 'px' }", [crop_box[2], crop_box[3]])
     page.evaluate("(s) => { document.querySelector('#host').innerHTML = s }", inline)
     page.evaluate(SWEEP, SAMPLES)
     model = page.evaluate(SPLIT)
@@ -157,7 +212,7 @@ def flatten(page, name):
         raise SystemExit(f"{name}: nothing moves, nothing to flatten")
     pieces = pieces_of(model["layers"], [])
     atlases = {}
-    for density, scale in SCALES.items():
+    for density, scale in scales.items():
         images = []
         for p in pieces:
             b = p["box"]
@@ -168,10 +223,9 @@ def flatten(page, name):
         atlas = Image.new("RGBA", size, (0, 0, 0, 0))
         for im, (x, y) in zip(images, pos):
             atlas.paste(im, (x, y))
-        buf = io.BytesIO()
-        atlas.save(buf, "WEBP", **ENCODE)
-        (OUT / f"{name}@{density}.webp").write_bytes(buf.getvalue())
-        atlases[density] = {"size": list(size), "bytes": len(buf.getvalue())}
+        raw = encode(atlas)
+        (OUT / f"{name}@{density}.webp").write_bytes(raw)
+        atlases[density] = {"size": list(size), "bytes": len(raw)}
         for p, im, (x, y) in zip(pieces, images, pos):
             p.setdefault("at", {})[density] = [x, y, im.size[0], im.size[1]]
     for p in pieces:
@@ -181,6 +235,7 @@ def flatten(page, name):
         "_doc": "Written by tools/art/flatten.py from the SVG of the same name; never edited by hand.",
         "source": hashlib.sha256(svg_text.encode("utf-8")).hexdigest(),
         "frame": model["frame"],
+        **({"scales": scales} if name in OTHERS else {}),
         "atlases": {d: a["size"] for d, a in atlases.items()},
         "layers": model["layers"],
     }
@@ -191,7 +246,7 @@ def flatten(page, name):
 
 
 def main(argv):
-    names = argv[1:] or shrine_scenes()
+    names = argv[1:] or shrine_scenes() + sorted(OTHERS)
     OUT.mkdir(exist_ok=True)
     js = LAYERS_JS.read_text(encoding="utf-8")
     with sync_playwright() as pw:

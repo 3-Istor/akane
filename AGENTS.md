@@ -516,6 +516,11 @@ in `frontend/src/App.jsx` with `screen(() => import(...))` (`lib/chunks.js`: the
 render, the usual next screens are fetched once the page has loaded, a chunk gone after a release reloads the page once);
 a new screen goes there too and in `ROUTE_SCREENS` (`lib/chunks.test.js` fails otherwise), and Home imports no other screen. The English dictionary is its own chunk (`loadDictionary`);
 French stays in the main chunk. nginx serves files compressed at build time (`gzip_static`, Dockerfile).
+Tab moves (`docs/qualite-de-service.md`, « Fluidité, troisième passe »): the render a slide waits for stays under
+100 ms at CPU x4 (`akane:nav-render` of `router.js`, checked by `make qos-browser`); what lies below the fold of a tab
+goes in `components/AfterMove.jsx`, a still `<Art>` is an image (its CSS variables written in with `vars`), nothing in a
+render reads a box or `innerWidth`, and a kept answer's refresh waits for the end of the move. The village square and
+the quarters map's backdrop are pre-rendered by `tools/art/flatten.py` like the shrine (`FlatScene`, `FlatImage`).
 Fluidité (design and measures `docs/superpowers/specs/2026-12-05-fluidite-design.md`): Home asks one endpoint,
 `GET /api/home?placement_later=&dojo_audio=` (`app/services/home.py`: me, the corner avatar, retained words, the week,
 the session's counts and story from the same start as the Session screen, the night plan, the scene, the vigil and

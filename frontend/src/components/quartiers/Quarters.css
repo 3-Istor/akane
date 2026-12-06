@@ -62,6 +62,9 @@
   box-shadow: var(--shadow-card);
   background: #eadcbc;
   contain: layout paint;
+  /* Sizes inside follow the map's width in container units (cqw): no measure from the page, no custom property
+     changed on the whole map once it is laid out (that restyled every lantern). */
+  container-type: inline-size;
 }
 
 .qmap--loading {
@@ -340,12 +343,12 @@
 .qmap__name-jp {
   font-family: var(--font-jp);
   font-weight: 800;
-  font-size: calc(12px * var(--qs, 1));
+  font-size: calc(100cqw * 12 / 390);
   color: var(--ink);
 }
 
 .qmap__name-fr {
-  font-size: calc(10.5px * var(--qs, 1));
+  font-size: calc(100cqw * 10.5 / 390);
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -408,13 +411,13 @@
   left: 0;
   top: 0;
   z-index: 3;
-  width: calc(30px * var(--qs, 1));
+  width: calc(100cqw * 30 / 390);
   min-width: 28px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  transform: translate(calc(var(--kx) * var(--qs, 1) * 1px - 50%), calc(var(--ky) * var(--qs, 1) * 1px - 100%));
+  transform: translate(calc(var(--kx) * 100cqw / 390 - 50%), calc(var(--ky) * 100cqw / 390 - 100%));
   transition: transform 0.9s var(--ease-in-out);
 }
 
@@ -477,28 +480,38 @@
   overflow: hidden;
 }
 
+/* Each particle is a column as tall as the map, its dot drawn at the top (::before): it falls by its own height (a
+   percentage of the element itself), a transform the compositor plays alone. */
 .qmap__particles span {
   position: absolute;
   top: -12px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  width: 6px;
+  height: 100%;
+  transform-origin: 3px 2px; /* the dot turns on itself, not around the column */
   animation: q-fall linear infinite;
 }
 
-.qmap__particles--snow span {
+.qmap__particles span::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.qmap__particles--snow span::before {
   background: #fffaf0;
   box-shadow: 0 0 0 0.5px rgb(15 24 48 / 0.25);
 }
 
-.qmap__particles--petal span {
+.qmap__particles--petal span::before {
   width: 6px;
   height: 4px;
   border-radius: 60% 0;
   background: #f3b9c6;
 }
 
-.qmap__particles--leaf span {
+.qmap__particles--leaf span::before {
   width: 6px;
   height: 5px;
   border-radius: 50% 0;
@@ -510,9 +523,14 @@
   bottom: 18%;
   width: 3px;
   height: 3px;
+  animation-name: q-firefly;
+}
+
+.qmap__particles--firefly span::before {
+  width: 3px;
+  height: 3px;
   background: #fff3a0;
   box-shadow: 0 0 6px 2px rgb(255 240 150 / 0.7);
-  animation-name: q-firefly;
 }
 
 @keyframes q-fall {
@@ -520,7 +538,7 @@
     transform: translate(0, 0) rotate(0);
   }
   to {
-    transform: translate(28px, calc(800px * var(--qs, 1) + 24px)) rotate(320deg);
+    transform: translate(28px, calc(100% + 24px)) rotate(320deg);
   }
 }
 
@@ -727,7 +745,8 @@
 }
 
 .qsheet__avatar img,
-.qsheet__avatar svg {
+.qsheet__avatar svg,
+.qsheet__avatar img {
   display: block;
   width: 100%;
 }

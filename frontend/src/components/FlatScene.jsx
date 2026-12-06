@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../lib/motion.js'
-import Art, { mountModel } from './Art.jsx'
+import Art, { ArtImg, mountModel } from './Art.jsx'
 
 // Décor plat, calques vivants (mouvement.md, section 7.2; docs/qualite-de-service.md): a shrine scene of Home drawn
 // from what tools/art/flatten.py pre-rendered: one WebP atlas per density holding the flat background and every
 // piece, and the layers (src/art/flat/<scene>.json). No SVG is drawn and nothing is measured in the page: the images
 // are decoded off the main thread, the moves (mist, shide, lantern glow, leaves, Kon) are played by the compositor,
 // paused out of sight and while the page is hidden, still under reduced motion. A scene without a flat version is
-// drawn by <Art> as before.
+// drawn by <Art> as before. The village square (Village.jsx) is drawn the same way; the quarters map's backdrop, where
+// nothing moves, is one image per density (FlatImage).
 const MODELS = import.meta.glob('../art/flat/*.json', { import: 'default' })
 let atlases = null // the URLs of the atlases (flatAtlases.js), loaded with the first scene
 let atlasUrls = null // once loaded
@@ -55,11 +56,25 @@ export function preloadScene(name) {
   warmAtlas(name)
 }
 
-// The atlas for this stage: 3x when the picture is drawn at more than 0.8 device pixels per unit of its frame
-// (a 3x phone), else 2x.
-export function pickDensity(stageWidth, dpr, frameWidth) {
-  return (stageWidth * dpr) / frameWidth > 0.8 ? '3x' : '2x'
+// The pictures flattened besides the shrine scenes (whose frame is 960 units wide, at 0.72 and 1 px per unit): the
+// width of their frame and the device pixels per unit of each atlas (tools/art/flatten.py OTHERS, checked against
+// their JSON by FlatScene.test.js), so their atlas can be fetched before their layers are loaded.
+export const FLAT_FRAMES = {
+  'scene-village': { width: 780, scales: { '2x': 0.9, '3x': 1.3 } },
+  'quartiers-bg': { width: 390, scales: { '2x': 1.85, '3x': 2.75 } },
 }
+
+// The atlas for this stage: 3x when the picture is drawn at more than 1.1 times the 2x atlas' pixels per unit of its
+// frame (a shrine scene: 0.8 device pixels per unit, a 3x phone), else 2x.
+export function pickDensity(stageWidth, dpr, frameWidth, scales) {
+  return (stageWidth * dpr) / frameWidth > (scales ? scales['2x'] * 1.1 : 0.8) ? '3x' : '2x'
+}
+
+// The window's width, kept up to date by its resize events.
+let viewportWidth = globalThis.innerWidth || 390
+globalThis.addEventListener?.('resize', () => {
+  viewportWidth = globalThis.innerWidth || 390
+})
 
 const atlasUrl = (urls, name, density) => urls[`../art/flat/${name}@${density}.webp`] ?? null
 
@@ -68,9 +83,11 @@ const atlasUrl = (urls, name, density) => urls[`../art/flat/${name}@${density}.w
 const warmed = new Set()
 export function warmAtlas(name, { low = false, win = globalThis.window } = {}) {
   if (!win || !hasFlat(name)) return
-  const width = Math.min(win.innerWidth || 390, 480) - 50
+  // innerWidth is read once and on resizes (viewportWidth): inside a render it would lay out the whole page.
+  const width = Math.min((win === globalThis.window ? viewportWidth : win.innerWidth) || 390, 480) - 50
+  const frame = FLAT_FRAMES[name] ?? { width: 960 }
   loadAtlases().then((urls) => {
-    const url = atlasUrl(urls, name, pickDensity(width, win.devicePixelRatio || 1, 960))
+    const url = atlasUrl(urls, name, pickDensity(width, win.devicePixelRatio || 1, frame.width, frame.scales))
     if (!url || warmed.has(url)) return
     warmed.add(url)
     const img = new win.Image()
@@ -105,7 +122,10 @@ export default function FlatScene({ name, className = '', viewBox }) {
   useEffect(() => {
     const el = host.current
     if (!model || !el || typeof ResizeObserver !== 'function') return undefined
-    const density = pickDensity(el.clientWidth || 340, globalThis.devicePixelRatio || 1, model.frame.width)
+    // The stage's width guessed from the window's, read outside any render (the density is a coarse choice): reading
+    // a box, or even innerWidth, here would lay out the whole new screen inside a move's render.
+    const guess = Math.min(viewportWidth, 480) - 40
+    const density = pickDensity(guess, globalThis.devicePixelRatio || 1, model.frame.width, model.scales)
     const url = atlasUrl(model.urls, name, density)
     if (!url) {
       setFailed(true) // no atlas for this density: the scene as before (<Art>), never an empty stage
@@ -117,6 +137,8 @@ export default function FlatScene({ name, className = '', viewBox }) {
       observe: el,
       target: () => ({ left: 0, top: 0, width: el.clientWidth, height: el.clientHeight }),
       atlas: { url, density, size: model.atlases[density] },
+      positioned: true,
+      lazyPlace: true,
       still: reducedMotion(),
       // An atlas that cannot be loaded (offline before it was kept, a file gone after a release, a login in the way)
       // leaves the pieces hidden: the scene is drawn as before (<Art>) instead of an empty stage.
@@ -145,4 +167,67 @@ export default function FlatScene({ name, className = '', viewBox }) {
 
   if (failed) return <Art name={name} viewBox={viewBox} className={className} decorative />
   return <span ref={host} className={`art art--flat ${className}`.trim()} aria-hidden="true" />
+}
+
+// The flat picture a route draws, fetched while the move into it waits for its chunk (App.jsx): the quarters map's
+// backdrop (Moi, drawn after the move) and the village square. Never from Home's idle prefetch: Home's bytes stay.
+const ROUTE_FLAT = { me: ['quartiers-bg', 'image'], quartiers: ['quartiers-bg', 'image'], village: ['scene-village', 'scene'] }
+export function warmRouteArt(routeName) {
+  const [name, kind] = ROUTE_FLAT[routeName] ?? []
+  if (!name || !hasFlat(name)) return
+  if (kind === 'image') warmImage(name)
+  else preloadScene(name)
+}
+
+// A picture where nothing moves, pre-rendered (tools/art/flatten.py `still`): one WebP per density, chosen by the
+// browser for the width it is drawn at (`sizes`), decoded off the main thread. Until it is decoded the box shows
+// what is behind it; if it cannot be loaded, the SVG as an image (<ArtImg>) as before.
+function warmImage(name, win = globalThis.window) {
+  if (!win?.Image) return
+  loadAtlases().then((urls) => {
+    const frame = FLAT_FRAMES[name]
+    const width = Math.min((win === globalThis.window ? viewportWidth : win.innerWidth) || 390, 480) - 32
+    const url = atlasUrl(urls, name, pickDensity(width, win.devicePixelRatio || 1, frame.width, frame.scales))
+    if (!url || warmed.has(url)) return
+    warmed.add(url)
+    const img = new win.Image()
+    img.decoding = 'async'
+    img.src = url
+  }, () => {})
+}
+
+export function FlatImage({ name, className = '', sizes = '(min-width: 520px) 448px, calc(100vw - 32px)' }) {
+  const [urls, setUrls] = useState(() => atlasUrls)
+  const [failed, setFailed] = useState(() => !hasFlat(name))
+  useEffect(() => {
+    if (urls || failed) return undefined
+    let ignore = false
+    loadAtlases().then(
+      (u) => !ignore && setUrls(u),
+      () => !ignore && setFailed(true),
+    )
+    return () => {
+      ignore = true
+    }
+  }, [urls, failed])
+  const frame = FLAT_FRAMES[name]
+  const a2 = urls && atlasUrl(urls, name, '2x')
+  const a3 = urls && atlasUrl(urls, name, '3x')
+  if (failed || (urls && (!a2 || !a3 || !frame))) return <ArtImg name={name} className={className} />
+  const w = (d) => Math.round(frame.width * frame.scales[d])
+  return (
+    <span className={`art art--flat ${className}`.trim()}>
+      {urls && (
+        <img
+          src={a2}
+          srcSet={`${a2} ${w('2x')}w, ${a3} ${w('3x')}w`}
+          sizes={sizes}
+          alt=""
+          draggable="false"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  )
 }

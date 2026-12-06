@@ -16,6 +16,9 @@ describe('swLists (vite.sw.js)', () => {
       chunk('assets/patterns-e.js', ['/src/vendor/kanjicanvas/patterns.json']),
       chunk('assets/scene-nuit-f.js', ['/home/x/frontend/src/art/scene-nuit.svg?raw']),
       chunk('assets/scene-cuisine-g.js', ['/home/x/frontend/src/art/scene-cuisine.svg?raw']),
+      chunk('assets/scene-village-k.js', ['/home/x/frontend/src/art/scene-village.svg?raw']),
+      chunk('assets/quartiers-bg-l.js', ['/home/x/frontend/src/art/quartiers-bg.svg?raw']),
+      chunk('assets/quartiers-bg-m.js', ['/home/x/frontend/src/art/flat/quartiers-bg.json']),
       asset('assets/index-a.css'),
       asset('assets/Me-b.css'),
       asset('assets/Monde-c.css'),
@@ -28,11 +31,12 @@ describe('swLists (vite.sw.js)', () => {
   const html = '<link rel="preload" href="/assets/shippori-latin-i.woff2" as="font">'
   const lists = swLists(bundle, html, ['/src/monde/', '/src/screens/Monde.jsx', '/node_modules/pixi.js/'])
 
-  it('precaches the app shell, never the world, the patterns or the shrine SVG Home no longer draws', () => {
+  it('precaches the app shell, never the world, the patterns or the SVG of the flattened pictures', () => {
     expect(lists.precache).toEqual(
       [
         '/assets/index-a.js',
         '/assets/Me-b.js',
+        '/assets/quartiers-bg-m.js',
         '/assets/scene-cuisine-g.js',
         '/assets/index-a.css',
         '/assets/Me-b.css',

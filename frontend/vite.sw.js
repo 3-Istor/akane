@@ -7,13 +7,16 @@ import { gzipSync } from 'node:zlib'
 // src/sw/rules.js and the worker of src/sw/worker.js, with this build's lists.
 //   PRECACHE  the app shell, fetched when the worker installs: the first load (JS, CSS, preloaded font), every
 //             screen and what it imports, the art chunks; not the game world (PixiJS and src/monde/, the `monde`
-//             group of budget.json), the handwriting patterns, the English dictionary nor the SVG of the shrine
-//             scenes (Home draws their flat atlases): those are kept the first time they are used.
+//             group of budget.json), the handwriting patterns, the English dictionary nor the SVG of the flattened
+//             pictures (shrine scenes, village square, quarters map: their atlases are drawn): those are kept the
+//             first time they are used.
 //   ALL       every file of the build: what the cache may keep (anything else is dropped once the build is active).
 // The precache's gzip size is checked against budget.json `serviceWorker.precacheGzip` (a build over it fails).
 
 const NOT_PRECACHED_CHUNKS = new Set(['patterns', 'en'])
-const SHRINE_SVG = /\/src\/art\/scene-(?!cuisine|village)[\w-]+\.svg/
+// The SVG of the flattened pictures (tools/art/flatten.py: the shrine scenes, the village square, the quarters map's
+// backdrop): the page draws their atlases; the SVG is only a fallback.
+const FLAT_SVG = /\/src\/art\/(scene-(?!cuisine)[\w-]+|quartiers-bg)\.svg/
 
 const gz = (data) => gzipSync(typeof data === 'string' ? Buffer.from(data) : data, { level: 9 }).length
 
@@ -28,7 +31,7 @@ export function swLists(bundle, html, worldPatterns = []) {
     return (
       NOT_PRECACHED_CHUNKS.has(c.name) ||
       ids.some((id) => worldPatterns.some((p) => id.includes(p))) ||
-      (ids.length > 0 && ids.every((id) => SHRINE_SVG.test(id)))
+      (ids.length > 0 && ids.every((id) => FLAT_SVG.test(id)))
     )
   }
   const chunks = files.filter((f) => f.type === 'chunk' && f.fileName.startsWith('assets/'))

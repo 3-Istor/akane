@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AfterMove from '../components/AfterMove.jsx'
 import Banner from '../components/Banner.jsx'
 import Button from '../components/Button.jsx'
 import Companions from '../components/Companions.jsx'
@@ -244,8 +245,9 @@ export default function Me() {
         ))}
       </ul>
 
+      {/* Below the fold: drawn once the move into Moi has ended (AfterMove), never inside it. */}
       {stats && (
-        <>
+        <AfterMove minHeight={600}>
           <Retention ratio={stats.retention_30d} />
 
           {stories && <Companions stories={stories} />}
@@ -259,7 +261,7 @@ export default function Me() {
             {stats.per_day?.length > 0 && stats.per_day.every((d) => !d.reviews) && <p className="muted">{t('progress.noReviews14')}</p>}
             {stats.per_day?.length ? <DayChart perDay={stats.per_day} /> : <p className="muted">{t('progress.noReviewsYet')}</p>}
           </section>
-        </>
+        </AfterMove>
       )}
 
       <a href="#/placement" className="link-action progress__retest">
