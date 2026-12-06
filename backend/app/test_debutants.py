@@ -190,6 +190,74 @@ def test_accepting_the_offer_opens_the_onboarding_and_keeps_every_card(client, d
     assert body["kana_path"] is True and body["needs_onboarding"] is False
     assert client.post("/api/placement", json={"known": [], "unknown": [], "recognized": []}).status_code == 200
     assert db.scalar(select(Card).where(Card.user_id == user.id)).stability == 30.0
+    # The same answer again (a retried request) changes nothing; the other one is refused.
+    assert client.post("/api/me/level-offer", json={"action": "accept"}).status_code == 200
+    assert client.get("/api/me").json()["needs_onboarding"] is False
+    assert client.post("/api/me/level-offer", json={"action": "dismiss"}).status_code == 409
+
+
+def test_answering_the_offer_twice_is_idempotent(client, db):
+    brian(client, db)
+    assert client.post("/api/me/level-offer", json={"action": "dismiss"}).status_code == 200
+    assert client.post("/api/me/level-offer", json={"action": "dismiss"}).status_code == 200
+    assert client.get("/api/me").json()["level_offer"] is False
+
+
+# Brian's friend: an account he made before the levels existed, as a beginner. Two cases, whatever 0037 backfilled.
+
+def test_the_friend_left_at_the_start_of_the_placement_gets_the_onboarding(client, db, synced):
+    """Created by the previous release, placement never finished: backfilled nothing (or "kana" by an older run), and
+    never chose a level. Home invites to the placement (placement_done false) and it opens on "Où en es-tu ?"."""
+    for level in (None, "kana"):
+        user = sign_in(client, db, sub=f"friend-{level}")
+        user.kana_level = level
+        db.commit()
+        body = client.get("/api/me").json()
+        assert body["needs_onboarding"] is True and body["placement_done"] is False
+        assert body["level_offer"] is False  # the onboarding itself, not the offer
+        body = client.put("/api/me/level", json={"level": "zero"}).json()
+        assert body["kana_path"] is True and body["placement_done"] is True and body["needs_onboarding"] is False
+        assert client.get("/api/kana").status_code == 200
+
+
+def test_the_friend_who_finished_the_placement_gets_the_offer(client, db, synced):
+    """Placement done, backfilled "kana", a few reviews: the offer on Home, then the onboarding and the kana path."""
+    user = brian(client, db)
+    assert client.get("/api/me").json()["level_offer"] is True
+    assert client.get("/api/home").json()["me"]["level_offer"] is True
+    assert client.post("/api/me/level-offer", json={"action": "accept"}).json()["needs_onboarding"] is True
+    body = client.put("/api/me/level", json={"level": "zero"}).json()
+    assert body["kana_path"] is True and body["placement_done"] is True
+    assert client.get("/api/home").json()["kana"] is not None
+    db.refresh(user)
+    assert user.kana_level == "zero"
+
+
+def test_an_account_past_the_offer_is_never_counted_again(client, db, synced):
+    """100 reviews: written "past" once, then GET /api/me reads no review_logs for the offer (Brian's case)."""
+    from sqlalchemy import event
+
+    user = brian(client, db)
+    item = db.scalar(select(Item).where(Item.slug == "ie"))
+    card = Card(user_id=user.id, item_id=item.id, kind="meaning", state=2, stability=3.0, difficulty=5.0, due=NOW,
+                last_review=NOW)
+    db.add(card)
+    db.flush()
+    db.add_all([ReviewLog(user_id=user.id, card_id=card.id, rating=3, reviewed_at=NOW, due_after=NOW,
+                          stability_after=3.0) for _ in range(100)])
+    db.commit()
+    assert client.get("/api/me").json()["level_offer"] is False
+    db.refresh(user)
+    assert user.level_offer == "past"
+    seen = []
+    engine = db.get_bind()
+    listen = lambda *a: seen.append(a[2])  # noqa: E731
+    event.listen(engine, "before_cursor_execute", listen)
+    try:
+        assert client.get("/api/me").json()["level_offer"] is False
+    finally:
+        event.remove(engine, "before_cursor_execute", listen)
+    assert not [q for q in seen if "review_logs" in q]
     assert client.post("/api/me/level-offer", json={"action": "accept"}).status_code == 409
 
 

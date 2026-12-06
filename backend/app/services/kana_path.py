@@ -29,6 +29,9 @@ WRITE_PER_DAY = 5  # handwriting cards of base kana already read, from the day a
 NEW_WHEN_DUE_UNDER = 40  # no new kana while this many reviews wait
 # The offer to existing accounts: shown when the learner has little history. Brian, with thousands of reviews, never.
 OFFER_MAX_REVIEWS = 100
+# users.level_offer of an account past the offer without answering it (backfilled by 0037 for accounts with that many
+# reviews, Brian's among them; written at the first count that reaches it): never counted again.
+OFFER_PAST = "past"
 CHECK_KINDS = ("base", "dakuten", "handakuten")
 REVIEW = int(fsrs.State.Review)
 
@@ -48,13 +51,12 @@ def on_path(user: User) -> bool:
 
 
 def needs_onboarding(user: User) -> bool:
-    """"Où en es-tu ?": asked once to a new account (no level, no placement), or to an account that accepted the
-    offer, until the learner answers."""
+    """"Où en es-tu ?": asked once to an account that never finished the placement (a new one, or an existing one
+    left at its start, as Brian's friend: whatever 0037 backfilled, the learner never chose), or to an account that
+    accepted the offer, until the learner answers."""
     if user.level_set_at is not None:
         return False
-    if user.level_offer == "accepted":
-        return True
-    return user.kana_level is None and not user.placement_done
+    return user.level_offer == "accepted" or not user.placement_done
 
 
 def offer_eligible(db: Session, user: User) -> bool:
@@ -66,7 +68,12 @@ def offer_eligible(db: Session, user: User) -> bool:
     if user.kana_level not in (None, "kana"):
         return False
     sub = select(ReviewLog.id).where(ReviewLog.user_id == user.id).limit(OFFER_MAX_REVIEWS).subquery()
-    return (db.scalar(select(func.count()).select_from(sub)) or 0) < OFFER_MAX_REVIEWS
+    if (db.scalar(select(func.count()).select_from(sub)) or 0) < OFFER_MAX_REVIEWS:
+        return True
+    # Past the offer for good (reviews are never removed): written once, so the count is never paid again.
+    user.level_offer = OFFER_PAST
+    db.commit()
+    return False
 
 
 class LevelRefused(Exception):
@@ -87,11 +94,16 @@ def set_level(db: Session, user: User, level: str, now: datetime) -> None:
 
 
 def answer_offer(db: Session, user: User, action: str) -> None:
+    """Idempotent: the same answer again (a retried request, a second device) changes nothing; the other one, or an
+    answer to an offer never made, is refused."""
     if action not in ("accept", "dismiss"):
         raise ValueError(action)
+    answered = "accepted" if action == "accept" else "dismissed"
+    if user.level_offer == answered:
+        return
     if not offer_eligible(db, user):
         raise LevelRefused()
-    user.level_offer = "accepted" if action == "accept" else "dismissed"
+    user.level_offer = answered
     db.commit()
 
 

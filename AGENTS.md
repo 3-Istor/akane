@@ -606,12 +606,14 @@ plays; private), migration `0034` chained on `0033`. No FSRS rating, no points.
 Les débutants (design `docs/superpowers/specs/2026-12-06-debutants-design.md`; nothing changes for a learner who reads
 kana: `kana_path.on_path` is false for them, `home.kana` and the digest's `kana` are null, the session, Home and the
 placement are as before). "Où en es-tu ?" (`components/debut/Onboarding.jsx`, at the top of `#/placement`) is shown to a
-new account only (`needs_onboarding` of `GET /api/me`: no level, no placement): `zero`, `hira`, `kana`, `kanji`, `n5`..`n1`,
-`PUT /api/me/level` once (409 after), stored in `users.kana_level` and `level_set_at` (migration `0037` chained on `0036`,
-which backfills every existing account `kana`). An existing account with little history (placement done, level never
-chosen, offer not answered, fewer than 100 `review_logs`, counted with a LIMIT: `kana_path.offer_eligible`) gets
-`level_offer: true` in `GET /api/me` (and Home's `me`), a dismissible card on Home (`components/debut/LevelOffer.jsx`,
-its own chunk) and `POST /api/me/level-offer {accept|dismiss}` (409 when not offered; `users.level_offer`): accepting
+account that never finished the placement nor chose a level, new or existing (`needs_onboarding` of `GET /api/me`):
+`zero`, `hira`, `kana`, `kanji`, `n5`..`n1`, `PUT /api/me/level` once (409 after), stored in `users.kana_level` and
+`level_set_at` (migration `0037` chained on `0036`, which backfills `kana` every existing account that finished the
+placement, and `level_offer` `past` those with 100 reviews or more). An existing account with little history (placement
+done, level never chosen, offer not answered, fewer than 100 `review_logs`, counted with a LIMIT and written `past` once
+reached: `kana_path.offer_eligible`) gets `level_offer: true` in `GET /api/me` (and Home's `me`), a dismissible card on
+Home (`components/debut/LevelOffer.jsx`, its own chunk) and `POST /api/me/level-offer {accept|dismiss}` (the same answer
+again changes nothing, 409 otherwise when not offered; `users.level_offer`): accepting
 opens the onboarding and a placement redo that keeps every card and review. `zero` skips the placement and goes to le
 chemin des kana; `hira` takes the two-minute kana check first (`components/debut/KanaCheck.jsx`, `lib/kanaCheck.js`:
 adaptive by rows, judged on the device, `GET/POST /api/kana/check`, the kana read get a sound card straight in review);

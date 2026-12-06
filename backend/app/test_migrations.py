@@ -688,15 +688,25 @@ def test_atelier_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch)
 
 def test_debutants_migration_backfills_kana_and_adds_kana_cards(tmp_path, monkeypatch):
     """Additive: three nullable columns and a table the previous release (at 0036) never reads. Every existing account
-    reads kana (never shown the onboarding), with no level chosen by the learner and no offer answered."""
+    that finished the placement reads kana (never shown the onboarding), with no level chosen by the learner; one left
+    before the end of its placement keeps no level (the onboarding); one with 100 reviews is past the offer."""
     db_path = tmp_path / "app.db"
     upgrade_to(db_path, monkeypatch, "0036")
     with sqlite3.connect(db_path) as c:
         c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
                   "VALUES (1, 's', 'B', 8, 1, '2026-12-01')")
+        # Brian's friend: an account left at the start of its placement (no level is guessed for it).
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (3, 'f', 'L', 8, 0, '2026-12-05')")
+        # An account with 100 reviews: past the offer, its reviews never counted again.
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (4, 'b', 'Br', 8, 1, '2026-11-01')")
+        c.executemany("INSERT INTO review_logs (user_id, card_id, rating, reviewed_at, due_after, stability_after) "
+                      "VALUES (4, 1, 3, '2026-12-01', '2026-12-02', 1.0)", [()] * 100)
     upgrade_to(db_path, monkeypatch, "0037")
     with sqlite3.connect(db_path) as c:
-        assert c.execute("SELECT kana_level, level_set_at, level_offer FROM users").fetchone() == ("kana", None, None)
+        rows = c.execute("SELECT id, kana_level, level_set_at, level_offer FROM users ORDER BY id").fetchall()
+        assert rows == [(1, "kana", None, None), (3, None, None, None), (4, "kana", None, "past")]
         cols = {r[1] for r in c.execute("PRAGMA table_info(kana_cards)")}
         assert {"user_id", "char", "mode", "state", "due", "reviews", "lapses", "introduced_at"} <= cols
         c.execute("INSERT INTO kana_cards (user_id, char, mode, state, due, reviews, lapses, introduced_at) "

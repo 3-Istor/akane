@@ -12,7 +12,9 @@ apprenant qui lit les kana** : son accueil, sa séance et son test de positionne
 
 ## Ce qui ne change jamais pour un apprenant qui lit les kana
 
-- La migration `0037` met `users.kana_level = 'kana'` sur chaque compte existant. `kana_path.on_path(user)` est faux
+- La migration `0037` met `users.kana_level = 'kana'` sur chaque compte existant qui a fini le positionnement, et
+  `users.level_offer = 'past'` sur ceux qui ont 100 révisions ou plus (Brian) : leur `GET /api/me` ne compte jamais
+  leurs révisions. `kana_path.on_path(user)` est faux
   pour eux : la séance (`POST /api/session/start`), l'accueil (`home.kana` est `null`), le test de positionnement, Mon
   bilan, le digest de nuit (`kana` est `null`) et les écrans avancés sont exactement ceux d'avant.
 - L'aide en rōmaji et la ligne « S'ouvre quand tu lis les hiragana » ne se dessinent que pour un apprenant du chemin ;
@@ -22,8 +24,9 @@ apprenant qui lit les kana** : son accueil, sa séance et son test de positionne
 
 ## L'écran d'arrivée : « Où en es-tu ? »
 
-Montré automatiquement à un **nouveau compte** seulement (pas de niveau, pas de positionnement fait :
-`needs_onboarding` de `GET /api/me`), en tête de `#/placement` (`components/debut/Onboarding.jsx`) :
+Montré automatiquement à un compte qui n'a **pas fini le positionnement** et n'a jamais choisi son niveau : un nouveau
+compte, ou un compte existant laissé au début du test (le cas de l'ami de Brian, qui n'avait pas pu le finir ; la
+migration ne lui donne aucun niveau) (`needs_onboarding` de `GET /api/me`), en tête de `#/placement` (`components/debut/Onboarding.jsx`) :
 
 | Réponse | Valeur | Suite |
 |---|---|---|
@@ -48,7 +51,8 @@ quelqu'un a vraiment pratiqué ; Brian, avec des milliers de révisions, ne la v
 - `GET /api/me` (et le `me` de `GET /api/home`) donne `level_offer: true` ; la carte de l'accueil
   (`components/debut/LevelOffer.jsx`, son propre morceau) dit « Tu veux indiquer ton vrai niveau ? On peut refaire le
   test de positionnement. » avec « Indiquer mon niveau » et « Non merci ».
-- `POST /api/me/level-offer {action: accept | dismiss}` (409 quand l'offre n'est pas faite) : `users.level_offer`
+- `POST /api/me/level-offer {action: accept | dismiss}` (la même réponse une deuxième fois ne change rien ; 409 pour
+  l'autre ou quand l'offre n'est pas faite ; un compte qui atteint 100 révisions passe à `past` une fois pour toutes) : `users.level_offer`
   devient `accepted` ou `dismissed`. Accepter ouvre l'écran d'arrivée puis un nouveau positionnement ; il **garde
   toutes les cartes et toutes les révisions** (`submit_placement` n'ajoute que les cartes manquantes, jamais ne
   supprime) ; « Je pars de zéro » ou « Je lis un peu les hiragana » ouvrent le chemin des kana.

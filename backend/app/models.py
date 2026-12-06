@@ -37,9 +37,10 @@ class User(Base):
     # Les quartiers: {"discover": {theme, tier, until}, "revive": {theme, day}} or null (app/services/map.py).
     map_focus: Mapped[dict | None] = mapped_column(JSON, default=None)
     # Débutants: where the learner said they stand ("zero", "hira", "kana", "kanji", "n5".."n1"); None until the
-    # onboarding asks (existing accounts were backfilled "kana" by migration 0037). level_set_at: when the learner chose
-    # it (None for the backfill). level_offer: the gentle offer to existing accounts, None (undecided), "dismissed" or
-    # "accepted" (docs/superpowers/specs/2026-12-06-debutants-design.md).
+    # onboarding asks (existing accounts that finished the placement were backfilled "kana" by migration 0037).
+    # level_set_at: when the learner chose it (None for the backfill). level_offer: the gentle offer to existing
+    # accounts, None (undecided), "dismissed", "accepted" or "past" (100 reviews or more, never offered)
+    # (docs/superpowers/specs/2026-12-06-debutants-design.md).
     kana_level: Mapped[str | None] = mapped_column(String(8), default=None)
     level_set_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     level_offer: Mapped[str | None] = mapped_column(String(10), default=None)
