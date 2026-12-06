@@ -1206,11 +1206,16 @@
 }
 .house-tool__why {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   margin: 0;
   font-weight: 700;
   font-size: 0.9rem;
+}
+.house-tool__at {
+  font-weight: 400;
+  opacity: 0.8;
 }
 .house-tool--ok .house-tool__why {
   color: var(--ok-ink);

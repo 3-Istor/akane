@@ -161,7 +161,8 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dropped])
 
-  // Keyboard: arrows move the ghost, R turns it, Enter puts it, Backspace sends it back, Ctrl+Z undoes.
+  // Keyboard: arrows move the ghost, R turns it, Enter on "Poser ici" puts it, Backspace or Delete sends it back,
+  // Ctrl+Z undoes. The ghost's place is said with the verdict (column and row), for a screen reader.
   useEffect(() => {
     const onKey = (e) => {
       const el = document.activeElement
@@ -170,6 +171,10 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
         e.preventDefault()
         nudge(...ARROWS[e.key])
       } else if (sel && (e.key === 'r' || e.key === 'R')) turn()
+      else if (sel && (e.key === 'Backspace' || e.key === 'Delete')) {
+        e.preventDefault()
+        backToBag()
+      }
       else if ((e.ctrlKey || e.metaKey) && e.key === 'z') undo()
     }
     window.addEventListener('keydown', onKey)
@@ -232,7 +237,8 @@ export default function HouseEditor({ engineRef, editRef, zone, items, pieces, q
           </div>
           <p className="house-tool__why" role="status" aria-live="polite">
             <span aria-hidden="true" className="house-tool__dot" />
-            {whyText(t, verdict, selItem)}
+            {whyText(t, verdict, selItem)}{' '}
+            <span className="house-tool__at">{t('house.at', { x: sel.piece.x + 1, y: sel.piece.y + 1 })}</span>
           </p>
           <div className="house-tool__pad" role="group" aria-label={t('house.picked', { name: selItem?.fr ?? '' })}>
             <button type="button" className="house-key" aria-label={t('house.left')} onClick={() => nudge(-1, 0)}>←</button>
