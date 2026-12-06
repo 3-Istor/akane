@@ -93,6 +93,69 @@ def test_settled_means_the_next_answers_would_not_change_the_report():
     assert any(cat.reported(edge + [(theta, c)] * k) != cat.reported(edge) for c in (True, False) for k in (1, 2, 3))
 
 
+def _imagined(responses, askable, correct, k=cat.SETTLED_LOOKAHEAD):
+    """The k answers `settled` imagines after `responses`, all right or all wrong, one by one."""
+    out = []
+    hyp, left = [r if len(r) == 3 else ("vocab", *r) for r in responses], list(askable)
+    for _ in range(k):
+        section, b = cat._imagined_item(hyp, cat.eap([(x, y) for _, x, y in hyp])[0], left)
+        left.remove((section, b))
+        hyp = hyp + [(section, b, correct)]
+        out.append(list(hyp))
+    return out
+
+
+def _overall(responses):
+    return cat.reported([(r[-2], r[-1]) for r in responses])
+
+
+def test_at_the_ends_of_the_bank_the_next_answers_are_imagined_on_items_that_exist():
+    """A beginner below the easiest items, a learner above the hardest: answers imagined at the estimate itself (items
+    the bank does not have) do not move it as the items the test would really ask do."""
+    secs = ("vocab", "grammar", "reading")
+    easiest = [(s, b) for s in secs for b in (-2.5, -2.4, -2.3)]
+    # 4 right out of 25 on N4-ish items: the estimate is near -3.0, below anything askable.
+    low = [(-1.5, i < 4) for i in range(25)]
+    assert cat.eap(low)[0] < -2.9
+    assert cat.settled(low)  # imagined at -3.0: nothing would change
+    assert not cat.settled(low, askable=easiest)  # three right answers on the bank's easiest items would
+    assert any(_overall(h) != cat.reported(low) for h in _imagined(low, easiest, True))
+    # 21 right out of 25 on items at b = 1.0: the estimate is near 2.3, the hardest items stop at 1.2.
+    hardest = [(s, b) for s in secs for b in (1.0, 1.1, 1.2)]
+    high = [(1.0, i < 21) for i in range(25)]
+    assert cat.eap(high)[0] > 2.2
+    assert cat.settled(high)
+    assert not cat.settled(high, askable=hardest)
+    # The item imagined is the askable one nearest the estimate, in the section the test would pick.
+    assert cat._imagined_item([("vocab", -1.5, False)], -3.0, easiest) == ("grammar", -2.5)
+    assert cat._imagined_item([("vocab", 1.0, True)], 2.3, hardest) == ("grammar", 1.2)
+    assert cat._imagined_item([("vocab", 1.0, True)], 2.3, None) == ("grammar", 2.3)
+
+
+def test_settled_protects_each_section_range_too():
+    # N5 items: vocabulary and grammar all right, reading 2 out of 8. Three more answers would not move the overall
+    # report, but would move a section's.
+    responses = [("vocab", -2.0, True)] * 9 + [("grammar", -2.0, True)] * 8 + [("reading", -2.0, i < 2) for i in range(8)]
+    askable = [(s, -2.5 + 0.1 * j) for s in ("vocab", "grammar", "reading") for j in range(38)]
+    assert not cat.settled(responses, askable=askable)
+    hyps = _imagined(responses, askable, True) + _imagined(responses, askable, False)
+    assert all(_overall(h) == _overall(responses) for h in hyps)
+    assert any(cat.section_reports(h) != cat.section_reports(responses) for h in hyps)
+    # A section below MIN_SECTION_ITEMS shows no result: nothing to protect.
+    assert cat.section_reports([("vocab", -2.0, True)] * 3)[0] is None
+
+
+def test_should_stop_passes_the_askable_items_on():
+    low = [("vocab", -1.5, i < 4) for i in range(25)]
+    easiest = [(s, b) for s in ("vocab", "grammar", "reading") for b in (-2.5, -2.4, -2.3)]
+    assert cat.should_stop(low)
+    assert not cat.should_stop(low, askable=easiest)
+    state = cat.TestState(seed=1)
+    bank = fake_bank(5)
+    state.record(bank[0], True)
+    assert cat.askable_items(bank, state) == [(i.section, i.b) for i in bank[1:]]
+
+
 def _simulate(bank, theta, seed, guess=False):
     """A full 30-item test of a simulated learner (the items asked do not depend on the stop rule)."""
     rng = random.Random(seed)
@@ -103,34 +166,45 @@ def _simulate(bank, theta, seed, guess=False):
         if guess and rng.random() < 0.7:  # a guess among four choices rather than "Je ne sais pas"
             p = 0.25 + 0.75 * p
         state.record(item, rng.random() < p)
-    return state.responses
+    return state
 
 
-def test_simulated_tests_mostly_end_at_25_and_report_what_30_items_would():
+def test_simulated_tests_mostly_end_early_and_report_what_30_items_would():
     """The real bank, learners from below N5 to N3, with and without guessing: the typical length and how often the
-    report at the stop is the one 30 items would give. The old rule (SE < 0.40 only) gave a mean of about 28, 30 items
-    for more than a quarter of the tests and nearly all those of a beginner below the bank, for the same agreement."""
+    report at the stop (overall, and of each section) is the one 30 items would give. The old rule (SE < 0.40 only)
+    gave a mean of about 28 and 30 items for more than a quarter of the tests. Protecting the overall report only
+    (answers imagined at the estimate): mean 26.0, the same overall report 93 % of the time, the same section reports
+    only 54 %. Protecting the sections too, on the items really askable: mean about 27.3, overall 93 %, sections
+    about 70 %."""
     from app.content.jlpt import bank
 
     real = bank()
-    lengths, beginners, same = [], [], 0
+    lengths, beginners, same, same_sections = [], [], 0, 0
     for guess in (False, True):
         for theta in (-3.5, -2.5, -1.5, -0.7, 0.0, 0.7, 1.5):
             for seed in range(8):
-                responses = _simulate(real, theta, seed * 31 + int(theta * 10) + 1000 * guess, guess)
-                n = next(k for k in range(cat.MIN_ITEMS, cat.MAX_ITEMS + 1) if cat.should_stop(responses[:k]))
+                state = _simulate(real, theta, seed * 31 + int(theta * 10) + 1000 * guess, guess)
+                responses = state.responses
+
+                def stop(k):
+                    asked = cat.TestState(seed=0, items=state.items[:k])
+                    return cat.should_stop(responses[:k], cat.askable_items(real, asked))
+
+                n = next(k for k in range(cat.MIN_ITEMS, cat.MAX_ITEMS + 1) if stop(k))
                 lengths.append(n)
                 if theta == -3.5:
                     beginners.append(n)
                 pairs = [(b, c) for _, b, c in responses]
                 same += cat.reported(pairs[:n]) == cat.reported(pairs)
+                same_sections += cat.section_reports(responses[:n]) == cat.section_reports(responses)
     mean = sum(lengths) / len(lengths)
     counts = Counter(lengths)
-    assert mean <= 26.5, (mean, counts)
-    assert counts[cat.MIN_ITEMS] >= 0.5 * len(lengths), counts
-    assert counts[cat.MAX_ITEMS] <= 0.1 * len(lengths), counts
-    assert sum(beginners) / len(beginners) <= 27, beginners
+    assert mean <= 27.6, (mean, counts)
+    assert counts[cat.MIN_ITEMS] + counts[cat.MIN_ITEMS + 1] >= 0.35 * len(lengths), counts
+    assert counts[cat.MAX_ITEMS] <= 0.22 * len(lengths), counts
+    assert sum(beginners) / len(beginners) <= 28.5, beginners
     assert same >= 0.85 * len(lengths), same / len(lengths)
+    assert same_sections >= 0.65 * len(lengths), same_sections / len(lengths)
 
 
 def test_the_first_item_is_an_easy_one():

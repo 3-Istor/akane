@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { endless, pickDensity } from './FlatScene.jsx'
+import { cachedScene, endless, nearbyScenes, OFFLINE_SCENE, pickDensity } from './FlatScene.jsx'
 
 const ART = join(dirname(fileURLToPath(import.meta.url)), '../art')
 const FLAT = join(ART, 'flat')
@@ -78,5 +78,40 @@ describe('endless and pickDensity', () => {
     expect(pickDensity(340, 3, 960)).toBe('3x')
     expect(pickDensity(340, 2, 960)).toBe('2x')
     expect(pickDensity(430, 2, 960)).toBe('3x')
+  })
+})
+
+// Offline, the hour's atlas may never have been kept: the nearest kept scene is drawn, else OFFLINE_SCENE's SVG.
+describe('the shrine offline', () => {
+  const urls = Object.fromEntries(
+    scenes.flatMap((name) => ['2x', '3x'].map((d) => [`../art/flat/${name}@${d}.webp`, `/assets/${name}@${d}-h.webp`])),
+  )
+
+  it('orders the other scenes by time of day first, then by season', () => {
+    const near = nearbyScenes('scene-hiver-nuit')
+    expect(near).toHaveLength(15)
+    expect(near).not.toContain('scene-hiver-nuit')
+    expect(near.slice(0, 3)).toEqual(['scene-nuit', 'scene-printemps-nuit', 'scene-ete-nuit'])
+    expect(near.slice(3, 6)).toEqual(['scene-hiver-soir', 'scene-soir', 'scene-printemps-soir'])
+    expect(near.at(-1)).toBe('scene-ete-jour')
+    expect(nearbyScenes('scene-jour')[0]).toBe('scene-ete-jour')
+    expect(nearbyScenes('scene-cuisine')).toEqual([])
+    for (const name of near) expect(scenes).toContain(name)
+  })
+
+  it('draws the nearest scene whose atlas the service worker kept, at either density', async () => {
+    const kept = new Set(['/assets/scene-hiver-jour@2x-h.webp', '/assets/scene-nuit@3x-h.webp'])
+    const has = async (url) => kept.has(url)
+    expect(await cachedScene('scene-hiver-nuit', urls, '2x', has)).toEqual({ name: 'scene-nuit', density: '3x' })
+    expect(await cachedScene('scene-hiver-soir', urls, '2x', has)).toEqual({ name: 'scene-hiver-jour', density: '2x' })
+    expect(await cachedScene('scene-hiver-matin', urls, '2x', async () => false)).toBeNull()
+    // This very scene kept at the other density (the screen turned since): drawn before any other scene.
+    expect(await cachedScene('scene-nuit', urls, '2x', has)).toEqual({ name: 'scene-nuit', density: '3x' })
+  })
+
+  it('falls back to a shrine scene the service worker precaches', async () => {
+    expect(scenes).toContain(OFFLINE_SCENE)
+    const { OFFLINE_SCENE: precached } = await import('../../vite.sw.js')
+    expect(precached).toBe(OFFLINE_SCENE)
   })
 })

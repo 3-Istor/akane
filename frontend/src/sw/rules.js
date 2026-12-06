@@ -6,7 +6,9 @@
 //   sees every opening and its redirects reach the browser as they are. Only when the network fails (no connection)
 //   is the stored shell given, and the app says it is offline.
 // - /assets/*: files named by their content (Vite's hash), immutable: from the cache, else the network, then kept.
-// - The audio and music indexes and versions.json: from the cache at once, refreshed in the background.
+// - The audio and music indexes: from the cache at once, refreshed in the background.
+// - versions.json: the network first (revalidated), the cache only when the network fails or is too slow: a
+//   regenerated audio file is heard in this very visit, not the next one.
 // - Anything else (audio files, icons, the manifest): the network, as without a worker.
 // - Nothing is ever kept unless it is a plain 200 of this site, not redirected, of the type its name says: a login
 //   page answered in place of a file is never stored.
@@ -15,7 +17,6 @@ export const SHELL = '/index.html'
 
 // The files whose content changes under the same name and are read at each visit: served from the cache, refreshed.
 export const INDEXES = new Set([
-  '/audio/versions.json',
   '/audio/words.json',
   '/audio/stories.json',
   '/audio/jlpt/index.json',
@@ -23,6 +24,13 @@ export const INDEXES = new Set([
   '/audio/dojo/index.json',
   '/music/index.json',
 ])
+
+// The files read fresh at each visit, the stored copy only offline: the version of every audio file (lib/audio.js).
+// From the cache first, it would be one visit late: the page would ask for the old ?v= of a regenerated file.
+export const FRESH = new Set(['/audio/versions.json'])
+
+// How long the network has to answer a FRESH file before the stored copy is given (it is still kept when it comes).
+export const FRESH_WAIT_MS = 4000
 
 // The same rules for the browser itself (static routing, Chrome 123 and later), checked before the fetch handler:
 // the API always from the network, the app's code (named by content) from the cache when there, else the network.
@@ -33,7 +41,7 @@ export const ROUTES = [
   { condition: { urlPattern: { pathname: '/assets/*.css' } }, source: 'cache' },
 ]
 
-// -> 'skip' (the browser's own way), 'navigate', 'immutable', 'index'.
+// -> 'skip' (the browser's own way), 'navigate', 'immutable', 'index', 'fresh'.
 export function routeOf(request, origin) {
   if (request.method !== 'GET') return 'skip'
   let url
@@ -46,6 +54,7 @@ export function routeOf(request, origin) {
   if (url.pathname.startsWith('/api/') || url.pathname === '/api') return 'skip'
   if (request.mode === 'navigate') return 'navigate'
   if (url.pathname.startsWith('/assets/')) return 'immutable'
+  if (FRESH.has(url.pathname)) return 'fresh'
   if (INDEXES.has(url.pathname)) return 'index'
   return 'skip'
 }
