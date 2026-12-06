@@ -676,13 +676,24 @@
               "t": " "
             },
             {
+              "t": "つくえ",
+              "g": "bureau",
+              "ge": "desk",
+              "s": "tsukue"
+            },
+            {
+              "t": "の",
+              "g": "de",
+              "ge": "of"
+            },
+            {
+              "t": " "
+            },
+            {
               "t": "まえ",
               "g": "devant",
               "ge": "in front",
               "s": "mae"
-            },
-            {
-              "t": " "
             },
             {
               "t": "だ",
@@ -693,8 +704,8 @@
               "t": "。"
             }
           ],
-          "fr": "Hmm... Devant.",
-          "en": "Hmm... In front."
+          "fr": "Hmm... Devant le bureau.",
+          "en": "Hmm... In front of the desk."
         }
       ],
       "after": [
