@@ -4,6 +4,7 @@ import { play, stop } from '../../lib/audio.js'
 import { pitchMarks, sourceFor } from '../../lib/dojo.js'
 import Art from '../Art.jsx'
 import { ChoiceMark, ChoiceVerdict, choiceClass, choiceState } from '../Choice.jsx'
+import { liftLoops } from '../../lib/motion.js'
 import { sfxVerdict } from '../../lib/sfx.js'
 import Icon from '../Icon.jsx'
 import './Dojo.css'
@@ -74,6 +75,9 @@ export default function DojoTrial({ trial, words, index, choice, onAnswer, onNex
   const cancel = useRef(null)
   const nextRef = useRef(null)
   const listenRef = useRef(null)
+  // The drum's beat while a word plays, as a Web Animation (motion.js): no main-thread frame at each beat.
+  const beating = playingSlot !== -1
+  useEffect(() => (beating ? liftLoops(listenRef.current) : undefined), [beating])
   const pairWords = trial.pair.words.map((slug) => words.get(slug))
   const pitch = trial.pair.contrast === 'pitch'
   const odd = trial.kind === 'odd'

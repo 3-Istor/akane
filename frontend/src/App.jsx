@@ -7,8 +7,8 @@ import { loadAudioVersions } from './lib/audio.js'
 import { useT } from './i18n/index.js'
 import { PATH_VIEW } from './lib/bilan.js'
 import { screen } from './lib/chunks.js'
+import { prefetchTab } from './lib/kept.js'
 import { armMusic, setMusicRoute } from './lib/music.js'
-import { startServiceWorker } from './lib/sw.js'
 import { setTimeRoute, startTimeMeter } from './lib/timeMeter.js'
 import { track } from './lib/track.js'
 import { parsePath, setRoutePreparer, useRoute } from './router.js'
@@ -102,7 +102,8 @@ export function preloadRoute(hash = window.location.hash) {
 }
 
 // A move to a screen waits for its chunk (at most 400 ms, router.js), so the View Transition shows the screen itself.
-setRoutePreparer((route) => ROUTE_SCREENS[route.name]?.preload())
+// A tab's data too (lib/kept.js), within the same 400 ms: the screen is drawn with it inside the move.
+setRoutePreparer((route) => Promise.all([ROUTE_SCREENS[route.name]?.preload(), prefetchTab(route.name)]))
 
 // The screens opened most from Home, fetched once the first screen is drawn and the network is quiet, so a tap
 // does not wait for its chunk. The others (Labo's tests, the JLPT, the dojo...) come when opened.
@@ -113,7 +114,15 @@ function prefetchScreens() {
     AHEAD.forEach((s) => s.preload())
     // The service worker (lib/sw.js) once those are on their way: its install fetches the rest of the app shell,
     // the files already fetched coming from the browser's cache.
-    if (import.meta.env.PROD) window.setTimeout(() => startServiceWorker({ currentRoute: () => parsePath(window.location.hash).name }), 1500)
+    // Its own small chunk; this page's main chunk (this module's file) tells the worker's version apart.
+    if (import.meta.env.PROD) {
+      const entry = new URL(import.meta.url).pathname
+      window.setTimeout(() => {
+        import('./lib/sw.js')
+          .then(({ startServiceWorker }) => startServiceWorker({ entry, currentRoute: () => parsePath(window.location.hash).name }))
+          .catch(() => {})
+      }, 1500)
+    }
   }
   const idle = () =>
     window.setTimeout(() => {

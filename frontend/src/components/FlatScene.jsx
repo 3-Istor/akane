@@ -9,7 +9,8 @@ import Art, { mountModel } from './Art.jsx'
 // paused out of sight and while the page is hidden, still under reduced motion. A scene without a flat version is
 // drawn by <Art> as before.
 const MODELS = import.meta.glob('../art/flat/*.json', { import: 'default' })
-const ATLASES = import.meta.glob('../art/flat/*.webp', { eager: true, query: '?url', import: 'default' })
+let atlases = null // the URLs of the atlases (flatAtlases.js), loaded with the first scene
+const loadAtlases = () => (atlases ??= import('./flatAtlases.js').then((m) => m.ATLASES))
 const loaded = new Map()
 
 export const hasFlat = (name) => Boolean(MODELS[`../art/flat/${name}.json`])
@@ -41,9 +42,7 @@ export function pickDensity(stageWidth, dpr, frameWidth) {
   return (stageWidth * dpr) / frameWidth > 0.8 ? '3x' : '2x'
 }
 
-export function atlasUrl(name, density) {
-  return ATLASES[`../art/flat/${name}@${density}.webp`] ?? null
-}
+const atlasUrl = (urls, name, density) => urls[`../art/flat/${name}@${density}.webp`] ?? null
 
 // The atlas a scene will most likely use on this screen, fetched now, while its layers' chunk is on its way (the
 // stage is the page's width less its margins, 430 px at most). `fetchpriority` low when only warming the cache.
@@ -51,13 +50,15 @@ const warmed = new Set()
 export function warmAtlas(name, { low = false, win = globalThis.window } = {}) {
   if (!win || !hasFlat(name)) return
   const width = Math.min(win.innerWidth || 390, 480) - 50
-  const url = atlasUrl(name, pickDensity(width, win.devicePixelRatio || 1, 960))
-  if (!url || warmed.has(url)) return
-  warmed.add(url)
-  const img = new win.Image()
-  if (low) img.fetchPriority = 'low'
-  img.decoding = 'async'
-  img.src = url
+  loadAtlases().then((urls) => {
+    const url = atlasUrl(urls, name, pickDensity(width, win.devicePixelRatio || 1, 960))
+    if (!url || warmed.has(url)) return
+    warmed.add(url)
+    const img = new win.Image()
+    if (low) img.fetchPriority = 'low'
+    img.decoding = 'async'
+    img.src = url
+  }, () => {})
 }
 
 export default function FlatScene({ name, className = '', viewBox }) {
@@ -67,7 +68,10 @@ export default function FlatScene({ name, className = '', viewBox }) {
   useEffect(() => {
     let ignore = false
     setModel(null)
-    loadModel(name).then((m) => !ignore && setModel(m), () => !ignore && setFailed(true))
+    Promise.all([loadModel(name), loadAtlases()]).then(
+      ([m, urls]) => !ignore && setModel({ ...m, urls }),
+      () => !ignore && setFailed(true),
+    )
     return () => {
       ignore = true
     }
@@ -77,7 +81,7 @@ export default function FlatScene({ name, className = '', viewBox }) {
     const el = host.current
     if (!model || !el || typeof ResizeObserver !== 'function') return undefined
     const density = pickDensity(el.clientWidth || 340, globalThis.devicePixelRatio || 1, model.frame.width)
-    const url = atlasUrl(name, density)
+    const url = atlasUrl(model.urls, name, density)
     if (!url) return undefined
     const t0 = performance.now()
     return mountModel(el, model, {

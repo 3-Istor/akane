@@ -27,6 +27,55 @@ async function send(path, init) {
 // write (any other method) ends the sharing: a GET asked after it gets its own request.
 const getsInFlight = new Map()
 
+// The data of the tabs (Lire, Pratiquer, Moi), kept a short while (docs/superpowers/specs/2026-12-05-fluidite-design.md,
+// « deuxième passe »): Home fetches it when idle, so a tab is drawn with its data inside the move (no data arriving
+// mid-slide), then refreshed on show; an answer that did not change draws nothing again. In memory only (never on the
+// device), per language; any write but the usage measures drops it all (a review changes the numbers).
+export const KEPT_PATHS = new Set(['/me', '/stats', '/stories', '/map'])
+const KEPT_MS = 10 * 60 * 1000
+const QUIET_WRITES = new Set(['/events', '/time'])
+const kept = new Map() // `${lang} ${path}` -> {at, text, v}
+let keptVersion = 0
+let writes = 0 // a GET sent before a write ended is never kept
+
+function keep(path, text, now = Date.now()) {
+  if (!KEPT_PATHS.has(path)) return
+  const key = `${getLanguage()} ${path}`
+  const old = kept.get(key)
+  kept.set(key, { at: now, text, v: old && old.text === text ? old.v : ++keptVersion })
+}
+
+// -> {data (a copy), v} of a kept answer younger than `maxAge`, else null.
+export function peekKept(path, maxAge = KEPT_MS, now = Date.now()) {
+  const entry = kept.get(`${getLanguage()} ${path}`)
+  if (!entry || now - entry.at > maxAge) return null
+  return { data: JSON.parse(entry.text), v: entry.v }
+}
+
+// Fetches a kept path unless an answer younger than `maxAge` is there. Never rejects.
+export function prefetchKept(path, maxAge = 60 * 1000) {
+  if (peekKept(path, maxAge)) return Promise.resolve()
+  return request('GET', path).then(
+    () => {},
+    () => {},
+  )
+}
+
+// GET of a kept path -> {data, v}: `v` changes only when the answer does.
+export async function getKept(path) {
+  const data = await request('GET', path)
+  return { data, v: kept.get(`${getLanguage()} ${path}`)?.v ?? 0 }
+}
+
+// An answer that came inside another one (GET /api/home brings /me), kept as if asked.
+export function seedKept(path, data) {
+  if (data !== undefined && data !== null) keep(path, JSON.stringify(data))
+}
+
+export function dropKept() {
+  kept.clear()
+}
+
 export async function request(method, path, body, { keepalive = false } = {}) {
   // redirect: 'manual' so an expired SSO session (redirect to the login page)
   // surfaces as an opaque redirect instead of a CORS failure that looks offline.
@@ -58,8 +107,20 @@ export async function request(method, path, body, { keepalive = false } = {}) {
     // A write may change what a GET on its way answers: a GET asked from now on, or once the write is answered,
     // never joins one sent before it.
     getsInFlight.clear()
-    sent = send(path, init).finally(() => getsInFlight.clear())
+    const quiet = QUIET_WRITES.has(path)
+    if (!quiet) {
+      kept.clear()
+      writes++
+    }
+    sent = send(path, init).finally(() => {
+      getsInFlight.clear()
+      if (!quiet) {
+        kept.clear()
+        writes++
+      }
+    })
   }
+  const epoch = writes
   const { res, text } = await sent
   let data = null
   if (text) {
@@ -73,6 +134,7 @@ export async function request(method, path, body, { keepalive = false } = {}) {
     const detail = data && typeof data === 'object' && 'detail' in data ? data.detail : data
     throw new ApiError(res.status, detail ?? res.statusText)
   }
+  if (method === 'GET' && epoch === writes && data && typeof data === 'object') keep(path, JSON.stringify(data))
   return data
 }
 

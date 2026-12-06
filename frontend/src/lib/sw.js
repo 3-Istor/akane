@@ -11,15 +11,6 @@ import { depthOf } from './tabs.js'
 
 const CHECK_GAP_MS = 30 * 60 * 1000
 
-// This page's main chunk (the module this file is bundled in), to compare with the worker's.
-export function pageEntry(url = import.meta.url) {
-  try {
-    return new URL(url).pathname
-  } catch {
-    return ''
-  }
-}
-
 // A quiet moment to reload into a new version: on a tab's own screen.
 export const quietRoute = (routeName) => depthOf(routeName) === 0
 
@@ -36,8 +27,9 @@ function askVersion(worker) {
   })
 }
 
-// `currentRoute()`: the name of the route shown. Returns a function that stops the checks (tests).
-export function startServiceWorker({ currentRoute, nav = globalThis.navigator, win = globalThis.window, entry = pageEntry() } = {}) {
+// `currentRoute()`: the name of the route shown; `entry`: this page's main chunk (App.jsx), to compare with the
+// worker's. Returns a function that stops the checks.
+export function startServiceWorker({ currentRoute, entry, nav = globalThis.navigator, win = globalThis.window } = {}) {
   const sw = nav?.serviceWorker
   if (!sw || !win) return () => {}
   let reg = null

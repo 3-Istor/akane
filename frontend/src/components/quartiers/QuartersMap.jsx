@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { deleteMapFocus, getMap, putMapFocus } from '../../api.js'
+import { deleteMapFocus, getKept, peekKept, putMapFocus } from '../../api.js'
 import { useT } from '../../i18n/index.js'
 import { errorMessage } from '../../lib/errors.js'
 import { liftLoops, pauseOffscreen, reducedMotion } from '../../lib/motion.js'
@@ -26,7 +26,7 @@ import {
 import { sfx } from '../../lib/sfx.js'
 import { formatDay } from '../../lib/stats.js'
 import { daypart, season } from '../../lib/universe.js'
-import { go } from '../../router.js'
+import { afterNavigation, go } from '../../router.js'
 import { ArtImg } from '../Art.jsx'
 import Banner from '../Banner.jsx'
 import Button from '../Button.jsx'
@@ -239,13 +239,16 @@ function Legend({ t }) {
 // `full`: the screen of its own (#/quartiers) rather than the slot at the top of Moi.
 export default function QuartersMap({ full = false }) {
   const t = useT()
-  const [map, setMap] = useState(null)
+  // Drawn at once when Home fetched the map a moment ago (lib/kept.js); refreshed after the move if it changed.
+  const [first] = useState(() => peekKept('/map'))
+  const [map, setMap] = useState(() => first?.data ?? null)
+  const shownV = useRef(first?.v ?? 0)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [seen] = useState(() => readSeen())
-  const [delta, setDelta] = useState(null)
+  const [delta, setDelta] = useState(() => (first ? changes(seen, first.data) : null))
   const [open, setOpen] = useState(null)
-  const [kon, setKon] = useState(null)
+  const [kon, setKon] = useState(() => first?.data.kon_district ?? null)
   const [konCall, setKonCall] = useState(0)
   const [walking, setWalking] = useState(false)
   const [secret, setSecret] = useState(null)
@@ -261,14 +264,18 @@ export default function QuartersMap({ full = false }) {
 
   useEffect(() => {
     let ignore = false
-    getMap()
-      .then((data) => {
-        if (ignore) return
-        setMap(data)
-        setError('')
-        setKon((k) => k ?? data.kon_district)
-        setDelta((d) => d ?? changes(seen, data))
-      })
+    getKept('/map')
+      .then(({ data, v }) =>
+        afterNavigation(() => {
+          if (ignore) return
+          setError('')
+          if (v === shownV.current) return // the map drawn is the fresh one
+          shownV.current = v
+          setMap(data)
+          setKon((k) => k ?? data.kon_district)
+          setDelta((d) => d ?? changes(seen, data))
+        }),
+      )
       .catch((e) => !ignore && setError(errorMessage(e)))
     return () => {
       ignore = true

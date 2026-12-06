@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useT } from '../../i18n/index.js'
 import { BOX, matchStroke, pathPoints, pointerDown, toBox, traceReducer, TRACE_START } from '../../lib/kanji.js'
+import { liftLoops } from '../../lib/motion.js'
 import { Grid, useReducedMotion } from './StrokePlayer.jsx'
 
 const INK = '#c63a22' // vermilion, the live stroke under the finger
@@ -17,6 +18,7 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
   const [state, dispatch] = useReducer(traceReducer, { ...TRACE_START, total: strokes.length })
   const [model, setModel] = useState(true)
   const canvasRef = useRef(null)
+  const svgRef = useRef(null)
   const drawing = useRef(null) // {id, type, points: [[x, y] in box units]}
   const penAt = useRef(-Infinity) // time of the last pen event: palm rejection
   const reduced = useReducedMotion()
@@ -107,6 +109,9 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
   }
 
   const hintStart = state.hint && !state.done ? expected[state.index][0] : null
+  // The hint's pulse as a Web Animation (motion.js): no main-thread frame at each pulse, still out of sight.
+  const pulsing = Boolean(hintStart) && !reduced
+  useEffect(() => (pulsing ? liftLoops(svgRef.current) : undefined), [pulsing])
   const message = state.done
     ? t('kanji.trace.done', { char })
     : state.feedback
@@ -116,7 +121,7 @@ export default function TracePad({ char, strokes, onDone, size = 260 }) {
   return (
     <div className="trace-pad">
       <div className="trace-pad__stage" style={{ width: size, height: size }}>
-        <svg className="trace-pad__svg" viewBox={`0 0 ${BOX} ${BOX}`} width={size} height={size} aria-hidden="true">
+        <svg ref={svgRef} className="trace-pad__svg" viewBox={`0 0 ${BOX} ${BOX}`} width={size} height={size} aria-hidden="true">
           <Grid />
           {model && (
             <g className="trace-pad__model">
