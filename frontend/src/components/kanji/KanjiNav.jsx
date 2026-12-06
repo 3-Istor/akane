@@ -7,16 +7,18 @@ import './KanjiNav.css'
 
 addTexts(texts)
 
+const ANNOUNCE_DELAY = 150
+
 // The word on top ("先生", the kanji shown in vermilion), "1 / 2", and two arrows to the word's other kanji. At an end
 // an arrow stays in place and focusable but does nothing (aria-disabled), so the focus is never lost; the new kanji is
 // told in a polite live region. `focus` ('prev' | 'next') puts the focus on that arrow when the bar is drawn (a kanji
-// page drawn again after an arrow), and `announce` tells the kanji at once (the same case).
+// page drawn again after an arrow), and `announce` tells the kanji just after (the same case).
 export default function KanjiNav({ word, chars, current, onStep, focus = null, announce = false }) {
   const t = useT()
   const prevRef = useRef(null)
   const nextRef = useRef(null)
   const first = useRef(true)
-  const [told, setTold] = useState(announce)
+  const [told, setTold] = useState(false)
   const n = chars.indexOf(current) + 1
   const prev = stepKanji(chars, current, -1)
   const next = stepKanji(chars, current, 1)
@@ -24,6 +26,11 @@ export default function KanjiNav({ word, chars, current, onStep, focus = null, a
   useEffect(() => {
     if (focus === 'prev') prevRef.current?.focus({ preventScroll: true })
     if (focus === 'next') nextRef.current?.focus({ preventScroll: true })
+    // A page drawn again after an arrow: the region is drawn empty first and told a moment later, since a screen
+    // reader may skip a live region that comes into the page already filled.
+    if (!announce) return undefined
+    const timer = setTimeout(() => setTold(true), ANNOUNCE_DELAY)
+    return () => clearTimeout(timer)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

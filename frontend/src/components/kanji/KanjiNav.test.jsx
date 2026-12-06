@@ -35,7 +35,9 @@ describe('KanjiNav', () => {
   })
 
   it('tells the kanji in the live region when drawn after an arrow, and speaks English', () => {
-    expect(render({ current: '生', announce: true })).toContain('生, kanji 2 sur 2 de 先生')
+    // Drawn again after an arrow, the region comes empty and is told just after (an effect), so a screen reader that
+    // skips a region arriving already filled still hears it.
+    expect(render({ current: '生', announce: true })).toContain('aria-live="polite" aria-atomic="true"></p>')
     expect(render({ current: '生' })).not.toContain('kanji 2 sur 2')
     setLanguage('en')
     const html = render({ current: '生' })

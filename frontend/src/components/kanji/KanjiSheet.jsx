@@ -107,7 +107,20 @@ export default function KanjiSheet({ char, from, onClose, returnTo = null, word 
   }
   // The word's kanji, while one of them is shown (not a component or a family member opened from it).
   const chars = trail.length === 0 ? wordKanji(word, current) : null
-  const steps = useKanjiSteps(chars, current, setCurrent)
+  // A key or a swipe from inside the kanji drawn before: that kanji is gone with what held the focus, so the focus
+  // goes to the arrow of the move (the arrows themselves stay).
+  const stepped = useRef(0)
+  const steps = useKanjiSteps(chars, current, (c, dir) => {
+    stepped.current = dir
+    setCurrent(c)
+  })
+  useEffect(() => {
+    const dir = stepped.current
+    stepped.current = 0
+    const panel = panelRef.current
+    if (!dir || !panel || panel.contains(document.activeElement)) return
+    panel.querySelectorAll('.kanji-nav__arrow')[dir < 0 ? 0 : 1]?.focus({ preventScroll: true })
+  }, [current])
 
   return createPortal(
     <div
