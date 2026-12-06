@@ -23,3 +23,15 @@ export function progressOf(before, index, total) {
 
 // Cards answered today, in this visit or before it: the end says how many, Kon's notebook comes after them.
 export const answeredToday = (before, total) => before + total
+
+// While POST /api/session/start is on its way, is the end (calm layout) more likely than cards? Yes when this device
+// already knows the cards are over today: the day recorded in this tab (`doneWeek`), the writing slot begun
+// (`slot.started`, the day recorded as it starts), a step after the cards passed (`steps`), or Home's answer of today
+// with no card left to answer (`home`: the `session` of GET /api/home kept on the device).
+export function expectsEnd({ doneWeek = null, slot = null, steps = [], home = null } = {}) {
+  if (doneWeek || slot?.started || steps.length > 0) return true
+  const s = home?.sameDay ? home.data?.session : null
+  if (!s) return false
+  // Cards left come first even on a recorded day (a lapse due again): only the counts say.
+  return (Number(s.reviews) || 0) + (Number(s.readings) || 0) + (Number(s.fresh) || 0) === 0
+}

@@ -3,7 +3,8 @@ import { checkReview, completeSession, getMe, logLookup, peekKept, review, start
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
 import { getWritingToday } from '../api.js'
-import { slotInPhase, slotOpen } from '../lib/writingPath.js'
+import { readSlot, slotInPhase, slotOpen } from '../lib/writingPath.js'
+import { readHomeCache } from '../lib/home.js'
 import TwinsRound from '../components/twins/TwinsRound.jsx'
 import { isTwinRound } from '../lib/twins.js'
 import Banner from '../components/Banner.jsx'
@@ -28,7 +29,7 @@ import { normalizeKana, verdictFor } from '../lib/reading.js'
 import { playSpoken, readAutoListen, saveAutoListen, stop, wordUrl } from '../lib/audio.js'
 import { inkDrop } from '../lib/motion.js'
 import { readSessionDone, readSessionSteps, saveSessionDone, saveSessionStep } from '../lib/endstate.js'
-import { answeredToday, progressOf, resumeSession } from '../lib/sessionResume.js'
+import { answeredToday, expectsEnd, progressOf, resumeSession } from '../lib/sessionResume.js'
 import SpeedControl from '../components/SpeedControl.jsx'
 import {
   answerOnReveal,
@@ -153,9 +154,11 @@ export default function Session() {
   // Steps after the cards put off or passed in this tab today, not offered again when coming back.
   const [passed] = useState(() => readSessionSteps())
   // While loading, the screen is laid out as it will most likely be once the answer comes, so nothing moves:
-  // the cards' layout (the sun behind the card, a card-sized sheet), or the calm end when the day's session
-  // was already finished in this tab.
-  const [expectCalm] = useState(() => readSessionDone() !== null)
+  // the cards' layout (the sun behind the card, a card-sized sheet), or the calm end when this device knows no
+  // card is left today (the day recorded, the writing slot begun, a step after the cards passed, Home's counts at 0).
+  const [expectCalm] = useState(() =>
+    expectsEnd({ doneWeek: readSessionDone(), slot: readSlot(), steps: passed, home: readHomeCache() }),
+  )
 
   const screenRef = useRef(null)
   const cardRef = useRef(null)

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { parisDay } from '../lib/writingPath.js'
 import Session from './Session.jsx'
 
 const css = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -27,4 +28,17 @@ describe('Session while it loads', () => {
     const bar = px(rule(segments, '.segments__item'), 'height')
     expect(px(rule(session, '.session__trail-skeleton'), 'height')).toBe(path + gap + bar)
   })
+
+  it('takes the calm end at once when Home said this morning that no card is left', () => {
+    const items = {
+      'akane.home.last': '1',
+      'akane.home.1': JSON.stringify({ v: 1, user: 1, day: parisDay(), me: {}, session: { reviews: 0, readings: 0, fresh: 0 } }),
+    }
+    vi.stubGlobal('localStorage', { getItem: (k) => items[k] ?? null, setItem() {}, removeItem() {} })
+    const html = renderToStaticMarkup(createElement(Session))
+    expect(html).toMatch(/<main class="session session--calm"/)
+    expect(html).not.toContain('session__card-skeleton')
+  })
 })
+
+afterEach(() => vi.unstubAllGlobals())

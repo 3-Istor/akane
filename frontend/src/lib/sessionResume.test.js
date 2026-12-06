@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answeredToday, progressOf, resumeSession } from './sessionResume.js'
+import { answeredToday, expectsEnd, progressOf, resumeSession } from './sessionResume.js'
 
 const card = (id, extra = {}) => ({ card_id: id, kind: 'meaning', is_new: false, item: { slug: `w${id}` }, ...extra })
 const WEEK = { days: [true, false, true, false, false, false, false], done: 2, goal: 5, unlocked: [] }
@@ -53,5 +53,24 @@ describe('resuming the day’s session', () => {
   it('reads an older answer without done_today as nothing answered', () => {
     expect(resumeSession({ due: [card(1)], new: [] }).before).toBe(0)
     expect(resumeSession({ due: [card(1)], new: [], done_today: -2 }).before).toBe(0)
+  })
+})
+
+describe('expectsEnd', () => {
+  const home = (session, sameDay = true) => ({ sameDay, data: { session } })
+  it('expects the cards when nothing on the device says the day is over', () => {
+    expect(expectsEnd()).toBe(false)
+    expect(expectsEnd({ home: home({ reviews: 3, readings: 0, fresh: 2, completed_today: false }) })).toBe(false)
+  })
+  it('expects the end once this tab recorded the day, began the writing slot or passed a step', () => {
+    expect(expectsEnd({ doneWeek: WEEK })).toBe(true)
+    expect(expectsEnd({ slot: { started: true } })).toBe(true)
+    expect(expectsEnd({ steps: ['kon'] })).toBe(true)
+  })
+  it("reads today's Home: no card left is the end, cards left (even on a recorded day) are cards", () => {
+    expect(expectsEnd({ home: home({ reviews: 0, readings: 0, fresh: 0, completed_today: false }) })).toBe(true)
+    expect(expectsEnd({ home: home({ reviews: 1, readings: 0, fresh: 0, completed_today: true }) })).toBe(false)
+    expect(expectsEnd({ home: home({ reviews: 0, readings: 0, fresh: 0 }, false) })).toBe(false)
+    expect(expectsEnd({ home: home(null) })).toBe(false)
   })
 })
