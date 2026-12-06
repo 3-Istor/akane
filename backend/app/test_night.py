@@ -5,6 +5,7 @@ from contextlib import nullcontext
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
+from pydantic import ValidationError
 
 from app.models import (
     AnswerLog, Card, DayLog, Event, ExpeditionLog, Idea, Item, JlptResponse, Message, NightPlan, Profile, ReviewLog,
@@ -701,3 +702,21 @@ def test_the_focus_comes_before_the_words_looked_up_in_stories(client, db, world
     assert [c["item"]["slug"] for c in session["due"]] == ["w3", "w4", "w1", "w2"]
     new = [c["item"]["slug"] for c in session["new"]]
     assert new[:2] == ["w9", "w10"]
+
+
+def test_an_unknown_plan_field_is_refused_with_the_names_of_the_real_ones():
+    # A first night run sent plan.focus, then plan.focus_ids, then gave up on the focus: the error must name the field.
+    with pytest.raises(ValidationError) as refused:
+        PlanIn(focus=[1], blocks=["focus_reviews"], message_fr="a", message_en="b")
+
+    assert "focus_item_ids" in str(refused.value)
+
+
+def test_save_plan_refuses_focus_reviews_without_focus_ids(db, world):
+    choose(db, world["aiko"])
+    plan = a_plan(world, focus_item_ids=[], blocks=["focus_reviews"])
+
+    with pytest.raises(night.PlanRejected) as rejected:
+        night.save_plan(db, world["aiko"].id, plan, NIGHT)
+
+    assert "focus_item_ids" in str(rejected.value)

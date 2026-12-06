@@ -133,6 +133,17 @@ class PlanIn(BaseModel):
                                       description="1 to 3 things you noticed, each a code of Mon bilan on the "
                                                   "learner's items; the learner sees them in Le carnet de Kon")
 
+    @model_validator(mode="before")
+    @classmethod
+    def _known_fields(cls, data):
+        # extra="forbid" alone says "Extra inputs are not permitted": an agent then guesses another name, or drops
+        # the field (a night run sent focus, then focus_ids, then no focus at all).
+        if isinstance(data, dict):
+            unknown = sorted(set(data) - set(cls.model_fields))
+            if unknown:
+                raise ValueError(f"unknown plan fields {unknown}; the plan's fields are {list(cls.model_fields)}")
+        return data
+
     @field_validator("focus_item_ids")
     @classmethod
     def _unique_ids(cls, value: list[int]) -> list[int]:
