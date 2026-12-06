@@ -8,7 +8,7 @@ import { avatarCanvases } from './avatar.js'
 import { BIRD_DAYPARTS, birdSpots, birdStep, peckTilt } from './birds.js'
 import { TILE, approach, buildGrid, facingToward, findPath, isNextTo, isWalkable, nearestWalkable, smoothPath, tileAt } from './map.js'
 import { check as checkLayout, tilesOf } from './house.js'
-import { SPEED, TURN_MS, atlasScale, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
+import { SPEED, TURN_MS, atlasScale, clampCamera, follow, groundResolution, hop, light, makeFpsWatch, particles as particleSpec, roomCamera, roomLight, roomZoom, seeded, sky, steam as steamAt, zoomFor } from './motion.js'
 
 const BASE = '/monde/'
 const INK = 0x0f1830
@@ -716,10 +716,22 @@ export async function createEngine(host, options) {
   function cameraTarget() {
     const vw = app.screen.width / zoom
     const vh = app.screen.height / zoom
-    // A room is shown whole, in the middle of what the header (72 px) and the sheet leave free.
-    if (isRoom) return { x: zoneW / 2, y: zoneH / 2 - 20 + (inset - 72) / 2 / zoom, vw, vh }
+    // A room is shown whole, in the middle of what the header and the sheet leave free; under a tall sheet the
+    // camera keeps in sight what matters: the ghost, else the chalk, else the avatar.
+    if (isRoom) return { ...roomCamera(app.screen.width, app.screen.height, inset, zoom, zoneW, zoneH, roomFocusY()), vw, vh }
     const ty = pos.y + inset / 2 / zoom
     return { x: clampCamera(pos.x, vw, zoneW), y: clampCamera(ty, vh + inset / zoom, zoneH + inset / zoom), vw, vh }
+  }
+  function roomFocusY() {
+    const mid = (ts) => (ts.reduce((a, t) => a + t[1], 0) / ts.length + 0.5) * TILE
+    const ghostItem = ghostSpec ? catalogue[ghostSpec.piece.item] : null
+    if (ghostItem) return mid(tilesOf(ghostSpec.piece, ghostItem))
+    if (chalkHint?.tiles?.length) {
+      const ref = pieces.find((p) => p.id === chalkHint.ref)
+      const refItem = ref ? catalogue[ref.item] : null
+      return mid([...chalkHint.tiles, ...(refItem ? tilesOf(ref, refItem) : [])])
+    }
+    return pos.y
   }
   function placeWorld() {
     world.scale.set(zoom)

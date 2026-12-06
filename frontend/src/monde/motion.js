@@ -120,10 +120,31 @@ export function atlasScale(texRes, nav = globalThis.navigator) {
   return !small && texRes > 2 ? 3 : 2
 }
 
-// A room is shown whole: as wide as the screen allows, and above whatever sheet covers the bottom.
+// A room is a diorama: its copper roof rises ROOM_ROOF world px above it, its stone footing ROOM_FOOT px below.
+export const ROOM_ROOF = 60
+export const ROOM_FOOT = 16
+export const ROOM_HEADER = 72 // the screen's px under the header buttons
+
+// A room is shown as wide as the screen allows (its walls to the edges), the roof and the footing above whatever
+// sheet covers the bottom. A tall sheet may shrink it to 80 % of that width at most: beyond, the camera pans to
+// what matters (roomCamera) rather than drawing a room too small to touch.
 export function roomZoom(screenW, screenH, inset, zoneW, zoneH) {
-  const room = Math.min((screenW - 8) / zoneW, (screenH - inset - 72) / zoneH)
+  const wide = (screenW - 8) / zoneW
+  const tall = (screenH - inset - ROOM_HEADER - 8) / (zoneH + ROOM_ROOF + ROOM_FOOT)
+  const room = Math.min(wide, Math.max(tall, 0.8 * wide))
   return Math.max(0.6, Math.min(2.4, room))
+}
+
+// The camera's centre (world px) in a room. The free part of the screen lies between the header and the sheet.
+// When the whole diorama fits there, it is centred in it; otherwise the focus (a world y: the ghost, the chalk, the
+// avatar) is brought into the middle of it, without showing more than the diorama's own top or bottom.
+export function roomCamera(screenW, screenH, inset, zoom, zoneW, zoneH, focusY = zoneH / 2) {
+  const top = -ROOM_ROOF
+  const size = zoneH + ROOM_ROOF + ROOM_FOOT
+  const free = Math.max(1, screenH - inset - ROOM_HEADER) / zoom
+  const centre = size <= free ? top + size / 2 : top + clampCamera(focusY - top, free, size)
+  // The free part's middle is (inset - header) / 2 screen px below the screen's middle.
+  return { x: zoneW / 2, y: centre + (inset - ROOM_HEADER) / 2 / zoom }
 }
 
 // Inside, the light of the hour is softer than outdoors (the walls keep the evening warm, the night less blue).
