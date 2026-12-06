@@ -1,0 +1,609 @@
+{
+  "_doc": "L'atelier des composants, written by hand (docs/superpowers/specs/2026-12-06-atelier-composants-design.md). `aside`: components left out of the path, with the reason. `components`: per component, optional `from` (the full form it comes from), `origin_fr`/`origin_en` (only when the picture is genuinely telling), `traps` [{kind: sound | drift | lookalike, with?, fr, en}], `clear` (kanji whose meaning follows this component) and `opaque` (kanji where it does not). The path itself (paliers, kanji) is computed by tools/kanji/build_atelier.py into atelier.json.",
+  "aside": {
+    "一": {"fr": "Un simple trait : il entre dans beaucoup de kanji sans y porter de sens.", "en": "A single stroke: it goes into many kanji without carrying a meaning there."},
+    "丿": {"fr": "Un simple trait : il entre dans beaucoup de kanji sans y porter de sens.", "en": "A single stroke: it goes into many kanji without carrying a meaning there."},
+    "丶": {"fr": "Un simple point : il entre dans beaucoup de kanji sans y porter de sens.", "en": "A single dot: it goes into many kanji without carrying a meaning there."},
+    "乙": {"fr": "Un simple crochet : une forme, pas un sens.", "en": "A single hook: a shape, not a meaning."},
+    "二": {"fr": "Deux traits : dans 五, 元 et 半, une forme, pas le nombre deux.", "en": "Two strokes: in 五, 元 and 半, a shape, not the number two."},
+    "十": {"fr": "Une croix : dans 古, 南 ou 真, une forme plus que le nombre dix.", "en": "A cross: in 古, 南 or 真, a shape more than the number ten."},
+    "亠": {"fr": "Un « couvercle » qui ne dit rien du sens de 夜, 六 ou 文 : une forme.", "en": "A \"lid\" that says nothing about the meaning of 夜, 六 or 文: a shape."},
+    "乂": {"fr": "Deux traits croisés : une forme, pas un sens.", "en": "Two crossed strokes: a shape, not a meaning."},
+    "𠂊": {"fr": "Un morceau de tracé commun à 魚, 色, 角 et 成, sans sens commun.", "en": "A piece of drawing shared by 魚, 色, 角 and 成, with no shared meaning."},
+    "⺕": {"fr": "Une forme de main, devenue un simple dessin dans 雪, 事 et 当.", "en": "A hand shape, now a mere drawing in 雪, 事 and 当."},
+    "𠦝": {"fr": "Un bloc rare, sans sens utile pour lire 朝, 幹 et 乾.", "en": "A rare block, with no useful meaning to read 朝, 幹 and 乾."},
+    "卜": {"fr": "Deux traits : une forme dans 上, 下 et 止, plus qu'un sens.", "en": "Two strokes: a shape in 上, 下 and 止 more than a meaning."},
+    "人": {"fr": "En haut d'un kanji (今, 会, 全), ce chapeau n'est presque jamais une personne : la personne, c'est 亻, à gauche.", "en": "On top of a kanji (今, 会, 全), this hat is hardly ever a person: the person is 亻, on the left."}
+  },
+  "components": {
+    "木": {
+      "origin_fr": "Un arbre : le tronc, les branches en haut, les racines en bas.",
+      "origin_en": "A tree: the trunk, branches above, roots below.",
+      "traps": [
+        {"kind": "lookalike", "with": "禾", "fr": "禾 (céréale) ressemble à 木, avec un petit trait penché en haut : l'épi qui retombe.", "en": "禾 (grain) looks like 木, with a small slanted stroke on top: the drooping ear."}
+      ],
+      "clear": ["森", "桜", "板", "橋", "棚", "根", "机", "梅", "果", "杯"],
+      "opaque": ["様", "相", "格", "楽", "乗", "柔"]
+    },
+    "日": {
+      "origin_fr": "Le soleil : un cercle avec un point au centre, devenu carré au pinceau.",
+      "origin_en": "The sun: a circle with a dot in the middle, made square by the brush.",
+      "traps": [
+        {"kind": "lookalike", "with": "曰", "fr": "Dans 書 et 曲, ce n'est pas le soleil mais 曰, plus large et plus plat, qui veut dire « dire ».", "en": "In 書 and 曲, it is not the sun but 曰, wider and flatter, which means \"to say\"."},
+        {"kind": "lookalike", "with": "目", "fr": "日 a un trait au milieu, 目 (œil) en a deux.", "en": "日 has one stroke inside, 目 (eye) has two."}
+      ],
+      "clear": ["晩", "暑", "明", "昨", "時", "晴", "曇", "暖", "暗", "星", "曜", "暇"],
+      "opaque": ["書", "曲", "者", "易", "音"]
+    },
+    "氵": {
+      "from": "水",
+      "origin_fr": "L'eau 水 tassée à gauche du kanji : trois gouttes. Presque tout ce qui coule, se lave ou se boit.",
+      "origin_en": "Water 水 squeezed to the left of the kanji: three drops. Almost everything that flows, washes or is drunk.",
+      "traps": [
+        {"kind": "lookalike", "with": "冫", "fr": "Deux gouttes seulement, c'est 冫, la glace : 冷 (froid), 冬 (hiver).", "en": "Only two drops is 冫, ice: 冷 (cold), 冬 (winter)."}
+      ],
+      "clear": ["海", "港", "湖", "汁", "酒", "洗", "濯", "池", "波", "滝", "浴", "湯", "浮", "江", "渡", "汚"],
+      "opaque": ["漢", "法", "決", "治"]
+    },
+    "口": {
+      "origin_fr": "Une bouche ouverte, ou une simple ouverture.",
+      "origin_en": "An open mouth, or just an opening.",
+      "traps": [
+        {"kind": "drift", "fr": "口 ne parle pas toujours de bouche : dans 石 (pierre), c'est le caillou lui-même ; dans 右 ou 古, une simple forme.", "en": "口 is not always a mouth: in 石 (stone) it is the stone itself; in 右 or 古, a mere shape."},
+        {"kind": "lookalike", "with": "囗", "fr": "囗, plus grand, entoure le reste du kanji : c'est un enclos (国, 園).", "en": "囗, bigger, wraps the rest of the kanji: an enclosure (国, 園)."}
+      ],
+      "clear": ["呼", "喫", "問", "名", "言"],
+      "opaque": ["石", "右", "古", "員", "台", "回", "足"]
+    },
+    "亻": {
+      "from": "人",
+      "origin_fr": "Une personne debout 人, serrée à gauche du kanji : ce que font les gens, et qui ils sont.",
+      "origin_en": "A person standing 人, squeezed to the left of the kanji: what people do, and who they are.",
+      "traps": [],
+      "clear": ["休", "働", "住", "仕", "侍", "俳", "供", "個"],
+      "opaque": ["何", "化", "億", "便"]
+    },
+    "宀": {
+      "origin_fr": "Un toit vu de côté : la maison et ce qui s'y passe.",
+      "origin_en": "A roof seen from the side: the house and what happens under it.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 字 (caractère), le 子 du dessous donne le son ジ ; le toit n'aide pas à deviner.", "en": "In 字 (character), the 子 underneath gives the sound ジ; the roof does not help you guess."}
+      ],
+      "clear": ["家", "宿", "室", "寝", "客", "守"],
+      "opaque": ["字", "定", "察", "官"]
+    },
+    "糸": {
+      "origin_fr": "Un écheveau de soie torsadé : le fil, le tissu, et ce qui se noue.",
+      "origin_en": "A twisted skein of silk: thread, cloth, and things tied together.",
+      "traps": [],
+      "clear": ["線", "紙", "紅", "練", "絵", "終", "緒"],
+      "opaque": ["約", "統", "素", "給", "績", "納"]
+    },
+    "⻌": {
+      "from": "辶",
+      "origin_fr": "Un pied qui avance sur une route : le mouvement, les chemins, l'avance et le retard.",
+      "origin_en": "A foot moving along a road: movement, ways, being early or late.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 達, le sens a glissé : en japonais, -達 marque surtout le pluriel (友達, les amis).", "en": "In 達 the meaning drifted: in Japanese, -達 mostly marks a plural (友達, friends)."}
+      ],
+      "clear": ["道", "速", "遅", "近", "返", "送", "運", "迷", "通"],
+      "opaque": ["達"]
+    },
+    "土": {
+      "origin_fr": "Une motte de terre posée sur le sol.",
+      "origin_en": "A clod of earth on the ground.",
+      "traps": [
+        {"kind": "lookalike", "with": "士", "fr": "土 a le trait du bas plus long ; 士 (lettré, guerrier) a celui du haut plus long.", "en": "土 has the longer stroke at the bottom; 士 (scholar, warrior) has it on top."},
+        {"kind": "drift", "fr": "Dans 赤, 走 et 去, ce n'est qu'une forme : ne cherche pas la terre.", "en": "In 赤, 走 and 去 it is just a shape: do not look for earth."}
+      ],
+      "clear": ["地", "壁", "城", "場"],
+      "opaque": ["赤", "走", "去"]
+    },
+    "艹": {
+      "from": "艸",
+      "origin_fr": "Deux pousses d'herbe : les plantes, les fleurs, les feuilles.",
+      "origin_en": "Two grass shoots: plants, flowers, leaves.",
+      "traps": [
+        {"kind": "drift", "fr": "英 (Angleterre) et 芸 (art) gardent l'herbe sans en parler.", "en": "英 (England) and 芸 (art) keep the grass without being about it."}
+      ],
+      "clear": ["花", "菜", "茶", "草", "葉"],
+      "opaque": ["英", "蔵", "芸"]
+    },
+    "言": {
+      "origin_fr": "Souvent expliqué comme une bouche 口 d'où sortent des mots : tout ce qui se dit, se lit, se discute.",
+      "origin_en": "Often explained as a mouth 口 with words coming out: everything said, read or discussed.",
+      "traps": [],
+      "clear": ["話", "読", "語", "議"],
+      "opaque": []
+    },
+    "女": {
+      "origin_fr": "Une femme agenouillée, les bras croisés.",
+      "origin_en": "A kneeling woman, arms crossed.",
+      "traps": [],
+      "clear": ["姉", "妹", "娘", "妻", "婦"],
+      "opaque": ["嫌", "始", "安"]
+    },
+    "扌": {
+      "from": "手",
+      "origin_fr": "La main 手 serrée à gauche du kanji : ce qu'on fait avec les mains.",
+      "origin_en": "The hand 手 squeezed to the left of the kanji: what you do with your hands.",
+      "traps": [],
+      "clear": ["持", "掃", "折", "探", "撲"],
+      "opaque": []
+    },
+    "金": {
+      "origin_fr": "Le métal et l'or : à gauche d'un kanji, un objet ou une matière de métal.",
+      "origin_en": "Metal and gold: on the left of a kanji, a metal object or material.",
+      "traps": [],
+      "clear": ["鉄", "銀", "鍵", "鉛", "鏡", "鍋", "鎌", "鎧"],
+      "opaque": []
+    },
+    "竹": {
+      "origin_fr": "Deux tiges de bambou avec leurs feuilles, posées en haut du kanji : les objets en bambou.",
+      "origin_en": "Two bamboo stems with their leaves, on top of the kanji: things made of bamboo.",
+      "traps": [],
+      "clear": ["箸", "筆", "箱"],
+      "opaque": ["笑", "答"]
+    },
+    "广": {
+      "origin_fr": "Un abri : un toit et un seul mur, ouvert d'un côté.",
+      "origin_en": "A shelter: a roof and a single wall, open on one side.",
+      "traps": [
+        {"kind": "drift", "fr": "鹿 (cerf) est le dessin d'un cerf : son haut ressemble à l'abri, sans rapport.", "en": "鹿 (deer) is a drawing of a deer: its top looks like the shelter, unrelated."}
+      ],
+      "clear": ["店", "庭", "庫", "床", "府"],
+      "opaque": ["鹿"]
+    },
+    "灬": {
+      "from": "火",
+      "origin_fr": "Le feu 火 en bas du kanji, devenu quatre points : on cuit, on brûle.",
+      "origin_en": "Fire 火 at the bottom of the kanji, turned into four dots: cooking, burning.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 鳥 (oiseau) et 馬 (cheval), les quatre points sont les pattes et la queue, pas du feu.", "en": "In 鳥 (bird) and 馬 (horse), the four dots are feet and tail, not fire."}
+      ],
+      "clear": ["煮", "煎"],
+      "opaque": ["鳥", "馬"]
+    },
+    "心": {
+      "origin_fr": "Un cœur. À gauche d'un kanji il devient 忄, debout.",
+      "origin_en": "A heart. On the left of a kanji it becomes 忄, standing.",
+      "traps": [],
+      "clear": ["思", "忘", "悲", "恥"],
+      "opaque": []
+    },
+    "田": {
+      "origin_fr": "Une rizière partagée en parcelles.",
+      "origin_en": "A rice field divided into plots.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 思 (penser), le 田 était à l'origine une tête, pas un champ ; dans 果 (fruit), c'est le fruit sur l'arbre.", "en": "In 思 (to think), the 田 was once a head, not a field; in 果 (fruit), it is the fruit on the tree."}
+      ],
+      "clear": ["男"],
+      "opaque": ["思", "果", "番"]
+    },
+    "厶": {
+      "traps": [
+        {"kind": "drift", "fr": "厶 porte rarement un sens : dans 台, 去 ou 公, ce n'est qu'une forme. Apprends à le repérer, pas à le traduire.", "en": "厶 rarely carries a meaning: in 台, 去 or 公 it is just a shape. Learn to spot it, not to translate it."}
+      ],
+      "clear": [],
+      "opaque": ["台", "去", "公", "弁"]
+    },
+    "月": {
+      "origin_fr": "Un croissant de lune.",
+      "origin_en": "A crescent moon.",
+      "traps": [
+        {"kind": "lookalike", "with": "肉", "fr": "Deux 月 se confondent : dans les mots du corps (腹 ventre, 脱 ôter, 胸, 腕), c'est 肉, la chair ; dans 明 (clair), c'est bien la lune.", "en": "Two 月 look the same: in body words (腹 belly, 脱 take off, 胸, 腕) it is 肉, flesh; in 明 (bright) it is the moon."}
+      ],
+      "clear": ["明", "腹", "脱"],
+      "opaque": ["青", "服"]
+    },
+    "儿": {
+      "origin_fr": "Les jambes d'une personne, sous le kanji.",
+      "origin_en": "A person's legs, under the kanji.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 四 (quatre), ce n'est qu'une forme, pas des jambes.", "en": "In 四 (four) it is just a shape, not legs."}
+      ],
+      "clear": ["見", "兄"],
+      "opaque": ["四", "匹"]
+    },
+    "目": {
+      "origin_fr": "Un œil, redressé à la verticale.",
+      "origin_en": "An eye, turned upright.",
+      "traps": [
+        {"kind": "lookalike", "with": "日", "fr": "目 a deux traits au milieu, 日 (soleil) un seul.", "en": "目 has two strokes inside, 日 (sun) only one."}
+      ],
+      "clear": ["見", "眠", "看"],
+      "opaque": ["自", "具", "相", "着"]
+    },
+    "⻖": {
+      "from": "阜",
+      "origin_fr": "Une colline, une pente, à gauche du kanji : monter, descendre, les étages.",
+      "origin_en": "A hill, a slope, on the left of the kanji: going up, going down, floors.",
+      "traps": [
+        {"kind": "lookalike", "with": "⻏", "fr": "La même forme à droite (部, 郵) vient de 邑, le village : à gauche la colline, à droite le village.", "en": "The same shape on the right (部, 郵) comes from 邑, village: on the left a hill, on the right a village."}
+      ],
+      "clear": ["降", "階"],
+      "opaque": ["院", "障", "除"]
+    },
+    "禾": {
+      "origin_fr": "Une tige de céréale, l'épi qui retombe : les récoltes, les saisons.",
+      "origin_en": "A stalk of grain with its ear drooping: harvests, seasons.",
+      "traps": [
+        {"kind": "lookalike", "with": "木", "fr": "Sans le petit trait penché en haut, ce serait 木, l'arbre.", "en": "Without the small slanted stroke on top, it would be 木, tree."}
+      ],
+      "clear": ["秋", "季"],
+      "opaque": ["私", "和"]
+    },
+    "雨": {
+      "origin_fr": "La pluie qui tombe du ciel : en haut d'un kanji, le temps qu'il fait.",
+      "origin_en": "Rain falling from the sky: on top of a kanji, the weather.",
+      "traps": [],
+      "clear": ["電", "雪", "雲", "雷", "霧"],
+      "opaque": []
+    },
+    "刂": {
+      "from": "刀",
+      "origin_fr": "Le couteau 刀, dressé à droite du kanji : couper, piquer, séparer.",
+      "origin_en": "The knife 刀, upright on the right of the kanji: cutting, piercing, parting.",
+      "traps": [],
+      "clear": ["刺", "別", "剣", "刷"],
+      "opaque": ["帰"]
+    },
+    "囗": {
+      "origin_fr": "Un enclos qui entoure tout le reste.",
+      "origin_en": "An enclosure around everything else.",
+      "traps": [
+        {"kind": "lookalike", "with": "口", "fr": "口, la bouche, est petit et n'entoure rien.", "en": "口, mouth, is small and wraps nothing."}
+      ],
+      "clear": ["図", "園", "団", "国"],
+      "opaque": ["四", "回"]
+    },
+    "門": {
+      "origin_fr": "Un portail à deux battants.",
+      "origin_en": "A gate with two doors.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 問 (question) et 聞 (entendre), 門 donne surtout le son モン ; le sens vient de 口 et de 耳.", "en": "In 問 (question) and 聞 (to hear), 門 mostly gives the sound モン; the meaning comes from 口 and 耳."}
+      ],
+      "clear": ["開", "閉"],
+      "opaque": ["問", "聞"]
+    },
+    "八": {
+      "origin_fr": "Deux traits qui s'écartent : partager. Le nombre huit est venu ensuite.",
+      "origin_en": "Two strokes parting: to divide. The number eight came later.",
+      "traps": [],
+      "clear": ["分"],
+      "opaque": ["六", "弟", "黄"]
+    },
+    "貝": {
+      "origin_fr": "Un coquillage, qui servait de monnaie en Chine ancienne : l'argent, acheter, prêter.",
+      "origin_en": "A shell, once used as money in ancient China: money, buying, lending.",
+      "traps": [],
+      "clear": ["買", "貸", "財", "資"],
+      "opaque": ["員"]
+    },
+    "大": {
+      "origin_fr": "Une personne debout, bras et jambes écartés : grand.",
+      "origin_en": "A person standing, arms and legs spread: big.",
+      "traps": [],
+      "clear": ["太"],
+      "opaque": ["犬"]
+    },
+    "頁": {
+      "origin_fr": "Une tête sur un corps.",
+      "origin_en": "A head on a body.",
+      "traps": [
+        {"kind": "drift", "fr": "Seul, 頁 se lit aujourd'hui « page » ; en composant, il garde son sens ancien de tête.", "en": "On its own, 頁 now means \"page\"; as a component it keeps its old meaning of head."}
+      ],
+      "clear": [],
+      "opaque": []
+    },
+    "里": {
+      "origin_fr": "Une rizière 田 sur la terre 土 : le village.",
+      "origin_en": "A rice field 田 on the earth 土: a village.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 理 (logique) et 鯉 (carpe), 里 donne le son リ.", "en": "In 理 (logic) and 鯉 (carp), 里 gives the sound リ."},
+        {"kind": "drift", "fr": "Dans 黒 et 重, ce n'est qu'une forme semblable.", "en": "In 黒 and 重 it is just a similar shape."}
+      ],
+      "clear": ["野"],
+      "opaque": ["理", "鯉", "黒", "重"]
+    },
+    "云": {
+      "origin_fr": "Un nuage : la forme ancienne de 雲.",
+      "origin_en": "A cloud: the old form of 雲.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 会, 伝, 転 et 芸, 云 est une simplification moderne : les kanji d'avant (會, 傳, 轉, 藝) n'avaient pas de nuage.", "en": "In 会, 伝, 転 and 芸, 云 is a modern simplification: the older kanji (會, 傳, 轉, 藝) had no cloud."}
+      ],
+      "clear": [],
+      "opaque": ["会", "伝", "転", "芸"]
+    },
+    "礻": {
+      "from": "示",
+      "origin_fr": "L'autel 示, à gauche du kanji : les dieux, les rites, les ancêtres.",
+      "origin_en": "The altar 示, on the left of the kanji: gods, rites, ancestors.",
+      "traps": [
+        {"kind": "lookalike", "with": "衤", "fr": "Avec un petit trait de plus, 衤 vient de 衣, le vêtement.", "en": "With one more small stroke, 衤 comes from 衣, clothing."}
+      ],
+      "clear": ["神", "社", "礼", "祖", "禅"],
+      "opaque": []
+    },
+    "寺": {
+      "origin_fr": "Le temple bouddhiste.",
+      "origin_en": "A Buddhist temple.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 時, 持, 待, 特 et 侍, 寺 n'apporte pas le temple : il donne un son, ジ ou proche (タイ, トク). Le sens vient de l'autre partie.", "en": "In 時, 持, 待, 特 and 侍, 寺 brings no temple: it gives a sound, ジ or close (タイ, トク). The meaning comes from the other part."}
+      ],
+      "clear": [],
+      "opaque": ["時", "持", "待", "特", "侍"]
+    },
+    "工": {
+      "origin_fr": "Un outil d'artisan, une équerre.",
+      "origin_en": "A craftsman's tool, a square.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 江, 紅 et 虹, 工 donne le son コウ ; dans 空, クウ.", "en": "In 江, 紅 and 虹, 工 gives the sound コウ; in 空, クウ."}
+      ],
+      "clear": [],
+      "opaque": ["江", "紅", "虹", "空"]
+    },
+    "止": {
+      "origin_fr": "À l'origine, un pied : la marche, et l'arrêt.",
+      "origin_en": "Originally a foot: walking, and stopping.",
+      "traps": [],
+      "clear": ["歩"],
+      "opaque": []
+    },
+    "彳": {
+      "origin_fr": "La moitié gauche de 行, un carrefour : aller, marcher.",
+      "origin_en": "The left half of 行, a crossroads: going, walking.",
+      "traps": [],
+      "clear": ["行"],
+      "opaque": ["彼"]
+    },
+    "子": {
+      "origin_fr": "Un enfant : grosse tête, bras ouverts.",
+      "origin_en": "A child: big head, open arms.",
+      "traps": [],
+      "clear": [],
+      "opaque": ["字"]
+    },
+    "米": {
+      "origin_fr": "Des grains de riz.",
+      "origin_en": "Grains of rice.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 来 (venir), ce n'est pas du riz : la forme ancienne 來 dessinait un épi de blé.", "en": "In 来 (to come) it is not rice: the old form 來 drew a stalk of wheat."},
+        {"kind": "sound", "fr": "Dans 迷 (s'égarer), 米 donne le son メイ.", "en": "In 迷 (to get lost), 米 gives the sound メイ."}
+      ],
+      "clear": ["糖"],
+      "opaque": ["来", "迷"]
+    },
+    "斤": {
+      "origin_fr": "Une hache à manche.",
+      "origin_en": "An axe with a handle.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 近 (près), 斤 donne le son キン.", "en": "In 近 (near), 斤 gives the sound キン."}
+      ],
+      "clear": ["折"],
+      "opaque": ["近", "所"]
+    },
+    "者": {
+      "origin_fr": "« Quelqu'un ».",
+      "origin_en": "\"Someone\".",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 暑, 緒, 煮 et 箸, 者 donne un son (ショ, シャ ou proche) ; le sens vient de 日, 糸, 灬 ou 竹.", "en": "In 暑, 緒, 煮 and 箸, 者 gives a sound (ショ, シャ or close); the meaning comes from 日, 糸, 灬 or 竹."}
+      ],
+      "clear": [],
+      "opaque": ["暑", "緒", "煮", "箸"]
+    },
+    "王": {
+      "origin_fr": "Le roi.",
+      "origin_en": "A king.",
+      "traps": [
+        {"kind": "lookalike", "with": "玉", "fr": "À gauche d'un kanji (理), 王 est 玉, le jade, qui a perdu son point.", "en": "On the left of a kanji (理), 王 is 玉, jade, which lost its dot."}
+      ],
+      "clear": [],
+      "opaque": ["理", "全", "主"]
+    },
+    "耳": {
+      "origin_fr": "Une oreille.",
+      "origin_en": "An ear.",
+      "traps": [],
+      "clear": ["聞", "取"],
+      "opaque": []
+    },
+    "攵": {
+      "from": "攴",
+      "origin_fr": "Une main qui tient un bâton : frapper, agir, faire faire.",
+      "origin_en": "A hand holding a stick: striking, acting, making someone do.",
+      "traps": [],
+      "clear": [],
+      "opaque": []
+    },
+    "山": {
+      "origin_fr": "Une montagne à trois sommets.",
+      "origin_en": "A mountain with three peaks.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 出 (sortir) et 両 (les deux), ce n'est qu'une forme, pas une montagne.", "en": "In 出 (to go out) and 両 (both) it is just a shape, not a mountain."}
+      ],
+      "clear": ["嵐", "島"],
+      "opaque": ["出", "両"]
+    },
+    "車": {
+      "origin_fr": "Une charrette vue d'en haut : la caisse, l'essieu et les roues.",
+      "origin_en": "A cart seen from above: the body, the axle and the wheels.",
+      "traps": [],
+      "clear": ["転", "庫", "軽"],
+      "opaque": []
+    },
+    "巾": {
+      "origin_fr": "Une étoffe qui pend.",
+      "origin_en": "A hanging piece of cloth.",
+      "traps": [],
+      "clear": ["布", "帽", "幕"],
+      "opaque": ["市"]
+    },
+    "見": {
+      "origin_fr": "Un œil 目 sur des jambes 儿 : voir.",
+      "origin_en": "An eye 目 on legs 儿: to see.",
+      "traps": [],
+      "clear": ["観", "覚"],
+      "opaque": ["親"]
+    },
+    "飠": {
+      "from": "食",
+      "origin_fr": "La nourriture 食, à gauche du kanji : manger, boire.",
+      "origin_en": "Food 食, on the left of the kanji: eating, drinking.",
+      "traps": [],
+      "clear": ["飯", "飲"],
+      "opaque": []
+    },
+    "反": {
+      "origin_fr": "À l'envers, contre.",
+      "origin_en": "Reversed, against.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 飯 et 板, 反 donne le son ハン ; dans 返, presque le même, ヘン.", "en": "In 飯 and 板, 反 gives the sound ハン; in 返, almost the same, ヘン."}
+      ],
+      "clear": [],
+      "opaque": ["飯", "板"]
+    },
+    "馬": {
+      "origin_fr": "Un cheval : la crinière en haut, les pattes et la queue en bas.",
+      "origin_en": "A horse: the mane on top, legs and tail below.",
+      "traps": [],
+      "clear": ["駅", "駄"],
+      "opaque": ["験"]
+    },
+    "皮": {
+      "origin_fr": "La peau.",
+      "origin_en": "Skin.",
+      "traps": [
+        {"kind": "sound", "fr": "Dans 彼, 疲 et 波, 皮 donne le son ヒ ou ハ ; le sens vient de l'autre partie.", "en": "In 彼, 疲 and 波, 皮 gives the sound ヒ or ハ; the meaning comes from the other part."}
+      ],
+      "clear": [],
+      "opaque": ["彼", "疲", "波"]
+    },
+    "帚": {
+      "origin_fr": "Un balai.",
+      "origin_en": "A broom.",
+      "traps": [],
+      "clear": ["掃"],
+      "opaque": []
+    },
+    "力": {
+      "origin_fr": "Un bras qui force.",
+      "origin_en": "An arm straining.",
+      "traps": [],
+      "clear": ["男", "勉", "勤"],
+      "opaque": []
+    },
+    "弓": {
+      "origin_fr": "Un arc.",
+      "origin_en": "A bow.",
+      "traps": [],
+      "clear": ["張"],
+      "opaque": []
+    },
+    "乍": {
+      "traps": [
+        {"kind": "sound", "fr": "乍 sert surtout de son : サク dans 昨 et 作, サ dans 酢.", "en": "乍 mostly serves as a sound: サク in 昨 and 作, サ in 酢."}
+      ],
+      "clear": [],
+      "opaque": ["昨", "作", "酢"]
+    },
+    "方": {
+      "origin_fr": "La direction, le côté.",
+      "origin_en": "Direction, side.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 旅 (voyage) et 族 (tribu), ce 方 est la hampe d'un drapeau : le groupe qui suit la bannière.", "en": "In 旅 (journey) and 族 (tribe), this 方 is a flagpole: the group following the banner."}
+      ],
+      "clear": [],
+      "opaque": ["旅", "族"]
+    },
+    "白": {
+      "origin_fr": "Blanc.",
+      "origin_en": "White.",
+      "traps": [
+        {"kind": "drift", "fr": "Dans 百 (cent) et 習 (apprendre), 白 n'apporte pas la couleur.", "en": "In 百 (hundred) and 習 (to learn), 白 brings no colour."}
+      ],
+      "clear": [],
+      "opaque": ["百", "習"]
+    },
+    "⺨": {
+      "from": "犬",
+      "origin_fr": "Le chien 犬, à gauche du kanji : les animaux.",
+      "origin_en": "The dog 犬, on the left of the kanji: animals.",
+      "traps": [],
+      "clear": ["猫", "猿"],
+      "opaque": ["狭"]
+    },
+    "石": {
+      "origin_fr": "Une pierre 口 au pied d'une falaise.",
+      "origin_en": "A stone 口 at the foot of a cliff.",
+      "traps": [],
+      "clear": ["砂", "研", "碗"],
+      "opaque": []
+    },
+    "矢": {
+      "origin_fr": "Une flèche.",
+      "origin_en": "An arrow.",
+      "traps": [],
+      "clear": [],
+      "opaque": []
+    },
+    "火": {
+      "origin_fr": "Des flammes. En bas d'un kanji, il devient souvent 灬.",
+      "origin_en": "Flames. At the bottom of a kanji it often becomes 灬.",
+      "traps": [],
+      "clear": ["焼", "灯"],
+      "opaque": []
+    },
+    "夕": {
+      "origin_fr": "Un croissant de lune : le soir.",
+      "origin_en": "A crescent moon: evening.",
+      "traps": [
+        {"kind": "lookalike", "with": "タ", "fr": "夕 (soir) et le katakana タ (ta) se ressemblent beaucoup ; dans un mot en kanji, c'est 夕.", "en": "夕 (evening) and the katakana タ (ta) look very much alike; in a word written in kanji, it is 夕."}
+      ],
+      "clear": [],
+      "opaque": ["外"]
+    },
+    "廾": {
+      "origin_fr": "Deux mains levées.",
+      "origin_en": "Two raised hands.",
+      "traps": [],
+      "clear": [],
+      "opaque": []
+    },
+    "穴": {
+      "origin_fr": "Un trou, une grotte.",
+      "origin_en": "A hole, a cave.",
+      "traps": [],
+      "clear": ["窓", "空"],
+      "opaque": ["究"]
+    },
+    "疒": {
+      "origin_fr": "Un lit de malade : la maladie et la douleur.",
+      "origin_en": "A sickbed: illness and pain.",
+      "traps": [],
+      "clear": ["病", "痛", "疲"],
+      "opaque": []
+    },
+    "甬": {
+      "traps": [
+        {"kind": "sound", "fr": "甬 sert de son : ツウ dans 痛 et 通, ヨウ dans 踊.", "en": "甬 serves as a sound: ツウ in 痛 and 通, ヨウ in 踊."}
+      ],
+      "clear": [],
+      "opaque": ["痛", "通", "踊"]
+    },
+    "虫": {
+      "origin_fr": "Un serpent, puis tous les petits animaux : les insectes.",
+      "origin_en": "A snake, then every small creature: insects.",
+      "traps": [],
+      "clear": ["蝶", "蛍", "虹"],
+      "opaque": []
+    },
+    "昜": {
+      "traps": [
+        {"kind": "sound", "fr": "昜 sert de son : ヨウ dans 陽, ジョウ dans 場, トウ dans 湯.", "en": "昜 serves as a sound: ヨウ in 陽, ジョウ in 場, トウ in 湯."}
+      ],
+      "clear": [],
+      "opaque": ["陽", "場", "湯"]
+    }
+  }
+}

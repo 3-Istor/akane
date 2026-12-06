@@ -14,6 +14,7 @@ EventName = Literal[
     "kanji_open", "kanji_trace", "kanji_guess",
     "writing_open", "writing_done",
     "twins_open", "twins_round",
+    "atelier_open", "atelier_round",
     "scene_rate", "scene_claude",
     "suggestion_shown", "suggestion_click", "suggestion_dismiss",
     "bilan_open", "bilan_export",
@@ -27,7 +28,7 @@ FLAGS = {
     "golden": True, "hint": True, "jlpt": True, "furigana_fade": True, "story_quiz": True, "mystery": True,
     "ear_dojo": True, "kon_learns": True, "vigil": True, "survival": True, "night_plan": True,
     "kanji": True, "writing": True, "twins": True, "speaking": True, "monde": True,
-    "kon_notebook": True, "kon_extra": True, "episodes": True,
+    "kon_notebook": True, "kon_extra": True, "episodes": True, "atelier": True,
 }
 RETENTION_DAYS = 180
 MAX_PROPS_BYTES = 1024

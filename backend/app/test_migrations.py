@@ -616,9 +616,10 @@ def test_migrations_form_one_ordered_chain():
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
     numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes; 0034 les
-    épisodes)."""
+    épisodes; 0035 l'atelier des composants)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0034"]
+    assert script.get_heads() == ["0035"]
+    assert script.get_revision("0035").down_revision == "0034"
     assert script.get_revision("0034").down_revision == "0033"
     assert script.get_revision("0033").down_revision == "0032"
     assert script.get_revision("0032").down_revision == "0030"
@@ -644,3 +645,21 @@ def test_0030_adds_the_map_focus_column(tmp_path, monkeypatch):
     with sqlite3.connect(db_path) as connection:
         columns = {row[1] for row in connection.execute("PRAGMA table_info(users)")}
     assert "map_focus" in columns
+
+
+def test_atelier_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch):
+    """Additive: the previous release (at 0034) never reads the new tables."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0034")
+    upgrade_to(db_path, monkeypatch, "0035")
+    with sqlite3.connect(db_path) as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(component_progress)")}
+        assert {"user_id", "component", "step", "due", "learned_at", "updated_at"} <= cols
+        cols = {r[1] for r in c.execute("PRAGMA table_info(component_rounds)")}
+        assert {"user_id", "component", "kind", "source", "total", "correct", "answers", "created_at"} <= cols
+    downgrade_to(db_path, monkeypatch, "0034")
+    with sqlite3.connect(db_path) as c:
+        tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert not {"component_progress", "component_rounds"} & tables and "episode_views" in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()

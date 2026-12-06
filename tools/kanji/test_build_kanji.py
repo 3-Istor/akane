@@ -65,13 +65,32 @@ def test_path_points_refuses_arcs():
 def test_parse_kanjivg_reads_strokes_components_and_phonetic():
     kv = bk.parse_kanjivg(SVG)
     assert kv["strokes"] == ["M10,10L10,50", "M50,10c10,0,20,0,30,0", "M50,50l30,0", "M1,1L2,2"]
-    assert kv["components"] == [{"c": "日", "phon": False}, {"c": "青", "phon": True}]
-    assert kv["phon"] == "青"
+    assert kv["components"] == [{"c": "日", "phon": False, "s": [0]}, {"c": "青", "phon": True, "s": [1, 2]}]
+    assert kv["phon"] == "青" and kv["inner"] == "日青龶月"
 
 
 def test_parse_kanjivg_merges_split_parts_and_keeps_the_original_form():
     kv = bk.parse_kanjivg(SPLIT)
-    assert kv["components"] == [{"c": "口", "phon": False}, {"c": "氵", "phon": False, "original": "水"}]
+    assert kv["components"] == [{"c": "口", "phon": False, "s": [0, 2]},
+                                {"c": "氵", "phon": False, "original": "水", "s": [1]}]
+
+
+def test_parse_kanjivg_reads_the_newer_namespace():
+    kv = bk.parse_kanjivg(SVG.replace('xmlns:kvg="http://kanjivg.tagaini.net"', 'xmlns:kvg="https://kanjivg.tagaini.net/"'))
+    assert [c["c"] for c in kv["components"]] == ["日", "青"] and kv["phon"] == "青"
+
+
+def test_add_groups_writes_the_strokes_of_each_component(tmp_path):
+    (tmp_path / "06674.svg").write_text(SVG, encoding="utf-8")
+    kv = bk.parse_kanjivg(SVG)
+    data = {"kanji": {
+        "晴": {"strokes": kv["strokes"], "components": [{"c": "日", "phon": False}, {"c": "青", "phon": True}]},
+        "雨": {"strokes": ["M0,0L1,1"], "components": [{"c": "一", "phon": False, "s": [9]}]},
+    }}
+    assert bk.add_groups(data, tmp_path) == ["雨"]  # no KanjiVG file: no stroke group, an old one dropped
+    assert [c["s"] for c in data["kanji"]["晴"]["components"]] == [[0], [1, 2]]
+    assert data["kanji"]["晴"]["inner"] == "日青龶月"
+    assert "s" not in data["kanji"]["雨"]["components"][0]
 
 
 def test_an_atomic_kanji_has_no_components():
