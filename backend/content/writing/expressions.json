@@ -1,0 +1,1959 @@
+{
+ "_doc": "Écrire, le parcours (docs/superpowers/specs/2026-12-06-ecrire-parcours-design.md): everyday set phrases, then common onomatopoeia and mimetic words, written for Akane; the order of the file is the order of the path. Checked by app/content/expressions.py.",
+ "expressions": [
+  {
+   "id": "ohayou",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "おはようございます"
+    }
+   ],
+   "meaning_fr": "Bonjour (le matin)",
+   "meaning_en": "Good morning",
+   "note_fr": "Le matin, poli. Entre amis ou en famille, plus court : おはよう.",
+   "note_en": "In the morning, polite. Among friends or family, shorter: おはよう.",
+   "example": {
+    "tokens": [
+     {
+      "t": "先生",
+      "r": "せんせい"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "おはようございます"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bonjour, professeur.",
+    "en": "Good morning, teacher."
+   }
+  },
+  {
+   "id": "konnichiwa",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "こんにちは"
+    }
+   ],
+   "meaning_fr": "Bonjour (dans la journée)",
+   "meaning_en": "Hello (during the day)",
+   "note_fr": "De la fin de matinée au soir. Le は final se dit わ.",
+   "note_en": "From late morning to evening. The final は is said わ.",
+   "example": {
+    "tokens": [
+     {
+      "t": "みなさん"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "こんにちは"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bonjour à tous.",
+    "en": "Hello, everyone."
+   }
+  },
+  {
+   "id": "konbanwa",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "こんばんは"
+    }
+   ],
+   "meaning_fr": "Bonsoir",
+   "meaning_en": "Good evening",
+   "note_fr": "Le soir, en arrivant (pas pour partir). Le は final se dit わ.",
+   "note_en": "In the evening, when arriving (not when leaving). The final は is said わ.",
+   "example": {
+    "tokens": [
+     {
+      "t": "こんばんは"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "今日",
+      "r": "きょう"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "寒い",
+      "r": "さむい"
+     },
+     {
+      "t": "ですね"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bonsoir. Il fait froid aujourd'hui, hein.",
+    "en": "Good evening. It's cold today, isn't it."
+   }
+  },
+  {
+   "id": "oyasuminasai",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "おやすみなさい"
+    }
+   ],
+   "meaning_fr": "Bonne nuit",
+   "meaning_en": "Good night",
+   "note_fr": "Avant d'aller dormir, ou pour quitter quelqu'un tard le soir. Entre proches : おやすみ.",
+   "note_en": "Before going to sleep, or when leaving someone late at night. Among close friends: おやすみ.",
+   "example": {
+    "tokens": [
+     {
+      "t": "じゃあ"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "おやすみなさい"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bon, bonne nuit.",
+    "en": "Well, good night."
+   }
+  },
+  {
+   "id": "arigatou",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "ありがとうございます"
+    }
+   ],
+   "meaning_fr": "Merci",
+   "meaning_en": "Thank you",
+   "note_fr": "Merci, poli. Entre amis : ありがとう.",
+   "note_en": "Thank you, polite. Among friends: ありがとう.",
+   "example": {
+    "tokens": [
+     {
+      "t": "プレゼント"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "ありがとうございます"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Merci pour le cadeau.",
+    "en": "Thank you for the present."
+   }
+  },
+  {
+   "id": "sumimasen",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "すみません"
+    }
+   ],
+   "meaning_fr": "Excusez-moi, pardon",
+   "meaning_en": "Excuse me, sorry",
+   "note_fr": "Pour s'excuser, pour appeler quelqu'un (un serveur, un passant), et parfois pour dire merci quand on a dérangé.",
+   "note_en": "To apologise, to get someone's attention (a waiter, a passer-by), and sometimes to say thanks for the trouble.",
+   "example": {
+    "tokens": [
+     {
+      "t": "すみません"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "駅",
+      "r": "えき"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "どこですか"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Excusez-moi, où est la gare ?",
+    "en": "Excuse me, where is the station?"
+   }
+  },
+  {
+   "id": "gomennasai",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "ごめんなさい"
+    }
+   ],
+   "meaning_fr": "Je suis désolé·e",
+   "meaning_en": "I'm sorry",
+   "note_fr": "Une vraie excuse, plutôt entre proches. Plus court : ごめん.",
+   "note_en": "A real apology, rather among close people. Shorter: ごめん.",
+   "example": {
+    "tokens": [
+     {
+      "t": "遅れて",
+      "r": "おくれて"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "ごめんなさい"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Désolé·e d'être en retard.",
+    "en": "Sorry I'm late."
+   }
+  },
+  {
+   "id": "hajimemashite",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "はじめまして"
+    }
+   ],
+   "meaning_fr": "Enchanté·e",
+   "meaning_en": "Nice to meet you",
+   "note_fr": "À la toute première rencontre, avant de dire son nom.",
+   "note_en": "At the very first meeting, before saying your name.",
+   "example": {
+    "tokens": [
+     {
+      "t": "はじめまして"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "マリー"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Enchantée, je suis Marie.",
+    "en": "Nice to meet you, I'm Marie."
+   }
+  },
+  {
+   "id": "yoroshiku",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "よろしく"
+    },
+    {
+     "t": "お"
+    },
+    {
+     "t": "願い",
+     "r": "ねがい"
+    },
+    {
+     "t": "します"
+    }
+   ],
+   "meaning_fr": "Je compte sur vous",
+   "meaning_en": "I'm in your hands",
+   "note_fr": "Après s'être présenté ou en demandant un service : on se confie à l'autre. Pas de traduction exacte.",
+   "note_en": "After introducing yourself or when asking a favour: you put yourself in the other's hands. No exact translation.",
+   "example": {
+    "tokens": [
+     {
+      "t": "これから"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "よろしく"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "願い",
+      "r": "ねがい"
+     },
+     {
+      "t": "します"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "À partir de maintenant, je compte sur vous.",
+    "en": "From now on, I'm counting on you."
+   }
+  },
+  {
+   "id": "itadakimasu",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "いただきます"
+    }
+   ],
+   "meaning_fr": "Bon appétit (avant de manger)",
+   "meaning_en": "Let's eat (before a meal)",
+   "note_fr": "Avant de manger, souvent mains jointes : on reçoit le repas avec gratitude.",
+   "note_en": "Before eating, often with joined hands: you receive the meal with gratitude.",
+   "example": {
+    "tokens": [
+     {
+      "t": "じゃあ"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "いただきます"
+     },
+     {
+      "t": "！"
+     }
+    ],
+    "fr": "Bon, à table !",
+    "en": "Well then, let's eat!"
+   }
+  },
+  {
+   "id": "gochisousama",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "ごちそうさまでした"
+    }
+   ],
+   "meaning_fr": "Merci pour le repas",
+   "meaning_en": "Thank you for the meal",
+   "note_fr": "Après le repas, pour remercier qui l'a préparé ou offert.",
+   "note_en": "After the meal, to thank whoever cooked or paid for it.",
+   "example": {
+    "tokens": [
+     {
+      "t": "おいしかった"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "ごちそうさまでした"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "C'était délicieux. Merci pour le repas.",
+    "en": "It was delicious. Thank you for the meal."
+   }
+  },
+  {
+   "id": "ittekimasu",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "行って",
+     "r": "いって"
+    },
+    {
+     "t": "きます"
+    }
+   ],
+   "meaning_fr": "J'y vais (et je reviens)",
+   "meaning_en": "I'm off (and I'll be back)",
+   "note_fr": "En sortant de chez soi, à ceux qui restent.",
+   "note_en": "When leaving home, to those who stay.",
+   "example": {
+    "tokens": [
+     {
+      "t": "学校",
+      "r": "がっこう"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "行って",
+      "r": "いって"
+     },
+     {
+      "t": "きます"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Je pars à l'école, à tout à l'heure.",
+    "en": "I'm off to school, see you later."
+   }
+  },
+  {
+   "id": "itterasshai",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "行って",
+     "r": "いって"
+    },
+    {
+     "t": "らっしゃい"
+    }
+   ],
+   "meaning_fr": "Vas-y, à tout à l'heure",
+   "meaning_en": "Take care, see you later",
+   "note_fr": "La réponse à 行ってきます : celui qui reste dit « va et reviens ».",
+   "note_en": "The answer to 行ってきます: the one who stays says \"go and come back\".",
+   "example": {
+    "tokens": [
+     {
+      "t": "気",
+      "r": "き"
+     },
+     {
+      "t": "を"
+     },
+     {
+      "t": "つけて"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "行って",
+      "r": "いって"
+     },
+     {
+      "t": "らっしゃい"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Fais attention, à tout à l'heure.",
+    "en": "Be careful, see you later."
+   }
+  },
+  {
+   "id": "tadaima",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "ただいま"
+    }
+   ],
+   "meaning_fr": "Je suis rentré·e",
+   "meaning_en": "I'm home",
+   "note_fr": "En rentrant chez soi : « me voilà ».",
+   "note_en": "When coming back home: \"here I am\".",
+   "example": {
+    "tokens": [
+     {
+      "t": "ただいま"
+     },
+     {
+      "t": "！"
+     },
+     {
+      "t": "おなか"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "すいた"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Je suis rentré·e ! J'ai faim.",
+    "en": "I'm home! I'm hungry."
+   }
+  },
+  {
+   "id": "okaerinasai",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "おかえりなさい"
+    }
+   ],
+   "meaning_fr": "Bon retour",
+   "meaning_en": "Welcome home",
+   "note_fr": "La réponse à ただいま. Entre proches : おかえり.",
+   "note_en": "The answer to ただいま. Among close people: おかえり.",
+   "example": {
+    "tokens": [
+     {
+      "t": "おかえりなさい"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "寒かった",
+      "r": "さむかった"
+     },
+     {
+      "t": "でしょう"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bon retour. Tu as dû avoir froid.",
+    "en": "Welcome home. You must have been cold."
+   }
+  },
+  {
+   "id": "otsukaresama",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "お"
+    },
+    {
+     "t": "疲れ",
+     "r": "つかれ"
+    },
+    {
+     "t": "さまです"
+    }
+   ],
+   "meaning_fr": "Merci pour vos efforts",
+   "meaning_en": "Thanks for your hard work",
+   "note_fr": "Au travail ou après un effort partagé, pour saluer ou en partant : on reconnaît la fatigue de l'autre.",
+   "note_en": "At work or after a shared effort, as a greeting or when leaving: you acknowledge the other's effort.",
+   "example": {
+    "tokens": [
+     {
+      "t": "今日",
+      "r": "きょう"
+     },
+     {
+      "t": "も"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "疲れ",
+      "r": "つかれ"
+     },
+     {
+      "t": "さまでした"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Merci pour votre travail aujourd'hui encore.",
+    "en": "Thanks for your hard work today too."
+   }
+  },
+  {
+   "id": "ganbatte",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "頑張って",
+     "r": "がんばって"
+    }
+   ],
+   "meaning_fr": "Bon courage !",
+   "meaning_en": "Good luck! Hang in there!",
+   "note_fr": "Pour encourager avant un effort. Souvent écrit en kana : がんばって. Pour soi-même : がんばります.",
+   "note_en": "To encourage someone before an effort. Often written in kana: がんばって. For yourself: がんばります.",
+   "example": {
+    "tokens": [
+     {
+      "t": "明日",
+      "r": "あした"
+     },
+     {
+      "t": "の"
+     },
+     {
+      "t": "試験",
+      "r": "しけん"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "頑張って",
+      "r": "がんばって"
+     },
+     {
+      "t": "！"
+     }
+    ],
+    "fr": "Bon courage pour l'examen de demain !",
+    "en": "Good luck with tomorrow's exam!"
+   }
+  },
+  {
+   "id": "irasshaimase",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "いらっしゃいませ"
+    }
+   ],
+   "meaning_fr": "Bienvenue (dans un magasin)",
+   "meaning_en": "Welcome (in a shop)",
+   "note_fr": "Ce que disent les employés quand un client entre. On n'y répond pas : un petit signe de tête suffit.",
+   "note_en": "What the staff say when a customer comes in. You don't answer it: a small nod is enough.",
+   "example": {
+    "tokens": [
+     {
+      "t": "いらっしゃいませ"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "何名",
+      "r": "なんめい"
+     },
+     {
+      "t": "さまですか"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bienvenue. Vous êtes combien ?",
+    "en": "Welcome. How many are you?"
+   }
+  },
+  {
+   "id": "omedetou",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "おめでとうございます"
+    }
+   ],
+   "meaning_fr": "Félicitations",
+   "meaning_en": "Congratulations",
+   "note_fr": "Pour un anniversaire, une réussite, un mariage, et au nouvel an (あけまして おめでとう ございます).",
+   "note_en": "For a birthday, a success, a wedding, and at New Year (あけまして おめでとう ございます).",
+   "example": {
+    "tokens": [
+     {
+      "t": "お"
+     },
+     {
+      "t": "誕生日",
+      "r": "たんじょうび"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "おめでとうございます"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Joyeux anniversaire.",
+    "en": "Happy birthday."
+   }
+  },
+  {
+   "id": "daijoubu",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "大丈夫",
+     "r": "だいじょうぶ"
+    }
+   ],
+   "meaning_fr": "Ça va, pas de problème",
+   "meaning_en": "It's all right, no problem",
+   "note_fr": "Pour rassurer ou demander si ça va (大丈夫ですか). Attention : 大丈夫です veut aussi dire « non merci ».",
+   "note_en": "To reassure or to ask if someone is all right (大丈夫ですか). Careful: 大丈夫です can also mean \"no thanks\".",
+   "example": {
+    "tokens": [
+     {
+      "t": "大丈夫",
+      "r": "だいじょうぶ"
+     },
+     {
+      "t": "ですか"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Ça va ?",
+    "en": "Are you all right?"
+   }
+  },
+  {
+   "id": "shitsureishimasu",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "失礼",
+     "r": "しつれい"
+    },
+    {
+     "t": "します"
+    }
+   ],
+   "meaning_fr": "Excusez-moi (j'entre, je pars)",
+   "meaning_en": "Excuse me (coming in, leaving)",
+   "note_fr": "En entrant dans un bureau, en partant ou en raccrochant : « je me permets ».",
+   "note_en": "When entering an office, when leaving or hanging up: \"if you'll excuse me\".",
+   "example": {
+    "tokens": [
+     {
+      "t": "では"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "先",
+      "r": "さき"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "失礼",
+      "r": "しつれい"
+     },
+     {
+      "t": "します"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bon, je m'en vais avant vous.",
+    "en": "Well, I'll be leaving before you."
+   }
+  },
+  {
+   "id": "ojamashimasu",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "お"
+    },
+    {
+     "t": "邪魔",
+     "r": "じゃま"
+    },
+    {
+     "t": "します"
+    }
+   ],
+   "meaning_fr": "Je me permets d'entrer",
+   "meaning_en": "Sorry to intrude",
+   "note_fr": "En entrant chez quelqu'un : littéralement « je vais vous déranger ».",
+   "note_en": "When entering someone's home: literally \"I'm going to disturb you\".",
+   "example": {
+    "tokens": [
+     {
+      "t": "こんにちは"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "邪魔",
+      "r": "じゃま"
+     },
+     {
+      "t": "します"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Bonjour. Je me permets d'entrer.",
+    "en": "Hello. Sorry to intrude."
+   }
+  },
+  {
+   "id": "douzo",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "どうぞ"
+    }
+   ],
+   "meaning_fr": "Je vous en prie, allez-y",
+   "meaning_en": "Please, go ahead",
+   "note_fr": "En offrant quelque chose ou en laissant passer quelqu'un.",
+   "note_en": "When offering something or letting someone go first.",
+   "example": {
+    "tokens": [
+     {
+      "t": "お"
+     },
+     {
+      "t": "茶",
+      "r": "ちゃ"
+     },
+     {
+      "t": "を"
+     },
+     {
+      "t": "どうぞ"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Prenez du thé, je vous en prie.",
+    "en": "Please have some tea."
+   }
+  },
+  {
+   "id": "doumo",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "どうも"
+    }
+   ],
+   "meaning_fr": "Merci (bref), salut",
+   "meaning_en": "Thanks (short), hi",
+   "note_fr": "Un merci rapide ou un bonjour en passant. Plus poli : どうも ありがとう ございます.",
+   "note_en": "A quick thanks or a passing hello. More polite: どうも ありがとう ございます.",
+   "example": {
+    "tokens": [
+     {
+      "t": "どうも"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "ありがとう"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Merci bien.",
+    "en": "Thanks a lot."
+   }
+  },
+  {
+   "id": "ogenki",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "お"
+    },
+    {
+     "t": "元気",
+     "r": "げんき"
+    },
+    {
+     "t": "ですか"
+    }
+   ],
+   "meaning_fr": "Comment allez-vous ?",
+   "meaning_en": "How are you?",
+   "note_fr": "Pour quelqu'un qu'on n'a pas vu depuis un moment, pas chaque jour.",
+   "note_en": "For someone you haven't seen for a while, not every day.",
+   "example": {
+    "tokens": [
+     {
+      "t": "お"
+     },
+     {
+      "t": "久しぶり",
+      "r": "ひさしぶり"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "元気",
+      "r": "げんき"
+     },
+     {
+      "t": "ですか"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Ça fait longtemps. Comment allez-vous ?",
+    "en": "Long time no see. How are you?"
+   }
+  },
+  {
+   "id": "kiotsukete",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "気",
+     "r": "き"
+    },
+    {
+     "t": "を"
+    },
+    {
+     "t": "つけて"
+    }
+   ],
+   "meaning_fr": "Fais attention à toi",
+   "meaning_en": "Take care",
+   "note_fr": "À quelqu'un qui part en voyage, qui rentre tard ou qui sort sous la pluie.",
+   "note_en": "To someone setting off on a trip, going home late or heading out in the rain.",
+   "example": {
+    "tokens": [
+     {
+      "t": "雨",
+      "r": "あめ"
+     },
+     {
+      "t": "だから"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "気",
+      "r": "き"
+     },
+     {
+      "t": "を"
+     },
+     {
+      "t": "つけて"
+     },
+     {
+      "t": "ね"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Il pleut, fais attention.",
+    "en": "It's raining, be careful."
+   }
+  },
+  {
+   "id": "odaijini",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "お"
+    },
+    {
+     "t": "大事",
+     "r": "だいじ"
+    },
+    {
+     "t": "に"
+    }
+   ],
+   "meaning_fr": "Prends soin de toi",
+   "meaning_en": "Get well soon",
+   "note_fr": "À quelqu'un de malade ou de blessé.",
+   "note_en": "To someone who is ill or hurt.",
+   "example": {
+    "tokens": [
+     {
+      "t": "かぜ"
+     },
+     {
+      "t": "ですか"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "お"
+     },
+     {
+      "t": "大事",
+      "r": "だいじ"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Tu es enrhumé·e ? Soigne-toi bien.",
+    "en": "A cold? Get well soon."
+   }
+  },
+  {
+   "id": "chottomatte",
+   "kind": "phrase",
+   "tokens": [
+    {
+     "t": "ちょっと"
+    },
+    {
+     "t": "待って",
+     "r": "まって"
+    }
+   ],
+   "meaning_fr": "Attends un peu !",
+   "meaning_en": "Wait a moment!",
+   "note_fr": "Entre proches. Poli : ちょっと 待って ください.",
+   "note_en": "Among friends. Polite: ちょっと 待って ください.",
+   "example": {
+    "tokens": [
+     {
+      "t": "ちょっと"
+     },
+     {
+      "t": "待って",
+      "r": "まって"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "すぐ"
+     },
+     {
+      "t": "行く",
+      "r": "いく"
+     },
+     {
+      "t": "よ"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Attends un peu, j'arrive tout de suite.",
+    "en": "Wait a moment, I'm coming right away."
+   }
+  },
+  {
+   "id": "dokidoki",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "どきどき"
+    }
+   ],
+   "meaning_fr": "Le cœur qui bat fort",
+   "meaning_en": "Heart pounding",
+   "note_fr": "Le trac, l'émotion, l'amour : le cœur qui cogne.",
+   "note_en": "Nerves, excitement, love: the heart thumping.",
+   "example": {
+    "tokens": [
+     {
+      "t": "試験",
+      "r": "しけん"
+     },
+     {
+      "t": "の"
+     },
+     {
+      "t": "前",
+      "r": "まえ"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "どきどき"
+     },
+     {
+      "t": "します"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Avant l'examen, j'ai le cœur qui bat.",
+    "en": "Before the exam, my heart is pounding."
+   }
+  },
+  {
+   "id": "wakuwaku",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "わくわく"
+    }
+   ],
+   "meaning_fr": "Avoir hâte, tout excité",
+   "meaning_en": "Thrilled, can't wait",
+   "note_fr": "L'excitation joyeuse de ce qui va arriver.",
+   "note_en": "The happy excitement of something about to happen.",
+   "example": {
+    "tokens": [
+     {
+      "t": "明日",
+      "r": "あした"
+     },
+     {
+      "t": "から"
+     },
+     {
+      "t": "旅行",
+      "r": "りょこう"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "わくわく"
+     },
+     {
+      "t": "します"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Demain je pars en voyage. J'ai hâte !",
+    "en": "I'm going on a trip tomorrow. I can't wait!"
+   }
+  },
+  {
+   "id": "pekopeko",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぺこぺこ"
+    }
+   ],
+   "meaning_fr": "Le ventre vide",
+   "meaning_en": "Starving",
+   "note_fr": "おなかが ぺこぺこ : je meurs de faim. Aussi : s'incliner sans arrêt.",
+   "note_en": "おなかが ぺこぺこ: I'm starving. Also: bowing over and over.",
+   "example": {
+    "tokens": [
+     {
+      "t": "おなか"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "ぺこぺこ"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Je meurs de faim.",
+    "en": "I'm starving."
+   }
+  },
+  {
+   "id": "perapera",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぺらぺら"
+    }
+   ],
+   "meaning_fr": "Couramment",
+   "meaning_en": "Fluently",
+   "note_fr": "Parler une langue avec aisance.",
+   "note_en": "Speaking a language with ease.",
+   "example": {
+    "tokens": [
+     {
+      "t": "彼女",
+      "r": "かのじょ"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "日本語",
+      "r": "にほんご"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "ぺらぺら"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Elle parle japonais couramment.",
+    "en": "She speaks Japanese fluently."
+   }
+  },
+  {
+   "id": "yukkuri",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ゆっくり"
+    }
+   ],
+   "meaning_fr": "Lentement, tranquillement",
+   "meaning_en": "Slowly, at ease",
+   "note_fr": "En prenant son temps. ゆっくり してください : prenez votre temps, détendez-vous.",
+   "note_en": "Taking your time. ゆっくり してください: take your time, make yourself at home.",
+   "example": {
+    "tokens": [
+     {
+      "t": "もう"
+     },
+     {
+      "t": "少し",
+      "r": "すこし"
+     },
+     {
+      "t": "ゆっくり"
+     },
+     {
+      "t": "話して",
+      "r": "はなして"
+     },
+     {
+      "t": "ください"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Parlez un peu plus lentement, s'il vous plaît.",
+    "en": "Please speak a little more slowly."
+   }
+  },
+  {
+   "id": "nikoniko",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "にこにこ"
+    }
+   ],
+   "meaning_fr": "Tout sourire",
+   "meaning_en": "Smiling",
+   "note_fr": "Sourire doucement, l'air content.",
+   "note_en": "Smiling gently, looking happy.",
+   "example": {
+    "tokens": [
+     {
+      "t": "赤ちゃん",
+      "r": "あかちゃん"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "にこにこ"
+     },
+     {
+      "t": "しています"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Le bébé sourit.",
+    "en": "The baby is smiling."
+   }
+  },
+  {
+   "id": "kirakira",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "きらきら"
+    }
+   ],
+   "meaning_fr": "Ça scintille",
+   "meaning_en": "Sparkling",
+   "note_fr": "Ce qui brille : les étoiles, l'eau, des yeux.",
+   "note_en": "What shines: stars, water, eyes.",
+   "example": {
+    "tokens": [
+     {
+      "t": "星",
+      "r": "ほし"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "きらきら"
+     },
+     {
+      "t": "光って",
+      "r": "ひかって"
+     },
+     {
+      "t": "います"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Les étoiles scintillent.",
+    "en": "The stars are twinkling."
+   }
+  },
+  {
+   "id": "zaazaa",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ざあざあ"
+    }
+   ],
+   "meaning_fr": "Il pleut à verse",
+   "meaning_en": "Pouring rain",
+   "note_fr": "Le bruit d'une forte pluie.",
+   "note_en": "The sound of heavy rain.",
+   "example": {
+    "tokens": [
+     {
+      "t": "外",
+      "r": "そと"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "雨",
+      "r": "あめ"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "ざあざあ"
+     },
+     {
+      "t": "降って",
+      "r": "ふって"
+     },
+     {
+      "t": "います"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Dehors, il pleut à verse.",
+    "en": "It's pouring outside."
+   }
+  },
+  {
+   "id": "shitoshito",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "しとしと"
+    }
+   ],
+   "meaning_fr": "Une pluie fine",
+   "meaning_en": "Gentle rain",
+   "note_fr": "Une pluie calme et douce, qui dure.",
+   "note_en": "A quiet, soft rain that goes on.",
+   "example": {
+    "tokens": [
+     {
+      "t": "朝",
+      "r": "あさ"
+     },
+     {
+      "t": "から"
+     },
+     {
+      "t": "雨",
+      "r": "あめ"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "しとしと"
+     },
+     {
+      "t": "降って",
+      "r": "ふって"
+     },
+     {
+      "t": "います"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Il pleut doucement depuis ce matin.",
+    "en": "It's been drizzling since this morning."
+   }
+  },
+  {
+   "id": "gorogoro",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ごろごろ"
+    }
+   ],
+   "meaning_fr": "Traîner sans rien faire",
+   "meaning_en": "Lazing around",
+   "note_fr": "Rester allongé à ne rien faire ; aussi le grondement du tonnerre.",
+   "note_en": "Lying around doing nothing; also the rumble of thunder.",
+   "example": {
+    "tokens": [
+     {
+      "t": "日曜日",
+      "r": "にちようび"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "家",
+      "r": "いえ"
+     },
+     {
+      "t": "で"
+     },
+     {
+      "t": "ごろごろ"
+     },
+     {
+      "t": "しました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Dimanche, j'ai traîné à la maison.",
+    "en": "On Sunday I lazed around at home."
+   }
+  },
+  {
+   "id": "fuwafuwa",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ふわふわ"
+    }
+   ],
+   "meaning_fr": "Moelleux, léger",
+   "meaning_en": "Fluffy, soft",
+   "note_fr": "Doux et léger : un nuage, une crêpe, un chat.",
+   "note_en": "Soft and light: a cloud, a pancake, a cat.",
+   "example": {
+    "tokens": [
+     {
+      "t": "この"
+     },
+     {
+      "t": "パンケーキ"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "ふわふわ"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Ce pancake est tout moelleux.",
+    "en": "This pancake is so fluffy."
+   }
+  },
+  {
+   "id": "iraira",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "いらいら"
+    }
+   ],
+   "meaning_fr": "Énervé·e",
+   "meaning_en": "Irritated",
+   "note_fr": "À bout de patience, agacé.",
+   "note_en": "Out of patience, annoyed.",
+   "example": {
+    "tokens": [
+     {
+      "t": "電車",
+      "r": "でんしゃ"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "来なくて",
+      "r": "こなくて"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "いらいら"
+     },
+     {
+      "t": "しました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Le train ne venait pas, ça m'a énervé·e.",
+    "en": "The train didn't come, it got on my nerves."
+   }
+  },
+  {
+   "id": "nonbiri",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "のんびり"
+    }
+   ],
+   "meaning_fr": "Tranquillement, sans se presser",
+   "meaning_en": "Leisurely, relaxed",
+   "note_fr": "Prendre la vie doucement, se détendre.",
+   "note_en": "Taking life easy, relaxing.",
+   "example": {
+    "tokens": [
+     {
+      "t": "週末",
+      "r": "しゅうまつ"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "温泉",
+      "r": "おんせん"
+     },
+     {
+      "t": "で"
+     },
+     {
+      "t": "のんびり"
+     },
+     {
+      "t": "したい"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Ce week-end, je veux me détendre aux sources chaudes.",
+    "en": "This weekend I want to relax at a hot spring."
+   }
+  },
+  {
+   "id": "gussuri",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぐっすり"
+    }
+   ],
+   "meaning_fr": "Dormir profondément",
+   "meaning_en": "Sleeping soundly",
+   "note_fr": "Un sommeil profond, sans se réveiller.",
+   "note_en": "A deep sleep, without waking up.",
+   "example": {
+    "tokens": [
+     {
+      "t": "昨日",
+      "r": "きのう"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "ぐっすり"
+     },
+     {
+      "t": "寝ました",
+      "r": "ねました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Hier, j'ai dormi comme un loir.",
+    "en": "I slept like a log last night."
+   }
+  },
+  {
+   "id": "sorosoro",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "そろそろ"
+    }
+   ],
+   "meaning_fr": "Il est bientôt temps",
+   "meaning_en": "It's about time",
+   "note_fr": "Bientôt, doucement : そろそろ 帰ります, je vais y aller.",
+   "note_en": "Soon, slowly: そろそろ 帰ります, I'll be heading off.",
+   "example": {
+    "tokens": [
+     {
+      "t": "もう"
+     },
+     {
+      "t": "十時",
+      "r": "じゅうじ"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     },
+     {
+      "t": "そろそろ"
+     },
+     {
+      "t": "帰ります",
+      "r": "かえります"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Il est déjà dix heures. Je vais bientôt rentrer.",
+    "en": "It's already ten. I'll be heading home soon."
+   }
+  },
+  {
+   "id": "sukkiri",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "すっきり"
+    }
+   ],
+   "meaning_fr": "Rafraîchi, net",
+   "meaning_en": "Refreshed, clear",
+   "note_fr": "Se sentir léger et frais, ou un lieu bien rangé.",
+   "note_en": "Feeling light and fresh, or a tidy place.",
+   "example": {
+    "tokens": [
+     {
+      "t": "シャワー"
+     },
+     {
+      "t": "を"
+     },
+     {
+      "t": "浴びて",
+      "r": "あびて"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "すっきり"
+     },
+     {
+      "t": "しました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Une douche, et je me sens tout frais.",
+    "en": "I took a shower and feel refreshed."
+   }
+  },
+  {
+   "id": "pikapika",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぴかぴか"
+    }
+   ],
+   "meaning_fr": "Tout brillant",
+   "meaning_en": "Sparkling clean",
+   "note_fr": "Propre et brillant, comme neuf.",
+   "note_en": "Clean and shiny, like new.",
+   "example": {
+    "tokens": [
+     {
+      "t": "部屋",
+      "r": "へや"
+     },
+     {
+      "t": "を"
+     },
+     {
+      "t": "掃除して",
+      "r": "そうじして"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "ぴかぴか"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "なりました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "J'ai fait le ménage, la chambre brille.",
+    "en": "I cleaned the room and now it's spotless."
+   }
+  },
+  {
+   "id": "girigiri",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぎりぎり"
+    }
+   ],
+   "meaning_fr": "De justesse",
+   "meaning_en": "Just barely",
+   "note_fr": "Tout juste à la limite, de peu.",
+   "note_en": "Right at the limit, by a hair.",
+   "example": {
+    "tokens": [
+     {
+      "t": "電車",
+      "r": "でんしゃ"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "ぎりぎり"
+     },
+     {
+      "t": "間に合いました",
+      "r": "まにあいました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "J'ai eu le train de justesse.",
+    "en": "I just barely caught the train."
+   }
+  },
+  {
+   "id": "pokapoka",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ぽかぽか"
+    }
+   ],
+   "meaning_fr": "Bien au chaud",
+   "meaning_en": "Nice and warm",
+   "note_fr": "Une chaleur douce et agréable : le soleil, un bain.",
+   "note_en": "A gentle, pleasant warmth: sunshine, a bath.",
+   "example": {
+    "tokens": [
+     {
+      "t": "今日",
+      "r": "きょう"
+     },
+     {
+      "t": "は"
+     },
+     {
+      "t": "ぽかぽか"
+     },
+     {
+      "t": "して"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "気持ち",
+      "r": "きもち"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "いい"
+     },
+     {
+      "t": "です"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Il fait doux aujourd'hui, c'est agréable.",
+    "en": "It's nice and warm today, it feels good."
+   }
+  },
+  {
+   "id": "barabara",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "ばらばら"
+    }
+   ],
+   "meaning_fr": "Éparpillé, chacun de son côté",
+   "meaning_en": "Scattered, each on their own",
+   "note_fr": "En morceaux, en désordre, ou chacun séparément.",
+   "note_en": "In pieces, in disorder, or each separately.",
+   "example": {
+    "tokens": [
+     {
+      "t": "みんな"
+     },
+     {
+      "t": "、"
+     },
+     {
+      "t": "ばらばら"
+     },
+     {
+      "t": "に"
+     },
+     {
+      "t": "帰りました",
+      "r": "かえりました"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Tout le monde est rentré chacun de son côté.",
+    "en": "Everyone went home separately."
+   }
+  },
+  {
+   "id": "wanwan",
+   "kind": "mimetic",
+   "tokens": [
+    {
+     "t": "わんわん"
+    }
+   ],
+   "meaning_fr": "Ouaf ouaf",
+   "meaning_en": "Woof woof",
+   "note_fr": "L'aboiement du chien. Le chat, lui, fait にゃあ.",
+   "note_en": "A dog's bark. A cat goes にゃあ.",
+   "example": {
+    "tokens": [
+     {
+      "t": "犬",
+      "r": "いぬ"
+     },
+     {
+      "t": "が"
+     },
+     {
+      "t": "わんわん"
+     },
+     {
+      "t": "ほえて"
+     },
+     {
+      "t": "います"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    "fr": "Le chien aboie.",
+    "en": "The dog is barking."
+   }
+  }
+ ]
+}
