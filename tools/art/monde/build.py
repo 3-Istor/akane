@@ -12,6 +12,8 @@ Writes, deterministically (git status stays clean when nothing changed):
 - frontend/public/monde/maison@2x.webp|json and maison@3x.webp|json (PR 3): the house's room, its window's views
   and every object one puts in it (maison.py, objets.py), rasterized by Chrome and packed into WebP atlases with
   PixiJS's sprite sheet JSON (atlas.py); the engine takes @2x on a phone with 4 GB or less, @3x otherwise.
+- frontend/public/monde/lisiere-<season>.svg: the wood beyond the map, one seamless tile per season (lisiere.py),
+  drawn by the engine around an outdoor zone on a screen in landscape.
 - backend/content/monde/art.json: each art's world size, ground anchor (the point that stands on the prop's
   position), seasons, wind sway (degrees), and light points (lit in the evening and at night). The backend checks
   the zones' `art` against it and sends it to the app with the zone.
@@ -770,6 +772,7 @@ ROOM_OBJECTS = {
 def main(only=None, raster=True):
     import facades
     import lieux
+    import lisiere
     import maison
     import objets
     import pnj
@@ -816,6 +819,8 @@ def main(only=None, raster=True):
     for name, (text, _) in furniture.items():
         if not name.endswith("-cote") and not (only and name not in only):
             write(os.path.join("objets", f"{name}.svg"), text)  # the icon in the bag
+    if not only:
+        lisiere.write_all()
     for name in sorted(os.listdir(ZONES)):
         if name.endswith(".json"):
             with open(os.path.join(ZONES, name), encoding="utf-8") as fh:

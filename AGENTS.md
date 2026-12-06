@@ -435,7 +435,7 @@ Le monde, premiers pas (`#/monde`, switch `monde`, on by default, Labo fiche "en
 `docs/superpowers/specs/2026-12-05-monde.md`, section 13 PR 1, with `bible-lore.md`, `mouvement.md`, `etat-de-l-art.md`
 beside it): a paper-cut shrine seen from above in three quarters, open only once the day's session is done (`GET /api/monde`
 answers `{locked: true}` before, every other route 409; 403 when switched off), entered from Home under "Et maintenant ?"
-("Descendre au sanctuaire") or the Labo. The zone, Kon and the quests are JSON in `backend/content/monde/` (`zones/<id>.json`:
+("Descendre au sanctuaire"), Home's shrine picture or the Labo. On Home (`components/Shrine.jsx`, `world` from Home: the switch and the day's session) Kon has his own button over him (his anecdotes, as before); the rest of the picture is a link to `#/monde` growing into it (`data-vt="monde-shrine"`) once the session is done, and before it a button making Kon say the shrine opens after the session (`shrine.lockedLine`); the switch off, the whole picture is Kon's, as before. Home never imports the world. The zone, Kon and the quests are JSON in `backend/content/monde/` (`zones/<id>.json`:
 ASCII ground with a legend of materials, props `{id, art, x, y (half tiles allowed), solid, flip, name_*}`, inhabitants,
 named places, spawn; `pnj/<id>.json`; `quetes/<id>.json` with `talk` and `choose` steps; lines are story segments plus
 `fr`/`en`, `{name}` is the player's public name filled in by the browser), validated by `app/content/monde.py` and the
@@ -451,7 +451,7 @@ written in, accessory on its anchor, a blink frame) hopping a tile at a time and
 blinking (one walks up beside an inhabitant, never over their feet, and they turn toward you; an avatar that is Kon
 himself has a vermilion ring at its feet; a visit saved next to an inhabitant starts again at the spawn); at rest
 (nothing walks, turns or glides) frames are capped at 30 a second (20 in economy mode); under reduced motion no hop,
-particles or sway, the camera jumps and a move is a short fade, and frames are drawn only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. Tap to walk (A* in
+particles or sway, the camera jumps and a move is a short fade, and frames are drawn only when something changes; economy mode (resolution 1, half the particles) after 3 s under 40 fps. On a screen in landscape (a PC, a tablet) an outdoor zone stands over la lisière, the wood beyond the map (`frontend/public/monde/lisiere-<season>.svg`, one seamless tile per season by `tools/art/monde/lisiere.py`, called by `build.py`; tiles laid as plain sprites over the view only, dimmed and lit by the hour, under the zone's paper shadow and ink rim; a touch there walks nowhere; never loaded in portrait, `lisiereWanted` in `monde/motion.js`). Tap to walk (A* in
 `monde/map.js`, legs smoothed where clear), arrows/WASD/ZQSD and Enter, or "Aller à…" (a DOM list of Kon, named props and
 places). Everything read or answered is DOM over the canvas (`screens/Monde.jsx`, `components/monde/MondeLine.jsx`): Kon's
 lines with furigana, a gloss per word (its 🔊 only when the word has audio), the translation on demand, choices with the
