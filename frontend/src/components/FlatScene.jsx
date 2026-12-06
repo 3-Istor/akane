@@ -93,10 +93,13 @@ export function nearbyScenes(name) {
   return out.sort((a, b) => key(a) - key(b)).map((s) => sceneOf(s.season, s.part))
 }
 
-// The nearest scene (and density) whose atlas is in the service worker's cache, or null. `has(url)` answers whether
-// a URL is cached (CacheStorage in the page by default).
+// The nearest scene (and density) whose atlas is in the service worker's cache, or null: this very scene at the
+// other density first (the one asked for failed), then the others. `has(url)` answers whether a URL is cached
+// (CacheStorage in the page by default).
 export async function cachedScene(name, urls = {}, density = '2x', has = cachedUrl) {
   const other = density === '3x' ? '2x' : '3x'
+  const own = atlasUrl(urls, name, other)
+  if (hasFlat(name) && own && (await has(own))) return { name, density: other }
   for (const scene of nearbyScenes(name)) {
     if (!hasFlat(scene)) continue
     for (const d of [density, other]) {
@@ -188,7 +191,7 @@ export default function FlatScene({ name, className = '', viewBox }) {
     const el = host.current
     if (!model || model.name !== shown.name || !el || typeof ResizeObserver !== 'function') return undefined
     const scene = shown.name
-    const own = scene === name // this hour's scene, not the nearest kept one
+    const own = shown.density === null // this hour's scene as picked, not a kept one drawn in its place
     const density = shown.density ?? pickDensity(el.clientWidth || 340, globalThis.devicePixelRatio || 1, model.frame.width)
     const url = atlasUrl(model.urls, scene, density)
     if (!url) {

@@ -105,6 +105,8 @@ describe('the shrine offline', () => {
     expect(await cachedScene('scene-hiver-nuit', urls, '2x', has)).toEqual({ name: 'scene-nuit', density: '3x' })
     expect(await cachedScene('scene-hiver-soir', urls, '2x', has)).toEqual({ name: 'scene-hiver-jour', density: '2x' })
     expect(await cachedScene('scene-hiver-matin', urls, '2x', async () => false)).toBeNull()
+    // This very scene kept at the other density (the screen turned since): drawn before any other scene.
+    expect(await cachedScene('scene-nuit', urls, '2x', has)).toEqual({ name: 'scene-nuit', density: '3x' })
   })
 
   it('falls back to a shrine scene the service worker precaches', async () => {
