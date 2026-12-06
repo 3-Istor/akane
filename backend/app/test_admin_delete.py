@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.database import Base
 from app.models import (
     Achievement, AnswerLog, Card, ComponentProgress, ComponentRound, KanjiStory, DayLog, EarTrial, EarWord, EpisodeView, Event, ExpeditionLog, Idea, IdeaVote, Item, JlptAttempt,
-    JlptResponse, LookupLog, Message, NightPlan, NightTrace, Profile, Reaction, ReviewLog, ScenePractice, Story,
+    JlptResponse, KanaCard, LookupLog, Message, NightPlan, NightTrace, Profile, Reaction, ReviewLog, ScenePractice, Story,
     StoryAnswer, StoryRead, TimeSpent, TwinGroup, TwinRound, User, Vigil, WorldAction, WorldItem, WorldPlayer, WritingCard, WritingChar,
 )
 
@@ -68,6 +68,8 @@ def own_everything(db, uid: int, other: int, item: Item, story: Story) -> None:
         WritingChar(user_id=uid, char="日"),
         WritingCard(user_id=uid, key=f"w:{item.slug}", state=2, stability=3.0, difficulty=5.0, due=NOW, reviews=1),
         WritingCard(user_id=uid, key=f"s:{story.slug}:0", state=1, step=0, due=NOW),
+        KanaCard(user_id=uid, char="あ", mode="sound", state=2, stability=3.0, difficulty=5.0, due=NOW, reviews=2,
+                 lapses=0, introduced_at=NOW),
         TwinGroup(user_id=uid, key="a+b", due=NOW),
         TwinRound(user_id=uid, key="a+b", source="practice", total=3, correct=3),
         ComponentProgress(user_id=uid, component="氵", step=1, due=NOW, learned_at=NOW, updated_at=NOW),
@@ -99,7 +101,7 @@ def test_every_table_owned_by_a_user_is_in_this_test():
     """A new table with a user column must get a row in own_everything (the delete is generic; this test is not)."""
     covered = {"cards", "review_logs", "answer_logs", "lookup_logs", "story_answers", "profiles", "events",
                "ear_trials", "jlpt_attempts", "jlpt_responses", "messages", "reactions", "ideas", "idea_votes",
-               "vigils", "expedition_logs", "night_plans", "night_traces", "writing_chars", "writing_cards",
+               "vigils", "expedition_logs", "night_plans", "night_traces", "writing_chars", "writing_cards", "kana_cards",
                "twin_groups", "twin_rounds", "component_progress", "component_rounds", "kanji_stories", "scene_practice", "ear_words", "time_spent", "world_players", "world_items", "world_actions", "episode_views", "achievements", "story_reads",
                "day_logs"}
     assert {t.name for t, _ in user_columns()} == covered

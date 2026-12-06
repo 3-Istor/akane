@@ -30,6 +30,8 @@ const Jlpt = screen(() => import('./screens/Jlpt.jsx'))
 const JlptDrill = screen(() => import('./screens/JlptDrill.jsx'))
 const JlptTest = screen(() => import('./screens/JlptTest.jsx'))
 const Kanji = screen(() => import('./screens/Kanji.jsx'))
+// Débutants: le chemin des kana and its table.
+const KanaPath = screen(() => import('./screens/KanaPath.jsx'))
 const Ideas = screen(() => import('./screens/Ideas.jsx'))
 const Labo = screen(() => import('./screens/Labo.jsx'))
 const Me = screen(() => import('./screens/Me.jsx'))
@@ -105,6 +107,8 @@ export const ROUTE_SCREENS = {
   konExtra: KonExtra,
   episodes: Episodes,
   episode: Episode,
+  kana: KanaPath,
+  kanaTable: KanaPath,
 }
 
 // The chunk of the screen the page opens on, fetched before the first render (main.jsx) so it is drawn at once.
@@ -220,6 +224,8 @@ function Screen({ name, params }) {
   if (name === 'konExtra') return <KonExtra />
   if (name === 'episodes') return <Episodes />
   if (name === 'episode') return <Episode key={params.id} id={params.id} />
+  if (name === 'kana') return <KanaPath />
+  if (name === 'kanaTable') return <KanaPath table />
   return <NotFound />
 }
 

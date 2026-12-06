@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import en from './en.js'
 import atelier from './atelier.js'
+import debut from './debut.js'
+import kana from './kana.js'
 import ecrire from './ecrire.js'
 import episodes from './episodes.js'
 import fr from './fr.js'
@@ -38,6 +40,8 @@ const PARTS = [
   },
   { texts: episodes, by: 'screens/Episodes.jsx', readers: /^(screens\/Episodes?\.jsx|lib\/episode\.js)$/ },
   { texts: labo, by: 'screens/Labo.jsx', readers: /^(screens\/Labo\.jsx|components\/labo\/\w+Demo\.jsx|components\/labo\/DemoCard\.jsx|lib\/twins\.js)$/ },
+  { texts: debut, by: 'components/debut/texts.js', readers: /^(components\/debut\/\w+\.jsx|screens\/Placement\.jsx)$/ },
+  { texts: kana, by: 'screens/KanaPath.jsx', readers: /^(screens\/KanaPath\.jsx|components\/kana\/\w+\.jsx)$/ },
   { texts: kanjinav, by: 'components/kanji/KanjiNav.jsx', readers: /^components\/kanji\/KanjiNav\.jsx$/ },
   { texts: origins, by: 'components/origins/Origin.jsx', readers: /^components\/origins\/Origin\.jsx$/ },
   { texts: placement, by: 'screens/Placement.jsx', readers: /^screens\/Placement\.jsx$/ },

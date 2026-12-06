@@ -26,8 +26,15 @@ def story_word_due(now: datetime, i: int) -> datetime:
     return datetime.combine(day, time(0), tzinfo=days.PARIS).astimezone(timezone.utc)
 
 
-def placement_items(db: Session) -> list[PlacementItemOut]:
-    items = db.scalars(select(Item).where(Item.kind == "word").order_by(Item.freq_rank, Item.id)).all()
+def placement_items(db: Session, user: User | None = None) -> list[PlacementItemOut]:
+    """50 words spread over the frequency ranks. A learner on le chemin des kana is asked only words whose reading
+    they can read (kana_path.placement_pool): never a word they could only answer "je n'arrive pas à le lire"."""
+    from app.services import kana_path
+
+    if user is not None and kana_path.on_path(user):
+        items = kana_path.placement_pool(db, user)
+    else:
+        items = db.scalars(select(Item).where(Item.kind == "word").order_by(Item.freq_rank, Item.id)).all()
     n = len(items)
     if n > PLACEMENT_SIZE:
         items = [items[i * n // PLACEMENT_SIZE] for i in range(PLACEMENT_SIZE)]

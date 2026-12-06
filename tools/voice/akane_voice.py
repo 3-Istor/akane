@@ -333,6 +333,19 @@ def collect_jobs(content: Path, only: str | None, overrides: list[dict] | None =
             rel = f"jlpt/{it['id']}"
             add({"key": rel, "rel": rel, "text": "".join(it["script"]),
                  "extra": {"level": it.get("level"), "type": it.get("type")}})
+    if only in (None, "kana"):
+        # Le chemin des kana (backend/content/kana/kana.json): one short file per sound, said from its hiragana; a
+        # katakana shares its hiragana's file (same `audio` name), a rule (っ, long vowels) has none.
+        kana_file = content / "kana" / "kana.json"
+        if kana_file.exists():
+            lessons = json.loads(kana_file.read_text(encoding="utf-8"))["lessons"]
+            for lesson in lessons:
+                if lesson["script"] != "hira":
+                    continue
+                for k in lesson["kana"]:
+                    if k.get("audio"):
+                        rel = f"kana/{k['audio']}"
+                        add({"key": rel, "rel": rel, "text": k["k"], "extra": {"kana": k["k"]}})
     return jobs
 
 
@@ -547,7 +560,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("--style", type=int, required=True)
     sp.add_argument("--out", required=True)
-    sp.add_argument("--only", choices=["words", "examples", "stories", "jlpt"])
+    sp.add_argument("--only", choices=["words", "examples", "stories", "jlpt", "kana"])
     sp.add_argument("--limit", type=int, default=0)
     sp.add_argument("--workers", type=int, default=2)
     sp.add_argument("--speed", type=float, default=None,

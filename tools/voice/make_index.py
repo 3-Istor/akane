@@ -67,6 +67,17 @@ def jlpt_index(manifest: dict, audio_dir: Path, overrides: list[dict]) -> list[s
     return sorted(ready)
 
 
+def kana_index(manifest: dict, audio_dir: Path) -> list[str]:
+    """The sound names of le chemin des kana whose file is there (kana/<name>.m4a), sorted: the app draws a sound button
+    only for those."""
+    return sorted(
+        entry["path"][len("kana/"):-len(".m4a")]
+        for entry in manifest.get("files", {}).values()
+        if entry.get("path", "").startswith("kana/") and entry["path"].endswith(".m4a")
+        and (audio_dir / entry["path"]).is_file()
+    )
+
+
 def slow_index(manifest: dict, slow_dir: Path, normal_speed: float) -> dict:
     """slow/index.json: {ratio, words: [slug], stories: {slug: ["NN", ...]}}, only for the .m4a files really there.
     ratio is the slow speed over the normal one: the app plays a slow file at (chosen rate / ratio)."""
@@ -142,6 +153,9 @@ def write_index(audio_dir: Path) -> Path:
 
         overrides = akane_voice.load_readings(akane_voice.DEFAULT_READINGS)
         _write_json(audio_dir / "jlpt" / "index.json", jlpt_index(manifest, audio_dir, overrides))
+    # Le chemin des kana: only the sounds whose file is there.
+    if (audio_dir / "kana").is_dir():
+        _write_json(audio_dir / "kana" / "index.json", kana_index(manifest, audio_dir))
     # The slow variant (akane_voice.py build --slow), when it was copied in: slow/index.json.
     if (audio_dir / "slow" / "manifest.json").is_file():
         write_slow_index(audio_dir / "slow", float(manifest.get("speed") or 0.95))

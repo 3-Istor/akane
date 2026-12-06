@@ -52,6 +52,10 @@ def seed() -> None:
         if db.scalar(select(Card.id).where(Card.user_id == user.id)):
             return
         user.placement_done = True
+        # Brian: an account from before the levels (migration 0037 backfills "kana"), whose long history keeps the
+        # gentle level offer away; the seed's few days of reviews would not, so it is answered here.
+        user.kana_level = "kana"
+        user.level_offer = "dismissed"
         items = db.scalars(select(Item).order_by(Item.freq_rank).limit(60)).all()
         for n, item in enumerate(items):
             last = now - timedelta(days=1 + n % 6)

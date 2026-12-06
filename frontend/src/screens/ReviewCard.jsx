@@ -6,6 +6,7 @@ import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
 import ListenWord from '../components/ListenWord.jsx'
 import { KanjiButtons } from '../components/kanji/KanjiSheet.jsx'
+import { Romaji as RomajiHint } from '../components/debut/Lazy.jsx'
 import { WordOrigin } from '../components/origins/LazyOrigin.jsx'
 import { exampleUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
@@ -314,6 +315,8 @@ const ReviewCard = forwardRef(function ReviewCard(
       </div>
       {revealed && onKanji && <KanjiButtons chars={kanjiIn(item.jp)} word={item.jp} onOpen={onKanji} className="review-card__kanji" />}
       {revealed && <WordOrigin slug={item.slug} className="review-card__origin" />}
+      {/* Débutants: the rōmaji crutch of the word (its reading once turned), only on le chemin des kana. */}
+      <RomajiHint key={`${card.card_id}-${revealed}`} text={revealed ? item.reading : item.jp} className="review-card__romaji" />
       {peekable && (
         <button
           type="button"

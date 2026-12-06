@@ -17,6 +17,7 @@ from app.content import atelier as atelier_content
 from app.content import kanji as kanji_content
 from app.content import twins as twins_content
 from app.content import expressions as expressions_content
+from app.content import kana as kana_content
 from app.content import quartiers as quartiers_content
 from app.content import origins as origins_content
 from app.models import Item, Story
@@ -84,6 +85,9 @@ def sync(db: Session, content_dir: Path = DEFAULT_CONTENT_DIR) -> SyncReport:
     # Écrire, le parcours: the expressions to write stay in their file (read by the app); checked here.
     if (content_dir / "writing" / "expressions.json").exists():
         expressions_content.load(content_dir / "writing" / "expressions.json")
+    # Le chemin des kana: the lessons stay in their file (read by the app); checked here.
+    if (content_dir / "kana" / "kana.json").exists():
+        kana_content.load(content_dir / "kana" / "kana.json")
     # Les quartiers (districts and the rings of their words) stay in their files; checked against the words here.
     if (content_dir / "quartiers.json").exists():
         themes = _themes_of(content_dir / "words")

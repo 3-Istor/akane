@@ -55,6 +55,10 @@ const S = {
   xu: { label: 'Xu, Chang & Perfetti, 2014', url: 'https://www.lrdc.pitt.edu/perfettilab/pubpdfs/ChineseRadicalBasedGrouping.pdf' },
   tamaoka: { label: 'Tamaoka & Yamada, 2000', url: 'https://hiroshima.repo.nii.ac.jp/records/2008715' },
   toyoda: { label: 'Toyoda, 2000', url: 'https://benjamins.com/catalog/aral.23.1.01toy' },
+  // Le chemin des kana (débutants): picture-and-sound mnemonics for hiragana, none for katakana
+  // (docs/research/idees-recherche.md, ajout du 06/12/2026).
+  matsunaga03: { label: 'Matsunaga, 2003 (Quackenbush & Ohso, 1983)', url: 'https://jpf.repo.nii.ac.jp/record/337/files/Sekai13_matsunaga.pdf' },
+  matsunaga09: { label: 'Matsunaga, 2009', url: 'https://doaj.org/article/af5ca5db2c014ed2aa0b0dbf67be6406' },
   flaherty: {
     label: 'Flaherty & Noguchi, 1998',
     url: 'https://jalt-publications.org/jj/articles/2769-effectiveness-different-approaches-kanji-education-second-language-learners',
@@ -92,6 +96,8 @@ export const FEATURES = [
   f('profile', 'live', '印', { href: '#/profil' }),
   f('week', 'live', '灯', { href: '#/' }),
   f('placement', 'live', '始', { href: '#/placement' }),
+  // Débutants: in place for the learners who start with the kana (their level), no switch.
+  f('kana_path', 'live', 'か', { href: '#/kana/tableau', source: [S.matsunaga03, S.matsunaga09] }),
   // Mon bilan: two sources, true vs desired retention and the interference of related words that spacing reduces.
   f('bilan', 'live', '振', { href: '#/bilan', source: [S.retention, S.nakata] }),
   // Les quartiers du sanctuaire: in place, no switch (as Mon bilan); no study behind the map itself.

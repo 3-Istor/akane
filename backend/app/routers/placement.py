@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api/placement", tags=["placement"])
 
 @router.get("", response_model=PlacementOut)
 def get_placement(user: User = Depends(current_user), db: Session = Depends(get_db)):
-    return PlacementOut(items=service.placement_items(db))
+    return PlacementOut(items=service.placement_items(db, user))
 
 
 @router.post("", response_model=PlacementResult)

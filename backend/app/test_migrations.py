@@ -633,9 +633,10 @@ def test_migrations_form_one_ordered_chain():
     0023 temps passé, 0024 mots connus à l'oreille, 0025 une réponse JLPT par item, 0026 index de review_logs,
     0027 plafond de la séance, 0028 le monde, 0029 le carnet de Kon, 0030 les quartiers, 0032 les objets du monde:
     numbered after the 0031 another open branch may add, chained on 0030; 0033 ma maison, the world's writes; 0034 les
-    épisodes; 0035 écrire dans la séance; 0036 l'atelier des composants)."""
+    épisodes; 0035 écrire dans la séance; 0036 l'atelier des composants; 0037 les débutants)."""
     script = ScriptDirectory.from_config(Config(str(BACKEND_DIR / "alembic.ini")))
-    assert script.get_heads() == ["0036"]
+    assert script.get_heads() == ["0037"]
+    assert script.get_revision("0037").down_revision == "0036"
     assert script.get_revision("0036").down_revision == "0035"
     assert script.get_revision("0035").down_revision == "0034"
     assert script.get_revision("0034").down_revision == "0033"
@@ -681,5 +682,35 @@ def test_atelier_migration_adds_two_tables_and_downgrades(tmp_path, monkeypatch)
     with sqlite3.connect(db_path) as c:
         tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert not {"component_progress", "component_rounds", "kanji_stories"} & tables and "episode_views" in tables
+    upgrade_to_head(db_path, monkeypatch)
+    assert applied_revision(db_path) == head_revision()
+
+
+def test_debutants_migration_backfills_kana_and_adds_kana_cards(tmp_path, monkeypatch):
+    """Additive: three nullable columns and a table the previous release (at 0036) never reads. Every existing account
+    reads kana (never shown the onboarding), with no level chosen by the learner and no offer answered."""
+    db_path = tmp_path / "app.db"
+    upgrade_to(db_path, monkeypatch, "0036")
+    with sqlite3.connect(db_path) as c:
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (1, 's', 'B', 8, 1, '2026-12-01')")
+    upgrade_to(db_path, monkeypatch, "0037")
+    with sqlite3.connect(db_path) as c:
+        assert c.execute("SELECT kana_level, level_set_at, level_offer FROM users").fetchone() == ("kana", None, None)
+        cols = {r[1] for r in c.execute("PRAGMA table_info(kana_cards)")}
+        assert {"user_id", "char", "mode", "state", "due", "reviews", "lapses", "introduced_at"} <= cols
+        c.execute("INSERT INTO kana_cards (user_id, char, mode, state, due, reviews, lapses, introduced_at) "
+                  "VALUES (1, 'あ', 'sound', 1, '2026-12-06', 0, 0, '2026-12-06')")
+        with pytest.raises(sqlite3.IntegrityError):
+            c.execute("INSERT INTO kana_cards (user_id, char, mode, state, due, reviews, lapses, introduced_at) "
+                      "VALUES (1, 'あ', 'sound', 1, '2026-12-06', 0, 0, '2026-12-06')")
+        # The previous release's code creates users without the new columns: they stay empty (a new account).
+        c.execute("INSERT INTO users (id, sub, display_name, new_per_day, placement_done, created_at) "
+                  "VALUES (2, 't', 'F', 8, 0, '2026-12-06')")
+        assert c.execute("SELECT kana_level FROM users WHERE id = 2").fetchone() == (None,)
+    downgrade_to(db_path, monkeypatch, "0036")
+    with sqlite3.connect(db_path) as c:
+        assert "kana_level" not in {r[1] for r in c.execute("PRAGMA table_info(users)")}
+        assert "kana_cards" not in {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     upgrade_to_head(db_path, monkeypatch)
     assert applied_revision(db_path) == head_revision()

@@ -88,10 +88,10 @@ Chaque écran : son chunk et ce qu'il importe que le premier chargement n'apport
 | Writing | 40,2 Ko | 48 Ko | | Bilan | 9,1 Ko | 13 Ko |
 | Mistakes | 21,8 Ko | 27 Ko | | Jlpt, JlptTest, Scenes | 8,4 à 8,5 Ko | 12 Ko |
 | Settings | 20,2 Ko | 25 Ko | | Villager, Twins | 8,0 et 7,6 Ko | 11 Ko |
-| Kanji | 19,0 Ko | 23 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
+| Kanji | 23,3 Ko | 24 Ko | | Place, Village, Ideas | 6,7 à 6,8 Ko | 10 Ko |
 | Dojo | 16,9 Ko | 21 Ko | | Me, Profile | 16,9 et 4,7 Ko | 20 et 8 Ko |
 | Admin | 16,5 Ko | 20 Ko | | Survival, Vigil | 4,9 et 3,2 Ko | 8 et 7 Ko |
-| Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 2,0 et 1,9 Ko | 5 Ko |
+| Pitfalls | 2,8 Ko | 6 Ko | | Placement, Stories | 8,6 et 1,9 Ko | 10 et 5 Ko |
 
 Monde : 22,5 Ko avant la PR 4 (les voisins), 25,0 Ko après (l'interrogation de la présence, la visite d'une maison,
 leurs mots) ; les feuilles des voisins et leurs styles vont dans leur propre morceau, chargé au premier usage. Budget
@@ -116,6 +116,18 @@ Ma maison (PR 3, 6 décembre) : l'écran passe à 21,7 Ko (budget 25 Ko inchang�
 de la maison (pièce, vues de la fenêtre, meubles) sont un atlas WebP : `maison@2x` 44 Ko (1024 x 756 px) pour un
 téléphone de 4 Go ou moins, `maison@3x` 73 Ko (2048 x 992 px) sinon, bien sous la limite de 1,5 Mo de la conception
 (vérifiée par `backend/app/test_house.py`).
+
+**Les débutants** (6 décembre, `docs/superpowers/specs/2026-12-06-debutants-design.md`) : le chemin des kana
+(`KanaPath`, 25,1 Ko avec le carré d'écriture partagé, son tableau et ses chaînes `i18n/kana.js`) reste sous le budget
+par défaut d'un écran nouveau (40 Ko). `Placement` passe de 2,0 à 8,6 Ko (« Où en es-tu ? », le test des kana de deux
+minutes, leurs chaînes `i18n/debut.js`) : budget relevé de 5 à 10 Ko pour cela. `Kanji` passe à 23,3 Ko : la fiche
+du Labo « Le chemin des kana » et ses deux sources vivent dans `lib/features.js`, que l'écran charge avec
+`lib/labo.js` ; budget relevé de 23 à 24 Ko. L'aide en rōmaji et la ligne « S'ouvre quand tu lis les hiragana »
+sont un morceau à part (`components/debut/Lazy.jsx`, 0,6 Ko, qui ne charge le reste que pour un apprenant du
+chemin) : `Session` passe de 49,6 à 50,5 Ko et `Story` de 45,8 à 46,7 Ko, dans leurs budgets. Le chunk principal
+passe de 148,2 à 149,0 Ko (budget 150 Ko inchangé) : la ligne de l'Accueil, le bouton du chemin, la fiche du Labo.
+L'offre « Tu veux indiquer ton vrai niveau ? » est un morceau à part (`LevelOffer`), chargé seulement quand
+`GET /api/me` la propose.
 
 **Les épisodes** (6 décembre, `docs/superpowers/specs/2026-12-06-episodes-design.md`) : le lecteur `Episode` fait
 13,6 Ko et la liste `Episodes` 3,6 Ko, sous le budget par défaut d'un écran nouveau (40 Ko), sans ligne à part dans
@@ -351,7 +363,9 @@ dans le même processus, quelques secondes après (cache mémoire chaud, l'ancie
   d'écriture, ni le dictionnaire anglais, ni les SVG du sanctuaire (l'Accueil dessine leurs atlas), sauf celui de
   `scene-jour` (voir « Sanctuaire hors ligne »). 588 Ko gzip en 184 fichiers (572 Ko en 181 avant ce SVG), budget
   `serviceWorker.precacheGzip` 650 Ko, inchangé. Une nouvelle version ne télécharge que les fichiers dont
-  le nom (le contenu) a changé.
+  le nom (le contenu) a changé. Les débutants (6 décembre) : 637,3 Ko en 210 fichiers avant, 653,1 Ko en 222 après
+  (le chemin des kana, son tableau, l'écran d'arrivée et le test des kana, chacun dans son morceau) : budget relevé
+  de 650 à 670 Ko pour cela.
 - `/assets/` : le cache d'abord, sinon le réseau puis gardé (polices et atlas la première fois qu'ils servent ; ceux de
   la visite d'avant l'installation sont signalés par la page, `keep`). Routes statiques (Chrome 123 et plus) : `/api/*`
   au réseau et le JS et le CSS de `/assets/` depuis le cache sans réveiller le script.

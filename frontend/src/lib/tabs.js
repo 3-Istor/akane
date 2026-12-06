@@ -33,6 +33,7 @@ const TAB_OF = {
   twin: 'practice',
   atelier: 'practice',
   scenes: 'practice',
+  kanaTable: 'practice',
 
   me: 'me',
   settings: 'me',

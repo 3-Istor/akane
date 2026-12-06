@@ -1,0 +1,2244 @@
+{
+ "_doc": "Le chemin des kana (docs/superpowers/specs/2026-12-06-debutants-design.md): lessons in teaching order, hiragana then katakana. Hand-written; checked by app/content/kana.py in the content sync. Tricks (trick_*) are original, written for Akane.",
+ "lessons": [
+  {
+   "id": "h-a",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "あ",
+     "r": "a",
+     "audio": "a",
+     "trick_fr": "Une croix et une grande boucle : un **a**crobate tourne autour de son mât.",
+     "trick_en": "A cross and a big loop: an **a**crobat swinging round a pole.",
+     "look": [
+      "お"
+     ],
+     "write": true
+    },
+    {
+     "k": "い",
+     "r": "i",
+     "audio": "i",
+     "trick_fr": "Deux petits traits côte à côte : deux **i** qui ont perdu leur point.",
+     "trick_en": "Two short strokes side by side: two letters **i** that lost their dots.",
+     "look": [
+      "り"
+     ],
+     "write": true
+    },
+    {
+     "k": "う",
+     "r": "u",
+     "audio": "u",
+     "trick_fr": "Un trait posé sur une oreille tendue : on entend « **ou** ! ».",
+     "trick_en": "A dash over a cupped ear: you hear \"**oo**!\".",
+     "look": [
+      "つ",
+      "ら"
+     ],
+     "write": true
+    },
+    {
+     "k": "え",
+     "r": "e",
+     "audio": "e",
+     "trick_fr": "Une danseuse lance la jambe en criant « **hé** ! ».",
+     "trick_en": "A dancer kicking out a leg and calling \"**eh**!\".",
+     "look": [
+      "ん"
+     ],
+     "write": true
+    },
+    {
+     "k": "お",
+     "r": "o",
+     "audio": "o",
+     "trick_fr": "Comme あ, avec une goutte d'**eau** qui saute sur la droite.",
+     "trick_en": "Like あ, with a drop flying off to the right: \"**oh**!\".",
+     "look": [
+      "あ",
+      "む"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "Les cinq voyelles. Tout le japonais se construit dessus : a, i, ou, é, o, toujours brèves et nettes.",
+   "note_en": "The five vowels. Everything is built on them: a, i, u, e, o, always short and clear."
+  },
+  {
+   "id": "h-ka",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "か",
+     "r": "ka",
+     "audio": "ka",
+     "trick_fr": "Une lame et une goutte : le **ca**nif a glissé.",
+     "trick_en": "A blade and a drop: the **ca**rving knife slipped.",
+     "look": [
+      "が",
+      "や"
+     ],
+     "write": true
+    },
+    {
+     "k": "き",
+     "r": "ki",
+     "audio": "ki",
+     "trick_fr": "Deux barreaux et un crochet : « **qui** a laissé son échelle ici ? ».",
+     "trick_en": "Two rungs and a curl: a tiny ladder for a **ki**d.",
+     "look": [
+      "さ",
+      "ち"
+     ],
+     "write": true
+    },
+    {
+     "k": "く",
+     "r": "ku",
+     "audio": "ku",
+     "trick_fr": "Un bras plié : le **cou**de.",
+     "trick_en": "An arrowhead pointing back: \"**Coo**l, go back!\".",
+     "look": [
+      "へ",
+      "し"
+     ],
+     "write": true
+    },
+    {
+     "k": "け",
+     "r": "ke",
+     "audio": "ke",
+     "trick_fr": "Un poteau et une petite croix de bois : le **quai** où l'on amarre les barques.",
+     "trick_en": "A post next to a small cross: a **ke**ttle hanging on its hook.",
+     "look": [
+      "は",
+      "に"
+     ],
+     "write": true
+    },
+    {
+     "k": "こ",
+     "r": "ko",
+     "audio": "ko",
+     "trick_fr": "Deux traits allongés l'un au-dessus de l'autre : deux **co**pains qui font la sieste.",
+     "trick_en": "Two lines lying one above the other: two **co**-workers napping.",
+     "look": [
+      "い",
+      "に"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne k : un k devant chaque voyelle.",
+   "note_en": "The k row: a k before each vowel."
+  },
+  {
+   "id": "h-sa",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "さ",
+     "r": "sa",
+     "audio": "sa",
+     "trick_fr": "Une croix sur une courbe : un **sa**ge à la barbe recourbée.",
+     "trick_en": "A cross over a curve: someone **sa**wing a log.",
+     "look": [
+      "ち",
+      "き"
+     ],
+     "write": true
+    },
+    {
+     "k": "し",
+     "r": "shi",
+     "audio": "shi",
+     "trick_fr": "Une mèche qui tombe : le **chi**gnon s'est défait.",
+     "trick_en": "A single lock of hair: **she** let her hair down.",
+     "look": [
+      "つ",
+      "く"
+     ],
+     "write": true
+    },
+    {
+     "k": "す",
+     "r": "su",
+     "audio": "su",
+     "trick_fr": "Un nœud sur une ficelle qui pend : la **sou**ris grimpe à la corde.",
+     "trick_en": "A knot on a hanging string: a baby's **soo**ther dangling from its cord.",
+     "look": [
+      "む",
+      "お"
+     ],
+     "write": true
+    },
+    {
+     "k": "せ",
+     "r": "se",
+     "audio": "se",
+     "trick_fr": "Une étagère accrochée au mur : « **c'est** haut ! ».",
+     "trick_en": "A tall shelf on the wall: \"**Say**, who hung that?\".",
+     "look": [
+      "さ",
+      "や"
+     ],
+     "write": true
+    },
+    {
+     "k": "そ",
+     "r": "so",
+     "audio": "so",
+     "trick_fr": "Un zigzag qui dégringole : un **seau** dévale les marches.",
+     "trick_en": "A zigzag tumbling down: a **so**da can rolling down the stairs.",
+     "look": [
+      "ろ",
+      "る"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne s. Attention : し se dit « chi », pas « si ».",
+   "note_en": "The s row. Careful: し sounds shi, not si."
+  },
+  {
+   "id": "h-ta",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "た",
+     "r": "ta",
+     "audio": "ta",
+     "trick_fr": "Une croix plantée près de deux cailloux : le **ta**s de pierres qui balise le sentier.",
+     "trick_en": "A cross planted by two stones: a **ta**lly marker on a trail.",
+     "look": [
+      "な",
+      "に"
+     ],
+     "write": true
+    },
+    {
+     "k": "ち",
+     "r": "chi",
+     "audio": "chi",
+     "trick_fr": "Un 5 vu dans un miroir : le **chi**ffre cinq à l'envers.",
+     "trick_en": "A 5 seen in a mirror: a **chee**ky backwards five.",
+     "look": [
+      "さ",
+      "ら"
+     ],
+     "write": true
+    },
+    {
+     "k": "つ",
+     "r": "tsu",
+     "audio": "tsu",
+     "trick_fr": "Un sourcil froncé : « **tsss** ! », on n'est pas content.",
+     "trick_en": "One frowning eyebrow: \"**tsk** tsk\", someone is cross.",
+     "look": [
+      "し",
+      "う"
+     ],
+     "write": true
+    },
+    {
+     "k": "て",
+     "r": "te",
+     "audio": "te",
+     "trick_fr": "Une louche penchée qui verse le **thé**.",
+     "trick_en": "A ladle tipped over: \"**Te**ll me when to stop pouring.\".",
+     "look": [
+      "そ",
+      "く"
+     ],
+     "write": true
+    },
+    {
+     "k": "と",
+     "r": "to",
+     "audio": "to",
+     "trick_fr": "Une courbe et sa petite tige : une **to**mate.",
+     "trick_en": "A curl with a tick on top: a **to**mato and its stalk.",
+     "look": [
+      "ど",
+      "こ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne t, avec deux exceptions : ち « tchi » et つ « tsou ».",
+   "note_en": "The t row, with two exceptions: ち chi and つ tsu."
+  },
+  {
+   "id": "h-na",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "な",
+     "r": "na",
+     "audio": "na",
+     "trick_fr": "Une croix qui plonge et fait une boucle : le **na**geur saute à l'eau.",
+     "trick_en": "A cross diving into a loop: a **na**val diver hitting the water.",
+     "look": [
+      "た",
+      "ま"
+     ],
+     "write": true
+    },
+    {
+     "k": "に",
+     "r": "ni",
+     "audio": "ni",
+     "trick_fr": "Un poteau et deux brindilles : le **ni**d posé à côté.",
+     "trick_en": "A post and two rungs: a **nee**dle threaded twice.",
+     "look": [
+      "こ",
+      "け"
+     ],
+     "write": true
+    },
+    {
+     "k": "ぬ",
+     "r": "nu",
+     "audio": "nu",
+     "trick_fr": "Un **nou**nours roulé en boule, la queue enroulée au bout (め n'a pas de queue).",
+     "trick_en": "A bear cub curled in its **noo**k, its tail curled at the end (め has no tail).",
+     "look": [
+      "め",
+      "ね"
+     ],
+     "write": true
+    },
+    {
+     "k": "ね",
+     "r": "ne",
+     "audio": "ne",
+     "trick_fr": "Un piquet et un escargot enroulé au bout : il se cogne le **nez**.",
+     "trick_en": "A post and a snail curled at the end: it bumps its **ne**ck on the post.",
+     "look": [
+      "れ",
+      "わ",
+      "ぬ"
+     ],
+     "write": true
+    },
+    {
+     "k": "の",
+     "r": "no",
+     "audio": "no",
+     "trick_fr": "Une seule spirale, comme une **no**te de musique qui tourne sur elle-même.",
+     "trick_en": "One swirl, like the spiral of a **no**tebook.",
+     "look": [
+      "め",
+      "あ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne n.",
+   "note_en": "The n row."
+  },
+  {
+   "id": "h-ha",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "は",
+     "r": "ha",
+     "audio": "ha",
+     "trick_fr": "Un poteau et un petit **ha**mac noué à côté.",
+     "trick_en": "A post with a little **ha**mmock tied to it.",
+     "look": [
+      "ほ",
+      "け"
+     ],
+     "write": true
+    },
+    {
+     "k": "ひ",
+     "r": "hi",
+     "audio": "hi",
+     "trick_fr": "Une coupe à deux anses, levée bien haut : c'est **hi**storique !",
+     "trick_en": "A wide cup with two little handles, raised high: **he** won the trophy.",
+     "look": [
+      "い",
+      "し"
+     ],
+     "write": true
+    },
+    {
+     "k": "ふ",
+     "r": "fu",
+     "audio": "fu",
+     "trick_fr": "Un petit bonhomme qui danse, les bras écartés : il est **fou** !",
+     "trick_en": "A little figure dancing with arms flung out: **foo**lish fun!",
+     "look": [
+      "ぶ",
+      "う"
+     ],
+     "write": true
+    },
+    {
+     "k": "へ",
+     "r": "he",
+     "audio": "he",
+     "trick_fr": "Un accent circonflexe qui a glissé : « **Hé**, ton chapeau ! ».",
+     "trick_en": "A tilted circumflex: \"**Hey**, your hat slipped!\".",
+     "look": [
+      "く",
+      "べ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ほ",
+     "r": "ho",
+     "audio": "ho",
+     "trick_fr": "Comme は avec un toit en plus : « **Ho** ! Je suis à l'abri. ».",
+     "trick_en": "Like は with a roof on top: \"**Ho**! I'm sheltered now.\".",
+     "look": [
+      "は",
+      "ま"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne h, toujours soufflée (le h s'entend). ふ se dit entre « fou » et « hou ».",
+   "note_en": "The h row, always breathed. ふ sits between fu and hu."
+  },
+  {
+   "id": "h-ma",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ま",
+     "r": "ma",
+     "audio": "ma",
+     "trick_fr": "Deux barres et une boucle : une **ma**man qui porte son bébé en écharpe.",
+     "trick_en": "Two bars over a loop: a **ma**ma carrying her baby in a sling.",
+     "look": [
+      "ほ",
+      "も"
+     ],
+     "write": true
+    },
+    {
+     "k": "み",
+     "r": "mi",
+     "audio": "mi",
+     "trick_fr": "Une grande boucle coupée par un trait en son **mi**lieu.",
+     "trick_en": "A big loop with a stroke through the **mi**ddle.",
+     "look": [
+      "む",
+      "め"
+     ],
+     "write": true
+    },
+    {
+     "k": "む",
+     "r": "mu",
+     "audio": "mu",
+     "trick_fr": "Un nœud tout **mou** qui pend, avec une petite miette à côté.",
+     "trick_en": "A loose knot with a tail and a dot: it looks **moo**dy.",
+     "look": [
+      "す",
+      "お"
+     ],
+     "write": true
+    },
+    {
+     "k": "め",
+     "r": "me",
+     "audio": "me",
+     "trick_fr": "Une boucle croisée sans queue : une **mè**che nouée (ぬ, lui, a une queue).",
+     "trick_en": "A crossed loop with no tail: a **me**ss of yarn (ぬ has an extra tail).",
+     "look": [
+      "ぬ",
+      "の"
+     ],
+     "write": true
+    },
+    {
+     "k": "も",
+     "r": "mo",
+     "audio": "mo",
+     "trick_fr": "Un crochet barré deux fois : le **mo**rs d'un cheval, avec ses deux anneaux.",
+     "trick_en": "A hook crossed by two bars: a **mo**p hanging on the wall.",
+     "look": [
+      "し",
+      "ま"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne m.",
+   "note_en": "The m row."
+  },
+  {
+   "id": "h-ya",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "や",
+     "r": "ya",
+     "audio": "ya",
+     "trick_fr": "Une fronde tendue : « **Ya** ! » et le caillou part.",
+     "trick_en": "A slingshot pulled back: \"**Ya**!\" and the pebble flies.",
+     "look": [
+      "か",
+      "せ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ゆ",
+     "r": "yu",
+     "audio": "yu",
+     "trick_fr": "Un ruban qui s'enroule autour d'un bâton : « **You**hou ! » crie la gymnaste.",
+     "trick_en": "A ribbon looping round a stick: \"**Yoo**-hoo!\" calls the gymnast.",
+     "look": [
+      "わ",
+      "ぬ"
+     ],
+     "write": true
+    },
+    {
+     "k": "よ",
+     "r": "yo",
+     "audio": "yo",
+     "trick_fr": "Un pied posé sur une barre : une posture de **yo**ga.",
+     "trick_en": "A foot resting on a bar: a **yo**ga pose.",
+     "look": [
+      "ま",
+      "は"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne y : seulement trois sons, ya, you, yo.",
+   "note_en": "The y row: only three sounds, ya, yu, yo."
+  },
+  {
+   "id": "h-ra",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ら",
+     "r": "ra",
+     "audio": "ra",
+     "trick_fr": "Un **ra**t assis, une oreille dressée.",
+     "trick_en": "A sitting **ra**t with one ear up.",
+     "look": [
+      "う",
+      "ち"
+     ],
+     "write": true
+    },
+    {
+     "k": "り",
+     "r": "ri",
+     "audio": "ri",
+     "trick_fr": "Deux **ri**deaux qui tombent, l'un plus long que l'autre.",
+     "trick_en": "Two strands of **ri**ce noodle hanging from chopsticks.",
+     "look": [
+      "い"
+     ],
+     "write": true
+    },
+    {
+     "k": "る",
+     "r": "ru",
+     "audio": "ru",
+     "trick_fr": "Un 3 qui finit par une boucle : la **rou**e au bout de sa course.",
+     "trick_en": "A 3 ending in a loop: a **roo**ster's curled tail.",
+     "look": [
+      "ろ",
+      "そ"
+     ],
+     "write": true
+    },
+    {
+     "k": "れ",
+     "r": "re",
+     "audio": "re",
+     "trick_fr": "Un piquet et une jambe qui s'élance : la **ré**pétition de danse.",
+     "trick_en": "A post and a kicking leg: a dance **re**hearsal.",
+     "look": [
+      "わ",
+      "ね"
+     ],
+     "write": true
+    },
+    {
+     "k": "ろ",
+     "r": "ro",
+     "audio": "ro",
+     "trick_fr": "Comme る sans la boucle : la **ro**ue a perdu son moyeu.",
+     "trick_en": "Like る without the loop: a **ro**ad with no roundabout.",
+     "look": [
+      "る",
+      "そ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "La ligne r : un r roulé très léger, presque un l.",
+   "note_en": "The r row: a very light flapped r, almost an l."
+  },
+  {
+   "id": "h-wa",
+   "script": "hira",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "わ",
+     "r": "wa",
+     "audio": "wa",
+     "trick_fr": "Un piquet et un dos tout rond : le chameau dit « **oua**h ! ».",
+     "trick_en": "A post and a round back: a camel sighing \"**wah**!\".",
+     "look": [
+      "れ",
+      "ね"
+     ],
+     "write": true
+    },
+    {
+     "k": "を",
+     "r": "o",
+     "audio": "wo",
+     "trick_fr": "Un bonhomme qui court en portant quelque chose : を marque l'**o**bjet de la phrase. Il se dit o, comme お.",
+     "trick_en": "A figure mid-stride carrying something: を marks the **o**bject. It sounds o, like お.",
+     "look": [
+      "お",
+      "と"
+     ],
+     "write": true
+    },
+    {
+     "k": "ん",
+     "r": "n",
+     "audio": "n",
+     "trick_fr": "Un **n** écrit à la main, la queue relevée.",
+     "trick_en": "A handwritten **n** with its tail flicked up.",
+     "look": [
+      "え",
+      "そ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "Les dernières : わ, を (la particule, dite o) et ん, le seul son sans voyelle.",
+   "note_en": "The last ones: わ, を (the particle, said o) and ん, the only sound without a vowel."
+  },
+  {
+   "id": "h-ga",
+   "script": "hira",
+   "kind": "dakuten",
+   "note_fr": "Deux petits traits (le dakuten) rendent le son plus sonore : か ka devient が ga, さ sa devient ざ za. Seule surprise : じ se dit « dji ».",
+   "note_en": "Two little marks (dakuten) make the sound voiced: か ka becomes が ga, さ sa becomes ざ za. One surprise: じ is ji.",
+   "kana": [
+    {
+     "k": "が",
+     "r": "ga",
+     "audio": "ga"
+    },
+    {
+     "k": "ぎ",
+     "r": "gi",
+     "audio": "gi"
+    },
+    {
+     "k": "ぐ",
+     "r": "gu",
+     "audio": "gu"
+    },
+    {
+     "k": "げ",
+     "r": "ge",
+     "audio": "ge"
+    },
+    {
+     "k": "ご",
+     "r": "go",
+     "audio": "go"
+    },
+    {
+     "k": "ざ",
+     "r": "za",
+     "audio": "za"
+    },
+    {
+     "k": "じ",
+     "r": "ji",
+     "audio": "ji"
+    },
+    {
+     "k": "ず",
+     "r": "zu",
+     "audio": "zu"
+    },
+    {
+     "k": "ぜ",
+     "r": "ze",
+     "audio": "ze"
+    },
+    {
+     "k": "ぞ",
+     "r": "zo",
+     "audio": "zo"
+    }
+   ]
+  },
+  {
+   "id": "h-da",
+   "script": "hira",
+   "kind": "dakuten",
+   "note_fr": "Encore le dakuten : た ta devient だ da, は ha devient ば ba. ぢ et づ sont rares et se disent comme じ et ず.",
+   "note_en": "The dakuten again: た ta becomes だ da, は ha becomes ば ba. ぢ and づ are rare and sound like じ and ず.",
+   "kana": [
+    {
+     "k": "だ",
+     "r": "da",
+     "audio": "da"
+    },
+    {
+     "k": "ぢ",
+     "r": "ji",
+     "audio": "di"
+    },
+    {
+     "k": "づ",
+     "r": "zu",
+     "audio": "du"
+    },
+    {
+     "k": "で",
+     "r": "de",
+     "audio": "de"
+    },
+    {
+     "k": "ど",
+     "r": "do",
+     "audio": "do"
+    },
+    {
+     "k": "ば",
+     "r": "ba",
+     "audio": "ba"
+    },
+    {
+     "k": "び",
+     "r": "bi",
+     "audio": "bi"
+    },
+    {
+     "k": "ぶ",
+     "r": "bu",
+     "audio": "bu"
+    },
+    {
+     "k": "べ",
+     "r": "be",
+     "audio": "be"
+    },
+    {
+     "k": "ぼ",
+     "r": "bo",
+     "audio": "bo"
+    }
+   ]
+  },
+  {
+   "id": "h-pa",
+   "script": "hira",
+   "kind": "handakuten",
+   "note_fr": "Un petit rond (le handakuten) sur la ligne h donne un p : は ha devient ぱ pa.",
+   "note_en": "A small circle (handakuten) on the h row gives a p: は ha becomes ぱ pa.",
+   "kana": [
+    {
+     "k": "ぱ",
+     "r": "pa",
+     "audio": "pa"
+    },
+    {
+     "k": "ぴ",
+     "r": "pi",
+     "audio": "pi"
+    },
+    {
+     "k": "ぷ",
+     "r": "pu",
+     "audio": "pu"
+    },
+    {
+     "k": "ぺ",
+     "r": "pe",
+     "audio": "pe"
+    },
+    {
+     "k": "ぽ",
+     "r": "po",
+     "audio": "po"
+    }
+   ]
+  },
+  {
+   "id": "h-kya",
+   "script": "hira",
+   "kind": "yoon",
+   "note_fr": "Un petit ゃ, ゅ ou ょ collé à un kana en i fond les deux en une seule syllabe : き ki + ゃ = きゃ kya. しゃ se dit « cha », ちゃ « tcha ».",
+   "note_en": "A small ゃ, ゅ or ょ after an i-kana merges them into one syllable: き ki + ゃ = きゃ kya. しゃ is sha, ちゃ is cha.",
+   "kana": [
+    {
+     "k": "きゃ",
+     "r": "kya",
+     "audio": "kya"
+    },
+    {
+     "k": "きゅ",
+     "r": "kyu",
+     "audio": "kyu"
+    },
+    {
+     "k": "きょ",
+     "r": "kyo",
+     "audio": "kyo"
+    },
+    {
+     "k": "しゃ",
+     "r": "sha",
+     "audio": "sha"
+    },
+    {
+     "k": "しゅ",
+     "r": "shu",
+     "audio": "shu"
+    },
+    {
+     "k": "しょ",
+     "r": "sho",
+     "audio": "sho"
+    },
+    {
+     "k": "ちゃ",
+     "r": "cha",
+     "audio": "cha"
+    },
+    {
+     "k": "ちゅ",
+     "r": "chu",
+     "audio": "chu"
+    },
+    {
+     "k": "ちょ",
+     "r": "cho",
+     "audio": "cho"
+    }
+   ]
+  },
+  {
+   "id": "h-nya",
+   "script": "hira",
+   "kind": "yoon",
+   "note_fr": "Même règle avec に, ひ, み et り : une seule syllabe, jamais « ni-ya ».",
+   "note_en": "Same rule with に, ひ, み and り: one syllable, never ni-ya.",
+   "kana": [
+    {
+     "k": "にゃ",
+     "r": "nya",
+     "audio": "nya"
+    },
+    {
+     "k": "にゅ",
+     "r": "nyu",
+     "audio": "nyu"
+    },
+    {
+     "k": "にょ",
+     "r": "nyo",
+     "audio": "nyo"
+    },
+    {
+     "k": "ひゃ",
+     "r": "hya",
+     "audio": "hya"
+    },
+    {
+     "k": "ひゅ",
+     "r": "hyu",
+     "audio": "hyu"
+    },
+    {
+     "k": "ひょ",
+     "r": "hyo",
+     "audio": "hyo"
+    },
+    {
+     "k": "みゃ",
+     "r": "mya",
+     "audio": "mya"
+    },
+    {
+     "k": "みゅ",
+     "r": "myu",
+     "audio": "myu"
+    },
+    {
+     "k": "みょ",
+     "r": "myo",
+     "audio": "myo"
+    },
+    {
+     "k": "りゃ",
+     "r": "rya",
+     "audio": "rya"
+    },
+    {
+     "k": "りゅ",
+     "r": "ryu",
+     "audio": "ryu"
+    },
+    {
+     "k": "りょ",
+     "r": "ryo",
+     "audio": "ryo"
+    }
+   ]
+  },
+  {
+   "id": "h-gya",
+   "script": "hira",
+   "kind": "yoon",
+   "note_fr": "Et avec les kana à dakuten ou à rond : ぎゃ gya, じゃ « dja », びゃ bya, ぴゃ pya.",
+   "note_en": "And with the voiced kana: ぎゃ gya, じゃ ja, びゃ bya, ぴゃ pya.",
+   "kana": [
+    {
+     "k": "ぎゃ",
+     "r": "gya",
+     "audio": "gya"
+    },
+    {
+     "k": "ぎゅ",
+     "r": "gyu",
+     "audio": "gyu"
+    },
+    {
+     "k": "ぎょ",
+     "r": "gyo",
+     "audio": "gyo"
+    },
+    {
+     "k": "じゃ",
+     "r": "ja",
+     "audio": "ja"
+    },
+    {
+     "k": "じゅ",
+     "r": "ju",
+     "audio": "ju"
+    },
+    {
+     "k": "じょ",
+     "r": "jo",
+     "audio": "jo"
+    },
+    {
+     "k": "びゃ",
+     "r": "bya",
+     "audio": "bya"
+    },
+    {
+     "k": "びゅ",
+     "r": "byu",
+     "audio": "byu"
+    },
+    {
+     "k": "びょ",
+     "r": "byo",
+     "audio": "byo"
+    },
+    {
+     "k": "ぴゃ",
+     "r": "pya",
+     "audio": "pya"
+    },
+    {
+     "k": "ぴゅ",
+     "r": "pyu",
+     "audio": "pyu"
+    },
+    {
+     "k": "ぴょ",
+     "r": "pyo",
+     "audio": "pyo"
+    }
+   ]
+  },
+  {
+   "id": "h-tsu",
+   "script": "hira",
+   "kind": "rule",
+   "note_fr": "Un petit っ ne se dit pas : il double la consonne qui suit, comme une petite pause avant elle. きって kitte, がっこう gakkō.",
+   "note_en": "A small っ is not said: it doubles the next consonant, like a short pause before it. きって kitte, がっこう gakkō.",
+   "kana": [
+    {
+     "k": "っ",
+     "r": "",
+     "quiz": [
+      {
+       "jp": "きって",
+       "options": [
+        "kitte",
+        "kite",
+        "kitsute",
+        "kiite"
+       ]
+      },
+      {
+       "jp": "ちょっと",
+       "options": [
+        "chotto",
+        "choto",
+        "chotsuto",
+        "chōto"
+       ]
+      },
+      {
+       "jp": "まっすぐ",
+       "options": [
+        "massugu",
+        "masugu",
+        "matsusugu",
+        "māsugu"
+       ]
+      },
+      {
+       "jp": "いっしょ",
+       "options": [
+        "issho",
+        "isho",
+        "itsusho",
+        "īsho"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-long",
+   "script": "hira",
+   "kind": "rule",
+   "note_fr": "Une voyelle doublée se tient deux fois plus longtemps : おかあさん okāsan. おう et えい s'allongent aussi : がっこう gakkō, せんせい sensei (« sen-sé »).",
+   "note_en": "A doubled vowel is held twice as long: おかあさん okāsan. おう and えい lengthen too: がっこう gakkō, せんせい sensei.",
+   "kana": [
+    {
+     "k": "long",
+     "r": "",
+     "quiz": [
+      {
+       "jp": "おかあさん",
+       "options": [
+        "okāsan",
+        "okasan",
+        "okaasa",
+        "ōkasan"
+       ]
+      },
+      {
+       "jp": "おおきい",
+       "options": [
+        "ōkii",
+        "okii",
+        "ookī",
+        "ōki"
+       ]
+      },
+      {
+       "jp": "ありがとう",
+       "options": [
+        "arigatō",
+        "arigato",
+        "arigatu",
+        "ārigato"
+       ]
+      },
+      {
+       "jp": "すうじ",
+       "options": [
+        "sūji",
+        "suji",
+        "suiji",
+        "sujī"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-a",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ア",
+     "r": "a",
+     "audio": "a",
+     "pair": "あ",
+     "look": [
+      "オ"
+     ],
+     "write": true
+    },
+    {
+     "k": "イ",
+     "r": "i",
+     "audio": "i",
+     "pair": "い",
+     "look": [
+      "リ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ウ",
+     "r": "u",
+     "audio": "u",
+     "pair": "う",
+     "look": [
+      "ツ",
+      "ラ"
+     ],
+     "write": true
+    },
+    {
+     "k": "エ",
+     "r": "e",
+     "audio": "e",
+     "pair": "え",
+     "look": [
+      "ン"
+     ],
+     "write": true
+    },
+    {
+     "k": "オ",
+     "r": "o",
+     "audio": "o",
+     "pair": "お",
+     "look": [
+      "ア",
+      "ム"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "ア a, イ i, ウ u, エ e, オ o. Compare avec あいうえお : ウ garde le trait du haut de う, オ ressemble à お sans sa boucle.",
+   "note_en": "ア a, イ i, ウ u, エ e, オ o. Compare with あいうえお: ウ keeps う's top dash, オ is お without its loop.",
+   "words": [
+    {
+     "jp": "アイス",
+     "r": "aisu",
+     "fr": "glace (à manger)",
+     "en": "ice cream"
+    }
+   ]
+  },
+  {
+   "id": "k-ka",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "カ",
+     "r": "ka",
+     "audio": "ka",
+     "pair": "か",
+     "look": [
+      "ガ",
+      "ヤ"
+     ],
+     "write": true
+    },
+    {
+     "k": "キ",
+     "r": "ki",
+     "audio": "ki",
+     "pair": "き",
+     "look": [
+      "サ",
+      "チ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ク",
+     "r": "ku",
+     "audio": "ku",
+     "pair": "く",
+     "look": [
+      "ヘ",
+      "シ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ケ",
+     "r": "ke",
+     "audio": "ke",
+     "pair": "け",
+     "look": [
+      "ハ",
+      "ニ"
+     ],
+     "write": true
+    },
+    {
+     "k": "コ",
+     "r": "ko",
+     "audio": "ko",
+     "pair": "こ",
+     "look": [
+      "イ",
+      "ニ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "カ et か ont la même forme, sans la goutte. キ est き sans sa boucle du bas. ケ est un k penché, ク un angle.",
+   "note_en": "カ and か share a shape, without the drop. キ is き without its bottom curl. ケ leans like a k, ク is an angle.",
+   "words": [
+    {
+     "jp": "ケーキ",
+     "r": "kēki",
+     "fr": "gâteau",
+     "en": "cake"
+    },
+    {
+     "jp": "ココア",
+     "r": "kokoa",
+     "fr": "chocolat chaud",
+     "en": "cocoa"
+    }
+   ]
+  },
+  {
+   "id": "k-sa",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "サ",
+     "r": "sa",
+     "audio": "sa",
+     "pair": "さ",
+     "look": [
+      "チ",
+      "キ"
+     ],
+     "write": true
+    },
+    {
+     "k": "シ",
+     "r": "shi",
+     "audio": "shi",
+     "pair": "し",
+     "look": [
+      "ツ"
+     ],
+     "write": true,
+     "note_fr": "Gouttes à gauche, trait qui monte : シ shi. ツ a les siennes en haut.",
+     "note_en": "Drops on the left, a rising stroke: シ shi. ツ has its drops on top."
+    },
+    {
+     "k": "ス",
+     "r": "su",
+     "audio": "su",
+     "pair": "す",
+     "look": [
+      "ム",
+      "オ"
+     ],
+     "write": true
+    },
+    {
+     "k": "セ",
+     "r": "se",
+     "audio": "se",
+     "pair": "せ",
+     "look": [
+      "サ",
+      "ヤ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ソ",
+     "r": "so",
+     "audio": "so",
+     "pair": "そ",
+     "look": [
+      "ン"
+     ],
+     "write": true,
+     "note_fr": "Le trait tombe du haut : ソ so. ン, lui, monte d'en bas.",
+     "note_en": "The stroke falls from the top: ソ so. ン rises from below."
+    }
+   ],
+   "note_fr": "サ ressemble à さ redressé. シ et ツ sont jumeaux : シ a ses deux gouttes à gauche et son trait monte du bas, ツ a ses gouttes en haut et son trait descend.",
+   "note_en": "サ looks like さ straightened up. シ and ツ are twins: シ has its drops on the left and its stroke rises from below; ツ has its drops on top and its stroke falls.",
+   "words": [
+    {
+     "jp": "スキー",
+     "r": "sukī",
+     "fr": "ski",
+     "en": "skiing"
+    }
+   ]
+  },
+  {
+   "id": "k-ta",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "タ",
+     "r": "ta",
+     "audio": "ta",
+     "pair": "た",
+     "look": [
+      "ナ",
+      "ニ"
+     ],
+     "write": true
+    },
+    {
+     "k": "チ",
+     "r": "chi",
+     "audio": "chi",
+     "pair": "ち",
+     "look": [
+      "サ",
+      "ラ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ツ",
+     "r": "tsu",
+     "audio": "tsu",
+     "pair": "つ",
+     "look": [
+      "シ"
+     ],
+     "write": true,
+     "note_fr": "Gouttes en haut, trait qui descend : ツ tsu. シ a les siennes à gauche.",
+     "note_en": "Drops on top, a falling stroke: ツ tsu. シ has them on the left."
+    },
+    {
+     "k": "テ",
+     "r": "te",
+     "audio": "te",
+     "pair": "て",
+     "look": [
+      "ソ",
+      "ク"
+     ],
+     "write": true
+    },
+    {
+     "k": "ト",
+     "r": "to",
+     "audio": "to",
+     "pair": "と",
+     "look": [
+      "ド",
+      "コ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "タ et ク se ressemblent : タ a un trait de plus dedans. チ ressemble à ち sans boucle. ツ : gouttes en haut (voir シ). テ et ト sont presque て et と.",
+   "note_en": "タ and ク look alike: タ has an extra stroke inside. チ is ち without the loop. ツ: drops on top (see シ). テ and ト are close to て and と.",
+   "words": [
+    {
+     "jp": "テスト",
+     "r": "tesuto",
+     "fr": "test, examen",
+     "en": "test"
+    }
+   ]
+  },
+  {
+   "id": "k-na",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ナ",
+     "r": "na",
+     "audio": "na",
+     "pair": "な",
+     "look": [
+      "タ",
+      "マ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ニ",
+     "r": "ni",
+     "audio": "ni",
+     "pair": "に",
+     "look": [
+      "コ",
+      "ケ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ヌ",
+     "r": "nu",
+     "audio": "nu",
+     "pair": "ぬ",
+     "look": [
+      "メ",
+      "ネ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ネ",
+     "r": "ne",
+     "audio": "ne",
+     "pair": "ね",
+     "look": [
+      "レ",
+      "ワ",
+      "ヌ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ノ",
+     "r": "no",
+     "audio": "no",
+     "pair": "の",
+     "look": [
+      "メ",
+      "ア"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "ナ est な sans sa boucle. ニ est に sans son poteau. ヌ ressemble à ス avec un trait en plus. ノ est un seul trait, comme une barre oblique.",
+   "note_en": "ナ is な without its loop. ニ is に without its post. ヌ looks like ス with an extra stroke. ノ is a single slash.",
+   "words": [
+    {
+     "jp": "バナナ",
+     "r": "banana",
+     "fr": "banane",
+     "en": "banana"
+    }
+   ]
+  },
+  {
+   "id": "k-ha",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ハ",
+     "r": "ha",
+     "audio": "ha",
+     "pair": "は",
+     "look": [
+      "ホ",
+      "ケ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ヒ",
+     "r": "hi",
+     "audio": "hi",
+     "pair": "ひ",
+     "look": [
+      "イ",
+      "シ"
+     ],
+     "write": true
+    },
+    {
+     "k": "フ",
+     "r": "fu",
+     "audio": "fu",
+     "pair": "ふ",
+     "look": [
+      "ブ",
+      "ウ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ヘ",
+     "r": "he",
+     "audio": "he",
+     "pair": "へ",
+     "look": [
+      "ク",
+      "ベ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ホ",
+     "r": "ho",
+     "audio": "ho",
+     "pair": "ほ",
+     "look": [
+      "ハ",
+      "マ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "ハ ressemble à un toit ouvert, ヒ à un ひ redressé, フ à la moitié de ふ, ヘ est le même que へ, ホ ressemble à ほ sans son poteau de gauche.",
+   "note_en": "ハ looks like an open roof, ヒ like ひ straightened up, フ like half of ふ; ヘ is the same as へ, ホ is ほ without its left post.",
+   "words": [
+    {
+     "jp": "ホテル",
+     "r": "hoteru",
+     "fr": "hôtel",
+     "en": "hotel"
+    },
+    {
+     "jp": "コーヒー",
+     "r": "kōhī",
+     "fr": "café",
+     "en": "coffee"
+    }
+   ]
+  },
+  {
+   "id": "k-ma",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "マ",
+     "r": "ma",
+     "audio": "ma",
+     "pair": "ま",
+     "look": [
+      "ホ",
+      "モ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ミ",
+     "r": "mi",
+     "audio": "mi",
+     "pair": "み",
+     "look": [
+      "ム",
+      "メ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ム",
+     "r": "mu",
+     "audio": "mu",
+     "pair": "む",
+     "look": [
+      "ス",
+      "オ"
+     ],
+     "write": true
+    },
+    {
+     "k": "メ",
+     "r": "me",
+     "audio": "me",
+     "pair": "め",
+     "look": [
+      "ヌ",
+      "ノ"
+     ],
+     "write": true
+    },
+    {
+     "k": "モ",
+     "r": "mo",
+     "audio": "mo",
+     "pair": "も",
+     "look": [
+      "シ",
+      "マ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "マ ressemble au début de ま. ミ, trois traits qui descendent. ム, un triangle à queue. メ, une croix penchée (ノ barré). モ ressemble à も.",
+   "note_en": "マ looks like the start of ま. ミ, three falling strokes. ム, a triangle with a tail. メ, a slanted cross (ノ crossed). モ looks like も.",
+   "words": [
+    {
+     "jp": "メモ",
+     "r": "memo",
+     "fr": "note, mémo",
+     "en": "memo"
+    }
+   ]
+  },
+  {
+   "id": "k-ya",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ヤ",
+     "r": "ya",
+     "audio": "ya",
+     "pair": "や",
+     "look": [
+      "カ",
+      "セ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ユ",
+     "r": "yu",
+     "audio": "yu",
+     "pair": "ゆ",
+     "look": [
+      "ワ",
+      "ヌ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ヨ",
+     "r": "yo",
+     "audio": "yo",
+     "pair": "よ",
+     "look": [
+      "マ",
+      "ハ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "ヤ est や sans son point. ユ, un crochet posé à plat. ヨ, un peigne à trois dents, comme よ redressé.",
+   "note_en": "ヤ is や without its dot. ユ, a hook lying flat. ヨ, a three-toothed comb, like よ straightened.",
+   "words": [
+    {
+     "jp": "タオル",
+     "r": "taoru",
+     "fr": "serviette",
+     "en": "towel"
+    }
+   ]
+  },
+  {
+   "id": "k-ra",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ラ",
+     "r": "ra",
+     "audio": "ra",
+     "pair": "ら",
+     "look": [
+      "ウ",
+      "チ"
+     ],
+     "write": true
+    },
+    {
+     "k": "リ",
+     "r": "ri",
+     "audio": "ri",
+     "pair": "り",
+     "look": [
+      "イ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ル",
+     "r": "ru",
+     "audio": "ru",
+     "pair": "る",
+     "look": [
+      "ロ",
+      "ソ"
+     ],
+     "write": true
+    },
+    {
+     "k": "レ",
+     "r": "re",
+     "audio": "re",
+     "pair": "れ",
+     "look": [
+      "ワ",
+      "ネ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ロ",
+     "r": "ro",
+     "audio": "ro",
+     "pair": "ろ",
+     "look": [
+      "ル",
+      "ソ"
+     ],
+     "write": true
+    }
+   ],
+   "note_fr": "ラ, un toit et une pente. リ ressemble à り. ル, deux jambes, l'une repliée. レ, un seul angle. ロ, un carré (à ne pas confondre avec le kanji 口).",
+   "note_en": "ラ, a roof and a slope. リ looks like り. ル, two legs, one bent. レ, a single angle. ロ, a square (not the kanji 口).",
+   "words": [
+    {
+     "jp": "ラーメン",
+     "r": "rāmen",
+     "fr": "ramen (nouilles)",
+     "en": "ramen"
+    },
+    {
+     "jp": "テレビ",
+     "r": "terebi",
+     "fr": "télévision",
+     "en": "television"
+    }
+   ]
+  },
+  {
+   "id": "k-wa",
+   "script": "kata",
+   "kind": "base",
+   "kana": [
+    {
+     "k": "ワ",
+     "r": "wa",
+     "audio": "wa",
+     "pair": "わ",
+     "look": [
+      "レ",
+      "ネ"
+     ],
+     "write": true
+    },
+    {
+     "k": "ヲ",
+     "r": "o",
+     "audio": "wo",
+     "pair": "を",
+     "look": [
+      "オ",
+      "ト"
+     ],
+     "write": true
+    },
+    {
+     "k": "ン",
+     "r": "n",
+     "audio": "n",
+     "pair": "ん",
+     "look": [
+      "ソ"
+     ],
+     "write": true,
+     "note_fr": "Le trait monte d'en bas à gauche : ン n. ソ, lui, tombe du haut.",
+     "note_en": "The stroke rises from bottom left: ン n. ソ falls from the top."
+    }
+   ],
+   "note_fr": "ワ ressemble à ウ sans le trait du haut. ヲ est rare : on ne le voit presque jamais. ン et ソ sont jumeaux : ン a son trait qui monte de gauche à droite, ソ a son trait qui descend du haut.",
+   "note_en": "ワ is ウ without its top dash. ヲ is rare. ン and ソ are twins: ン's long stroke rises from bottom left; ソ's falls from the top.",
+   "words": [
+    {
+     "jp": "ワイン",
+     "r": "wain",
+     "fr": "vin",
+     "en": "wine"
+    },
+    {
+     "jp": "パン",
+     "r": "pan",
+     "fr": "pain",
+     "en": "bread"
+    }
+   ]
+  },
+  {
+   "id": "k-ga",
+   "script": "kata",
+   "kind": "dakuten",
+   "note_fr": "Deux petits traits (le dakuten) rendent le son plus sonore : か ka devient が ga, さ sa devient ざ za. Seule surprise : じ se dit « dji ».",
+   "note_en": "Two little marks (dakuten) make the sound voiced: か ka becomes が ga, さ sa becomes ざ za. One surprise: じ is ji.",
+   "kana": [
+    {
+     "k": "ガ",
+     "r": "ga",
+     "audio": "ga",
+     "pair": "が"
+    },
+    {
+     "k": "ギ",
+     "r": "gi",
+     "audio": "gi",
+     "pair": "ぎ"
+    },
+    {
+     "k": "グ",
+     "r": "gu",
+     "audio": "gu",
+     "pair": "ぐ"
+    },
+    {
+     "k": "ゲ",
+     "r": "ge",
+     "audio": "ge",
+     "pair": "げ"
+    },
+    {
+     "k": "ゴ",
+     "r": "go",
+     "audio": "go",
+     "pair": "ご"
+    },
+    {
+     "k": "ザ",
+     "r": "za",
+     "audio": "za",
+     "pair": "ざ"
+    },
+    {
+     "k": "ジ",
+     "r": "ji",
+     "audio": "ji",
+     "pair": "じ"
+    },
+    {
+     "k": "ズ",
+     "r": "zu",
+     "audio": "zu",
+     "pair": "ず"
+    },
+    {
+     "k": "ゼ",
+     "r": "ze",
+     "audio": "ze",
+     "pair": "ぜ"
+    },
+    {
+     "k": "ゾ",
+     "r": "zo",
+     "audio": "zo",
+     "pair": "ぞ"
+    }
+   ]
+  },
+  {
+   "id": "k-da",
+   "script": "kata",
+   "kind": "dakuten",
+   "note_fr": "Encore le dakuten : た ta devient だ da, は ha devient ば ba. ぢ et づ sont rares et se disent comme じ et ず.",
+   "note_en": "The dakuten again: た ta becomes だ da, は ha becomes ば ba. ぢ and づ are rare and sound like じ and ず.",
+   "kana": [
+    {
+     "k": "ダ",
+     "r": "da",
+     "audio": "da",
+     "pair": "だ"
+    },
+    {
+     "k": "ヂ",
+     "r": "ji",
+     "audio": "di",
+     "pair": "ぢ"
+    },
+    {
+     "k": "ヅ",
+     "r": "zu",
+     "audio": "du",
+     "pair": "づ"
+    },
+    {
+     "k": "デ",
+     "r": "de",
+     "audio": "de",
+     "pair": "で"
+    },
+    {
+     "k": "ド",
+     "r": "do",
+     "audio": "do",
+     "pair": "ど"
+    },
+    {
+     "k": "バ",
+     "r": "ba",
+     "audio": "ba",
+     "pair": "ば"
+    },
+    {
+     "k": "ビ",
+     "r": "bi",
+     "audio": "bi",
+     "pair": "び"
+    },
+    {
+     "k": "ブ",
+     "r": "bu",
+     "audio": "bu",
+     "pair": "ぶ"
+    },
+    {
+     "k": "ベ",
+     "r": "be",
+     "audio": "be",
+     "pair": "べ"
+    },
+    {
+     "k": "ボ",
+     "r": "bo",
+     "audio": "bo",
+     "pair": "ぼ"
+    }
+   ]
+  },
+  {
+   "id": "k-pa",
+   "script": "kata",
+   "kind": "handakuten",
+   "note_fr": "Un petit rond (le handakuten) sur la ligne h donne un p : は ha devient ぱ pa.",
+   "note_en": "A small circle (handakuten) on the h row gives a p: は ha becomes ぱ pa.",
+   "kana": [
+    {
+     "k": "パ",
+     "r": "pa",
+     "audio": "pa",
+     "pair": "ぱ"
+    },
+    {
+     "k": "ピ",
+     "r": "pi",
+     "audio": "pi",
+     "pair": "ぴ"
+    },
+    {
+     "k": "プ",
+     "r": "pu",
+     "audio": "pu",
+     "pair": "ぷ"
+    },
+    {
+     "k": "ペ",
+     "r": "pe",
+     "audio": "pe",
+     "pair": "ぺ"
+    },
+    {
+     "k": "ポ",
+     "r": "po",
+     "audio": "po",
+     "pair": "ぽ"
+    }
+   ]
+  },
+  {
+   "id": "k-kya",
+   "script": "kata",
+   "kind": "yoon",
+   "note_fr": "Un petit ゃ, ゅ ou ょ collé à un kana en i fond les deux en une seule syllabe : き ki + ゃ = きゃ kya. しゃ se dit « cha », ちゃ « tcha ».",
+   "note_en": "A small ゃ, ゅ or ょ after an i-kana merges them into one syllable: き ki + ゃ = きゃ kya. しゃ is sha, ちゃ is cha.",
+   "kana": [
+    {
+     "k": "キャ",
+     "r": "kya",
+     "audio": "kya",
+     "pair": "きゃ"
+    },
+    {
+     "k": "キュ",
+     "r": "kyu",
+     "audio": "kyu",
+     "pair": "きゅ"
+    },
+    {
+     "k": "キョ",
+     "r": "kyo",
+     "audio": "kyo",
+     "pair": "きょ"
+    },
+    {
+     "k": "シャ",
+     "r": "sha",
+     "audio": "sha",
+     "pair": "しゃ"
+    },
+    {
+     "k": "シュ",
+     "r": "shu",
+     "audio": "shu",
+     "pair": "しゅ"
+    },
+    {
+     "k": "ショ",
+     "r": "sho",
+     "audio": "sho",
+     "pair": "しょ"
+    },
+    {
+     "k": "チャ",
+     "r": "cha",
+     "audio": "cha",
+     "pair": "ちゃ"
+    },
+    {
+     "k": "チュ",
+     "r": "chu",
+     "audio": "chu",
+     "pair": "ちゅ"
+    },
+    {
+     "k": "チョ",
+     "r": "cho",
+     "audio": "cho",
+     "pair": "ちょ"
+    }
+   ]
+  },
+  {
+   "id": "k-nya",
+   "script": "kata",
+   "kind": "yoon",
+   "note_fr": "Même règle avec に, ひ, み et り : une seule syllabe, jamais « ni-ya ».",
+   "note_en": "Same rule with に, ひ, み and り: one syllable, never ni-ya.",
+   "kana": [
+    {
+     "k": "ニャ",
+     "r": "nya",
+     "audio": "nya",
+     "pair": "にゃ"
+    },
+    {
+     "k": "ニュ",
+     "r": "nyu",
+     "audio": "nyu",
+     "pair": "にゅ"
+    },
+    {
+     "k": "ニョ",
+     "r": "nyo",
+     "audio": "nyo",
+     "pair": "にょ"
+    },
+    {
+     "k": "ヒャ",
+     "r": "hya",
+     "audio": "hya",
+     "pair": "ひゃ"
+    },
+    {
+     "k": "ヒュ",
+     "r": "hyu",
+     "audio": "hyu",
+     "pair": "ひゅ"
+    },
+    {
+     "k": "ヒョ",
+     "r": "hyo",
+     "audio": "hyo",
+     "pair": "ひょ"
+    },
+    {
+     "k": "ミャ",
+     "r": "mya",
+     "audio": "mya",
+     "pair": "みゃ"
+    },
+    {
+     "k": "ミュ",
+     "r": "myu",
+     "audio": "myu",
+     "pair": "みゅ"
+    },
+    {
+     "k": "ミョ",
+     "r": "myo",
+     "audio": "myo",
+     "pair": "みょ"
+    },
+    {
+     "k": "リャ",
+     "r": "rya",
+     "audio": "rya",
+     "pair": "りゃ"
+    },
+    {
+     "k": "リュ",
+     "r": "ryu",
+     "audio": "ryu",
+     "pair": "りゅ"
+    },
+    {
+     "k": "リョ",
+     "r": "ryo",
+     "audio": "ryo",
+     "pair": "りょ"
+    }
+   ]
+  },
+  {
+   "id": "k-gya",
+   "script": "kata",
+   "kind": "yoon",
+   "note_fr": "Et avec les kana à dakuten ou à rond : ぎゃ gya, じゃ « dja », びゃ bya, ぴゃ pya.",
+   "note_en": "And with the voiced kana: ぎゃ gya, じゃ ja, びゃ bya, ぴゃ pya.",
+   "kana": [
+    {
+     "k": "ギャ",
+     "r": "gya",
+     "audio": "gya",
+     "pair": "ぎゃ"
+    },
+    {
+     "k": "ギュ",
+     "r": "gyu",
+     "audio": "gyu",
+     "pair": "ぎゅ"
+    },
+    {
+     "k": "ギョ",
+     "r": "gyo",
+     "audio": "gyo",
+     "pair": "ぎょ"
+    },
+    {
+     "k": "ジャ",
+     "r": "ja",
+     "audio": "ja",
+     "pair": "じゃ"
+    },
+    {
+     "k": "ジュ",
+     "r": "ju",
+     "audio": "ju",
+     "pair": "じゅ"
+    },
+    {
+     "k": "ジョ",
+     "r": "jo",
+     "audio": "jo",
+     "pair": "じょ"
+    },
+    {
+     "k": "ビャ",
+     "r": "bya",
+     "audio": "bya",
+     "pair": "びゃ"
+    },
+    {
+     "k": "ビュ",
+     "r": "byu",
+     "audio": "byu",
+     "pair": "びゅ"
+    },
+    {
+     "k": "ビョ",
+     "r": "byo",
+     "audio": "byo",
+     "pair": "びょ"
+    },
+    {
+     "k": "ピャ",
+     "r": "pya",
+     "audio": "pya",
+     "pair": "ぴゃ"
+    },
+    {
+     "k": "ピュ",
+     "r": "pyu",
+     "audio": "pyu",
+     "pair": "ぴゅ"
+    },
+    {
+     "k": "ピョ",
+     "r": "pyo",
+     "audio": "pyo",
+     "pair": "ぴょ"
+    }
+   ]
+  },
+  {
+   "id": "k-long",
+   "script": "kata",
+   "kind": "rule",
+   "note_fr": "En katakana, un trait ー allonge la voyelle d'avant : コーヒー kōhī, ラーメン rāmen. Le petit ッ double la consonne, comme っ.",
+   "note_en": "In katakana a bar ー lengthens the vowel before it: コーヒー kōhī, ラーメン rāmen. The small ッ doubles the consonant, as っ does.",
+   "kana": [
+    {
+     "k": "ー",
+     "r": "",
+     "quiz": [
+      {
+       "jp": "コーヒー",
+       "options": [
+        "kōhī",
+        "kohi",
+        "kōhi",
+        "kohī"
+       ]
+      },
+      {
+       "jp": "ラーメン",
+       "options": [
+        "rāmen",
+        "ramen",
+        "ranmen",
+        "rāmē"
+       ]
+      },
+      {
+       "jp": "スーパー",
+       "options": [
+        "sūpā",
+        "supa",
+        "sūpa",
+        "supā"
+       ]
+      },
+      {
+       "jp": "ベッド",
+       "options": [
+        "beddo",
+        "bedo",
+        "betsudo",
+        "bēdo"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

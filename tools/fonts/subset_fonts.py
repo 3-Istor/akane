@@ -74,6 +74,8 @@ BASE_RANGES = [
     (0x20, 0x7E),  # Basic Latin
     (0xA0, 0xFF),  # Latin-1 (French)
     (0x152, 0x153),  # Œ œ
+    # Hepburn macrons (Ā ā Ē ē Ī ī Ō ō Ū ū): the rōmaji crutch of the débutants writes any long vowel.
+    (0x100, 0x101), (0x112, 0x113), (0x12A, 0x12B), (0x14C, 0x14D), (0x16A, 0x16B),
     (0x2010, 0x2027),  # dashes, quotes, bullets, ellipsis
     (0x2030, 0x203A),  # per mille, primes, angle quotes
     (0x20AC, 0x20AC),  # €
@@ -184,7 +186,7 @@ def ranges(cps) -> str:
     """unicode-range of a set of code points: U+20-7E, U+A0..."""
     out, run = [], []
     for cp in sorted(cps):
-        if run and cp == run[-1] + 1:
+        if run and cp == run[-1] + 1 and cp < 0x10000:  # a supplementary kanji stays alone (never an emoji span)
             run.append(cp)
             continue
         if run:

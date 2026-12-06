@@ -47,3 +47,4 @@ class HomeOut(BaseModel):
     scene: SceneSuggestion | None  # only with `speaking` on
     vigil: VigilOut | None  # once the day's session is done
     next: list[SuggestionOut] | None  # "Et maintenant ?", once the day's session is done
+    kana: dict | None = None  # le chemin des kana, only for a learner on it (kana_path.home_part)

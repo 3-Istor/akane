@@ -36,6 +36,13 @@ class User(Base):
     writing_minutes: Mapped[int] = mapped_column(Integer, default=15, server_default="15")
     # Les quartiers: {"discover": {theme, tier, until}, "revive": {theme, day}} or null (app/services/map.py).
     map_focus: Mapped[dict | None] = mapped_column(JSON, default=None)
+    # Débutants: where the learner said they stand ("zero", "hira", "kana", "kanji", "n5".."n1"); None until the
+    # onboarding asks (existing accounts were backfilled "kana" by migration 0037). level_set_at: when the learner chose
+    # it (None for the backfill). level_offer: the gentle offer to existing accounts, None (undecided), "dismissed" or
+    # "accepted" (docs/superpowers/specs/2026-12-06-debutants-design.md).
+    kana_level: Mapped[str | None] = mapped_column(String(8), default=None)
+    level_set_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    level_offer: Mapped[str | None] = mapped_column(String(10), default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -672,3 +679,26 @@ class EpisodeView(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     played_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     plays: Mapped[int] = mapped_column(Integer, default=1)
+
+
+class KanaCard(Base):
+    """Le chemin des kana: one FSRS card per learner, kana and mode ("sound": the kana read, its sound chosen among
+    four; "write": its sound heard, the kana written by hand). Kept apart from the word cards: never in the retained
+    words, Mon bilan or the review logs."""
+
+    __tablename__ = "kana_cards"
+    __table_args__ = (UniqueConstraint("user_id", "char", "mode", name="uq_kana_cards_user_id_char_mode"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    char: Mapped[str] = mapped_column(String(8))
+    mode: Mapped[str] = mapped_column(String(8))
+    state: Mapped[int] = mapped_column(Integer)  # fsrs.State
+    step: Mapped[int | None] = mapped_column(Integer, default=None)
+    stability: Mapped[float | None] = mapped_column(default=None)
+    difficulty: Mapped[float | None] = mapped_column(default=None)
+    due: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_review: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    reviews: Mapped[int] = mapped_column(Integer, default=0)
+    lapses: Mapped[int] = mapped_column(Integer, default=0)
+    introduced_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

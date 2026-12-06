@@ -19,6 +19,7 @@ EventName = Literal[
     "suggestion_shown", "suggestion_click", "suggestion_dismiss",
     "bilan_open", "bilan_export",
     "monde_open", "monde_step",
+    "kana_open",
 ]
 # Written by the server only (judged or checked there), never accepted from POST /api/events: Le carnet de Kon's
 # "Ça ne me parle pas" on a finding, each answer of Le petit plus de Kon, and the session's writing slot closed for

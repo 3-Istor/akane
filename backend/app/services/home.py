@@ -10,7 +10,7 @@ from datetime import datetime
 from sqlalchemy.orm import Session
 
 from app.models import User
-from app.services import achievements, cosmetics, days, night, retained, scenes, suggestions, vigil
+from app.services import achievements, cosmetics, days, kana_path, night, retained, scenes, suggestions, vigil
 from app.services import profile as profiles
 from app.services import session as sessions
 from app.services.language import FR
@@ -52,7 +52,7 @@ def _session(db: Session, user: User, now: datetime, lang: str) -> dict:
 
 def home(db: Session, user: User, now: datetime, lang: str = FR, *, placement_later: bool = False,
          dojo_audio: bool = False) -> dict:
-    me = me_out(user)
+    me = me_out(user, db)
     # Seals earned by past progress are caught up here as with GET /api/profile, and said once.
     unlocked = achievements.unlock(db, user, now, achievements.ON_CATCH_UP, lang=lang)
     kept = retained.counts(db, user)
@@ -73,5 +73,7 @@ def home(db: Session, user: User, now: datetime, lang: str = FR, *, placement_la
         "scene": scenes.suggestion(db, user, scenes._practice(db, user), now, lang)
         if scenes.is_on(user) else None,
         "vigil": vigil.status(db, user, now, lang) if done else None,
+        # Débutants: le chemin des kana, for a learner on it only (None for anyone who reads kana).
+        "kana": kana_path.home_part(db, user, now),
         "next": suggestions.suggest(db, user, now, lang, dojo_audio=dojo_audio)["items"] if done else None,
     }

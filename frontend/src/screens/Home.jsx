@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { dismissSuggestion, seedKept, writeCount } from '../api.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
@@ -28,6 +28,9 @@ import { readHomeCache, readLater, saveDojoAudio, saveHomeCache, saveLater, take
 import './Home.css'
 import './Vigil.css'
 
+// Débutants: the gentle offer to tell one's real level, in its own chunk (only an account with little history sees it).
+const LevelOffer = lazy(() => import('../components/debut/LevelOffer.jsx'))
+
 // What the session button says under its label: the counts of GET /api/home's `session`.
 function sessionSummary(session) {
   if (!session) return t('home.looking')
@@ -40,6 +43,14 @@ function sessionSummary(session) {
   if (parts.length === 0) return t(session.completed_today ? 'home.reviewIfYouLike' : 'home.nothingDue')
   // The label already says the day is done: the summary offers more.
   return session.completed_today ? t('home.moreIfYouLike', { list: parts.join(' · ') }) : parts.join(' · ')
+}
+
+// The kana path's button: the new kana and the reviews waiting.
+function kanaSummary(kana) {
+  const parts = []
+  if (kana.fresh) parts.push(t('home.kanaNew', { n: kana.fresh }))
+  if (kana.due) parts.push(t('count.reviews', { n: kana.due }))
+  return parts.join(' · ')
 }
 
 // The mystery of the day: a curiosity question whose answer hides in today's story (Lire mieux).
@@ -251,6 +262,12 @@ export default function Home() {
     setAttempt((n) => n + 1) // the session starts now: the fresh answer carries it
   }
 
+  // Le chemin des kana: while the hiragana are not all read, the day's session is the kana's.
+  const kana = home?.kana ?? null
+  const kanaDay = Boolean(kana && !kana.hiragana_done)
+  // The kana first while there are some to learn or review today; then the day's words, as for everyone.
+  const kanaFirst = kanaDay && (kana.due > 0 || kana.fresh > 0)
+  const [offerGone, setOfferGone] = useState(false)
   const retained = home?.retained?.words ?? 0
   const sessionFailed = Boolean(banner) && !session
 
@@ -307,9 +324,34 @@ export default function Home() {
 
       {/* Drawn at once, at its final size, before anything is known: the blocks come below it, so it never moves. */}
       {!showInvite && (
-        <Button variant="primary" size="lg" block className="home__session" sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)} onClick={() => go('/session')}>
-          {t(session?.completed_today ? 'home.doneToday' : 'home.session')}
+        <Button
+          variant="primary"
+          size="lg"
+          block
+          className="home__session"
+          sub={sessionFailed ? t('home.cardsLater') : kanaFirst && !session?.completed_today ? kanaSummary(kana) : sessionSummary(session)}
+          onClick={() => go(kanaFirst ? '/kana' : '/session')}
+        >
+          {t(session?.completed_today ? 'home.doneToday' : kanaFirst ? 'home.kanaSession' : 'home.session')}
         </Button>
+      )}
+
+      {!showInvite && kana && (kanaDay || kana.due > 0 || kana.fresh > 0) && (
+        <p className="home__kana">
+          {kanaDay ? (
+            t('home.kanaRows', { n: kana.hira.rows_done, total: kana.hira.rows })
+          ) : (
+            <a href="#/kana" className="link-action">
+              {t('home.kanaKata')}
+            </a>
+          )}
+        </p>
+      )}
+
+      {me?.level_offer && !offerGone && (
+        <Suspense fallback={null}>
+          <LevelOffer onAnswered={() => setOfferGone(true)} />
+        </Suspense>
       )}
 
       {/* The omikuji comes with the session, right under its button, above the other cards. */}
