@@ -7,10 +7,10 @@ aux fêtes ; chaque fête a sa fiche « ? » ; le grand bouton de séance devien
 
 ## 1. Ce que voit Brian
 
-- **La ligne du calendrier** : une étiquette de papier en bas à gauche de l'image du sanctuaire, à gauche de Kon.
-  Un jour ordinaire, le sekki et le kō avec son sens (「小雪 · 橘始黄」, « Les mandariniers commencent à jaunir ») ;
-  un jour de fête, la fête (「七夕」, « Tanabata, la fête des étoiles »). Elle ouvre la fiche « ? ». Elle change seule
-  tous les cinq jours environ.
+- **La ligne du calendrier** : une petite étiquette de papier d'une ligne (28 px, sa cible 44 px) en bas à gauche de
+  l'image du sanctuaire, à gauche de Kon, qui ne cache ni Kon ni le torii. Un jour ordinaire, le sekki (「小雪 · Petite
+  neige」) ; un jour de fête, la fête et son nom court (「花見 · Hanami」). Le kō, les sens et le reste sont dans la fiche
+  « ? » qu'elle ouvre. Elle change seule avec le sekki ou la fête.
 - **La fiche « ? »** (`components/calendar/CalendarSheet.jsx`, son chunk, textes `i18n/calendrier.js`) : le nom en
   japonais avec sa lecture, les dates de l'année, le sekki et le kō du jour, ce qu'est la fête, comment on la vit, deux
   ou trois choses bonnes à savoir, les mots clés avec leur lecture (un 🔊 quand Akane a l'audio du mot) et les sources,
@@ -58,9 +58,11 @@ Le décor des fêtes éteint, seules les deux dernières lignes jouent. Le fond 
 ## 4. Le bouton de séance vivant
 
 Le grand bouton reste un `<button>` de même taille et à la même place : son texte reste du texte, au-dessus du dessin.
-Le dessin (`components/calendar/Living.jsx`) se loge sous le libellé, dans les bandes de gauche et de droite : le
-sous-titre est désormais limité à la largeur du bouton moins 112 px, toujours, pour que rien ne bouge quand le dessin
-arrive. Un halo vermillon sombre autour des lettres garde le contraste (texte `#fffaf0` sur vermillon : 5,0:1).
+Le dessin (`components/calendar/Living.jsx`) se loge dans une bande de 72 px à droite que le bouton garde toujours libre
+de son libellé (le titre en 20 à 24 px selon la largeur, le sous-titre à sa gauche) : rien n'est jamais dessiné sous le
+texte, et rien ne bouge quand le dessin arrive. La branche pend le long du bord droit. Titre et sous-titre en `#fffaf0`
+sur vermillon : 5,0:1 (le sous-titre était en papier, 4,4:1). Vérifié pour chaque dessin, au départ et séance faite, à
+320 et 390 px.
 
 | Piste | Quand | Au départ | Séance faite | Appui |
 |---|---|---|---|---|

@@ -152,9 +152,9 @@ function particle(root, name, x, y) {
 function burst(root, name) {
   const width = root.clientWidth
   for (let i = 0; i < 5; i++) {
-    const el = particle(root, name, width - 70 + i * 6, 18 + (i % 2) * 8)
-    const dx = -30 - Math.random() * 70
-    const dy = 20 + Math.random() * 40
+    const el = particle(root, name, width - 28 - (i % 2) * 10, 10 + i * 12)
+    const dx = -10 - Math.random() * 24
+    const dy = 16 + Math.random() * 30
     const a = el.animate(
       [
         { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
@@ -240,7 +240,7 @@ function Drawn({ calendar, concept, part, done, day, tapParticle }) {
       if (visible && document.visibilityState === 'visible') {
         left -= 1
         const width = host.clientWidth
-        const el = particle(host, name, width * (0.55 + Math.random() * 0.4), -14)
+        const el = particle(host, name, width * (0.15 + Math.random() * 0.6), -14)
         const sway = 14 + Math.random() * 16
         const a = el.animate(
           [

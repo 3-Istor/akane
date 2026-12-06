@@ -1,11 +1,16 @@
 /* Le calendrier d'Akane: the living session button's decor (components/calendar/Living.jsx). Everything is placed
    inside the button's own box, under its label, and never sizes it. Only transform and opacity move. */
 .lv {
+  /* The right band the button keeps free of its label (screens/Home.css .home__session): nothing is drawn under the
+     text, so it keeps its own contrast whatever the decor. */
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
   z-index: 0;
+  width: 72px;
   overflow: hidden;
-  border-radius: calc(var(--radius-button) - var(--border-width));
+  border-radius: 0 calc(var(--radius-button) - var(--border-width)) calc(var(--radius-button) - var(--border-width)) 0;
   pointer-events: none;
 }
 
@@ -25,16 +30,17 @@
   will-change: transform, opacity;
 }
 
-/* 19 · the branch of the season, from the top right corner; done, one of its flowers lies below it */
+/* 19 · the branch of the season, hanging down the right edge from the top corner (drawn lying, its stem on the right:
+   turned a quarter and mirrored, its flowers toward the band's inside); done, one of its flowers lies at its foot */
 .lv-branch {
-  top: -12px;
-  right: -8px;
-  transform: scale(0.85);
+  top: 0;
+  right: 0;
+  transform: rotate(-90deg) scaleY(-1) scale(0.6);
   transform-origin: 100% 0;
 }
 
 .lv-fallen {
-  right: 22px;
+  left: 6px;
   bottom: 6px;
   transform: rotate(24deg);
 }
@@ -111,7 +117,7 @@
 
 /* 4 · tōrō nagashi, a lantern on the water; done, it has drifted away, smaller */
 .lv-water {
-  left: 0;
+  right: 0;
   bottom: 0;
 }
 

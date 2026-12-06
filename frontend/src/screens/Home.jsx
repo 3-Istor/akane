@@ -38,20 +38,19 @@ const Living = lazy(() => decorChunk().then((m) => ({ default: m.Living }), () =
 const Backdrop = lazy(() => decorChunk().then((m) => ({ default: m.Backdrop }), () => none))
 const CalendarSheet = lazy(() => import('../components/calendar/CalendarSheet.jsx').catch(() => none))
 
-// The almanac line at the foot of the shrine's picture: the day's event, else its sekki and kō; it opens the "?" sheet.
+// The almanac tag at the foot of the shrine's picture, one short line: the day's event (「花見 · Hanami」), else its
+// sekki (「小雪 · Petite neige」); the kō and the meanings are in the "?" sheet it opens.
 function Almanac({ calendar, onOpen }) {
   const t = useT()
-  const event = calendar.event
-  const jp = event ? event.jp : `${calendar.sekki.jp} · ${calendar.ko.jp}`
-  const name = event ? event.name : calendar.ko.name
+  const { event, sekki, ko } = calendar
+  const jp = event ? event.jp : sekki.jp
+  const name = event ? event.name : `${sekki.name}, ${ko.jp}, ${ko.name}`
   return (
     <button type="button" className="shrine__almanac" onClick={() => onOpen(event?.id ?? 'almanac')} aria-label={t('calendar.more', { name: `${jp}, ${name}` })}>
-      <span className="shrine__almanac-text">
-        <span lang="ja" className="shrine__almanac-jp">
-          {jp}
-        </span>
-        <span className="shrine__almanac-name">{name}</span>
+      <span lang="ja" className="shrine__almanac-jp">
+        {jp}
       </span>
+      <span className="shrine__almanac-name">{event ? name.split(',')[0] : sekki.name}</span>
       <span className="shrine__almanac-q" aria-hidden="true">
         ?
       </span>
@@ -182,7 +181,7 @@ function NightPlanCard({ plan, carnet }) {
           <span className="home__night-carnet-seal" lang="ja" aria-hidden="true">
             帳
           </span>
-          <span>{t('carnet.homeLink')}</span>
+          <span>{t('home.carnetLink')}</span>
           <Icon name="chevron-right" size={20} />
         </a>
       )}
@@ -362,7 +361,7 @@ export default function Home() {
           variant="primary"
           size="lg"
           block
-          className={calendar ? 'home__session home__session--living' : 'home__session'}
+          className="home__session"
           sub={sessionFailed ? t('home.cardsLater') : sessionSummary(session)}
           onClick={() => go('/session')}
           decor={
@@ -445,8 +444,8 @@ export default function Home() {
         <a href="#/survie" className="home__survival">
           <span className="home__survival-block" aria-hidden="true" />
           <span className="home__survival-text">
-            <strong>{t('survival.homeLink')}</strong>
-            <span>{t('survival.homeLinkSub')}</span>
+            <strong>{t('home.survivalLink')}</strong>
+            <span>{t('home.survivalLinkSub')}</span>
           </span>
           <Icon name="chevron-right" size={20} />
         </a>
