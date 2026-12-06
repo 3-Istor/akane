@@ -4,22 +4,34 @@
     {
       "id": "omisoka-2026",
       "date": "2026-12-06",
-      "version": "0.29.0",
+      "version": "0.30.0",
       "kind": "japon",
-      "title_fr": "Le 31 décembre, おおみそか",
-      "title_en": "December 31st, ōmisoka",
-      "text_fr": "Au Japon, le dernier jour de l'année s'appelle おおみそか. On y mange des 年越しそば, des nouilles longues pour une vie longue. À minuit, les temples sonnent la cloche 108 fois : c'est le 除夜の鐘.",
-      "text_en": "In Japan, the last day of the year is called ōmisoka. People eat 年越しそば, long noodles for a long life. At midnight, temples ring their bell 108 times: the 除夜の鐘."
+      "title_fr": "Le 31 décembre, 大晦日",
+      "title_en": "December 31st, 大晦日",
+      "text_fr": "Au Japon, le dernier jour de l'année s'appelle 大晦日, おおみそか. On y mange des 年越しそば, les nouilles du passage de l'année : longues, elles souhaitent une longue vie. Vers minuit, les temples bouddhiques sonnent leur cloche 108 fois, une fois pour chacun des 108 tourments humains : c'est le 除夜の鐘. Ce jour-là, l'étiquette du calendrier sur l'accueil ouvre sa fiche.",
+      "text_en": "In Japan, the last day of the year is called 大晦日, ōmisoka. People eat 年越しそば, the year-crossing noodles: long, they wish a long life. Around midnight, Buddhist temples ring their bell 108 times, once for each of the 108 human torments: the 除夜の鐘. That day, the calendar tag on Home opens its sheet.",
+      "link": "#/"
     },
     {
       "id": "nouveautes",
       "date": "2026-12-06",
-      "version": "0.29.0",
+      "version": "0.30.0",
       "kind": "nouveau",
       "title_fr": "Les nouveautés",
       "title_en": "What's new",
       "text_fr": "Akane change vite : cette page dit ce qui arrive, version par version, avec de quoi l'essayer tout de suite. Elle se trouve sous Moi, et l'accueil te prévient d'un petit mot quand il y a du neuf.",
       "text_en": "Akane changes fast: this page tells what arrives, version by version, with a way to try it at once. It lives under Me, and Home tells you in one small line when there is something new."
+    },
+    {
+      "id": "calendrier",
+      "date": "2026-12-06",
+      "version": "0.29.0",
+      "kind": "nouveau",
+      "title_fr": "Le calendrier d'Akane",
+      "title_en": "Akane's calendar",
+      "text_fr": "L'accueil suit l'année japonaise : le fond et le grand bouton de séance changent avec l'heure, la saison et les fêtes, et Kon se pare les jours de fête. Une petite étiquette sur l'image du sanctuaire donne la saison ou la fête du jour : touche-la pour sa fiche, ce qu'on y vit au Japon, ses mots et ses sources. Dans Réglages, « Décor des fêtes » retire les décors de fête.",
+      "text_en": "Home follows the Japanese year: the background and the big session button change with the hour, the season and the festivals, and Kon dresses up on festival days. A small tag on the shrine's picture gives the season or festival of the day: tap it for its sheet, how it is lived in Japan, its words and its sources. In Settings, \"Festival decor\" removes the festival decor.",
+      "link": "#/"
     },
     {
       "id": "kanji-origines",
@@ -28,8 +40,8 @@
       "kind": "nouveau",
       "title_fr": "Pourquoi ce kanji, pourquoi ce mot",
       "title_en": "Why this kanji, why this word",
-      "text_fr": "Une page de kanji raconte maintenant son histoire vraie : pictogramme, composé, partie qui donne le son. Certains mots aussi, comme 先生, « né avant ». Depuis un mot de plusieurs kanji, des flèches passent d'un kanji à l'autre sans fermer la fiche.",
-      "text_en": "A kanji page now tells its real history: pictogram, compound, the part that gives the sound. Some words too, such as 先生, \"born before\". From a word of several kanji, arrows go from one kanji to the next without closing the sheet.",
+      "text_fr": "Quand une source sûre existe, une page de kanji raconte son histoire vraie : pictogramme, composé, partie qui donne le son. Certains mots aussi, comme 先生, « né avant ». Depuis un mot de plusieurs kanji, des flèches passent d'un kanji à l'autre sans fermer la fiche.",
+      "text_en": "When a reliable source exists, a kanji page tells its real history: pictogram, compound, the part that gives the sound. Some words too, such as 先生, \"born before\". From a word of several kanji, arrows go from one kanji to the next without closing the sheet.",
       "link": "#/kanji",
       "labo": "kanji"
     },
@@ -40,8 +52,8 @@
       "kind": "a_tester",
       "title_fr": "L'atelier des composants",
       "title_en": "The components workshop",
-      "text_fr": "Les kanji appris par leurs parties, les plus utiles d'abord : 氵 l'eau, 木 l'arbre, et les kanji qu'ils construisent. Une courte leçon par jour au plus, après les cartes, avec une petite histoire pour chaque kanji. Tout le parcours est sous Pratiquer.",
-      "text_en": "Kanji learned through their parts, the most useful first: 氵 water, 木 tree, and the kanji they build. One short lesson a day at most, after the cards, with a small story for each kanji. The whole path is under Practice.",
+      "text_fr": "Les kanji appris par leurs parties, les plus utiles d'abord : 氵 l'eau, 木 l'arbre, et les kanji qu'ils construisent. Une courte leçon par jour au plus, après les cartes, et une petite histoire pour les kanji des premiers paliers. Tout le parcours est sous Pratiquer.",
+      "text_en": "Kanji learned through their parts, the most useful first: 氵 water, 木 tree, and the kanji they build. One short lesson a day at most, after the cards, and a small story for the kanji of the first steps. The whole path is under Practice.",
       "link": "#/atelier",
       "labo": "atelier"
     },
@@ -58,14 +70,14 @@
       "labo": "monde"
     },
     {
-      "id": "seance-reprise",
+      "id": "seance-calme",
       "date": "2026-12-06",
       "version": "0.26.0",
       "kind": "correction",
-      "title_fr": "La séance reprend là où tu en étais",
-      "title_en": "The session resumes where you were",
-      "text_fr": "Revenir en arrière, recharger la page ou passer sur un autre appareil ne relance plus la séance du début : elle reprend aux cartes qui restent. Au chargement, plus rien ne saute sous le doigt. Le choix de la vitesse de la voix a été redessiné.",
-      "text_en": "Going back, reloading the page or switching to another device no longer starts the session over: it resumes with the cards left. While it loads, nothing jumps under your finger any more. The voice speed control was redrawn.",
+      "title_fr": "Une séance qui ne saute plus",
+      "title_en": "A session that no longer jumps",
+      "text_fr": "Pendant que la séance se charge, plus rien ne bouge sous le doigt quand les cartes arrivent. Le choix de la vitesse de la voix est redessiné : un tampon vermillon marque la vitesse choisie, sur une ligne avec « Écoute automatique ».",
+      "text_en": "While the session loads, nothing moves under your finger any more when the cards arrive. The voice speed control is redrawn: a vermilion stamp marks the chosen speed, on one line with \"Auto-play audio\".",
       "link": "#/session"
     },
     {
@@ -79,6 +91,29 @@
       "text_en": "After the cards, the session offers a little handwriting: kanji one by one, set phrases and onomatopoeia, a sentence from your stories. \"Not now\" and \"Stop here\" are always there. The length is set in Settings, under Writing.",
       "link": "#/ecrire/parcours",
       "labo": "writing"
+    },
+    {
+      "id": "seance-reprise",
+      "date": "2026-12-06",
+      "version": "0.25.0",
+      "kind": "correction",
+      "title_fr": "La séance reprend là où tu en étais",
+      "title_en": "The session resumes where you were",
+      "text_fr": "Revenir en arrière, recharger la page ou passer sur un autre appareil ne relance plus la séance du début : elle reprend aux cartes qui restent, et une carte déjà notée aujourd'hui ne revient pas avant demain.",
+      "text_en": "Going back, reloading the page or switching to another device no longer starts the session over: it resumes with the cards left, and a card already rated today does not come back before tomorrow.",
+      "link": "#/session"
+    },
+    {
+      "id": "monde-voix",
+      "date": "2026-12-06",
+      "version": "0.24.0",
+      "kind": "nouveau",
+      "title_fr": "Les voix du village",
+      "title_en": "The village's voices",
+      "text_fr": "Yuki, Mike, Shika, Kero et Kuma parlent maintenant avec leur voix, comme Kon et les premiers habitants. Les demandes du jour, les secrets, les quêtes d'hiver et les deux premiers épisodes sont dits aussi.",
+      "text_en": "Yuki, Mike, Shika, Kero and Kuma now speak with their own voices, like Kon and the first inhabitants. The requests of the day, the secrets, the winter quests and the first two episodes are spoken too.",
+      "link": "#/monde",
+      "labo": "monde"
     },
     {
       "id": "episodes",
@@ -99,8 +134,8 @@
       "kind": "nouveau",
       "title_fr": "Le village entier",
       "title_en": "The whole village",
-      "text_fr": "Le village s'agrandit : le kissaten, l'atelier, la petite école, la teinturerie, la rivière. Des coins s'ouvrent quand tes mots retenus grandissent, des demandes du jour t'attendent et vingt secrets sont cachés. Les habitants parlent maintenant avec leur voix.",
-      "text_en": "The village grows: the kissaten, the workshop, the little school, the dye house, the river. Places open as your retained words grow, requests of the day wait for you and twenty secrets are hidden. The inhabitants now speak with their own voices.",
+      "text_fr": "Le village s'agrandit : le kissaten, l'atelier, la petite école, la teinturerie, la rivière. Des coins s'ouvrent quand tes mots retenus grandissent, des demandes du jour t'attendent et vingt secrets sont cachés.",
+      "text_en": "The village grows: the kissaten, the workshop, the little school, the dye house, the river. Places open as your retained words grow, requests of the day wait for you and twenty secrets are hidden.",
       "link": "#/monde",
       "labo": "monde"
     },
@@ -157,8 +192,8 @@
       "kind": "nouveau",
       "title_fr": "Les quartiers du sanctuaire",
       "title_en": "The shrine's districts",
-      "text_fr": "En haut de Moi, la carte de ta progression : douze quartiers, un par thème, et une lanterne par mot, qui s'allume quand le mot est retenu. Touche un quartier pour voir ses mots, ceux à raviver et une curiosité du jour.",
-      "text_en": "At the top of Me, the map of your progress: twelve districts, one per theme, and one lantern per word, lit once the word is retained. Tap a district to see its words, those to revive and a curiosity of the day.",
+      "text_fr": "En haut de Moi, la carte de ta progression : douze quartiers, un par thème, et une lanterne par mot, qui brille davantage à mesure que le mot s'ancre. Touche un quartier pour voir ses mots, ceux à raviver et une curiosité du jour.",
+      "text_en": "At the top of Me, the map of your progress: twelve districts, one per theme, and one lantern per word, glowing brighter as the word takes hold. Tap a district to see its words, those to revive and a curiosity of the day.",
       "link": "#/quartiers"
     },
     {
@@ -180,8 +215,8 @@
       "kind": "nouveau",
       "title_fr": "Quatre onglets, une appli qui bouge",
       "title_en": "Four tabs, an app that moves",
-      "text_fr": "L'appli tient en quatre onglets : Aujourd'hui, Lire, Pratiquer et Moi. Pratiquer commence par « Mes erreurs », qui rassemble tes pièges et les fait réviser d'un geste. Les écrans glissent d'un onglet à l'autre, et le shoji s'ouvre le matin.",
-      "text_en": "The app fits in four tabs: Today, Read, Practice and Me. Practice starts with \"My mistakes\", which gathers your traps and reviews them in one go. Screens slide from tab to tab, and the shoji opens in the morning.",
+      "text_fr": "L'appli tient en quatre onglets : Aujourd'hui, Lire, Pratiquer et Moi. Pratiquer commence par « Mes erreurs », qui rassemble tes pièges et les fait réviser d'un geste. Les écrans glissent d'un onglet à l'autre, et le shoji s'ouvre à ta première visite du jour.",
+      "text_en": "The app fits in four tabs: Today, Read, Practice and Me. Practice starts with \"My mistakes\", which gathers your traps and reviews them in one go. Screens slide from tab to tab, and the shoji opens at your first visit of the day.",
       "link": "#/pratiquer/erreurs"
     },
     {

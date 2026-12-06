@@ -19,7 +19,8 @@ addTexts(texts)
 // seen on the server (POST /api/news/seen), so Home's line and Moi's count go away on every device; the entries new to
 // the learner keep their mark for this visit. Design: docs/superpowers/specs/2026-12-06-nouveautes-design.md.
 
-const routeExists = (href) => parsePath(href).name !== 'notFound'
+const routeName = (href) => parsePath(href).name
+const routeExists = (href) => routeName(href) !== 'notFound'
 
 function LabSwitch({ id, on, busy, failed, onChange }) {
   const t = useT()
@@ -52,7 +53,7 @@ function LabSwitch({ id, on, busy, failed, onChange }) {
 
 export function Entry({ entry, me, flag, onFlag }) {
   const t = useT()
-  const action = actionFor(entry, me, routeExists)
+  const action = actionFor(entry, me, routeName)
   const link = entry.link && routeExists(entry.link) ? entry.link : null
   return (
     <article className={`card news__entry news__entry--${entry.kind}`} aria-labelledby={`news-${entry.id}`}>

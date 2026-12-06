@@ -23,21 +23,23 @@ export function formatNewsDay(day, lang = 'fr') {
 }
 
 // The offers an entry may carry (`action`, checked by app/content/news.py against the same ids). Each one is drawn only
-// when the account allows it, and only when its screen exists in this build: `route` is checked by the screen against
-// the router. level_offer comes with the beginners' path (branch `debutants`): GET /api/me says `level_offer` when
-// the offer stands; until that field exists, the action is never drawn.
+// when the account allows it, and only when its own screen is in this build: `routeName(href)` (the router's
+// parsePath(href).name) must be exactly `route`, so a catch-all or a redirect never draws it. level_offer comes with
+// the beginners' path (branch `debutants`): GET /api/me says `level_offer: true` when the offer stands; until that
+// field is exactly true and a route named `bienvenue` exists, the action is never drawn.
 export const ACTIONS = {
   level_offer: {
     label: 'news.action.level_offer',
     href: '#/bienvenue',
-    available: (me) => Boolean(me && 'level_offer' in me && me.level_offer),
+    route: 'bienvenue',
+    available: (me) => me?.level_offer === true,
   },
 }
 
-// The action of an entry to draw, or null. `routeExists(href)` tells whether this build has the screen.
-export function actionFor(entry, me, routeExists = () => true) {
-  const action = entry?.action ? ACTIONS[entry.action] : null
-  if (!action || !action.available(me) || !routeExists(action.href)) return null
+// The action of an entry to draw, or null.
+export function actionFor(entry, me, routeName = () => null) {
+  const action = entry?.action && Object.hasOwn(ACTIONS, entry.action) ? ACTIONS[entry.action] : null
+  if (!action || !action.available(me) || routeName(action.href) !== action.route) return null
   return action
 }
 

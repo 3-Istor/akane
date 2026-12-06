@@ -47,15 +47,25 @@ describe('formatNewsDay', () => {
 
 describe('actionFor', () => {
   const entry = { action: 'level_offer' }
-  it('draws level_offer only when GET /api/me offers it and the screen exists', () => {
-    expect(actionFor(entry, { level_offer: true }, () => true)?.href).toBe('#/bienvenue')
-    expect(actionFor(entry, { level_offer: false }, () => true)).toBeNull()
-    expect(actionFor(entry, {}, () => true)).toBeNull()
-    expect(actionFor(entry, null, () => true)).toBeNull()
-    expect(actionFor(entry, { level_offer: true }, () => false)).toBeNull()
+  const named = (name) => () => name
+  it('draws level_offer only when GET /api/me offers it and its own screen exists', () => {
+    expect(actionFor(entry, { level_offer: true }, named('bienvenue'))?.href).toBe('#/bienvenue')
+    expect(actionFor(entry, { level_offer: false }, named('bienvenue'))).toBeNull()
+    expect(actionFor(entry, { level_offer: 'accepted' }, named('bienvenue'))).toBeNull()
+    expect(actionFor(entry, {}, named('bienvenue'))).toBeNull()
+    expect(actionFor(entry, null, named('bienvenue'))).toBeNull()
+    expect(actionFor(entry, { level_offer: true }, named('notFound'))).toBeNull()
+    expect(actionFor(entry, { level_offer: true }, named('home'))).toBeNull()
+    expect(actionFor(entry, { level_offer: true })).toBeNull()
+  })
+  it("stays hidden with this build's router until a route named bienvenue lands", () => {
+    const name = (href) => parsePath(href).name
+    if (name('#/bienvenue') !== 'bienvenue') expect(actionFor(entry, { level_offer: true }, name)).toBeNull()
+    else expect(actionFor(entry, { level_offer: true }, name)).not.toBeNull()
   })
   it('ignores an unknown action or none', () => {
-    expect(actionFor({ action: 'nope' }, { level_offer: true })).toBeNull()
-    expect(actionFor({}, { level_offer: true })).toBeNull()
+    expect(actionFor({ action: 'nope' }, { level_offer: true }, named('bienvenue'))).toBeNull()
+    expect(actionFor({ action: 'toString' }, { level_offer: true }, named('bienvenue'))).toBeNull()
+    expect(actionFor({}, { level_offer: true }, named('bienvenue'))).toBeNull()
   })
 })

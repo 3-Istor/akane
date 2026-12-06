@@ -54,7 +54,9 @@ son écran.
   accueilli par tout l'historique.
 - `GET /api/news` : `{entries: [{id, date, version, kind, title_fr, text_fr, link, labo, action, new}], unseen}`,
   textes dans la langue de la requête (noms `_fr` gardés, comme partout).
-- `POST /api/news/seen` : toutes les entrées du fichier vues (les ids disparus du fichier sont oubliés) -> `{unseen: 0}`.
+- `POST /api/news/seen` : toutes les entrées du fichier vues -> `{unseen: 0}`. La liste garde les ids du fichier et au
+  plus 20 ids qu'il n'a pas (ceux d'une version plus récente, lus par un pod encore sur l'ancienne pendant une mise en
+  production) : bornée, et rien n'est écrit quand rien ne change.
 - `GET /api/me` gagne `news_unseen`, donc aussi le `me` de `GET /api/home` : le fichier est en mémoire, les ids sur
   la ligne de l'utilisateur déjà lue, aucune requête SQL de plus. Un fichier cassé ne casse jamais `/me` (0).
 - Budget QoS : `GET /api/news` 50 ms, 4 requêtes.
@@ -69,10 +71,14 @@ réapparaisse pas en revenant. Mesure : `make qos-browser`, CLS 0 (voir la PR).
 ## Actions
 
 Registre `ACTIONS` dans `lib/news.js` (front) et `app/content/news.py` (ids permis). `level_offer` (« Indiquer mon vrai
-niveau ») vient du parcours débutants (branche `debutants`) : `GET /api/me` y dira `level_offer` quand l'offre tient, et
-l'écran d'accueil des débutants est `#/bienvenue`. Tant que le champ n'existe pas dans `/me` ou que la route n'existe
-pas dans le routeur, l'action n'est jamais dessinée. Quand la branche arrive : vérifier le nom du champ et la route,
-ajuster `ACTIONS.level_offer`, et ajouter l'entrée du parcours débutants avec `action: "level_offer"`.
+niveau ») vient du parcours débutants (branche `debutants`) : son `GET /api/me` dit `level_offer: true` quand l'offre
+tient. L'action n'est dessinée que si ce champ vaut exactement `true` et que le routeur a une route nommée
+`bienvenue` pour `#/bienvenue` (un repli, une redirection ou une autre route ne suffisent pas). État de `debutants` au
+6 décembre : pas de route `#/bienvenue` ; l'offre s'accepte par `POST /api/me/level-offer {action: accept}`, qui ouvre
+l'écran d'arrivée. Quand la branche arrive : faire de l'action un bouton qui appelle cette route (ou ajouter
+`#/bienvenue` qui le fait), ajuster `ACTIONS.level_offer`, et ajouter l'entrée du parcours débutants avec
+`action: "level_offer"`. Les deux branches ont une migration `0037` chaînée sur `0036` : la seconde à arriver se
+rechaîne sur la première.
 
 ## Processus de version
 

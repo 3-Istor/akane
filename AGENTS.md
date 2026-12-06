@@ -611,10 +611,12 @@ offer of `ACTIONS`), validated by `app/content/news.py` and the content sync (IS
 increasing down the list, unique ids, no long dash) and by `lib/news.test.js` (every link against the router), read at
 runtime. Each version's block lists its entries with their kind in words, "Essayer" (the route, drawn only when this
 build has it), the Labo switch (`PATCH /api/me/settings`) and an action of the registry in `lib/news.js`, drawn only
-when the account allows it (`level_offer`, the beginners' path: only when `GET /api/me` carries `level_offer` and the
-route `#/bienvenue` exists). `users.news_seen` (the ids seen, migration `0037` chained on `0036`): `GET /api/news`
+when the account allows it (`level_offer`, the beginners' path: only when `GET /api/me` says `level_offer: true` and
+the router has a route named `bienvenue` for `#/bienvenue`; the `debutants` branch has neither route nor link yet, so
+it stays hidden until wired). `users.news_seen` (the ids seen, migration `0037` chained on `0036`): `GET /api/news`
 (`entries` localized with `new`, `unseen`), `POST /api/news/seen` (opening the screen marks every entry seen, on every
-device); an entry dated on or before the account's first day never counts as new. `GET /api/me` (and so
+device; the list holds the file's ids plus at most 20 it does not hold, a newer release's during a rollout, and is
+not written when unchanged); an entry dated on or before the account's first day never counts as new. `GET /api/me` (and so
 `GET /api/home`) carries `news_unseen`: Moi's entry shows it as a badge and Home a small paper tag "Quoi de neuf ·
 3 nouveautés", its very last element (nothing below it moves: CLS 0), gone once the screen is opened
 (`forgetHomeCount` updates the kept Home). Never a notification, a red dot or a countdown.

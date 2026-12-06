@@ -62,10 +62,19 @@ def listing(user: User, lang: str) -> dict:
     return {"entries": entries, "unseen": len(new)}
 
 
+# Ids seen that this file does not hold (a newer release's, read on a pod still on the old version during a rollout):
+# kept so they do not come back as new, at most this many, so the list stays bounded by the file plus a few.
+KEEP_UNKNOWN = 20
+
+
 def mark_seen(db: Session, user: User) -> int:
-    """Every entry of the file is seen (ids no longer in the file are dropped). -> the count left: 0."""
-    user.news_seen = news_content.content().ids
-    db.commit()
+    """Every entry of the file is seen. The list holds the file's ids, plus at most KEEP_UNKNOWN ids it does not hold
+    (newest kept); nothing is written when nothing changes. -> the count left: 0."""
+    ids = news_content.content().ids
+    known = set(ids)
+    unknown = [i for i in (user.news_seen or []) if isinstance(i, str) and i not in known]
+    seen = ids + unknown[:KEEP_UNKNOWN]
+    if user.news_seen != seen:
+        user.news_seen = seen
+        db.commit()
     return 0
-
-

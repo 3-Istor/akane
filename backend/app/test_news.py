@@ -164,3 +164,34 @@ def test_unseen_count_never_breaks_me(monkeypatch):
 
     monkeypatch.setattr(news_content, "content", broken)
     assert service.unseen_count(User(sub="x", display_name="x")) == 0
+
+
+def test_seen_on_an_older_release_keeps_a_newer_ones_ids_bounded(client, db, monkeypatch):
+    """A rollout: seen on the new release, then on a pod still on the old file. The newer entry stays seen, and the
+    list never grows past the file plus KEEP_UNKNOWN ids."""
+    user = me(client, db)
+    newer = news_content.validate({"entries": [entry(id="fresh", version="9.0.0", date="2027-01-01"), *REAL["entries"]]})
+    monkeypatch.setattr(news_content, "content", lambda: newer)
+    client.post("/api/news/seen")
+    monkeypatch.setattr(news_content, "content", lambda: news_content.validate(REAL))
+    client.post("/api/news/seen")
+    monkeypatch.setattr(news_content, "content", lambda: newer)
+    db.refresh(user)
+    assert client.get("/api/me").json()["news_unseen"] == 0
+
+    user.news_seen = [f"gone-{i}" for i in range(100)]
+    db.commit()
+    client.post("/api/news/seen")
+    db.refresh(user)
+    assert len(user.news_seen) == len(newer.entries) + service.KEEP_UNKNOWN
+
+
+def test_seen_twice_writes_once(client, db, monkeypatch):
+    user = me(client, db)
+    client.post("/api/news/seen")
+    db.refresh(user)
+    first = list(user.news_seen)
+    commits = []
+    monkeypatch.setattr(type(db), "commit", lambda self: commits.append(1))
+    assert client.post("/api/news/seen").json() == {"unseen": 0}
+    assert commits == [] and user.news_seen == first
