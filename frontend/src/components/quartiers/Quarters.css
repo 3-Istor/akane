@@ -745,8 +745,7 @@
 }
 
 .qsheet__avatar img,
-.qsheet__avatar svg,
-.qsheet__avatar img {
+.qsheet__avatar svg {
   display: block;
   width: 100%;
 }
