@@ -34,7 +34,10 @@ describe('KanjiOrigin', () => {
 
   it('keeps the credit and links to its source page', () => {
     const html = render({ origin })
-    expect(html).toContain('Étymologies : Wiktionnaire anglais (CC BY-SA 4.0)')
+    expect(html).toContain('Adapté du Wiktionnaire anglais')
+    expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"')
+    expect(html).toContain('CC BY-SA 4.0')
+    expect(html).toContain('via kaikki.org')
     expect(html).toContain(`href="${origin.src}"`)
     expect(html).toContain('rel="noopener noreferrer"')
   })
@@ -48,7 +51,7 @@ describe('KanjiOrigin', () => {
     setLanguage('en')
     const html = render({ origin })
     expect(html).toContain('Why this kanji?')
-    expect(html).toContain('Etymologies: English Wiktionary (CC BY-SA 4.0)')
+    expect(html).toContain('Adapted from the English Wiktionary')
   })
 })
 

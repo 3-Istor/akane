@@ -74,8 +74,13 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
   kanji ? », « Pourquoi ce mot ? ») écrites à la main avec Claude à partir de ces extraits : une œuvre dérivée, sous
   CC BY-SA 4.0. Chaque entrée garde sa page source (`src`) ; quand la source dit que l'explication traditionnelle (le
   Shuowen, une étymologie populaire) est discutée ou fausse, le texte le dit ; sans source sûre, pas d'entrée.
-- Attribution visible sous chaque explication (« Étymologies : Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org »)
-  avec le lien vers la page source.
+- Attribution visible sous chaque explication, partout où elle s'affiche (page et fiche d'un kanji, dos d'une carte,
+  glose d'une histoire, Mon bilan) : « Adapté du Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org · Voir la
+  source », avec un lien vers la licence et un lien vers la page d'où vient le texte (pour un shinjitai expliqué par
+  sa forme ancienne, la page de cette forme : 氣 pour 気). « Adapté » dit que le texte a été modifié.
+- Les extraits bruts `tools/kanji/origins-raw.json` (environ 500 Ko, coupés à 900 caractères par texte) sont dans le
+  dépôt sous la même licence CC BY-SA 4.0, chacun avec sa page source : ce sont les pièces de travail qui permettent
+  de relire chaque explication contre sa source (`tools/kanji/README.md`).
 - Les caractères des explications restent dans les polices servies (`tools/fonts/test_fonts.py`) : une forme ancienne
   rare (學, 驛) est décrite en mots plutôt que dessinée.
 

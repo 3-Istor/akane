@@ -221,8 +221,9 @@ disputed when the source says so; no entry without a reliable source; only chara
 fetched offline by `tools/kanji/origins.py` (kaikki.org, cached, one request at a time) into
 `tools/kanji/origins-raw.json`, validated by `app/content/origins.py` and the content sync (known kanji and words).
 Shown folded and labelled as history, never as a mnemonic (`components/origins/Origin.jsx`, its own chunk, texts in
-`i18n/origins.js`), with the credit "Étymologies : Wiktionnaire anglais (CC BY-SA 4.0)" and the source link, which
-must stay visible: on a kanji page and in the kanji sheet (`origin` of `GET /api/kanji/{char}`), and on a word (card
+`i18n/origins.js`), with the credit "Adapté du Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org", linking the licence and the page
+the text comes from (a shinjitai explained through its older form links that form's page), which must stay visible
+(the raw extracts stay in the repo under the same licence): on a kanji page and in the kanji sheet (`origin` of `GET /api/kanji/{char}`), and on a word (card
 back, story gloss, Mon bilan's word page) when it has one (`GET /api/origins/words`: the slugs; `GET
 /api/origins/words/{slug}`, 404 without). Opened from a word of several kanji (`KanjiButtons` passes the word), the
 kanji sheet goes from one of its kanji to the next without closing: the word on top with "1 / 2", two arrows of 44 px

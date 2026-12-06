@@ -10,12 +10,18 @@ addTexts(origins)
 // Wiktionary (backend/content/kanji/origins.json), folded by default. Labelled as history with its source, so it is
 // never taken for a mnemonic.
 
+// The texts are adapted from the English Wiktionary: CC BY-SA 4.0, credited with the licence and the page.
+const LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/'
+
 function Credit({ src }) {
   const t = useT()
   return (
     <p className="origin__credit">
-      {t('origins.credit')}
-      {' · '}
+      {t('origins.credit')}{' ('}
+      <a href={LICENCE} target="_blank" rel="noopener noreferrer license">
+        CC BY-SA 4.0
+      </a>
+      {'), via kaikki.org · '}
       <a href={src} target="_blank" rel="noopener noreferrer">
         {t('origins.source')}
       </a>

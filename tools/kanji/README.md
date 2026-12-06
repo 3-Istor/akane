@@ -40,7 +40,13 @@ Les origines, astuces, pièges (`atelier-notes.json`) et histoires (`atelier-sto
 `origins.py` lit, pour les 546 kanji et les mots d'Akane, les étymologies du Wiktionnaire anglais (CC BY-SA 4.0) dans
 l'extraction Wiktextract de kaikki.org. Bibliothèque standard seulement ; une requête à la fois avec une pause
 (`--delay`, 0,4 s par défaut), cache dans `tools/kanji/.origins-cache/` (ignoré par git) : relancé, il ne télécharge
-que ce qui manque. Il écrit les extraits bruts et leur page dans `tools/kanji/origins-raw.json`.
+que ce qui manque. Il écrit les extraits bruts et leur page dans `tools/kanji/origins-raw.json` (chaque texte coupé à
+900 caractères ; le cache garde le texte entier).
+
+Licence de `origins-raw.json` : ce sont des extraits du Wiktionnaire anglais (https://en.wiktionary.org), sous
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), par les contributeurs du Wiktionnaire, via
+l'extraction Wiktextract de kaikki.org ; chaque extrait garde sa page (`src`). Le fichier reste sous cette licence
+dans le dépôt, et `backend/content/kanji/origins.json`, qui en est adapté, aussi (`docs/content-sources.md`).
 
     python3 -I tools/kanji/origins.py              # télécharge ce qui manque, écrit origins-raw.json
     python3 -I tools/kanji/origins.py --offline    # réécrit origins-raw.json depuis le cache seul
