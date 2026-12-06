@@ -90,6 +90,9 @@ export const ROUTE_SCREENS = {
   writing: Writing,
   writingDictation: Writing,
   writingSentence: Writing,
+  writingPath: Writing,
+  writingKanji: Writing,
+  writingExpressions: Writing,
   bilan: Bilan,
   bilanView: Bilan,
   bilanWord: Bilan,
@@ -196,6 +199,9 @@ function Screen({ name, params }) {
   if (name === 'writing') return <LazyWriting view="hub" />
   if (name === 'writingDictation') return <LazyWriting key={window.location.hash} view="dictation" />
   if (name === 'writingSentence') return <LazyWriting key={window.location.hash} view="sentence" />
+  if (name === 'writingPath') return <LazyWriting view="path" />
+  if (name === 'writingKanji') return <LazyWriting key={window.location.hash} view="kanji" />
+  if (name === 'writingExpressions') return <LazyWriting view="expressions" />
   if (name === 'twins') return <Twins />
   if (name === 'twin') return <Twins key={params.key} groupKey={params.key} />
   if (name === 'scenes') return <Scenes />

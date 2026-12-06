@@ -12,7 +12,7 @@ EventName = Literal[
     "night_plan_seen", "night_plan_block", "night_plan_start",
     "carnet_open", "kon_extra_start", "kon_extra_done",
     "kanji_open", "kanji_trace", "kanji_guess",
-    "writing_open", "writing_done",
+    "writing_open", "writing_done", "writing_slot",
     "twins_open", "twins_round",
     "scene_rate", "scene_claude",
     "suggestion_shown", "suggestion_click", "suggestion_dismiss",

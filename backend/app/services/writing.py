@@ -181,6 +181,11 @@ def capped(rating: int, stage: str, shadow: bool) -> int:
 
 def _check_key(db: Session, user: User, key: str) -> None:
     kind, _, rest = key.partition(":")
+    if kind in ("k", "e"):
+        from app.services.writing_path import check_key  # Écrire, le parcours: a kanji or an expression
+
+        check_key(key)
+        return
     if kind == "w":
         item = db.scalar(select(Item).where(Item.slug == rest, Item.kind.in_(("word", "pack"))))
         if item is None:
@@ -211,7 +216,8 @@ def review(db: Session, user: User, body: ReviewIn, now: datetime) -> ReviewOut:
     if body.shadow:
         card.shadows += 1
     db.commit()
-    return ReviewOut(key=body.key, stage=stage_of(card), rating=rating, due=srs.as_utc(card.due))
+    return ReviewOut(key=body.key, stage=stage_of(card), rating=rating, due=srs.as_utc(card.due),
+                     intervals=intervals(card, now))
 
 
 def parse_kanji(raw: str | None) -> list[str]:

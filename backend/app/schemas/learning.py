@@ -21,6 +21,8 @@ class MeOut(BaseModel):
     sound_effects: bool = True
     # The day's due cards served at most (30, 60, 100; 0: no limit).
     session_due_cap: int = 60
+    # Écrire, le parcours: minutes of handwriting offered in the day's session (0: never).
+    writing_minutes: int = 15
 
 
 class SettingsIn(BaseModel):
@@ -32,6 +34,7 @@ class SettingsIn(BaseModel):
     flags: dict[str, StrictBool] | None = None
     sound_effects: StrictBool | None = None
     session_due_cap: Literal[30, 60, 100, 0] | None = None
+    writing_minutes: Literal[0, 5, 10, 15] | None = None
 
     @field_validator("flags")
     @classmethod

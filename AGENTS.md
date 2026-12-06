@@ -230,6 +230,32 @@ words, then at most 3 new ones; each item with `key`, `stage`, `intervals`), `PO
 shadow}`), `POST /api/writing/attempts` (verdicts per character, 40 at most, sent only for steps from memory: a square left
 empty counts as missed, and showing the shadow records the squares not yet right as missed), `GET /api/writing/misses` ("Les kanji que je rate": missed twice, until right three times in a row), all 403
 when the switch is off; private tables `writing_chars` (migration `0019`, chained on `0018`) and `writing_cards`. Events `writing_open`, `writing_done`.
+Écrire, le parcours (design `docs/superpowers/specs/2026-12-06-ecrire-parcours-design.md`; handwriting helps mostly
+form recall, Sugaya 2025, so it stays short): two more kinds of handwriting cards, `k:<kanji>` (a kanji of
+`kanji.json` alone in one square, new: traced twice with its stroke order shown, `StrokePlayer`, then twice from memory
+with its keyword, readings and one of the learner's words with it hidden) and `e:<id>` (an expression of
+`backend/content/writing/expressions.json`: 28 set phrases then 21 onomatopoeia and mimetic words written for Akane,
+`{id, kind, tokens: [{t, r?}], meaning_*, note_*, example: {tokens, fr, en}}`, at most 12 characters, usual spelling
+with kana accepted for kanji not met, validated by `app/content/expressions.py` and the content sync; the file's
+order is the path's). The kanji path (`app/services/writing_path.py`, `kanji_rank`): the kanji of the learner's words,
+by palier of l'atelier des composants (`backend/content/kanji/atelier.json` `{paliers: [{components, kanji?}]}` when
+it exists, `palier_of`, else 0), stroke slice (1-4, 5-7, 8-10, 11+), the profit of its components (how many of Akane's
+kanji share them), strokes. `GET /api/writing/today` (the day's slot: `{minutes, items, due, new}`, the cards due of
+every kind oldest first, 12 at most, then 2 new kanji, 1 expression and 1 sentence whose words all have a meaning
+card in review, less those begun today), `GET /api/writing/kanji?char=` (due, then the next 3; `written`, `pool`; 404
+for a kanji not of Akane), `GET /api/writing/expressions` (due, 3 new, the others); `POST /api/writing/reviews`
+takes `k:` and `e:` keys (404 unknown) and answers `intervals` too. In the session, after the cards, Kon's notebook
+and the twins, before the end: `components/writing/WritingSlot.jsx` (its own chunk, fetched only when there is a slot)
+offers "Écrire un peu" with "Pas maintenant" and "Pas ici, je ne peux pas écrire", then writes the queue
+(`components/writing/PathItem.jsx` over `Exercise.jsx`) with "Écrire · 3 min sur 15" and "J'arrête ici" always in
+sight, an item rated back within 10 minutes written once more at the end, and stops between two items once the
+budget is spent; the time (page visible) and a closed slot are kept per Paris day on the device
+(`akane.writing.slot`, `lib/writingPath.js`). Budget `users.writing_minutes` (0 never, 5, 10, 15 by default;
+migration `0035` chained on `0034`), `GET /api/me` and `PATCH /api/me/settings`, Réglages › Écrire. Pratiquer ›
+Écrire: "Mon parcours du jour" (`#/ecrire/parcours`, the same slot, its budget never in the way), "Kanji un par un"
+(`#/ecrire/kanji`, `?char=`, "Écrire ce kanji seul" from a kanji's page), "Expressions et onomatopées"
+(`#/ecrire/expressions`), then the dictation and "Les phrases de tes histoires". Texts in `i18n/ecrire.js`. Event
+`writing_slot` (`action`: start, skip, elsewhere, stop, done, budget). No new table.
 
 Les jumeaux (switch `twins`, on by default; design `docs/superpowers/specs/2026-12-03-jumeaux-design.md`) contrast
 groups of 2 to 4 look-alike words once each is known on its own (its meaning card in Review), never as new words

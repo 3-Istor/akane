@@ -31,5 +31,7 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
         user.sound_effects = body.sound_effects
     if body.session_due_cap is not None:
         user.session_due_cap = body.session_due_cap
+    if body.writing_minutes is not None:
+        user.writing_minutes = body.writing_minutes
     db.commit()
     return _me(user)

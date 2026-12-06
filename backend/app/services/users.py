@@ -77,4 +77,5 @@ def me_out(user: User) -> MeOut:
         flags=events.flags_of(user),
         sound_effects=user.sound_effects is not False,
         session_due_cap=user.session_due_cap if user.session_due_cap is not None else 60,
+        writing_minutes=user.writing_minutes if user.writing_minutes is not None else 15,
     )
