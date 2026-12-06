@@ -63,6 +63,22 @@ dit l'appli. Les formats de question (types de mondai) servent seulement de gaba
 - KRADFILE et RADKFILE (EDRDG) ne sont pas utilisés : leur liste plate de radicaux se lit moins bien que la
   décomposition structurée de KanjiVG.
 
+## Wiktionary (étymologies)
+
+- Wiktionnaire anglais (https://en.wiktionary.org), licence CC BY-SA 4.0, lu hors ligne à travers l'extraction
+  Wiktextract publiée par kaikki.org (https://kaikki.org) : `tools/kanji/origins.py` télécharge (une requête à la
+  fois, en cache dans `tools/kanji/.origins-cache/`, ignoré par git) la section « Glyph origin » des entrées chinoises
+  de chaque kanji (et de sa forme ancienne pour un shinjitai), l'entrée japonaise du caractère (kokuji, kyūjitai) et
+  l'étymologie japonaise de chaque mot ; les extraits bruts, avec leur page, vont dans `tools/kanji/origins-raw.json`.
+- Usage : `backend/content/kanji/origins.json`, des explications courtes en français et en anglais (« Pourquoi ce
+  kanji ? », « Pourquoi ce mot ? ») écrites à la main avec Claude à partir de ces extraits : une œuvre dérivée, sous
+  CC BY-SA 4.0. Chaque entrée garde sa page source (`src`) ; quand la source dit que l'explication traditionnelle (le
+  Shuowen, une étymologie populaire) est discutée ou fausse, le texte le dit ; sans source sûre, pas d'entrée.
+- Attribution visible sous chaque explication (« Étymologies : Wiktionnaire anglais (CC BY-SA 4.0), via kaikki.org »)
+  avec le lien vers la page source.
+- Les caractères des explications restent dans les polices servies (`tools/fonts/test_fonts.py`) : une forme ancienne
+  rare (學, 驛) est décrite en mots plutôt que dessinée.
+
 ## Mots-clés des composants
 
 Les mots-clés français et anglais des 356 composants (`backend/content/kanji/meanings.json`) sont originaux, écrits

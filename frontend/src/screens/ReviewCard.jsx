@@ -6,6 +6,7 @@ import MidDot from '../components/MidDot.jsx'
 import SpeakerButton from '../components/SpeakerButton.jsx'
 import ListenWord from '../components/ListenWord.jsx'
 import { KanjiButtons } from '../components/kanji/KanjiSheet.jsx'
+import { WordOrigin } from '../components/origins/LazyOrigin.jsx'
 import { exampleUrl } from '../lib/audio.js'
 import { splitExample } from '../lib/example.js'
 import { useT } from '../i18n/index.js'
@@ -311,7 +312,8 @@ const ReviewCard = forwardRef(function ReviewCard(
           </div>
         )}
       </div>
-      {revealed && onKanji && <KanjiButtons chars={kanjiIn(item.jp)} onOpen={onKanji} className="review-card__kanji" />}
+      {revealed && onKanji && <KanjiButtons chars={kanjiIn(item.jp)} word={item.jp} onOpen={onKanji} className="review-card__kanji" />}
+      {revealed && <WordOrigin slug={item.slug} className="review-card__origin" />}
       {peekable && (
         <button
           type="button"
