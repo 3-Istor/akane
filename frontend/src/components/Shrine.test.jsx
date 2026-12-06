@@ -56,6 +56,11 @@ describe('Shrine', () => {
     expect(css).toMatch(/\.shrine__kon \{[^}]*min-width: 44px;[^}]*min-height: 44px;/)
   })
 
+  it('keeps the controls under the avatar in the corner (their z-index inside the picture\'s own stacking context)', () => {
+    const css = readFileSync(new URL('./Shrine.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.shrine__frame \{[^}]*isolation: isolate;/)
+  })
+
   it('makes Kon tell his anecdotes on Kon, and his line about the world on the locked shrine', () => {
     expect(reaction(null, 'kon', 3)).toBe(3)
     expect(reaction(3, 'kon', 3)).toBe(nextFact(3))
