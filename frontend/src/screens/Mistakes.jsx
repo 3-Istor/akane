@@ -6,7 +6,8 @@ import Icon from '../components/Icon.jsx'
 import KonNotebook from '../components/KonNotebook.jsx'
 import { ScreenHead } from '../components/Screen.jsx'
 import MissedKanji from '../components/writing/MissedKanji.jsx'
-import { useT } from '../i18n/index.js'
+import { addTexts, useT } from '../i18n/index.js'
+import texts from '../i18n/mistakes.js'
 import { errorMessage } from '../lib/errors.js'
 import { isKonMistake } from '../lib/kon.js'
 import { dueTwins, mistakeSteps, nextStep, readDone, saveDone, weakWords } from '../lib/mistakes.js'
@@ -14,6 +15,8 @@ import { groupTitle, twinHref } from '../lib/twins.js'
 import { parisDay } from '../lib/vigil.js'
 import { go } from '../router.js'
 import './Mistakes.css'
+
+addTexts(texts)
 
 const PREVIEW = 4
 
