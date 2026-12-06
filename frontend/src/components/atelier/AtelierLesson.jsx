@@ -397,6 +397,12 @@ export default function AtelierLesson({ round, source = 'practice', onDone, onLa
         </>
       )}
 
+      {onLater && (step === 'kanji' || step === 'ask') && (
+        <button type="button" className="link-action atelier__later" onClick={onLater} disabled={busy}>
+          {t('atelier.stop')}
+        </button>
+      )}
+
       {step === 'result' && result && (
         <div className="atelier-result">
           <p className="atelier-result__next">

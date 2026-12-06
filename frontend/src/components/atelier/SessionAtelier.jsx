@@ -5,14 +5,19 @@ import { isAtelierRound } from '../../lib/atelier.js'
 // L'atelier des composants in the daily session, kept apart from Session.jsx: the day's lesson or review round (or
 // none: switched off, played or put off today), shown after the cards, Kon's notebook and the twins. The lesson and
 // its texts load in their own chunk, only when there is one.
-const AtelierLesson = lazy(() => import('./AtelierLesson.jsx'))
+const loadLesson = () => import('./AtelierLesson.jsx')
+const AtelierLesson = lazy(loadLesson)
 
 export function useSessionAtelier() {
   const [round, setRound] = useState(null)
   useEffect(() => {
     let ignore = false
     getAtelierToday()
-      .then((data) => !ignore && setRound(isAtelierRound(data?.round) ? data.round : null))
+      .then((data) => {
+        if (ignore || !isAtelierRound(data?.round)) return
+        // Shown only once its chunk is here: offline or a failed load, the session ends as before.
+        return loadLesson().then(() => !ignore && setRound(data.round))
+      })
       .catch(() => {})
     return () => {
       ignore = true
