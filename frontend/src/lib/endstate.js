@@ -90,7 +90,7 @@ export function readSessionDone({ storage, day } = {}) {
 // The steps of the day's session after the cards that were put off or passed in this tab today ("Plus tard" in Kon's
 // notebook, the twins' "Pas maintenant"): coming back to the session does not ask them again. The server already
 // knows a lesson given or a round played; this only keeps what it cannot know.
-const STEPS = ['kon', 'twins']
+const STEPS = ['kon', 'twins', 'atelier']
 
 export const sessionStepsKey = (day = parisDay()) => `${STEPS_PREFIX}${day}`
 
