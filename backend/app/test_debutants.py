@@ -340,6 +340,18 @@ def test_write_cards_come_the_day_after_a_kana_is_read_and_the_shadow_caps_them(
     assert client.post("/api/kana/answers", json={"char": "あ", "mode": "write"}).status_code == 422
 
 
+def test_a_second_call_the_same_day_never_adds_a_row_past_the_quota(client, db, synced):
+    """ま (5), や (3) and ら (5) make 13 today; わ (3) would make 16: it waits for tomorrow, even on a second call."""
+    user = beginner(client, db)
+    first = [k.k for lesson in kc.content().lessons[:6] for k in lesson.kana]  # あ to は, read on earlier days
+    read_kana(db, user, first)
+    ids = [lesson["id"] for lesson in client.get("/api/kana").json()["lessons"]]
+    assert ids == ["h-ma", "h-ya", "h-ra"]
+    assert [lesson["id"] for lesson in client.get("/api/kana").json()["lessons"]] == ids
+    assert client.get("/api/home").json()["kana"]["fresh"] == 0
+    assert db.query(KanaCard).filter_by(user_id=user.id, mode="sound").count() == len(first) + 13
+
+
 def test_katakana_wait_for_every_hiragana(client, db, synced):
     user = beginner(client, db)
     read_kana(db, user, kana_path.hira_keys())

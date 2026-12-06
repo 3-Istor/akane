@@ -195,7 +195,9 @@ def _new_lessons(cards: list[KanaCard], read: set[str], now: datetime) -> list[k
     out: list[kc.Lesson] = []
     for lesson in pool:
         size = sum(1 for k in lesson.kana if k.k not in have)
-        if size > left and out:
+        # Whole rows: a row past what is left waits for tomorrow, unless it is the day's first (a row bigger than the
+        # quota, as a dakuten row of katakana). Called again the same day, the rows begun today count.
+        if size > left and (out or left < quota):
             break
         if left <= 0:
             break
