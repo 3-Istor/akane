@@ -569,12 +569,13 @@ def mcp(db, monkeypatch, signer, mcp_on):
         yield call, tool
 
 
-def test_mcp_lists_exactly_three_tools(mcp):
+def test_mcp_lists_exactly_three_tools_under_the_names_the_gateway_allows(mcp):
+    # The gateway never prefixes (prefixMode Never): the agent's rights name akane__<tool>, so the server must too.
     call, _ = mcp
     tools = {t["name"]: t for t in call("tools/list").json()["result"]["tools"]}
-    assert set(tools) == {"list_learners", "get_learner_digest", "save_plan"}
-    assert tools["get_learner_digest"]["annotations"]["readOnlyHint"] is True
-    assert "message_fr" in json.dumps(tools["save_plan"]["inputSchema"])
+    assert set(tools) == {"akane__list_learners", "akane__get_learner_digest", "akane__save_plan"}
+    assert tools["akane__get_learner_digest"]["annotations"]["readOnlyHint"] is True
+    assert "message_fr" in json.dumps(tools["akane__save_plan"]["inputSchema"])
 
 
 def test_mcp_http_refuses_bad_callers(mcp):
@@ -589,15 +590,15 @@ def test_mcp_http_refuses_bad_callers(mcp):
 def test_mcp_tools_end_to_end(mcp, db, world):
     _, tool = mcp
     aiko = world["aiko"]
-    assert tool("list_learners") == (False, '{"day":"2026-12-03","learners":[]}')
-    is_error, text = tool("get_learner_digest", {"user_id": aiko.id})
+    assert tool("akane__list_learners") == (False, '{"day":"2026-12-03","learners":[]}')
+    is_error, text = tool("akane__get_learner_digest", {"user_id": aiko.id})
     assert is_error and "not chosen" in text
     choose(db, aiko)
-    assert json.loads(tool("list_learners")[1])["learners"] == [aiko.id]
-    is_error, text = tool("get_learner_digest", {"user_id": aiko.id})
+    assert json.loads(tool("akane__list_learners")[1])["learners"] == [aiko.id]
+    is_error, text = tool("akane__get_learner_digest", {"user_id": aiko.id})
     assert not is_error and json.loads(text)["user_id"] == aiko.id
     plan = a_plan(world).model_dump()
-    is_error, text = tool("save_plan", {"user_id": aiko.id, "plan": plan})
+    is_error, text = tool("akane__save_plan", {"user_id": aiko.id, "plan": plan})
     assert not is_error and json.loads(text)["saved"] is True
     assert db.query(NightPlan).count() == 1
 
@@ -606,10 +607,10 @@ def test_mcp_save_plan_needs_the_agents_client(mcp, db, world):
     _, tool = mcp
     choose(db, world["aiko"])
     plan = a_plan(world).model_dump()
-    is_error, text = tool("save_plan", {"user_id": world["aiko"].id, "plan": plan}, azp="cnp-akane-akane")
+    is_error, text = tool("akane__save_plan", {"user_id": world["aiko"].id, "plan": plan}, azp="cnp-akane-akane")
     assert is_error and "may not write" in text
     # Reading still works for another client of the project.
-    assert tool("list_learners", azp="cnp-akane-akane")[0] is False
+    assert tool("akane__list_learners", azp="cnp-akane-akane")[0] is False
     assert db.query(NightPlan).count() == 0
 
 
@@ -617,10 +618,10 @@ def test_mcp_save_plan_validation_errors_are_tool_errors(mcp, db, world):
     _, tool = mcp
     choose(db, world["aiko"])
     plan = {**a_plan(world).model_dump(), "focus_item_ids": [99999]}
-    is_error, text = tool("save_plan", {"user_id": world["aiko"].id, "plan": plan})
+    is_error, text = tool("akane__save_plan", {"user_id": world["aiko"].id, "plan": plan})
     assert is_error and "unknown item ids" in text
     plan = {**a_plan(world).model_dump(), "message_en": "z" * 300}
-    assert tool("save_plan", {"user_id": world["aiko"].id, "plan": plan})[0] is True
+    assert tool("akane__save_plan", {"user_id": world["aiko"].id, "plan": plan})[0] is True
     assert db.query(NightPlan).count() == 0
 
 
