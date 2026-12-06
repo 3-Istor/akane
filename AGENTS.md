@@ -437,7 +437,8 @@ calls you home, Gen-san brings the desk (`gives` with `at`), a chair to your tas
 `tools/voice/monde_voices.py listen`, key salted on the server side) and the kana `whisper`, never the word; `go` is
 judged within two tiles of its place from the last saved position (the app saves the arrival first); answers to steps
 and house layouts are capped at 30 a minute each in the database (table `world_actions`, migration `0033` chained on
-`0032`, 429). Events `monde_place`. `GET /api/monde` adds `house` and `gifts`.
+`0032`, 429; counted under a lock of the learner's users row, rows older than 10 minutes purged for everyone at each
+write). Events `monde_place`. `GET /api/monde` adds `house` and `gifts`.
 
 Les quartiers du sanctuaire (top of Moi and `#/quartiers` in full screen, a part of Moi; in place, no switch, Labo fiche
 `quartiers`; design `docs/superpowers/specs/2026-12-05-quartiers.md`): the progress map, the shrine at the top and the 12

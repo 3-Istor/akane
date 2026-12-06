@@ -208,7 +208,7 @@ def test_chapter_3_choose_a_chair_then_put_it_in_front_of_the_desk(client, db):
     res = step(client, "pilote-3-isu", "choisir", "kuro").json()
     assert res["ok"] and res["granted"] == [{"item": "isu-kuro", "n": 1}]
     chair = next(p["id"] for p in res["house"]["pieces"] if p["item"] == "isu-kuro")
-    # Beside the desk: a miss, Gen-san's 「ふむ… まえ だ。」 and the chalk arrow toward the front; nothing stored.
+    # Beside the desk: a miss, Gen-san's 「ふむ… つくえの まえだ。」 and the chalk arrow toward the front; nothing stored.
     res = step(client, "pilote-3-isu", "poser", {"layout": [{"id": desk, "x": 2, "y": 2}, {"id": chair, "x": 4, "y": 2}],
                                                  "piece": chair}).json()
     assert not res["ok"] and res["miss"] == "rel" and "まえ" in "".join(s["t"] for s in res["reply"][0]["seg"])
@@ -261,6 +261,23 @@ def test_steps_are_capped_per_minute_across_pods(client, db):
     assert step(client, "prologue", "bonjour").status_code == 200
     # The house has its own count.
     assert client.put("/api/monde/house", json={"pieces": []}).status_code == 200
+
+
+def test_old_world_actions_are_purged_for_everyone(client, db):
+    from datetime import timedelta
+    from app.models import User
+    user = ready(client, db)
+    other = User(sub="someone-else", display_name="Autre")
+    db.add(other)
+    db.flush()
+    db.add_all([WorldAction(user_id=other.id, kind="step", created_at=NOW - timedelta(minutes=30)),
+                WorldAction(user_id=other.id, kind="house", created_at=NOW - timedelta(minutes=2))])
+    db.commit()
+    assert client.put("/api/monde/house", json={"pieces": []}).status_code == 200
+    db.expire_all()
+    # The other learner's old row is gone, the recent one stays; the learner's own write is counted.
+    assert db.query(WorldAction).filter_by(user_id=other.id).count() == 1
+    assert db.query(WorldAction).filter_by(user_id=user.id).count() == 1
 
 
 def test_invalid_answers_count_too(client, db):

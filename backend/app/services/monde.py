@@ -46,7 +46,7 @@ ROOM = "maison"  # the learner's house (zones/maison.json)
 # quests' steps and layouts of the house, per minute.
 RATE = {"step": 30, "house": 30}
 RATE_WINDOW = timedelta(minutes=1)
-RATE_KEEP = timedelta(hours=1)
+RATE_KEEP = timedelta(minutes=10)  # rows older than this are of no use: purged, for every learner, at each write
 
 
 class SwitchedOff(Exception):
@@ -79,14 +79,18 @@ class TooMany(Exception):
 
 def _throttle(db: Session, user: User, now: datetime, kind: str) -> None:
     """Counts this write in world_actions and refuses it past RATE[kind] in the last minute. Committed at once, so a
-    refused or invalid request counts too, and the count holds across pods (the table is the only memory)."""
+    refused or invalid request counts too, and the count holds across pods (the table is the only memory). The
+    learner's users row is locked first (PostgreSQL's FOR UPDATE), so two requests at once on two pods count one
+    after the other and never both pass at 29. Old rows of every learner go at each write: the table only ever holds
+    the last few minutes of the world's writes, even for a learner who never comes back."""
+    db.execute(select(User.id).where(User.id == user.id).with_for_update())
     since = now - RATE_WINDOW
     n = db.scalar(select(func.count(WorldAction.id)).where(
         WorldAction.user_id == user.id, WorldAction.kind == kind, WorldAction.created_at > since)) or 0
     if n >= RATE[kind]:
         raise TooMany()
     db.add(WorldAction(user_id=user.id, kind=kind, created_at=now))
-    db.execute(delete(WorldAction).where(WorldAction.user_id == user.id, WorldAction.created_at < now - RATE_KEEP))
+    db.execute(delete(WorldAction).where(WorldAction.created_at < now - RATE_KEEP))
     db.commit()
 
 
@@ -349,6 +353,14 @@ def _seal_gifts(db: Session, user: User, row: WorldPlayer, now: datetime) -> lis
     if not set(by_seal) - given:
         return []
     have = achievements.unlocked_keys(db, user) & set(by_seal)
+    if not have - given:
+        return []
+    # A seal to give: GET /api/monde twice at once (two tabs, a reload) must give it once. Lock the player's row
+    # (PostgreSQL's FOR UPDATE) and read again what was given, as another request may have just given it.
+    db.flush()
+    db.refresh(row, with_for_update=True)
+    progress = dict(row.progress or {})
+    given = set(progress.get("seals") or [])
     new = sorted(have - given)
     if not new:
         return []
@@ -811,7 +823,7 @@ def answer_step(db: Session, user: User, now: datetime, quest_id: str, step_id: 
     if not already and step.type != "talk":
         tries[step.id] = tries.get(step.id, 0) + (0 if ok else 1)
     # The right answer once found or after two misses; for `place`, the chalk arrow after any miss (Gen-san draws
-    # it: 「ふむ… まえ だ。」), since the line already says where.
+    # it: 「ふむ… つくえの まえだ。」), since the line already says where.
     shown = right if (ok or tries.get(step.id, 0) >= SHOW_ANSWER_AFTER) and step.type not in ("talk", "go") else None
     if step.type == "place" and not ok:
         shown = right
