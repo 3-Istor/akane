@@ -1,5 +1,5 @@
 """Les épisodes (flag episodes): the switch, the weekly rhythm (after the session, one new a week, the previous one
-finished, the words known, the season), replays always open, the choices judged by the server (the right one told
+finished, the season; never the words: a beginner follows the weekly rhythm), replays always open, the choices judged by the server (the right one told
 after two misses), no FSRS row ever written, and the content checks."""
 import copy
 import json
@@ -144,27 +144,32 @@ def test_one_new_episode_a_week_once_the_previous_is_finished(client, synced):
     play_through(client, "hiver-1")
     second = status(client, "hiver-2")
     assert second["wait"] == {"reason": "week", "on": "2026-12-13"}
-    # A week later, after the session: the words are what still holds it.
+    # A week later, after the session: open, though this learner has not one card (every word is glossed).
     clock["now"] = NOW + timedelta(days=7)
     session_done(synced, user)
-    second = status(client, "hiver-2")
-    assert second["wait"]["reason"] == "words" and 1 <= len(second["wait"]["missing"]) <= 3
-    assert client.post("/api/episodes/hiver-2/start").status_code == 409
-    know(synced, user, content.content().episodes["hiver-2"].known_words())
+    assert synced.query(Card).filter_by(user_id=user.id).count() == 0
     assert status(client, "hiver-2")["status"] == "open"
     assert client.get("/api/episodes/hiver-2").status_code == 200
     assert client.post("/api/episodes/hiver-2/start").status_code == 200
 
 
-def test_ninety_percent_of_the_words_are_enough(client, synced):
+def test_a_beginner_gets_each_episode_on_the_weekly_rhythm_with_every_word_glossed(client, synced):
+    """Brian with a handful of cards: the words never hold an episode back, and each word of a line carries its
+    reading and its meaning for the gloss."""
     user = me(client, synced)
+    know(synced, user, ["eki", "samui"])
     session_done(synced, user)
     play_through(client, "hiver-1")
-    clock["now"] = NOW + timedelta(days=8)
+    clock["now"] = NOW + timedelta(days=6, hours=4)  # 22:30 on the 12th in Paris: a week is counted in Paris days
     session_done(synced, user)
-    words = content.content().episodes["hiver-2"].known_words()
-    know(synced, user, words[: int(len(words) * 0.9) + 1])
+    assert status(client, "hiver-2")["wait"] == {"reason": "week", "on": "2026-12-13"}
+    clock["now"] = datetime(2026, 12, 12, 23, 30, tzinfo=timezone.utc)  # 00:30 on the 13th in Paris
+    session_done(synced, user)
     assert status(client, "hiver-2")["status"] == "open"
+    body = client.get("/api/episodes/hiver-2").json()
+    segs = [sg for sc in body["scenes"] for b in sc["beats"] if "line" in b for sg in b["line"]["seg"] if sg.get("s")]
+    assert segs and all(sg.get("g") for sg in segs)
+    assert all(sg.get("r") for sg in segs if any("\u4e00" <= ch <= "\u9fff" for ch in sg["t"]))
 
 
 def test_a_new_episode_waits_for_the_session_but_a_replay_never_does(client, synced):
@@ -230,6 +235,43 @@ def test_choices_are_judged_by_the_server(client, synced):
     assert client.post("/api/episodes/nowhere/start").status_code == 404
     names = [e.name for e in synced.query(Event).filter_by(user_id=user.id)]
     assert names.count("episode_choice") == 3 and "episode_start" in names
+
+
+def test_the_server_counts_the_tries_and_a_play_starts_over(client, synced):
+    """A client cannot ask for the right option before missing twice (the tries it sends are ignored), and a replay
+    counts its own tries."""
+    user = me(client, synced)
+    session_done(synced, user)
+    assert client.post("/api/episodes/hiver-1/start").status_code == 200
+    wrong = client.post("/api/episodes/hiver-1/choices/merci", json={"answer": "gomen", "attempt": 9}).json()
+    assert wrong["ok"] is False and "answer" not in wrong
+    right = client.post("/api/episodes/hiver-1/choices/merci", json={"answer": "arigatou"}).json()
+    assert right["ok"] is True and "answer" not in right
+    clock["now"] = NOW + timedelta(minutes=5)
+    assert client.post("/api/episodes/hiver-1/start").status_code == 200  # the play starts over
+    wrong = client.post("/api/episodes/hiver-1/choices/merci", json={"answer": "gomen"}).json()
+    assert "answer" not in wrong
+    wrong = client.post("/api/episodes/hiver-1/choices/merci", json={"answer": "gomen"}).json()
+    assert wrong["answer"] == "arigatou"
+
+
+def test_an_episode_is_not_finished_without_playing_it(client, synced):
+    user = me(client, synced)
+    session_done(synced, user)
+    assert client.post("/api/episodes/hiver-1/start").status_code == 200
+    assert client.post("/api/episodes/hiver-1/finish").status_code == 409
+    ep = content.content().episodes["hiver-1"]
+    choices = [b for _, b in ep.beats() if b.choose]
+    for b in choices[:-1]:
+        right = next(o.id for o in b.choose.options if o.ok)
+        client.post(f"/api/episodes/hiver-1/choices/{b.id}", json={"answer": right})
+    assert client.post("/api/episodes/hiver-1/finish").status_code == 409
+    last = choices[-1]
+    wrongs = [o.id for o in last.choose.options if not o.ok]
+    for w in (wrongs * 2)[:2]:  # two misses: the right option is told, the choice is settled
+        client.post(f"/api/episodes/hiver-1/choices/{last.id}", json={"answer": w})
+    assert client.post("/api/episodes/hiver-1/finish").json() == {"id": "hiver-1", "first": True}
+    assert status(client, "hiver-2")["wait"]["reason"] == "week"
 
 
 def test_finish_once_and_nothing_touches_the_reviews(client, synced):

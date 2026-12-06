@@ -1,15 +1,15 @@
 """Les épisodes (Labo flag `episodes`): the lore told as small paper theatre plays, one arc per real season, a new
 episode a week at most, begun once the day's session is done, replayed whenever one likes. Nothing here touches the
-reviews: the episodes only read which words have a meaning card (an episode waits until 90 % of its words have one)
-and the reading cards for the furigana that fade. Design: docs/superpowers/specs/2026-12-06-episodes-design.md.
+reviews, and the words never hold an episode back (every word of a line is glossed, with its reading, in the player:
+a beginner gets the next episode on the weekly rhythm); the episodes only read the reading cards for the furigana that
+fade. Design: docs/superpowers/specs/2026-12-06-episodes-design.md.
 
 States of an episode for a learner, in an arc's order:
   done      finished (replay)
   seen      begun, not finished (go on)
   open      a new episode one may begin now
   wait      the next new one, with why it waits: `session` (today's session first), `week` (on: the Paris day it
-            opens), `previous` (the one before is not finished), `words` (missing: up to three words to meet first),
-            `date` (on: its day in the season), `season` (its arc's season is over or not come)
+            opens), `previous` (the one before is not finished), `date` (on: its day in the season), `season` (its arc's season is over or not come)
   later     further on: neither its title nor its story are told yet
 """
 from datetime import date, datetime, timedelta
@@ -19,17 +19,15 @@ from sqlalchemy.orm import Session
 
 from app.content import episodes as content
 from app.content import monde as world
-from app.models import Card, EpisodeView, Item, User
+from app.models import Card, EpisodeView, Event, Item, User
 from app.services import days, events, srs
 from app.services.language import pick, segments
 from app.services.reading_aids import fade_level
 from app.services.session import completed_on
 
 FEATURE = "episodes"
-COVERAGE = 0.9  # share of an episode's words with a meaning card begun, for a new one to open (starters apart)
 EVERY = 7  # Paris days between two new episodes begun
-SHOW_ANSWER_AFTER = 2  # wrong tries before the right answer is given (lib/choice.js's rule)
-MISSING_SHOWN = 3
+SHOW_ANSWER_AFTER = 2  # wrong tries before the right answer is given (lib/choice.js's rule), counted by the server
 
 
 class SwitchedOff(Exception):
@@ -74,35 +72,17 @@ def _views(db: Session, user: User) -> dict[str, EpisodeView]:
     return {v.episode_id: v for v in db.scalars(select(EpisodeView).where(EpisodeView.user_id == user.id))}
 
 
-def _meaning_begun(db: Session, user: User, slugs: set[str], now: datetime) -> set[str]:
-    if not slugs:
-        return set()
-    rows = db.execute(
-        select(Item.slug).join(Card, Card.item_id == Item.id)
-        .where(Card.user_id == user.id, Card.kind == srs.MEANING, Item.slug.in_(slugs), Card.introduced_at <= now)
-    ).all()
-    return {slug for (slug,) in rows}
-
-
 class _Ctx:
     def __init__(self, db: Session, user: User, now: datetime):
         self.db, self.user, self.now = db, user, now
         self.today = days.today(now)
         self.views = _views(db, user)
         self._done: bool | None = None
-        self._begun: set[str] | None = None
 
     def session_done(self) -> bool:
         if self._done is None:
             self._done = completed_on(self.db, self.user, self.today)
         return self._done
-
-    def begun_words(self, slugs: set[str]) -> set[str]:
-        """The words with a meaning card begun, among every episode's words (one query for the whole list)."""
-        if self._begun is None:
-            every = {w for ep in content.content().episodes.values() for w in ep.known_words()}
-            self._begun = _meaning_begun(self.db, self.user, every, self.now)
-        return self._begun & slugs
 
     def next_week(self) -> date | None:
         """The Paris day a new episode may be begun again (None: now)."""
@@ -111,16 +91,6 @@ class _Ctx:
             return None
         day = max(starts) + timedelta(days=EVERY)
         return day if day > self.today else None
-
-
-def missing_words(ctx: _Ctx, ep: content.Episode) -> list[str]:
-    words = set(ep.known_words())
-    if ep.starter or not words:
-        return []
-    begun = ctx.begun_words(words)
-    if len(begun) >= COVERAGE * len(words):
-        return []
-    return [w for w in ep.known_words() if w not in begun]
 
 
 def _wait(ctx: _Ctx, lib: content.Library, arc: content.Arc, ep: content.Episode) -> dict | None:
@@ -136,9 +106,6 @@ def _wait(ctx: _Ctx, lib: content.Library, arc: content.Arc, ep: content.Episode
     week = ctx.next_week()
     if week is not None:
         return {"reason": "week", "on": week.isoformat()}
-    missing = missing_words(ctx, ep)
-    if missing:
-        return {"reason": "words", "missing": missing}
     if not ctx.session_done():
         return {"reason": "session"}
     return None
@@ -150,11 +117,6 @@ def _status(ctx: _Ctx, lib: content.Library, arc: content.Arc, ep: content.Episo
         return {"status": "done" if view.finished_at else "seen"}
     wait = _wait(ctx, lib, arc, ep)
     return {"status": "open"} if wait is None else {"status": "wait", "wait": wait}
-
-
-def _words_jp(slugs: list[str], db: Session) -> list[str]:
-    rows = dict(db.execute(select(Item.slug, Item.jp).where(Item.slug.in_(slugs))).all()) if slugs else {}
-    return [rows.get(s, s) for s in slugs]
 
 
 def listing(db: Session, user: User, now: datetime, lang: str) -> dict:
@@ -174,8 +136,6 @@ def listing(db: Session, user: User, now: datetime, lang: str) -> dict:
             st = _status(ctx, lib, arc, ep)
             if st["status"] in ("open", "wait"):
                 named_new = True
-                if st.get("wait", {}).get("reason") == "words":
-                    st["wait"]["missing"] = _words_jp(st["wait"]["missing"][:MISSING_SHOWN], db)
             view = ctx.views.get(ep_id)
             eps.append({
                 "id": ep_id, "n": i, **st,
@@ -312,8 +272,6 @@ def episode(db: Session, user: User, now: datetime, ep_id: str, lang: str) -> di
         n_ep = lib.episodes[arc.episodes[i + 1]]
         n_st = _status(ctx, lib, arc, n_ep) if ep.id in ctx.views else {"status": "wait", "wait": {"reason": "previous"}}
         nxt = {"id": n_ep.id, "n": i + 2, **n_st}
-        if nxt.get("wait", {}).get("reason") == "words":
-            nxt["wait"]["missing"] = _words_jp(nxt["wait"]["missing"][:MISSING_SHOWN], db)
     return {
         "id": ep.id, "n": lib.number(ep), "arc": {"id": arc.id, "title_jp": arc.title_jp,
                                                   "title_fr": pick(arc.title_fr, arc.title_en, lang)},
@@ -328,7 +286,8 @@ def episode(db: Session, user: User, now: datetime, ep_id: str, lang: str) -> di
 
 
 def start(db: Session, user: User, now: datetime, ep_id: str) -> dict:
-    """Begin an episode, or play it again. A new one needs its turn (see `_wait`), today's session included."""
+    """Begin an episode, or play it again (a play starts over: its choices are answered anew). A new one needs its
+    turn (see `_wait`), today's session included."""
     _guard(user)
     lib, arc, ep = _find(ep_id)
     view = db.scalar(select(EpisodeView).where(EpisodeView.user_id == user.id, EpisodeView.episode_id == ep.id)
@@ -337,11 +296,12 @@ def start(db: Session, user: User, now: datetime, ep_id: str) -> dict:
         wait = _wait(_Ctx(db, user, now), lib, arc, ep)
         if wait is not None:
             raise NotYet(wait["reason"])
-        view = EpisodeView(user_id=user.id, episode_id=ep.id, started_at=now, plays=1)
+        view = EpisodeView(user_id=user.id, episode_id=ep.id, started_at=now, played_at=now, plays=1)
         db.add(view)
         events.add_event(db, user, "episode_start", now, feature=FEATURE, props={"episode": ep.id})
     else:
         view.plays = (view.plays or 0) + 1
+        view.played_at = now
         events.add_event(db, user, "episode_start", now, feature=FEATURE, props={"episode": ep.id, "replay": True})
     db.commit()
     return {"id": ep.id, "plays": view.plays, "finished": view.finished_at is not None}
@@ -354,20 +314,38 @@ def _view(db: Session, user: User, ep_id: str) -> EpisodeView:
     return view
 
 
-def choose(db: Session, user: User, now: datetime, ep_id: str, beat_id: str, answer: str, attempt: int,
-           lang: str) -> dict:
-    """{ok, reply, answer?}: the option's reply; the right option's id once wrong twice (attempt counts the tries)."""
+def _answers(db: Session, user: User, view: EpisodeView) -> dict[str, list[bool]]:
+    """{beat id: [ok of each answer]} in the current play (since its last start), from the server's own events: the
+    tries are counted here, never taken from the client."""
+    since = srs.as_utc(view.played_at or view.started_at)
+    out: dict[str, list[bool]] = {}
+    for (props,) in db.execute(select(Event.props).where(
+            Event.user_id == user.id, Event.name == "episode_choice", Event.created_at >= since).order_by(Event.id)):
+        if isinstance(props, dict) and props.get("episode") == view.episode_id:
+            out.setdefault(str(props.get("beat")), []).append(bool(props.get("ok")))
+    return out
+
+
+def _settled(oks: list[bool]) -> bool:
+    """A choice is settled once answered right, or once the right option was told (two misses)."""
+    return any(oks) or len(oks) >= SHOW_ANSWER_AFTER
+
+
+def choose(db: Session, user: User, now: datetime, ep_id: str, beat_id: str, answer: str, lang: str) -> dict:
+    """{ok, reply, answer?}: the option's reply; the right option's id once wrong twice in this play (the server
+    counts the tries: a client cannot ask for the answer before missing twice)."""
     _guard(user)
     _, _, ep = _find(ep_id)
-    _view(db, user, ep.id)
+    view = _view(db, user, ep.id)
     choice = ep.choice(beat_id)
     if choice is None:
         raise NotFound()
     option = next((o for o in choice.options if o.id == answer), None)
     if option is None:
         raise ValueError(f"unknown option {answer!r}")
+    misses = sum(1 for ok in _answers(db, user, view).get(beat_id, []) if not ok) + (0 if option.ok else 1)
     out = {"ok": option.ok, "reply": [_line(x, lang) for x in option.reply]}
-    if not option.ok and attempt >= SHOW_ANSWER_AFTER:
+    if not option.ok and misses >= SHOW_ANSWER_AFTER:
         out["answer"] = next(o.id for o in choice.options if o.ok)
     events.add_event(db, user, "episode_choice", now, feature=FEATURE,
                      props={"episode": ep.id, "beat": beat_id, "ok": option.ok})
@@ -376,11 +354,15 @@ def choose(db: Session, user: User, now: datetime, ep_id: str, beat_id: str, ans
 
 
 def finish(db: Session, user: User, now: datetime, ep_id: str) -> dict:
+    """Finished, once every choice of the play is settled (an episode is not finished without playing it; 409)."""
     _guard(user)
     _, _, ep = _find(ep_id)
     view = _view(db, user, ep.id)
     first = view.finished_at is None
     if first:
+        answers = _answers(db, user, view)
+        if any(not _settled(answers.get(b.id, [])) for _, b in ep.beats() if b.choose):
+            raise NotYet("answer the episode's choices first")
         view.finished_at = now
         events.add_event(db, user, "episode_finish", now, feature=FEATURE, props={"episode": ep.id})
     db.commit()

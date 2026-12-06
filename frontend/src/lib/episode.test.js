@@ -77,7 +77,6 @@ describe('the rest', () => {
   it('says why an episode waits', () => {
     const day = (iso) => `[${iso}]`
     expect(waitWords({ reason: 'week', on: '2026-12-13' }, day)).toEqual({ key: 'episodes.wait.week', vars: { day: '[2026-12-13]' } })
-    expect(waitWords({ reason: 'words', missing: ['提灯', '毎晩'] }, day).vars.words).toBe('提灯、毎晩')
     expect(waitWords({ reason: 'session' }, day).key).toBe('episodes.wait.session')
     expect(formatDay('2026-12-13', 'fr')).toBe('dimanche 13 décembre')
     expect(formatDay('2026-12-13', 'en')).toBe('Sunday 13 December')

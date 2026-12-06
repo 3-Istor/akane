@@ -135,7 +135,6 @@ export function speakerOf(beat) {
 export function waitWords(wait, formatDay) {
   const reason = wait?.reason ?? 'later'
   if (reason === 'week' || reason === 'date') return { key: `episodes.wait.${reason}`, vars: { day: formatDay(wait.on) } }
-  if (reason === 'words') return { key: 'episodes.wait.words', vars: { words: (wait.missing ?? []).join('、') } }
   return { key: `episodes.wait.${reason}`, vars: {} }
 }
 

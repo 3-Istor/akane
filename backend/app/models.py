@@ -608,7 +608,8 @@ class WorldAction(Base):
 class EpisodeView(Base):
     """Les épisodes (Labo flag `episodes`): one row per learner and episode seen, written when it is first begun.
     `started_at` sets the weekly rhythm (a new episode at most every 7 Paris days), `finished_at` opens the next one,
-    `plays` counts the plays (replays included). Private; nothing here touches the reviews."""
+    `plays` counts the plays (replays included), `played_at` is the last start (the choices of a play are counted from
+    it, by the server). Private; nothing here touches the reviews."""
 
     __tablename__ = "episode_views"
     __table_args__ = (UniqueConstraint("user_id", "episode_id"),)
@@ -618,4 +619,5 @@ class EpisodeView(Base):
     episode_id: Mapped[str] = mapped_column(String(60))
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    played_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     plays: Mapped[int] = mapped_column(Integer, default=1)

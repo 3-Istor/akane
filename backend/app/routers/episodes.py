@@ -63,7 +63,7 @@ def start(episode_id: str, user: User = Depends(current_user), db: Session = Dep
 def choose(episode_id: str, beat_id: str, body: ChoiceIn, user: User = Depends(current_user),
            db: Session = Depends(get_db), now: datetime = Depends(get_now), lang: str = Depends(get_lang)):
     try:
-        return service.choose(db, user, now, episode_id, beat_id, body.answer, body.attempt, lang)
+        return service.choose(db, user, now, episode_id, beat_id, body.answer, lang)
     except ERRORS as e:
         raise _http(e)
 

@@ -38,8 +38,7 @@ Pas de minuteur, pas de score : un épisode se lit à son rythme, un toucher par
 
 - **Onglet Lire** : sous la carte des scènes, une carte « Le fil de Kon · Épisodes » mène à `#/episodes` (la liste,
   onglet Lire allumé) : l'arc de la saison (titre japonais, une ligne), ses épisodes vus et le prochain, avec son état
-  (« Nouvel épisode », « Le prochain épisode arrive samedi 13 décembre », « Après ta séance du jour »,
-  « Quand tu connaîtras 提灯, 毎晩 ») ; les épisodes plus loin restent des cartes fermées « Épisode 3 », sans titre (pas
+  (« Nouvel épisode », « Le prochain épisode arrive samedi 13 décembre », « Après ta séance du jour ») ; les épisodes plus loin restent des cartes fermées « Épisode 3 », sans titre (pas
   de divulgâchage).
 - **Le lecteur** : `#/episodes/<id>`, une activité (sans barre d'onglets), dans son propre morceau
   (`screens/Episode.jsx`, `screen(() => import(...))` et `ROUTE_SCREENS`). La liste aussi (`screens/Episodes.jsx`).
@@ -78,10 +77,11 @@ Pas de minuteur, pas de score : un épisode se lit à son rythme, un toucher par
   `monde`, toujours glosés), comme une quête. Le validateur refuse un mot inconnu, un mot non déclaré, un segment qui
   n'est ni un mot (`s`) ni glosé (`g`), un kanji sans lecture, un personnage inconnu, un décor inconnu, plus de deux
   mots nouveaux, un choix sans bonne réponse.
-- Un nouvel épisode attend que **90 %** de ses mots aient une carte de sens commencée (la règle des quêtes ; la
-  synthèse proposait 95 %, mais chaque mot est glosé au toucher et les mots de l'épisode reviennent d'un épisode à
-  l'autre) ; sinon sa carte dit lesquels manquent (trois au plus, en japonais). Le premier épisode d'un arc
-  (`starter`) ne demande rien : tout y est glosé.
+- Les mots ne retiennent jamais un épisode : chaque mot d'une réplique est glosé au toucher (lecture, sens, 🔊) et
+  porte sa furigana tant que sa carte de lecture ne la fait pas pâlir. Brian, débutant avec peu de cartes, a le prochain
+  épisode au rythme de la semaine. (Une première version demandait que 90 % des mots aient une carte de sens : avec 37
+  mots par épisode, l'épisode 2 serait resté fermé des semaines.) Le champ `starter` reste dans le contenu, sans effet
+  sur l'ouverture.
 - Comme dans les histoires : le japonais s'écrit avec les kanji des mots d'Akane, furigana au-dessus (le réglage
   « Furigana » de Réglages vaut aussi ici) et, avec le test `furigana_fade`, la furigana d'un mot pâlit puis disparaît
   selon sa carte de lecture (`reading_aids.fade_level`, la même règle).
@@ -158,11 +158,12 @@ backend/content/episodes/
 | GET | `/api/episodes` | les arcs et leurs épisodes avec leur état pour ce voyageur (`done`, `seen`, `open`, `wait` avec sa raison, `later`) |
 | GET | `/api/episodes/{id}` | l'épisode localisé (sans les bonnes réponses), sa furigana qui pâlit, la clé audio de chaque réplique ; 404 inconnu, 409 s'il n'est pas encore ouvert |
 | POST | `/api/episodes/{id}/start` | commencer (ou revoir) ; 409 avant la séance pour un épisode jamais vu |
-| POST | `/api/episodes/{id}/choices/{beat}` | `{answer, attempt}` → `{ok, reply, answer?}` (la bonne réponse après deux erreurs) |
-| POST | `/api/episodes/{id}/finish` | fini |
+| POST | `/api/episodes/{id}/choices/{beat}` | `{answer}` → `{ok, reply, answer?}` (la bonne réponse après deux erreurs dans la partie, comptées par le serveur) |
+| POST | `/api/episodes/{id}/finish` | fini ; 409 tant qu'un choix de la partie n'est pas réglé (juste, ou la réponse donnée) |
 
 Tous 403 quand l'interrupteur `episodes` est éteint. Table `episode_views` (`user_id`, `episode_id`, `started_at`,
-`finished_at`, `plays` ; unique par voyageur et épisode), migration `0035` chaînée sur `0033` (numérotée après la `0034` qu'une autre branche pouvait ajouter) : une table nouvelle que
+`played_at` (le dernier début : les choix d'une partie se comptent depuis lui), `finished_at`, `plays` ; unique par
+voyageur et épisode), migration `0034` chaînée sur `0033` : une table nouvelle que
 la version précédente ne lit pas. `test_admin_delete.py` y ajoute sa ligne.
 
 ## 9. Le premier arc d'hiver, « La voix fendue »
