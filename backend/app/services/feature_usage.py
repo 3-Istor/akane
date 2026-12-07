@@ -68,13 +68,16 @@ def _paris_day(at: datetime) -> date:
     return days.today(at)
 
 
-def used_days(db: Session, user_id: int, now: datetime, window: int = 30) -> dict[str, set[date]]:
-    """feature id -> the Paris days of the last `window` (today included) it was used."""
+def used_days_by_user(db: Session, user_ids: list[int], now: datetime, window: int = 30) -> dict[int, dict[str, set[date]]]:
+    """user id -> feature id -> the Paris days of the last `window` (today included) it was used. One query per
+    source for every user given (the dashboard asks for all of them at once)."""
     window = max(1, min(window, WINDOW_MAX))
     today = days.today(now)
     first = today - timedelta(days=window - 1)
     since = _start(first)
-    out: dict[str, set[date]] = {f: set() for f in SIGNALS}
+    out: dict[int, dict[str, set[date]]] = {uid: {f: set() for f in SIGNALS} for uid in user_ids}
+    if not user_ids:
+        return out
     by_screen: dict[str, list[str]] = {}
     by_name: dict[str, list[str]] = {}
     by_activity: dict[str, list[str]] = {}
@@ -88,63 +91,74 @@ def used_days(db: Session, user_id: int, now: datetime, window: int = 30) -> dic
 
     screen = case((Event.name == "screen_view", Event.props["screen"].as_string()), else_=None)
     rows = db.execute(
-        select(Event.created_at, Event.name, Event.feature, screen).where(
-            Event.user_id == user_id, Event.created_at >= since, Event.name.not_in(NOT_USING)
+        select(Event.user_id, Event.created_at, Event.name, Event.feature, screen).where(
+            Event.user_id.in_(user_ids), Event.created_at >= since, Event.name.not_in(NOT_USING)
         )
     )
-    for at, name, feature, seen in rows:
+    for uid, at, name, feature, seen in rows:
+        mine = out[uid]
         day = _paris_day(at)
         hits = list(by_name.get(name, []))
         if seen:
             hits += by_screen.get(seen, [])
-        if feature in out and name not in ("screen_view",):
+        if feature in mine and name != "screen_view":
             hits.append(feature)
         for f in hits:
-            out[f].add(day)
+            mine[f].add(day)
 
-    for day, activity in db.execute(
-        select(TimeSpent.day, TimeSpent.activity).where(
-            TimeSpent.user_id == user_id, TimeSpent.day >= first, TimeSpent.seconds > 0
+    for uid, day, activity in db.execute(
+        select(TimeSpent.user_id, TimeSpent.day, TimeSpent.activity).where(
+            TimeSpent.user_id.in_(user_ids), TimeSpent.day >= first, TimeSpent.seconds > 0
         )
     ):
         for f in by_activity.get(activity, []):
-            out[f].add(day)
+            out[uid][f].add(day)
 
     # A typed reading is a review of a reading card.
-    for (at,) in db.execute(
-        select(ReviewLog.reviewed_at)
+    for uid, at in db.execute(
+        select(ReviewLog.user_id, ReviewLog.reviewed_at)
         .join(Card, Card.id == ReviewLog.card_id)
-        .where(ReviewLog.user_id == user_id, ReviewLog.reviewed_at >= since, Card.kind == "reading")
+        .where(ReviewLog.user_id.in_(user_ids), ReviewLog.reviewed_at >= since, Card.kind == "reading")
     ):
-        out["typed_reading"].add(_paris_day(at))
-    for (at,) in db.execute(
-        select(StoryRead.finished_at).where(StoryRead.user_id == user_id, StoryRead.finished_at >= since)
-    ):
-        if at is not None:
-            out["stories"].add(_paris_day(at))
-    for (at,) in db.execute(
-        select(EpisodeView.played_at).where(EpisodeView.user_id == user_id, EpisodeView.played_at >= since)
+        out[uid]["typed_reading"].add(_paris_day(at))
+    for uid, at in db.execute(
+        select(StoryRead.user_id, StoryRead.finished_at).where(StoryRead.user_id.in_(user_ids), StoryRead.finished_at >= since)
     ):
         if at is not None:
-            out["episodes"].add(_paris_day(at))
-    for f in out:
-        out[f] = {d for d in out[f] if first <= d <= today}
+            out[uid]["stories"].add(_paris_day(at))
+    for uid, at in db.execute(
+        select(EpisodeView.user_id, EpisodeView.played_at).where(
+            EpisodeView.user_id.in_(user_ids), EpisodeView.played_at >= since
+        )
+    ):
+        if at is not None:
+            out[uid]["episodes"].add(_paris_day(at))
+    for mine in out.values():
+        for f in mine:
+            mine[f] = {d for d in mine[f] if first <= d <= today}
     return out
 
 
-def summary(db: Session, user: User, now: datetime, window: int = 30) -> dict:
-    """{window, features: [{id, days, last, ever}]}, most used first, then by last use, never used last."""
-    longest = used_days(db, user.id, now, WINDOW_MAX)
+def used_days(db: Session, user_id: int, now: datetime, window: int = 30) -> dict[str, set[date]]:
+    """feature id -> the Paris days of the last `window` (today included) it was used."""
+    return used_days_by_user(db, [user_id], now, window)[user_id]
+
+
+def _items(longest: dict[str, set[date]], now: datetime, window: int) -> list[dict]:
     first = days.today(now) - timedelta(days=window - 1)
-    recent = {f: {d for d in ds if d >= first} for f, ds in longest.items()}
     items = []
     for f in SIGNALS:
-        ds = recent[f]
+        ds = {d for d in longest[f] if d >= first}
         last_any = max(longest[f]) if longest[f] else None
         items.append({"id": f, "days": len(ds), "last": last_any.isoformat() if last_any else None, "ever": bool(longest[f])})
     # Most days first; among equal counts, the most recent first; never used last.
     items.sort(key=lambda x: (-x["days"], -(date.fromisoformat(x["last"]).toordinal() if x["last"] else 0)))
-    return {"window": window, "features": items}
+    return items
+
+
+def summary(db: Session, user: User, now: datetime, window: int = 30) -> dict:
+    """{window, features: [{id, days, last, ever}]}, most used first, then by last use, never used last."""
+    return {"window": window, "features": _items(used_days(db, user.id, now, WINDOW_MAX), now, window)}
 
 
 def admin_summary(db: Session, now: datetime, window: int = 30) -> dict:
@@ -152,10 +166,11 @@ def admin_summary(db: Session, now: datetime, window: int = 30) -> dict:
 
     nicknames = dict(db.execute(select(Profile.user_id, Profile.nickname)).all())
     users = db.scalars(select(User).order_by(User.id)).all()
+    every = used_days_by_user(db, [u.id for u in users], now, WINDOW_MAX)
     return {
         "window": window,
         "users": [
-            {"id": u.id, "name": admin_name(u, nicknames.get(u.id)), "features": summary(db, u, now, window)["features"]}
+            {"id": u.id, "name": admin_name(u, nicknames.get(u.id)), "features": _items(every[u.id], now, window)}
             for u in users
         ],
     }
