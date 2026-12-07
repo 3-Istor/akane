@@ -159,6 +159,36 @@ export const updateSettings = (settings) =>
 // Card: {card_id, kind: 'meaning'|'reading', is_new, item: {slug, jp, reading, meaning_fr, pos, example_jp, example_fr}, intervals: {"1".."4": seconds}}
 export const startSession = () => request('POST', '/session/start')
 
+// The day's session asked for early: Home's session button calls it at `pointerdown`, so the answer is on its way
+// while the finger lifts and the screen slides in. POST /api/session/start is idempotent within a Paris day (it
+// resumes the day's session), so an early answer is the one the Session screen would get. The learner's kept /me is
+// read first, since the write drops what is kept, and handed over with it. Taken once, and only while fresh.
+const EARLY_MS = 10 * 1000
+let early = null // {at, sent, me}
+
+export function startSessionEarly(now = Date.now()) {
+  if (early?.sent && now - early.at < EARLY_MS) return
+  const me = peekKept('/me')?.data ?? null
+  const sent = startSession()
+  sent.catch(() => {})
+  early = { at: now, sent, me }
+}
+
+const fresh = (now) => (early && now - early.at < EARLY_MS ? early : null)
+
+// The learner's /me as kept now, else as it was kept just before an early start dropped it (null when none). Never
+// consumes anything: the Session screen and what it draws (debut/Lazy.jsx) read it as they mount.
+export function keptMe(now = Date.now()) {
+  return peekKept('/me', undefined, now)?.data ?? fresh(now)?.me ?? null
+}
+
+// The early start's answer when there is a fresh one (taken once: a later visit asks again), else a new start.
+export function claimSessionStart(now = Date.now()) {
+  const sent = fresh(now)?.sent ?? null
+  if (early) early.sent = null // the /me stays, for what the screen draws as it mounts
+  return sent ?? startSession()
+}
+
 // rating 1..4, typed: the reading typed on a reading card (omitted otherwise)
 // extras: {confident?: bool, first_typed?: string} on a typed reading (golden error, hint), from reviewExtras
 // -> {card_id, due, became_solid, solid_count, verdict?: 'correct'|'close'|'wrong', golden: bool}

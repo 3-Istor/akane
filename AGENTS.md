@@ -17,7 +17,11 @@ whose due was not moved since (Mes erreurs' `review-now`) is not served again un
 step of a few minutes is over; `done_today` counts them and `week` comes once the day is recorded. The Session screen
 (`lib/sessionResume.js`) goes on after them ("4 / 12"), shows Kon's notebook and the end after a resumed queue, the
 end screen once the day is recorded, and Kon's notebook or the twins put off today stay off (`akane.session.steps.<day>`,
-`lib/endstate.js`). The UI is in French or English, per learner
+`lib/endstate.js`). The first card comes first: Home's session button sends the start at `pointerdown` (`startSessionEarly`
+in `api.js`, taken once within 10 s by `claimSessionStart` with the /me kept before it), only la veillée's morning is
+asked with it, and what comes after the cards (Kon's notebook, the twins, the writing slot, the atelier) and a fresh
+/me are asked for once the first card is drawn, at an idle moment (the backend answers one request at a time); the
+wait's words show only past 700 ms. The UI is in French or English, per learner
 (profile setting, else the device's language): interface strings live in `frontend/src/i18n/` (`fr.js` and `en.js`,
 same keys, `t(key, vars)`), and the API answers in the language of the request (`users.language`, else
 `Accept-Language`, else French), with French fields as fallback. API fields keep their `_fr` names whatever the

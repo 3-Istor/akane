@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { checkReview, completeSession, getMe, logLookup, peekKept, review, startSession } from '../api.js'
+import { checkReview, claimSessionStart, completeSession, getMe, keptMe as readKeptMe, logLookup, review, startSession } from '../api.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
 import { getWritingToday } from '../api.js'
@@ -114,9 +114,26 @@ function StoryCard({ story, onRead, busy }) {
   )
 }
 
+// Once the first card is painted, at the next quiet moment (2 s at most): never in the way of the card.
+function afterFirstCard(fn) {
+  const w = globalThis.window
+  let idle = null
+  let timeout = null
+  const frame = requestAnimationFrame(() => {
+    if (typeof w?.requestIdleCallback === 'function') idle = w.requestIdleCallback(fn, { timeout: 2000 })
+    else timeout = setTimeout(fn, 300)
+  })
+  return () => {
+    cancelAnimationFrame(frame)
+    if (idle !== null) w.cancelIdleCallback(idle)
+    if (timeout !== null) clearTimeout(timeout)
+  }
+}
+
 export default function Session() {
   const t = useT()
   const [phase, setPhase] = useState('loading') // loading | failed | cards | end | done
+  const [settled, setSettled] = useState(false) // the first card is drawn (or none is coming): the rest may load
   const [cards, setCards] = useState([])
   const [before, setBefore] = useState(0) // cards answered today before this visit: the session resumes after them
   const [story, setStory] = useState(null)
@@ -133,8 +150,9 @@ export default function Session() {
   const [typingDefault] = useState(() => prefersTyping()) // fine pointer: the field is shown at once
   const [typing, setTyping] = useState(typingDefault)
   const [answer, setAnswer] = useState(null) // {typed, verdict, confident?, firstTyped?} of the current reading card
-  // The learner's /me kept in memory (Home brought it), read before the session's start (a write) drops it.
-  const [keptMe] = useState(() => peekKept('/me')?.data ?? null)
+  // The learner's /me kept in memory (Home brought it), read before the session's start (a write) drops it; when
+  // Home's button started the session early, as it was kept just before.
+  const [keptMe] = useState(() => readKeptMe())
   // Features being tested (Labo), off until /api/me says otherwise: the card then works as it always did.
   const [flags, setFlags] = useState(() => (keptMe ? sessionFlags(keptMe) : { golden: false, hint: false }))
   const [kanjiOn, setKanjiOn] = useState(() => (keptMe ? Boolean(flagsOf(keptMe).kanji) : false)) // "Voir le kanji"
@@ -156,7 +174,7 @@ export default function Session() {
   const [passed] = useState(() => readSessionSteps())
   // L'atelier des composants (Labo): at most one lesson or review round a day, after the twins. The server knows a
   // lesson played or put off ("Pas aujourd'hui"), so coming back never offers it twice.
-  const [atelier, closeAtelier] = useSessionAtelier()
+  const [atelier, closeAtelier] = useSessionAtelier(settled)
   // While loading, the screen is laid out as it will most likely be once the answer comes, so nothing moves:
   // the cards' layout (the sun behind the card, a card-sized sheet), or the calm end when this device knows no
   // card is left today (the day recorded, the writing slot begun, a step after the cards passed, Home's counts at 0).
@@ -178,7 +196,9 @@ export default function Session() {
     setPhase('loading')
     // Without a kept /me, the first card waits for the flags too (one shared request with the effect below):
     // "Sûr·e / Je tente" never drops in under a card already shown.
-    Promise.all([startSession(), keptMe ? null : getMe().catch(() => null)])
+    // The first visit takes the start Home's button sent at `pointerdown` (when fresh); a retry asks again.
+    const started = attempt === 0 ? claimSessionStart() : startSession()
+    Promise.all([started, keptMe ? null : getMe().catch(() => null)])
       .then(([data, me]) => {
         if (ignore) return
         if (me) {
@@ -214,8 +234,23 @@ export default function Session() {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // The learner's test flags. Without them (older backend, offline), both stay off.
+  // What comes after the cards (Kon's notebook, the twins, the writing slot, the atelier) and a fresh /me when one was
+  // kept are asked for once the first card is drawn, at a quiet moment: the backend answers one request at a time,
+  // so asked with the session's start they made the first card wait behind them (0.7 to 2 s in production).
   useEffect(() => {
+    if (settled || phase === 'loading' || phase === 'failed') return
+    if (phase !== 'cards') {
+      setSettled(true)
+      return
+    }
+    return afterFirstCard(() => setSettled(true))
+  }, [phase, settled])
+
+  // The learner's test flags. Without them (older backend, offline), both stay off. Without a kept /me the start
+  // already asked for it (shared request); with one, a fresh copy comes once the first card is drawn.
+  const wantMe = !keptMe || settled // turns true once, so /me is asked once
+  useEffect(() => {
+    if (!wantMe) return
     let ignore = false
     getMe()
       .then((me) => {
@@ -227,13 +262,22 @@ export default function Session() {
     return () => {
       ignore = true
     }
-  }, [])
+  }, [wantMe])
 
+  // La veillée's morning wake-up comes before the cards: asked with the start.
   useEffect(() => {
     let ignore = false
     getVigil()
       .then((data) => !ignore && setWake(data?.morning?.length ? data.morning : null))
       .catch(() => {})
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!settled) return
+    let ignore = false
     getKonMistake()
       .then((data) => !ignore && !passed.includes('kon') && setKon(isKonMistake(data?.mistake) ? data.mistake : null))
       .catch(() => {})
@@ -250,7 +294,7 @@ export default function Session() {
     return () => {
       ignore = true
     }
-  }, [passed])
+  }, [passed, settled])
 
   const konDone = () => {
     saveSessionStep('kon')
@@ -567,14 +611,14 @@ export default function Session() {
         {announce}
       </p>
 
-      {phase === 'loading' && expectCalm && <p className="session__calm muted">{t('session.preparing')}</p>}
+      {phase === 'loading' && expectCalm && <p className="session__calm session__wait muted">{t('session.preparing')}</p>}
 
       {/* The cards' boxes from the first frame (Kon's path, the card), so the card comes in without a jump */}
       {phase === 'loading' && !expectCalm && (
         <>
           <div className="session__trail-skeleton" aria-hidden="true" />
           <div className="card session__card-skeleton" aria-busy="true">
-            <p className="session__preparing">{t('session.preparing')}</p>
+            <p className="session__preparing session__wait">{t('session.preparing')}</p>
           </div>
         </>
       )}

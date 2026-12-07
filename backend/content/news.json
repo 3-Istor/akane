@@ -2,6 +2,17 @@
   "_doc": "Les nouveautés (#/nouveautes): what changes in Akane, newest first. Each PR that changes something visible adds or updates an entry for the next version. Checked by app/content/news.py in the content sync; design docs/superpowers/specs/2026-12-06-nouveautes-design.md.",
   "entries": [
     {
+      "id": "seance-plus-rapide",
+      "date": "2026-12-07",
+      "version": "0.30.2",
+      "kind": "correction",
+      "title_fr": "La séance s'ouvre plus vite",
+      "title_en": "The session opens faster",
+      "text_fr": "Depuis quelques versions, « On prépare tes cartes… » pouvait durer une ou deux secondes : l'écran demandait d'un coup tout ce qui vient après les cartes (Kon, les jumeaux, l'écriture, l'atelier), et la première carte attendait derrière. Elle passe maintenant en premier, le reste se charge pendant que tu révises, et la séance est demandée dès que ton doigt touche le bouton.",
+      "text_en": "For a few versions, \"Getting your cards ready…\" could last a second or two: the screen asked at once for everything that comes after the cards (Kon, the twins, writing, the workshop), and the first card waited behind it. It now comes first, the rest loads while you review, and the session is asked for as soon as your finger touches the button.",
+      "link": "#/session"
+    },
+    {
       "id": "omisoka-2026",
       "date": "2026-12-06",
       "version": "0.30.0",
