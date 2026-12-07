@@ -2,7 +2,7 @@
 GET /api/me and GET /api/home."""
 import copy
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -143,7 +143,9 @@ def test_a_new_entry_after_seen_counts_again(client, db, monkeypatch):
 
 
 def test_a_newcomer_is_not_greeted_with_the_whole_history(client, db):
-    me(client, db, created=datetime(2026, 12, 6, 20, 0, tzinfo=timezone.utc))
+    # Created the evening of the newest entry's day: every entry is on or before the account's first day.
+    newest = max(date.fromisoformat(e["date"]) for e in REAL["entries"])
+    me(client, db, created=datetime(newest.year, newest.month, newest.day, 20, 0, tzinfo=timezone.utc))
     assert client.get("/api/me").json()["news_unseen"] == 0
     assert client.get("/api/news").json()["unseen"] == 0
 

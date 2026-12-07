@@ -8,9 +8,11 @@ import { isAtelierRound } from '../../lib/atelier.js'
 const loadLesson = () => import('./AtelierLesson.jsx')
 const AtelierLesson = lazy(loadLesson)
 
-export function useSessionAtelier() {
+// `ready`: asked for only once the session's first card is drawn (Session.jsx), never in its way.
+export function useSessionAtelier(ready = true) {
   const [round, setRound] = useState(null)
   useEffect(() => {
+    if (!ready) return
     let ignore = false
     getAtelierToday()
       .then((data) => {
@@ -22,7 +24,7 @@ export function useSessionAtelier() {
     return () => {
       ignore = true
     }
-  }, [])
+  }, [ready])
   return [round, () => setRound(null)]
 }
 

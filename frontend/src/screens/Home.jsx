@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { dismissSuggestion, seedKept, writeCount } from '../api.js'
+import { dismissSuggestion, seedKept, startSessionEarly, writeCount } from '../api.js'
 import { SceneSuggestion } from '../components/SceneSuggestion.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
@@ -381,6 +381,8 @@ export default function Home() {
           className="home__session"
           sub={sessionFailed ? t('home.cardsLater') : kanaFirst && !session?.completed_today ? kanaSummary(kana) : sessionSummary(session)}
           onClick={() => go(kanaFirst ? '/kana' : '/session')}
+          // The day's session is asked for as the finger lands: its answer travels while the screen slides in.
+          onPointerDown={kanaFirst ? undefined : () => startSessionEarly()}
           decor={
             decorReady &&
             calendar && (

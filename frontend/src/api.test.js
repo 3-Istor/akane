@@ -15,6 +15,9 @@ import {
   getMe,
   getStats,
   startSession,
+  startSessionEarly,
+  claimSessionStart,
+  keptMe,
   KANJI_CACHE_MS,
   logLookup,
   saveProfile,
@@ -357,5 +360,33 @@ describe('the tabs’ kept data', () => {
     release()
     await stats
     expect(peekKept('/stats')).toBe(null)
+  })
+})
+
+describe('the session started from Home’s button', () => {
+  afterEach(() => dropKept())
+
+  it('hands the early answer and the /me kept before it to the Session screen, once', async () => {
+    const fn = stubFetch(async () => new Response('{"due":[],"new":[]}', { status: 200 }))
+    seedKept('/me', { display_name: 'A' })
+    const now = Date.now()
+    startSessionEarly(now)
+    startSessionEarly(now + 100) // a second press while it is fresh: not sent again
+    expect(fn).toHaveBeenCalledTimes(1)
+    expect(peekKept('/me')).toBe(null) // the write dropped what was kept
+    expect(keptMe(now + 200)).toEqual({ display_name: 'A' })
+    await expect(claimSessionStart(now + 300)).resolves.toEqual({ due: [], new: [] })
+    expect(fn).toHaveBeenCalledTimes(1)
+    await claimSessionStart(now + 400) // taken once: a later visit asks again
+    expect(fn).toHaveBeenCalledTimes(2)
+  })
+
+  it('never hands over a stale start', async () => {
+    const fn = stubFetch(async () => new Response('{"due":[],"new":[]}', { status: 200 }))
+    const now = Date.now()
+    startSessionEarly(now)
+    await claimSessionStart(now + 11 * 1000)
+    expect(fn).toHaveBeenCalledTimes(2)
+    expect(keptMe(now + 12 * 1000)).toBe(null)
   })
 })
