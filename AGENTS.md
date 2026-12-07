@@ -327,7 +327,7 @@ components first, from the very beginning whatever the placement. The path (`bac
 `atelier-notes.json` (components set aside with the reason; per component `from`, an origin only when genuinely
 telling, an original memory trick `trick_*` always labelled "Astuce" and never history, honest traps `sound` / `drift`
 / `lookalike` with `with`, kanji `clear` or `opaque`) and `atelier-stories.json` (one original story per kanji tying
-its parts' keywords to its meaning, the component analysis method; paliers 1 and 2 so far; never copied from Heisig,
+its parts' keywords to its meaning, the component analysis method; paliers 1 to 3 so far; never copied from Heisig,
 WaniKani, KanjiDamage or any published mnemonics). A lesson (`components/atelier/AtelierLesson.jsx`, texts in
 `i18n/atelier.js`): the component (keyword, 水 → 氵, origin, trick), 3 to 5 of its kanji (the learner's met ones first),
 the component's strokes in vermilion, parts, a word, the story or the learner's own, the traps, then 4 questions judged
