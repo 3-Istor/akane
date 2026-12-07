@@ -79,6 +79,31 @@ function WorldSettings({ onError }) {
   )
 }
 
+// Maquette UX : le rappel du jour, une notification par jour au plus, à l'heure choisie, seulement si la séance n'est
+// pas faite. Les heures où le serveur dort (1 h à 6 h) ne sont pas proposées.
+function Reminder() {
+  const [on, setOn] = useState(true)
+  const [hour, setHour] = useState('07:30')
+  const hours = []
+  for (let h = 7; h <= 24; h++) for (const m of ['00', '30']) if (!(h === 24 && m === '30')) hours.push(`${String(h % 24).padStart(2, '0')}:${m}`)
+  return (
+    <Section id="reminder" title="Rappel du jour">
+      <Switch id="settings-reminder" on={on} icon="bell" label="Me rappeler ma séance" note="Une notification par jour au plus, seulement si ta séance n'est pas faite. Kon passe une tête, jamais de série à sauver." onChange={setOn} />
+      <label className="settings__sub" htmlFor="settings-reminder-hour">
+        À quelle heure
+      </label>
+      <select id="settings-reminder-hour" className="settings__select" value={hour} onChange={(e) => setHour(e.target.value)} disabled={!on}>
+        {hours.map((h) => (
+          <option key={h} value={h}>
+            {h.replace(':', ' h ')}
+          </option>
+        ))}
+      </select>
+      <p className="settings__note">De 7 h à minuit : entre 1 h et 6 h, Akane dort.</p>
+    </Section>
+  )
+}
+
 function Section({ id, title, children }) {
   return (
     <section className="card settings__card" aria-labelledby={`settings-${id}`}>
@@ -240,6 +265,8 @@ export default function Settings() {
     <main className="settings">
       <ScreenHead jp="設定" title={t('settings.title')} back="#/moi" backLabel={t('me.back')} />
       <Banner>{banner}</Banner>
+
+      <Reminder />
 
       <Section id="language" title={t('profile.language')}>
         <Choices

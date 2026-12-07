@@ -13,6 +13,7 @@ import { firstVisit } from '../lib/motion.js'
 import { useKept } from '../lib/kept.js'
 import { chartBars, chartSummary, formatDay, formatPercent, lookupSummary, RETENTION_TARGET } from '../lib/stats.js'
 import './Me.css'
+import './Practice.css'
 
 // Moi (#/moi, the fourth tab): where you stand (retained words, retention, the week), then everything about you:
 // Mon bilan, your profile, the village, Réglages, Expériences (the Labo) and, for admins, the dashboard. The practice
@@ -170,6 +171,8 @@ const ENTRIES = [
   { id: 'admin', href: '#/moi/admin', hanko: '管', title: 'admin.title', sub: 'me.adminSub', admin: true },
 ]
 
+const SHORT_ME = { bilan: 'Mon bilan', carnet: 'Carnet de Kon', profile: 'Profil', village: 'Village', settings: 'Réglages', news: 'Nouveautés', admin: 'Tableau de bord' }
+
 export default function Me() {
   const t = useT()
   const [attempt, setAttempt] = useState(0)
@@ -219,17 +222,6 @@ export default function Me() {
               <Solid value={stats.solid_reading ?? 0} learning={stats.reading_learning} hanko="読" labelKey="readings.retained" />
             </div>
             <HelpText id="progress-retained-help" open={help} />
-            {/* Kept from the former Progrès: the cards in learning and every review so far. */}
-            <dl className="progress__figures">
-              <div>
-                <dt>{t('progress.learning')}</dt>
-                <dd>{stats.learning}</dd>
-              </div>
-              <div>
-                <dt>{t('progress.totalReviews')}</dt>
-                <dd>{stats.total_reviews}</dd>
-              </div>
-            </dl>
             {stats.week && <WeekDots days={stats.week.days} done={stats.week.done} goal={stats.week.goal} />}
           </>
         ) : (
@@ -237,25 +229,39 @@ export default function Me() {
         )}
       </section>
 
-      <QuartersMap />
+      {/* Maquette UX : la carte en aperçu, ouverte en plein écran d'un toucher. */}
+      <div className="me__map-peek">
+        <QuartersMap />
+        <a href="#/quartiers" className="me__map-open">
+          Ouvrir la carte des quartiers
+        </a>
+      </div>
 
-      <ul className={`entry-list${stagger ? ' stagger' : ''}`}>
-        {entries.map((e, i) => (
-          <li key={e.id} style={{ '--i': i }}>
-            <EntryRow
-              href={e.href}
-              hanko={e.hanko}
-              title={t(e.title)}
-              sub={t(e.sub)}
-              accent={e.accent}
-              badge={e.news && me?.news_unseen > 0 ? me.news_unseen : undefined}
-            />
-          </li>
-        ))}
+      <ul className="practice__grid me__grid">
+        {[...entries.slice(0, 1), { id: 'fonctions', href: '#/moi/experiences', hanko: '覧', short: 'Mes fonctions' }, ...entries.slice(1)]
+          .filter((e) => e.id !== 'labo')
+          .map((e) => (
+            <li key={e.id}>
+              <a href={e.href} className="practice__tile">
+                <span className="practice__tile-hanko" lang="ja" aria-hidden="true">
+                  {e.hanko}
+                </span>
+                <span className="practice__tile-name">{e.short ?? SHORT_ME[e.id] ?? t(e.title)}</span>
+                {e.news && me?.news_unseen > 0 && <span className="me__badge">{me.news_unseen}</span>}
+              </a>
+            </li>
+          ))}
       </ul>
+      <p className="me__more">
+        Rétention, compagnons et tes 14 derniers jours sont dans{' '}
+        <a href="#/bilan" className="link-action">
+          Mon bilan
+        </a>
+        .
+      </p>
 
       {/* Below the fold: drawn once the move into Moi has ended (AfterMove), never inside it. */}
-      {stats && (
+      {false && stats && (
         <AfterMove minHeight={600}>
           <Retention ratio={stats.retention_30d} />
 

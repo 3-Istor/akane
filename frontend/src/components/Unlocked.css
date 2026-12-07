@@ -116,3 +116,37 @@
     animation: none;
   }
 }
+
+/* Maquette UX : une pastille compacte en haut (en bas, elle couvrait les actions des écrans de fin). */
+.unlocked__card {
+  min-height: 56px;
+  max-width: 340px;
+  padding: 4px var(--space-3) 4px 4px;
+  border-radius: 999px;
+}
+
+.unlocked__kon {
+  width: 40px;
+  height: 46px;
+}
+
+.unlocked__card .unlocked__link,
+.unlocked__card .unlocked__kicker {
+  display: none;
+}
+
+.unlocked__card .unlocked__title {
+  font-size: 15px;
+}
+
+.unlocked__card .unlocked__text {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.unlocked__card .unlocked__seals > * {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 14px !important;
+}

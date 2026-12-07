@@ -346,3 +346,62 @@
 .session__speed {
   flex-shrink: 0;
 }
+
+/* Maquette UX : le plan de fin de séance */
+.session__hub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.session__hub-title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 22px;
+}
+
+.session__hub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.session__hub-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+}
+
+.session__hub-n {
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.session__hub-jp {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.session__hub-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.session__hub-time {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.session__hub-later {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}

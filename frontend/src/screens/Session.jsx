@@ -495,12 +495,33 @@ export default function Session() {
 
   const preselected = revealed ? preselectAfterHint(answer?.verdict, Boolean(answer?.firstTyped)) : null
 
-  const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
   const answered = answeredToday(before, cards.length)
-  const showKon = Boolean(kon) && !showWake && phase === 'end' && answered > 0
-  const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
-  const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
-  const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && !showWriting && phase === 'end'
+  // Maquette UX : après les cartes, au plus 2 étapes par jour, choisies à tour de rôle ; les autres reviennent demain.
+  const [hub, setHub] = useState('open') // open | going | skipped
+  const steps = [
+    kon && { id: 'kon', jp: '帳', name: 'Le cahier de Kon', time: '1 min', drop: () => setKon(null) },
+    twins && { id: 'twins', jp: '双', name: 'Les jumeaux', time: '2 min', drop: () => setTwins(null) },
+    writing && { id: 'writing', jp: '書', name: 'Écrire un peu', time: `${writing.minutes ?? 5} min`, drop: () => setWriting(null) },
+    atelier && { id: 'atelier', jp: '部', name: "L'atelier des composants", time: '3 min', drop: closeAtelier },
+  ].filter(Boolean)
+  const turn = new Date().getDay() % Math.max(steps.length, 1)
+  const chosen = [...steps.slice(turn), ...steps.slice(0, turn)].slice(0, 2)
+  const later = steps.filter((x) => !chosen.includes(x))
+  const showHub = hub === 'open' && phase === 'end' && answered > 0 && steps.length > 0
+  const startSteps = () => {
+    later.forEach((x) => x.drop())
+    setHub('going')
+  }
+  const skipSteps = () => {
+    steps.forEach((x) => x.drop())
+    setHub('skipped')
+  }
+
+  const showWake = Boolean(wake) && (phase === 'cards' || phase === 'end')
+  const showKon = Boolean(kon) && !showWake && !showHub && phase === 'end' && answered > 0
+  const showTwins = Boolean(twins) && !showWake && !showHub && !showKon && phase === 'end'
+  const showWriting = Boolean(writing) && !showWake && !showHub && !showKon && !showTwins && slotInPhase(phase)
+  const showAtelier = Boolean(atelier) && !showWake && !showHub && !showKon && !showTwins && !showWriting && phase === 'end'
   // A reload during the lesson is a step after the cards: the screen waits for it in the calm layout.
   useEffect(() => {
     if (showAtelier) saveSessionStep('atelier')
@@ -575,6 +596,40 @@ export default function Session() {
       </header>
 
       {showWake && <WakeUp words={wake} onDone={wakeUp} />}
+
+      {showHub && (
+        <div className="session__stack">
+          <div className="session__calm">
+            <Art name="kon-correct" className="session__kon" once decorative />
+            <p className="session__calm-title">{t('session.allDone')}</p>
+            <p className="muted">{t('session.reviewed', { n: answered })}</p>
+          </div>
+          <section className="card session__hub" aria-labelledby="hub-title">
+            <h2 id="hub-title" className="session__hub-title">
+              Encore {chosen.length === 1 ? 'une petite chose' : 'deux petites choses'}
+            </h2>
+            <ol className="session__hub-list">
+              {chosen.map((x, i) => (
+                <li key={x.id}>
+                  <span className="session__hub-n">{i + 1}</span>
+                  <span className="session__hub-jp" lang="ja" aria-hidden="true">
+                    {x.jp}
+                  </span>
+                  <span className="session__hub-name">{x.name}</span>
+                  <span className="session__hub-time">{x.time}</span>
+                </li>
+              ))}
+            </ol>
+            {later.length > 0 && <p className="session__hub-later">Demain : {later.map((x) => x.name.charAt(0).toLowerCase() + x.name.slice(1)).join(', ')}.</p>}
+            <Button variant="primary" size="lg" block onClick={startSteps}>
+              Commencer
+            </Button>
+            <button type="button" className="link-action" onClick={skipSteps}>
+              Pas aujourd'hui, aller à l'histoire
+            </button>
+          </section>
+        </div>
+      )}
 
       {showKon && (
         <KonNotebook

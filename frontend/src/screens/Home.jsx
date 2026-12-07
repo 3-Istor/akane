@@ -109,6 +109,103 @@ function MysteryCard({ question }) {
   )
 }
 
+// Maquette UX : le plan de Kon en une ligne (le détail reste dans le carnet).
+function NightLine({ plan }) {
+  const t = useT()
+  const focus = (plan.focus ?? []).slice(0, 4)
+  return (
+    <a href="#/carnet" className="home__line" data-vt="carnet">
+      <span className="home__line-seal" lang="ja" aria-hidden="true">
+        備
+      </span>
+      <span className="home__line-text">
+        <strong>{t('night.kicker')}</strong>
+        <span>
+          En tête : <span lang="ja">{focus.map((f) => f.jp).join('・')}</span>
+        </span>
+      </span>
+      <Icon name="chevron-right" size={20} />
+    </a>
+  )
+}
+
+// Maquette UX : le mystère replié en une ligne, ouvert d'un toucher.
+function MysteryLine({ question }) {
+  const t = useT()
+  return (
+    <details className="home__line home__line--details">
+      <summary>
+        <span className="home__line-seal" lang="ja" aria-hidden="true">
+          謎
+        </span>
+        <span className="home__line-text">
+          <strong>{t('mystery.kicker')}</strong>
+          <span>Une question, sa réponse est dans l'histoire</span>
+        </span>
+        <Icon name="chevron-right" size={20} />
+      </summary>
+      <p className="home__line-more">{nbsp(question)}</p>
+    </details>
+  )
+}
+
+// Maquette UX : le questionnaire du week-end (samedi, rattrapable le dimanche), deux questions de 1 à 7.
+const weekendAsk = () => [0, 6].includes(new Date().getDay())
+function WeekendAsk() {
+  const [open, setOpen] = useState(false)
+  const [a, setA] = useState(0)
+  const [b, setB] = useState(0)
+  const scale = (value, set, label) => (
+    <div className="home__ask-q">
+      <p>{label}</p>
+      <div className="home__ask-scale" role="radiogroup" aria-label={label}>
+        {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+          <button key={n} type="button" role="radio" aria-checked={value === n} className={value === n ? 'is-on' : ''} onClick={() => set(n)}>
+            {n}
+          </button>
+        ))}
+      </div>
+      <p className="home__ask-ends">
+        <span>Pas du tout</span>
+        <span>Tout à fait</span>
+      </p>
+    </div>
+  )
+  return (
+    <section className="card home__ask" aria-labelledby="ask-title">
+      <div className="home__line-head">
+        <span className="home__line-seal" lang="ja" aria-hidden="true">
+          問
+        </span>
+        <h2 id="ask-title" className="home__ask-title">
+          Ta semaine avec Akane
+        </h2>
+      </div>
+      <p className="home__ask-intro">Deux questions, trente secondes. Tu peux répondre jusqu'à dimanche soir.</p>
+      {!open && (
+        <div className="home__ask-actions">
+          <Button variant="paper" size="sm" onClick={() => setOpen(true)}>
+            Répondre
+          </Button>
+          <button type="button" className="link-action">
+            Pas cette semaine
+          </button>
+        </div>
+      )}
+      {open && scale(a, setA, 'Akane fait ce dont j\'ai besoin.')}
+      {open && scale(b, setB, 'Akane est facile à utiliser.')}
+      {open && <div className="home__ask-actions">
+        <Button variant="primary" size="sm" disabled={!a || !b}>
+          Envoyer
+        </Button>
+        <button type="button" className="link-action">
+          Pas cette semaine
+        </button>
+      </div>}
+    </section>
+  )
+}
+
 // La veillée de Kon (Labo): in the evening, once the day's session is done, a quiet offer. "Pas ce soir"
 // puts it away until tomorrow on this device. Never a notification.
 function VigilCard({ count, onLater }) {
@@ -411,14 +508,18 @@ export default function Home() {
       {/* The omikuji comes with the session, right under its button, above the other cards. */}
       {!showInvite && session?.completed_today && <Omikuji />}
 
-      {!showInvite && showPlan(home?.night, session) && <NightPlanCard plan={home.night.plan} carnet={me?.flags?.kon_notebook !== false} />}
-
-      {session && !session.completed_today && session.story?.mystery && <MysteryCard question={session.story.mystery} />}
+      {/* Maquette UX : avant la séance, une seule ligne par chose, sous le bouton. */}
+      {!showInvite && (showPlan(home?.night, session) || (session && !session.completed_today && session.story?.mystery)) && (
+        <section className="card home__lines" aria-label="Pour ta séance">
+          {showPlan(home?.night, session) && <NightLine plan={home.night.plan} />}
+          {session && !session.completed_today && session.story?.mystery && <MysteryLine question={session.story.mystery} />}
+        </section>
+      )}
 
       {home && offerVigil(vigil, notTonight) && !hasSuggestion(next, 'vigil') && <VigilCard count={vigil.words.length} onLater={putOffVigil} />}
 
       {/* Le petit plus de Kon: after the day's session, never instead, until a first answer today. */}
-      {session?.completed_today && me?.flags?.kon_extra !== false && home?.night?.plan && home.night.extra_answers_today === 0 && (
+      {false && session?.completed_today && me?.flags?.kon_extra !== false && home?.night?.plan && home.night.extra_answers_today === 0 && (
         <a href="#/carnet/plus" className="home__survival home__extra" data-vt="kon-extra">
           <span className="home__extra-seal" lang="ja" aria-hidden="true">
             足
@@ -431,7 +532,9 @@ export default function Home() {
         </a>
       )}
 
-      {session?.completed_today && next && <NextSteps items={next} onDismiss={dismissNext} />}
+      {session?.completed_today && next && <NextSteps items={next.slice(0, 2)} onDismiss={dismissNext} />}
+
+      {session?.completed_today && weekendAsk() && <WeekendAsk />}
 
       {/* Le monde: opens once the day's session is done (the server says so too). */}
       {session?.completed_today && me?.flags?.monde === true && (
@@ -446,7 +549,7 @@ export default function Home() {
       )}
 
       {home && (
-        <section className="card home__progress" aria-label={t('home.week')}>
+        <section className="card home__progress home__progress--compact" aria-label={t('home.week')}>
           <div className="home__solid">
             <span className="home__hanko" lang="ja" aria-hidden="true">
               覚
@@ -469,9 +572,9 @@ export default function Home() {
         </section>
       )}
 
-      {me?.flags?.speaking === true && !hasSuggestion(next, 'scene') && <SceneSuggestion suggestion={home?.scene ?? null} />}
+      {/* Maquette UX : la scène passe dans « Et maintenant ? », l'expédition dans Pratiquer. */}
 
-      {me?.flags?.survival === true && (
+      {false && (
         <a href="#/survie" className="home__survival">
           <span className="home__survival-block" aria-hidden="true" />
           <span className="home__survival-text">

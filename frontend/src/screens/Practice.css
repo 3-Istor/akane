@@ -9,3 +9,58 @@
   color: var(--on-indigo-muted);
   font-size: 14px;
 }
+
+/* Maquette UX */
+.practice__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.practice__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 96px;
+  padding: var(--space-3) var(--space-2);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.practice__tile-hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--vermilion);
+  color: var(--paper);
+  border: 2px solid var(--outline);
+  border-radius: 8px;
+  font-family: var(--font-jp);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.practice__tile-name {
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.practice__grid > li {
+  display: flex;
+}
+
+.practice__grid .practice__tile {
+  flex: 1;
+}

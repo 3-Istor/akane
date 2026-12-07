@@ -525,3 +525,215 @@
   font-size: 14px;
   color: var(--on-indigo-muted);
 }
+
+/* ---------- Maquette UX (branche ux-maquettes) ---------- */
+.home__lines {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-3);
+}
+
+.home__line,
+.home__line > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  color: var(--ink);
+  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
+}
+
+.home__line > summary::-webkit-details-marker {
+  display: none;
+}
+
+.home__lines > * + * {
+  border-top: 1px solid var(--line, #d8cbb0);
+}
+
+.home__line-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--indigo);
+  color: var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-jp);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home__line-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.home__line-text strong {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home__line-more {
+  margin: 0 0 var(--space-3) 44px;
+  font-size: 15px;
+}
+
+.home__progress--compact {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.home__progress--compact .home__solid {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 84px;
+}
+
+.home__progress--compact .home__hanko,
+.home__progress--compact .help-btn,
+.home__progress--compact .home__solid-more {
+  display: none;
+}
+
+.home__progress--compact .home__solid-count {
+  font-size: 28px;
+}
+
+.home__progress--compact .home__solid-line {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-size: 13px;
+}
+
+.home__progress--compact .week {
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.home__progress--compact .lantern {
+  width: 20px;
+  height: 28px;
+}
+
+.home__progress--compact .week__days {
+  gap: 2px;
+}
+
+.home__progress--compact .week__initial {
+  font-size: 11px;
+}
+
+.home__progress--compact .week > p,
+.home__progress--compact .week__count {
+  font-size: 13px;
+}
+
+.home__ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home__line-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home__ask-title {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 20px;
+}
+
+.home__ask-intro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.home__ask-q p {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+}
+
+.home__ask-scale {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.home__ask-scale button {
+  min-height: 44px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.home__ask-scale button.is-on {
+  background: var(--vermilion);
+  color: var(--paper);
+}
+
+.home__ask-q .home__ask-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.home__ask-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Maquette UX : l'omikuji en une bande basse */
+.home .omikuji--closed {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  min-height: 0;
+}
+
+.home .omikuji--closed .omikuji__box {
+  width: 34px;
+  height: 52px;
+  font-size: 11px;
+}
+
+.home .omikuji--closed .omikuji__text {
+  display: none;
+}
+
+.home .omikuji--closed .omikuji__invite {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: var(--space-2);
+}
+
+.home .omikuji--closed .omikuji__title {
+  font-size: 18px;
+  margin: 0;
+}

@@ -23,7 +23,7 @@ import VigilDemo from '../components/labo/VigilDemo.jsx'
 import WritingDemo from '../components/labo/WritingDemo.jsx'
 import laboTexts from '../i18n/labo.js'
 import { addTexts, has, useT } from '../i18n/index.js'
-import { EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio, withMusic } from '../lib/features.js'
+import { FEATURES, EXTRA_FIELDS, featuresByStatus, sourcesOf, textKey, withDojoAudio, withMusic } from '../lib/features.js'
 import { liftLoops } from '../lib/motion.js'
 import { loadTracks } from '../lib/music.js'
 import { loadIndex } from '../lib/dojo.js'
@@ -234,6 +234,64 @@ function FeatureCard({ feature, vote, onVote, flag, onFlag, onOpen, onTry }) {
   )
 }
 
+const FEATURE_ICON = Object.fromEntries(FEATURES.map((f) => [f.id, f.icon]))
+
+// Maquette UX : « Mes fonctions », toutes les fonctions triées de la plus utilisée à la jamais essayée, d'après tes
+// propres événements (chiffres d'exemple dans la maquette).
+const USAGE = [
+  ['typed_reading', 24, 'aujourd\'hui'], ['stories', 21, 'aujourd\'hui'], ['omikuji', 17, 'hier'], ['bilan', 9, 'hier'],
+  ['quartiers', 8, 'il y a 2 jours'], ['twins', 7, 'aujourd\'hui'], ['writing', 6, 'hier'], ['monde', 4, 'hier'],
+  ['kanji', 3, 'il y a 4 jours'], ['jlpt', 1, 'il y a 12 jours'], ['speaking', 1, 'il y a 20 jours'],
+  ['atelier', 0], ['episodes', 0], ['survival', 0],
+]
+function UsageList() {
+  const t = useT()
+  const used = USAGE.filter((u) => u[1] > 0)
+  const never = USAGE.filter((u) => u[1] === 0)
+  const icon = (id) => FEATURE_ICON[id] ?? '・'
+  return (
+    <section className="labo-usage" aria-labelledby="usage-title">
+      <h2 id="usage-title" className="labo-usage__title">
+        Mes fonctions
+      </h2>
+      <p className="labo-usage__intro">De la plus utilisée à celle que tu n'as jamais ouverte, sur tes 30 derniers jours.</p>
+      <ol className="labo-usage__list">
+        {used.map(([id, days, last]) => (
+          <li key={id} className="labo-usage__row">
+            <span className="labo-usage__hanko" lang="ja" aria-hidden="true">
+              {icon(id)}
+            </span>
+            <span className="labo-usage__text">
+              <strong>{t(`lab.${id}.name`)}</strong>
+              <span className="labo-usage__bar" aria-hidden="true">
+                <span style={{ width: `${(days / 30) * 100}%` }} />
+              </span>
+              <span className="labo-usage__meta">
+                {days} jour{days > 1 ? 's' : ''} sur 30 · dernière fois {last}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <h3 className="labo-usage__sub">Jamais essayées</h3>
+      <ul className="labo-usage__list">
+        {never.map(([id]) => (
+          <li key={id} className="labo-usage__row labo-usage__row--never">
+            <span className="labo-usage__hanko" lang="ja" aria-hidden="true">
+              {icon(id)}
+            </span>
+            <span className="labo-usage__text">
+              <strong>{t(`lab.${id}.name`)}</strong>
+              <span className="labo-usage__meta">{t(`lab.${id}.line`)}</span>
+            </span>
+            <span className="labo-usage__try">Essayer</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function Labo() {
   const t = useT()
   const [me, setMe] = useState(null)
@@ -306,6 +364,7 @@ export default function Labo() {
         <Icon name="chevron-left" size={22} />
         <span>{t('tab.me')}</span>
       </a>
+      <UsageList />
       <Hero counts={groups.map((g) => ({ status: g.status, n: g.items.length }))} />
 
       {groups.map(({ status, items }) => (

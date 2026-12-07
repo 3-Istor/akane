@@ -311,3 +311,114 @@
   margin: auto 0;
   color: var(--ink-muted);
 }
+
+/* Maquette UX */
+.me__map-peek {
+  position: relative;
+  max-height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.me__map-peek::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--indigo) 85%);
+  pointer-events: none;
+}
+
+.me__map-open {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-4);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+.me__grid .practice__tile {
+  position: relative;
+}
+
+.me__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--vermilion);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.me__more {
+  margin: 0;
+  color: var(--on-indigo-muted);
+  font-size: 14px;
+}
+
+.me__map-peek .qmap-wrap__links,
+.me__map-peek .qmap-wrap__intro,
+.me__map-peek .qmap-legend,
+.me__map-peek .qmap-total {
+  display: none;
+}
+
+.me__map-peek {
+  max-height: 360px;
+}
+
+.me__grid .practice__tile-name {
+  text-align: center;
+}
+
+/* Le résumé : les deux compteurs côte à côte, les lanternes petites. */
+.me .progress__hero {
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.me .progress__solids {
+  grid-template-columns: 1fr 1fr;
+}
+
+.me .progress__solids .progress__hanko {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.me .progress__solid-count {
+  font-size: 30px;
+}
+
+.me .progress__hero .lantern {
+  width: 22px;
+  height: 31px;
+}
+
+.me .progress__solid {
+  gap: var(--space-2);
+}
+
+.me .progress__hero .help-btn {
+  display: none;
+}
