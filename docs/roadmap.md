@@ -116,10 +116,26 @@ Prochaines étapes, dans l'ordre de la sélection :
 ## Tranche 8 : le monde (`docs/superpowers/specs/2026-12-05-monde.md`)
 
 - [x] PR 1, premiers pas : `#/monde` après la séance (interrupteur `monde`), le sanctuaire en papier découpé (PixiJS), son avatar, Kon et le début du prologue
-- [ ] PR 2, quêtes, objets et mots (pack `monde`)
-- [ ] PR 3, ma maison
-- [ ] PR 4, les voisins (présence)
-- [ ] PR 5, le village entier
+- [x] PR 2, quêtes, objets et mots (pack `monde`), v0.17
+- [x] PR 3, ma maison, v0.19
+- [x] PR 4, les voisins (présence), v0.20
+- [x] PR 5, le village entier, v0.23
+- [x] Les épisodes : arc d'hiver, épisodes 1 et 2 (v0.23), 3 「お正月」 (s'ouvre le 31 décembre)
+- [ ] Épisodes 4 「古いやかん」 et 5 「一つ目」, un par semaine
+- [ ] Intérieurs, clocher de Suzu, Saru et la source chaude, le port, les arcs des autres saisons
+
+## Tranche 9 : le chantier UX (spec https://claude.ai/artifact/2cnS4tQKWrdmfKwQddsHew)
+
+- [x] Le chargement de séance : la première carte d'abord (v0.30.2)
+- [x] Phase 1, mesurer : fonctions utilisées, mesures de terrain (`perf`), tableau de bord (`docs/superpowers/specs/2026-12-07-mesures-design.md`)
+- [ ] Maquettes avant/après à valider par Brian (https://claude.ai/artifact/FaDjNTgyi9Sh8L12PWqs25), branche `ux-maquettes`
+- [ ] Phase 2, ranger l'Accueil et la fin de séance (2 étapes au plus après les cartes)
+- [ ] Phase 3, mouvement et attente
+- [ ] Phase 4, le rappel du jour (notification, heure par compte, 7 h à minuit)
+- [ ] Phase 5, la famille des boutons
+- [ ] « Mes fonctions » pour l'apprenant, le questionnaire du week-end
+- [ ] L'atelier : histoires de kanji des paliers 4 à 8 (paliers 1 à 3 écrits)
+- [ ] L'oral (mis de côté le 5 décembre)
 
 ## Hors tranche
 
