@@ -1,0 +1,1552 @@
+{
+ "id": "hiver-3",
+ "arc": "hiver",
+ "opens": "12-31",
+ "title_jp": "お正月",
+ "title_reading": "おしょうがつ",
+ "title_fr": "Le Nouvel An",
+ "title_en": "New Year",
+ "summary_fr": "La dernière nuit de l'année, la cloche du temple voisin sonne pendant que Suzu se tait. Au matin, Yuki t'emmène au sanctuaire, et Obaachan a grillé des mochi.",
+ "summary_en": "On the year's last night, the neighbouring temple's bell rings while Suzu stays silent. In the morning, Yuki takes you to the shrine, and Obaachan has grilled mochi.",
+ "words": [
+  "asa",
+  "atarashii",
+  "boku",
+  "chouchin",
+  "douzo",
+  "ema",
+  "ganbaru",
+  "gochisousamadeshita",
+  "hachi",
+  "hyaku",
+  "ie",
+  "ii",
+  "iku",
+  "isshoni",
+  "itadakimasu",
+  "jinja",
+  "kamisama",
+  "kazoku",
+  "ki",
+  "kiku",
+  "kitto",
+  "konbanwa",
+  "kotoshi",
+  "kyou",
+  "mada",
+  "minna",
+  "mukashi",
+  "nani",
+  "neru",
+  "oishii",
+  "omedetougozaimasu",
+  "oyasuminasai",
+  "rainen",
+  "taberu",
+  "tera",
+  "torii",
+  "tsukuru",
+  "watashi",
+  "yaku",
+  "yoroshikuonegaishimasu"
+ ],
+ "new_words": [],
+ "scenes": [
+  {
+   "id": "oomisoka",
+   "caption_fr": "Le 31 décembre, tard le soir, devant le sanctuaire. Au loin, on entend un temple.",
+   "caption_en": "December 31st, late in the evening, in front of the shrine. Far off, a temple can be heard.",
+   "decor": {
+    "time": "nuit",
+    "season": "hiver",
+    "weather": "neige",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "sugi-1",
+      "art": "sugi",
+      "x": 6,
+      "z": 0,
+      "scale": 0.9
+     },
+     {
+      "id": "honden",
+      "art": "honden",
+      "x": 58,
+      "z": 0,
+      "scale": 0.95,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "神社",
+         "r": "じんじゃ",
+         "g": "sanctuaire shinto",
+         "ge": "Shinto shrine",
+         "s": "jinja"
+        }
+       ],
+       "fr": "le sanctuaire",
+       "en": "the shrine"
+      }
+     },
+     {
+      "id": "sugi-2",
+      "art": "sugi",
+      "x": 96,
+      "z": 0,
+      "scale": 0.8,
+      "flip": true
+     },
+     {
+      "id": "lanterne-1",
+      "art": "lanterne",
+      "x": 24,
+      "z": 1,
+      "lit": false,
+      "name": {
+       "seg": [
+        {
+         "t": "提灯",
+         "r": "ちょうちん",
+         "g": "lanterne en papier",
+         "ge": "paper lantern",
+         "s": "chouchin"
+        }
+       ],
+       "fr": "la lanterne en papier",
+       "en": "the paper lantern"
+      }
+     }
+    ]
+   },
+   "cast": [],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 36
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "今日",
+        "r": "きょう",
+        "g": "aujourd'hui",
+        "ge": "today",
+        "s": "kyou"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "大晦日",
+        "r": "おおみそか",
+        "g": "le dernier jour de l'année (31 décembre)",
+        "ge": "the last day of the year (December 31)"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Aujourd'hui, c'est le dernier jour de l'année !",
+      "en": "Today is the last day of the year!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "聞いて",
+        "r": "きいて",
+        "g": "écoute ! (de 聞く)",
+        "ge": "listen! (from 聞く)",
+        "s": "kiku"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Écoute !",
+      "en": "Listen!"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "ゴーン",
+        "g": "dong (le son d'une grosse cloche)",
+        "ge": "bong (the sound of a big bell)"
+       },
+       {
+        "t": "…"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ゴーン",
+        "g": "dong (le son d'une grosse cloche)",
+        "ge": "bong (the sound of a big bell)"
+       },
+       {
+        "t": "…"
+       }
+      ],
+      "fr": "Dong... dong...",
+      "en": "Bong... bong...",
+      "pose": "surpris"
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "お寺",
+        "r": "おてら",
+        "g": "temple bouddhiste",
+        "ge": "Buddhist temple",
+        "s": "tera"
+       },
+       {
+        "t": "の",
+        "g": "de (relie deux noms)",
+        "ge": "of, 's (links two nouns)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "鐘",
+        "r": "かね",
+        "g": "grosse cloche (de temple)",
+        "ge": "big (temple) bell"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "百",
+        "r": "ひゃく",
+        "g": "cent",
+        "ge": "one hundred",
+        "s": "hyaku"
+       },
+       {
+        "t": "八",
+        "r": "はち",
+        "g": "huit",
+        "ge": "eight",
+        "s": "hachi"
+       },
+       {
+        "t": "回",
+        "r": "かい",
+        "g": "fois",
+        "ge": "times"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "鳴る",
+        "r": "なる",
+        "g": "sonner",
+        "ge": "to ring"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "La grosse cloche du temple. Elle sonne cent huit fois.",
+      "en": "The temple bell. It rings one hundred and eight times."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "まだ",
+        "g": "pas encore ; encore",
+        "ge": "not yet; still",
+        "s": "mada"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "鳴らない",
+        "r": "ならない",
+        "g": "ne sonne pas (de 鳴る)",
+        "ge": "does not ring (from 鳴る)"
+       },
+       {
+        "t": "…"
+       }
+      ],
+      "fr": "Suzu, elle, ne sonne pas encore...",
+      "en": "Suzu still doesn't ring...",
+      "pose": "triste"
+     }
+    },
+    {
+     "id": "rainen",
+     "choose": {
+      "prompt": {
+       "who": "kon",
+       "seg": [
+        {
+         "t": "来年",
+         "r": "らいねん",
+         "g": "l'année prochaine",
+         "ge": "next year",
+         "s": "rainen"
+        },
+        {
+         "t": "は",
+         "g": "particule du thème (lire « wa »)",
+         "ge": "topic particle (read \"wa\")"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "鈴",
+         "r": "すず",
+         "g": "Suzu, la clochette",
+         "ge": "Suzu, the bell",
+         "s": "monde-suzu"
+        },
+        {
+         "t": "も",
+         "g": "aussi",
+         "ge": "also, too"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "鳴る",
+         "r": "なる",
+         "g": "sonner",
+         "ge": "to ring"
+        },
+        {
+         "t": "かな",
+         "g": "(je me demande)",
+         "ge": "(I wonder)"
+        },
+        {
+         "t": "？"
+        }
+       ],
+       "fr": "L'année prochaine, Suzu sonnera aussi, tu crois ?",
+       "en": "Next year, will Suzu ring too, do you think?"
+      },
+      "options": [
+       {
+        "id": "kitto",
+        "seg": [
+         {
+          "t": "うん",
+          "g": "oui (familier)",
+          "ge": "yeah"
+         },
+         {
+          "t": "、"
+         },
+         {
+          "t": "きっと",
+          "g": "sûrement",
+          "ge": "surely",
+          "s": "kitto"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Oui, sûrement !",
+        "en": "Yes, surely!",
+        "ok": true,
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "ありがとう",
+            "g": "merci",
+            "ge": "thanks"
+           },
+           {
+            "t": "！"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "一緒に",
+            "r": "いっしょに",
+            "g": "ensemble",
+            "ge": "together",
+            "s": "isshoni"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "がんばろう",
+            "g": "faisons de notre mieux (de 頑張る)",
+            "ge": "let's do our best (from 頑張る)",
+            "s": "ganbaru"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Merci ! Faisons de notre mieux ensemble !",
+          "en": "Thanks! Let's do our best together!",
+          "pose": "joie"
+         }
+        ]
+       },
+       {
+        "id": "oyasumi",
+        "seg": [
+         {
+          "t": "おやすみなさい",
+          "g": "bonne nuit",
+          "ge": "good night",
+          "s": "oyasuminasai"
+         },
+         {
+          "t": "。"
+         }
+        ],
+        "fr": "Bonne nuit.",
+        "en": "Good night.",
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "まだ",
+            "g": "pas encore ; encore",
+            "ge": "not yet; still",
+            "s": "mada"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "寝ない",
+            "r": "ねない",
+            "g": "je ne dors pas (de 寝る)",
+            "ge": "I'm not sleeping (from 寝る)",
+            "s": "neru"
+           },
+           {
+            "t": "よ",
+            "g": "(je te le dis)",
+            "ge": "(you know)"
+           },
+           {
+            "t": "！"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "今日",
+            "r": "きょう",
+            "g": "aujourd'hui",
+            "ge": "today",
+            "s": "kyou"
+           },
+           {
+            "t": "は",
+            "g": "particule du thème (lire « wa »)",
+            "ge": "topic particle (read \"wa\")"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "大晦日",
+            "r": "おおみそか",
+            "g": "le dernier jour de l'année (31 décembre)",
+            "ge": "the last day of the year (December 31)"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Je ne dors pas encore ! Aujourd'hui, c'est le dernier jour de l'année !",
+          "en": "I'm not sleeping yet! Today is the last day of the year!",
+          "pose": "surpris"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "もうすぐ",
+        "g": "bientôt",
+        "ge": "soon"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "新しい",
+        "r": "あたらしい",
+        "g": "nouveau",
+        "ge": "new",
+        "s": "atarashii"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "年",
+        "r": "とし",
+        "g": "année",
+        "ge": "year"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Bientôt, la nouvelle année.",
+      "en": "Soon, the new year."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hatsumoude",
+   "caption_fr": "Le 1er janvier au matin. Le sanctuaire est plein de neige fraîche.",
+   "caption_en": "The morning of January 1st. The shrine is covered in fresh snow.",
+   "decor": {
+    "time": "matin",
+    "season": "hiver",
+    "weather": "clair",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "torii",
+      "art": "torii",
+      "x": 12,
+      "z": 0,
+      "scale": 0.9,
+      "name": {
+       "seg": [
+        {
+         "t": "鳥居",
+         "r": "とりい",
+         "g": "torii (portique du sanctuaire)",
+         "ge": "torii (shrine gate)",
+         "s": "torii"
+        }
+       ],
+       "fr": "le torii",
+       "en": "the torii"
+      }
+     },
+     {
+      "id": "honden",
+      "art": "honden",
+      "x": 60,
+      "z": 0,
+      "scale": 0.95,
+      "name": {
+       "seg": [
+        {
+         "t": "神社",
+         "r": "じんじゃ",
+         "g": "sanctuaire shinto",
+         "ge": "Shinto shrine",
+         "s": "jinja"
+        }
+       ],
+       "fr": "le sanctuaire",
+       "en": "the shrine"
+      }
+     },
+     {
+      "id": "ema",
+      "art": "ema",
+      "x": 90,
+      "z": 1,
+      "name": {
+       "seg": [
+        {
+         "t": "絵馬",
+         "r": "えま",
+         "g": "plaquette votive en bois",
+         "ge": "wooden votive plaque",
+         "s": "ema"
+        }
+       ],
+       "fr": "les plaquettes votives",
+       "en": "the votive plaques"
+      }
+     },
+     {
+      "id": "kitsune-1",
+      "art": "kitsune",
+      "x": 30,
+      "z": 1
+     }
+    ]
+   },
+   "cast": [],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 34
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "あけまして",
+        "g": "(l'année) s'ouvre",
+        "ge": "(the year) opens"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "おめでとう",
+        "g": "félicitations",
+        "ge": "congratulations"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Bonne année !",
+      "en": "Happy New Year!",
+      "pose": "joie"
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "yuki",
+       "enter": "e",
+       "x": 70,
+       "facing": "w"
+      }
+     ],
+     "line": {
+      "who": "yuki",
+      "seg": [
+       {
+        "t": "あけまして",
+        "g": "(l'année) s'ouvre",
+        "ge": "(the year) opens"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "おめでとうございます",
+        "g": "félicitations (poli)",
+        "ge": "congratulations (polite)",
+        "s": "omedetougozaimasu"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Bonne année.",
+      "en": "Happy New Year."
+     }
+    },
+    {
+     "line": {
+      "who": "yuki",
+      "seg": [
+       {
+        "t": "今年",
+        "r": "ことし",
+        "g": "cette année",
+        "ge": "this year",
+        "s": "kotoshi"
+       },
+       {
+        "t": "も",
+        "g": "aussi",
+        "ge": "also, too"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "よろしくお願いします",
+        "r": "よろしくおねがいします",
+        "g": "je compte sur vous (poli)",
+        "ge": "I count on you (polite)",
+        "s": "yoroshikuonegaishimasu"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Cette année encore, je compte sur vous.",
+      "en": "I'm counting on you this year too."
+     }
+    },
+    {
+     "id": "aisatsu",
+     "choose": {
+      "options": [
+       {
+        "id": "akemashite",
+        "seg": [
+         {
+          "t": "あけまして",
+          "g": "(l'année) s'ouvre",
+          "ge": "(the year) opens"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "おめでとうございます",
+          "g": "félicitations (poli)",
+          "ge": "congratulations (polite)",
+          "s": "omedetougozaimasu"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Bonne année !",
+        "en": "Happy New Year!",
+        "ok": true,
+        "reply": [
+         {
+          "who": "yuki",
+          "seg": [
+           {
+            "t": "ふふ",
+            "g": "hi hi (petit rire)",
+            "ge": "hehe (soft laugh)"
+           },
+           {
+            "t": "。"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "初詣",
+            "r": "はつもうで",
+            "g": "première visite de l'année au sanctuaire",
+            "ge": "first shrine visit of the year"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "ですね",
+            "g": "c'est, n'est-ce pas (poli)",
+            "ge": "it is, isn't it (polite)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Hi hi. C'est la première visite de l'année, n'est-ce pas.",
+          "en": "Hehe. It's the first shrine visit of the year, isn't it."
+         }
+        ]
+       },
+       {
+        "id": "konbanwa",
+        "seg": [
+         {
+          "t": "こんばんは",
+          "g": "bonsoir",
+          "ge": "good evening",
+          "s": "konbanwa"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Bonsoir !",
+        "en": "Good evening!",
+        "reply": [
+         {
+          "who": "yuki",
+          "seg": [
+           {
+            "t": "ふふ",
+            "g": "hi hi (petit rire)",
+            "ge": "hehe (soft laugh)"
+           },
+           {
+            "t": "、"
+           },
+           {
+            "t": "今",
+            "r": "いま",
+            "g": "maintenant",
+            "ge": "now"
+           },
+           {
+            "t": "は",
+            "g": "particule du thème (lire « wa »)",
+            "ge": "topic particle (read \"wa\")"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "朝",
+            "r": "あさ",
+            "g": "matin",
+            "ge": "morning",
+            "s": "asa"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "ですよ",
+            "g": "c'est (poli, j'insiste)",
+            "ge": "it is (polite, emphasis)"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Hi hi, c'est le matin, maintenant.",
+          "en": "Hehe, it's morning now."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "line": {
+      "who": "yuki",
+      "seg": [
+       {
+        "t": "一緒に",
+        "r": "いっしょに",
+        "g": "ensemble",
+        "ge": "together",
+        "s": "isshoni"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "行きましょう",
+        "r": "いきましょう",
+        "g": "allons-y (poli, de 行く)",
+        "ge": "let's go (polite, from 行く)",
+        "s": "iku"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Allons-y ensemble.",
+      "en": "Let's go together."
+     }
+    },
+    {
+     "stage": [
+      {
+       "who": "yuki",
+       "x": 58
+      },
+      {
+       "who": "kon",
+       "x": 46
+      }
+     ],
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "神様",
+        "r": "かみさま",
+        "g": "divinité (kami)",
+        "ge": "deity (kami)",
+        "s": "kamisama"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu, le but)",
+        "ge": "at, in, to (time, place, aim)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "何",
+        "r": "なに",
+        "g": "quoi",
+        "ge": "what",
+        "s": "nani"
+       },
+       {
+        "t": "を",
+        "g": "particule de l'objet (lire « o »)",
+        "ge": "object particle (read \"o\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "お願いする",
+        "r": "おねがいする",
+        "g": "demander (un vœu)",
+        "ge": "to ask (a wish)"
+       },
+       {
+        "t": "？"
+       }
+      ],
+      "fr": "Qu'est-ce que tu demandes à la divinité ?",
+      "en": "What will you ask the kami for?"
+     }
+    },
+    {
+     "line": {
+      "who": "yuki",
+      "seg": [
+       {
+        "t": "私",
+        "r": "わたし",
+        "g": "je ; moi",
+        "ge": "I; me",
+        "s": "watashi"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": "…"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "きょうと",
+        "g": "Kyoto (la ville)",
+        "ge": "Kyoto (the city)"
+       },
+       {
+        "t": "へ",
+        "g": "vers (lire « e »)",
+        "ge": "toward (read \"e\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "行きたい",
+        "r": "いきたい",
+        "g": "je voudrais aller (de 行く)",
+        "ge": "I'd like to go (from 行く)",
+        "s": "iku"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "です",
+        "g": "c'est (poli)",
+        "ge": "it is (polite)"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ふふ",
+        "g": "hi hi (petit rire)",
+        "ge": "hehe (soft laugh)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Moi... je voudrais aller à Kyoto. Hi hi.",
+      "en": "Me... I'd like to go to Kyoto. Hehe."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "僕",
+        "r": "ぼく",
+        "g": "je ; moi (masculin, familier)",
+        "ge": "I; me (masculine, casual)",
+        "s": "boku"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "鈴",
+        "r": "すず",
+        "g": "Suzu, la clochette",
+        "ge": "Suzu, the bell",
+        "s": "monde-suzu"
+       },
+       {
+        "t": "の",
+        "g": "de (relie deux noms)",
+        "ge": "of, 's (links two nouns)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "声",
+        "r": "こえ",
+        "g": "voix",
+        "ge": "voice"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Moi, la voix de Suzu !",
+      "en": "Me, Suzu's voice!",
+      "pose": "joie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "omochi",
+   "caption_fr": "Un peu plus tard, devant la maison d'Obaachan, dans le village.",
+   "caption_en": "A little later, in front of Obaachan's house, in the village.",
+   "decor": {
+    "time": "jour",
+    "season": "hiver",
+    "weather": "clair",
+    "ground": "neige",
+    "props": [
+     {
+      "id": "camphrier",
+      "art": "kusunoki",
+      "x": 12,
+      "z": 0,
+      "scale": 0.85,
+      "name": {
+       "seg": [
+        {
+         "t": "木",
+         "r": "き",
+         "g": "arbre ; bois",
+         "ge": "tree; wood",
+         "s": "ki"
+        }
+       ],
+       "fr": "un arbre (le camphrier)",
+       "en": "a tree (the camphor tree)"
+      }
+     },
+     {
+      "id": "maison",
+      "art": "machiya",
+      "x": 58,
+      "z": 0,
+      "scale": 0.95,
+      "name": {
+       "seg": [
+        {
+         "t": "家",
+         "r": "いえ",
+         "g": "maison",
+         "ge": "house; home",
+         "s": "ie"
+        }
+       ],
+       "fr": "une maison",
+       "en": "a house"
+      }
+     },
+     {
+      "id": "yukidaruma",
+      "art": "yukidaruma",
+      "x": 92,
+      "z": 1
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "obaachan",
+     "x": 62,
+     "facing": "w"
+    }
+   ],
+   "beats": [
+    {
+     "stage": [
+      {
+       "who": "kon",
+       "enter": "w",
+       "x": 36
+      }
+     ],
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "あらあら",
+        "g": "oh là là",
+        "ge": "oh my"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "いらっしゃい",
+        "g": "bienvenue (familier)",
+        "ge": "welcome (casual)"
+       },
+       {
+        "t": "。"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "お餅",
+        "r": "おもち",
+        "g": "mochi (galette de riz gluant)",
+        "ge": "mochi (sticky rice cake)"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "焼いた",
+        "r": "やいた",
+        "g": "j'ai grillé (de 焼く)",
+        "ge": "I grilled (from 焼く)",
+        "s": "yaku"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "よ",
+        "g": "(je te le dis)",
+        "ge": "(you know)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Oh là là, entrez donc. J'ai grillé des mochi.",
+      "en": "Oh my, come in. I grilled some mochi."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "お餅",
+        "r": "おもち",
+        "g": "mochi (galette de riz gluant)",
+        "ge": "mochi (sticky rice cake)"
+       },
+       {
+        "t": "！"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "おいしそう",
+        "g": "ça a l'air délicieux (おいしい + そう)",
+        "ge": "looks delicious (おいしい + そう)",
+        "s": "oishii"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Des mochi ! Ça a l'air délicieux !",
+      "en": "Mochi! They look delicious!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "昔",
+        "r": "むかし",
+        "g": "autrefois",
+        "ge": "in the old days",
+        "s": "mukashi"
+       },
+       {
+        "t": "は",
+        "g": "particule du thème (lire « wa »)",
+        "ge": "topic particle (read \"wa\")"
+       },
+       {
+        "t": "、"
+       },
+       {
+        "t": "家族",
+        "r": "かぞく",
+        "g": "famille",
+        "ge": "family",
+        "s": "kazoku"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "みんなで",
+        "g": "tous ensemble",
+        "ge": "all together",
+        "s": "minna"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "作った",
+        "r": "つくった",
+        "g": "on préparait (de 作る)",
+        "ge": "we made (from 作る)",
+        "s": "tsukuru"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ねえ",
+        "g": "(hein, dis donc)",
+        "ge": "(isn't it, my)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Autrefois, on les préparait en famille, tous ensemble.",
+      "en": "In the old days, the whole family made them together."
+     }
+    },
+    {
+     "id": "itadakimasu",
+     "choose": {
+      "prompt": {
+       "who": "obaachan",
+       "seg": [
+        {
+         "t": "どうぞ",
+         "g": "je t'en prie ; sers-toi",
+         "ge": "please; help yourself",
+         "s": "douzo"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "t": " "
+        },
+        {
+         "t": "食べて",
+         "r": "たべて",
+         "g": "mange (de 食べる)",
+         "ge": "eat (from 食べる)",
+         "s": "taberu"
+        },
+        {
+         "t": "。"
+        }
+       ],
+       "fr": "Je t'en prie. Mange.",
+       "en": "Go ahead. Eat."
+      },
+      "options": [
+       {
+        "id": "itadakimasu",
+        "seg": [
+         {
+          "t": "いただきます",
+          "g": "bon appétit (avant de manger)",
+          "ge": "let's eat (before eating)",
+          "s": "itadakimasu"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Bon appétit !",
+        "en": "Let's eat!",
+        "ok": true,
+        "reply": [
+         {
+          "who": "obaachan",
+          "seg": [
+           {
+            "t": "どうぞ",
+            "g": "je t'en prie ; sers-toi",
+            "ge": "please; help yourself",
+            "s": "douzo"
+           },
+           {
+            "t": "、"
+           },
+           {
+            "t": "どうぞ",
+            "g": "je t'en prie ; sers-toi",
+            "ge": "please; help yourself",
+            "s": "douzo"
+           },
+           {
+            "t": "。"
+           }
+          ],
+          "fr": "Je t'en prie, je t'en prie.",
+          "en": "Go ahead, go ahead."
+         }
+        ]
+       },
+       {
+        "id": "gochisou",
+        "seg": [
+         {
+          "t": "ごちそうさまでした",
+          "g": "merci pour ce repas (après avoir mangé)",
+          "ge": "thanks for the meal (after eating)",
+          "s": "gochisousamadeshita"
+         },
+         {
+          "t": "！"
+         }
+        ],
+        "fr": "Merci pour ce repas !",
+        "en": "Thanks for the meal!",
+        "reply": [
+         {
+          "who": "kon",
+          "seg": [
+           {
+            "t": "まだ",
+            "g": "pas encore ; encore",
+            "ge": "not yet; still",
+            "s": "mada"
+           },
+           {
+            "t": " "
+           },
+           {
+            "t": "食べてない",
+            "r": "たべてない",
+            "g": "tu n'as pas mangé (de 食べる)",
+            "ge": "you haven't eaten (from 食べる)",
+            "s": "taberu"
+           },
+           {
+            "t": "よ",
+            "g": "(je te le dis)",
+            "ge": "(you know)"
+           },
+           {
+            "t": "！"
+           }
+          ],
+          "fr": "Tu n'as pas encore mangé !",
+          "en": "You haven't eaten yet!",
+          "pose": "surpris"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "おいしい",
+        "g": "délicieux",
+        "ge": "delicious",
+        "s": "oishii"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "C'est délicieux !",
+      "en": "Delicious!",
+      "pose": "joie"
+     }
+    },
+    {
+     "line": {
+      "who": "obaachan",
+      "seg": [
+       {
+        "t": "今年",
+        "r": "ことし",
+        "g": "cette année",
+        "ge": "this year",
+        "s": "kotoshi"
+       },
+       {
+        "t": "も",
+        "g": "aussi",
+        "ge": "also, too"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "いい",
+        "g": "bon ; bien",
+        "ge": "good",
+        "s": "ii"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "一年",
+        "r": "いちねん",
+        "g": "une année",
+        "ge": "a year"
+       },
+       {
+        "t": "に",
+        "g": "à, en (le moment, le lieu, le but)",
+        "ge": "at, in, to (time, place, aim)"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "なる",
+        "g": "devenir",
+        "ge": "to become"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "ねえ",
+        "g": "(hein, dis donc)",
+        "ge": "(isn't it, my)"
+       },
+       {
+        "t": "。"
+       }
+      ],
+      "fr": "Cette année aussi, ce sera une bonne année.",
+      "en": "This year too will be a good one."
+     }
+    },
+    {
+     "line": {
+      "who": "kon",
+      "seg": [
+       {
+        "t": "今年",
+        "r": "ことし",
+        "g": "cette année",
+        "ge": "this year",
+        "s": "kotoshi"
+       },
+       {
+        "t": "も",
+        "g": "aussi",
+        "ge": "also, too"
+       },
+       {
+        "t": " "
+       },
+       {
+        "t": "よろしく",
+        "g": "je compte sur toi (familier)",
+        "ge": "I count on you (casual)"
+       },
+       {
+        "t": "！"
+       }
+      ],
+      "fr": "Cette année encore, je compte sur toi !",
+      "en": "I'm counting on you this year too!",
+      "pose": "joie"
+     }
+    }
+   ]
+  }
+ ]
+}

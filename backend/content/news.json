@@ -2,6 +2,17 @@
   "_doc": "Les nouveautés (#/nouveautes): what changes in Akane, newest first. Each PR that changes something visible adds or updates an entry for the next version. Checked by app/content/news.py in the content sync; design docs/superpowers/specs/2026-12-06-nouveautes-design.md.",
   "entries": [
     {
+      "id": "episode-oshougatsu",
+      "date": "2026-12-07",
+      "version": "0.31.0",
+      "kind": "nouveau",
+      "title_fr": "Un épisode pour le Nouvel An",
+      "title_en": "An episode for the New Year",
+      "text_fr": "Le troisième épisode du fil de Kon, 「お正月」, s'ouvre le 31 décembre : la cloche du temple qui sonne cent huit fois pendant que Suzu se tait, la première visite au sanctuaire avec Yuki, et les mochi grillés d'Obaachan. Trois choix t'attendent, dont la bonne formule avant de manger.",
+      "text_en": "The third episode of Kon's thread, 「お正月」, opens on December 31st: the temple bell ringing a hundred and eight times while Suzu stays silent, the first shrine visit with Yuki, and Obaachan's grilled mochi. Three choices await you, including the right phrase before eating.",
+      "link": "#/episodes"
+    },
+    {
       "id": "tableau-mesures",
       "date": "2026-12-07",
       "version": "0.31.0",
