@@ -253,9 +253,13 @@ export default function Me() {
           ))}
       </ul>
       <p className="me__more">
-        Rétention, compagnons et tes 14 derniers jours sont dans{' '}
+        Rétention, recherches et tes 14 derniers jours sont dans{' '}
         <a href="#/bilan" className="link-action">
           Mon bilan
+        </a>
+        ; tes compagnons, tes cartes en cours et tes révisions sur ton{' '}
+        <a href="#/profil" className="link-action">
+          profil
         </a>
         .
       </p>

@@ -1301,6 +1301,8 @@ export default {
   'next.dismissedTonight': "All right, not tonight.",
   'next.vigil.text_one': "The vigil is waiting: {n} word of the day to leaf through before bed.",
   'next.vigil.text_other': "The vigil is waiting: {n} words of the day to leaf through before bed.",
+  'next.kon_extra.text': "Five minutes of questions on the words of Kon's notebook, no rating.",
+  'next.kon_extra.button': 'Do the little extra',
   'next.vigil.button': "Open the vigil",
   'next.twins.text': "Twins to tell apart: {words}.",
   'next.twins.button': "Tell them apart",

@@ -463,3 +463,9 @@
   color: var(--paper);
   font-weight: 700;
 }
+
+.profile__figures {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-top: 0;
+}

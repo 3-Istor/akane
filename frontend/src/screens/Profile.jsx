@@ -3,6 +3,8 @@ import { getAchievements, getMe, saveProfile } from '../api.js'
 import Art, { ArtImg } from '../components/Art.jsx'
 import Avatar from '../components/Avatar.jsx'
 import Banner from '../components/Banner.jsx'
+import Companions from '../components/Companions.jsx'
+import { useKept } from '../lib/kept.js'
 import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Seal from '../components/Seal.jsx'
@@ -14,6 +16,7 @@ import { announceUnlocked } from '../lib/unlocked.js'
 import { loadProfile } from '../lib/profile.js'
 import { dayKey } from '../lib/universe.js'
 import './Profile.css'
+import './Me.css'
 
 // The profile for the avatar; seals caught up from past progress come with it and are shown.
 export { loadProfile }
@@ -220,6 +223,10 @@ export default function Profile() {
     }
   }
 
+  // Maquette UX : les compagnons et deux chiffres de Moi viennent ici, ta carte.
+  const statsMaq = useKept('/stats', 0).data
+  const storiesMaq = useKept('/stories', 0).data
+
   const publicName = draft ? draft.nickname.trim() || profile.display_name : ''
   const hex = draft ? bandanaHex(draft.bandana, catalog?.bandanas) : undefined
 
@@ -355,6 +362,21 @@ export default function Profile() {
       <a href="#/moi/reglages" className="link-action profile__settings">
         {t('profile.toSettings')}
       </a>
+
+      {statsMaq && (
+        <dl className="card progress__figures profile__figures">
+          <div>
+            <dt>{t('progress.learning')}</dt>
+            <dd>{statsMaq.learning}</dd>
+          </div>
+          <div>
+            <dt>{t('progress.totalReviews')}</dt>
+            <dd>{statsMaq.total_reviews}</dd>
+          </div>
+        </dl>
+      )}
+
+      {Array.isArray(storiesMaq) && <Companions stories={storiesMaq} />}
 
       {achievements && achievements.length > 0 && <Achievements list={achievements} />}
 

@@ -1302,6 +1302,8 @@ export default {
   'next.dismissedTonight': "D'accord, pas ce soir.",
   'next.vigil.text_one': "La veillée t'attend : {n} mot de la journée à feuilleter avant de dormir.",
   'next.vigil.text_other': "La veillée t'attend : {n} mots de la journée à feuilleter avant de dormir.",
+  'next.kon_extra.text': 'Cinq minutes de questions sur les mots du carnet de Kon, sans note.',
+  'next.kon_extra.button': 'Faire le petit plus',
   'next.vigil.button': "Ouvrir la veillée",
   'next.twins.text': "Des jumeaux à départager : {words}.",
   'next.twins.button': "Les départager",

@@ -129,6 +129,28 @@ function NightLine({ plan }) {
   )
 }
 
+// Maquette UX : les raccourcis du plan de Kon restent, en petites puces sous sa ligne.
+function NightShortcuts({ plan }) {
+  const t = useT()
+  const blocks = planBlocks(plan)
+  if (blocks.length === 0) return null
+  return (
+    <ul className="home__line-chips">
+      {blocks.map((block) => {
+        const { key, vars } = blockLabel(block)
+        const filled = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, k === 'what' ? t(v) : v]))
+        return (
+          <li key={block.id}>
+            <a href={block.href} className="home__line-chip" onClick={() => track('night_plan_block', { feature: NIGHT_FEATURE, props: { block: block.id } })}>
+              {t(key, filled)}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 // Maquette UX : le mystère replié en une ligne, ouvert d'un toucher.
 function MysteryLine({ question }) {
   const t = useT()
@@ -512,6 +534,7 @@ export default function Home() {
       {!showInvite && (showPlan(home?.night, session) || (session && !session.completed_today && session.story?.mystery)) && (
         <section className="card home__lines" aria-label="Pour ta séance">
           {showPlan(home?.night, session) && <NightLine plan={home.night.plan} />}
+          {showPlan(home?.night, session) && <NightShortcuts plan={home.night.plan} />}
           {session && !session.completed_today && session.story?.mystery && <MysteryLine question={session.story.mystery} />}
         </section>
       )}
@@ -532,7 +555,17 @@ export default function Home() {
         </a>
       )}
 
-      {session?.completed_today && next && <NextSteps items={next.slice(0, 2)} onDismiss={dismissNext} />}
+      {session?.completed_today && next && (
+        <NextSteps
+          items={[
+            ...(me?.flags?.kon_extra !== false && home?.night?.plan && home.night.extra_answers_today === 0
+              ? [{ id: 'kon_extra', kind: 'useful', href: '#/carnet/plus' }]
+              : []),
+            ...next,
+          ].slice(0, 2)}
+          onDismiss={dismissNext}
+        />
+      )}
 
       {session?.completed_today && weekendAsk() && <WeekendAsk />}
 
