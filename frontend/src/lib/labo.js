@@ -102,9 +102,12 @@ export function percent(value, lang = 'fr') {
 }
 
 // {"name[:feature]": n} -> the `limit` biggest, as [{key, name, feature, count}].
+// The field measures (`perf`) are not a use of anything: the dashboard shows them in their own table.
+const NOT_USES = new Set(['perf'])
+
 export function topEvents(events, limit = 3) {
   return Object.entries(events ?? {})
-    .filter(([, n]) => typeof n === 'number' && n > 0)
+    .filter(([key, n]) => typeof n === 'number' && n > 0 && !NOT_USES.has(key.split(':')[0]))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, limit)
     .map(([key, count]) => {

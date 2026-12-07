@@ -1,13 +1,14 @@
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
+from app.schemas.feature_usage import FeaturesOut
 from app.schemas.learning import LevelIn, LevelOfferIn, MeOut, SettingsIn
 from app.security import current_user
-from app.services import kana_path, users
+from app.services import feature_usage, kana_path, users
 from app.services.clock import get_now
 
 router = APIRouter(prefix="/api/me", tags=["me"])
@@ -60,3 +61,14 @@ def update_settings(body: SettingsIn, user: User = Depends(current_user), db: Se
         user.writing_minutes = body.writing_minutes
     db.commit()
     return _me(user, db)
+
+
+@router.get("/features", response_model=FeaturesOut)
+def get_features(
+    days: int = Query(30, ge=1, le=feature_usage.WINDOW_MAX),
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """Mes fonctions: the caller's own features, most used first, never used last (from their own data only)."""
+    return feature_usage.summary(db, user, now, days)

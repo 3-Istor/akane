@@ -14,6 +14,7 @@ import fr from './fr.js'
 import labo from './labo.js'
 import mistakes from './mistakes.js'
 import news from './news.js'
+import mesures from './mesures.js'
 import kanjinav from './kanjinav.js'
 import origins from './origins.js'
 import placement from './placement.js'
@@ -51,6 +52,7 @@ const PARTS = [
   // Pratiquer reads only mistakes.title, which stays in the main dictionaries.
   { texts: mistakes, by: 'screens/Mistakes.jsx', readers: /^screens\/(Mistakes|Practice)\.jsx$/ },
   { texts: news, by: 'screens/News.jsx', readers: /^(screens\/News\.jsx|lib\/news\.js)$/ },
+  { texts: mesures, by: 'screens/Admin.jsx', readers: /^components\/labo\/Admin(Features|Perf)\.jsx$/ },
   { texts: debut, by: 'components/debut/texts.js', readers: /^(components\/debut\/\w+\.jsx|screens\/Placement\.jsx)$/ },
   { texts: kana, by: 'screens/KanaPath.jsx', readers: /^(screens\/KanaPath\.jsx|components\/kana\/\w+\.jsx)$/ },
   { texts: kanjinav, by: 'components/kanji/KanjiNav.jsx', readers: /^components\/kanji\/KanjiNav\.jsx$/ },

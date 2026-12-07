@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { checkReview, claimSessionStart, completeSession, getMe, keptMe as readKeptMe, logLookup, review, startSession } from '../api.js'
+import { checkReview, claimSessionStart, completeSession, getMe, keptMe as readKeptMe, logLookup, review, sessionTapAt, startSession } from '../api.js'
+import { firstCard } from '../lib/rum.js'
+import { track } from '../lib/track.js'
 import { getKonMistake, getVigil, postKonLesson, postVigilMorning } from '../api.js'
 import { getTwinsToday, postTwinRound } from '../api.js'
 import { getWritingToday } from '../api.js'
@@ -134,6 +136,8 @@ export default function Session() {
   const t = useT()
   const [phase, setPhase] = useState('loading') // loading | failed | cards | end | done
   const [settled, setSettled] = useState(false) // the first card is drawn (or none is coming): the rest may load
+  // The field measure of the first card (lib/rum.js) starts at Home's tap, else at this screen's first render.
+  const [tapAt] = useState(() => sessionTapAt() ?? performance.now())
   const [cards, setCards] = useState([])
   const [before, setBefore] = useState(0) // cards answered today before this visit: the session resumes after them
   const [story, setStory] = useState(null)
@@ -239,12 +243,13 @@ export default function Session() {
   // so asked with the session's start they made the first card wait behind them (0.7 to 2 s in production).
   useEffect(() => {
     if (settled || phase === 'loading' || phase === 'failed') return
+    if (phase === 'cards') firstCard(tapAt)
     if (phase !== 'cards') {
       setSettled(true)
       return
     }
     return afterFirstCard(() => setSettled(true))
-  }, [phase, settled])
+  }, [phase, settled, tapAt])
 
   // The learner's test flags. Without them (older backend, offline), both stay off. Without a kept /me the start
   // already asked for it (shared request); with one, a fresh copy comes once the first card is drawn.
@@ -299,6 +304,11 @@ export default function Session() {
   const konDone = () => {
     saveSessionStep('kon')
     setKon(null)
+  }
+
+  const twinsLater = () => {
+    track('session_step', { feature: 'twins', props: { action: 'later' } })
+    twinsDone()
   }
 
   const twinsDone = () => {
@@ -501,6 +511,11 @@ export default function Session() {
   const showTwins = Boolean(twins) && !showWake && !showKon && phase === 'end'
   const showWriting = Boolean(writing) && !showWake && !showKon && !showTwins && slotInPhase(phase)
   const showAtelier = Boolean(atelier) && !showWake && !showKon && !showTwins && !showWriting && phase === 'end'
+  // Which steps after the cards are shown (Mes fonctions, the dashboard: how often each is met, passed or played).
+  const stepShown = showKon ? 'kon_learns' : showTwins ? 'twins' : showWriting ? 'writing' : showAtelier ? 'atelier' : null
+  useEffect(() => {
+    if (stepShown) track('session_step', { feature: stepShown, props: { action: 'shown' } })
+  }, [stepShown])
   // A reload during the lesson is a step after the cards: the screen waits for it in the calm layout.
   useEffect(() => {
     if (showAtelier) saveSessionStep('atelier')
@@ -590,7 +605,7 @@ export default function Session() {
           round={twins}
           submit={(answers) => postTwinRound(twins.key, 'session', answers)}
           onDone={twinsDone}
-          onLater={twinsDone}
+          onLater={twinsLater}
         />
       )}
 

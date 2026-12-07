@@ -100,3 +100,9 @@ describe('admin usage helpers', () => {
     expect(tooFewDays({ active_days: 7 })).toBe(false)
   })
 })
+
+describe('the field measures in the dashboard', () => {
+  it('never count as a use', () => {
+    expect(topEvents({ perf: 90, audio_play: 2 }, 3).map((e) => e.key)).toEqual(['audio_play'])
+  })
+})

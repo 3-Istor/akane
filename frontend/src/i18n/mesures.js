@@ -1,0 +1,38 @@
+// The texts of the dashboard's field measures and features in use (components/labo/AdminFeatures.jsx and
+// AdminPerf.jsx, in the Admin screen's chunk), kept out of the main chunk. Same keys in both languages.
+export default {
+  fr: {
+    'mesures.features.title': 'Fonctions utilisées',
+    'mesures.features.intro': 'Jours d\'usage sur les {days} derniers jours, de la plus utilisée à la jamais essayée.',
+    'mesures.features.days': '{n} j',
+    'mesures.features.never': 'Jamais essayées ({n})',
+    'mesures.features.dormant': 'En sommeil depuis 14 jours ({n})',
+    'mesures.perf.title': 'Fluidité sur le terrain',
+    'mesures.perf.intro': 'Mesuré sur les téléphones des apprenants, les {days} derniers jours. En millisecondes.',
+    'mesures.perf.none': "Pas encore de mesure : elles arrivent avec la prochaine visite.",
+    'mesures.perf.metric': 'Mesure',
+    'mesures.perf.n': 'Nb',
+    'mesures.m.inp': 'Toucher le plus lent (INP)',
+    'mesures.m.lcp': 'Plus grand affichage (LCP)',
+    'mesures.m.first_card': 'Accueil → première carte',
+    'mesures.m.nav': "Changement d'écran",
+    'mesures.m.api': 'API {path}',
+  },
+  en: {
+    'mesures.features.title': 'Features in use',
+    'mesures.features.intro': 'Days of use over the last {days} days, from the most used to the never tried.',
+    'mesures.features.days': '{n} d',
+    'mesures.features.never': 'Never tried ({n})',
+    'mesures.features.dormant': 'Asleep for 14 days ({n})',
+    'mesures.perf.title': 'Smoothness in the field',
+    'mesures.perf.intro': "Measured on the learners' phones, the last {days} days. In milliseconds.",
+    'mesures.perf.none': 'No measure yet: they come with the next visit.',
+    'mesures.perf.metric': 'Measure',
+    'mesures.perf.n': 'Count',
+    'mesures.m.inp': 'Slowest tap (INP)',
+    'mesures.m.lcp': 'Largest paint (LCP)',
+    'mesures.m.first_card': 'Home → first card',
+    'mesures.m.nav': 'Screen change',
+    'mesures.m.api': 'API {path}',
+  },
+}

@@ -6,10 +6,11 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.schemas.events import RETENTION_DAYS, UsageOut
+from app.schemas.feature_usage import AdminFeaturesOut, PerfOut
 from app.schemas.night import AdminNightIn, AdminNightOut, AdminNightUser, NightEvalOut, NightTracesOut
 from app.security import current_user
 from app.services import events as service
-from app.services import days, night, night_traces
+from app.services import days, feature_usage, night, night_traces
 from app.services import users as users_service
 from app.services.clock import get_now
 
@@ -32,6 +33,28 @@ def _admin(user: User = Depends(current_user)) -> User:
     if not service.is_admin(user):
         raise HTTPException(status_code=403, detail="Admin only")
     return user
+
+
+@router.get("/features", response_model=AdminFeaturesOut)
+def get_features(
+    days: int = Query(30, ge=1, le=feature_usage.WINDOW_MAX),
+    _: User = Depends(_admin),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """Each learner's features by days used (Mes fonctions, for every account), names as the dashboard shows them."""
+    return feature_usage.admin_summary(db, now, days)
+
+
+@router.get("/perf", response_model=PerfOut)
+def get_perf(
+    days: int = Query(7, ge=1, le=feature_usage.WINDOW_MAX),
+    _: User = Depends(_admin),
+    db: Session = Depends(get_db),
+    now: datetime = Depends(get_now),
+):
+    """The field measures sent by the learners' devices (event `perf`): percentiles per metric and API path."""
+    return feature_usage.perf(db, now, days)
 
 
 @router.get("/night", response_model=AdminNightOut)

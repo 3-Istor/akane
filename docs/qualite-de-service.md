@@ -571,3 +571,13 @@ profil identiques à l'œil. Rien n'est décalé.
   `make qos` passe en entier : onglets Lire 14, Pratiquer 10, Moi 17, Accueil 44 ms ; pire image 64 à 193 ms ; Moi et
   village au repos 9 et 35 ms par 3 s.
 
+
+## Mesures de terrain (7 décembre 2026)
+
+Les budgets ci-dessus sont mesurés en CI, dans un navigateur simulé. Les téléphones des apprenants envoient
+maintenant leurs propres mesures (`frontend/src/lib/rum.js`, événements `perf`) : le toucher le plus lent d'une visite
+(INP), le plus grand affichage (LCP), chaque changement d'écran, le temps de l'appui sur le bouton de séance à la
+première carte, et chaque chemin d'API vu du navigateur. Moi › Tableau de bord en montre p50, p75 et p95
+(`GET /api/admin/perf`, 7 jours par défaut). Cibles de lecture : INP p75 sous 200 ms, accueil → première carte p75
+sous 500 ms, aucun chemin d'API au-dessus de 1 s au p75. Une version qui les dépasse se voit le lendemain, son hash
+(`b`) dans chaque mesure. Conception : `docs/superpowers/specs/2026-12-07-mesures-design.md`.

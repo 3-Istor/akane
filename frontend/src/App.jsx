@@ -134,6 +134,10 @@ const AHEAD = [Session, Stories, Story, Practice, Me]
 function prefetchScreens() {
   const run = () => {
     AHEAD.forEach((s) => s.preload())
+    // The field measures (lib/rum.js, its own small chunk): how fast Akane is on this device, for the dashboard.
+    import('./lib/rum.js')
+      .then(({ startRum }) => startRum({ entry: new URL(import.meta.url).pathname }))
+      .catch(() => {})
     // The service worker (lib/sw.js) once those are on their way: its install fetches the rest of the app shell,
     // the files already fetched coming from the browser's cache.
     // Its own small chunk; this page's main chunk (this module's file) tells the worker's version apart.
