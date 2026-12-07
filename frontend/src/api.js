@@ -11,15 +11,24 @@ export class ApiError extends Error {
 }
 
 // One fetch and its raw answer -> {res, text}; a network failure is ApiError(0, 'offline').
+// The field measures (lib/rum.js) hear each API call's duration, once they are started; the usage measures excepted.
+let timing = null
+export const setTiming = (fn) => {
+  timing = fn
+}
+
 async function send(path, init) {
   let res
+  const t0 = performance.now()
   try {
     res = await fetch(`/api${path}`, init)
   } catch {
     throw new ApiError(0, 'offline')
   }
   if (res.type === 'opaqueredirect') throw new ApiError(401, 'session')
-  return { res, text: await res.text() }
+  const text = await res.text()
+  if (timing && res.ok && path !== '/events' && path !== '/time') timing(path, performance.now() - t0)
+  return { res, text }
 }
 
 // GETs of the same path (and language) made while one is on its way share it: App and Home, two cards of one screen,
@@ -164,14 +173,14 @@ export const startSession = () => request('POST', '/session/start')
 // resumes the day's session), so an early answer is the one the Session screen would get. The learner's kept /me is
 // read first, since the write drops what is kept, and handed over with it. Taken once, and only while fresh.
 const EARLY_MS = 10 * 1000
-let early = null // {at, sent, me}
+let early = null // {at, sent, me, tap}
 
 export function startSessionEarly(now = Date.now()) {
   if (early?.sent && now - early.at < EARLY_MS) return
   const me = peekKept('/me')?.data ?? null
   const sent = startSession()
   sent.catch(() => {})
-  early = { at: now, sent, me }
+  early = { at: now, sent, me, tap: performance.now() }
 }
 
 const fresh = (now) => (early && now - early.at < EARLY_MS ? early : null)
@@ -181,6 +190,10 @@ const fresh = (now) => (early && now - early.at < EARLY_MS ? early : null)
 export function keptMe(now = Date.now()) {
   return peekKept('/me', undefined, now)?.data ?? fresh(now)?.me ?? null
 }
+
+// When Home's button was pressed for the session being drawn (performance.now()), else null: the field measure of
+// the first card (lib/rum.js) starts there.
+export const sessionTapAt = (now = Date.now()) => fresh(now)?.tap ?? null
 
 // The early start's answer when there is a fresh one (taken once: a later visit asks again), else a new start.
 export function claimSessionStart(now = Date.now()) {
@@ -287,6 +300,9 @@ export const postEvents = (events, { keepalive = false } = {}) => request('POST'
 // {days, users: [{id, name, active_days, reviews, retention: number|null, retained_words, events: {"name[:feature]": n}}],
 //  votes: {feature: {like, bof}}}
 export const getAdminUsage = (days = 30) => request('GET', `/admin/usage?days=${encodeURIComponent(days)}`)
+// -> {window, users: [{id, name, features: [{id, days, last, ever}]}]} and {window, metrics: [{metric, path, n, p50, p75, p95}], days}
+export const getAdminFeatures = (days = 30) => request('GET', `/admin/features?days=${encodeURIComponent(days)}`)
+export const getAdminPerf = (days = 7) => request('GET', `/admin/perf?days=${encodeURIComponent(days)}`)
 
 // Ear dojo. -> {contrasts: string[], words: [{slug, jp, reading, meaning, accent: number|null, audio_slug: string|null}],
 // pairs: [{id, contrast, words: string[]}]} (meaning in the language of the request)

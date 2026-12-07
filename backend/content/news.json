@@ -2,6 +2,17 @@
   "_doc": "Les nouveautés (#/nouveautes): what changes in Akane, newest first. Each PR that changes something visible adds or updates an entry for the next version. Checked by app/content/news.py in the content sync; design docs/superpowers/specs/2026-12-06-nouveautes-design.md.",
   "entries": [
     {
+      "id": "tableau-mesures",
+      "date": "2026-12-07",
+      "version": "0.31.0",
+      "kind": "nouveau",
+      "title_fr": "Le tableau de bord mesure l'usage et la fluidité",
+      "title_en": "The dashboard measures use and smoothness",
+      "text_fr": "Pour les admins, Moi › Tableau de bord montre maintenant deux choses de plus. D'abord, les fonctions que chacun utilise vraiment, en jours sur 30, et celles jamais essayées ou en sommeil. Ensuite, la fluidité mesurée sur vos téléphones : le toucher le plus lent, le temps de l'accueil à la première carte, chaque appel au serveur. Rien de tout cela n'est montré aux autres.",
+      "text_en": "For admins, Me › Dashboard now shows two more things. First, the features each learner really uses, in days out of 30, and those never tried or asleep. Then the smoothness measured on your phones: the slowest tap, the time from Home to the first card, each call to the server. None of it is shown to anyone else.",
+      "link": "#/moi/admin"
+    },
+    {
       "id": "seance-plus-rapide",
       "date": "2026-12-07",
       "version": "0.30.2",

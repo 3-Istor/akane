@@ -165,7 +165,20 @@ on Home until the day's session is done, revealed in the story when its sentence
 whitelisted events in batches to `POST /api/events` (table `events`; rows older than 180 days are purged when events are
 written, at most once an hour), read by `GET /api/admin/usage`, which only the user ids listed in `ADMIN_USER_IDS` (comma-separated,
 empty by default: nobody) may call; Moi › Tableau de bord (`#/moi/admin`, `screens/Admin.jsx`, linked from Moi and the Labo for admins only) shows them a dashboard (each learner under their nickname, else their
-account name cut at the "@": never an e-mail address; retained words and, apart, retained readings).
+account name cut at the "@": never an e-mail address; retained words and, apart, retained readings). Mes fonctions
+and the field measures (design `docs/superpowers/specs/2026-12-07-mesures-design.md`): `app/services/feature_usage.py`
+computes at each request, from what is already stored, the Paris days each feature of the Labo's catalogue was used
+(its events, its screens' `screen_view`, its `time_spent` activities, reading-card reviews, stories finished, episodes
+played; opening or voting in the Labo and `perf` are not uses; `SIGNALS` maps each feature), over a window of 1 to 180
+days: `GET /api/me/features?days=` (the caller's own, most used first, never used last, `last` over 180 days) and
+`GET /api/admin/features?days=` (every learner, admins only). `frontend/src/lib/rum.js` (its own chunk, started once
+Home is drawn) sends `perf` events `{m, v, b, p?, n?}` in whole ms, `b` the main chunk's hash: `inp` (the slowest
+interaction of a visit), `lcp`, `nav` (the router's `akane:nav-ready`), `first_card` (Home's tap, `sessionTapAt` of
+`api.js`, to the session's first card) and `api` (a visit's median per path, ids and words of a path folded to `{x}`,
+`setTiming` in `api.js`), flushed when the page is hidden; `GET /api/admin/perf?days=` gives p50, p75 and p95 per
+metric and path, and the daily p75 (values outside 0 to 120 s dropped). The session sends `session_step`
+`{feature, props: {action: shown|later}}` for the steps after the cards. The dashboard shows both
+(`components/labo/AdminFeatures.jsx`, `AdminPerf.jsx`, texts `i18n/mesures.js`).
 
 Le cap JLPT (`#/jlpt`, entry from Pratiquer and the Labo, flag `jlpt`, on by default) estimates the JLPT level with a
 short adaptive test (Rasch, EAP, 25 to 30 items, `backend/app/services/jlpt_cat.py`; past 25 it stops once the

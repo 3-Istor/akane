@@ -20,6 +20,8 @@ EventName = Literal[
     "bilan_open", "bilan_export",
     "monde_open", "monde_step",
     "kana_open",
+    # Field measures of the learner's device (lib/rum.js) and the steps after the session's cards.
+    "perf", "session_step",
 ]
 # Written by the server only (judged or checked there), never accepted from POST /api/events: Le carnet de Kon's
 # "Ça ne me parle pas" on a finding, each answer of Le petit plus de Kon, and the session's writing slot closed for
