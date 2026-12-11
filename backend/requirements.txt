@@ -9,7 +9,7 @@ pydantic-settings==2.16.3
 prometheus-client==0.26.0
 opentelemetry-sdk==1.45.2
 opentelemetry-exporter-otlp-proto-grpc==1.45.2
-opentelemetry-instrumentation-httpx==0.66b2
+opentelemetry-instrumentation-httpx==0.66b3
 opentelemetry-instrumentation-psycopg==0.66b2
 fsrs==6.3.4
 PyJWT[crypto]==2.15.1
