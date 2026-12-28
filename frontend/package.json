@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "pixi.js": "8.23.0",
+    "pixi.js": "8.24.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "wanakana": "5.3.1"
